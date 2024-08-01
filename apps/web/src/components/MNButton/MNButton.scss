@@ -1,0 +1,31 @@
+.mn-button {
+  height: 48px;
+  width: 100%;
+  min-height: unset;
+  --border-radius: 10px;
+  --background-activated: var(--ion-color-primary);
+  --background-activated-opacity: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: white;
+  font-size: 16px;
+  &.button-disabled {
+    --background: #F6F7F7;
+    --border-color: none;
+    color: #a3a7ab;
+    box-shadow: none;
+  }
+
+  &.small {
+    height: 36px;
+  }
+
+  &.medium {
+    height: 36px;
+  }
+
+  &.large {
+    height: 54px;
+    --border-radius: 50px;
+  }
+}

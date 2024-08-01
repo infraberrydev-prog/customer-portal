@@ -1,0 +1,52 @@
+services:
+  customer-portal:
+    container_name: customer-portal
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "5001:80"
+    volumes:
+      - apps-customer-portal-data:/usr/share/nginx/html
+    environment:
+      - NODE_ENV=${NODE_ENV}
+    networks:
+      - local
+
+  service-db:
+    image: postgres:latest
+    container_name: pgsql
+    environment:
+      POSTGRES_DB: test
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - local
+  service-pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgsql-admin
+    restart: always
+    ports:
+      - "8888:80"
+    depends_on:
+      - service-db
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: adminpassword
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - local
+
+volumes:
+  postgres-data:
+  pgadmin-data:
+  apps-customer-portal-data:
+
+networks:
+  local:
+    driver: bridge

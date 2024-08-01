@@ -1,0 +1,50 @@
+.login-form-contents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.login-form-card {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  padding: 32px;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+  .form-title-desc {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 8px;
+    .form-title {
+      // font-family: Nunito;
+      font-size: 44px;
+      font-weight: 800;
+      line-height: 48px;
+    }
+    .form-desc {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 22.4px;
+    }
+  }
+
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+    width: 100%;
+    .remember-forgot-cta {
+      display: flex;
+      justify-content: space-between;
+      .login-forgot-password {
+        background: none;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 19.6px;
+      }
+    }
+  }
+}

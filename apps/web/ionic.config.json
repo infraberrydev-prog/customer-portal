@@ -1,0 +1,7 @@
+{
+  "name": "customer-portal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}

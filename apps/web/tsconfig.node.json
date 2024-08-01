@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": {
+      "components/*": ["components/*"],
+      "routes/*": ["routes/*"],
+      "pages/*": ["pages/*"],
+      "assets/*": ["assets/*"],
+      "stores/*": ["stores/*"],
+      "utils/*": ["utils/*"],
+      "types/*": ["types/*"],
+      "theme/*": ["theme/*"],
+      "services/*": ["services/*"],
+      "src/*": ["*"]
+    },
+    "composite": true,
+    "allowJs": false,
+    "esModuleInterop": false,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true,
+    "strict": true
+  },
+  "include": ["vite.config.ts"]
+}

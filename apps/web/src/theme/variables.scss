@@ -1,0 +1,25 @@
+//00ADEE - primary
+
+$fontSizeXSmall: 8px;
+$fontSizeSmall: 10px;
+$fontSizeMedium: 16px;
+$fontSizeLarge: 24px;
+$fontSizeXLarge: 32px;
+
+$primaryColor: #52a1ff;
+$secondaryColor: #705d97; //#214E83
+$tertiaryColor: #24ce91;
+
+$darkColor: #21272a;
+$subColor: #475467;
+
+$mobile: 350px;
+$tablet: 768px;
+$laptop: 1024px;
+
+
+html {
+  /* For more information on dynamic font scaling, visit the documentation: 
+  https://ionicframework.com/docs/layout/dynamic-font-scaling */
+  --ion-dynamic-font: var(--ion-default-dynamic-font);
+}

@@ -1,0 +1,38 @@
+.mn-pagination-toolbar {
+  &.mobile, &.tablet {
+    // font-weight: 800;
+
+    --background: none;
+    ion-buttons {
+      background: none;
+    }
+    ion-button.mn-pagination-btn {
+      --color: #383f49;
+    }
+  }
+}
+
+.mn-pagination-btn {
+  margin: 0px !important;
+  height: 40px;
+  min-width: 40px;
+  border-color: #d6d7d8;
+  border-style: solid;
+  border-width: 1px;
+
+  &.button-solid {
+    font-weight: 800;
+    --color: #383f49;
+    --background: #ededed;
+  }
+  &.num {
+    border-left: none;
+  }
+  &.prev {
+    border-radius: 8px 0px 0px 8px;
+  }
+  &.next {
+    border-left: none;
+    border-radius: 0px 8px 8px 0px;
+  }
+}

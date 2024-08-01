@@ -1,0 +1,19 @@
+services:
+  customer-portal:
+    container_name: customer-portal
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5001"
+    environment:
+      - NODE_ENV=${CUSTOMERAPP_ENV}
+      - CHOKIDAR_USEPOLLING=true
+    networks:
+      - local
+    volumes:
+      - "./apps/web:/app"
+      - "/app/node_modules"
+networks:
+  local:
+    driver: bridge

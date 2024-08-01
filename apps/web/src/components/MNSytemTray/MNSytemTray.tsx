@@ -1,0 +1,131 @@
+import { IonButton, IonIcon, IonLabel } from "@ionic/react";
+import "./MNSytemTray.scss";
+import { useLocation } from "react-router-dom";
+import {
+  FC,
+  MouseEvent,
+  MutableRefObject,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { chevronDown } from "ionicons/icons";
+
+interface iMNSytemTray {
+  dropdownItems: {
+    icon: React.ReactNode;
+    text: string;
+    handleOnClick: () => void;
+  }[];
+  pageRef: MutableRefObject<HTMLDivElement | null>;
+}
+
+const getInitials = (name: string) => {
+  const nameArray = name.split(' ');
+  if (nameArray.length === 1) return nameArray[0][0].toUpperCase();
+  return `${nameArray[0][0].toUpperCase()}${nameArray[1][0].toUpperCase()}`;
+};
+
+
+const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
+  const userRole = "Employee"; // todo: API integration pass the user role here via store
+  const userName = "John Doe"; // todo: API integration pass the email here via store
+
+  const location = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  const toggleDropdown = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const handleClickOutside = (event: MouseEvent<Document>) => {
+    if (
+      dropdownRef.current &&
+      !(dropdownRef.current as HTMLDivElement).contains(event.target as Node)
+    ) {
+      setIsOpen(false);
+    }
+  };
+
+  const handleScroll = () => {
+    setIsOpen(false);
+  };
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  useEffect(() => {
+    if (pageRef && pageRef.current) {
+      pageRef.current.addEventListener(
+        "mousedown",
+        handleClickOutside as unknown as EventListener
+      );
+      pageRef.current.addEventListener(
+        "touchstart",
+        handleClickOutside as unknown as EventListener
+      );
+      pageRef.current.addEventListener("scroll", handleScroll);
+    }
+
+    return () => {
+      if (pageRef && pageRef.current) {
+        pageRef.current.removeEventListener(
+          "mousedown",
+          handleClickOutside as unknown as EventListener
+        );
+        pageRef.current.removeEventListener(
+          "touchstart",
+          handleClickOutside as unknown as EventListener
+        );
+        pageRef.current.removeEventListener("scroll", handleScroll);
+      }
+    };
+  }, [pageRef]);
+
+  return (
+    <div className="mn-header-dropdown" ref={dropdownRef}>
+      <IonButton
+        mode="ios"
+        fill="clear"
+        className="mn-header-system-btn ion-no-padding ion-no-margin"
+        onClick={toggleDropdown}
+      >
+        <div className="mn-tray-btn-ctnr">
+          <div className="mn-header-avatar" >
+            <IonLabel className="mn-avatar-name">{getInitials(userName)}</IonLabel>
+          </div>
+          <div className="role-name-ctnr">
+            <IonLabel
+              className={"mn-header-name ion-no-padding ion-no-margin"}
+            >
+              {userName}
+            </IonLabel>
+            <div className={`mn-header-user-role ${userRole}`}>{userRole}</div>
+
+          </div>
+          <IonIcon src={chevronDown} color="medium" />
+        </div>
+      </IonButton>
+      {isOpen && (
+        <div className="mn-header-dropdown-menu">
+          {dropdownItems.map((dropdownItem, index) => {
+            return (
+              <div
+                className="mn-header-dropdown-item"
+                key={index}
+                onClick={dropdownItem.handleOnClick}
+              >
+                {dropdownItem.icon}
+                {dropdownItem.text}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MNSytemTray;

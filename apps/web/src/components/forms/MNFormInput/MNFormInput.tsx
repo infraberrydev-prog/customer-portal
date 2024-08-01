@@ -1,0 +1,159 @@
+import React, { useState } from "react";
+import isEmpty from "lodash/isEmpty";
+import { IonButton, IonIcon, IonInput, IonLabel } from "@ionic/react";
+import {
+  alertCircleOutline,
+  eyeOffOutline,
+  eyeOutline,
+  mailOutline,
+} from "ionicons/icons";
+import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
+
+import "./MNFormInput.scss";
+import { useWindowSize } from "react-use";
+import { useFormsStore } from "../../../stores/global/forms";
+
+// Get all props from IonInput then removed className and onIonChange to override
+type OverriddentIonInputProps = Omit<
+  React.ComponentProps<typeof IonInput>,
+  "className" | "onIonChange" | "value"
+>;
+
+// see https://ionicframework.com/docs/api/input for the IonInput props
+export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
+  name: string;
+  noMargin?: boolean;
+  className?: string;
+  rules?: RegisterOptions;
+  label?: string;
+  showRequiredMarker?: boolean;
+  showPasswordHelper?: boolean;
+  isFormComponent?: boolean;
+  isNewLetter?: boolean; // temp - dedicated for news letter input
+  successMsg?: string;
+
+  customOnChange?: (value: string | null | undefined) => void;
+}
+
+/**
+ * !Before using this component:
+ * - Make sure parent is wrapped in <FormProvider></FormProvider>
+ * - Make sure useForm methods is passed in FormProvider. Example:
+ *  const useFormMethods = useForm({
+ *   mode: "all",
+ *   reValidateMode: "onChange",
+ * });
+ * <FormProvider {...useFormMethods}>
+ *  <MNFormInput/>
+ */
+
+export const MNFormInput = (props: MNFormInputProps) => {
+  const { height } = useWindowSize();
+  const isSmallDevice = height <= 667;
+  const {
+    name,
+    noMargin,
+    className,
+    rules,
+    label,
+    type,
+    customOnChange,
+    showRequiredMarker,
+    showPasswordHelper,
+    isFormComponent,
+    isNewLetter,
+    successMsg,
+    ...remainingProps
+  } = props;
+
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext();
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+
+  const formLoading = useFormsStore((state) => state.formLoading);
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <div className="mn-input-cta ion-invalid">
+            {!isEmpty(label) && (
+              <IonLabel
+                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
+              >
+                {label}
+                {rules !== undefined &&
+                rules.required !== undefined &&
+                showRequiredMarker ? (
+                  <span className="required">*</span>
+                ) : (
+                  <></>
+                )}
+              </IonLabel>
+            )}
+            <IonInput
+              autocomplete="new-password"
+              {...remainingProps}
+              readonly={isFormComponent && formLoading}
+              type={type === "password" && showPassword ? "text" : type}
+              mode="md"
+              className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
+                hasErrors && "ion-invalid"
+              } ${true && "ion-touched"} ${
+                noMargin ? "no-margin" : ""
+              } ${type} ${className !== undefined ? className : ""}`} // !workaround istouched in react-hook-form not working??
+              value={value || ""}
+              onIonInput={({ detail: { value } }) => {
+                onChange(value);
+                if (customOnChange !== undefined) {
+                  customOnChange(value);
+                }
+              }}
+              fill="outline"
+              // labelPlacement="stacked"
+              errorText={
+                hasErrors ? (errors[name]!.message as string) : "Input invalid"
+              }
+            >
+              {isNewLetter && (
+                <div slot="label">
+                  <IonIcon
+                    className="news-letter-icon"
+                    src={mailOutline}
+                  ></IonIcon>
+                </div>
+              )}
+              <div className="end-slots" slot="end">
+                {hasErrors && (
+                  <IonIcon icon={alertCircleOutline} color={"danger"} />
+                )}
+                {type === "password" && showPasswordHelper && (
+                  <IonButton
+                    fill="clear"
+                    color="medium"
+                    className="password-helper-btn ion-no-margin ion-no-padding"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    <IonIcon icon={showPassword ? eyeOutline : eyeOffOutline} />
+                  </IonButton>
+                )}
+              </div>
+            </IonInput>
+            {successMsg && !isEmpty(successMsg) && (
+              <div className="success-msg">
+                <span className="success-text">{successMsg}</span>
+              </div>
+            )}
+          </div>
+        );
+      }}
+      rules={rules}
+    />
+  );
+};
