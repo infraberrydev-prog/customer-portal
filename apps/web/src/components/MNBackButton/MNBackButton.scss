@@ -1,0 +1,19 @@
+.mn-back-btn {
+  display: flex;
+    align-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    column-gap: 8px;
+    background: none;
+    width: 300px;
+    height: 48px;
+    color: #21272a;
+  .mn-back-icon {
+    height: 16px;
+    width: 16px;
+  }
+  &:hover{
+    opacity: 0.7;
+  }
+}

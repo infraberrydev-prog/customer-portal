@@ -1,0 +1,38 @@
+.mn-checkbox-content {
+  position: relative;
+  height: auto;
+  min-height: 42px;
+  transition: all 200ms ease-in-out;
+  &.error {
+    min-height: 58px;
+  }
+  .mn-chk-label-container {
+    display: flex;
+    align-items: center;
+  }
+  .mn-checkbox {
+    padding: 12px 8px 12px 0px;
+    --background: white;
+    --border-color: var(--ion-color-dark);
+    --border-width: 1px;
+    --background-checked: var(--ion-color-dark);
+    --border-color-checked: var(--ion-color-primary);
+    --checkbox-background-checked: #E6EFFA;
+    --checkmark-color: var(--ion-color-primary);
+    &::part(container){
+      padding: 2px;
+    }
+  }
+  .mn-check-label {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    &.isSmallDevice {
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+  .mn-checkbox-error-badge {
+    font-size: 12px;
+  }
+}

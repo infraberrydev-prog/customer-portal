@@ -1,0 +1,23 @@
+.mn-nav-wallet {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 175px;
+  --background: #e6effa;
+  border-radius: 8px;
+}
+
+.mn-wallet-icon {
+  margin-right: 8px;
+  height: 14px;
+  width: 14px;
+  path {
+    stroke: var(--ion-color-tertiary);
+  }
+}
+
+.mn-wallet-input {
+  line-height: 16px;
+  font-size: 12px;
+  font-weight: 700;
+}

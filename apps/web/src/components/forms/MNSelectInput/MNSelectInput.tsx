@@ -1,0 +1,138 @@
+import React from "react";
+import get from "lodash/get";
+import { IonInput, IonLabel, IonSelect, IonSelectOption } from "@ionic/react";
+import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
+
+import "./MNSelectInput.scss";
+import { useWindowSize } from "react-use";
+import { useFormsStore } from "../../../stores/global/forms";
+import { chevronDown, chevronUp } from "ionicons/icons";
+
+// Get all props from IonInput then removed className and onIonChange to override
+type OverriddentIonInputProps = Omit<
+  React.ComponentProps<typeof IonInput>,
+  "className" | "onIonChange" | "value"
+>;
+
+export interface iSelectOptions {
+  value: string | number;
+  label: string;
+  key: string;
+  imgUrl?: string;
+}
+// see https://ionicframework.com/docs/api/input for the IonInput props
+export interface MNSelectInputProps extends Partial<OverriddentIonInputProps> {
+  name: string;
+  selectOptions: iSelectOptions[];
+  className?: string;
+  rules?: RegisterOptions;
+  label?: string;
+  noMargin?: boolean;
+  showRequiredMarker?: boolean;
+  showOptionalMarker?: boolean;
+  isFormComponent?: boolean;
+}
+
+/**
+ * !Before using this component:
+ * - Make sure parent is wrapped in <FormProvider></FormProvider>
+ * - Make sure useForm methods is passed in FormProvider. Example:
+ *  const useFormMethods = useForm({
+ *   mode: "all",
+ *   reValidateMode: "onChange",
+ * });
+ * <FormProvider {...useFormMethods}>
+ *  <MNSelectInput/>
+ */
+export const MNSelectInput = (props: MNSelectInputProps) => {
+  const {
+    name,
+    selectOptions,
+    className,
+    rules,
+    label,
+    placeholder,
+    noMargin,
+    showRequiredMarker,
+    showOptionalMarker,
+    disabled,
+    isFormComponent,
+  } = props;
+
+  const {
+    control,
+    formState: { errors },
+  } = useFormContext();
+  const { height } = useWindowSize();
+  const isSmallDevice = height <= 667;
+  const errorMsg = get(errors, `${name}.message`, undefined) as
+    | string
+    | undefined;
+  const hasErrors = !!errors && errorMsg;
+
+  const formLoading = useFormsStore((state) => state.formLoading);
+  return (
+    <Controller
+      control={control}
+      name={name}
+      render={({ field: { value, onChange } }) => {
+        return (
+          <div className="mn-select-cta">
+            {label && (
+              <IonLabel
+                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
+              >
+                {label}
+                {rules !== undefined && showRequiredMarker ? (
+                  <span className="required">*</span>
+                ) : showOptionalMarker ? (
+                  <span className="optional">(optional)</span>
+                ) : (
+                  <></>
+                )}
+              </IonLabel>
+            )}
+            <IonSelect
+              mode="md"
+              disabled={disabled || (isFormComponent && formLoading)}
+              labelPlacement="stacked"
+              fill="outline"
+              className={`mn-select-input ${noMargin ? "no-margin" : ""} ${
+                hasErrors && "error"
+              } ${className !== undefined ? className : ""}`}
+              placeholder={placeholder}
+              interface="popover"
+              interfaceOptions={{}}
+              value={value}
+              onIonChange={({ detail: { value } }) => {
+                onChange(value);
+              }}
+              toggleIcon={chevronDown}
+              expandedIcon={chevronUp}
+            >
+              {selectOptions &&
+                selectOptions.map((option, index) => {
+                  return (
+                    <IonSelectOption
+                      key={`select-option-${option.key}-${index}`}
+                      value={option.value}
+                    >
+                      {option.label}
+                    </IonSelectOption>
+                  );
+                })}
+            </IonSelect>
+            {hasErrors && (
+              <span className="mn-select-error-helper danger">
+                {errors[name] && (errors[name]?.message as string)
+                  ? (errors[name]?.message as string)
+                  : "Input invalid"}
+              </span>
+            )}
+          </div>
+        );
+      }}
+      rules={rules}
+    />
+  );
+};

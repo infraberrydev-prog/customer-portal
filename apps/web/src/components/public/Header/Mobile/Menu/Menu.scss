@@ -1,0 +1,57 @@
+.menu {
+  position: absolute;
+  top: 3.5rem;
+  right: 0;
+  left: 0;
+  background-color: white;
+  border-radius: 4px;
+  z-index: 1000;
+  animation: slideDown 0.3s ease-in-out;
+  padding: 16px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  height: 40px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: left;
+}
+
+.dropdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  padding-left: 1rem;
+  transition: height 0.3s ease-in-out;
+  overflow: hidden;
+}
+
+.submenu li {
+ padding: 20px 8px 0px 8px;
+  border-bottom: none;
+}

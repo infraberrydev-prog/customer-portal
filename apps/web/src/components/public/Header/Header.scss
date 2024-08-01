@@ -1,0 +1,78 @@
+.landing-header {
+  top: 0;
+  height: 80px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1000;
+  // background-color: transparent; enable this for scrolled animation
+  background-color: white;
+  transition: all 200ms ease-in-out;
+  &.fixedHeader {
+    position: fixed;
+  }
+  &.stickyHeader {
+    position: sticky;
+    background-color: #fff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    .landing-nav-link {
+      color: #333;
+    }
+  }
+  .logo-container {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding-left: 56px;
+    .site-logo {
+      height: 40px;
+    }
+  }
+  .contact-info {
+    font-size: 12px;
+    color: #a5a8ab;
+    padding-right: 56px;
+  }
+  .landing-nav {
+    display: flex;
+    justify-content: center;
+    padding: 1rem;
+    align-items: center;
+    column-gap: 24px;
+  }
+
+  .landing-nav-list {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    margin: 0;
+  }
+
+  .landing-nav-link {
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 16px;
+    transition: color 0.3s ease;
+    text-decoration: none;
+  }
+  .landing-nav-link:hover {
+    color: #007bff;
+  }
+
+  .be-partner-btn {
+    background: none;
+    width: 161px;
+    height: 48px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+}

@@ -1,0 +1,154 @@
+import { IonButton, IonInput } from "@ionic/react";
+import { isEmpty } from "lodash";
+import React, { useState, useMemo, useRef, useEffect } from "react";
+
+import "./MNOtpFields.scss";
+import { useCountdownTimer } from "../../../utils/hooks/useCountdownTimer";
+import { formatTime } from "../../../utils/lib/common";
+import { MNButton } from "../../MNButton/MNButton";
+import { useWindowSize } from "react-use";
+
+const OTP_COOLDOWN = 30;
+interface iMNOtpFields {
+  handleVerify: () => void;
+}
+
+const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
+  const { isCooldown, setIsCooldown, timeLeft, setTimeLeft } =
+    useCountdownTimer({ cooldownTime: OTP_COOLDOWN });
+
+  const { width } = useWindowSize();
+  const isSmallDevice = width <= 375;
+
+  const [otpCode, setOtpCode] = useState<string>("");
+  const inputOtpCodeRef = useRef<HTMLIonInputElement>(null);
+
+  const isVerifyError = false; // todo: change this from API
+  const isVerifyPending = false; // todo: change this from API
+
+  useEffect(() => {
+    return () => {
+      setOtpCode("");
+    };
+  }, []);
+  const handleSendOTP = () => {
+    // Your logic to send OTP
+    console.log("OTP sent");
+
+    // Start cooldown
+    const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
+    localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
+    setIsCooldown(true);
+    setTimeLeft(OTP_COOLDOWN);
+  };
+
+  const renderOtpBox = useMemo(() => {
+    return (
+      <div className={`otp-fields-box ${isSmallDevice && "isSmallDevice"}`}>
+        <IonButton
+          className={`otp-box ${!isEmpty(otpCode[0]) && "hasValue"} ${
+            !isVerifyPending && isVerifyError && "error"
+          } ion-no-margin ion-no-padding`}
+          fill="clear"
+          onClick={() => {
+            inputOtpCodeRef.current?.setFocus();
+          }}
+        >
+          {otpCode[0] ?? ""}
+        </IonButton>
+        <IonButton
+          className={`otp-box ${!isEmpty(otpCode[1]) && "hasValue"} ${
+            !isVerifyPending && isVerifyError && "error"
+          } ion-no-margin ion-no-padding`}
+          fill="clear"
+          onClick={() => {
+            inputOtpCodeRef.current?.setFocus();
+          }}
+        >
+          {otpCode[1] ?? ""}
+        </IonButton>
+        <IonButton
+          className={`otp-box ${!isEmpty(otpCode[2]) && "hasValue"} ${
+            !isVerifyPending && isVerifyError && "error"
+          } ion-no-margin ion-no-padding`}
+          fill="clear"
+          onClick={() => {
+            inputOtpCodeRef.current?.setFocus();
+          }}
+        >
+          {otpCode[2] ?? ""}
+        </IonButton>
+        <IonButton
+          className={`otp-box ${!isEmpty(otpCode[3]) && "hasValue"} ${
+            !isVerifyPending && isVerifyError && "error"
+          } ion-no-margin ion-no-padding`}
+          fill="clear"
+          onClick={() => {
+            inputOtpCodeRef.current?.setFocus();
+          }}
+        >
+          {otpCode[3] ?? ""}
+        </IonButton>
+        <IonButton
+          className={`otp-box ${!isEmpty(otpCode[4]) && "hasValue"} ${
+            !isVerifyPending && isVerifyError && "error"
+          } ion-no-margin ion-no-padding`}
+          fill="clear"
+          onClick={() => {
+            inputOtpCodeRef.current?.setFocus();
+          }}
+        >
+          {otpCode[4] ?? ""}
+        </IonButton>
+        <IonButton
+          className={`otp-box ${!isEmpty(otpCode[5]) && "hasValue"} ${
+            !isVerifyPending && isVerifyError && "error"
+          } ion-no-margin ion-no-padding`}
+          fill="clear"
+          onClick={() => {
+            inputOtpCodeRef.current?.setFocus();
+          }}
+        >
+          {otpCode[5] ?? ""}
+        </IonButton>
+      </div>
+    );
+  }, [otpCode]);
+
+  return (
+    <div className="otp-fields">
+      <div className="otp-fields-ctnr">
+        {renderOtpBox}
+        <IonInput
+          ref={inputOtpCodeRef}
+          className="otp-input-field"
+          hidden={true}
+          maxlength={6}
+          onIonInput={(e) => {
+            setOtpCode(e.target.value as string);
+          }}
+        ></IonInput>
+        <button
+          className="otp-resend-btn"
+          onClick={handleSendOTP}
+          disabled={isCooldown}
+        >
+          {isCooldown
+            ? `I didn't receive a code ${formatTime(timeLeft)}`
+            : "I didn't receive a code, resend"}
+        </button>
+      </div>
+      <MNButton
+        disabled={isEmpty(otpCode) || otpCode.length < 6}
+        className="otp-verify-btn"
+        onClick={() => {
+          handleVerify();
+        }}
+      >
+        Verify
+      </MNButton>
+    </div>
+  );
+};
+
+export default MNOtpFields;

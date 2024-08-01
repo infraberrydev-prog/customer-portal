@@ -1,93 +1,238 @@
-# Customer Portal
+# customer-portal
 
+customer-portal //todo: update project description
 
+## Prerequisites
+
+Before you begin, ensure you have the following installed on your machine:
+
+Docker
+
+- [Docker Desktop Windows](https://docs.docker.com/desktop/install/windows-install/)
+- [Docker Desktop Mac](https://docs.docker.com/desktop/install/mac-install/)
+
+Packages
+
+- [Node.js](https://nodejs.org/) | Node Version 21.5
+- [npm](https://www.npmjs.com/) | npm (Node Package Manager) 10.5.0
+
+Builder and Bundlers
+
+- [vite](https://vitejs.dev/) | Vite 5.2.0
+
+Web Library
+
+- [ReactJS](https://react.dev/) | React JS 18.2
+- [TypeScript](https://www.typescriptlang.org/) | TypeScript 5.2.2
+
+HTTP Request, State and Data Managements
+
+- [zustand](https://zustand-demo.pmnd.rs/) | Zustand 4.5.2
+- [Axios](https://axios-http.com/docs/intro) | _TO BE IMPLEMENTED - once BE/API is final_
+- [react-query](https://tanstack.com/query/latest) | _TO BE IMPLEMENTED - once BE/API is final_
+
+Utility and Form Validators
+
+- [react-hook-form](https://react-hook-form.com/) | react-hook-form 7.52.0
+- [react-use](https://streamich.github.io/react-use/?path=/story/components-usekey--demo) | react-use 17.5.0
+- [lodash](https://lodash.com/) | lodash 4.17.2
+- [dayJS](https://day.js.org/) | DayJS 1.11
+
+UI Library, Themes and Styling
+
+- [ionic](https://ionicframework.com/) | ionic/react 8.0.0 _(capacitor.js, integration ready for native build)_
+- [SASS](https://sass-lang.com/) | SASS 1.77
+
+## Installation
+
+1. Clone the customer-portal repository to your local machine:
+
+```bash
+git@gitlab.medilink.com.ph:philgood/web/customer-portal.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+  cd customer-portal/apps/web
+```
+
+3. Install dependencies:
+
+```bash
+  npm install
+```
+
+## Configuration
+
+Copy the .env.example file to a new file named .env:
+
+```bash
+  cp .env.example .env
+```
+
+Update the configuration in the .env file as needed. and ask for your project lead for it.
+
+3.1. Navigate to the project directory:
+
+```bash
+  cd customer-portal
+```
+
+3.2. Run docker local copy
 
 ## Getting started
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Start the development server using `Docker`:
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+#### Starting the Project for the First Time
 
-## Add your files
-
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.medilink.com.ph/philgood/web/customer-portal.git
-git branch -M main
-git push -uf origin main
+```bash
+    docker compose up --build
 ```
 
-## Integrate with your tools
+#### Starting the Project
 
-- [ ] [Set up project integrations](https://gitlab.medilink.com.ph/philgood/web/customer-portal/-/settings/integrations)
+```bash
+    docker compose up
+```
 
-## Collaborate with your team
+3.3 Check if containers are running
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```bash
+docker ps
+```
 
-## Test and Deploy
+Visit http://localhost:5001/ in your web browser to access the customer-portal application.
 
-Use the built-in continuous integration in GitLab.
+NOTE: make sure the path is under `customer-portal/apps/web` - before installing.
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+# Conventions
 
-***
+## I. Git
 
-# Editing this README
+**Branching:**  
+Branch Type: feature, bugfix, hotfix, refactor
+`[branch type]` / `[Ticket number]` - `[short-title/description]`  
+Ex: feature/PHILG-01-new-users
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+**Commit Messages:**  
+`[Ticket Number ]` | `[Descriptions]`
+Ex: PHILG-01 | API integration and new queries for users
 
-## Suggestions for a good README
+**Pull / Merge Request:**
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+- Merging Request: should at-least have 1 approved reviewer
 
-## Name
-Choose a self-explaining name for your project.
+Tile: `[Ticket number]` | `[Title from JIRA ticket] `
+Description: indicate the type of the change indicate the changes by adding concise description. And attach a sample screenshot or video
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+**Special Case:**
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- Multiple related bugs or bugs with single Merged Request and branch  
+  Title: PHILG-01-02-03 | Bug fixes for create, search and table pagination for user  
+  Branching: bugfix/PHILG-01-02-03-users-fixes  
+  Commt: should be separate commits for each ticket ex: git commit -m “PHILG-01 | fix the create of user” then another commits..
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Ex:  
+Title: PHILG-01 | Integrate and Create a query for new users  
+Description:  
+Feature:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+- Users Integration and create a new query for getting the new user.
+- added new service getNewUsers();
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+#
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+## II. Code Conventions
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+**Common / Global Components:**  
+“MN” - initials of the company + `[NameOfComponent]` should be in StartCase, avoid destructing or shorthand of passing the props
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+MNSampleComponent = ({yourPropsName}) => {}
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+MNSampleComponent.jsx
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+`<MNSampleComponent yourPropsName={yourPropsName}/> `
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+#
 
-## License
-For open source projects, say how it is licensed.
+**Non-Global/Specific Components:**  
+Should be placed along under pages/ ex:  
+AccountsAnalyticsTable - pages/Accounts/AccountsAnalytics/AccountsAnalyticsTable
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+#
+
+**Constants Variables:**  
+Anything hardcoded and not changing values.  
+const THIS_IS_A_CONSTANT = {}
+
+#
+
+**Functions / Methods:**  
+getNewUsers = () => {}  
+handleSubmitUsers();
+
+#
+
+**Styles:**
+
+- Custom Styles: use kebab cases for SASS and creating custom styles
+- do not override library styles by accessing or targeting the classnames or id of the element
+- Theme folder contains the index and variable for global css classes
+- App.scss contains the Application UI level of styles
+
+Global Styles: should contain “mn-” and should be declared in theme/index.scss  
+Ex: “mn-primary-button”, “mn-statuses”
+
+#
+
+**Git + Development Flow:**
+
+Development Phase:
+
+1. Once sprint started, there will be a `sprint` branch | sprint/[projectName]-[sprintName]-[sprintName] ex: `sprint/pl2-1-apple`
+
+- Sprint branch is from `Develop` branch
+
+2. Branchout your `feature/`, `bugfix/`, `hotfix/`, etc, branch to current sprint branch
+3. start development
+4. create Merge request
+5. Review
+6. Deployment
+7. QA
+8. Done
+9. Sprint Branch - can be use for Sprint Demo and Create/consolidating of Notes
+10. Merge Sprint branch -> develop, Repeat.
+
+#
+
+## UAT Environment Deployment
+
+1. Make sure all the changes/updates from `develop` branch is merge to `main` branch
+2. don't forget to bump the version in `package.json`, `.gitlab-ci.yml` and `docket-compose.yml` NOTE: just edit the version,
+3. from `main` branch create a `Merge Request` targeting to `aws_uat` branch and merge it
+4. CI/CD will run and wait to finish
+5. done - check the changes in uat
+
+Note: if there's a new API endpoint or anything needed to add in environment config, edit the `.env.uat` file, `.env` and `.env.uat` files are mostly likely contains the same variables, differs in value only.
+
+#
+
+**Tips and Tricks:**
+
+1. produce the UI and skeleton
+2. analyze the flow of data, how data, states, props, and stores connected
+3. create and ready the state data and store need for API integration
+4. integrate the API
+5. Test
+
+#
+
+Always KEEP in mind the **3M**:
+
+Make it work - do the business logic and requirements
+
+Make it right - do the global and best practices
+
+Make it fast - refactor and optimize

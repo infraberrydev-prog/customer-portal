@@ -1,0 +1,110 @@
+import { FC, MutableRefObject } from "react";
+import { createBreakpoint } from "react-use";
+
+import "./Header.scss";
+import ROUTES_URL from "routes/constants/routes";
+import MobileHeader from "./Mobile/Header";
+import { SiteLogo } from "../../../assets";
+import DropdownButton from "./DropdownButton/DropdownButton";
+
+const useBreakpoint = createBreakpoint({
+  mobile: 350,
+  laptop: 1024,
+  tablet: 768,
+});
+
+interface iHeader {
+  // note in ionic-react needs to add ref to handle scroll
+  pageRef: MutableRefObject<HTMLIonContentElement>;
+}
+
+const Header: FC<iHeader> = ({ pageRef }) => {
+  const breakpoint = useBreakpoint();
+  const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
+
+  return isMobileandTablet ? (
+    <MobileHeader />
+  ) : (
+    <div className={`landing-header stickyHeader`}>
+      <div
+        className="logo-container"
+        onClick={() => {
+          window.location.href = ROUTES_URL.landing.index;
+        }}
+      >
+        <SiteLogo />
+      </div>
+      <nav className="landing-nav">
+        <ul className="landing-nav-list">
+          <li className="landing-nav-item">
+            <a
+              onClick={() => {
+                window.location.href = ROUTES_URL.landing.index;
+              }}
+              className={`landing-nav-link primary`}
+            >
+              Home
+            </a>
+          </li>
+          <li className="landing-nav-item">
+            <a
+              onClick={() => {
+                window.location.href = ROUTES_URL.landing.ourStory;
+              }}
+              className={`landing-nav-link primary`}
+            >
+              Our Story
+            </a>
+          </li>
+          <li className="landing-nav-item">
+            <a
+              onClick={() => {
+                window.location.href = ROUTES_URL.landing.healthContent;
+              }}
+              className={`landing-nav-link primary`}
+            >
+              Health Content
+            </a>
+          </li>
+          <li className="landing-nav-item">
+            <a
+              onClick={() => {
+                window.location.href = ROUTES_URL.landing.contactUs;
+              }}
+              className={`landing-nav-link primary`}
+            >
+              Contact Us
+            </a>
+          </li>
+        </ul>
+        <DropdownButton
+          items={[
+            {
+              text: "Be a Merchant",
+              handleOnClick: () => {
+                window.location.href = ROUTES_URL.landing.merchant;
+              },
+            },
+            {
+              text: "Be a Customer",
+              handleOnClick: () => {
+                window.location.href = ROUTES_URL.landing.customer;
+              },
+            },
+            {
+              text: "Beneficiaries",
+              handleOnClick: () => {
+                window.location.href = ROUTES_URL.landing.beneficiaries;
+              },
+            },
+          ]}
+          btnLabel="Be Our Partner"
+          btnStyles="be-partner-btn dark"
+          pageRef={pageRef}
+        />
+      </nav>
+    </div>
+  );
+};
+
+export default Header;

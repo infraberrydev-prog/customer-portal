@@ -1,0 +1,55 @@
+.otp-screen {
+  width: 100%;
+  height: calc(100% - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  .otp-screen-ctnr {
+    padding: 32px;
+    width: 100%;
+    max-width: 680px;
+  }
+  &.mobile, &.tablet {
+    .otp-screen-ctnr {
+      padding: 16px;
+    }
+  }
+}
+
+.otp-screen-title-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  .otp-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    color: #1f2328;
+  }
+  .subtext-email {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 16px;
+    .subtext {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+    .email {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+  }
+}
+.otp-back-btn {
+  --border-style: solid;
+  --border-color: #d6d7d8;
+  --border-width: 1px;
+  color: #383f49;
+}
