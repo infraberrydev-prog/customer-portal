@@ -12,6 +12,11 @@
   &.mobile, &.tablet {
     .otp-screen-ctnr {
       padding: 16px;
+      .subtext-email {
+        .subtext, .email {
+          font-size: 14px;
+        }
+      }
     }
   }
 }
@@ -24,9 +29,10 @@
   text-align: center;
   .otp-title {
     font-size: 24px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 32px;
     color: #1f2328;
+    margin-top: 10px;
   }
   .subtext-email {
     display: flex;

@@ -15,12 +15,42 @@
   --swiper-pagination-bullet-vertical-gap: 6px;
   --swiper-pagination-bottom: 4%;
 
-  --ion-color-primary: #0158bc;
-  --ion-color-primary-rgb: 1, 88, 188;
-  --ion-color-primary-contrast: #ffffff;
-  --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #014da5;
-  --ion-color-primary-tint: #1a69c3;
+  --toastify-color-light: #fff;
+  --toastify-color-dark: #121212;
+  --toastify-color-info: #52A1FF !important;
+  --toastify-color-success: #005826 !important;
+  --toastify-color-warning: #ffc409 !important;
+  --toastify-color-error: #B70000 !important;
+  --toastify-color-transparent: rgba(255, 255, 255, 0.7);
+
+  --toastify-icon-color-info: var(--toastify-color-info);
+  --toastify-icon-color-success: var(--toastify-color-success);
+  --toastify-icon-color-warning: var(--toastify-color-warning);
+  --toastify-icon-color-error: var(--toastify-color-error);
+
+  --toastify-toast-width: 320px;
+  --toastify-toast-background: #fff;
+  --toastify-toast-min-height: 64px;
+  --toastify-toast-max-height: 800px;
+  --toastify-font-family: sans-serif;
+  --toastify-z-index: 9999;
+
+  --toastify-text-color-light: #757575;
+  --toastify-text-color-dark: #fff;
+
+  //Used only for colored theme
+  --toastify-text-color-info: #fff;
+  --toastify-text-color-success: #fff;
+  --toastify-text-color-warning: #fff;
+  --toastify-text-color-error: #fff;
+
+
+	--ion-color-primary: #52A1FF;
+	--ion-color-primary-rgb: 82,161,255;
+	--ion-color-primary-contrast: #ffffff;
+	--ion-color-primary-contrast-rgb: 0,0,0;
+	--ion-color-primary-shade: #488ee0;
+	--ion-color-primary-tint: #63aaff;
 
   --ion-color-secondary: #214e83;
   --ion-color-secondary-rgb: 112, 93, 151;
@@ -29,12 +59,12 @@
   --ion-color-secondary-shade: #635285;
   --ion-color-secondary-tint: #7e6da1;
 
-	--ion-color-tertiary: #52A1FF;
-	--ion-color-tertiary-rgb: 82,161,255;
-	--ion-color-tertiary-contrast: #ffffff;
-	--ion-color-tertiary-contrast-rgb: 0,0,0;
-	--ion-color-tertiary-shade: #488ee0;
-	--ion-color-tertiary-tint: #63aaff;
+  --ion-color-tertiary: #0158bc;
+  --ion-color-tertiary-rgb: 1, 88, 188;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #014da5;
+  --ion-color-tertiary-tint: #1a69c3;
 
   --ion-color-success: #24ce91;
   --ion-color-success-rgb: 36, 206, 145;
@@ -42,6 +72,13 @@
   --ion-color-success-contrast-rgb: 0, 0, 0;
   --ion-color-success-shade: #20b580;
   --ion-color-success-tint: #3ad39c;
+
+  --ion-color-hr: #24ce91;
+  --ion-color-hr-rgb: 36, 206, 145;
+  --ion-color-hr-contrast: #000000;
+  --ion-color-hr-contrast-rgb: 0, 0, 0;
+  --ion-color-hr-shade: #20b580;
+  --ion-color-hr-tint: #3ad39c;
 
   --ion-color-warning: #ffc409;
   --ion-color-warning-rgb: 255, 196, 9;

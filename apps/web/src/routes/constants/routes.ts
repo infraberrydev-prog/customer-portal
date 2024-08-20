@@ -20,6 +20,8 @@ const ROUTES_URL = {
   },
   healthGoals: {
     index: "/health-goals",
+    addHealthGoal: "/health-goals/add",
+    viewHealthGoal: "/health-goals/view/id", // id is static for now
   },
   products: {
     index: "/products",
@@ -27,11 +29,23 @@ const ROUTES_URL = {
   profile: {
     index: "/profile",
   },
+  healthConfig: {
+    index: "/health-configuration",
+  },
+  accounts: {
+    index: "/accounts",
+  },
+  companyProfile: {
+    index: "/company-profile",
+  },
   authentication: {
     index: "/authentication",
   },
   notAllowed: "/403",
   logIn: "/login",
+  forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password/:token",
+  setPassword: "/set-password/:token",
   logInOtp: "/login/otp",
   notFound: "/404",
 };

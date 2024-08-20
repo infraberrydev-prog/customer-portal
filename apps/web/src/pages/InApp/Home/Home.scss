@@ -1,0 +1,13 @@
+.home-contents {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  .home-welcome-text {
+    .project-name {
+      margin-left: 4px;
+      color: #0158bc;
+      margin-right: 8px;
+    }
+  }
+}

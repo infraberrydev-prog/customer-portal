@@ -19,16 +19,16 @@
     min-height: 46px;
     width: 46px;
     --background: #ffffff;
-    --border-color: #d0d5dd;
+    --border-color: #C3C5C7;
     --border-radius: 10px;
     --border-style: solid;
     --border-width: 1px;
     text-align: center;
     font-size: 16px;
-    color: var(--ion-color-primary);
-    --color: var(--ion-color-primary);
+    color: var(--ion-color-medium);
+    --color: var(--ion-color-medium);
     &.hasValue {
-      --border-color: var(--ion-color-primary);
+      --border-color: #C3C5C7;
     }
     &.error {
       --border-color: var(--ion-color-danger);
@@ -41,7 +41,8 @@
   opacity: 0;
 }
 .otp-resend-btn {
-  margin-top: 8px;
+  margin-top: 20px;
+  margin-bottom: 10px;
   background-color: transparent;
   font-size: 14px;
   font-weight: 400;

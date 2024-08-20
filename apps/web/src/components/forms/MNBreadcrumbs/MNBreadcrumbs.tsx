@@ -19,7 +19,7 @@ const MNBreadcrumbs = () => {
               fill="outline"
               key={index}
               onClick={() => {
-                goTo(item.url, -1);
+                goTo(item.url);
               }}
             >
               <span className={`${index === 0 ? "item-main" : "sub-item"}`}>

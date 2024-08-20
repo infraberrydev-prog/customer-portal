@@ -1,9 +1,12 @@
-import UnauthenticatedContainer from "./UnauthenticatedContainer/UnauthenticatedContainer";
+import UnauthenticatedContainer from "./UnauthenticatedContainer";
 import ROUTES_URL from "./constants/routes";
 
-import { Navigate, Outlet } from "react-router-dom";
-import MNBackButton from "../components/MNBackButton/MNBackButton";
-import LogIn from "../pages/LogIn/LogIn";
+import { Navigate } from "react-router-dom";
+import LogIn from "../pages/Landing/LogIn/LogIn";
+import ForgotPassword from "pages/Landing/ForgotPassword/ForgotPassword";
+import ResetPassword from "pages/Landing/ResetPassword/ResetPassword";
+import SiteStates from "../pages/SiteStates";
+import NotFound from "../pages/SiteStates/NotFound/NotFound";
 
 const PublicRoutes = () => {
   return [
@@ -14,23 +17,30 @@ const PublicRoutes = () => {
           element: <LogIn />,
           path: ROUTES_URL.logIn,
         },
-      ],
-    },
-    {
-      element: <Outlet />, // todo: create global page wrapper
-      children: [
         {
-          path: ROUTES_URL.notFound,
-          element: (
-            <div className="page-404">
-              <MNBackButton label="Back" />
-              <div className="mn-font-xl primary">404: Page Not Found</div>
-            </div>
-          ),
+          element: <ForgotPassword />,
+          path: ROUTES_URL.forgotPassword,
+        },
+        {
+          element: <ResetPassword type="reset" />,
+          path: ROUTES_URL.resetPassword,
+        },
+        {
+          element: <ResetPassword type="setup" />,
+          path: ROUTES_URL.setPassword,
         },
       ],
     },
     { path: "/", element: <Navigate to={ROUTES_URL.logIn} replace /> },
+    {
+      element: <SiteStates />, // todo: create global page wrapper
+      children: [
+        {
+          path: ROUTES_URL.notFound,
+          element: <NotFound />,
+        },
+      ],
+    },
     { path: "*", element: <Navigate to="/404" replace /> },
   ];
 };

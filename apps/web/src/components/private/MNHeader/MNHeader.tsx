@@ -1,13 +1,23 @@
-import { MutableRefObject } from "react";
+import { MutableRefObject, useMemo } from "react";
 import "./MNHeader.scss";
 import MNSytemTray from "../../MNSytemTray/MNSytemTray";
-import { IonIcon } from "@ionic/react";
-import { logOutOutline, personOutline } from "ionicons/icons";
+import { IonIcon, IonMenuToggle } from "@ionic/react";
+import {
+  businessOutline,
+  logOutOutline,
+  menu,
+  personOutline,
+  sync,
+} from "ionicons/icons";
 import ROUTES_URL from "../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation";
 import { useMNDialogStore } from "../../MNDialog/store";
 import LogOutDialog from "./LogOutDialog/LogOutDialog";
 import MNWallet from "../../MNWallet/MNWallet";
+import { PAGE_VIEW_CONFIG } from "../../../types/Global/constants";
+import { compact } from "lodash";
+import { useAuthStore } from "../../../stores/global/auth";
+import { useBreakpoint } from "../../../utils/global";
 
 const MNHeader = ({
   pageRef,
@@ -15,32 +25,80 @@ const MNHeader = ({
   pageRef: MutableRefObject<HTMLDivElement | null>;
 }) => {
   const { goTo } = useNavigateAnimation();
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
   const { showDialog } = useMNDialogStore();
-  return (
-    <nav className="mn-private-nav">
-      <div className="mn-private-contents">
-        <MNWallet />
-        <MNSytemTray
-          pageRef={pageRef}
-          dropdownItems={[
+  const { pageView, setPageView } = useAuthStore();
+  const isHrRole = true; // todo: API Integration for HR/Employee Roles
+  const headerDropdownItems = useMemo(() => {
+    return compact(
+      pageView === "employee"
+        ? [
+            isHrRole && {
+              icon: <IonIcon src={sync} />,
+              text: "Switch to Company View",
+              handleOnClick: () => {
+                setPageView(PAGE_VIEW_CONFIG.hr);
+              },
+            },
             {
               icon: <IonIcon src={personOutline} />,
               text: "Profile",
               handleOnClick: () => {
-                goTo(ROUTES_URL.profile.index, -1);
+                goTo(ROUTES_URL.profile.index, location.pathname);
+              },
+            },
+          ]
+        : [
+            {
+              icon: <IonIcon src={sync} />,
+              text: "Switch to Employee View",
+              handleOnClick: () => {
+                setPageView(PAGE_VIEW_CONFIG.employee);
               },
             },
             {
-              icon: <IonIcon src={logOutOutline} />,
-              text: "Log Out",
+              icon: <IonIcon src={businessOutline} />,
+              text: "Company Profile",
               handleOnClick: () => {
-                showDialog({ dialogComponent: <LogOutDialog /> });
+                goTo(ROUTES_URL.companyProfile.index, location.pathname);
               },
             },
-          ]}
-        />
-      </div>
+          ]
+    );
+  }, [pageView, isHrRole]);
 
+  return (
+    <nav className={`mn-private-nav ${pageView} ${breakpoint}`}>
+      <div className="mn-private-contents">
+        {isMobile && (
+          <IonMenuToggle>
+            <button className="mn-menu-btn">
+              <IonIcon
+                className="mn-menu-icon"
+                src={menu}
+                color={pageView === "employee" ? "medium" : "light"}
+              />
+            </button>
+          </IonMenuToggle>
+        )}
+        <div className="mn-wallet-tray">
+          <MNWallet />
+          <MNSytemTray
+            pageRef={pageRef}
+            dropdownItems={[
+              ...headerDropdownItems,
+              {
+                icon: <IonIcon src={logOutOutline} />,
+                text: "Log Out",
+                handleOnClick: () => {
+                  showDialog({ dialogComponent: <LogOutDialog /> });
+                },
+              },
+            ]}
+          />
+        </div>
+      </div>
     </nav>
   );
 };

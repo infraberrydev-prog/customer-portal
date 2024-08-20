@@ -1,0 +1,38 @@
+.health-profile-container {
+  margin: 25px 0 30px;
+  &.tablet,
+  &.mobile {
+    .health-profile-content{
+      flex-direction: column;
+      gap: 15px;
+      padding: 15px;
+    }
+  }
+}
+.health-profile-content {
+  border: 1px solid #705d97;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  .hp-item {
+    .hp-item-label {
+      color: #52a1ff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+    }
+    .hp-item-value {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 40px;
+    }
+  }
+}
+.hp-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #60656d;
+}

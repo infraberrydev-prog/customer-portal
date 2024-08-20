@@ -1,26 +1,24 @@
 import { useRouteAnimationStore } from "../../stores/navigation/animation";
-import { Location, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 export const useNavigateAnimation = () => {
   const { setPrevUrl } = useRouteAnimationStore();
   const navigate = useNavigate();
 
-  const goTo = (url: string | number, location: Location | number) => {
-    const routerLocation = location as Location;
-    const routeURL = url as string;
-
-    if (routerLocation && routerLocation.pathname) {
-      setPrevUrl(routerLocation.pathname);
+  const goTo = (url: string | number, backUrl?: string | number) => {
+    console.log(`goTo hook - url: ${url} | backUrl: ${backUrl}`);
+    if (typeof backUrl === "number" || typeof backUrl === "string") {
+      setPrevUrl(backUrl);
     } else {
-      setPrevUrl(location as number);
+      setPrevUrl(typeof url === "number" ? url : location.pathname);
     }
-
-    if (routeURL) {
-      navigate(routeURL);
+    if (typeof url === "string") {
+      navigate(url);
     } else {
       navigate(-1);
     }
   };
+
   return {
     goTo,
   };

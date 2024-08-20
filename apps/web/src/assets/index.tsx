@@ -3,7 +3,7 @@ import FacilitiesIcon from "./facilities.svg?react";
 import ProgramsIcon from "./programs.svg?react";
 import HomeIcon from "./home.svg?react";
 import EditIcon from "./edit.svg?react";
-import successGreenIconIcon from "./success-green.svg?react";
+import SuccessGreenIcon from "./success-green.svg?react";
 import NoResultsIcon from "./no-results.svg?react";
 import InfoDialogIcon from "./info-icon.svg?react";
 import SuccessDialogIcon from "./success-dialog.svg?react";
@@ -13,10 +13,16 @@ import IgIcon from "./socials/ig.svg?react";
 import XIcon from "./socials/x.svg?react";
 import TiktokIcon from "./socials/tiktok.svg?react";
 import LinkedInIcon from "./socials/linkedin.svg?react";
+import LockIcon from "./lock-icon.svg?react";
+import LinkIcon from "./link-icon.svg?react";
+import SuccessGreenCircleCheck from "./success-green-circle-check.svg?react";
+import HealthGoalNoDataIcon from "./health-goal-no-data.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
 import WalletIcon from "./wallet.svg?react";
+import AccountsIcon from "./accounts.svg?react";
+import HealthConfigIcon from "./health-config.svg?react";
 
 export {
   SiteLogo,
@@ -25,7 +31,7 @@ export {
   ProgramsIcon,
   HomeIcon,
   EditIcon,
-  successGreenIconIcon,
+  SuccessGreenIcon,
   NoResultsIcon,
   InfoDialogIcon,
   SuccessDialogIcon,
@@ -33,8 +39,14 @@ export {
   ProductsIcon,
   WalletIcon,
   FbIcon,
-IgIcon,
-XIcon,
-TiktokIcon,
-LinkedInIcon,
+  IgIcon,
+  XIcon,
+  TiktokIcon,
+  LinkedInIcon,
+  AccountsIcon,
+  HealthConfigIcon,
+  LockIcon,
+  LinkIcon,
+  SuccessGreenCircleCheck,
+  HealthGoalNoDataIcon,
 };

@@ -7,11 +7,14 @@ import { closeOutline } from "ionicons/icons";
 
 export const MNDialog = () => {
   const modal = useRef<HTMLIonModalElement>(null);
-  const [isOpen, content, hideDialog] = useMNDialogStore((store) => [
-    store.isOpen,
-    store.content,
-    store.hideDialog,
-  ]);
+  const [isOpen, content, hideCloseBtn, hideDialog] = useMNDialogStore(
+    (store) => [
+      store.isOpen,
+      store.content,
+      store.hideCloseBtn,
+      store.hideDialog,
+    ]
+  );
   const dismiss = () => {
     hideDialog();
   };
@@ -19,18 +22,20 @@ export const MNDialog = () => {
   return (
     <IonModal
       id="mn-dialog"
-      className={"mn-dialog"}
+      className={`mn-dialog`}
       backdropDismiss={true}
       ref={modal}
       isOpen={isOpen}
       onDidDismiss={dismiss}
     >
       <div className={"mn-dialog-ctnr"}>
-        <IonIcon
-          className="mn-dialog-close-icon"
-          src={closeOutline}
-          onClick={dismiss}
-        ></IonIcon>
+        {!hideCloseBtn && (
+          <IonIcon
+            className="mn-dialog-close-icon"
+            src={closeOutline}
+            onClick={dismiss}
+          ></IonIcon>
+        )}
         {content ? content : <></>}
       </div>
     </IonModal>

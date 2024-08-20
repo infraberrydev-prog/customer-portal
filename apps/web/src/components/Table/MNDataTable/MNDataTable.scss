@@ -1,0 +1,53 @@
+.mn-table-container {
+  height: 100%;
+  max-height: 392px;
+  overflow: auto;
+  width: 100%;
+}
+.mn-custom-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  .mn-header-cell {
+    cursor: pointer;
+    background-color: #f5f5f5;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    color: #666668;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .mn-header-label {
+    .mn-sort-icon {
+      margin-top: 2px;
+      position: absolute;
+    }
+  }
+  .mn-table-cell {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: left;
+    color: #666668;
+    text-align: center;
+    height: 68px;
+
+    .mn-link-style {
+      color: #52A1FF;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  }
+  .mn-table-row {
+    &:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    &:nth-child(odd) {
+      background-color: #ffffff;
+    }
+  }
+}

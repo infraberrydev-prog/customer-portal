@@ -1,5 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { BreadcrumbsItem } from "../../types/Global";
+import { BreadcrumbsItem } from "../../types/Global/Global";
 
 export interface State {
   breadcrumbsItems: BreadcrumbsItem[] | null;

@@ -31,6 +31,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   isFormComponent?: boolean;
   isNewLetter?: boolean; // temp - dedicated for news letter input
   successMsg?: string;
+  showOptionalMarker?: boolean;
 
   customOnChange?: (value: string | null | undefined) => void;
 }
@@ -63,6 +64,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     isFormComponent,
     isNewLetter,
     successMsg,
+    showOptionalMarker,
     ...remainingProps
   } = props;
 
@@ -92,6 +94,8 @@ export const MNFormInput = (props: MNFormInputProps) => {
                 rules.required !== undefined &&
                 showRequiredMarker ? (
                   <span className="required">*</span>
+                ) : showOptionalMarker ? (
+                  <span className="optional">(optional)</span>
                 ) : (
                   <></>
                 )}

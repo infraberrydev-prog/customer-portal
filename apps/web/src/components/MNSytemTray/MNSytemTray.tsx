@@ -6,10 +6,14 @@ import {
   MouseEvent,
   MutableRefObject,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
 import { chevronDown } from "ionicons/icons";
+import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
+import { useAuthStore } from "../../stores/global/auth";
+import { useBreakpoint } from "../../utils/global";
 
 interface iMNSytemTray {
   dropdownItems: {
@@ -21,14 +25,18 @@ interface iMNSytemTray {
 }
 
 const getInitials = (name: string) => {
-  const nameArray = name.split(' ');
+  const nameArray = name.split(" ");
   if (nameArray.length === 1) return nameArray[0][0].toUpperCase();
   return `${nameArray[0][0].toUpperCase()}${nameArray[1][0].toUpperCase()}`;
 };
 
-
 const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
-  const userRole = "Employee"; // todo: API integration pass the user role here via store
+  const { pageView } = useAuthStore();
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
+  const userRole = useMemo(() => {
+    return pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+  }, [pageView]); // todo: API integration pass the user role here via store
   const userName = "John Doe"; // todo: API integration pass the email here via store
 
   const location = useLocation();
@@ -85,7 +93,10 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   }, [pageRef]);
 
   return (
-    <div className="mn-header-dropdown" ref={dropdownRef}>
+    <div
+      className={`mn-header-dropdown ${pageView} ${breakpoint}`}
+      ref={dropdownRef}
+    >
       <IonButton
         mode="ios"
         fill="clear"
@@ -93,19 +104,27 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
         onClick={toggleDropdown}
       >
         <div className="mn-tray-btn-ctnr">
-          <div className="mn-header-avatar" >
-            <IonLabel className="mn-avatar-name">{getInitials(userName)}</IonLabel>
-          </div>
-          <div className="role-name-ctnr">
-            <IonLabel
-              className={"mn-header-name ion-no-padding ion-no-margin"}
-            >
-              {userName}
+          <div className="mn-header-avatar">
+            <IonLabel className="mn-avatar-name">
+              {getInitials(userName)}
             </IonLabel>
-            <div className={`mn-header-user-role ${userRole}`}>{userRole}</div>
-
           </div>
-          <IonIcon src={chevronDown} color="medium" />
+          {!isMobile && (
+            <div className="role-name-ctnr">
+              <IonLabel
+                className={"mn-header-name ion-no-padding ion-no-margin"}
+              >
+                {userName}
+              </IonLabel>
+              <div className={`mn-header-user-role ${userRole}`}>
+                {userRole}
+              </div>
+            </div>
+          )}
+          <IonIcon
+            src={chevronDown}
+            color={pageView === PAGE_VIEW_CONFIG.employee ? "medium" : "light"}
+          />
         </div>
       </IonButton>
       {isOpen && (
@@ -115,7 +134,10 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
               <div
                 className="mn-header-dropdown-item"
                 key={index}
-                onClick={dropdownItem.handleOnClick}
+                onClick={() => {
+                  dropdownItem.handleOnClick();
+                  setIsOpen(false);
+                }}
               >
                 {dropdownItem.icon}
                 {dropdownItem.text}

@@ -8,11 +8,38 @@
   height: 100%;
   background-color: white;
   max-height: 80px;
+  transition: background-color 300ms ease-in-out;
+  &.hr {
+    background-color: #705d97;
+  }
   .mn-private-contents {
     display: flex;
     align-items: center;
     width: 100%;
     justify-content: flex-end;
     column-gap: 16px;
+    .mn-wallet-tray {
+      display: flex;
+      align-items: center;
+      column-gap: 16px;
+    }
+  }
+}
+
+.mn-private-nav {
+  &.mobile, &.tablet {
+    padding: 16px;
+    .mn-private-contents {
+      justify-content: space-between;
+    }
+    .mn-menu-btn {
+      background-color: transparent;
+      width: 24px;
+        height: 24px;
+      .mn-menu-icon {
+        width: 24px;
+        height: 24px;
+      }
+    }
   }
 }

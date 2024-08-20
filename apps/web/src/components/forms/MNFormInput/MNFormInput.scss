@@ -13,7 +13,7 @@
   .success-text {
     font-size: 14px;
     font-weight: 600;
-    color: var(--ion-color-success)
+    color: var(--ion-color-success);
   }
 }
 .mn-input-label {
@@ -25,6 +25,10 @@
   .required {
     color: red;
     margin-left: 4px; // Adds a small space before the asterisk, adjust as needed
+  }
+  .optional {
+    color: #A3A7AB;
+    margin-left: 4px;
   }
   &.isSmallDevice {
     font-size: 12px;

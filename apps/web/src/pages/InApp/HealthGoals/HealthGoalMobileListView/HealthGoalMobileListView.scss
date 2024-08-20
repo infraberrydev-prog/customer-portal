@@ -1,0 +1,20 @@
+.hg-mobile-list-view {
+  width: 100%;
+  padding: 0px 0px 15px;
+  .hg-mobile-list-item {
+    padding: 10px 15px;
+
+    .link-type {
+      display: block;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+
+    &:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    &:nth-child(odd) {
+      background-color: #ffffff;
+    }
+  }
+}
