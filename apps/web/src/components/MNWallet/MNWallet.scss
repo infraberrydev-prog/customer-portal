@@ -5,6 +5,14 @@
   max-width: 175px;
   --background: #e6effa;
   border-radius: 8px;
+  &.hr {
+    --background: #E6EFEA;
+    .mn-wallet-icon { 
+      path {
+        stroke: var(--ion-color-hr);
+      }
+    }
+  }
 }
 
 .mn-wallet-icon {

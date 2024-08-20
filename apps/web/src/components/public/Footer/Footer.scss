@@ -27,6 +27,7 @@
         text-align: center;
         margin-top: 16px;
         .footer-link {
+          text-align: center;
           width: 170px;
           cursor: pointer;
           &:hover {
@@ -115,6 +116,7 @@
     row-gap: 16px;
     margin-top: 24px;
     .footer-link {
+      text-align: left;
       width: 170px;
       cursor: pointer;
       &:hover {
@@ -159,7 +161,7 @@
       border-radius: 12px;
       background-color: #24ce91;
     }
-  }  
+  }
 }
 
 .news-letter-icon {

@@ -1,0 +1,229 @@
+import { FC, memo, useEffect, useMemo, useState } from "react";
+import "./MNResetPasswordForm.scss";
+import { IonIcon } from "@ionic/react";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import {
+  MNFormInput,
+  MNFormInputProps,
+} from "../forms/MNFormInput/MNFormInput";
+import { checkmarkCircleOutline } from "ionicons/icons";
+import { MNButton } from "../MNButton/MNButton";
+import { isEmpty, every } from "lodash";
+import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
+import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
+import { useBreakpoint } from "../../utils/global";
+
+export type ResetPasswordFormTypes = "reset" | "setup" | "change";
+
+interface iResetPwdForm {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+interface iConditions {
+  condition: number;
+  valid: boolean;
+  label: string;
+  pattern: RegExp;
+}
+
+interface iMNResetPasswordForm {
+  type: ResetPasswordFormTypes;
+}
+
+const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
+  const { setRenderPage } = useResetPwdStore();
+  const isResetPassword = type === "reset";
+  const breakpoint = useBreakpoint();
+
+  const [conditions, setConditions] = useState<iConditions[]>([
+    {
+      condition: 1,
+      valid: false,
+      label: "At least 8 characters",
+      pattern: /^(?=.*\d).{8,}$/,
+    },
+    {
+      condition: 2,
+      valid: false,
+      label: "Both uppercase and lowercase characters",
+      pattern: /(?=.*[a-z])(?=.*[A-Z])/,
+    },
+    {
+      condition: 3,
+      valid: false,
+      label: "At least one number",
+      pattern: /(?=.*[0-9])/,
+    },
+    {
+      condition: 4,
+      valid: false,
+      label: "At least one symbol",
+      pattern: /(?=.*\W)/,
+    },
+  ]);
+  const useFormMethods = useForm<iResetPwdForm>({
+    mode: "onChange",
+    reValidateMode: "onChange",
+  });
+  const { handleSubmit, watch, trigger } = useFormMethods;
+
+  const currentPasswordField: MNFormInputProps = {
+    label: "Current Password",
+    name: "currentPassword",
+    type: "password",
+    placeholder: "********",
+    showPasswordHelper: true,
+    rules: {
+      required: "This is required.",
+    },
+  };
+
+  const newPasswordField: MNFormInputProps = {
+    label: "New Password",
+    name: "newPassword",
+    type: "password",
+    placeholder: "********",
+    showPasswordHelper: true,
+    onKeyUp: () => {
+      if (confirmPassword) trigger("confirmPassword");
+    },
+    rules: {
+      required: "This is required.",
+    },
+  };
+
+  const confirmPasswordField: MNFormInputProps = {
+    label: "Confirm Password",
+    name: "confirmPassword",
+    type: "password",
+    placeholder: "********",
+    showPasswordHelper: true,
+    rules: {
+      required: "This is required.",
+      validate: (val: string) => {
+        if (newPassword != val) {
+          return "Password does not match";
+        }
+      },
+    },
+  };
+
+  const newPassword = watch("newPassword");
+  const confirmPassword = watch("confirmPassword");
+
+  const hasEmptyFields = useMemo(() => {
+    const fieldsEmpty =
+      isEmpty(newPassword) ||
+      isEmpty(confirmPassword) ||
+      !every(conditions, (con) => con.valid) ||
+      newPassword != confirmPassword;
+    return fieldsEmpty;
+  }, [newPassword, confirmPassword, conditions]);
+
+  useEffect(() => {
+    setConditions(
+      conditions.map((item) => {
+        return { ...item, valid: item.pattern.test(newPassword) };
+      })
+    );
+  }, [newPassword]);
+
+  const onSubmit: SubmitHandler<iResetPwdForm> = (data) => {
+    console.log("mn-reset-pwd -- ", data);
+    setRenderPage(RENDER_PAGE.otpForm);
+  };
+
+  const emailAddress = "gastrojointcustomer@gmail.com"; // todo: API integration, update this once api is ready
+  return type !== "change" ? (
+    <div
+      className={`mn-reset-pwd-form-card ${breakpoint} mn-card secondary mn-border-color`}
+    >
+      <div className="form-title-desc dark">
+        <div className="form-title">
+          {isResetPassword ? "Set a new password" : "Welcome to PhilGood!"}
+        </div>
+        <div className="form-desc">
+          {isResetPassword ? (
+            <>
+              Enter a new password for <br />
+              <span className="form-email">{emailAddress}.</span>
+            </>
+          ) : (
+            <>Secure your PhilGood account with a new password.</>
+          )}
+        </div>
+      </div>
+      <div className="form-fields">
+        {!isResetPassword && (
+          <div className="mn-reset-pwd-form-title">Set New Password</div>
+        )}
+        <FormProvider {...useFormMethods}>
+          <MNFormInput {...newPasswordField} />
+          <MNFormInput {...confirmPasswordField} />
+          <div className="form-validation">
+            {conditions.map((con, index) => (
+              <div
+                className={`validation-item ${con.valid ? "valid" : "invalid"}`}
+                key={index}
+              >
+                <IonIcon
+                  icon={checkmarkCircleOutline}
+                  className="validation-item-icon"
+                  size="large"
+                />
+                <span>{con.label}</span>
+              </div>
+            ))}
+          </div>
+          <MNButton
+            className="mn-reset-password-submit"
+            disabled={hasEmptyFields}
+            onClick={handleSubmit(onSubmit)}
+          >
+            {isResetPassword ? "Set New Password" : "Update Password"}
+          </MNButton>
+        </FormProvider>
+      </div>
+    </div>
+  ) : (
+    <div
+      className={`mn-reset-pwd-form-card ${breakpoint} change-password mn-card secondary mn-border-color`}
+    >
+      <div className="form-fields">
+        <FormProvider {...useFormMethods}>
+          <MNFormInput {...currentPasswordField} />
+          <MNFormInput {...newPasswordField} />
+          <MNFormInput {...confirmPasswordField} />
+          <div className="form-validation">
+            {conditions.map((con, index) => (
+              <div
+                className={`validation-item ${
+                  con.valid ? "valid" : "invalid"
+                } ion-no-padding ion-no-margin`}
+                key={index}
+              >
+                <IonIcon
+                  icon={checkmarkCircleOutline}
+                  className="validation-item-icon"
+                  size="large"
+                />
+                <span>{con.label}</span>
+              </div>
+            ))}
+          </div>
+          <MNButton
+            className="mn-reset-password-submit change-password"
+            disabled={hasEmptyFields}
+            onClick={handleSubmit(onSubmit)}
+          >
+            Update Password
+          </MNButton>
+        </FormProvider>
+      </div>
+    </div>
+  );
+};
+
+export default memo(MNResetPasswordForm);

@@ -4,7 +4,6 @@ import RouterQuery from "./routes/RouterQuery";
 import relativeTime from "dayjs/plugin/relativeTime";
 import dayjs from "dayjs";
 
-
 /* Core CSS required for Ionic components to work properly */
 import "@ionic/react/css/core.css";
 
@@ -22,6 +21,7 @@ import "@ionic/react/css/flex-utils.css";
 import "@ionic/react/css/display.css";
 
 import "./App.scss";
+import MNToastMessage from "./components/MNToastMessage/MNToastMessage";
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -45,9 +45,11 @@ const App: React.FC = () => {
 
   return (
     <IonApp>
-      <IonRouterOutlet>
-        <RouterQuery />
-      </IonRouterOutlet>
+      <MNToastMessage>
+        <IonRouterOutlet>
+          <RouterQuery />
+        </IonRouterOutlet>
+      </MNToastMessage>
     </IonApp>
   );
 };

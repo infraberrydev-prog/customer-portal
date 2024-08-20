@@ -11,6 +11,22 @@ body {
 
 * {
   font-family: Nunito;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+// Hide scrollbar for Chrome, Safari and Opera
+ion-content::part(scroll)::-webkit-scrollbar {
+  display: none;
+}
+
+// Hide scrollbar for IE, Edge and Firefox
+ion-content::part(scroll) {
+  -ms-overflow-style: none; // IE and Edge
+  scrollbar-width: none; // Firefox
 }
 
 .mn-page-container {
@@ -63,11 +79,20 @@ body {
 
 .mn-flex {
   display: flex;
+  &.item-center {
+    align-items: center;
+  }
+  &.wrap {
+    flex-wrap: wrap;
+  }
   &.column {
     flex-direction: column;
   }
   &.gap-8 {
     gap: 8px;
+  }
+  &.gap-16 {
+    gap: 16px;
   }
 }
 
@@ -98,6 +123,16 @@ body {
   }
   &.mn-bg-color {
     background-color: $secondaryColor;
+  }
+}
+
+.danger {
+  color: $dangerColor;
+  &.mn-border-color {
+    border-color: $dangerColor;
+  }
+  &.mn-bg-color {
+    background-color: $dangerColor;
   }
 }
 
@@ -166,4 +201,18 @@ body {
   border-width: 1px;
   border-style: solid;
   background-color: #ffffff;
+}
+.Toastify__toast {
+  border-radius: 4px;
+}
+@media (max-width: $laptop) {
+  /* Adjust this value according to your design breakpoints */
+  .Toastify__toast-container {
+    width: auto;
+    padding: 0;
+    top: calc(var(--ion-safe-area-top) + 48px);
+    right: calc(env(safe-area-inset-right) + 16px);
+    left: unset;
+    margin: 0;
+  }
 }

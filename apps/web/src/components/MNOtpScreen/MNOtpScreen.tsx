@@ -26,9 +26,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
       <div className="otp-screen-ctnr mn-card secondary mn-border-color">
         <div className="otp-screen-title-text dark">
           <EmailIcon />
-          <IonLabel className="otp-title">
-            Let's verify your email address
-          </IonLabel>
+          <IonLabel className="otp-title">Account Verification</IonLabel>
           <div className="subtext-email">
             <IonLabel className="subtext">
               Verify your account by entering the code we sent to

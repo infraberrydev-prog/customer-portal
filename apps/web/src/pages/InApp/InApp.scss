@@ -1,0 +1,20 @@
+.in-app-page {
+  height: 100vh;
+  overflow: scroll;
+}
+.in-app-main-screen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%; // todo: this should have AUTO value remove this once content is available
+  min-height: calc(
+    100vh - 132px
+  ); // todo: remove this once content is available
+  padding: 24px;
+  &.mobile,
+  &.tablet {
+    min-height: calc(
+      100vh - 152px
+    ); // todo: remove this once content is available
+  }
+}

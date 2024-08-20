@@ -12,3 +12,12 @@
   --background-hover-opacity: 0;
   --background: #b70000;
 }
+
+
+
+.logout-dialog {
+  &.mobile, &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}

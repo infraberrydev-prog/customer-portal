@@ -1,0 +1,84 @@
+import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import "./ResetPassword.scss";
+import "swiper/css";
+import { FC, useEffect, useRef } from "react";
+
+import { useBreakpoint } from "utils/global";
+import VerifyCode from "./VerifyCode/VerifyCode";
+import VerifyFailed from "./VerifyFailed/VerifyFailed";
+import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
+import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
+import { useResetPwdStore } from "./useResetPwdStore";
+import { useMNDialogStore } from "components/MNDialog/store";
+import ConfirmDialog from "./ConfirmDialog/ConfirmDialog";
+import MNResetPasswordForm, {
+  ResetPasswordFormTypes,
+} from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
+
+interface iResetPassword {
+  type: ResetPasswordFormTypes;
+}
+
+const ResetPassword: FC<iResetPassword> = ({ type }) => {
+  const breakpoint = useBreakpoint();
+  const { showDialog } = useMNDialogStore();
+  const { renderPage, emailAddress, setEmailAddress } = useResetPwdStore();
+  const swiper = useRef<SwiperRef>(null);
+  useEffect(() => {
+    if (swiper && swiper.current && swiper.current.swiper) {
+      swiper.current.swiper.slideTo(renderPage);
+    }
+  }, [renderPage, swiper]);
+
+  useEffect(() => {
+    setEmailAddress("gastrojointcustomer@gmail.com");
+  }, []);
+
+  return (
+    <MNPageNavAnimation>
+      <div className={`reset-pwd-page-content ${breakpoint}`}>
+        <div className="mn-bg-pattern" />
+        <div className="reset-pwd-form-container">
+          <Swiper
+            className="swiperLogin"
+            ref={swiper}
+            autoHeight={true}
+            height={100}
+            noSwiping={true}
+            allowTouchMove={false}
+            slidesPerView={1}
+            initialSlide={renderPage}
+          >
+            <SwiperSlide>
+              <VerifyCode />
+            </SwiperSlide>
+
+            <SwiperSlide>
+              <div className="reset-card-container">
+                <MNResetPasswordForm type={type} />
+              </div>
+            </SwiperSlide>
+
+            <SwiperSlide>
+              <VerifyFailed />
+            </SwiperSlide>
+
+            <SwiperSlide>
+              <MNOtpScreen
+                emailAddress={emailAddress}
+                handleSubmitOTP={() => {
+                  showDialog({
+                    dialogComponent: <ConfirmDialog />,
+                    hideCloseBtn: true,
+                  });
+                }}
+              />
+            </SwiperSlide>
+          </Swiper>
+        </div>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+
+export default ResetPassword;

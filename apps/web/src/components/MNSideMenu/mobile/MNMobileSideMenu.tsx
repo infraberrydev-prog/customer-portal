@@ -1,0 +1,69 @@
+import React, { memo } from "react";
+
+import "./MNMobileSideMenu.scss";
+import { SiteLogo } from "../../../assets";
+import { IonButton, IonContent, IonLabel, IonMenu } from "@ionic/react";
+import { useLocation } from "react-router-dom";
+import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation";
+import { useMNSideMenuStore } from "../store";
+import { menuController } from "@ionic/core/components";
+import * as pjson from "../../../../package.json";
+
+export interface iSideMenuItem {
+  url: string;
+  text: string;
+  icon: React.ReactNode;
+}
+
+const MNMobileSideMenu = () => {
+  const { sideMenuItems } = useMNSideMenuStore();
+  const location = useLocation();
+  const { goTo } = useNavigateAnimation();
+
+  const handleCloseMenu = async () => {
+    await menuController.close("mnMobileMenu");
+  };
+
+  return (
+    <IonMenu
+      menuId="mnMobileMenu"
+      contentId="main-content"
+      className="mn-mobile-side-menu ion-no-padding ion-no-margin"
+    >
+      <IonContent className="mn-mobile-menu-content ion-no-padding ion-no-margin">
+        <div className="mn-mobile-sidemenu-ctnr">
+          <SiteLogo />
+          <div className="nav-items">
+            {sideMenuItems.map((navItem, index) => {
+              return (
+                <IonButton
+                  mode="ios"
+                  key={`nav_${index}`}
+                  className={`nav-item-btn ${
+                    location.pathname === navItem.url && "active"
+                  } ion-no-margin ion-no-padding`}
+                  onClick={() => {
+                    goTo(navItem.url, location.pathname);
+                    handleCloseMenu();
+                  }}
+                >
+                  <div className="btn-contents">
+                    <div className="nav-icon-ctnr"> {navItem.icon}</div>
+                    <IonLabel> {navItem.text}</IonLabel>
+                  </div>
+                </IonButton>
+              );
+            })}
+          </div>
+          <div className="mni-tag">
+            <div>Powered By MediLink</div>
+            <div className="side-footer-bullet" />
+            <div>{`Version ${pjson.version}`}</div>
+          </div>
+        </div>
+      </IonContent>
+    </IonMenu>
+  );
+};
+
+export default memo(MNMobileSideMenu);

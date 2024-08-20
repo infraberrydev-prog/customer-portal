@@ -7,7 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 export const queryClient = new QueryClient();
 
 const RouterQuery = () => {
-  const router = createBrowserRouter([PrivateRoutes(), ...PublicRoutes()]);
+  const router = createBrowserRouter([...PrivateRoutes(), ...PublicRoutes()]);
 
   return (
     <QueryClientProvider client={queryClient}>

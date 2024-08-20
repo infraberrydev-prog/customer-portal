@@ -1,0 +1,20 @@
+.mn-mobile-layout {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background-color: #f2f4f8;
+}
+
+.mn-mobile-contents {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  .mn-inner-content {
+    height: 100%;
+    width: 100%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+  }
+}

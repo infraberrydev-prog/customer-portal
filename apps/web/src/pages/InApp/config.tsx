@@ -1,0 +1,67 @@
+import {
+  AccountsIcon,
+  HealthConfigIcon,
+  HeartIcon,
+  HomeIcon,
+  ProductsIcon,
+  WalletIcon,
+} from "../../assets";
+import ROUTES_URL from "../../routes/constants/routes";
+
+
+// TODO: change or transfer this in permission config
+export const EMPLOYEE_ALLOWED_URLS = [
+  ROUTES_URL.home.index,
+  ROUTES_URL.healthCredits.index,
+  ROUTES_URL.healthGoals.index,
+  ROUTES_URL.healthGoals.addHealthGoal,
+  ROUTES_URL.healthGoals.viewHealthGoal, // static for now
+  ROUTES_URL.products.index,
+  ROUTES_URL.profile.index,
+];
+export const HR_ALLOWED_URLS = [
+  ROUTES_URL.home.index,
+  ROUTES_URL.accounts.index,
+  ROUTES_URL.healthCredits.index,
+  ROUTES_URL.healthConfig.index,
+  ROUTES_URL.companyProfile.index,
+];
+
+
+export const EMPLOYEE_NAV_ITEMS = [
+  {
+    url: ROUTES_URL.home.index,
+    text: "Home",
+    icon: <HomeIcon />,
+  },
+  {
+    url: ROUTES_URL.healthCredits.index,
+    text: "Health Credits",
+    icon: <WalletIcon />,
+  },
+  {
+    url: ROUTES_URL.healthGoals.index,
+    text: "Health Goals",
+    icon: <HeartIcon />,
+  },
+  { url: ROUTES_URL.products.index, text: "Products", icon: <ProductsIcon /> },
+];
+
+export const HR_NAV_ITEMS = [
+  {
+    url: ROUTES_URL.home.index,
+    text: "Home",
+    icon: <HomeIcon />,
+  },
+  { url: ROUTES_URL.accounts.index, text: "Accounts", icon: <AccountsIcon /> },
+  {
+    url: ROUTES_URL.healthCredits.index,
+    text: "Health Credits",
+    icon: <WalletIcon />,
+  },
+  {
+    url: ROUTES_URL.healthConfig.index,
+    text: "Health Configuration",
+    icon: <HealthConfigIcon />,
+  },
+];

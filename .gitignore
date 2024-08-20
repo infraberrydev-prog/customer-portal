@@ -13,6 +13,7 @@ dist
 dist-ssr
 *.local
 apps/web/package-lock.json
+apps/web/Dockerfile
 
 # Editor directories and files
 .vscode/*

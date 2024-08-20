@@ -1,0 +1,22 @@
+.verify-code-contents {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.verify-code-card {
+  width: 100%;
+  max-width: 680px;
+  height: 100%;
+  padding: 32px;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4px;
+  .verify-code-content-loader {
+
+    color: #60656D;
+    display: flex;
+    flex-direction: column;
+  }
+}
