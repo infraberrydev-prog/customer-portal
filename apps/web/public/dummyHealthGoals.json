@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "type": "Physical fitness",
+    "description": "Improve muscle mass by weight traning for 1 month"
+  },
+  {
+    "id": 2,
+    "type": "Nutrition",
+    "description": "Reduce caffeine intake for 3 weeks"
+  },
+  {
+    "id": 3,
+    "type": "Lifestyle",
+    "description": "Lose 15 lbs in 3 weeks"
+  }
+]

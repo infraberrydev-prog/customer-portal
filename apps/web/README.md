@@ -63,13 +63,15 @@ git@gitlab.medilink.com.ph:philgood/web/customer-portal.git
   npm install
 ```
 
-## Configuration
+## Configuration (running locally)
 
 Copy the .env.example file to a new file named .env:
 
 ```bash
-  cp .env.example .env
+  cp .env.example apps/web/.env
 ```
+
+Note: make sure to have .env inside the /apps/web
 
 Update the configuration in the .env file as needed. and ask for your project lead for it.
 

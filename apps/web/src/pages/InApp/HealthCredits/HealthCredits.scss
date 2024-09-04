@@ -1,9 +1,8 @@
-.health-credits-page {
+.health-credits-contents {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   width: 100%;
   height: 100%;
-  padding: 32px;
   min-height: 590px;
 }
 

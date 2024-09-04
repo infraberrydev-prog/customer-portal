@@ -45,11 +45,10 @@ const App: React.FC = () => {
 
   return (
     <IonApp>
-      <MNToastMessage>
-        <IonRouterOutlet>
-          <RouterQuery />
-        </IonRouterOutlet>
-      </MNToastMessage>
+      <IonRouterOutlet>
+        <RouterQuery />
+      </IonRouterOutlet>
+      <MNToastMessage />
     </IonApp>
   );
 };

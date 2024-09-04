@@ -8,14 +8,7 @@ import {
 import { WalletIcon } from "../../assets";
 import { eyeOffOutline, eyeOutline } from "ionicons/icons";
 import { useAuthStore } from "../../stores/global/auth";
-
-const formatCurrency = (value: string): string => {
-  const numericValue = value.replace(/[^0-9]/g, ""); // remove non-numeric characters
-  return new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency: "PHP",
-  }).format(parseInt(numericValue, 10) || 0);
-};
+import { formatCurrency } from "utils/lib/common";
 
 const MNWallet: FC = () => {
   const { pageView } = useAuthStore();

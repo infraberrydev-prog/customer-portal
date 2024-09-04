@@ -34,3 +34,13 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
 
   return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
 };
+
+export const formatCurrency = (value: string, hidden?: boolean): string => {
+  const numericValue = value.replace(/[^0-9]/g, ""); // remove non-numeric characters
+  const formatted = new Intl.NumberFormat("en-PH", {
+    style: "currency",
+    currency: "PHP",
+  }).format(parseInt(numericValue, 10) || 0);
+
+  return hidden ? formatted.replace(/[\d,.]/g, '*') : formatted;
+};

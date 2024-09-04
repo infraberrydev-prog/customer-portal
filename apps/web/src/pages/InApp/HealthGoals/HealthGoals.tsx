@@ -60,31 +60,31 @@ const HealthGoals = () => {
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
-        <MNBreadcrumbs />
-        <HealthProfile />
         <div className={`health-goals-page ${breakpoint}`}>
-          <div
-            className={`health-goal-header ${
-              data.length ? "has-data" : "no-data"
-            }`}
-          >
-            <div className="hp-title">
-              {data.length != 0 &&
-                "View and edit your latest Health Goals below."}
+          <MNBreadcrumbs />
+          <HealthProfile />
+          <div className="hg-table-ctnr mn-card secondary mn-bd-color">
+            <div
+              className={`health-goal-header ${
+                data.length ? "has-data" : "no-data"
+              }`}
+            >
+              <div className="hp-title">
+                {data.length != 0 &&
+                  "View and edit your latest Health Goals below."}
+              </div>
+              <div className="hg-actions">
+                <MNButton
+                  onClick={() => goTo(ROUTES_URL.healthGoals.addHealthGoal)}
+                  children={
+                    <>
+                      <IonIcon src={addOutline} />
+                      Add Health Goal
+                    </>
+                  }
+                />
+              </div>
             </div>
-            <div className="hg-actions">
-              <MNButton
-                onClick={() => goTo(ROUTES_URL.healthGoals.addHealthGoal)}
-                children={
-                  <>
-                    <IonIcon src={addOutline} />
-                    Add Health Goal
-                  </>
-                }
-              />
-            </div>
-          </div>
-          <div className="hg-table-ctnr">
             {data.length ? (
               <HealthGoalListView />
             ) : (

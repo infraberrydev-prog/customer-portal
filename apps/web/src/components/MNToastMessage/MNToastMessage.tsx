@@ -31,15 +31,8 @@ export const showToast = (type: ToastType, { title, message }: ToastParams) => {
   );
 };
 
-const MNToastMessage: React.FC<{
-  children: React.ReactNode;
-}> = ({ children }) => {
-  return (
-    <>
-      {children}
-      <ToastContainer />
-    </>
-  );
+const MNToastMessage: React.FC = () => {
+  return <ToastContainer />;
 };
 
 export default MNToastMessage;

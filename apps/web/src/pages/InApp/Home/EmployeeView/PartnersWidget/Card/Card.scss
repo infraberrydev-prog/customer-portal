@@ -1,0 +1,30 @@
+.partner-card {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  .card-img {
+    padding: 24px;
+    height: 174px;
+    object-fit: contain;
+    object-position: center;
+  }
+  .card-contents {
+    padding: 24px;
+    border-top: 1px solid var(--ion-color-secondary);
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    .card-name {
+      color: var(--ion-color-primary);
+    }
+    .card-category {
+      text-transform: uppercase;
+    }
+    .avail-btn {
+      color: var(--ion-color-success);
+      --border-color: var(--ion-color-success);
+    }
+  }
+}

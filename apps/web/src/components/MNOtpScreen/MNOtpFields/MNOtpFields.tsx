@@ -8,7 +8,7 @@ import { formatTime } from "../../../utils/lib/common";
 import { MNButton } from "../../MNButton/MNButton";
 import { useWindowSize } from "react-use";
 
-const OTP_COOLDOWN = 30;
+const OTP_COOLDOWN = 300;
 interface iMNOtpFields {
   handleVerify: () => void;
 }
@@ -27,6 +27,9 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
   const isVerifyPending = false; // todo: change this from API
 
   useEffect(() => {
+    // set cooldown into true | added 3sec delay for the swipe transition
+    setTimeout(() => setIsCooldown(true), 3000);
+
     return () => {
       setOtpCode("");
     };

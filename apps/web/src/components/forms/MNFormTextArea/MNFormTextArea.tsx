@@ -15,7 +15,8 @@ type OverriddentIonTextareaProps = Omit<
 >;
 
 // see https://ionicframework.com/docs/api/input for the IonTextarea props
-export interface MNFormTextAreaProps extends Partial<OverriddentIonTextareaProps> {
+export interface MNFormTextAreaProps
+  extends Partial<OverriddentIonTextareaProps> {
   name: string;
   noMargin?: boolean;
   className?: string;
@@ -108,6 +109,9 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
               // labelPlacement="stacked"
               errorText={
                 hasErrors ? (errors[name]!.message as string) : "Input invalid"
+              }
+              counterFormatter={(inputLength, maxLength) =>
+                `${inputLength} / ${maxLength} Characters`
               }
             >
               {isNewLetter && (

@@ -3,6 +3,9 @@
   max-height: 392px;
   overflow: auto;
   width: 100%;
+  ion-content {
+    min-height: 392px;
+  }
 }
 .mn-custom-table {
   width: 100%;
