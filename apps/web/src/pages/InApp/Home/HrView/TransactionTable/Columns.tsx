@@ -60,7 +60,7 @@ export const TransactionsColumns: CustomColumnDef<Transactions>[] = [
   },
   {
     accessorKey: "amount",
-    header: "Amount",
+    header: "Total Amount",
     enableSorting: true,
     cell: ({ row }: CustomRow<Transactions>) => (
       <div>
@@ -117,7 +117,7 @@ export const TransactionsMobileColumns: MobileCustomColumnDef<Transactions>[] =
         row.referenceNumber && <div>{row.referenceNumber}</div>,
     },
     {
-      Header: () => <div>Amount</div>,
+      Header: () => <div>Total Amount</div>,
       key: "amount",
       Cell: ({ row }) => <div>{row.amount}</div>,
     },
