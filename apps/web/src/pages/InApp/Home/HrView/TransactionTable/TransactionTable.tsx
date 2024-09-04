@@ -10,6 +10,8 @@ import { chevronForwardOutline } from "ionicons/icons";
 import MNTableFooterButton from "../../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import { TransactionNoDataIcon } from "assets/index";
 
 const TransactionTable = () => {
   const breakpoint = useBreakpoint();
@@ -61,32 +63,41 @@ const TransactionTable = () => {
     <div
       className={`hr-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
     >
-      <div className="transaction-title-desc">
-        <IonLabel className="transaction-title">Transactions</IonLabel>
-        <IonLabel className="transaction-desc">
-          View your latest transactions below.
-        </IonLabel>
-      </div>
+      {dataTable.length ? (
+        <>
+          <div className="transaction-title-desc">
+            <IonLabel className="transaction-title">Transactions</IonLabel>
+            <IonLabel className="transaction-desc">
+              View your latest transactions below.
+            </IonLabel>
+          </div>
 
-      {/* SHOW MORE */}
-      <IonSearchbar
-        placeholder="Search transaction ID"
-        className="mn-search-input"
-        onIonChange={({ detail: { value } }) =>
-          handleSetSearchValue(value ?? "")
-        }
-        value={searchValue}
-      />
-      <RenderTableView />
-      <MNTableFooterButton
-        btnLabel="View All"
-        className="hr-transac-footer-table"
-        icon={<IonIcon src={chevronForwardOutline} />}
-        iconSlot="start"
-        handleOnClick={() => {
-          handleLoadMoreData(dummyData);
-        }}
-      />
+          {/* SHOW MORE */}
+          <IonSearchbar
+            placeholder="Search transaction ID"
+            className="mn-search-input"
+            onIonChange={({ detail: { value } }) =>
+              handleSetSearchValue(value ?? "")
+            }
+            value={searchValue}
+          />
+          <RenderTableView />
+          <MNTableFooterButton
+            btnLabel="View All"
+            className="hr-transac-footer-table"
+            icon={<IonIcon src={chevronForwardOutline} />}
+            iconSlot="start"
+            handleOnClick={() => {
+              handleLoadMoreData(dummyData);
+            }}
+          />
+        </>
+      ) : (
+        <MNNoDataAvailable
+          icon={<TransactionNoDataIcon />}
+          text="No updates are currently available."
+        />
+      )}
     </div>
   );
 };
