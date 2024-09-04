@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getHrTransaction } from "services/healthCredits";
 import { TransactionsColumns, TransactionsMobileColumns } from "./Columns";
 import MNDataTable from "../../../../../components/Table/MNDataTable/MNDataTable";
-import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
+import { IonIcon, IonLabel } from "@ionic/react";
 import { chevronForwardOutline } from "ionicons/icons";
 import MNTableFooterButton from "../../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
@@ -21,7 +21,6 @@ const TransactionTable = () => {
     page,
     handleLoadMoreData,
     searchValue,
-    handleSetSearchValue,
   } = useMNTableUtil();
 
   const filter = useMemo(() => {
@@ -73,14 +72,6 @@ const TransactionTable = () => {
           </div>
 
           {/* SHOW MORE */}
-          <IonSearchbar
-            placeholder="Search transaction ID"
-            className="mn-search-input"
-            onIonChange={({ detail: { value } }) =>
-              handleSetSearchValue(value ?? "")
-            }
-            value={searchValue}
-          />
           <RenderTableView />
           <MNTableFooterButton
             btnLabel="View All"
