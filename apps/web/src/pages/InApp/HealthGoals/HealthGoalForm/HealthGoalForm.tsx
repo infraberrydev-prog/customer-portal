@@ -111,6 +111,8 @@ const HealthGoalForm = () => {
                   className="hg-add-textarea"
                   {...healthGoalField}
                   rows={5}
+                  counter={true}
+                  maxlength={200}
                 />
               </div>
               <div className="mn-flex item-center gap-16">

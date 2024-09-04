@@ -1,0 +1,45 @@
+.mn-wallet-widget {
+  width: 100%;
+  min-height: 145px;
+  padding: 15px;
+  justify-content: space-between;
+}
+
+.mn-wallet-widget-label {
+  color: #21272a;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.mn-wallet-widget-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  color: #60656d;
+
+  .ion-color- {
+    &success {
+      color: var(--ion-color-indicator-success);
+    }
+  }
+}
+
+.mn-wallet-widget-container {
+  display: flex;
+  justify-content: space-between;
+  .mn-wallet-widget-value {
+    color: #52a1ff;
+    font-weight: 700;
+    font-size: 32px;
+
+    &.card {
+      font-size: 24px;
+    }
+  }
+
+  .mn-wallet-widget-icon {
+    width: 20px;
+    height: 20px;
+  }
+}

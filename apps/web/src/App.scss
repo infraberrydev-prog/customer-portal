@@ -22,6 +22,7 @@
   --toastify-color-warning: #ffc409 !important;
   --toastify-color-error: #B70000 !important;
   --toastify-color-transparent: rgba(255, 255, 255, 0.7);
+  --toastify-toast-width: fit-content;
 
   --toastify-icon-color-info: var(--toastify-color-info);
   --toastify-icon-color-success: var(--toastify-color-success);
@@ -114,4 +115,8 @@
   --ion-color-dark-contrast-rgb: 255, 255, 255;
   --ion-color-dark-shade: #1d2225;
   --ion-color-dark-tint: #373d3f;
+
+  --ion-color-indicator-error: #B70000;
+  --ion-color-indicator-success: #24CE91;
+  --ion-color-indicator-warning: #E8C205;
 }

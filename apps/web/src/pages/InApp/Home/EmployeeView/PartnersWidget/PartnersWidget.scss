@@ -1,0 +1,40 @@
+.partner-widget {
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+  width: 100%;
+  height: 100%;
+}
+
+.partner-title-forward {
+  width: 100%;
+  .partner-title {
+    width: 100%;
+  }
+  .forward-btn {
+    width: 128px;
+    .partner-btn-lbl {
+      margin-right: 8px;
+    }
+  }
+}
+
+.partner-cards {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+}
+
+.partner-widget {
+  &.mobile,
+  &.tablet {
+    .partner-title-forward {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .partner-cards {
+      flex-direction: column;
+    }
+  }
+}

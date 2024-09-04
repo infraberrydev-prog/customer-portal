@@ -8,7 +8,7 @@ import {
 } from "../forms/MNFormInput/MNFormInput";
 import { checkmarkCircleOutline } from "ionicons/icons";
 import { MNButton } from "../MNButton/MNButton";
-import { isEmpty, every } from "lodash";
+import { isEmpty, every, isUndefined } from "lodash";
 import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
 import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
 import { useBreakpoint } from "../../utils/global";
@@ -41,26 +41,33 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     {
       condition: 1,
       valid: false,
-      label: "At least 8 characters",
-      pattern: /^(?=.*\d).{8,}$/,
+      label: "A lowercase character",
+      pattern: /(?=.*[a-z])/,
     },
     {
       condition: 2,
       valid: false,
-      label: "Both uppercase and lowercase characters",
-      pattern: /(?=.*[a-z])(?=.*[A-Z])/,
+      label: "An uppercase character",
+      pattern: /(?=.*[A-Z])/,
     },
     {
       condition: 3,
       valid: false,
-      label: "At least one number",
+      label: "A number",
       pattern: /(?=.*[0-9])/,
     },
     {
       condition: 4,
       valid: false,
-      label: "At least one symbol",
-      pattern: /(?=.*\W)/,
+      label: "8 characters minimum",
+      pattern: /^(?=.*\w).{8,}$/,
+    },
+    {
+      condition: 2,
+      valid: false,
+      label:
+        "A special character (acceptable characters: ! @ # $ % ^ & * - _ . ,)",
+      pattern: /(?=.*[!@#$%^&*\-_.,])/,
     },
   ]);
   const useFormMethods = useForm<iResetPwdForm>({
@@ -123,11 +130,13 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
   }, [newPassword, confirmPassword, conditions]);
 
   useEffect(() => {
-    setConditions(
-      conditions.map((item) => {
-        return { ...item, valid: item.pattern.test(newPassword) };
-      })
-    );
+    if (!isUndefined(newPassword)) {
+      setConditions(
+        conditions.map((item) => {
+          return { ...item, valid: item.pattern.test(newPassword) };
+        })
+      );
+    }
   }, [newPassword]);
 
   const onSubmit: SubmitHandler<iResetPwdForm> = (data) => {

@@ -17,6 +17,8 @@ import LockIcon from "./lock-icon.svg?react";
 import LinkIcon from "./link-icon.svg?react";
 import SuccessGreenCircleCheck from "./success-green-circle-check.svg?react";
 import HealthGoalNoDataIcon from "./health-goal-no-data.svg?react";
+import ProductsNoDataIcon from "./product-no-data-icon.svg?react";
+import SortUpDownArrowIcon from "./sort-updown-arrow.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -49,4 +51,6 @@ export {
   LinkIcon,
   SuccessGreenCircleCheck,
   HealthGoalNoDataIcon,
+  ProductsNoDataIcon,
+  SortUpDownArrowIcon,
 };

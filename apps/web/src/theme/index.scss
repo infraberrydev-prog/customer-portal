@@ -67,6 +67,10 @@ ion-content::part(scroll) {
   font-size: $fontSizeMedium;
 }
 
+.mn-font-lg {
+  font-size: $fontSizeLarge;
+}
+
 .mn-font-xl {
   font-size: $fontSizeXLarge;
 }
@@ -77,6 +81,13 @@ ion-content::part(scroll) {
   width: 150px;
 }
 
+.bold {
+  font-weight: 700;
+}
+.medium {
+  font-weight: 600;
+}
+
 .mn-flex {
   display: flex;
   &.item-center {
@@ -84,6 +95,9 @@ ion-content::part(scroll) {
   }
   &.wrap {
     flex-wrap: wrap;
+  }
+  &.between {
+    justify-content: space-between;
   }
   &.column {
     flex-direction: column;
@@ -184,11 +198,55 @@ ion-content::part(scroll) {
   }
 }
 
+// search input
+.mn-search-input {
+  min-height: 44px !important;
+  --border-radius: 10px !important;
+  color: #1f2328;
+  --box-shadow: none;
+  padding: 0;
+
+  .searchbar-input-container {
+    max-width: 350px;
+    height: 100%;
+    min-height: 44px !important;
+    border-radius: 10px !important;
+    border-color: #b3b3b3;
+    border-width: 1px;
+    font-size: 15px;
+    color: #1f2328;
+    box-shadow: none;
+    border-style: solid;
+    transition: border-color 0.1s ease-in-out;
+    transition: box-shadow 0.1s ease-in-out;
+    &:hover {
+      border-color: #000;
+    }
+  }
+
+  .searchbar-has-focus {
+    .searchbar-input-container {
+      border-color: rgba(82, 160, 255, 0.555);
+      box-shadow: 0px 0px 5px rgba(82, 160, 255, 0.555);
+    }
+  }
+}
+@media (max-width: $tablet) {
+
+  .mn-search-input {
+    padding-left: 15px;
+    padding-right: 15px;
+    .searchbar-input-container {
+      max-width: 100%;
+    }
+  }
+}
 /* Media query for mobile */
 @media (min-width: $mobile) {
   .mn-content-title {
     font-size: 32px;
   }
+
 }
 @media (min-width: $laptop) {
   .mn-content-title {
@@ -205,6 +263,7 @@ ion-content::part(scroll) {
 .Toastify__toast {
   border-radius: 4px;
 }
+
 @media (max-width: $laptop) {
   /* Adjust this value according to your design breakpoints */
   .Toastify__toast-container {
