@@ -3,13 +3,18 @@ import { IonLabel, IonIcon, IonButton } from "@ionic/react";
 import { ellipse, eyeOffOutline, eyeOutline } from "ionicons/icons";
 import { formatCurrency } from "utils/lib/common";
 import "./MNWalletWidget.scss";
+import { Link } from "react-router-dom";
 
 export interface IMNWalletWidget {
   type: "currency" | "card";
   value: string;
   label?: string;
+  description?: string;
   indicator?: boolean;
   indicatorLabel?: string;
+  enableToggleHiddenValue?: boolean;
+  redirectButtonLink?: string;
+  redirectButtonLabel?: string;
 }
 
 const MNWalletWidget = ({
@@ -17,7 +22,11 @@ const MNWalletWidget = ({
   type,
   value,
   indicator,
+  description,
   indicatorLabel,
+  enableToggleHiddenValue,
+  redirectButtonLink,
+  redirectButtonLabel,
 }: IMNWalletWidget) => {
   const [isVisible, setIsVisible] = useState(true);
 
@@ -30,35 +39,51 @@ const MNWalletWidget = ({
   };
 
   return (
-    <div className="mn-wallet-widget mn-card secondary mn-flex column gap-8">
+    <div className="mn-wallet-widget mn-card secondary mn-flex column">
       {label && <IonLabel class="mn-wallet-widget-label">{label}</IonLabel>}
 
-      {indicatorLabel && indicator && (
-        <div className="mn-wallet-widget-indicator">
-          <IonIcon src={ellipse} color="success" />
+      <div>
+        {indicatorLabel && indicator && (
+          <div className="mn-wallet-widget-indicator">
+            <IonIcon src={ellipse} color="success" />
 
-          <span className="widget-label-indicator">{indicatorLabel}</span>
+            <span className="widget-label-indicator">{indicatorLabel}</span>
+          </div>
+        )}
+
+        <div className="mn-wallet-widget-container">
+          <div className={`mn-wallet-widget-value ${type}`}>
+            {type === "currency"
+              ? formatCurrency(value, !isVisible)
+              : formatCardNumber(value, !isVisible)}
+          </div>
+          {enableToggleHiddenValue && (
+            <IonButton
+              fill="clear"
+              color="medium"
+              slot="end"
+              onClick={toggleVisibility}
+            >
+              <IonIcon
+                className="mn-wallet-widget-icon"
+                icon={isVisible ? eyeOutline : eyeOffOutline}
+              />
+            </IonButton>
+          )}
+        </div>
+      </div>
+      {description && (
+        <IonLabel class="mn-wallet-widget-desc">{description}</IonLabel>
+      )}
+      {redirectButtonLabel && redirectButtonLink && (
+        <div className="mn-wallet-widget-redirect-link">
+        <Link
+          to={redirectButtonLink}
+        >
+          {redirectButtonLabel}
+        </Link>
         </div>
       )}
-
-      <div className="mn-wallet-widget-container">
-        <div className={`mn-wallet-widget-value ${type}`}>
-          {type === "currency"
-            ? formatCurrency(value, !isVisible)
-            : formatCardNumber(value, !isVisible)}
-        </div>
-        <IonButton
-          fill="clear"
-          color="medium"
-          slot="end"
-          onClick={toggleVisibility}
-        >
-          <IonIcon
-            className="mn-wallet-widget-icon"
-            icon={isVisible ? eyeOutline : eyeOffOutline}
-          />
-        </IonButton>
-      </div>
     </div>
   );
 };
