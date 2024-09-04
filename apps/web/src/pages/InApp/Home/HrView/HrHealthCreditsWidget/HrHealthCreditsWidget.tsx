@@ -27,7 +27,7 @@ const HrHealthCreditsWidget = () => {
       value: "40",
       label: "Active Employees",
       description: "Active employees joined as of Jul 1 2024",
-      redirectButtonLabel: "Go to Health Credits",
+      redirectButtonLabel: "Go to Accounts",
       redirectButtonLink: ROUTES_URL.healthCredits.index
     },
   ] as IMNWalletWidget[];
