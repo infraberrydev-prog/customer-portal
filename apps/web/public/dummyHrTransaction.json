@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "type": "Disbursement",
+    "jobLevel": "Job Level 2",
+    "numberOfEmployee": "6",
+    "referenceNumber": "PNAC2379543",
+    "amount": "₱2,340.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  },
+  {
+    "id": 2,
+    "type": "Disbursement",
+    "jobLevel": "Job Level 3",
+    "numberOfEmployee": "10",
+    "referenceNumber": "PNAC2379542",
+    "amount": "₱120.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  },
+  {
+    "id": 3,
+    "type": "Item Purchase",
+    "jobLevel": "",
+    "numberOfEmployee": "",
+    "referenceNumber": "PNAC2379541",
+    "amount": "-₱350.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  },
+  {
+    "id": 4,
+    "type": "Item Purchase",
+    "jobLevel": "Job Level 5",
+    "numberOfEmployee": "5",
+    "referenceNumber": "PNAC2379540",
+    "amount": "-₱150.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  },
+  {
+    "id": 5,
+    "type": "Disbursement",
+    "jobLevel": "",
+    "numberOfEmployee": "10",
+    "referenceNumber": "PNAC2379549",
+    "amount": "₱5120.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  },
+  {
+    "id": 6,
+    "type": "Disbursement",
+    "jobLevel": "Job Level 2",
+    "numberOfEmployee": "10",
+    "referenceNumber": "PNAC2379546",
+    "amount": "₱5120.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  },
+  {
+    "id": 7,
+    "type": "Item Purchase",
+    "jobLevel": "Job Level 2",
+    "numberOfEmployee": "2",
+    "referenceNumber": "PNAC2379555",
+    "amount": "₱1150.00",
+    "transactionDate": "Jun 24 2024 12:42 PM"
+  }
+  
+]

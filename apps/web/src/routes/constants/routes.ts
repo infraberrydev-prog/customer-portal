@@ -14,6 +14,7 @@ const ROUTES_URL = {
   },
   home: {
     index: "/home",
+    transactionDetails: "/home/id" // static
   },
   healthCredits: {
     index: "/health-credits",

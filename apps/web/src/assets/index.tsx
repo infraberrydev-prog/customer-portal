@@ -18,6 +18,7 @@ import LinkIcon from "./link-icon.svg?react";
 import SuccessGreenCircleCheck from "./success-green-circle-check.svg?react";
 import HealthGoalNoDataIcon from "./health-goal-no-data.svg?react";
 import ProductsNoDataIcon from "./product-no-data-icon.svg?react";
+import TransactionNoDataIcon from "./transaction-no-data-icon.svg?react";
 import SortUpDownArrowIcon from "./sort-updown-arrow.svg?react";
 
 import HeartIcon from "./heart.svg?react";
@@ -52,5 +53,6 @@ export {
   SuccessGreenCircleCheck,
   HealthGoalNoDataIcon,
   ProductsNoDataIcon,
+  TransactionNoDataIcon,
   SortUpDownArrowIcon,
 };
