@@ -9,6 +9,7 @@ import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
 import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalForm";
 import Products from "../pages/InApp/Products/Products";
 import Accounts from "pages/InApp/Accounts/Accounts";
+import AccountDetails from "pages/InApp/Accounts/AccountDetails/AccountDetails";
 
 const PrivateRoutes = () => {
   return [
@@ -39,6 +40,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.accounts.index,
               element: <Accounts />,
+            },
+            {
+              path: ROUTES_URL.accounts.accountDetails,
+              element: <AccountDetails />,
             },
           ],
         },

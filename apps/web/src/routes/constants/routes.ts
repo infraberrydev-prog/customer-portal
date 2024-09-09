@@ -35,6 +35,7 @@ const ROUTES_URL = {
   },
   accounts: {
     index: "/accounts",
+    accountDetails: "/accounts/id",
   },
   companyProfile: {
     index: "/company-profile",
