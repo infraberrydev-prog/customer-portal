@@ -198,6 +198,8 @@ ion-content::part(scroll) {
   }
 }
 
+// status tag
+
 // search input
 .mn-search-input {
   min-height: 44px !important;
@@ -231,6 +233,23 @@ ion-content::part(scroll) {
     }
   }
 }
+
+.mn-status-container {
+  border-radius: 15px;
+  padding: 5px 15px;
+
+  &.active {
+    background-color: #E6EFEA;
+    color: #005826;
+  }
+
+  &.deactivated {
+    background-color: #FAE6E6;
+    color: #B70000;
+  }
+
+}
+
 @media (max-width: $tablet) {
 
   .mn-search-input {

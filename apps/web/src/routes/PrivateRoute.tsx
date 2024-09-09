@@ -8,6 +8,7 @@ import HealthCredits from "../pages/InApp/HealthCredits/HealthCredits";
 import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
 import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalForm";
 import Products from "../pages/InApp/Products/Products";
+import Accounts from "pages/InApp/Accounts/Accounts";
 
 const PrivateRoutes = () => {
   return [
@@ -29,6 +30,15 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.healthCredits.index,
               element: <HealthCredits />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.accounts.index,
+              element: <Accounts />,
             },
           ],
         },
