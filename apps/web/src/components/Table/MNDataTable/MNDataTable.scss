@@ -39,11 +39,6 @@
     text-align: center;
     height: 68px;
 
-    .mn-link-style {
-      color: #52A1FF;
-      cursor: pointer;
-      text-decoration: none;
-    }
   }
   .mn-table-row {
     &:nth-child(even) {
@@ -53,4 +48,10 @@
       background-color: #ffffff;
     }
   }
+}
+
+.mn-link-style {
+  color: #52A1FF;
+  cursor: pointer;
+  text-decoration: none;
 }

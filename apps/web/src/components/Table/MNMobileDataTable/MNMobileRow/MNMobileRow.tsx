@@ -24,10 +24,13 @@ const MNMobileRow = <T,>({ row, columns }: iMobileRowView<T>) => {
         <div className="mn-mobile-data-value">
           <col.Cell row={row} />
         </div>
+        {col.Actions && (
+          <div className="mn-mobile-data-header-menu">
+            <col.Actions row={row} />
+          </div>
+        )}
       </div>
-    ) : (
-      null
-    );
+    ) : null;
   });
 };
 
