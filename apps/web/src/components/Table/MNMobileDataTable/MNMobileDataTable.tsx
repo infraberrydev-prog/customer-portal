@@ -11,6 +11,7 @@ export interface MobileCustomColumnDef<T> {
   styles?: string;
   hideLabel?: boolean;
   Cell: ({ row }: MobileCustomRow<T>) => ReactNode;
+  Actions?: ({ row }: MobileCustomRow<T>) => ReactNode;
 }
 
 export interface IMobileListView<T> {
