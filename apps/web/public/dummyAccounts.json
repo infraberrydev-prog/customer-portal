@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Andrew Macapagal",
+    "jobLevel": "Job Level 2",
+    "position": "Senior Employee",
+    "healthCreditBalance": "₱2,340.00",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "name": "Eric Sy",
+    "jobLevel": "Job Level 2",
+    "position": "Senior Employee",
+    "healthCreditBalance": "₱15,000.00",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "name": "Rafael Uy",
+    "jobLevel": "Job Level 2",
+    "position": "Mid Employee",
+    "healthCreditBalance": "₱25,000.00",
+    "status": "Active"
+  },
+  {
+    "id": 4,
+    "name": "Jonathan Dela Cruz",
+    "jobLevel": "Job Level 2",
+    "position": "Senior Employee",
+    "healthCreditBalance": "₱35,000.00",
+    "status": "Deactivated"
+  },
+  {
+    "id": 5,
+    "name": "Charles Ng",
+    "jobLevel": "Job Level 2",
+    "position": "Senior Employee",
+    "healthCreditBalance": "₱85,000.00",
+    "status": "Deactivated"
+  },
+  {
+    "id": 6,
+    "name": "Kevin Zhang",
+    "jobLevel": "Job Level 5",
+    "position": "CEO",
+    "healthCreditBalance": "₱285,000.00",
+    "status": "Deactivated"
+  }
+]
