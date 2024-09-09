@@ -25,7 +25,7 @@ export const TransactionsColumns: CustomColumnDef<IAccountsColumn>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<IAccountsColumn>) => (
       <div>
-        <Link className="mn-link-style" to={ROUTES_URL.accounts.index}>
+        <Link className="mn-link-style" to={ROUTES_URL.accounts.accountDetails}>
           <IonLabel>{row.original.name}</IonLabel>
         </Link>
       </div>
