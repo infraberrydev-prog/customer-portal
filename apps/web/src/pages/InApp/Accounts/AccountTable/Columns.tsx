@@ -144,7 +144,7 @@ export const TransactionsMobileColumns: MobileCustomColumnDef<IAccountsColumn>[]
       hideLabel: true,
       Cell: ({ row }) => (
         <div className="mn-mobile-data-header-menu">
-          <Link className="mn-link-style" to={ROUTES_URL.accounts.index}>
+          <Link className="mn-link-style" to={ROUTES_URL.accounts.accountDetails}>
             <IonLabel>{row.name}</IonLabel>
           </Link>
         </div>
