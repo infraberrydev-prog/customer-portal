@@ -40,7 +40,7 @@ const MNWalletWidget = ({
 
   return (
     <div className="mn-wallet-widget mn-card secondary mn-flex column">
-      {label && <IonLabel class="mn-wallet-widget-label">{label}</IonLabel>}
+      {label && <IonLabel className="mn-wallet-widget-label">{label}</IonLabel>}
 
       <div>
         {indicatorLabel && indicator && (
@@ -73,7 +73,7 @@ const MNWalletWidget = ({
         </div>
       </div>
       {description && (
-        <IonLabel class="mn-wallet-widget-desc">{description}</IonLabel>
+        <IonLabel className="mn-wallet-widget-desc">{description}</IonLabel>
       )}
       {redirectButtonLabel && redirectButtonLink && (
         <div className="mn-wallet-widget-redirect-link">

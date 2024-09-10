@@ -1,0 +1,38 @@
+.account-confirmation-dialog {
+  padding: 24px;
+  width: 400px;
+}
+.account-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.mn-account-btn {
+  --background-hover-opacity: 0;
+  --background: #b70000;
+}
+
+.account-desc {
+  text-align: center;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.account-contact-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+  color: #21272A;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.account-confirmation-dialog {
+  &.mobile, &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}
