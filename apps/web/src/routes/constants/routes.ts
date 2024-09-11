@@ -32,6 +32,7 @@ const ROUTES_URL = {
   },
   healthConfig: {
     index: "/health-configuration",
+    setup: "/health-configuration/setup",
   },
   accounts: {
     index: "/accounts",

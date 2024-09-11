@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "jobLevel": "Job Level 1",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 2,
+    "jobLevel": "Job Level 2",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 3,
+    "jobLevel": "Job Level 3",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 4,
+    "jobLevel": "Job Level 4",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 5,
+    "jobLevel": "Job Level 5",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 6,
+    "jobLevel": "Job Level 6",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 7,
+    "jobLevel": "Job Level 7",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  },
+  {
+    "id": 8,
+    "jobLevel": "Job Level 8",
+    "frequency": 11261323,
+    "healthMonthlyBudget": "₱2,340.00",
+    "healthYearlyBudget": "₱12,000.00"
+  }
+]

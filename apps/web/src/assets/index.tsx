@@ -20,6 +20,7 @@ import HealthGoalNoDataIcon from "./health-goal-no-data.svg?react";
 import ProductsNoDataIcon from "./product-no-data-icon.svg?react";
 import TransactionNoDataIcon from "./transaction-no-data-icon.svg?react";
 import SortUpDownArrowIcon from "./sort-updown-arrow.svg?react";
+import InfoBlueCircleIcon from "./info-blue-icon.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -55,4 +56,5 @@ export {
   ProductsNoDataIcon,
   TransactionNoDataIcon,
   SortUpDownArrowIcon,
+  InfoBlueCircleIcon,
 };
