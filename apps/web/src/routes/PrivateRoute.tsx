@@ -10,6 +10,8 @@ import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalFor
 import Products from "../pages/InApp/Products/Products";
 import Accounts from "pages/InApp/Accounts/Accounts";
 import AccountDetails from "pages/InApp/Accounts/AccountDetails/AccountDetails";
+import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfiguration";
+import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
 
 const PrivateRoutes = () => {
   return [
@@ -31,6 +33,19 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.healthCredits.index,
               element: <HealthCredits />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.healthConfig.index,
+              element: <HealthConfiguration />,
+            },
+            {
+              path: ROUTES_URL.healthConfig.setup,
+              element: <HealthConfigForm />,
             },
           ],
         },

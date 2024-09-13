@@ -21,7 +21,7 @@ const AccountReactivateDeactivateDialog = () => {
       </div>
 
       <div className="consent-action-btns">
-        <MNButton className="mn-account -btn" onClick={hideDialog}>
+        <MNButton className="mn-account-btn" onClick={hideDialog}>
           Close
         </MNButton>
       </div>
