@@ -122,7 +122,7 @@ const HealthConfigForm = () => {
                   {...jobLevelField}
                 />
               </div>
-              <div className="mn-flex item-center gap-16">
+              <div className="mn-group-input mn-flex item-center gap-16">
                 <MNFormSelectInput
                   className="user-info-inputs"
                   {...frequencyField}

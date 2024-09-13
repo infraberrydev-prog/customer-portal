@@ -4,13 +4,12 @@
   
   &.tablet,
   &.mobile {
-    .health-config-setup-header {
-      flex-direction: column;
-      margin-bottom: 20px;
-      .health-config-setup-title-description {
-        .health-config-setup-title-page {
-          font-size: 28px;
-        }
+    .health-config-setup-form-title {
+      max-width: 200px;
+    }
+    .health-config-setup-form {
+      .mn-group-input {
+        flex-direction: column;
       }
     }
   }

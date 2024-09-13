@@ -16,6 +16,8 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNDialogStore } from "components/MNDialog/store";
 import HealthConfigDialog from "../HealthConfigDialog/HealthConfigDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import { SettingNoDataIcon } from "assets/index";
 
 const HealthConfigTable = () => {
   const { showDialog } = useMNDialogStore();
@@ -58,8 +60,10 @@ const HealthConfigTable = () => {
 
   const onConfirm = () => {
     console.info("Confirm dialog");
-    showToast("success", { message: "Health Configuration has been submitted" });
-  }
+    showToast("success", {
+      message: "Health Configuration has been submitted",
+    });
+  };
 
   console.log("dataTable, page --- ", dataTable, page, dummyData);
 
@@ -97,7 +101,7 @@ const HealthConfigTable = () => {
             color="primary"
             onClick={() => {
               showDialog({
-                dialogComponent: <HealthConfigDialog setConfirm={onConfirm}/>,
+                dialogComponent: <HealthConfigDialog setConfirm={onConfirm} />,
                 hideCloseBtn: true,
               });
             }}
@@ -106,22 +110,31 @@ const HealthConfigTable = () => {
           </MNButton>
         </div>
       </div>
-
-      <RenderTableView />
-      <div className="health-config-table-footer-text">
-        <IonLabel className="health-config-contact">
-          To update your Health Configuration, contact us at
-          mediflex_contactus@medilink.ph.
-        </IonLabel>
-      </div>
-      <MNTableFooterButton
-        btnLabel="Show More"
-        icon={<IonIcon src={add} />}
-        iconSlot="start"
-        handleOnClick={() => {
-          handleLoadMoreData(dummyData);
-        }}
-      />
+      {dummyData?.length ? (
+        <>
+          <RenderTableView />
+          <div className="health-config-table-footer-text">
+            <IonLabel className="health-config-contact">
+              To update your Health Configuration, contact us at
+              mediflex_contactus@medilink.ph.
+            </IonLabel>
+          </div>
+          <MNTableFooterButton
+            btnLabel="Show More"
+            icon={<IonIcon src={add} />}
+            iconSlot="start"
+            handleOnClick={() => {
+              handleLoadMoreData(dummyData);
+            }}
+          />
+        </>
+      ) : (
+        <MNNoDataAvailable
+          icon={<SettingNoDataIcon />}
+          text="No job roles are available at the moment."
+          description="Once you setup your Health Configurarion, they will appear here."
+        />
+      )}
     </div>
   );
 };

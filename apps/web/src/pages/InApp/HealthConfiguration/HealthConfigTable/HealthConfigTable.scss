@@ -45,5 +45,15 @@
     .health-config-table-footer-text {
       padding: 0 15px;
     }
+
+    .health-config-table-header {
+      margin-top: 15px;
+      flex-direction: column;
+
+      .hc-action-btn {
+        padding: 15px;
+        flex-direction: column;
+      }
+    }
   }
 }
