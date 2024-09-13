@@ -80,16 +80,14 @@ const HealthConfigTable = () => {
     >
       {/* SHOW MORE */}
       <div className="health-config-table-header">
-        <div className="hc-search-box">
-          <IonSearchbar
-            placeholder="Search job level or name"
-            className="mn-search-input"
-            onIonChange={({ detail: { value } }) =>
-              handleSetSearchValue(value ?? "")
-            }
-            value={searchValue}
-          />
-        </div>
+        <IonSearchbar
+          placeholder="Search job level or name"
+          className="mn-search-input"
+          onIonChange={({ detail: { value } }) =>
+            handleSetSearchValue(value ?? "")
+          }
+          value={searchValue}
+        />
         <div className="hc-action-btn">
           <MNButton onClick={() => goTo(ROUTES_URL.healthConfig.setup)}>
             <IonIcon src={add} />

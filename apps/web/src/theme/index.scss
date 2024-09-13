@@ -210,7 +210,6 @@ ion-content::part(scroll) {
 
   .searchbar-input-container {
     max-width: 350px;
-    height: 100%;
     min-height: 44px !important;
     border-radius: 10px !important;
     border-color: #b3b3b3;
@@ -239,19 +238,17 @@ ion-content::part(scroll) {
   padding: 5px 15px;
 
   &.active {
-    background-color: #E6EFEA;
+    background-color: #e6efea;
     color: #005826;
   }
 
   &.deactivated {
-    background-color: #FAE6E6;
-    color: #B70000;
+    background-color: #fae6e6;
+    color: #b70000;
   }
-
 }
 
 @media (max-width: $tablet) {
-
   .mn-search-input {
     padding-left: 15px;
     padding-right: 15px;
@@ -265,7 +262,6 @@ ion-content::part(scroll) {
   .mn-content-title {
     font-size: 32px;
   }
-
 }
 @media (min-width: $laptop) {
   .mn-content-title {

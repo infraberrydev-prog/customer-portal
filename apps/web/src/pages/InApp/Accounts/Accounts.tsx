@@ -34,7 +34,6 @@ const Accounts = () => {
       <div className={`in-app-main-screen ${breakpoint}`}>
         <div className="account-contents">
           <MNBreadcrumbs />
-          <p className="account-subtitle"></p>
           <TransactionTable />
         </div>
       </div>

@@ -1,4 +1,4 @@
-import './HealthConfiguration.scss';
+import "./HealthConfiguration.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNBreadcrumbs from "components/forms/MNBreadcrumbs/MNBreadcrumbs";
 import { useBreakpoint } from "../../../utils/global";
@@ -33,7 +33,6 @@ const HealthConfiguration = () => {
       <div className={`in-app-main-screen ${breakpoint}`}>
         <div className="health-configuration-contents">
           <MNBreadcrumbs />
-          <p></p>
           <HealthConfigTable />
         </div>
       </div>
