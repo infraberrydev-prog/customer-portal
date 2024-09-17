@@ -92,7 +92,7 @@ const Newsletter = ({ unsubscribeToken }: iNewsletter) => {
         <Img src={bannerSrc} style={banner} />
         <Row style={bodyCta}>
           <Row>
-            <Heading as="h2">Welcome to PhilGood newsletter!</Heading>
+            <Heading as="h2">Welcome to MediFlex newsletter!</Heading>
             <Text>
               Thank you for subscribing to our newsletter. We're thrilled to
               have you on board! Get ready to receive the latest updates on
@@ -105,11 +105,11 @@ const Newsletter = ({ unsubscribeToken }: iNewsletter) => {
             <Text>
               {` If you have any questions or need assistance, our dedicated
               support team is here to help. Feel free to reach out to us at `}
-              <a style={supportEmail}>{` support@philgood.ph.`}</a>
+              <a style={supportEmail}>{` mediflex_contactus@medilink.com.`}</a>
             </Text>
 
             <Text>Warm regards,</Text>
-            <Text style={{ fontWeight: "700" }}>PhilGood Team</Text>
+            <Text style={{ fontWeight: "700" }}>MediFlex Team</Text>
 
             <Text>
               If you don't want to receive this type of email, you may
@@ -128,7 +128,7 @@ const Newsletter = ({ unsubscribeToken }: iNewsletter) => {
           <Row>
             <Text style={footerText}>
               Any questions or concerns? Please contact
-              <a style={supportEmail}>{` support@philgood.ph`}</a>
+              <a style={supportEmail}>{` mediflex_contactus@medilink.com`}</a>
             </Text>
           </Row>
           <Row style={footerLogoCta}>
