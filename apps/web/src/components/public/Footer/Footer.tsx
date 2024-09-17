@@ -90,9 +90,9 @@ const Footer = () => {
   return (
     <div className={`landing-footer ${breakpoint} secondary mn-bg-color`}>
       <div className="copy-rights">
-        <div className="footer-site-logo">PHILGOOD</div>
+        <div className="footer-site-logo">MEDIFLEX</div>
         <div className="copy-right-text">
-          PhilGood @ 2024. All rights reserved.
+          MediFlex @ 2024. All rights reserved.
         </div>
         <div className="social-links">
           <button className="social-btn">
@@ -111,8 +111,11 @@ const Footer = () => {
             <LinkedInIcon />
           </button>
         </div>
-        <a href="mailto:support@philgood.com" className="support-email">
-          support@philgood.com
+        <a
+          href="mailto:mediflex_contactus@medilink.ph"
+          className="support-email"
+        >
+          mediflex_contactus@medilink.ph
         </a>
       </div>
 
