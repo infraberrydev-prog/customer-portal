@@ -15,7 +15,7 @@ export const subscribe = async ({
     `${API_URL}/api/newsletter-subscribers`,
     {
       to: emailAddress,
-      subject: "Welcome to PhilGood Newsletter!",
+      subject: "Welcome to MediFlex Newsletter!",
       unsubscribeToken,
       html: renderNewsletter,
     }
