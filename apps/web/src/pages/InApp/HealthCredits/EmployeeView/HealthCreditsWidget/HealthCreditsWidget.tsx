@@ -11,11 +11,13 @@ const HealthCreditsWidget = () => {
       label: "Health Credit Balance",
       indicator: true,
       indicatorLabel: "Current Balance",
+      enableToggleHiddenValue: true,
     },
     {
       type: "card",
       value: "0502 6189 3219 7312",
-      label: "Virtual Card"
+      label: "Virtual Card",
+      enableToggleHiddenValue: true,
     },
   ] as IMNWalletWidget[];
   return (

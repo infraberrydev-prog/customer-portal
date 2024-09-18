@@ -1,0 +1,99 @@
+.account-details-page {
+  width: 100%;
+  max-width: 1086px;
+
+  &.tablet,
+  &.mobile {
+    .account-details-header {
+      flex-direction: column;
+      margin-bottom: 20px;
+      .account-details-title-description {
+        .account-details-title-page {
+          font-size: 28px;
+        }
+      }
+    }
+    .account-details-container {
+      .account-details-content {
+        .account-details-content-row {
+          flex-direction: column;
+          .account-details-content-col {
+            flex: auto;
+          }
+        }
+      }
+    }
+  }
+}
+.account-details-breadcrum {
+  display: flex;
+  margin-bottom: 20px;
+  .button-clear {
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    color: #000;
+    text-transform: capitalize;
+
+    ion-icon {
+      margin-right: 5px;
+    }
+  }
+}
+
+.account-details-container {
+  border: 1px solid #705d97;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  .account-details-title {
+    color: #1f2328;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 40px;
+  }
+  .account-details-text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    color: #60656d;
+  }
+
+  .account-details-content {
+    .account-details-content-row {
+      display: flex;
+      gap: 10px;
+      .account-details-content-col {
+        flex: 0 1 50%;
+        margin-bottom: 20px;
+        .ac-label,
+        .ac-value {
+          display: block;
+          color: #60656d;
+        }
+
+        .ac-label {
+          font-weight: 400;
+          font-size: small;
+          margin-bottom: 5px;
+        }
+
+        .ac-value {
+          font-size: 16px;
+          color: #21272A;
+
+          .mn-status-container {
+            font-size: 14px;
+          }
+        }
+      }
+    }
+  }
+}

@@ -14,6 +14,7 @@ const ROUTES_URL = {
   },
   home: {
     index: "/home",
+    transactionDetails: "/home/id" // static
   },
   healthCredits: {
     index: "/health-credits",
@@ -31,9 +32,11 @@ const ROUTES_URL = {
   },
   healthConfig: {
     index: "/health-configuration",
+    setup: "/health-configuration/setup",
   },
   accounts: {
     index: "/accounts",
+    accountDetails: "/accounts/id",
   },
   companyProfile: {
     index: "/company-profile",

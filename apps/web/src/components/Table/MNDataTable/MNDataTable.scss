@@ -23,8 +23,10 @@
     position: sticky;
     top: 0;
     z-index: 1;
+    max-width: 100px;
   }
   .mn-header-label {
+    width: 100%;
     .mn-sort-icon {
       margin-top: 2px;
       position: absolute;
@@ -39,11 +41,6 @@
     text-align: center;
     height: 68px;
 
-    .mn-link-style {
-      color: #52A1FF;
-      cursor: pointer;
-      text-decoration: none;
-    }
   }
   .mn-table-row {
     &:nth-child(even) {
@@ -53,4 +50,10 @@
       background-color: #ffffff;
     }
   }
+}
+
+.mn-link-style {
+  color: #52A1FF;
+  cursor: pointer;
+  text-decoration: none;
 }

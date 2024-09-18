@@ -28,7 +28,7 @@ const VerifyFailed = () => {
             <div className="form-contactus">
               <IonIcon icon={mailOutline} />
               <a href="" className="">
-                philgood_contactus@medilink.com.
+                mediflex_contactus@medilink.com..
               </a>
             </div>
           </div>

@@ -151,7 +151,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     >
       <div className="form-title-desc dark">
         <div className="form-title">
-          {isResetPassword ? "Set a new password" : "Welcome to PhilGood!"}
+          {isResetPassword ? "Set a new password" : "Welcome to MediFlex!"}
         </div>
         <div className="form-desc">
           {isResetPassword ? (
@@ -160,7 +160,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
               <span className="form-email">{emailAddress}.</span>
             </>
           ) : (
-            <>Secure your PhilGood account with a new password.</>
+            <>Secure your MediFlex account with a new password.</>
           )}
         </div>
       </div>

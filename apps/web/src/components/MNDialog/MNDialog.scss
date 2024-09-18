@@ -3,6 +3,10 @@ ion-modal.mn-dialog {
   --height: fit-content;
   --max-height: 100%;
   --border-radius: 12px;
+
+  // for mobile view
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
 .mn-dialog-ctnr {

@@ -20,3 +20,9 @@ export const getHealthCredits = async ({ params }: iHealtCreditProps) => {
   const response = await axios.get(`${API_URL}/dummyHealthCredits.json`);
   return response.data;
 };
+
+export const getHrTransaction = async ({ params }: iHealtCreditProps) => {
+  console.info(params)
+  const response = await axios.get(`${API_URL}/dummyHrTransaction.json`);
+  return response.data;
+};
