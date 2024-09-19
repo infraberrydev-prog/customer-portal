@@ -26,3 +26,8 @@ export const getHrTransaction = async ({ params }: iHealtCreditProps) => {
   const response = await axios.get(`${API_URL}/dummyHrTransaction.json`);
   return response.data;
 };
+
+export const getJob = async () => {
+  const response = await axios.get(`${API_URL}/dummyJob.json`);
+  return response.data;
+};

@@ -5,8 +5,8 @@ import {
 } from "../../../../../components/Table/MNDataTable/MNDataTable";
 import { MobileCustomColumnDef } from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { Transactions } from "../HrView";
-import ROUTES_URL from "routes/constants/routes";
-import { Link } from "react-router-dom";
+import { useMNDialogStore as DialogStore } from "components/MNDialog/store";
+import HealthCreditDisburseDialog from "../HealthCreditDisburseDialog/HealthCreditDisburseDialog";
 
 export const TransactionsColumns: CustomColumnDef<Transactions>[] = [
   {
@@ -33,20 +33,27 @@ export const TransactionsColumns: CustomColumnDef<Transactions>[] = [
     accessorKey: "numberOfEmployee",
     header: "# of Employee",
     enableSorting: true,
-    cell: ({ row }: CustomRow<Transactions>) => (
-      <div>
-        {row.original.numberOfEmployee ? (
-          <Link
-            className="mn-link-style"
-            to={ROUTES_URL.home.transactionDetails}
-          >
-            <IonLabel>{row.original.numberOfEmployee || "N/A"}</IonLabel>
-          </Link>
-        ) : (
-          <IonLabel>N/A</IonLabel>
-        )}
-      </div>
-    ),
+    cell: ({ row }: CustomRow<Transactions>) => {
+      const dialogStore = DialogStore();
+      return (
+        <div>
+          {row.original.numberOfEmployee ? (
+            <span
+              onClick={() => {
+                dialogStore.showDialog({
+                  dialogComponent: <HealthCreditDisburseDialog />
+                });
+              }}
+              className="mn-link-style"
+            >
+              <IonLabel>{row.original.numberOfEmployee || "N/A"}</IonLabel>
+            </span>
+          ) : (
+            <IonLabel>N/A</IonLabel>
+          )}
+        </div>
+      );
+    },
   },
   {
     accessorKey: "referenceNumber",
@@ -89,30 +96,38 @@ export const TransactionsMobileColumns: MobileCustomColumnDef<Transactions>[] =
       Cell: ({ row }) => <div>{row.type}</div>,
     },
     {
-      Header: () => <div>Transaction ID</div>,
+      Header: () => <div>Job Level</div>,
       key: "jobLevel",
-      hideLabel: true,
       Cell: ({ row }) => <div>{row.jobLevel}</div>,
     },
     {
       Header: () => <div># of Employee</div>,
       key: "numberOfEmployee",
-      Cell: ({ row }) =>
-        row.numberOfEmployee && (
+      Cell: ({ row }) =>{
+        const dialogStore = DialogStore();
+        return (
           <div>
-            <Link
-              className="link-type"
-              to={ROUTES_URL.home.transactionDetails}
-            >
-              {row.numberOfEmployee}
-            </Link>
+            {row.numberOfEmployee ? (
+              <span
+                onClick={() => {
+                  dialogStore.showDialog({
+                    dialogComponent: <HealthCreditDisburseDialog />
+                  });
+                }}
+                className="mn-link-style"
+              >
+                <IonLabel>{row.numberOfEmployee || "N/A"}</IonLabel>
+              </span>
+            ) : (
+              <IonLabel>N/A</IonLabel>
+            )}
           </div>
-        ),
+        );
+      },
     },
     {
       Header: () => <div>Reference Number</div>,
       key: "referenceNumber",
-      hideLabel: true,
       Cell: ({ row }) =>
         row.referenceNumber && <div>{row.referenceNumber}</div>,
     },
