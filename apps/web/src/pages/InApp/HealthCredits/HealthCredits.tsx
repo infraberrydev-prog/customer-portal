@@ -8,9 +8,10 @@ import EmployeeView from "./EmployeeView/EmployeeView";
 import HrView from "./HrView/HrView";
 import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
-import ROUTES_URL from "../../../routes/constants/routes";
+import ROUTES_URL from "routes/constants/routes";
 import { useHeaderStore } from "../../../stores/global/header";
 import { DisburseCoinNumber } from "assets/index";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 const BREADCRUMBS_ITEMS = [
   { url: ROUTES_URL.healthCredits.index, text: "Health Credits" },
@@ -18,6 +19,7 @@ const BREADCRUMBS_ITEMS = [
 const HealthCredits = () => {
   const breakpoint = useBreakpoint();
   const { pageView } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
 
   const { setBreadcrumbsItems } = useHeaderStore();
   useEffect(() => {
@@ -39,7 +41,7 @@ const HealthCredits = () => {
           <div className="hr-hc-header">
             <MNBreadcrumbs />
             <div className="hr-hc-action-btn">
-              <MNButton onClick={() => {}}>
+              <MNButton onClick={() => goTo(ROUTES_URL.healthCredits.disburse)}>
                 Disburse Now
                 <DisburseCoinNumber />
               </MNButton>

@@ -31,3 +31,8 @@ export const getJob = async () => {
   const response = await axios.get(`${API_URL}/dummyJob.json`);
   return response.data;
 };
+
+export const getDisbursement = async () => {
+  const response = await axios.get(`${API_URL}/dummyDisbursement.json`);
+  return response.data;
+};
