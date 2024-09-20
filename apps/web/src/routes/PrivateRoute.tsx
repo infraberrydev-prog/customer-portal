@@ -12,6 +12,7 @@ import Accounts from "pages/InApp/Accounts/Accounts";
 import AccountDetails from "pages/InApp/Accounts/AccountDetails/AccountDetails";
 import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfiguration";
 import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
+import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
 
 const PrivateRoutes = () => {
   return [
@@ -33,6 +34,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.healthCredits.index,
               element: <HealthCredits />,
+            },
+            {
+              path: ROUTES_URL.healthCredits.disburse,
+              element: <DisbursementBreakdown />,
             },
           ],
         },

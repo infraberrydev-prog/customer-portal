@@ -25,6 +25,12 @@
     &success {
       color: var(--ion-color-indicator-success);
     }
+    &warning {
+      color: var(--ion-color-indicator-warning);
+    }
+    &error {
+      color: var(--ion-color-indicator-error);
+    }
   }
 }
 

@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 2,
+    "empNo": 1,
+    "jobLevel": "Job Level 1",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 3,
+    "empNo": 5,
+    "jobLevel": "Job Level 3",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 4,
+    "empNo": 20,
+    "jobLevel": "Job Level 4",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 5,
+    "empNo": 15,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 6,
+    "empNo": 30,
+    "jobLevel": "Job Level 6",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 7,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 8,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 9,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 10,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 11,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  },
+  {
+    "id": 12,
+    "empNo": 10,
+    "jobLevel": "Job Level 5",
+    "amount": "₱1,000.00",
+    "subTotal": "₱10,000.00"
+  }
+]

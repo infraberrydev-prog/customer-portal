@@ -18,6 +18,7 @@ const ROUTES_URL = {
   },
   healthCredits: {
     index: "/health-credits",
+    disburse: "/health-credits/disburse",
   },
   healthGoals: {
     index: "/health-goals",

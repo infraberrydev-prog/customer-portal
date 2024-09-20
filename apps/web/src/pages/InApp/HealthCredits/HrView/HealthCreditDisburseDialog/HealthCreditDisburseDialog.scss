@@ -1,0 +1,44 @@
+.health-credit-disburse-confirmation-dialog {
+  padding: 20px;
+  width: 500px;
+
+  .health-credit-disburse-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .health-credit-disburse-desc {
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 28px;
+    margin-bottom: 20px;
+  }
+
+  .hc-footer-text {
+    font-weight: 400;
+    font-size: 16px;
+    font-weight: 24px;
+  }
+
+  .hc-footer-disbursal-total {
+    font-weight: 400;
+    font-size: 16px;
+    font-weight: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    span {
+      font-weight: 700;
+      font-size: x-large;
+      font-weight: 40px;
+      color: #52A1FF;
+    }
+  }
+
+  &.mobile,
+  &.tablet {
+    width: 380px;
+  }
+}

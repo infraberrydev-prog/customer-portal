@@ -11,6 +11,7 @@ export interface IMNWalletWidget {
   label?: string;
   description?: string;
   indicator?: boolean;
+  indicatorColor?: "success" | "warning";
   indicatorLabel?: string;
   enableToggleHiddenValue?: boolean;
   redirectButtonLink?: string;
@@ -22,6 +23,7 @@ const MNWalletWidget = ({
   type,
   value,
   indicator,
+  indicatorColor,
   description,
   indicatorLabel,
   enableToggleHiddenValue,
@@ -45,7 +47,7 @@ const MNWalletWidget = ({
       <div>
         {indicatorLabel && indicator && (
           <div className="mn-wallet-widget-indicator">
-            <IonIcon src={ellipse} color="success" />
+            <IonIcon src={ellipse} color={indicatorColor || "success"} />
 
             <span className="widget-label-indicator">{indicatorLabel}</span>
           </div>
