@@ -9,9 +9,9 @@ const HealthCreditDisburseDialog = () => {
   const breakpoint = useBreakpoint();
 
   return (
-    <div className={`health-credit-confirmation-dialog ${breakpoint}`}>
-      <div className="health-credit-title">Job Level 1</div>
-      <div className="health-credit-desc">Reference Number: PNAC2379543</div>
+    <div className={`health-credit-disburse-confirmation-dialog ${breakpoint}`}>
+      <div className="health-credit-disburse-title">Job Level 1</div>
+      <div className="health-credit-disburse-desc">Reference Number: PNAC2379543</div>
       <JobTable />
       <div className="hc-footer-text">
         Disbursal Amount for <strong>Jul 2024</strong>
@@ -20,7 +20,7 @@ const HealthCreditDisburseDialog = () => {
         Total Disbursal: <span>₱10,000.00</span>
       </div>
       <div className="hc-action-btns">
-        <MNButton className="mn-health-credit-btn" onClick={hideDialog}>
+        <MNButton className="mn-health-credit-disburse-btn" onClick={hideDialog}>
           Close
         </MNButton>
       </div>

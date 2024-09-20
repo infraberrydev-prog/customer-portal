@@ -4,6 +4,8 @@ import {
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
 import { MobileCustomColumnDef } from "components/Table/MNMobileDataTable/MNMobileDataTable";
+import { useMNDialogStore as DialogStore } from "components/MNDialog/store";
+import EmployeeUnderJobDialog from "../EmployeeUnderJobDialog/EmployeeUnderJobDialog";
 
 export interface Disbursement {
   id: number;
@@ -28,11 +30,23 @@ export const DisbursementColumns: CustomColumnDef<Disbursement>[] = [
     accessorKey: "empNo",
     header: "# of Employees",
     enableSorting: false,
-    cell: ({ row }: CustomRow<Disbursement>) => (
-      <div>
-        <span className="mn-link-style">{row.original.empNo}</span>
-      </div>
-    ),
+    cell: ({ row }: CustomRow<Disbursement>) => {
+      const dialogStore = DialogStore();
+      return (
+        <div>
+          <span
+            onClick={() => {
+              dialogStore.showDialog({
+                dialogComponent: <EmployeeUnderJobDialog />,
+              });
+            }}
+            className="mn-link-style"
+          >
+            {row.original.empNo}
+          </span>
+        </div>
+      );
+    },
   },
 
   {
@@ -68,11 +82,23 @@ export const DisbursementMobileColumns: MobileCustomColumnDef<Disbursement>[] =
     {
       Header: () => <div># of Employees</div>,
       key: "empNo",
-      Cell: ({ row }) => (
-        <div>
-          <span className="mn-link-style">{row.empNo}</span>
-        </div>
-      ),
+      Cell: ({ row }) => {
+        const dialogStore = DialogStore();
+        return (
+          <div>
+            <span
+              onClick={() => {
+                dialogStore.showDialog({
+                  dialogComponent: <EmployeeUnderJobDialog />,
+                });
+              }}
+              className="mn-link-style"
+            >
+              {row.empNo}
+            </span>
+          </div>
+        );
+      },
     },
     {
       Header: () => <div>Amount per Employee</div>,

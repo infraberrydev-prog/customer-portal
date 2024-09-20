@@ -6,7 +6,7 @@ import { getHrTransaction } from "services/healthCredits";
 import { TransactionsColumns, TransactionsMobileColumns } from "./Columns";
 import MNDataTable from "../../../../../components/Table/MNDataTable/MNDataTable";
 import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
-import { chevronForwardOutline } from "ionicons/icons";
+import { add } from "ionicons/icons";
 import MNTableFooterButton from "../../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
@@ -108,9 +108,8 @@ const TransactionTable = () => {
         <>
           <RenderTableView />
           <MNTableFooterButton
-            btnLabel="View All"
-            className="hr-transac-footer-table"
-            icon={<IonIcon src={chevronForwardOutline} />}
+            btnLabel="Show More"
+            icon={<IonIcon src={add} />}
             iconSlot="start"
             handleOnClick={() => {
               handleLoadMoreData(dummyData);
