@@ -40,12 +40,16 @@ const HealthCredits = () => {
         <div className={`health-credits-contents ${breakpoint}`}>
           <div className="hr-hc-header">
             <MNBreadcrumbs />
-            <div className="hr-hc-action-btn">
-              <MNButton onClick={() => goTo(ROUTES_URL.healthCredits.disburse)}>
-                Disburse Now
-                <DisburseCoinNumber />
-              </MNButton>
-            </div>
+            {pageView === PAGE_VIEW_CONFIG.hr && (
+              <div className="hr-hc-action-btn">
+                <MNButton
+                  onClick={() => goTo(ROUTES_URL.healthCredits.disburse)}
+                >
+                  Disburse Now
+                  <DisburseCoinNumber />
+                </MNButton>
+              </div>
+            )}
           </div>
           {renderPageView}
         </div>

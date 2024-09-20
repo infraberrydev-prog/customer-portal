@@ -8,22 +8,23 @@ import { useEffect, useState } from "react";
 const DisbursementSuccessDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
-  const [timer, setTimer] = useState(5)
+  const [timer, setTimer] = useState(5);
   useEffect(() => {
     if (timer) {
-      setTimeout(() => setTimer(timer - 1), 1000)
+      setTimeout(() => setTimer(timer - 1), 1000);
     } else {
       hideDialog();
     }
-    
-  }, [timer])
+  }, [timer]);
 
   return (
     <div className={`success-disbursement-confirmation-dialog ${breakpoint}`}>
       <div className="success-disbursement-icon">
-      <SuccessGreenCircleCheck />
+        <SuccessGreenCircleCheck />
       </div>
-      <div className="success-disbursement-title">Health Credits disbursed successfully</div>
+      <div className="success-disbursement-title">
+        Health Credits disbursed successfully
+      </div>
 
       <div className="consent-action-btns">
         <MNButton className="mn-success-disbursement-btn" onClick={hideDialog}>

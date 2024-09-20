@@ -32,10 +32,9 @@ const ConfirmDisbursementDialog = ({
           className="mn-disbursement-confirmation-btn"
           onClick={() => {
             setConfirm();
-            hideDialog();
           }}
         >
-          Yes, confrim
+          Yes, confirm
         </MNButton>
       </div>
     </div>

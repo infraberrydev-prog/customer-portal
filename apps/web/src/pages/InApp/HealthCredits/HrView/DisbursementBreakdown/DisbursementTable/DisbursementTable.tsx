@@ -50,12 +50,10 @@ const DisbursementTable = () => {
   const onConfirm = () => {
     console.info("Confirm dialog");
     // set delay due after confirmation from last modal
-    setTimeout(() => {
-      showDialog({
-        dialogComponent: <DisbursementSuccessDialog />,
-        hideCloseBtn: true,
-      });
-    }, 500);
+    showDialog({
+      dialogComponent: <DisbursementSuccessDialog />,
+      hideCloseBtn: true,
+    });
   };
 
   return (
