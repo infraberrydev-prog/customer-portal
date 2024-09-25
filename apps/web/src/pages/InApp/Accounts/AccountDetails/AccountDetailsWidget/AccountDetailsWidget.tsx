@@ -3,7 +3,6 @@ import MNWalletWidget from "components/MNWalletWidget/MNWalletWidget";
 import { IMNWalletWidget } from "components/MNWalletWidget/MNWalletWidget";
 import { useBreakpoint } from "utils/global";
 
-
 const AccountDetailsWidget = () => {
   const breakpoint = useBreakpoint();
   const widgetContent = [
@@ -18,7 +17,8 @@ const AccountDetailsWidget = () => {
     {
       type: "card",
       value: "**** **** **** 7312",
-      label: "Virtual Card"
+      label: "MediFlex Number",
+      hasBgColor: true,
     },
   ] as IMNWalletWidget[];
   return (
