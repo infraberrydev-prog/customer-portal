@@ -5,6 +5,29 @@
   justify-content: space-between;
   gap: 1px;
   min-height: 130px;
+
+  &.mn-gradient-bg {
+    background: rgb(49, 97, 153);
+    background: linear-gradient(
+      90deg,
+      rgba(49, 97, 153, 1) 43%,
+      rgba(72, 141, 223, 1) 86%,
+      rgba(82, 161, 255, 1) 100%
+    );
+    .mn-wallet-widget-label {
+      color: #fff;
+    }
+
+    .mn-wallet-widget-value {
+      &.card {
+        color: #21bb84;
+      }
+    }
+
+    .mn-wallet-widget-icon {
+      color: #DCDEE2;
+    }
+  }
 }
 
 .mn-wallet-widget-label {
