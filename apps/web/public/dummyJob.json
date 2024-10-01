@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "position": "Senior Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 2,
+    "name": "Jane Doe",
+    "position": "Mid Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 3,
+    "name": "John Smith",
+    "position": "Senior Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 4,
+    "name": "Jane Smith",
+    "position": "Mid Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 5,
+    "name": "Jim Bean",
+    "position": "Senior Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 6,
+    "name": "Jill Hill",
+    "position": "Mid Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 7,
+    "name": "Jack Black",
+    "position": "Senior Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 8,
+    "name": "Jake White",
+    "position": "Mid Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 9,
+    "name": "Jerry Blue",
+    "position": "Mid Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 10,
+    "name": "Jasmine Green",
+    "position": "Senior Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 11,
+    "name": "Jason Orange",
+    "position": "Mid Employee",
+    "amount": "₱1,000.00"
+  },
+  {
+    "id": 12,
+    "name": "Jocelyn Purple",
+    "position": "Senior Employee",
+    "amount": "₱1,000.00"
+  }
+]

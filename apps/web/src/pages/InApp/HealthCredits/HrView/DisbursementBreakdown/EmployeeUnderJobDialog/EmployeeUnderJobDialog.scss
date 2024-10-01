@@ -1,0 +1,21 @@
+.emp-under-job-dialog {
+  padding: 20px;
+  width: 500px;
+
+  .emp-under-job-title {
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  &.mobile,
+  &.tablet {
+    width: 380px;
+
+    .emp-under-job-title {
+      text-align: left;
+    }
+  }
+}

@@ -11,10 +11,12 @@ export interface IMNWalletWidget {
   label?: string;
   description?: string;
   indicator?: boolean;
+  indicatorColor?: "success" | "warning";
   indicatorLabel?: string;
   enableToggleHiddenValue?: boolean;
   redirectButtonLink?: string;
   redirectButtonLabel?: string;
+  hasBgColor?: boolean;
 }
 
 const MNWalletWidget = ({
@@ -22,11 +24,13 @@ const MNWalletWidget = ({
   type,
   value,
   indicator,
+  indicatorColor,
   description,
   indicatorLabel,
   enableToggleHiddenValue,
   redirectButtonLink,
   redirectButtonLabel,
+  hasBgColor,
 }: IMNWalletWidget) => {
   const [isVisible, setIsVisible] = useState(true);
 
@@ -39,13 +43,13 @@ const MNWalletWidget = ({
   };
 
   return (
-    <div className="mn-wallet-widget mn-card secondary mn-flex column">
+    <div className={`mn-wallet-widget mn-card secondary mn-flex column ${hasBgColor ? 'mn-gradient-bg' : ''}`}>
       {label && <IonLabel className="mn-wallet-widget-label">{label}</IonLabel>}
 
       <div>
         {indicatorLabel && indicator && (
           <div className="mn-wallet-widget-indicator">
-            <IonIcon src={ellipse} color="success" />
+            <IonIcon src={ellipse} color={indicatorColor || "success"} />
 
             <span className="widget-label-indicator">{indicatorLabel}</span>
           </div>
@@ -77,11 +81,7 @@ const MNWalletWidget = ({
       )}
       {redirectButtonLabel && redirectButtonLink && (
         <div className="mn-wallet-widget-redirect-link">
-        <Link
-          to={redirectButtonLink}
-        >
-          {redirectButtonLabel}
-        </Link>
+          <Link to={redirectButtonLink}>{redirectButtonLabel}</Link>
         </div>
       )}
     </div>

@@ -1,9 +1,30 @@
+import "./HrView.scss";
+import HrHealthCreditsWidget from "./HrHealthCreditsWidget/HrHealthCreditsWidget";
+import { useBreakpoint } from "../../../../utils/global";
+import TransactionTable from "./TransactionTable/TransactionTable";
 
-
-const HrView = () => {
-  return (
-    <div>HrView</div>
-  )
+export interface Transactions {
+  id: number;
+  type: string;
+  jobLevel: string;
+  numberOfEmployee: string;
+  referenceNumber: string;
+  amount: string;
+  transactionDate: string;
 }
 
-export default HrView
+const HrView = () => {
+  const breakpoint = useBreakpoint();
+
+  return (
+    <div className={`hr-health-credit ${breakpoint}`}>
+
+      <div className="hr-health-credit-header">
+        <HrHealthCreditsWidget />
+        <TransactionTable />
+      </div>
+    </div>
+  );
+};
+
+export default HrView;
