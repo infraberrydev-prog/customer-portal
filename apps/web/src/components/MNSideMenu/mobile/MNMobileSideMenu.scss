@@ -1,5 +1,5 @@
 .mn-mobile-menu-content {
-  --background: #FBF6ED;
+  --background: #fbf6ed;
 }
 .mn-mobile-sidemenu-ctnr {
   display: flex;
@@ -8,5 +8,9 @@
   height: 100%;
   width: 100%;
   padding: 24px 16px;
-}
 
+  .mn-mobile-sidemenu-logo {
+    display: flex;
+    align-items: center;
+  }
+}

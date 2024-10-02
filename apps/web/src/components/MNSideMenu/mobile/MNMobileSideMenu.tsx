@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 
 import "./MNMobileSideMenu.scss";
-import { SiteLogo } from "../../../assets";
+import { HeaderLogo } from "../../../assets";
 import { IonButton, IonContent, IonLabel, IonMenu } from "@ionic/react";
 import { useLocation } from "react-router-dom";
 import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation";
@@ -32,7 +32,9 @@ const MNMobileSideMenu = () => {
     >
       <IonContent className="mn-mobile-menu-content ion-no-padding ion-no-margin">
         <div className="mn-mobile-sidemenu-ctnr">
-          <SiteLogo />
+          <div className="mn-mobile-sidemenu-logo">
+            <HeaderLogo />
+          </div>
           <div className="nav-items">
             {sideMenuItems.map((navItem, index) => {
               return (

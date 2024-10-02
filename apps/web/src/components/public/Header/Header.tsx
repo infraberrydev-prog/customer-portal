@@ -4,7 +4,7 @@ import { createBreakpoint } from "react-use";
 import "./Header.scss";
 import ROUTES_URL from "routes/constants/routes";
 import MobileHeader from "./Mobile/Header";
-import { SiteLogo } from "../../../assets";
+import { HeaderLogo } from "../../../assets";
 import DropdownButton from "./DropdownButton/DropdownButton";
 
 const useBreakpoint = createBreakpoint({
@@ -32,7 +32,7 @@ const Header: FC<iHeader> = ({ pageRef }) => {
           window.location.href = ROUTES_URL.landing.index;
         }}
       >
-        <SiteLogo />
+        <HeaderLogo />
       </div>
       <nav className="landing-nav">
         <ul className="landing-nav-list">
