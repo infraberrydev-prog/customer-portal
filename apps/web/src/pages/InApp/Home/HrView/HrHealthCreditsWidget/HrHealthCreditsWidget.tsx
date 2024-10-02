@@ -17,8 +17,8 @@ const HrHealthCreditsWidget = () => {
     {
       type: "counter",
       value: "56",
-      label: "Transfers",
-      description: "Total transfers as of Jul 1 2024",
+      label: "Total Transfers",
+      description: "As of Jul 1 2024",
       redirectButtonLabel: "Go to Health Credits",
       redirectButtonLink: ROUTES_URL.healthCredits.index
     },
@@ -26,7 +26,7 @@ const HrHealthCreditsWidget = () => {
       type: "counter",
       value: "40",
       label: "Active Employees",
-      description: "Active employees joined as of Jul 1 2024",
+      description: "As of Jul 1 2024",
       redirectButtonLabel: "Go to Accounts",
       redirectButtonLink: ROUTES_URL.accounts.index
     },
