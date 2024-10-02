@@ -5,7 +5,7 @@ import { close, menu } from "ionicons/icons";
 import Menu from "./Menu/Menu";
 import { useLocation } from "react-use";
 import { usePageStore } from "../../../../stores/global/page";
-import { SiteLogo } from "../../../../assets";
+import { HeaderLogo } from "../../../../assets";
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -48,7 +48,7 @@ const Header: React.FC = () => {
   return (
     <header className="header">
       <div className="logo">
-        <SiteLogo />
+        <HeaderLogo />
       </div>
       <div ref={menuRef}>
         <div className="burger-menu" onClick={toggleMenu}>

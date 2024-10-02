@@ -2,7 +2,7 @@ import React, { memo } from "react";
 
 import "./MNSideMenu.scss";
 import { useBreakpoint } from "../../utils/global";
-import { SiteLogo } from "../../assets";
+import { HeaderLogo } from "../../assets";
 import { IonButton, IonLabel } from "@ionic/react";
 import { useLocation } from "react-router-dom";
 import { useNavigateAnimation } from "../../utils/hooks/useNavigateAnimation";
@@ -24,7 +24,9 @@ const MNSideMenu = () => {
   return breakpoint === "laptop" ? (
     <div className="mn-sidemenu">
       <div className="mn-sidemenu-ctnr">
-        <SiteLogo />
+        <div className="mn-sidemenu-logo">
+          <HeaderLogo />
+        </div>
         <div className="nav-items">
           {sideMenuItems.map((navItem, index) => {
             return (
