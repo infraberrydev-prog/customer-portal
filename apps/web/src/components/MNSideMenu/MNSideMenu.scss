@@ -15,10 +15,15 @@
   gap: 8px;
   height: 100%;
   width: 100%;
+
+  .mn-sidemenu-logo {
+    display: flex;
+    align-items: center;
+  }
 }
 
 .nav-items {
-  margin-top: 24px;
+  margin-top: 50px;
   display: flex;
   flex-direction: column;
   gap: 8px;

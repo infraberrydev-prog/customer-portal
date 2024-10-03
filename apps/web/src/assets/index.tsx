@@ -1,4 +1,6 @@
 import SiteLogo from "./logo.svg?react";
+import HeaderLogo from "./header-logo.svg?react";
+import FooterLogo from "./footer-logo.svg?react";
 import FacilitiesIcon from "./facilities.svg?react";
 import ProgramsIcon from "./programs.svg?react";
 import HomeIcon from "./home.svg?react";
@@ -33,6 +35,8 @@ import HealthConfigIcon from "./health-config.svg?react";
 
 export {
   SiteLogo,
+  HeaderLogo,
+  FooterLogo,
   EmailIcon,
   FacilitiesIcon,
   ProgramsIcon,

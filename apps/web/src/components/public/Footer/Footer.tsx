@@ -2,7 +2,14 @@ import { useLocation } from "react-router-dom";
 
 import "./Footer.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { FbIcon, IgIcon, LinkedInIcon, TiktokIcon, XIcon } from "src/assets";
+import {
+  FbIcon,
+  IgIcon,
+  LinkedInIcon,
+  TiktokIcon,
+  XIcon,
+  FooterLogo,
+} from "src/assets";
 
 import { useBreakpoint } from "utils/global";
 import { AxiosError } from "axios";
@@ -90,7 +97,9 @@ const Footer = () => {
   return (
     <div className={`landing-footer ${breakpoint} secondary mn-bg-color`}>
       <div className="copy-rights">
-        <div className="footer-site-logo">MEDIFLEX</div>
+        <div className="footer-site-logo">
+          <FooterLogo />
+        </div>
         <div className="copy-right-text">
           MediFlex @ 2024. All rights reserved.
         </div>
