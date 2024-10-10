@@ -9,9 +9,11 @@ import {
 import { checkmarkCircleOutline } from "ionicons/icons";
 import { MNButton } from "../MNButton/MNButton";
 import { isEmpty, every, isUndefined } from "lodash";
-import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
-import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
+// import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
+// import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
 import { useBreakpoint } from "../../utils/global";
+import ConfirmDialog from "pages/Landing/ResetPassword/ConfirmDialog/ConfirmDialog";
+import { useMNDialogStore } from "components/MNDialog/store";
 
 export type ResetPasswordFormTypes = "reset" | "setup" | "change";
 
@@ -33,7 +35,8 @@ interface iMNResetPasswordForm {
 }
 
 const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
-  const { setRenderPage } = useResetPwdStore();
+  // const { setRenderPage } = useResetPwdStore();
+  const { showDialog } = useMNDialogStore();
   const isResetPassword = type === "reset";
   const breakpoint = useBreakpoint();
 
@@ -141,7 +144,12 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
 
   const onSubmit: SubmitHandler<iResetPwdForm> = (data) => {
     console.log("mn-reset-pwd -- ", data);
-    setRenderPage(RENDER_PAGE.otpForm);
+    // setRenderPage(RENDER_PAGE.otpForm);
+
+    showDialog({
+      dialogComponent: <ConfirmDialog />,
+      hideCloseBtn: true,
+    });
   };
 
   const emailAddress = "gastrojointcustomer@gmail.com"; // todo: API integration, update this once api is ready
