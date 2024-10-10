@@ -3,24 +3,24 @@
     "id": 1,
     "name": "Metro Dental",
     "category": "Dental Service",
-    "logoUrl": "../src/assets/merchants/metroDental.png"
+    "logoUrl": "/assets/merchants/metroDental.png"
   },
   {
     "id": 2,
     "name": "Doctor Anywhere",
     "category": "Health Service",
-    "logoUrl": "../src/assets/merchants/docAnywhere.png"
+    "logoUrl": "/assets/merchants/docAnywhere.png"
   },
   {
     "id": 3,
     "name": "Good Food Community",
     "category": "Community",
-    "logoUrl": "../src/assets/merchants/goodFoodCo.jpg"
+    "logoUrl": "/assets/merchants/goodFoodCo.jpg"
   },
   {
     "id": 3,
     "name": "Southstar Drug",
     "category": "Pharmacy",
-    "logoUrl": "../src/assets/merchants/southstarDrug.png"
+    "logoUrl": "/assets/merchants/southstarDrug.png"
   }
 ]
