@@ -5,3 +5,5 @@ export const useBreakpoint = createBreakpoint({
   laptop: 1024,
   tablet: 768,
 });
+
+export const EMAIL_CONTACT = "mediflex_contactus@medilink.ph";

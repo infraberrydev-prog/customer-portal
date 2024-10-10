@@ -10,29 +10,28 @@ interface iHealtCreditProps {
 }
 
 export const getData = async () => {
-  const response = await axios.get(`${API_URL}/dummyData.json`);
+  const response = await axios.get(`${API_URL}dummyData.json`);
   return response.data;
 };
 
-
 export const getHealthCredits = async ({ params }: iHealtCreditProps) => {
-  console.info(params)
-  const response = await axios.get(`${API_URL}/dummyHealthCredits.json`);
+  console.info(params);
+  const response = await axios.get(`${API_URL}dummyHealthCredits.json`);
   return response.data;
 };
 
 export const getHrTransaction = async ({ params }: iHealtCreditProps) => {
-  console.info(params)
-  const response = await axios.get(`${API_URL}/dummyHrTransaction.json`);
+  console.info(params);
+  const response = await axios.get(`${API_URL}dummyHrTransaction.json`);
   return response.data;
 };
 
 export const getJob = async () => {
-  const response = await axios.get(`${API_URL}/dummyJob.json`);
+  const response = await axios.get(`${API_URL}dummyJob.json`);
   return response.data;
 };
 
 export const getDisbursement = async () => {
-  const response = await axios.get(`${API_URL}/dummyDisbursement.json`);
+  const response = await axios.get(`${API_URL}dummyDisbursement.json`);
   return response.data;
 };

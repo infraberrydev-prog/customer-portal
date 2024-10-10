@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import "./Footer.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -11,18 +11,16 @@ import {
   FooterLogo,
 } from "src/assets";
 
-import { useBreakpoint } from "utils/global";
+import { EMAIL_CONTACT, useBreakpoint } from "utils/global";
 import { AxiosError } from "axios";
-import { render } from "@react-email/components";
-import Newsletter from "../EmailTemplates/Newsletter";
 import { useEffect, useState } from "react";
-import { subscribe } from "services/newsletter";
-import { useFormsStore } from "stores/global/forms";
 import { IonSpinner } from "@ionic/react";
+import { useFormsStore } from "../../../stores/global/forms";
 import {
   MNFormInput,
   MNFormInputProps,
 } from "../../forms/MNFormInput/MNFormInput";
+import { subscribe } from "../../../services/newsletter";
 import ROUTES_URL from "../../../routes/constants/routes";
 
 interface iNewsletterForm {
@@ -30,6 +28,7 @@ interface iNewsletterForm {
 }
 
 const Footer = () => {
+  const navigate = useNavigate();
   const breakpoint = useBreakpoint();
   const location = useLocation();
   const [successMsg, setSuccessMsg] = useState("");
@@ -39,19 +38,20 @@ const Footer = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, clearErrors, setError } = useFormMethods;
+  const { handleSubmit, clearErrors, setError, resetField } = useFormMethods;
 
   const emailField: MNFormInputProps = {
-    isNewLetter: true,
     label: "",
+    isNewLetter: true,
     name: "emailAddress",
     type: "email",
     placeholder: "Enter your email address",
+    maxlength: 80,
     rules: {
       required: "Please enter your email.",
       pattern: {
-        value: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
-        message: "Incorrect email address format.",
+        value: /^(?!.*\.\.)[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
+        message: "Invalid email address",
       },
     },
   };
@@ -63,19 +63,22 @@ const Footer = () => {
   const onSubmit: SubmitHandler<iNewsletterForm> = async (data) => {
     const unsubscribeToken = generateRandomToken() + generateRandomToken();
     console.log("data -- ", data, unsubscribeToken);
-    const renderNewsletter = render(
-      <Newsletter unsubscribeToken={unsubscribeToken} />
-    );
+
     setFormLoading(true);
+
     try {
       const response = await subscribe({
         emailAddress: data.emailAddress,
         unsubscribeToken,
-        renderNewsletter,
       });
       console.log("Email sent successfully:", response.data);
       setFormLoading(false);
-      setSuccessMsg("Successfully subscribed to newsletter");
+      setSuccessMsg("Successfully subscribed");
+      setTimeout(() => {
+        resetField("emailAddress");
+        setSuccessMsg("");
+        clearErrors();
+      }, 3000);
     } catch (error) {
       console.error("Error sending email:", error);
       const errorResponse = error as AxiosError;
@@ -104,27 +107,49 @@ const Footer = () => {
           MediFlex @ 2024. All rights reserved.
         </div>
         <div className="social-links">
-          <button className="social-btn">
+          <a
+            href="https://www.facebook.com/profile.php?id=61561869016744&mibextid=LQQJ4d"
+            className="social-btn"
+            title="Facebook"
+            target="_blank"
+          >
             <FbIcon />
-          </button>
-          <button className="social-btn">
+          </a>
+          <a
+            href="https://www.instagram.com/mediflexph/"
+            className="social-btn"
+            title="Instagram"
+            target="_blank"
+          >
             <IgIcon />
-          </button>
-          <button className="social-btn">
+          </a>
+          <a
+            href="https://x.com/mediflexph"
+            className="social-btn"
+            title="Twitter"
+            target="_blank"
+          >
             <XIcon />
-          </button>
-          <button className="social-btn">
+          </a>
+          <a
+            href="https://www.tiktok.com/@mediflexph?_t=8oHePh3H6MU&_r=1"
+            className="social-btn"
+            title="TikTok"
+            target="_blank"
+          >
             <TiktokIcon />
-          </button>
-          <button className="social-btn">
+          </a>
+          <a
+            href="https://www.linkedin.com/company/mediflexph/"
+            className="social-btn"
+            title="Instagram"
+            target="_blank"
+          >
             <LinkedInIcon />
-          </button>
+          </a>
         </div>
-        <a
-          href="mailto:mediflex_contactus@medilink.ph"
-          className="support-email"
-        >
-          mediflex_contactus@medilink.ph
+        <a href={`mailto:${EMAIL_CONTACT}`} className="support-email">
+          {EMAIL_CONTACT}
         </a>
       </div>
 
@@ -133,25 +158,19 @@ const Footer = () => {
         <div className="links-container">
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.index;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.index)}
           >
             Home
           </span>
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.ourStory;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.ourStory)}
           >
             Our Story
           </span>
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.contactUs;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.contactUs)}
           >
             Contact Us
           </span>
@@ -162,16 +181,14 @@ const Footer = () => {
         <div className="links-container">
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.healthContent;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.healthContent)}
           >
             Health Content
           </span>
           <span
             className="footer-link"
             onClick={() => {
-              window.location.href = ROUTES_URL.landing.termsAndConditions;
+              navigate(ROUTES_URL.landing.termsAndConditions);
             }}
           >
             Terms and Conditions
@@ -179,7 +196,7 @@ const Footer = () => {
           <span
             className="footer-link"
             onClick={() => {
-              window.location.href = ROUTES_URL.landing.privacyPolicy;
+              navigate(ROUTES_URL.landing.privacyPolicy);
             }}
           >
             Privacy Policy
@@ -191,25 +208,19 @@ const Footer = () => {
         <div className="links-container">
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.merchant;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.merchant)}
           >
             Be a Merchant
           </span>
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.customer;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.customer)}
           >
             Be a Customer
           </span>
           <span
             className="footer-link"
-            onClick={() => {
-              window.location.href = ROUTES_URL.landing.beneficiaries;
-            }}
+            onClick={() => navigate(ROUTES_URL.landing.beneficiaries)}
           >
             Beneficiaries
           </span>

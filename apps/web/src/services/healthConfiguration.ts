@@ -10,7 +10,7 @@ interface iHealthConfiguration {
 }
 
 export const getData = async ({ params }: iHealthConfiguration) => {
-  console.info(params)
-  const response = await axios.get(`${API_URL}/dummyHealthConfig.json`);
+  console.info(params);
+  const response = await axios.get(`${API_URL}dummyHealthConfig.json`);
   return response.data;
 };
