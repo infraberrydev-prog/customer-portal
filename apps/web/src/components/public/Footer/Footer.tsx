@@ -10,7 +10,6 @@ import {
   XIcon,
   FooterLogo,
 } from "src/assets";
-
 import { EMAIL_CONTACT, useBreakpoint } from "utils/global";
 import { AxiosError } from "axios";
 import { useEffect, useState } from "react";
@@ -153,7 +152,7 @@ const Footer = () => {
         </a>
       </div>
 
-      <div className="footer-links subLinks">
+      <div className="footer-links subLinks1">
         <div className="footer-link-title">Links</div>
         <div className="links-container">
           <span

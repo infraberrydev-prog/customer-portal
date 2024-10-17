@@ -18,12 +18,14 @@ const MNFooter = () => {
 
   return (
     <div className={`mn-private-footer ${breakpoint}`}>
-      <IonLabel className="footer-link">mediflex_contactus@medilink.ph</IonLabel>
+      <IonLabel className="mn-footer-link">
+        mediflex_contactus@medilink.ph
+      </IonLabel>
       <div className="footer-container">
         <div className="mn-private-footer-links">
           {FOOTER_LINKS.map((link, index) => {
             return (
-              <a className="footer-link" key={index}>
+              <a className="mn-footer-link" key={index}>
                 {link.text}
               </a>
             );
