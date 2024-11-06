@@ -1,0 +1,70 @@
+.login-page-content {
+  background-color: #fbf6ed;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-direction: column;
+  &.mobile,
+  &.tablet {
+    height: calc(100vh + 24px);
+    padding: 88px 16px 0px 16px;
+    .login-form-container {
+      row-gap: 24px;
+      .login-form-logo {
+        height: 32px;
+        width: 244px;
+      }
+      .login-form-card {
+        width: 100%;
+        .form-title {
+          font-size: 32px;
+        }
+      }
+    }
+  }
+}
+
+.login-form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  .login-form-logo {
+    width: 325px;
+    height: 47px;
+  }
+}
+
+.swiperLogin {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  row-gap: 24px;
+  width: 100%;
+  height: 100vh;
+}
+
+.simple-sign-up-footer {
+  position: relative;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 16px 24px;
+  .simple-text {
+    color: #acadb0;
+    font-weight: 500;
+    line-height: 20px;
+    text-align: left;
+    text-underline-position: from-font;
+    text-decoration-skip-ink: none;
+  }
+}

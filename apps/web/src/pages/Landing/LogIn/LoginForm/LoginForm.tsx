@@ -106,8 +106,20 @@ const LoginForm = () => {
             >
               Log In as Customer
             </MNButton>
+            <div className="mn-policies-container text-center dark">
+              Don't have an account?{" "}
+              <span
+                className="highlight-text"
+                onClick={() => {
+                  goTo(ROUTES_URL.signUp);
+                }}
+              >
+                Sign up
+              </span>
+            </div>
           </FormProvider>
-          <div className="mn-policies-container text-center dark">
+          {/* TODO: comment out this once TnC and PP content is okay and ready */}
+          {/* <div className="mn-policies-container text-center dark">
             By proceeding, you agree to our
             <a
               href="https://www.medilink.com.ph/"
@@ -123,7 +135,7 @@ const LoginForm = () => {
               Privacy Policy
             </a>
             .
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
