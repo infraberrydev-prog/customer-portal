@@ -13,6 +13,7 @@ export interface iSideMenuItem {
   url: string;
   text: string;
   icon: React.ReactNode;
+  hidden?: boolean;
 }
 
 const MNMobileSideMenu = () => {
@@ -37,6 +38,11 @@ const MNMobileSideMenu = () => {
           </div>
           <div className="nav-items">
             {sideMenuItems.map((navItem, index) => {
+
+              if (navItem.hidden) {
+                return <></>;
+              }
+
               return (
                 <IonButton
                   mode="ios"

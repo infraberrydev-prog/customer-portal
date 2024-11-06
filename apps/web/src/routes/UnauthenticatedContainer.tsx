@@ -8,7 +8,7 @@ const UnauthenticatedContainer = () => {
 
   return (
     <Landing>
-      {authUser ? <Navigate to={ROUTES_URL.home.index} replace /> : <Outlet />}
+      {authUser ? <Navigate to={ROUTES_URL.konsultaProfile.index} replace /> : <Outlet />}
     </Landing>
   );
 };

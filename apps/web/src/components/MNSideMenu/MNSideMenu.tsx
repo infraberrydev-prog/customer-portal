@@ -13,6 +13,7 @@ export interface iSideMenuItem {
   url: string;
   text: string;
   icon: React.ReactNode;
+  hidden?: boolean;
 }
 
 const MNSideMenu = () => {
@@ -29,6 +30,11 @@ const MNSideMenu = () => {
         </div>
         <div className="nav-items">
           {sideMenuItems.map((navItem, index) => {
+            // remove menu from view
+            if (navItem.hidden) {
+              return <React.Fragment key={`nav_${index}`}></React.Fragment>;
+            }
+
             return (
               <IonButton
                 mode="ios"
