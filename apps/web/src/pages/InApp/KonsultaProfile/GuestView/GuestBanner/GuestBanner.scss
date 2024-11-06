@@ -1,0 +1,18 @@
+.guest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 10px;
+  width: 100%;
+  .guest-banner-img {
+    height: 100%;
+    object-fit: cover;
+    overflow: hidden;
+    border-radius: 8px;
+    object-position: top;
+    &.mobile {
+      height: 100%;
+      width: 100%;
+    }
+  }
+}

@@ -13,6 +13,7 @@ import AccountDetails from "pages/InApp/Accounts/AccountDetails/AccountDetails";
 import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfiguration";
 import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
 import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
+import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
 
 const PrivateRoutes = () => {
   return [
@@ -25,6 +26,15 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.home.index,
               element: <Home />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.konsultaProfile.index,
+              element: <KonsultaProfile />,
             },
           ],
         },

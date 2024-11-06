@@ -27,7 +27,8 @@ const AuthenticatedContainer = () => {
       !isEmpty(userAllowedUrls) &&
       location.pathname !== ROUTES_URL.notAllowed // todo: recheck implementation for 403 this when Permission API is ready
     ) {
-      goTo(ROUTES_URL.home.index);
+      // goTo(ROUTES_URL.home.index); temporary disabled the home page
+      goTo(ROUTES_URL.konsultaProfile.index);
     }
   }, [location, pageView, sideMenuItems]);
 

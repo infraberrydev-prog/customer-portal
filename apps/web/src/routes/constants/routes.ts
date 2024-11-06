@@ -16,6 +16,9 @@ const ROUTES_URL = {
     index: "/home",
     transactionDetails: "/home/id" // static
   },
+  konsultaProfile: {
+    index: "/konsulta-profile",
+  },
   healthCredits: {
     index: "/health-credits",
     disburse: "/health-credits/disburse",
