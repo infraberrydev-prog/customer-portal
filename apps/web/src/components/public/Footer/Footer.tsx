@@ -229,7 +229,9 @@ const Footer = () => {
         <div className="footer-link-title">Join our Newsletter</div>
         <div className="email-btn">
           <FormProvider {...useFormMethods}>
-            <MNFormInput {...emailField} successMsg={successMsg} />
+            <div>
+              <MNFormInput {...emailField} successMsg={successMsg} />
+            </div>
           </FormProvider>
           <button
             className="subscribe-btn"

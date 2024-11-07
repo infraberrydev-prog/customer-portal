@@ -8,7 +8,7 @@ export const PAGE_VIEW_CONFIG = {
 export type GenderType = "male" | "female";
 
 // we chose mapped object because the display texts might change
-export const GENDAR_MAP: {
+export const GENDER_MAP: {
   [id: string]: string;
 } = {
   male: "Male",

@@ -8,28 +8,8 @@
   flex-direction: column;
   justify-content: space-between;
 }
-.user-form-ctnr {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
 .user-inputs-ctnr {
-  width: 100%;
-  ion-input {
-    &.input-disabled {
-      .input-wrapper {
-        background-color: #F6F7F7;
-      }
-    }
-  }
-}
-.user-info-inputs {
-  width: 100%;
-  max-width: 511px;
+  margin-bottom: 16px;
 }
 .user-info-updated-date {
   color: #858688;

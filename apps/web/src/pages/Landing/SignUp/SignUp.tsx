@@ -13,7 +13,6 @@ import { RENDER_PAGE } from "./config";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { useSignUpStore } from "./useSignUpStore";
 import SignUpForm from "./SignUpForm/SignUpForm";
-import { IonLabel } from "@ionic/react";
 
 const SignUp = () => {
   const { showDialog } = useMNDialogStore();
@@ -37,20 +36,18 @@ const SignUp = () => {
 
   return (
     <MNPageNavAnimation>
-      <div className={`login-page-content ${breakpoint}`}>
+      <div className={`sign-up-page-content ${breakpoint}`}>
         <div className="mn-bg-pattern" />
-        <div className="login-form-container">
+        <div className="sign-up-container">
           <Swiper
-            className="swiperLogin"
+            className="swiperSignUp"
             ref={swiper}
-            autoHeight={true}
-            height={100}
             noSwiping={true}
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
           >
-            <SiteLogo className="login-form-logo" />
+            <SiteLogo className="sign-up-logo" />
             <SwiperSlide>
               <SignUpForm />
             </SwiperSlide>
@@ -65,11 +62,6 @@ const SignUp = () => {
               />
             </SwiperSlide>
           </Swiper>
-        </div>
-        <div className="simple-sign-up-footer">
-          <IonLabel className="simple-text">
-            mediflex_contactus@medilink.ph
-          </IonLabel>
         </div>
       </div>
     </MNPageNavAnimation>

@@ -3,7 +3,6 @@ import isEmpty from "lodash/isEmpty";
 import { IonDatetime, IonIcon, IonInput, IonLabel } from "@ionic/react";
 import { alertCircleOutline, calendarOutline } from "ionicons/icons";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
-
 import "./MNFormDateInput.scss";
 import { useWindowSize } from "react-use";
 import dayjs from "dayjs";
@@ -26,6 +25,8 @@ export interface MNFormDateInputProps
   max?: number;
   isFormComponent?: boolean;
   showRequiredMarker?: boolean;
+  showOptionalMarker?: boolean;
+  dropdownDirection?: "down" | "up";
 }
 
 export const MNFormDateInput = (props: MNFormDateInputProps) => {
@@ -39,7 +40,9 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
     min,
     max,
     isFormComponent,
+    dropdownDirection,
     showRequiredMarker,
+    showOptionalMarker,
     ...remainingProps
   } = props;
 
@@ -51,9 +54,9 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
   const isSmallDevice = height <= 667;
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
-
   const formLoading = useFormsStore((state) => state.formLoading);
 
   // Close dropdown when clicking outside
@@ -85,7 +88,15 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
             >
               {label}
-              {showRequiredMarker ? <span className="required">*</span> : <></>}
+              {rules !== undefined &&
+              rules.required !== undefined &&
+              showRequiredMarker ? (
+                <span className="required">*</span>
+              ) : showOptionalMarker ? (
+                <span className="optional">(optional)</span>
+              ) : (
+                <></>
+              )}
             </IonLabel>
             <IonInput
               readonly
@@ -130,7 +141,12 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               </div>
             </IonInput>
             {dropdownOpen && (
-              <div className="mn-date-input-dropdown">
+              <div
+                ref={dropdownRef}
+                className={`mn-date-input-dropdown ${
+                  dropdownDirection === "up" ? "open-up" : "open-down"
+                }`}
+              >
                 <IonDatetime
                   {...remainingProps}
                   className="ion-no-padding ion-no-margin dark"

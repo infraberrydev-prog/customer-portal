@@ -33,21 +33,18 @@ const Landing: FC<iLanding> = ({ children }) => {
     }
   }, [location, contentRef]);
 
-  const hideItems = location.pathname === ROUTES_URL.signUp;
-
   return (
     <IonPage className="landing-page">
       <IonContent ref={contentRef} scrollY={true} scrollEvents={true}>
         <Header
           pageRef={contentRef as MutableRefObject<HTMLIonContentElement>}
-          hideItems={hideItems}
         />
         {!isPlatform("mobileweb") && !isPlatform("desktop") ? ( // if Mobile build display Login screen only, like usual app
           <Navigate to={ROUTES_URL.logIn} replace />
         ) : (
           children
         )}
-        {!hideItems && <Footer />}
+        <Footer />
       </IonContent>
       <MNDialog />
     </IonPage>
