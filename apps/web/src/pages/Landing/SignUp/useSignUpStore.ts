@@ -1,22 +1,27 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
+import { iSignUpForm } from "./SignUpForm/SignUpForm";
 
 export interface State {
   renderPage: number;
   setRenderPage: (renderPage: number) => void;
 
-  emailAddress: string;
-  password: string;
-  setEmailAddress: (emailAddress: string) => void;
-  setPassword: (password: string) => void;
+  signUpFormValues: iSignUpForm | null;
+  setSignUpFormValues: (signUpFormValues: iSignUpForm | null) => void;
 }
 
 export const useSignUpStore = createWithEqualityFn<State>((set) => ({
   renderPage: RENDER_PAGE.login,
   setRenderPage: (renderPage: number) => set({ renderPage }),
 
-  emailAddress: "",
-  password: "",
-  setEmailAddress: (emailAddress: string) => set({ emailAddress }),
-  setPassword: (password: string) => set({ password }),
+  signUpFormValues: null,
+  setSignUpFormValues: (signUpFormValues: iSignUpForm | null) =>
+    set({ signUpFormValues }),
+
+  resetSignUp: () => {
+    set({
+      renderPage: RENDER_PAGE.login,
+      signUpFormValues: null,
+    });
+  },
 }));

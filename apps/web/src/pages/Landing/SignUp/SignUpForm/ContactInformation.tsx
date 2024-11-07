@@ -26,6 +26,7 @@ const ContactInformation = () => {
     name: "municipalityCity",
     type: "text",
     placeholder: "Municipality / City",
+    showRequiredMarker: true,
     selectOptions: [{ value: "manila", key: "manila", label: "Manila" }], // todo: update this API integration
     rules: {
       required: "Please select a Municipality / City",
@@ -37,6 +38,7 @@ const ContactInformation = () => {
     name: "province",
     type: "text",
     placeholder: "Province",
+    showRequiredMarker: true,
     selectOptions: [{ value: "bulacan", key: "bulacan", label: "Bulacan" }], // todo: update this API integration
     rules: {
       required: "Please select a Province",
@@ -55,6 +57,7 @@ const ContactInformation = () => {
     name: "emailAddress",
     type: "email",
     placeholder: "email@domain.com",
+    showRequiredMarker: true,
     rules: {
       required: "This is required.",
       pattern: emailValidation(),
@@ -83,10 +86,10 @@ const ContactInformation = () => {
       <IonLabel className="field-title">Contact Information</IonLabel>
       <div className="field-row">
         <MNFormInput {...streetAddressField} />
-        <MNFormSelectInput {...municipalityCityField} />
+        <MNFormSelectInput {...provinceField} />
       </div>
       <div className="field-row">
-        <MNFormSelectInput {...provinceField} />
+        <MNFormSelectInput {...municipalityCityField} />
         <MNFormInput {...zipCodeField} />
       </div>
       <div className="field-row">

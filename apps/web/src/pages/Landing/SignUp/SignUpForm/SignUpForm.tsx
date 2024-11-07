@@ -11,8 +11,9 @@ import {
   MNFormCheckbox,
   MNFormCheckboxProps,
 } from "../../../../components/forms/MNFormCheckbox/MNFormCheckbox";
+import { useEffect } from "react";
 
-interface iSignUpForm {
+export interface iSignUpForm {
   firstName: string;
   lastName: string;
   middleName?: string;
@@ -35,7 +36,7 @@ const SignUpForm = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit } = useFormMethods;
+  const { handleSubmit, watch, setValue, formState } = useFormMethods;
 
   const kppSignUpField: MNFormCheckboxProps = {
     label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
@@ -52,6 +53,37 @@ const SignUpForm = () => {
   const onSubmit: SubmitHandler<iSignUpForm> = (data) => {
     console.log("data --- ", data);
   };
+
+  const watchKppSignUp = watch("kppSignUp");
+  const watchMediflexSignUp = watch("mediflexSignUp");
+
+  useEffect(() => {
+    if (watchKppSignUp === undefined) return;
+    setValue("kppSignUp", watchKppSignUp);
+    setValue("mediflexSignUp", !watchKppSignUp);
+  }, [watchKppSignUp]);
+
+  useEffect(() => {
+    if (watchMediflexSignUp === undefined) return;
+    setValue("kppSignUp", !watchMediflexSignUp);
+    setValue("mediflexSignUp", watchMediflexSignUp);
+  }, [watchMediflexSignUp]);
+  // Watch all form fields
+  const formValues = watch();
+
+  // Check if all required fields have values
+  const isFormValid =
+    formValues.firstName &&
+    formValues.lastName &&
+    formValues.gender &&
+    formValues.streetAddress &&
+    formValues.municipalityCity &&
+    formValues.province &&
+    formValues.emailAddress &&
+    formValues.contactNumber &&
+    formValues.mediflexSignUp;
+
+  console.log("formState --- ", formState, formState.defaultValues);
 
   return (
     <div
@@ -89,7 +121,7 @@ const SignUpForm = () => {
         </div>
         <MNButton
           className="contact-btn-submit"
-          // disabled={hasEmptyFields}
+          disabled={!isFormValid}
           onClick={handleSubmit(onSubmit)}
         >
           Next

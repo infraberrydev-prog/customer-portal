@@ -6,21 +6,20 @@ import { useEffect, useRef } from "react";
 
 import { useBreakpoint } from "utils/global";
 import { SiteLogo } from "assets";
-import { useMNDialogStore } from "components/MNDialog/store";
-import ConsentDialog from "./ConsentDialog/ConsentDialog";
-import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
+// import { useMNDialogStore } from "components/MNDialog/store";
+// import ConsentDialog from "./ConsentDialog/ConsentDialog";
 import { RENDER_PAGE } from "./config";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { useSignUpStore } from "./useSignUpStore";
 import SignUpForm from "./SignUpForm/SignUpForm";
 
 const SignUp = () => {
-  const { showDialog } = useMNDialogStore();
+  // const { showDialog } = useMNDialogStore();
   // const { goTo } = useNavigateAnimation();
-  const { renderPage, setRenderPage, emailAddress } = useSignUpStore();
+  const { renderPage, setRenderPage } = useSignUpStore();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const isFirstTimeLogin = true; // todo api integration here
+  // const isFirstTimeLogin = true; // todo api integration here
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -52,14 +51,7 @@ const SignUp = () => {
               <SignUpForm />
             </SwiperSlide>
             <SwiperSlide>
-              <MNOtpScreen
-                emailAddress={emailAddress}
-                handleSubmitOTP={() => {
-                  if (isFirstTimeLogin) {
-                    showDialog({ dialogComponent: <ConsentDialog /> });
-                  }
-                }}
-              />
+              <></>
             </SwiperSlide>
           </Swiper>
         </div>
