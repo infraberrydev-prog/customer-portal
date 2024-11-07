@@ -25,6 +25,7 @@ export interface MNFormDateInputProps
   min?: number;
   max?: number;
   isFormComponent?: boolean;
+  showRequiredMarker?: boolean;
 }
 
 export const MNFormDateInput = (props: MNFormDateInputProps) => {
@@ -38,6 +39,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
     min,
     max,
     isFormComponent,
+    showRequiredMarker,
     ...remainingProps
   } = props;
 
@@ -83,6 +85,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
             >
               {label}
+              {showRequiredMarker ? <span className="required">*</span> : <></>}
             </IonLabel>
             <IonInput
               readonly

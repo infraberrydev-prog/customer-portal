@@ -2,7 +2,7 @@
   height: 100%;
   width: 100%;
   max-width: 1086px;
-  min-height: 636px;
+  // min-height: 636px;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -14,10 +14,18 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  margin-bottom: 24px;
 }
 
 .user-inputs-ctnr {
   width: 100%;
+  ion-input {
+    &.input-disabled {
+      .input-wrapper {
+        background-color: #F6F7F7;
+      }
+    }
+  }
 }
 .user-info-inputs {
   width: 100%;
