@@ -1,5 +1,5 @@
 import { IonLabel } from "@ionic/react";
-// import { shallow } from "zustand/shallow";
+import { shallow } from "zustand/shallow";
 import "./SignUpForm.scss";
 import { useBreakpoint } from "../../../../utils/global";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -13,8 +13,9 @@ import {
   MNFormCheckboxProps,
 } from "../../../../components/forms/MNFormCheckbox/MNFormCheckbox";
 import { useEffect } from "react";
-// import { RENDER_PAGE } from "../config";
-// import { useSignUpStore } from "../useSignUpStore";
+import { useSignUpStore } from "../useSignUpStore";
+import { RENDER_PAGE } from "../config";
+import { isNull } from "lodash";
 
 export interface iSignUpForm {
   firstName: string;
@@ -34,16 +35,20 @@ export interface iSignUpForm {
 
 const SignUpForm = () => {
   const breakpoint = useBreakpoint();
-  // const [setRenderPage] = useSignUpStore(
-  //   (store) => [store.setRenderPage],
-  //   shallow
-  // );
+  const [setSignUpFormValues, setRenderPage, signUpFormValues] = useSignUpStore(
+    (store) => [
+      store.setSignUpFormValues,
+      store.setRenderPage,
+      store.signUpFormValues,
+    ],
+    shallow
+  );
   const { goTo } = useNavigateAnimation();
   const useFormMethods = useForm<iSignUpForm>({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, setValue, formState } = useFormMethods;
+  const { handleSubmit, watch, setValue, formState, reset } = useFormMethods;
 
   const kppSignUpField: MNFormCheckboxProps = {
     label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
@@ -59,6 +64,12 @@ const SignUpForm = () => {
 
   const onSubmit: SubmitHandler<iSignUpForm> = (data) => {
     console.log("data --- ", data);
+    try {
+      setSignUpFormValues(data);
+      setRenderPage(RENDER_PAGE.summary);
+    } catch (error) {
+      console.log("onSubmit -- ", error);
+    }
   };
 
   const watchKppSignUp = watch("kppSignUp");
@@ -91,6 +102,12 @@ const SignUpForm = () => {
     formValues.mediflexSignUp;
 
   console.log("formState --- ", formState, formState.defaultValues);
+
+  useEffect(() => {
+    if (isNull(signUpFormValues)) {
+      reset();
+    }
+  }, [signUpFormValues]);
 
   return (
     <div
@@ -130,9 +147,6 @@ const SignUpForm = () => {
           className="contact-btn-submit"
           disabled={!isFormValid}
           onClick={handleSubmit(onSubmit)}
-          // onClick={() => {
-          //   setRenderPage(RENDER_PAGE.summary);
-          // }}
         >
           Next
         </MNButton>

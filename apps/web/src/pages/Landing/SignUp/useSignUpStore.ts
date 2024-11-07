@@ -8,6 +8,10 @@ export interface State {
 
   signUpFormValues: iSignUpForm | null;
   setSignUpFormValues: (signUpFormValues: iSignUpForm | null) => void;
+  resetSignUp: () => void;
+
+  isSuccess: boolean;
+  setSuccessSignUp: (isSuccess: boolean) => void;
 }
 
 export const useSignUpStore = createWithEqualityFn<State>((set) => ({
@@ -18,8 +22,12 @@ export const useSignUpStore = createWithEqualityFn<State>((set) => ({
   setSignUpFormValues: (signUpFormValues: iSignUpForm | null) =>
     set({ signUpFormValues }),
 
+  isSuccess: false,
+  setSuccessSignUp: (isSuccess: boolean) => set({ isSuccess }),
+
   resetSignUp: () => {
     set({
+      isSuccess: false,
       renderPage: RENDER_PAGE.signUp,
       signUpFormValues: null,
     });

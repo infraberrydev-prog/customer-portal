@@ -35,6 +35,7 @@ import HealthConfigIcon from "./health-config.svg?react";
 import TablerStethoscope from "./tabler_stethoscope.svg?react";
 
 import SummaryIcon from "./summary.svg?react";
+import SuccessStarsIcon from "./success-stars.svg?react";
 
 export {
   SiteLogo,
@@ -72,4 +73,5 @@ export {
   DisburseCoinNumber,
   TablerStethoscope,
   SummaryIcon,
+  SuccessStarsIcon,
 };

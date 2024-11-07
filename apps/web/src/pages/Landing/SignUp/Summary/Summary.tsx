@@ -1,7 +1,7 @@
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../../utils/global";
 import "./Summary.scss";
-import { SummaryIcon } from "../../../../assets";
+import { SuccessStarsIcon, SummaryIcon } from "../../../../assets";
 import { FC } from "react";
 import { isEmpty } from "lodash";
 import {
@@ -13,6 +13,10 @@ import { MNButton } from "../../../../components/MNButton/MNButton";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { RENDER_PAGE } from "../config";
+import { useMNDialogStore } from "../../../../components/MNDialog/store";
+import ConsentDialog from "../ConsentDialog/ConsentDialog";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "../../../../routes/constants/routes";
 
 export interface iSummaryForm {
   isAgreeConsent: boolean;
@@ -44,10 +48,20 @@ const Summary = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const [setRenderPage] = useSignUpStore(
-    (store) => [store.setRenderPage],
-    shallow
-  );
+
+  const { showDialog } = useMNDialogStore();
+  const { goTo } = useNavigateAnimation();
+
+  const [setRenderPage, signUpFormValues, isSuccess, resetSignUp] =
+    useSignUpStore(
+      (store) => [
+        store.setRenderPage,
+        store.signUpFormValues,
+        store.isSuccess,
+        store.resetSignUp,
+      ],
+      shallow
+    );
   const { handleSubmit, watch } = useFormMethods;
   const breakpoint = useBreakpoint();
 
@@ -63,74 +77,140 @@ const Summary = () => {
 
   const onSubmit: SubmitHandler<iSummaryForm> = (data) => {
     console.log("sumamry - data -- ", data);
+    showDialog({ dialogComponent: <ConsentDialog /> });
   };
   return (
     <div
       className={`sign-up-summary-card ${breakpoint} mn-card secondary mn-bd-color`}
     >
       <div className="form-header-cntr">
-        <SummaryIcon />
-        <IonLabel className="su-title">Summary</IonLabel>
-        <IonLabel className="su-description">
-          Please ensure all your details are correct before submitting.
-        </IonLabel>
+        {isSuccess ? (
+          <>
+            <SuccessStarsIcon />
+            <IonLabel className="su-title">Successfully registered!</IonLabel>
+            <IonLabel className="su-description">
+              A verification email will be sent to confirm your registration.
+            </IonLabel>
+          </>
+        ) : (
+          <>
+            <SummaryIcon />
+            <IonLabel className="su-title">Summary</IonLabel>
+            <IonLabel className="su-description">
+              Please ensure all your details are correct before submitting.
+            </IonLabel>
+          </>
+        )}
       </div>
-      <div className="su-note-box">
-        <IonLabel className="su-note">
-          <b>Note:</b> Closing or refreshing the browser will clear all the
-          information you have entered.
-        </IonLabel>
-      </div>
+      {!isSuccess && (
+        <div className="su-note-box">
+          <IonLabel className="su-note">
+            <b>Note:</b> Closing or refreshing the browser will clear all the
+            information you have entered.
+          </IonLabel>
+        </div>
+      )}
 
       <div className="fields-container">
         <IonLabel className="field-title">Personal Information</IonLabel>
         <div className="field-row">
-          <TextValuePair text="First Name" value="" />
-          <TextValuePair text="Middle Name" value="" />
-          <TextValuePair text="Last Name" value="" />
-          <TextValuePair text="Suffix" value="" />
+          <TextValuePair
+            text="First Name"
+            value={signUpFormValues?.firstName ?? ""}
+          />
+          <TextValuePair
+            text="Middle Name"
+            value={signUpFormValues?.middleName ?? ""}
+          />
+          <TextValuePair
+            text="Last Name"
+            value={signUpFormValues?.lastName ?? ""}
+          />
+          <TextValuePair
+            text="Suffix"
+            value={signUpFormValues?.extensionName ?? ""}
+          />
         </div>
       </div>
       <div className="fields-container">
         <IonLabel className="field-title">Contact Information</IonLabel>
         <div className="field-row">
-          <TextValuePair text="Street Address" value="" />
-          <TextValuePair text="Province" value="" />
-          <TextValuePair text="Municipality / City" value="" />
-          <TextValuePair text="ZIP Code" value="" />
+          <TextValuePair
+            text="Street Address"
+            value={signUpFormValues?.streetAddress ?? ""}
+          />
+          <TextValuePair
+            text="Province"
+            value={signUpFormValues?.province ?? ""}
+          />
+          <TextValuePair
+            text="Municipality / City"
+            value={signUpFormValues?.municipalityCity ?? ""}
+          />
+          <TextValuePair
+            text="ZIP Code"
+            value={signUpFormValues?.zipCode ?? ""}
+          />
         </div>
         <div className="field-row">
-          <TextValuePair text="Email Address" value="" className="long-input" />
+          <TextValuePair
+            text="Email Address"
+            value={signUpFormValues?.emailAddress ?? ""}
+            className="long-input"
+          />
           <TextValuePair
             text="Contact Number"
-            value=""
+            value={signUpFormValues?.contactNumber ?? ""}
             className="long-input"
           />
         </div>
       </div>
-      <div className="field-row box">
-        <FormProvider {...useFormMethods}>
-          <MNFormCheckbox {...agreeConsentField} />
-        </FormProvider>
-      </div>
-      <div className="summary-action-btns">
-        <MNButton
-          fill="outline"
-          isFormComponent
-          color="primary"
-          onClick={() => {
-            setRenderPage(RENDER_PAGE.signUp);
-          }}
-        >
-          Previous
-        </MNButton>
-        <MNButton
-          isFormComponent
-          onClick={handleSubmit(onSubmit)}
-          disabled={!isFormValid}
-        >
-          Submit
-        </MNButton>
+      {!isSuccess && (
+        <div className="field-row box">
+          <FormProvider {...useFormMethods}>
+            <MNFormCheckbox {...agreeConsentField} />
+          </FormProvider>
+        </div>
+      )}
+      <div className={`summary-action-btns ${isSuccess && "column"}`}>
+        {isSuccess ? (
+          <>
+            <MNButton
+              onClick={() => {
+                goTo(ROUTES_URL.logIn);
+                resetSignUp();
+              }}
+              disabled={!isFormValid}
+            >
+              Login to MediFlex
+            </MNButton>
+            <MNButton
+              fill="clear"
+              color="medium"
+              onClick={() => {
+                setRenderPage(RENDER_PAGE.signUp);
+                resetSignUp();
+              }}
+            >
+              Back to Sign Up
+            </MNButton>
+          </>
+        ) : (
+          <>
+            <MNButton
+              fill="outline"
+              color="primary"
+              onClick={() => {
+                setRenderPage(RENDER_PAGE.signUp);
+              }}
+            >
+              Previous
+            </MNButton>
+            <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
+              Submit
+            </MNButton>
+          </>
+        )}
       </div>
     </div>
   );

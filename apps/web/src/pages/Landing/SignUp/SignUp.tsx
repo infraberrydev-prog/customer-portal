@@ -17,7 +17,7 @@ import Summary from "./Summary/Summary";
 const SignUp = () => {
   // const { showDialog } = useMNDialogStore();
   // const { goTo } = useNavigateAnimation();
-  const { renderPage, setRenderPage } = useSignUpStore();
+  const { renderPage, setRenderPage, resetSignUp } = useSignUpStore();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   // const isFirstTimeLogin = true; // todo api integration here
@@ -31,6 +31,7 @@ const SignUp = () => {
   useEffect(() => {
     return () => {
       setRenderPage(RENDER_PAGE.signUp);
+      resetSignUp();
     };
   }, []);
 

@@ -1,85 +1,65 @@
 import { IonLabel } from "@ionic/react";
-import { memo, useMemo } from "react";
+import { memo } from "react";
 import "./ConsentDialog.scss";
-import {
-  MNFormCheckbox,
-  MNFormCheckboxProps,
-} from "components/forms/MNFormCheckbox/MNFormCheckbox";
-import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
-import { useAuthStore } from "../../../../stores/global/auth";
-
-interface iConsentForm {
-  chkTerms: boolean;
-  chkPolicy: boolean;
-}
+import { useSignUpStore } from "../useSignUpStore";
+import { shallow } from "zustand/shallow";
+import { useFormsStore } from "../../../../stores/global/forms";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
-  const { setAuthUser } = useAuthStore();
-
-  const { goTo } = useNavigateAnimation();
+  const { setFormLoading, formLoading } = useFormsStore();
+  const [signUpFormValues, setSuccessSignUp] = useSignUpStore(
+    (store) => [store.signUpFormValues, store.setSuccessSignUp],
+    shallow
+  );
   const breakpoint = useBreakpoint();
-  const useFormMethods = useForm<iConsentForm>({
-    reValidateMode: "onChange",
-    mode: "all",
-  });
-  const { handleSubmit, watch } = useFormMethods;
 
-  const chkTermsField: MNFormCheckboxProps = {
-    label: `I agree to the `,
-    name: "chkTerms",
-    className: "consent-chkbox ion-no-padding ion-no-margin",
+  const handleSignUp = () => {
+    // TODO: API HERE
+    setFormLoading(true);
+    // params for API
+    console.log("signUpFormValues ---- ", signUpFormValues);
+    try {
+      setTimeout(() => {
+        showToast("success", {
+          message:
+            "Successfully registered. Check your email to access your new MediFlex account.",
+        });
+        setSuccessSignUp(true);
+        hideDialog();
+        setFormLoading(false);
+      }, 1500);
+    } catch (error) {
+      setFormLoading(false);
+      console.log("onSubmit Error -- ", error);
+    }
   };
-
-  const onSubmit: SubmitHandler<iConsentForm> = (data) => {
-    console.log("consent -- ", data);
-    setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
-    // goTo(ROUTES_URL.home.index);
-    goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
-    hideDialog();
-  };
-
-  const watchCheckTerms = watch("chkTerms");
-
-  const isDisabledConfirm = useMemo(() => {
-    return !watchCheckTerms;
-  }, [watchCheckTerms]);
 
   return (
     <div className={`consent-dialog ${breakpoint}`}>
       <div className="consent-ctnr">
-        <IonLabel className="consent-title">Terms and Conditions</IonLabel>
+        <IonLabel className="consent-title">Confirm Information</IonLabel>
         <IonLabel className="consent-text">
-          By logging in, you adhere to the platform's Terms & Conditions and
-          Data Privacy Policy.
+          By submitting, you confirm that the information provided is accurate
+          and agree to sign up for MediFlex.
         </IonLabel>
-        <div className="consent-chk-ctnr">
-          <FormProvider {...useFormMethods}>
-            <div className="chk-lbl-ctnr">
-              <MNFormCheckbox {...chkTermsField} />
-              <a className="text-terms-policy">Terms & Condition</a>
-              and
-              <a className="text-terms-policy">Privacy Policy</a>
-            </div>
-          </FormProvider>
-        </div>
       </div>
 
       <div className="consent-action-btns">
-        <MNButton fill="outline" color="primary" onClick={hideDialog}>
-          Disagree
-        </MNButton>
         <MNButton
+          fill="outline"
           color="primary"
-          disabled={isDisabledConfirm}
-          onClick={handleSubmit(onSubmit)}
+          onClick={hideDialog}
+          disabled={formLoading}
         >
-          Confirm
+          Cancel
+        </MNButton>
+        <MNButton color="primary" onClick={handleSignUp} isFormComponent>
+          Yes, confirm
         </MNButton>
       </div>
     </div>
