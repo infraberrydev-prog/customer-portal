@@ -12,6 +12,7 @@ import { RENDER_PAGE } from "./config";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { useSignUpStore } from "./useSignUpStore";
 import SignUpForm from "./SignUpForm/SignUpForm";
+import Summary from "./Summary/Summary";
 
 const SignUp = () => {
   // const { showDialog } = useMNDialogStore();
@@ -29,7 +30,7 @@ const SignUp = () => {
 
   useEffect(() => {
     return () => {
-      setRenderPage(RENDER_PAGE.login);
+      setRenderPage(RENDER_PAGE.signUp);
     };
   }, []);
 
@@ -45,13 +46,14 @@ const SignUp = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
+            autoHeight={true}
           >
             <SiteLogo className="sign-up-logo" />
             <SwiperSlide>
               <SignUpForm />
             </SwiperSlide>
             <SwiperSlide>
-              <></>
+              <Summary />
             </SwiperSlide>
           </Swiper>
         </div>

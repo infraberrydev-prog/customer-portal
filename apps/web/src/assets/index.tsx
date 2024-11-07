@@ -34,6 +34,8 @@ import AccountsIcon from "./accounts.svg?react";
 import HealthConfigIcon from "./health-config.svg?react";
 import TablerStethoscope from "./tabler_stethoscope.svg?react";
 
+import SummaryIcon from "./summary.svg?react";
+
 export {
   SiteLogo,
   HeaderLogo,
@@ -69,4 +71,5 @@ export {
   NoSearchResult,
   DisburseCoinNumber,
   TablerStethoscope,
+  SummaryIcon,
 };

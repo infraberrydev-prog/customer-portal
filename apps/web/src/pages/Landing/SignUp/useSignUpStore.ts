@@ -11,7 +11,7 @@ export interface State {
 }
 
 export const useSignUpStore = createWithEqualityFn<State>((set) => ({
-  renderPage: RENDER_PAGE.login,
+  renderPage: RENDER_PAGE.signUp,
   setRenderPage: (renderPage: number) => set({ renderPage }),
 
   signUpFormValues: null,
@@ -20,7 +20,7 @@ export const useSignUpStore = createWithEqualityFn<State>((set) => ({
 
   resetSignUp: () => {
     set({
-      renderPage: RENDER_PAGE.login,
+      renderPage: RENDER_PAGE.signUp,
       signUpFormValues: null,
     });
   },

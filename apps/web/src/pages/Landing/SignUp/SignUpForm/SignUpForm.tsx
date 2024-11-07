@@ -1,4 +1,5 @@
 import { IonLabel } from "@ionic/react";
+// import { shallow } from "zustand/shallow";
 import "./SignUpForm.scss";
 import { useBreakpoint } from "../../../../utils/global";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -12,6 +13,8 @@ import {
   MNFormCheckboxProps,
 } from "../../../../components/forms/MNFormCheckbox/MNFormCheckbox";
 import { useEffect } from "react";
+// import { RENDER_PAGE } from "../config";
+// import { useSignUpStore } from "../useSignUpStore";
 
 export interface iSignUpForm {
   firstName: string;
@@ -31,6 +34,10 @@ export interface iSignUpForm {
 
 const SignUpForm = () => {
   const breakpoint = useBreakpoint();
+  // const [setRenderPage] = useSignUpStore(
+  //   (store) => [store.setRenderPage],
+  //   shallow
+  // );
   const { goTo } = useNavigateAnimation();
   const useFormMethods = useForm<iSignUpForm>({
     mode: "onChange",
@@ -123,6 +130,9 @@ const SignUpForm = () => {
           className="contact-btn-submit"
           disabled={!isFormValid}
           onClick={handleSubmit(onSubmit)}
+          // onClick={() => {
+          //   setRenderPage(RENDER_PAGE.summary);
+          // }}
         >
           Next
         </MNButton>
