@@ -6,21 +6,26 @@ import { useEffect, useRef } from "react";
 
 import { useBreakpoint } from "utils/global";
 import { SiteLogo } from "assets";
-import { useMNDialogStore } from "components/MNDialog/store";
-import ConsentDialog from "./ConsentDialog/ConsentDialog";
+// import { useMNDialogStore } from "components/MNDialog/store";
+// import ConsentDialog from "./ConsentDialog/ConsentDialog";
 import { useLoginStore } from "./useLoginStore";
 import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import { RENDER_PAGE } from "./config";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useAuthStore } from "stores/global/auth";
 
 const LogIn = () => {
-  const { showDialog } = useMNDialogStore();
+  // const { showDialog } = useMNDialogStore();
   // const { goTo } = useNavigateAnimation();
   const { renderPage, setRenderPage, emailAddress } = useLoginStore();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const isFirstTimeLogin = true; // todo api integration here
+  // const isFirstTimeLogin = true; // todo api integration here
+  const { setAuthUser } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -57,9 +62,11 @@ const LogIn = () => {
               <MNOtpScreen
                 emailAddress={emailAddress}
                 handleSubmitOTP={() => {
-                  if (isFirstTimeLogin) {
-                    showDialog({ dialogComponent: <ConsentDialog /> });
-                  }
+                  setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
+                  goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
+                  // if (isFirstTimeLogin) {
+                  //   showDialog({ dialogComponent: <ConsentDialog /> });
+                  // }
                 }}
               />
             </SwiperSlide>
