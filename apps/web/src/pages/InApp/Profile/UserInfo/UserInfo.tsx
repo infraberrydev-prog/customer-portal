@@ -208,9 +208,9 @@ const UserInfo = () => {
     <div
       className={`user-info-card mn-card secondary mn-border-color ${breakpoint}`}
     >
-      <div className="user-form-ctnr">
-        <FormProvider {...useFormMethods}>
-          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+      <FormProvider {...useFormMethods}>
+        <div className="user-form-ctnr">
+          <div className="mn-flex gap-16 user-inputs-ctnr">
             <MNFormInput className="user-info-inputs" {...firstNameField} />
             <MNFormInput className="user-info-inputs" {...lastNameField} />
           </div>
@@ -250,8 +250,8 @@ const UserInfo = () => {
               {...registrationDateField}
             />
           </div>
-        </FormProvider>
-      </div>
+        </div>
+      </FormProvider>
       <IonLabel className="user-info-updated-date">{`Last updated: ${lastUpdateDate}`}</IonLabel>
       <MNButton className="user-info-save-btn" onClick={handleSubmit(onSubmit)}>
         Save Changes

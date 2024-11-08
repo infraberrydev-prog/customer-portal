@@ -7,6 +7,7 @@ import ForgotPassword from "pages/Landing/ForgotPassword/ForgotPassword";
 import ResetPassword from "pages/Landing/ResetPassword/ResetPassword";
 import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
+import SignUp from "../pages/Landing/SignUp/SignUp";
 
 const PublicRoutes = () => {
   return [
@@ -16,6 +17,10 @@ const PublicRoutes = () => {
         {
           element: <LogIn />,
           path: ROUTES_URL.logIn,
+        },
+        {
+          element: <SignUp />,
+          path: ROUTES_URL.signUp,
         },
         {
           element: <ForgotPassword />,

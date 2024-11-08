@@ -16,9 +16,10 @@ const useBreakpoint = createBreakpoint({
 interface iHeader {
   // note in ionic-react needs to add ref to handle scroll
   pageRef: MutableRefObject<HTMLIonContentElement>;
+  hideItems?: boolean;
 }
 
-const Header: FC<iHeader> = ({ pageRef }) => {
+const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
   const breakpoint = useBreakpoint();
   const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
 
@@ -34,75 +35,77 @@ const Header: FC<iHeader> = ({ pageRef }) => {
       >
         <HeaderLogo />
       </div>
-      <nav className="landing-nav">
-        <ul className="landing-nav-list">
-          <li className="landing-nav-item">
-            <a
-              onClick={() => {
-                window.location.href = ROUTES_URL.landing.index;
-              }}
-              className={`landing-nav-link primary`}
-            >
-              Home
-            </a>
-          </li>
-          <li className="landing-nav-item">
-            <a
-              onClick={() => {
-                window.location.href = ROUTES_URL.landing.ourStory;
-              }}
-              className={`landing-nav-link primary`}
-            >
-              Our Story
-            </a>
-          </li>
-          <li className="landing-nav-item">
-            <a
-              onClick={() => {
-                window.location.href = ROUTES_URL.landing.healthContent;
-              }}
-              className={`landing-nav-link primary`}
-            >
-              Health Content
-            </a>
-          </li>
-          <li className="landing-nav-item">
-            <a
-              onClick={() => {
-                window.location.href = ROUTES_URL.landing.contactUs;
-              }}
-              className={`landing-nav-link primary`}
-            >
-              Contact Us
-            </a>
-          </li>
-        </ul>
-        <DropdownButton
-          items={[
-            {
-              text: "Be a Merchant",
-              handleOnClick: () => {
-                window.location.href = ROUTES_URL.landing.merchant;
+      {!hideItems && (
+        <nav className="landing-nav">
+          <ul className="landing-nav-list">
+            <li className="landing-nav-item">
+              <a
+                onClick={() => {
+                  window.location.href = ROUTES_URL.landing.index;
+                }}
+                className={`landing-nav-link primary`}
+              >
+                Home
+              </a>
+            </li>
+            <li className="landing-nav-item">
+              <a
+                onClick={() => {
+                  window.location.href = ROUTES_URL.landing.ourStory;
+                }}
+                className={`landing-nav-link primary`}
+              >
+                Our Story
+              </a>
+            </li>
+            <li className="landing-nav-item">
+              <a
+                onClick={() => {
+                  window.location.href = ROUTES_URL.landing.healthContent;
+                }}
+                className={`landing-nav-link primary`}
+              >
+                Health Content
+              </a>
+            </li>
+            <li className="landing-nav-item">
+              <a
+                onClick={() => {
+                  window.location.href = ROUTES_URL.landing.contactUs;
+                }}
+                className={`landing-nav-link primary`}
+              >
+                Contact Us
+              </a>
+            </li>
+          </ul>
+          <DropdownButton
+            items={[
+              {
+                text: "Be a Merchant",
+                handleOnClick: () => {
+                  window.location.href = ROUTES_URL.landing.merchant;
+                },
               },
-            },
-            {
-              text: "Be a Customer",
-              handleOnClick: () => {
-                window.location.href = ROUTES_URL.landing.customer;
+              {
+                text: "Be a Customer",
+                handleOnClick: () => {
+                  window.location.href = ROUTES_URL.landing.customer;
+                },
               },
-            },
-            {
-              text: "Beneficiaries",
-              handleOnClick: () => {
-                window.location.href = ROUTES_URL.landing.beneficiaries;
+              {
+                text: "Beneficiaries",
+                handleOnClick: () => {
+                  window.location.href = ROUTES_URL.landing.beneficiaries;
+                },
               },
-            },
-          ]}
-          btnLabel="Be Our Partner"
-          btnStyles="be-partner-btn dark"
-          pageRef={pageRef}
-        />
-      </nav>
+            ]}
+            btnLabel="Be Our Partner"
+            btnStyles="be-partner-btn dark"
+            pageRef={pageRef}
+          />
+        </nav>
+      )}
     </div>
   );
 };

@@ -3,14 +3,16 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 100%;
 
   .mn-select-error-helper {
     position: absolute;
-    bottom: 0px;
+    bottom: -2px;
     padding-left: 10px;
     font-size: 13px;
   }
 }
+
 .mn-select-input {
   transition: all 200ms ease-in-out;
   --background: white;
@@ -45,6 +47,9 @@
 
   &.no-margin {
     margin-bottom: unset;
+  }
+  &::part(placeholder) {
+    color: #0a121a;
   }
 }
 .input-bottom {

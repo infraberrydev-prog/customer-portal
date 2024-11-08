@@ -1,0 +1,52 @@
+.sign-up-page-content {
+  background-color: #fbf6ed;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-direction: column;
+  &.mobile,
+  &.tablet {
+    padding: 62px 16px 0px 16px;
+    .sign-up-container {
+      row-gap: 24px;
+      .sign-up-logo {
+        height: 32px;
+        width: 244px;
+      }
+      .sign-up-card {
+        width: 100%;
+        .form-title {
+          font-size: 32px;
+        }
+      }
+    }
+  }
+}
+
+.sign-up-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  width: 100%;
+  .sign-up-logo {
+    width: 325px;
+    height: 47px;
+  }
+}
+
+.swiperSignUp {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  row-gap: 24px;
+  width: 100%;
+  height: 100%;
+  padding: 124px 0px;
+}
