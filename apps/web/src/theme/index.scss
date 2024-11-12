@@ -190,12 +190,12 @@ ion-content::part(scroll) {
   &.text-center {
     text-align: center;
   }
-  .highlight-text {
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-    color: #52a1ff;
-  }
+}
+.highlight-text {
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  color: #52a1ff;
 }
 
 // status tag

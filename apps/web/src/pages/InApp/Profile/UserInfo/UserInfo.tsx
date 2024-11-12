@@ -23,6 +23,8 @@ import { useBreakpoint } from "utils/global";
 interface iUserInfoForm {
   firstName: string;
   lastName: string;
+  middleName: string;
+  extensionName: string;
   gender: string;
   dateOfBirth: string;
   height: string;
@@ -30,7 +32,7 @@ interface iUserInfoForm {
   bmi: string;
   bloodPressure: string;
   bloodSugar: string;
-  totalCholesterol: string;
+  contactNumber: string;
 }
 
 const UserInfo = () => {
@@ -46,6 +48,7 @@ const UserInfo = () => {
     name: "dateOfBirth",
     title: "Date of Birth",
     presentation: "date",
+    showRequiredMarker: true,
     rules: {
       required: "This is required.",
     },
@@ -55,7 +58,8 @@ const UserInfo = () => {
     label: "First Name",
     name: "firstName",
     type: "text",
-    placeholder: "",
+    placeholder: "Enter First Name",
+    showRequiredMarker: true,
     rules: {
       required: "This is required.",
     },
@@ -64,10 +68,25 @@ const UserInfo = () => {
     label: "Last Name",
     name: "lastName",
     type: "text",
-    placeholder: "",
+    placeholder: "Enter Last Name",
+    showRequiredMarker: true,
     rules: {
       required: "This is required.",
     },
+  };
+
+  const middleNameField: MNFormInputProps = {
+    label: "Middle Name",
+    name: "middleName",
+    type: "text",
+    placeholder: "Enter Middle Name",
+  };
+
+  const extensionNameField: MNFormInputProps = {
+    label: "Extension / Suffix",
+    name: "extensionName",
+    type: "text",
+    placeholder: "Jr., Sr., I, II, III, etc.",
   };
 
   const genderField: MNFormSelectInputProps = {
@@ -75,6 +94,7 @@ const UserInfo = () => {
     name: "gender",
     type: "text",
     placeholder: "Select a gender",
+    showRequiredMarker: true,
     selectOptions: Object.entries(GENDER_CONFIG).map(([key, value]) => {
       return {
         value: value.id,
@@ -87,52 +107,90 @@ const UserInfo = () => {
     },
   };
 
-  const heightField: MNFormInputProps = {
-    label: "Height",
-    name: "height",
+  const streeAddressField: MNFormInputProps = {
+    label: "Street Address",
+    name: "streetAddress",
     type: "text",
-    placeholder: "",
-    showOptionalMarker: true,
+    placeholder: "Enter Street Address",
+    showRequiredMarker: true,
+    rules: {
+      required: "Please Enter Street Address",
+    },
   };
 
-  const weightField: MNFormInputProps = {
-    label: "Weight",
-    name: "weight",
+  const municipalityField: MNFormSelectInputProps = {
+    label: "Municipality / City",
+    name: "municipality",
     type: "text",
-    placeholder: "",
-    showOptionalMarker: true,
+    placeholder: "Select Municipality / City",
+    showRequiredMarker: true,
+    selectOptions: Object.entries({ mm: { name: "Taguig City", id: 1 } }).map(
+      ([key, value]) => {
+        return {
+          value: value.id,
+          key: key,
+          label: value.name,
+        };
+      }
+    ),
+    rules: {
+      required: "Please Select Municipality / City",
+    },
   };
 
-  const bmiField: MNFormInputProps = {
-    label: "BMI",
-    name: "bmi",
+  const provinceField: MNFormSelectInputProps = {
+    label: "Province",
+    name: "province",
     type: "text",
-    placeholder: "",
-    showOptionalMarker: true,
+    placeholder: "Please Select Province",
+    showRequiredMarker: true,
+    selectOptions: Object.entries({ ph: { name: "Metro Manila", id: 1 } }).map(
+      ([key, value]) => {
+        return {
+          value: value.id,
+          key: key,
+          label: value.name,
+        };
+      }
+    ),
+    rules: {
+      required: "Please Select Province",
+    },
   };
 
-  const bloodPressureField: MNFormInputProps = {
-    label: "Blood Pressure",
-    name: "bloodPressure",
+  const zipCodeField: MNFormInputProps = {
+    label: "Zip Code",
+    name: "zipCode",
     type: "text",
-    placeholder: "",
-    showOptionalMarker: true,
+    placeholder: "Enter Zip Code",
   };
 
-  const bloodSugarField: MNFormInputProps = {
-    label: "Blood Sugar",
-    name: "bloodSugar",
+  const emailField: MNFormInputProps = {
+    label: "Email",
+    name: "email",
     type: "text",
-    placeholder: "",
-    showOptionalMarker: true,
+    placeholder: "juandelacruz@gmail.com",
+    disabled: true,
+    defaultValue: "juandelacruz@gmail.com",
   };
 
-  const totalCholesterolField: MNFormInputProps = {
-    label: "Total Cholesterol",
-    name: "totalCholesterol",
+  const contactNumberField: MNFormInputProps = {
+    label: "Contact Number",
+    name: "contactNumber",
     type: "text",
-    placeholder: "",
-    showOptionalMarker: true,
+    placeholder: "+63",
+    showRequiredMarker: true,
+    rules: {
+      required: "Please Enter Contact Number",
+    },
+  };
+
+  const registrationDateField: MNFormInputProps = {
+    label: "Date of Registration",
+    name: "contactNumber",
+    type: "text",
+    placeholder: "11/11/2024",
+    disabled: true,
   };
 
   const onSubmit: SubmitHandler<iUserInfoForm> = (data) => {
@@ -150,11 +208,15 @@ const UserInfo = () => {
     <div
       className={`user-info-card mn-card secondary mn-border-color ${breakpoint}`}
     >
-      <div className="user-form-ctnr">
-        <FormProvider {...useFormMethods}>
-          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+      <FormProvider {...useFormMethods}>
+        <div className="user-form-ctnr">
+          <div className="mn-flex gap-16 user-inputs-ctnr">
             <MNFormInput className="user-info-inputs" {...firstNameField} />
             <MNFormInput className="user-info-inputs" {...lastNameField} />
+          </div>
+          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+            <MNFormInput className="user-info-inputs" {...middleNameField} />
+            <MNFormInput className="user-info-inputs" {...extensionNameField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormSelectInput className="user-info-inputs" {...genderField} />
@@ -165,22 +227,31 @@ const UserInfo = () => {
             />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormInput className="user-info-inputs" {...heightField} />
-            <MNFormInput className="user-info-inputs" {...weightField} />
-          </div>
-          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormInput className="user-info-inputs" {...bmiField} />
-            <MNFormInput className="user-info-inputs" {...bloodPressureField} />
-          </div>
-          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormInput className="user-info-inputs" {...bloodSugarField} />
-            <MNFormInput
+            <MNFormInput className="user-info-inputs" {...streeAddressField} />
+            <MNFormSelectInput
               className="user-info-inputs"
-              {...totalCholesterolField}
+              {...municipalityField}
             />
           </div>
-        </FormProvider>
-      </div>
+          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+            <MNFormSelectInput
+              className="user-info-inputs"
+              {...provinceField}
+            />
+            <MNFormInput className="user-info-inputs" {...zipCodeField} />
+          </div>
+          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+            <MNFormInput className="user-info-inputs" {...emailField} />
+            <MNFormInput className="user-info-inputs" {...contactNumberField} />
+          </div>
+          <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+            <MNFormInput
+              className="user-info-inputs"
+              {...registrationDateField}
+            />
+          </div>
+        </div>
+      </FormProvider>
       <IonLabel className="user-info-updated-date">{`Last updated: ${lastUpdateDate}`}</IonLabel>
       <MNButton className="user-info-save-btn" onClick={handleSubmit(onSubmit)}>
         Save Changes

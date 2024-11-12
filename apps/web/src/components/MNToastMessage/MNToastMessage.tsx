@@ -20,6 +20,7 @@ export const showToast = (type: ToastType, { title, message }: ToastParams) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
+    icon: false,
   };
 
   toast[type](

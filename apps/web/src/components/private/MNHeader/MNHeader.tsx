@@ -13,7 +13,7 @@ import ROUTES_URL from "../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation";
 import { useMNDialogStore } from "../../MNDialog/store";
 import LogOutDialog from "./LogOutDialog/LogOutDialog";
-import MNWallet from "../../MNWallet/MNWallet";
+// import MNWallet from "../../MNWallet/MNWallet";
 import { PAGE_VIEW_CONFIG } from "../../../types/Global/constants";
 import { compact } from "lodash";
 import { useAuthStore } from "../../../stores/global/auth";
@@ -37,6 +37,7 @@ const MNHeader = ({
             isHrRole && {
               icon: <IonIcon src={sync} />,
               text: "Switch to Company View",
+              hidden: true,
               handleOnClick: () => {
                 setPageView(PAGE_VIEW_CONFIG.hr);
               },
@@ -83,7 +84,7 @@ const MNHeader = ({
           </IonMenuToggle>
         )}
         <div className="mn-wallet-tray">
-          <MNWallet />
+          {/* <MNWallet /> temporary remove wallet */}
           <MNSytemTray
             pageRef={pageRef}
             dropdownItems={[

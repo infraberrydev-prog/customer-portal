@@ -32,6 +32,10 @@ import ProductsIcon from "./products.svg?react";
 import WalletIcon from "./wallet.svg?react";
 import AccountsIcon from "./accounts.svg?react";
 import HealthConfigIcon from "./health-config.svg?react";
+import TablerStethoscope from "./tabler_stethoscope.svg?react";
+
+import SummaryIcon from "./summary.svg?react";
+import SuccessStarsIcon from "./success-stars.svg?react";
 
 export {
   SiteLogo,
@@ -67,4 +71,7 @@ export {
   SettingNoDataIcon,
   NoSearchResult,
   DisburseCoinNumber,
+  TablerStethoscope,
+  SummaryIcon,
+  SuccessStarsIcon,
 };

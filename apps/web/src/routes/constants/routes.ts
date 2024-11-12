@@ -14,7 +14,10 @@ const ROUTES_URL = {
   },
   home: {
     index: "/home",
-    transactionDetails: "/home/id" // static
+    transactionDetails: "/home/id", // static
+  },
+  konsultaProfile: {
+    index: "/konsulta-profile",
   },
   healthCredits: {
     index: "/health-credits",
@@ -46,6 +49,7 @@ const ROUTES_URL = {
     index: "/authentication",
   },
   notAllowed: "/403",
+  signUp: "/sign-up",
   logIn: "/login",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password/:token",

@@ -111,7 +111,9 @@ export const MNFormInput = (props: MNFormInputProps) => {
                 hasErrors && "ion-invalid"
               } ${true && "ion-touched"} ${
                 noMargin ? "no-margin" : ""
-              } ${type} ${className !== undefined ? className : ""}`} // !workaround istouched in react-hook-form not working??
+              } ${type} ${className !== undefined ? className : ""} ${
+                type === "tel" && "mn-tel-contact-number"
+              }`} // !workaround istouched in react-hook-form not working??
               value={value || ""}
               onIonInput={({ detail: { value } }) => {
                 onChange(value);

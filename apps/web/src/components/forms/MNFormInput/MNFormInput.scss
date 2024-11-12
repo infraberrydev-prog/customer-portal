@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 100%;
 }
 .success-msg {
   position: absolute;
@@ -27,7 +28,7 @@
     margin-left: 4px; // Adds a small space before the asterisk, adjust as needed
   }
   .optional {
-    color: #A3A7AB;
+    color: #a3a7ab;
     margin-left: 4px;
   }
   &.isSmallDevice {
@@ -99,4 +100,17 @@
       padding-left: 8px;
     }
   }
+}
+
+.mn-tel-contact-number input {
+  padding-left: 27px !important;
+}
+
+.mn-tel-contact-number::before {
+  content: "+63";
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  z-index: 999;
+  color: #a3a7ab;
 }

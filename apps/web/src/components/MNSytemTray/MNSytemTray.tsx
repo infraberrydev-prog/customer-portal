@@ -1,7 +1,7 @@
 import { IonButton, IonIcon, IonLabel } from "@ionic/react";
 import "./MNSytemTray.scss";
 import { useLocation } from "react-router-dom";
-import {
+import React, {
   FC,
   MouseEvent,
   MutableRefObject,
@@ -19,6 +19,7 @@ interface iMNSytemTray {
   dropdownItems: {
     icon: React.ReactNode;
     text: string;
+    hidden?: boolean;
     handleOnClick: () => void;
   }[];
   pageRef: MutableRefObject<HTMLDivElement | null>;
@@ -117,7 +118,8 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
                 {userName}
               </IonLabel>
               <div className={`mn-header-user-role ${userRole}`}>
-                {userRole}
+                {/* {userRole} // temporary comment*/}
+                Customer
               </div>
             </div>
           )}
@@ -130,6 +132,10 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
       {isOpen && (
         <div className="mn-header-dropdown-menu">
           {dropdownItems.map((dropdownItem, index) => {
+            if (dropdownItem.hidden) {
+              return <React.Fragment key={index}></React.Fragment>;
+            }
+
             return (
               <div
                 className="mn-header-dropdown-item"

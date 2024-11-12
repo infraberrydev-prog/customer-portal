@@ -5,13 +5,14 @@ import {
   HomeIcon,
   ProductsIcon,
   WalletIcon,
+  TablerStethoscope,
 } from "../../assets";
 import ROUTES_URL from "../../routes/constants/routes";
-
 
 // TODO: change or transfer this in permission config
 export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.home.index,
+  ROUTES_URL.konsultaProfile.index,
   ROUTES_URL.healthCredits.index,
   ROUTES_URL.healthGoals.index,
   ROUTES_URL.healthGoals.addHealthGoal,
@@ -30,12 +31,17 @@ export const HR_ALLOWED_URLS = [
   ROUTES_URL.companyProfile.index,
 ];
 
-
 export const EMPLOYEE_NAV_ITEMS = [
   {
     url: ROUTES_URL.home.index,
     text: "Home",
     icon: <HomeIcon />,
+    hidden: true,
+  },
+  {
+    url: ROUTES_URL.konsultaProfile.index,
+    text: "Konsulta Profile",
+    icon: <TablerStethoscope />,
   },
   {
     url: ROUTES_URL.healthCredits.index,
@@ -55,6 +61,7 @@ export const HR_NAV_ITEMS = [
     url: ROUTES_URL.home.index,
     text: "Home",
     icon: <HomeIcon />,
+    hidden: true,
   },
   { url: ROUTES_URL.accounts.index, text: "Accounts", icon: <AccountsIcon /> },
   {
