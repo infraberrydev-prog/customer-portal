@@ -246,7 +246,7 @@ const UserInfo = () => {
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormInput
-              className="user-info-inputs"
+              className="user-info-inputs dateReg"
               {...registrationDateField}
             />
           </div>

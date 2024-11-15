@@ -13,6 +13,8 @@ const Profile = () => {
   const { setBreadcrumbsItems } = useHeaderStore();
   const breakpoint = useBreakpoint();
 
+  const isUserKppMember = true; // todo: update this add this to userAuthStore and API integration
+
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
   }, []);
@@ -24,6 +26,25 @@ const Profile = () => {
           <IonLabel className="profile-description-page">
             Edit your personal details below.
           </IonLabel>
+          {isUserKppMember && (
+            <IonLabel className="profile-kpp-note">
+              Note: Updating your personal details will only affect your{" "}
+              <b>MediFlex</b> profile. To update your Konsulta information, log
+              in to{" "}
+              <span
+                className="profile-kpp-redirect"
+                onClick={() => {
+                  window.open(
+                    "https://memberinquiry.philhealth.gov.ph/member/",
+                    "newTab"
+                  );
+                }}
+              >
+                PhilHealth member portal
+              </span>
+              .
+            </IonLabel>
+          )}
         </div>
         <UserInfo />
         <ResetPasswordForm type="change" />
