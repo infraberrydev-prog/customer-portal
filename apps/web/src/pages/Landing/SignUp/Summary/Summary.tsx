@@ -2,7 +2,7 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../../utils/global";
 import "./Summary.scss";
 import { SuccessStarsIcon, SummaryIcon } from "../../../../assets";
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 import { isEmpty } from "lodash";
 import {
   MNFormCheckbox,
@@ -17,25 +17,24 @@ import { useMNDialogStore } from "../../../../components/MNDialog/store";
 import ConsentDialog from "../ConsentDialog/ConsentDialog";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import BeneficiaryIdentification from "./BeneficiaryIdentification";
 
 export interface iSummaryForm {
   isAgreeConsent: boolean;
 }
 
-const TextValuePair: FC<{
+export const TextValuePair: FC<{
   text: string;
   value: string;
   className?: string;
 }> = ({ text, value, className }) => {
   return (
     <div className={`mn-flex column`}>
-      <IonLabel className={`pair text mn-ellipsis ${className}`}>
+      <IonLabel className={`pair mn-text-nowrap text ${className}`}>
         {text}
       </IonLabel>
       <IonLabel
-        className={`pair value ${
-          isEmpty(value) && "empty"
-        } mn-ellipsis ${className}`}
+        className={`pair value ${isEmpty(value) && "empty"} ${className}`}
       >
         {!isEmpty(value) ? value : "N/A"}
       </IonLabel>
@@ -52,21 +51,38 @@ const Summary = () => {
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
-  const [setRenderPage, signUpFormValues, isSuccess, resetSignUp] =
-    useSignUpStore(
-      (store) => [
-        store.setRenderPage,
-        store.signUpFormValues,
-        store.isSuccess,
-        store.resetSignUp,
-      ],
-      shallow
-    );
+  const [
+    setRenderPage,
+    signUpFormValues,
+    kppFormValues,
+    isSuccess,
+    resetSignUp,
+  ] = useSignUpStore(
+    (store) => [
+      store.setRenderPage,
+      store.signUpFormValues,
+      store.kppFormValues,
+      store.isSuccess,
+      store.resetSignUp,
+    ],
+    shallow
+  );
   const { handleSubmit, watch } = useFormMethods;
   const breakpoint = useBreakpoint();
+  const [agreeConsentLabel, setAgreeConnsentLabel] = useState<string>("");
+
+  useEffect(
+    () =>
+      setAgreeConnsentLabel(
+        kppFormValues?.philHealthId
+          ? "(REQUIRED) I confirm that I agree to the"
+          : "I agree to the"
+      ),
+    [kppFormValues?.philHealthId]
+  );
 
   const agreeConsentField: MNFormCheckboxProps = {
-    label: `I agree to the <span class="highlight-text">Terms & Conditions</span> and <span class="highlight-text">Privacy Policy</span>.`,
+    label: `${agreeConsentLabel} <span class="highlight-text">Terms & Conditions</span> and <span class="highlight-text">Privacy Policy</span>.`,
     name: "isAgreeConsent",
     className: "ion-no-padding ion-no-margin",
   };
@@ -165,11 +181,35 @@ const Summary = () => {
           />
         </div>
       </div>
+
+      {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
+
       {!isSuccess && (
-        <div className="field-row box">
-          <FormProvider {...useFormMethods}>
-            <MNFormCheckbox {...agreeConsentField} />
-          </FormProvider>
+        <div className="fields-container box">
+          {kppFormValues?.philHealthId && (
+            <div className="consent-content">
+              <IonLabel className="field-title">
+                Certification and Consent for Data Processing and FPE
+                Declaration
+              </IonLabel>
+              <div className="field-desc">
+                By completing and submitting this
+                <strong>PhilHealth Konsulta Registration Form</strong>, I hereby
+                certify that I did not avail of FPE in other KPP. Moreover, I
+                grant my free and voluntary consent to the collection,
+                transmission and processing of my personal data and health
+                records to PhilHealth for the purpose of paying and monitoring
+                the provider for the Konsulta benefit in accordance with
+                Republic Act No. 10173, otherwise known as the “Data Privacy Act
+                of 2012”.
+              </div>
+            </div>
+          )}
+          <div className="consent-chk-box">
+            <FormProvider {...useFormMethods}>
+              <MNFormCheckbox {...agreeConsentField} />
+            </FormProvider>
+          </div>
         </div>
       )}
       <div className={`summary-action-btns ${isSuccess && "column"}`}>
@@ -201,7 +241,11 @@ const Summary = () => {
               fill="outline"
               color="primary"
               onClick={() => {
-                setRenderPage(RENDER_PAGE.signUp);
+                setRenderPage(
+                  kppFormValues?.philHealthId
+                    ? RENDER_PAGE.KPPForm
+                    : RENDER_PAGE.signUp
+                );
               }}
             >
               Previous

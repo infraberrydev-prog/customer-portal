@@ -66,7 +66,11 @@ const SignUpForm = () => {
     console.log("data --- ", data);
     try {
       setSignUpFormValues(data);
-      setRenderPage(RENDER_PAGE.summary);
+      if (data.mediflexSignUp) {
+        setRenderPage(RENDER_PAGE.summary);
+      } else if (data.kppSignUp) {
+        setRenderPage(RENDER_PAGE.KPPForm);
+      }
     } catch (error) {
       console.log("onSubmit -- ", error);
     }
@@ -99,7 +103,7 @@ const SignUpForm = () => {
     formValues.province &&
     formValues.emailAddress &&
     formValues.contactNumber &&
-    formValues.mediflexSignUp;
+    (formValues.mediflexSignUp || formValues.kppSignUp);
 
   console.log("formState --- ", formState, formState.defaultValues);
 

@@ -12,6 +12,7 @@ import { RENDER_PAGE } from "./config";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { useSignUpStore } from "./useSignUpStore";
 import SignUpForm from "./SignUpForm/SignUpForm";
+import KPPForm from "./KPPForm/KPPForm";
 import Summary from "./Summary/Summary";
 
 const SignUp = () => {
@@ -47,11 +48,14 @@ const SignUp = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
-            autoHeight={true}
+            // autoHeight={true}
           >
             <SiteLogo className="sign-up-logo" />
             <SwiperSlide>
               <SignUpForm />
+            </SwiperSlide>
+            <SwiperSlide>
+              <KPPForm />
             </SwiperSlide>
             <SwiperSlide>
               <Summary />

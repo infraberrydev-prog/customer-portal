@@ -1,4 +1,5 @@
 export const RENDER_PAGE = {
   signUp: 0,
-  summary: 1,
+  KPPForm: 1,
+  summary: 2,
 };

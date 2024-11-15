@@ -63,6 +63,10 @@ ion-content::part(scroll) {
   text-overflow: ellipsis;
 }
 
+.mn-text-nowrap {
+  text-wrap: nowrap;
+}
+
 .mn-font-m {
   font-size: $fontSizeMedium;
 }

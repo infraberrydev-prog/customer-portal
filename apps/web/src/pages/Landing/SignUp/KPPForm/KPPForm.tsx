@@ -1,0 +1,305 @@
+import { IonLabel } from "@ionic/react";
+import { shallow } from "zustand/shallow";
+import "./KPPForm.scss";
+import { useBreakpoint } from "../../../../utils/global";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import {
+  MNFormInput,
+  MNFormInputProps,
+} from "components/forms/MNFormInput/MNFormInput";
+import { MNButton } from "../../../../components/MNButton/MNButton";
+import {
+  MNFormRadioBox,
+  MNFormRadioBoxProps,
+} from "components/forms/MNFormRadioBox/MNFormRadioBox";
+import {
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import { useEffect } from "react";
+import { useSignUpStore } from "../useSignUpStore";
+import { RENDER_PAGE } from "../config";
+import { isNull } from "lodash";
+import KPPBanner from "./KPPBanner/KPPBanner";
+import { searchOutline } from "ionicons/icons";
+import DependentInformation from "./DependentInformation";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningDialog from "../WarningDialog/WarningDialog";
+
+export interface iDependent {
+  firstName?: string;
+  lastName?: string;
+  middleName?: string;
+  extensionName?: string;
+  firstPackage?: string;
+  secondPackage?: string;
+}
+
+export interface iKPPForm {
+  philHealthId: string;
+  memberType: string;
+  registrationType: string;
+  previousPackage?: string;
+  firstPackage: string;
+  secondPackage: string;
+  dependents?: iDependent[];
+}
+
+export const PACKAGE_PROVIDER = [
+  { id: 1, name: "The Medical City - Makati" },
+  { id: 2, name: "Hi-Precision Diagnostics - Bulacan" },
+  { id: 3, name: "MyHealth Clinic - Quezon City" },
+];
+
+const KPPForm = () => {
+  const breakpoint = useBreakpoint();
+  const { showDialog } = useMNDialogStore();
+  const [setKppFormValues, setRenderPage, signUpFormValues] = useSignUpStore(
+    (store) => [
+      store.setKppFormValues,
+      store.setRenderPage,
+      store.signUpFormValues,
+    ],
+    shallow
+  );
+
+  const useFormMethods = useForm<iKPPForm>({
+    mode: "onChange",
+    reValidateMode: "onChange",
+  });
+  const { handleSubmit, watch, setValue, formState, reset } = useFormMethods;
+  const philHealthField: MNFormInputProps = {
+    label: "PhilHealth Identification Number",
+    name: "philHealthId",
+    type: "text",
+    placeholder: "00-000000000-0",
+    rules: {
+      required: "This is required.",
+      pattern: {
+        value: /^\d{2}-\d{9}-\d$/,
+        message:
+          "Invalid format. Use numbers and dash (-) only, ex: 00-000000000-0",
+      },
+    },
+    showRequiredMarker: true,
+  };
+
+  const membershipField: MNFormRadioBoxProps = {
+    radioOption: [
+      {
+        label: "Member",
+        name: "member",
+        value: "Member",
+      },
+      {
+        label: "Dependent",
+        name: "dependent",
+        value: "Dependent",
+      },
+    ],
+    label: "Member Type",
+    name: "memberType",
+    className: "ion-no-padding ion-no-margin kkp-radio-group",
+    rules: {
+      required: "This is required.",
+    },
+    showRequiredMarker: true,
+  };
+
+  const registrationField: MNFormRadioBoxProps = {
+    radioOption: [
+      {
+        label: "New Registration of KPP ",
+        name: "newRegistration",
+        value: "New Registration of KPP",
+      },
+      {
+        label: "Transfer of KPP",
+        name: "transferRegistration",
+        value: "Transfer of KPP",
+      },
+    ],
+    label: "Registration Type",
+    name: "registrationType",
+    className: "ion-no-padding ion-no-margin kkp-radio-group",
+    rules: {
+      required: "This is required.",
+    },
+    showRequiredMarker: true,
+  };
+
+  const previousPackageField: MNFormSelectInputProps = {
+    label: "Previous Konsulta Package Provider (KPP)",
+    labelIcon: searchOutline,
+    name: "previousPackage",
+    type: "text",
+    placeholder: "Provider Name",
+    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
+      return {
+        value: value.name,
+        key: key,
+        label: value.name,
+      };
+    }),
+  };
+
+  const firstPackageField: MNFormSelectInputProps = {
+    label: "1st Choice of Konsulta Package Provider (KPP)",
+    labelIcon: searchOutline,
+    name: "firstPackage",
+    type: "text",
+    placeholder: "Provider Name",
+    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
+      return {
+        value: value.name,
+        key: key,
+        label: value.name,
+      };
+    }),
+    rules: {
+      required: "Please provider Name",
+    },
+    showRequiredMarker: true,
+  };
+
+  const secondPackageField: MNFormSelectInputProps = {
+    label: "2nd Choice of Konsulta Package Provider (KPP)",
+    labelIcon: searchOutline,
+    name: "secondPackage",
+    type: "text",
+    placeholder: "Provider Name",
+    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
+      return {
+        value: value.name,
+        key: key,
+        label: value.name,
+      };
+    }),
+  };
+
+  const onSubmit: SubmitHandler<iKPPForm> = (data) => {
+    console.log("data --- ", data);
+    try {
+      setKppFormValues(data);
+      setRenderPage(RENDER_PAGE.summary);
+    } catch (error) {
+      console.log("onSubmit -- ", error);
+    }
+  };
+
+  const watchRegistrationType = watch("registrationType");
+  const watchMemberType = watch("memberType");
+
+  useEffect(() => {
+    if (watchRegistrationType != "Transfer of KPP") {
+      setValue("previousPackage", undefined);
+    }
+  }, [watchRegistrationType]);
+
+  // Watch all form fields
+  const formValues = watch();
+
+  // Check if all required fields have values
+  const isFormValid =
+    formValues.philHealthId &&
+    formValues.memberType &&
+    formValues.registrationType &&
+    formValues.firstPackage;
+
+  console.log("formState --- ", formState, formState.defaultValues);
+
+  useEffect(() => {
+    if (isNull(signUpFormValues)) {
+      reset();
+    }
+  }, [signUpFormValues]);
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const charCode = event.key;
+    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
+    if (!/^[0-9-]$/.test(charCode) && event.key !== "Backspace") {
+      event.preventDefault();
+    }
+  };
+  return (
+    <div
+      className={`kpp-form-card ${breakpoint} mn-card secondary mn-bd-color`}
+    >
+      <div className="form-header-cntr">
+        <IonLabel className="su-title">Be a Konsulta Member</IonLabel>
+        <IonLabel className="su-description">
+          Enter your PhilHealth credentials to sign up for Konsulta.
+        </IonLabel>
+      </div>
+      <KPPBanner />
+      <div className="su-note-box">
+        <IonLabel className="su-note">
+          <b>Note:</b> Closing or refreshing the browser will clear all the
+          information you have entered.
+        </IonLabel>
+      </div>
+      <FormProvider {...useFormMethods}>
+        <div className="fields-container">
+          <IonLabel className="field-title">
+            Beneficiary Identification
+          </IonLabel>
+          <div className="field-row">
+            <MNFormInput
+              {...philHealthField}
+              maxlength={14}
+              onKeyDown={handleKeyDown}
+            />
+          </div>
+          <div className="field-row">
+            <MNFormRadioBox {...membershipField} />
+          </div>
+          <div className="field-row">
+            <MNFormRadioBox {...registrationField} />
+          </div>
+        </div>
+        <div className="fields-container group">
+          <div className="field-row">
+            <IonLabel className="field-title">
+              Select Konsulta Package Provider
+            </IonLabel>
+          </div>
+          {watchRegistrationType === "Transfer of KPP" && (
+            <div className="field-row">
+              <MNFormSelectInput {...previousPackageField} />
+            </div>
+          )}
+          <div className="field-row">
+            <MNFormSelectInput {...firstPackageField} />
+          </div>
+          <div className="field-row">
+            <MNFormSelectInput {...secondPackageField} />
+          </div>
+        </div>
+        {watchMemberType === "Member" && <DependentInformation />}
+        <div className={`kpp-action-btns`}>
+          <MNButton
+            fill="outline"
+            color="primary"
+            onClick={() => {
+              // show dialog if the form has been touched
+              console.info(formState)
+              showDialog({ dialogComponent: <WarningDialog /> });
+              // if (formState.isDirty) {
+              //   showDialog({ dialogComponent: <WarningDialog /> });
+              // } else {
+              //   setRenderPage(RENDER_PAGE.signUp);
+              // }
+            }}
+          >
+            Previous
+          </MNButton>
+          <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
+            Next
+          </MNButton>
+        </div>
+      </FormProvider>
+    </div>
+  );
+};
+
+export default KPPForm;

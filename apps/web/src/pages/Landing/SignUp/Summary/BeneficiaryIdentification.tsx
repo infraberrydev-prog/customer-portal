@@ -1,0 +1,94 @@
+import React from "react";
+import { IonLabel } from "@ionic/react";
+import "./Summary.scss";
+import { useSignUpStore } from "../useSignUpStore";
+import { shallow } from "zustand/shallow";
+import { TextValuePair } from "./Summary";
+import { isEmpty } from "lodash";
+
+const BeneficiaryIdentification = () => {
+  const [kppFormValues] = useSignUpStore(
+    (store) => [store.kppFormValues],
+    shallow
+  );
+
+  return (
+    <>
+      <div className="fields-container">
+        <IonLabel className="field-title">Beneficiary Identification</IonLabel>
+        <div className="field-row">
+          <TextValuePair
+            text="PhilHealth Identification Number"
+            value={kppFormValues?.philHealthId ?? ""}
+          />
+        </div>
+        <div className="field-row">
+          <TextValuePair
+            text="Membership Type"
+            value={kppFormValues?.memberType ?? ""}
+          />
+        </div>
+        <div className="field-row">
+          <TextValuePair
+            text="Registration Type"
+            value={kppFormValues?.registrationType ?? ""}
+          />
+        </div>
+        <div className="field-row">
+          <TextValuePair
+            text="1st Choice of Konsulta Package Provider (KPP)"
+            value={kppFormValues?.firstPackage ?? ""}
+          />
+          <TextValuePair
+            text="2nd Choice of Konsulta Package Provider (KPP)"
+            value={kppFormValues?.secondPackage ?? ""}
+          />
+        </div>
+      </div>
+      {kppFormValues?.memberType === "Member" && (
+        <div className="fields-container">
+          {!isEmpty(kppFormValues?.dependents) && (
+            <IonLabel className="field-title">
+              Minor Dependents Declaration
+            </IonLabel>
+          )}
+          {kppFormValues?.dependents?.map((dependent, index) => (
+            <React.Fragment key={index}>
+              <IonLabel className="pair text">Dependent {index + 1}</IonLabel>
+              <div className="field-row">
+                <TextValuePair
+                  text="First Name"
+                  value={dependent?.firstName ?? ""}
+                />
+                <TextValuePair
+                  text="Middle Name"
+                  value={dependent?.middleName ?? ""}
+                />
+                <TextValuePair
+                  text="Last Name"
+                  value={dependent?.lastName ?? ""}
+                />
+                <TextValuePair
+                  text="Suffix"
+                  value={dependent?.extensionName ?? ""}
+                />
+              </div>
+              <div className="field-row">
+                <TextValuePair
+                  text="1st Choice of Konsulta Package Provider (KPP)"
+                  value={dependent?.firstPackage ?? ""}
+                />
+                <TextValuePair
+                  text="2nd Choice of Konsulta Package Provider (KPP)"
+                  value={dependent?.secondPackage ?? ""}
+                />
+              </div>
+            </React.Fragment>
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
+
+export default BeneficiaryIdentification;
