@@ -102,6 +102,7 @@ const PersonalInformation = () => {
                 { value: "us", label: "United States" },
                 { value: "ca", label: "Canada" },
                 { value: "mx", label: "Mexico" },
+                { value: "au", label: "Australia" },
               ].filter((item) =>
                 item.label.toLowerCase().includes(query.toLowerCase())
               );

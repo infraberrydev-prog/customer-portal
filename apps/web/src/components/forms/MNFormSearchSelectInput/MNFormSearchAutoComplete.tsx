@@ -15,7 +15,6 @@ import {
   chevronDown,
   chevronUp,
   search,
-  closeCircleOutline,
 } from "ionicons/icons";
 
 import "./MNFormSearchAutoComplete.scss";
@@ -121,14 +120,18 @@ export const MNFormSearchAutoComplete = ({
 
   const handleSelect = (option: iSelectOptions) => {
     setSearchTerm(option.label);
-    setShowDropdown(false);
+    setShowDropdown(false); // Hide dropdown on selection
   };
 
-  const clearSearch = () => {
-    setSearchTerm("");
-    setOptions(selectOptions);
-    setShowDropdown(false);
-    inputRef.current?.setFocus();
+  const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+    setTimeout(() => {
+      e.stopPropagation();
+      const relatedTarget = e.relatedTarget as HTMLElement;
+      if (relatedTarget?.classList.contains("mn-search-item")) {
+        return;
+      }
+      setShowDropdown(false);
+    }, 100);
   };
 
   return (
@@ -139,6 +142,7 @@ export const MNFormSearchAutoComplete = ({
         <div
           className={`mn-input-cta ${className}`}
           onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
           role="combobox"
           aria-expanded={showDropdown}
         >
@@ -167,8 +171,13 @@ export const MNFormSearchAutoComplete = ({
             readonly={formLoading}
             className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
               hasErrors && "ion-invalid"
-            } ${noMargin ? "no-margin" : ""}`}
+            } ${true && "ion-touched"} ${noMargin ? "no-margin" : ""} } ${
+              className !== undefined ? className : ""
+            } `} // !workaround istouched in react-hook-form not working??
             disabled={disabled}
+            errorText={
+              hasErrors ? (errors[name]!.message as string) : "Input invalid"
+            }
           >
             <div slot="label">
               <IonIcon
@@ -177,13 +186,6 @@ export const MNFormSearchAutoComplete = ({
               ></IonIcon>
             </div>
             <div className="end-slots" slot="end">
-              {searchTerm && (
-                <IonIcon
-                  icon={closeCircleOutline}
-                  onClick={clearSearch}
-                  className="clear-icon"
-                />
-              )}
               {hasErrors && (
                 <IonIcon icon={alertCircleOutline} color={"danger"} />
               )}
@@ -197,7 +199,7 @@ export const MNFormSearchAutoComplete = ({
             <IonList className="mn-autocomplete-dropdown ion-no-margin ion-no-padding">
               {loading && (
                 <IonItem lines="none">
-                  <IonSpinner />
+                  <IonSpinner color="primary" />
                 </IonItem>
               )}
               {!loading &&
@@ -207,10 +209,12 @@ export const MNFormSearchAutoComplete = ({
                     className={`mn-search-item mn-color dark ${
                       focusedIndex === index ? "focused" : ""
                     } ion-no-margin ion-no-padding`}
-                    onClick={() => {
+                    onMouseDown={() => {
+                      // Use onMouseDown to select the option before blur fires
                       onChange(option.value);
                       handleSelect(option);
                     }}
+                    tabIndex={0} // Allow focus for blur handling
                   >
                     <IonLabel className="mn-search-item-label">
                       {option.label}
@@ -218,7 +222,13 @@ export const MNFormSearchAutoComplete = ({
                   </div>
                 ))}
               {!loading && options.length === 0 && (
-                <IonItem lines="none">No results found</IonItem>
+                <div
+                  className={`mn-search-item mn-color dark  ion-no-margin ion-no-padding`}
+                >
+                  <IonLabel className="mn-search-item-label">
+                    No results found
+                  </IonLabel>
+                </div>
               )}
             </IonList>
           )}
