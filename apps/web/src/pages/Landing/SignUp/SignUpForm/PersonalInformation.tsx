@@ -13,6 +13,7 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "../../../../components/forms/MNFormDateInput/MNFormDateInput";
+import { MNFormSearchAutoComplete } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
 
 const PersonalInformation = () => {
   const firstNameField: MNFormInputProps = {
@@ -79,9 +80,32 @@ const PersonalInformation = () => {
     },
     showRequiredMarker: true,
   };
+
   return (
     <div className="fields-container">
       <IonLabel className="field-title">Personal Information</IonLabel>
+      <MNFormSearchAutoComplete
+        name="country"
+        label="Country"
+        placeholder="Search for a country..."
+        onSearch={async (query) => {
+          // Simulate an API call
+          return new Promise((resolve) =>
+            setTimeout(() => {
+              const results = [
+                { value: "us", label: "United States" },
+                { value: "ca", label: "Canada" },
+                { value: "mx", label: "Mexico" },
+              ].filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+              resolve(results);
+            }, 500)
+          );
+        }}
+        rules={{ required: "Country is required" }}
+      />
+
       <div className="field-row">
         <MNFormInput {...firstNameField} />
         <MNFormInput {...lastNameField} />
