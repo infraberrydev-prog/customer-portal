@@ -243,7 +243,7 @@ const Summary = () => {
               onClick={() => {
                 setRenderPage(
                   kppFormValues?.philHealthId
-                    ? RENDER_PAGE.KPPForm
+                    ? RENDER_PAGE.kppForm
                     : RENDER_PAGE.signUp
                 );
               }}

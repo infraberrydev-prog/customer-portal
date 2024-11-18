@@ -13,7 +13,6 @@ export interface State {
 
   kppFormValues: iKPPForm | null;
   setKppFormValues: (kppFormValues: iKPPForm | null) => void;
-  resetKppForm: () => void;
 
   isSuccess: boolean;
   setSuccessSignUp: (isSuccess: boolean) => void;
@@ -28,8 +27,7 @@ export const useSignUpStore = createWithEqualityFn<State>((set) => ({
     set({ signUpFormValues }),
 
   kppFormValues: null,
-  setKppFormValues: (kppFormValues: iKPPForm | null) =>
-    set({ kppFormValues }),
+  setKppFormValues: (kppFormValues: iKPPForm | null) => set({ kppFormValues }),
 
   isSuccess: false,
   setSuccessSignUp: (isSuccess: boolean) => set({ isSuccess }),
@@ -39,12 +37,7 @@ export const useSignUpStore = createWithEqualityFn<State>((set) => ({
       isSuccess: false,
       renderPage: RENDER_PAGE.signUp,
       signUpFormValues: null,
-      kppFormValues: null
-    });
-  },
-  resetKppForm: () => {
-    set({
-      kppFormValues: null
+      kppFormValues: null,
     });
   },
 }));

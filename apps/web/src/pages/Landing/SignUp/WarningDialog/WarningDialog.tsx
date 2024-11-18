@@ -7,18 +7,13 @@ import { useBreakpoint } from "utils/global";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
-import { RENDER_PAGE } from "../config";
 import { InfoDialogIcon } from "assets/index";
 
 const WarningDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading, formLoading } = useFormsStore();
-  const [signUpFormValues, resetKppForm, setRenderPage] = useSignUpStore(
-    (store) => [
-      store.signUpFormValues,
-      store.resetKppForm,
-      store.setRenderPage,
-    ],
+  const [signUpFormValues, resetSignUp] = useSignUpStore(
+    (store) => [store.signUpFormValues, store.resetSignUp],
     shallow
   );
   const breakpoint = useBreakpoint();
@@ -30,11 +25,9 @@ const WarningDialog = () => {
     console.log("signUpFormValues ---- ", signUpFormValues);
     try {
       setTimeout(() => {
-        resetKppForm();
-        hideDialog();
         setFormLoading(false);
-        setRenderPage(RENDER_PAGE.signUp);
-        console.info("done", RENDER_PAGE.signUp)
+        resetSignUp();
+        hideDialog();
       }, 1500);
     } catch (error) {
       setFormLoading(false);

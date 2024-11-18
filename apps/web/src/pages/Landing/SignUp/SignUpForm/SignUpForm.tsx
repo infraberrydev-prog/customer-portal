@@ -48,7 +48,7 @@ const SignUpForm = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, setValue, formState, reset } = useFormMethods;
+  const { handleSubmit, watch, setValue, reset } = useFormMethods;
 
   const kppSignUpField: MNFormCheckboxProps = {
     label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
@@ -69,7 +69,7 @@ const SignUpForm = () => {
       if (data.mediflexSignUp) {
         setRenderPage(RENDER_PAGE.summary);
       } else if (data.kppSignUp) {
-        setRenderPage(RENDER_PAGE.KPPForm);
+        setRenderPage(RENDER_PAGE.kppForm);
       }
     } catch (error) {
       console.log("onSubmit -- ", error);
@@ -104,8 +104,6 @@ const SignUpForm = () => {
     formValues.emailAddress &&
     formValues.contactNumber &&
     (formValues.mediflexSignUp || formValues.kppSignUp);
-
-  console.log("formState --- ", formState, formState.defaultValues);
 
   useEffect(() => {
     if (isNull(signUpFormValues)) {

@@ -19,7 +19,6 @@ import {
 import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
-import { isNull } from "lodash";
 import KPPBanner from "./KPPBanner/KPPBanner";
 import { searchOutline } from "ionicons/icons";
 import DependentInformation from "./DependentInformation";
@@ -54,11 +53,11 @@ export const PACKAGE_PROVIDER = [
 const KPPForm = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const [setKppFormValues, setRenderPage, signUpFormValues] = useSignUpStore(
+  const [setKppFormValues, setRenderPage, kppFormValues] = useSignUpStore(
     (store) => [
       store.setKppFormValues,
       store.setRenderPage,
-      store.signUpFormValues,
+      store.kppFormValues,
     ],
     shallow
   );
@@ -66,8 +65,11 @@ const KPPForm = () => {
   const useFormMethods = useForm<iKPPForm>({
     mode: "onChange",
     reValidateMode: "onChange",
+    defaultValues: {
+      ...kppFormValues,
+    },
   });
-  const { handleSubmit, watch, setValue, formState, reset } = useFormMethods;
+  const { handleSubmit, watch, setValue, formState } = useFormMethods;
   const philHealthField: MNFormInputProps = {
     label: "PhilHealth Identification Number",
     name: "philHealthId",
@@ -206,14 +208,6 @@ const KPPForm = () => {
     formValues.registrationType &&
     formValues.firstPackage;
 
-  console.log("formState --- ", formState, formState.defaultValues);
-
-  useEffect(() => {
-    if (isNull(signUpFormValues)) {
-      reset();
-    }
-  }, [signUpFormValues]);
-
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
     // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
@@ -282,7 +276,7 @@ const KPPForm = () => {
             color="primary"
             onClick={() => {
               // show dialog if the form has been touched
-              console.info(formState)
+              console.info(formState);
               showDialog({ dialogComponent: <WarningDialog /> });
               // if (formState.isDirty) {
               //   showDialog({ dialogComponent: <WarningDialog /> });
