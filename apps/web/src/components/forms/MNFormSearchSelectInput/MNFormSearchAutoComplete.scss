@@ -13,20 +13,24 @@
     background: white;
     border: 1px solid #ddd;
     border-radius: 8px;
-    max-height: 200px;
+    max-height: 100px;
     overflow-y: auto;
-
-    ion-item {
+    .mn-search-item {
+      display: flex;
+      align-items: center;
       font-size: 14px;
-      padding: 8px 12px;
+      height: 48px;
       cursor: pointer;
-
+      .mn-search-item-label {
+        margin: 0px 16px;
+      }
       &:hover {
         background-color: #f0f0f0;
       }
     }
   }
 }
+
 .success-msg {
   position: absolute;
   z-index: 99;
@@ -121,4 +125,10 @@
   &.up {
     color: var(--ion-color-primary);
   }
+}
+
+.clear-icon {
+  cursor: pointer;
+  color: var(--ion-color-medium);
+  margin-right: 8px;
 }

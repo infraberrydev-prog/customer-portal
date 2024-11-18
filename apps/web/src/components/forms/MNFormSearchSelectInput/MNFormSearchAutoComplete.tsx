@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import debounce from "lodash/debounce";
 import isEmpty from "lodash/isEmpty";
 import {
@@ -15,19 +15,18 @@ import {
   chevronDown,
   chevronUp,
   search,
+  closeCircleOutline,
 } from "ionicons/icons";
 
 import "./MNFormSearchAutoComplete.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 
-// Select option interface
 export interface iSelectOptions {
   value: string | number | undefined;
   label: string;
 }
 
-// Extend IonInput props for custom component
 export interface MNFormSearchAutoCompleteProps {
   name: string;
   label?: string;
@@ -64,9 +63,11 @@ export const MNFormSearchAutoComplete = ({
   const [options, setOptions] = useState<iSelectOptions[]>(selectOptions);
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [focusedIndex, setFocusedIndex] = useState(-1); // Track keyboard navigation
 
   const formLoading = useFormsStore((state) => state.formLoading);
   const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  const inputRef = useRef<HTMLIonInputElement>(null);
 
   // Debounced search handler
   const debouncedSearch = debounce(async (query: string) => {
@@ -102,12 +103,45 @@ export const MNFormSearchAutoComplete = ({
     return debouncedSearch.cancel; // Cleanup on unmount
   }, [searchTerm]);
 
+  // Handle keyboard navigation
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setFocusedIndex((prev) => Math.min(prev + 1, options.length - 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setFocusedIndex((prev) => Math.max(prev - 1, 0));
+    } else if (e.key === "Enter" && focusedIndex >= 0) {
+      e.preventDefault();
+      handleSelect(options[focusedIndex]);
+    } else if (e.key === "Escape") {
+      setShowDropdown(false);
+    }
+  };
+
+  const handleSelect = (option: iSelectOptions) => {
+    setSearchTerm(option.label);
+    setShowDropdown(false);
+  };
+
+  const clearSearch = () => {
+    setSearchTerm("");
+    setOptions(selectOptions);
+    setShowDropdown(false);
+    inputRef.current?.setFocus();
+  };
+
   return (
     <Controller
       control={control}
       name={name}
       render={({ field: { onChange } }) => (
-        <div className={`mn-input-cta ${className}`}>
+        <div
+          className={`mn-input-cta ${className}`}
+          onKeyDown={handleKeyDown}
+          role="combobox"
+          aria-expanded={showDropdown}
+        >
           {label && (
             <IonLabel
               className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
@@ -115,9 +149,9 @@ export const MNFormSearchAutoComplete = ({
               {label}
             </IonLabel>
           )}
-          {/* to force browser not to suggest or fill auto */}
           <input hidden autoComplete="off" />
           <IonInput
+            ref={inputRef}
             autocomplete="new-password"
             type="text"
             mode="md"
@@ -127,20 +161,13 @@ export const MNFormSearchAutoComplete = ({
             onIonInput={({ detail: { value } }) => {
               onChange(value);
               setSearchTerm(value ?? "");
-              if (customOnChange !== undefined) {
-                customOnChange(value);
-              }
+              customOnChange?.(value);
             }}
             onIonFocus={() => setShowDropdown(true)}
             readonly={formLoading}
             className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
               hasErrors && "ion-invalid"
-            } ${true && "ion-touched"} ${noMargin ? "no-margin" : ""} ${
-              className !== undefined ? className : ""
-            } `}
-            errorText={
-              hasErrors ? (errors[name]!.message as string) : "Input invalid"
-            }
+            } ${noMargin ? "no-margin" : ""}`}
             disabled={disabled}
           >
             <div slot="label">
@@ -150,6 +177,13 @@ export const MNFormSearchAutoComplete = ({
               ></IonIcon>
             </div>
             <div className="end-slots" slot="end">
+              {searchTerm && (
+                <IonIcon
+                  icon={closeCircleOutline}
+                  onClick={clearSearch}
+                  className="clear-icon"
+                />
+              )}
               {hasErrors && (
                 <IonIcon icon={alertCircleOutline} color={"danger"} />
               )}
@@ -167,19 +201,21 @@ export const MNFormSearchAutoComplete = ({
                 </IonItem>
               )}
               {!loading &&
-                options.map((option) => (
-                  <IonItem
-                    lines="none"
+                options.map((option, index) => (
+                  <div
                     key={option.value}
-                    button
+                    className={`mn-search-item mn-color dark ${
+                      focusedIndex === index ? "focused" : ""
+                    } ion-no-margin ion-no-padding`}
                     onClick={() => {
                       onChange(option.value);
-                      setSearchTerm(option.label);
-                      setShowDropdown(false);
+                      handleSelect(option);
                     }}
                   >
-                    {option.label}
-                  </IonItem>
+                    <IonLabel className="mn-search-item-label">
+                      {option.label}
+                    </IonLabel>
+                  </div>
                 ))}
               {!loading && options.length === 0 && (
                 <IonItem lines="none">No results found</IonItem>

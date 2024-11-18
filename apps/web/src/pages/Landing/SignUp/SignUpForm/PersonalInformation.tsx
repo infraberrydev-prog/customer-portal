@@ -88,6 +88,12 @@ const PersonalInformation = () => {
         name="country"
         label="Country"
         placeholder="Search for a country..."
+        selectOptions={[
+          { value: "us", label: "United States" },
+          { value: "ca", label: "Canada" },
+          { value: "mx", label: "Mexico" },
+          { value: "au", label: "Australia" },
+        ]}
         onSearch={async (query) => {
           // Simulate an API call
           return new Promise((resolve) =>
