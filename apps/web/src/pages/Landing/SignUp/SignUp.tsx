@@ -56,6 +56,7 @@ const SignUp = () => {
         <div className="mn-bg-pattern" />
         <div className="sign-up-container">
           <Swiper
+            noSwipingSelector=".swiper-no-swiping"
             className="swiperSignUp"
             ref={swiper}
             noSwiping={true}

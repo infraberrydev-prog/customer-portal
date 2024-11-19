@@ -37,6 +37,8 @@ export interface MNFormSearchAutoCompleteProps {
   selectOptions?: iSelectOptions[];
   onSearch?: (query: string) => Promise<iSelectOptions[]>;
   customOnChange?: (value: string | null | undefined) => void;
+  showRequiredMarker?: boolean;
+  showOptionalMarker?: boolean;
 }
 
 export const MNFormSearchAutoComplete = ({
@@ -50,6 +52,8 @@ export const MNFormSearchAutoComplete = ({
   selectOptions = [],
   onSearch,
   customOnChange,
+  showRequiredMarker,
+  showOptionalMarker,
 }: MNFormSearchAutoCompleteProps) => {
   const {
     control,
@@ -146,17 +150,26 @@ export const MNFormSearchAutoComplete = ({
           role="combobox"
           aria-expanded={showDropdown}
         >
-          {label && (
+          {!isEmpty(label) && (
             <IonLabel
               className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
             >
               {label}
+              {rules !== undefined &&
+              rules.required !== undefined &&
+              showRequiredMarker ? (
+                <span className="required">*</span>
+              ) : showOptionalMarker ? (
+                <span className="optional">(optional)</span>
+              ) : (
+                <></>
+              )}
             </IonLabel>
           )}
-          <input hidden autoComplete="off" />
+          <input hidden autoComplete="off" type="text" />
           <IonInput
             ref={inputRef}
-            autocomplete="new-password"
+            autocomplete="off"
             type="text"
             mode="md"
             fill="outline"
@@ -196,7 +209,7 @@ export const MNFormSearchAutoComplete = ({
             </div>
           </IonInput>
           {showDropdown && (
-            <IonList className="mn-autocomplete-dropdown ion-no-margin ion-no-padding">
+            <IonList className="mn-autocomplete-dropdown swiper-no-swiping ion-no-margin ion-no-padding">
               {loading && (
                 <IonItem lines="none">
                   <IonSpinner color="primary" />
@@ -209,8 +222,13 @@ export const MNFormSearchAutoComplete = ({
                     className={`mn-search-item mn-color dark ${
                       focusedIndex === index ? "focused" : ""
                     } ion-no-margin ion-no-padding`}
-                    onMouseDown={() => {
-                      // Use onMouseDown to select the option before blur fires
+                    onMouseDown={(e) => {
+                      e.stopPropagation();
+                      onChange(option.value);
+                      handleSelect(option);
+                    }}
+                    onTouchStart={(e) => {
+                      e.stopPropagation();
                       onChange(option.value);
                       handleSelect(option);
                     }}

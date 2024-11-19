@@ -4,14 +4,14 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
-import {
-  MNFormSelectInput,
-  MNFormSelectInputProps,
-} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
-import { searchOutline, trashOutline, addOutline } from "ionicons/icons";
+import { trashOutline, addOutline } from "ionicons/icons";
 import { PACKAGE_PROVIDER } from "./KPPForm";
 import { MNButton } from "components/MNButton/MNButton";
 import { useFieldArray } from "react-hook-form";
+import {
+  MNFormSearchAutoComplete,
+  MNFormSearchAutoCompleteProps,
+} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
 
 const DependentInformation = () => {
   const { fields, append, remove } = useFieldArray({
@@ -81,11 +81,9 @@ const DependentInformation = () => {
           placeholder: "Jr., Sr., I, II, III, etc. ",
         };
 
-        const firstPackageField: MNFormSelectInputProps = {
+        const firstPackageField: MNFormSearchAutoCompleteProps = {
           label: "1st Choice of Konsulta Package Provider (KPP)",
-          labelIcon: searchOutline,
           name: `dependents.${index}.firstPackage`,
-          type: "text",
           placeholder: "Provider Name",
           selectOptions: Object.entries(PACKAGE_PROVIDER).map(
             ([key, value]) => {
@@ -100,13 +98,30 @@ const DependentInformation = () => {
             required: "Please provider Name",
           },
           showRequiredMarker: true,
+          onSearch: async (query) => {
+            // Simulate an API call
+            return new Promise((resolve) =>
+              setTimeout(() => {
+                const results = Object.entries(PACKAGE_PROVIDER)
+                  .map(([key, value]) => {
+                    return {
+                      value: value.name,
+                      key: key,
+                      label: value.name,
+                    };
+                  })
+                  .filter((item) =>
+                    item.label.toLowerCase().includes(query.toLowerCase())
+                  );
+                resolve(results);
+              }, 500)
+            );
+          },
         };
 
-        const secondPackageField: MNFormSelectInputProps = {
+        const secondPackageField: MNFormSearchAutoCompleteProps = {
           label: "2nd Choice of Konsulta Package Provider (KPP)",
-          labelIcon: searchOutline,
           name: `dependents.${index}.secondPackage`,
-          type: "text",
           placeholder: "Provider Name",
           selectOptions: Object.entries(PACKAGE_PROVIDER).map(
             ([key, value]) => {
@@ -117,6 +132,25 @@ const DependentInformation = () => {
               };
             }
           ),
+          onSearch: async (query) => {
+            // Simulate an API call
+            return new Promise((resolve) =>
+              setTimeout(() => {
+                const results = Object.entries(PACKAGE_PROVIDER)
+                  .map(([key, value]) => {
+                    return {
+                      value: value.name,
+                      key: key,
+                      label: value.name,
+                    };
+                  })
+                  .filter((item) =>
+                    item.label.toLowerCase().includes(query.toLowerCase())
+                  );
+                resolve(results);
+              }, 500)
+            );
+          },
         };
 
         return (
@@ -143,10 +177,10 @@ const DependentInformation = () => {
               <MNFormInput {...extensionNameField} />
             </div>
             <div className="field-row">
-              <MNFormSelectInput {...firstPackageField} />
+              <MNFormSearchAutoComplete {...firstPackageField} />
             </div>
             <div className="field-row">
-              <MNFormSelectInput {...secondPackageField} />
+              <MNFormSearchAutoComplete {...secondPackageField} />
             </div>
           </div>
         );

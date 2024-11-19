@@ -12,18 +12,17 @@ import {
   MNFormRadioBox,
   MNFormRadioBoxProps,
 } from "components/forms/MNFormRadioBox/MNFormRadioBox";
-import {
-  MNFormSelectInput,
-  MNFormSelectInputProps,
-} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import KPPBanner from "./KPPBanner/KPPBanner";
-import { searchOutline } from "ionicons/icons";
 import DependentInformation from "./DependentInformation";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningDialog from "../WarningDialog/WarningDialog";
+import {
+  MNFormSearchAutoComplete,
+  MNFormSearchAutoCompleteProps,
+} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
 
 export interface iDependent {
   firstName?: string;
@@ -130,26 +129,41 @@ const KPPForm = () => {
     showRequiredMarker: true,
   };
 
-  const previousPackageField: MNFormSelectInputProps = {
+  const previousPackageField: MNFormSearchAutoCompleteProps = {
     label: "Previous Konsulta Package Provider (KPP)",
-    labelIcon: searchOutline,
     name: "previousPackage",
-    type: "text",
     placeholder: "Provider Name",
     selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
       return {
         value: value.name,
         key: key,
         label: value.name,
+        onSearch: async (query: string) => {
+          // Simulate an API call
+          return new Promise((resolve) =>
+            setTimeout(() => {
+              const results = Object.entries(PACKAGE_PROVIDER)
+                .map(([key, value]) => {
+                  return {
+                    value: value.name,
+                    key: key,
+                    label: value.name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            }, 500)
+          );
+        },
       };
     }),
   };
 
-  const firstPackageField: MNFormSelectInputProps = {
+  const firstPackageField: MNFormSearchAutoCompleteProps = {
     label: "1st Choice of Konsulta Package Provider (KPP)",
-    labelIcon: searchOutline,
     name: "firstPackage",
-    type: "text",
     placeholder: "Provider Name",
     selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
       return {
@@ -162,13 +176,30 @@ const KPPForm = () => {
       required: "Please provider Name",
     },
     showRequiredMarker: true,
+    onSearch: async (query: string) => {
+      // Simulate an API call
+      return new Promise((resolve) =>
+        setTimeout(() => {
+          const results = Object.entries(PACKAGE_PROVIDER)
+            .map(([key, value]) => {
+              return {
+                value: value.name,
+                key: key,
+                label: value.name,
+              };
+            })
+            .filter((item) =>
+              item.label.toLowerCase().includes(query.toLowerCase())
+            );
+          resolve(results);
+        }, 500)
+      );
+    },
   };
 
-  const secondPackageField: MNFormSelectInputProps = {
+  const secondPackageField: MNFormSearchAutoCompleteProps = {
     label: "2nd Choice of Konsulta Package Provider (KPP)",
-    labelIcon: searchOutline,
     name: "secondPackage",
-    type: "text",
     placeholder: "Provider Name",
     selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
       return {
@@ -177,6 +208,25 @@ const KPPForm = () => {
         label: value.name,
       };
     }),
+    onSearch: async (query: string) => {
+      // Simulate an API call
+      return new Promise((resolve) =>
+        setTimeout(() => {
+          const results = Object.entries(PACKAGE_PROVIDER)
+            .map(([key, value]) => {
+              return {
+                value: value.name,
+                key: key,
+                label: value.name,
+              };
+            })
+            .filter((item) =>
+              item.label.toLowerCase().includes(query.toLowerCase())
+            );
+          resolve(results);
+        }, 500)
+      );
+    },
   };
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
@@ -259,14 +309,14 @@ const KPPForm = () => {
           </div>
           {watchRegistrationType === "Transfer of KPP" && (
             <div className="field-row">
-              <MNFormSelectInput {...previousPackageField} />
+              <MNFormSearchAutoComplete {...previousPackageField} />
             </div>
           )}
           <div className="field-row">
-            <MNFormSelectInput {...firstPackageField} />
+            <MNFormSearchAutoComplete {...firstPackageField} />
           </div>
           <div className="field-row">
-            <MNFormSelectInput {...secondPackageField} />
+            <MNFormSearchAutoComplete {...secondPackageField} />
           </div>
         </div>
         {watchMemberType === "Member" && <DependentInformation />}

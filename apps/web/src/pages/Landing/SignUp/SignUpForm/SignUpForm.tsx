@@ -80,16 +80,17 @@ const SignUpForm = () => {
   const watchMediflexSignUp = watch("mediflexSignUp");
 
   useEffect(() => {
-    if (watchKppSignUp === undefined) return;
-    setValue("kppSignUp", watchKppSignUp);
-    setValue("mediflexSignUp", !watchKppSignUp);
-  }, [watchKppSignUp]);
+    if (watchKppSignUp === true) {
+      setValue("mediflexSignUp", false);
+    }
+  }, [watchKppSignUp, setValue]);
 
   useEffect(() => {
-    if (watchMediflexSignUp === undefined) return;
-    setValue("kppSignUp", !watchMediflexSignUp);
-    setValue("mediflexSignUp", watchMediflexSignUp);
-  }, [watchMediflexSignUp]);
+    if (watchMediflexSignUp === true) {
+      setValue("kppSignUp", false);
+    }
+  }, [watchMediflexSignUp, setValue]);
+
   // Watch all form fields
   const formValues = watch();
 
