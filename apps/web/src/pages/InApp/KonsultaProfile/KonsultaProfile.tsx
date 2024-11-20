@@ -3,7 +3,6 @@ import { IonIcon } from "@ionic/react";
 import { chevronForward } from "ionicons/icons";
 import "./KonsultaProfile.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import { PAGE_VIEW_CONFIG } from "../../../types/Global/constants";
 import NonMemberView from "./NonMemberView/NonMemberView";
 import MemberView from "./MemberView/MemberView";
 import { useAuthStore } from "../../../stores/global/auth";
@@ -13,15 +12,17 @@ import { MNButton } from "../../../components/MNButton/MNButton";
 
 const KonsultaProfile = () => {
   const breakpoint = useBreakpoint();
-  const { pageView } = useAuthStore();
+  const { authUser } = useAuthStore();
 
   const renderPageView = useMemo(() => {
-    return pageView === PAGE_VIEW_CONFIG.employee ? (
+    console.log("authUser -- ", authUser);
+    return authUser && authUser.fullName === "nonMember" ? ( // TODO:
+      // TODO: API integration - hardcoded to simulate member non member
       <NonMemberView />
     ) : (
       <MemberView />
     );
-  }, [pageView]);
+  }, [authUser]);
 
   return (
     <MNPageNavAnimation>
