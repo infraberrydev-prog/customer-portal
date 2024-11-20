@@ -12,6 +12,10 @@
   },
   "dependencies": {
     "@ionic/react": "8.0.0",
+    "@maskito/angular": "^3.2.0",
+    "@maskito/core": "^3.2.0",
+    "@maskito/react": "^3.2.0",
+    "@maskito/vue": "^3.2.0",
     "@react-email/components": "0.0.21",
     "@react-google-maps/api": "2.19.3",
     "@tanstack/react-query": "5.49.2",

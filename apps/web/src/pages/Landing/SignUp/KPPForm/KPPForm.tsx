@@ -60,7 +60,6 @@ const KPPForm = () => {
     ],
     shallow
   );
-
   const useFormMethods = useForm<iKPPForm>({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -257,14 +256,6 @@ const KPPForm = () => {
     formValues.memberType &&
     formValues.registrationType &&
     formValues.firstPackage;
-
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    const charCode = event.key;
-    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
-    if (!/^[0-9-]$/.test(charCode) && event.key !== "Backspace") {
-      event.preventDefault();
-    }
-  };
   return (
     <div
       className={`kpp-form-card ${breakpoint} mn-card secondary mn-bd-color`}
@@ -290,8 +281,15 @@ const KPPForm = () => {
           <div className="field-row">
             <MNFormInput
               {...philHealthField}
-              maxlength={14}
-              onKeyDown={handleKeyDown}
+              mask={{
+                mask: [
+                  ...Array(2).fill(/\d/),
+                  "-",
+                  ...Array(9).fill(/\d/),
+                  "-",
+                  ...Array(1).fill(/\d/),
+                ],
+              }}
             />
           </div>
           <div className="field-row">

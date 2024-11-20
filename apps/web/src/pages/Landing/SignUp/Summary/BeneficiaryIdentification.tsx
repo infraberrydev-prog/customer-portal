@@ -34,6 +34,16 @@ const BeneficiaryIdentification = () => {
             value={kppFormValues?.registrationType ?? ""}
           />
         </div>
+
+        {kppFormValues?.registrationType === "Transfer of KPP" && (
+          <div className="field-row">
+            <TextValuePair
+              text="Previous Konsulta Package Provider (KPP)"
+              value={kppFormValues?.previousPackage ?? ""}
+            />
+          </div>
+        )}
+
         <div className="field-row">
           <TextValuePair
             text="1st Choice of Konsulta Package Provider (KPP)"
