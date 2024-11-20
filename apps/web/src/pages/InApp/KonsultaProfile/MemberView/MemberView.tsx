@@ -1,5 +1,6 @@
 import "./MemberView.scss";
 import { useBreakpoint } from "../../../../utils/global";
+import MemberDetails from "./MemberDetails/MemberDetails";
 
 export interface Transactions {
   id: number;
@@ -16,7 +17,7 @@ const MemberView = () => {
 
   return (
     <div className={`user-view ${breakpoint}`}>
-      <div className="user-welcome-header">With konsulta profile view</div>
+      <MemberDetails />
     </div>
   );
 };

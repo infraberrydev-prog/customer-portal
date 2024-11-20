@@ -1,0 +1,38 @@
+import { IonLabel } from "@ionic/react";
+import "./MemberDetails.scss";
+import MemberKppIdCard from "../MemberKppIdCard/MemberKppIdCard";
+
+const MemberDetails = () => {
+  return (
+    <div className="kpp-member-details-cntr">
+      <div className="kpp-details-contents">
+        <IonLabel className="kpp-member-details-name">Hi, Juan!</IonLabel>
+        <IonLabel className="kpp-member-details-text">
+          How can we help you today?
+        </IonLabel>
+        <IonLabel className="kpp-member-details-note">
+          Note: To update your Konsulta information, log in to{" "}
+          <span
+            className="kpp-member-details-redirect"
+            onClick={() => {
+              window.open(
+                "https://memberinquiry.philhealth.gov.ph/member/",
+                "newTab"
+              );
+            }}
+          >
+            PhilHealth member portal
+          </span>
+          .
+        </IonLabel>
+      </div>
+
+      <div className="kpp-member-cards">
+        <MemberKppIdCard />
+        <div className="kpp-member-qr-card mn-card secondary mn-bd-color"></div>
+      </div>
+    </div>
+  );
+};
+
+export default MemberDetails;
