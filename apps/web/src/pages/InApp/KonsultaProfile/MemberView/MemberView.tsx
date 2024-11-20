@@ -1,4 +1,4 @@
-import "./UserView.scss";
+import "./MemberView.scss";
 import { useBreakpoint } from "../../../../utils/global";
 
 export interface Transactions {
@@ -11,16 +11,14 @@ export interface Transactions {
   transactionDate: string;
 }
 
-const UserView = () => {
+const MemberView = () => {
   const breakpoint = useBreakpoint();
 
   return (
     <div className={`user-view ${breakpoint}`}>
-      <div className="user-welcome-header">
-        With konsulta profile view
-      </div>
+      <div className="user-welcome-header">With konsulta profile view</div>
     </div>
   );
 };
 
-export default UserView;
+export default MemberView;

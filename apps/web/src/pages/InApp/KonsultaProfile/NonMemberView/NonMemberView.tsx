@@ -1,6 +1,5 @@
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
-import "./GuestView.scss";
-import GuestBanner from "./GuestBanner/GuestBanner";
+import "./NonMemberView.scss";
 import { useBreakpoint } from "../../../../utils/global";
 import PHicon from "assets/genericPNG/phil-health-Icon.png";
 import { MNButton } from "components/MNButton/MNButton";
@@ -8,27 +7,12 @@ import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { chevronForward } from "ionicons/icons";
 
-const GuestView = () => {
+const NonMemberView = () => {
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
 
   return (
     <div className={`guest-home ${breakpoint}`}>
-      <div className="gc-banner-cntr">
-        <GuestBanner />
-        <MNButton
-          fill="outline"
-          className="learn-konsulta-btn"
-          onClick={() => {}}
-          children={
-            <>
-              Learn more about Konsulta &nbsp;
-              <IonIcon src={chevronForward} />
-            </>
-          }
-        />
-      </div>
-
       <div className="guest-welcome-content">
         <div className="guest-content mn-card secondary mn-bd-color">
           <IonLabel className="guest-content-title">
@@ -64,4 +48,4 @@ const GuestView = () => {
   );
 };
 
-export default GuestView;
+export default NonMemberView;
