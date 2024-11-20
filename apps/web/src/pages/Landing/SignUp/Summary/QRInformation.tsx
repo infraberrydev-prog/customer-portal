@@ -1,0 +1,59 @@
+import { IonLabel } from "@ionic/react";
+import "./Summary.scss";
+import { useSignUpStore } from "../useSignUpStore";
+import { shallow } from "zustand/shallow";
+import { TextValuePair } from "./Summary";
+import QRCode from "react-qr-code";
+
+const QRInformation = () => {
+  const [signUpFormValues, kppFormValues] = useSignUpStore(
+    (store) => [store.signUpFormValues, store.kppFormValues],
+    shallow
+  );
+
+  const konsultaID = "1839487591";
+
+  return (
+    <>
+      <div className="fields-container box">
+        <div className="qr-personal-info">
+          <div className="field-qr-container">
+            <QRCode
+              value={konsultaID}
+              className="summary-qr-code"
+              size={256}
+              style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+              viewBox={`0 0 256 256`}
+            />
+          </div>
+          <div className="field-info">
+            <IonLabel className="field-title">Dela Cruz, Juan</IonLabel>
+            <div className="field-row">
+              <TextValuePair
+                text="Gender"
+                value={signUpFormValues?.gender ?? ""}
+              />
+              <TextValuePair
+                text="Date of Birth"
+                value={signUpFormValues?.dateOfBirth ?? ""}
+              />
+              <TextValuePair
+                text="PhilHealth Number"
+                value={signUpFormValues?.lastName ?? ""}
+              />
+            </div>
+            <div className="field-row">
+              <TextValuePair text="Konsulta ID Number" value={konsultaID} />
+              <TextValuePair
+                text="Konsulta Package Provider"
+                value={kppFormValues?.firstPackage ?? ""}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default QRInformation;

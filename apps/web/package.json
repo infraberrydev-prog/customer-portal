@@ -32,6 +32,8 @@
     "react-ga4": "2.1.0",
     "react-hook-form": "7.52.0",
     "react-markdown": "8.0.6",
+    "react-pdf": "^9.1.1",
+    "react-qr-code": "^2.0.15",
     "react-router-dom": "6.23.1",
     "react-toastify": "10.0.5",
     "react-use": "17.5.0",

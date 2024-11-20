@@ -1,7 +1,12 @@
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../../utils/global";
 import "./Summary.scss";
-import { SuccessStarsIcon, SummaryIcon } from "../../../../assets";
+import {
+  SuccessStarsIcon,
+  SummaryIcon,
+  DownloadIcon,
+  FileIcon,
+} from "../../../../assets";
 import { FC, useEffect, useState } from "react";
 import { isEmpty } from "lodash";
 import {
@@ -18,6 +23,10 @@ import ConsentDialog from "../ConsentDialog/ConsentDialog";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import BeneficiaryIdentification from "./BeneficiaryIdentification";
+import PersonalInformation from "./PersonalInformation";
+import QRInformation from "./QRInformation";
+import ContactInformation from "./ContactInformation";
+// import { Document, Page } from 'react-pdf';
 
 export interface iSummaryForm {
   isAgreeConsent: boolean;
@@ -51,16 +60,9 @@ const Summary = () => {
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
-  const [
-    setRenderPage,
-    signUpFormValues,
-    kppFormValues,
-    isSuccess,
-    resetSignUp,
-  ] = useSignUpStore(
+  const [setRenderPage, kppFormValues, isSuccess, resetSignUp] = useSignUpStore(
     (store) => [
       store.setRenderPage,
-      store.signUpFormValues,
       store.kppFormValues,
       store.isSuccess,
       store.resetSignUp,
@@ -105,7 +107,9 @@ const Summary = () => {
             <SuccessStarsIcon />
             <IonLabel className="su-title">Successfully registered!</IonLabel>
             <IonLabel className="su-description">
-              A verification email will be sent to confirm your registration.
+              {kppFormValues?.philHealthId
+                ? "Present the QR below to verify your registration."
+                : "A verification email will be sent to confirm your registration."}
             </IonLabel>
           </>
         ) : (
@@ -127,60 +131,9 @@ const Summary = () => {
         </div>
       )}
 
-      <div className="fields-container">
-        <IonLabel className="field-title">Personal Information</IonLabel>
-        <div className="field-row">
-          <TextValuePair
-            text="First Name"
-            value={signUpFormValues?.firstName ?? ""}
-          />
-          <TextValuePair
-            text="Middle Name"
-            value={signUpFormValues?.middleName ?? ""}
-          />
-          <TextValuePair
-            text="Last Name"
-            value={signUpFormValues?.lastName ?? ""}
-          />
-          <TextValuePair
-            text="Suffix"
-            value={signUpFormValues?.extensionName ?? ""}
-          />
-        </div>
-      </div>
-      <div className="fields-container">
-        <IonLabel className="field-title">Contact Information</IonLabel>
-        <div className="field-row">
-          <TextValuePair
-            text="Street Address"
-            value={signUpFormValues?.streetAddress ?? ""}
-          />
-          <TextValuePair
-            text="Province"
-            value={signUpFormValues?.province ?? ""}
-          />
-          <TextValuePair
-            text="Municipality / City"
-            value={signUpFormValues?.municipalityCity ?? ""}
-          />
-          <TextValuePair
-            text="ZIP Code"
-            value={signUpFormValues?.zipCode ?? ""}
-          />
-        </div>
-        <div className="field-row">
-          <TextValuePair
-            text="Email Address"
-            value={signUpFormValues?.emailAddress ?? ""}
-            className="long-input"
-          />
-          <TextValuePair
-            text="Contact Number"
-            value={signUpFormValues?.contactNumber ?? ""}
-            className="long-input"
-          />
-        </div>
-      </div>
+      {isSuccess && kppFormValues?.philHealthId && <QRInformation />}
+      {isSuccess && !kppFormValues?.philHealthId && <PersonalInformation />}
+      <ContactInformation />
 
       {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
 
@@ -210,6 +163,17 @@ const Summary = () => {
               <MNFormCheckbox {...agreeConsentField} />
             </FormProvider>
           </div>
+        </div>
+      )}
+      {/* here is the buttons to download and print pdf */}
+      {isSuccess && kppFormValues?.philHealthId && (
+        <div className="other-action-btn">
+          <MNButton fill="outline" color="primary" onClick={() => {}}>
+            <DownloadIcon /> Download
+          </MNButton>
+          <MNButton fill="outline" color="primary" onClick={() => {}}>
+            <FileIcon /> Print
+          </MNButton>
         </div>
       )}
       <div className={`summary-action-btns ${isSuccess && "column"}`}>
