@@ -1,12 +1,17 @@
 import { IonLabel } from "@ionic/react";
 import "./MemberContactInfo.scss";
 import { KeyValuePair } from "../../KeyValuePair/KeyValuePair";
+import { useBreakpoint } from "../../../../../utils/global";
 
 const MemberContactInfo = () => {
+  const breakpoint = useBreakpoint();
+
   return (
-    <div className="kpp-contact-info mn-card secondary mn-border-color">
+    <div
+      className={`kpp-contact-info mn-card secondary mn-border-color ${breakpoint}`}
+    >
       <IonLabel className="card-title">Contact Information</IonLabel>
-      <div className="mn-flex">
+      <div className="kpp-info-items mn-flex">
         <KeyValuePair
           className="contact-item"
           keyText="Street Address"
@@ -28,7 +33,7 @@ const MemberContactInfo = () => {
           value="1227"
         />
       </div>
-      <div className="mn-flex">
+      <div className="kpp-info-items mn-flex">
         <KeyValuePair
           className="contact-item"
           keyText="Email Address"

@@ -2,10 +2,13 @@ import { IonLabel } from "@ionic/react";
 import "./MemberDetails.scss";
 import MemberKppIdCard from "../MemberKppIdCard/MemberKppIdCard";
 import MemberQRDetails from "./MemberQRDetails/MemberQRDetails";
+import { useBreakpoint } from "../../../../../utils/global";
 
 const MemberDetails = () => {
+  const breakpoint = useBreakpoint();
+
   return (
-    <div className="kpp-member-details-cntr">
+    <div className={`kpp-member-details-cntr ${breakpoint}`}>
       <div className="kpp-details-contents">
         <IonLabel className="kpp-member-details-name">Hi, Juan!</IonLabel>
         <IonLabel className="kpp-member-details-text">
