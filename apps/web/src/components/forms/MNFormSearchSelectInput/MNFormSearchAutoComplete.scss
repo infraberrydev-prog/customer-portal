@@ -1,0 +1,151 @@
+.mn-input-cta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  .mn-autocomplete-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    max-height: 100px;
+    overflow-y: auto;
+    scrollbar-width: unset; /* Firefox */
+    -ms-overflow-style: unset; /* Internet Explorer 10+ */
+    &::-webkit-scrollbar {
+      display: block;
+      width: 4px; // Scrollbar width
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent; // Track color
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #c1c1c1; // Thumb color
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+      background: #a1a1a1; // Thumb hover color
+    }
+    .mn-search-item {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      height: 48px;
+      cursor: pointer;
+      .mn-search-item-label {
+        margin: 0px 16px;
+      }
+      &:hover {
+        background-color: #f0f0f0;
+      }
+    }
+  }
+}
+
+.success-msg {
+  position: absolute;
+  z-index: 99;
+  top: 44px;
+  height: 100%;
+  width: 100%;
+  .success-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ion-color-success);
+  }
+}
+.mn-input-label {
+  margin-bottom: 8px;
+  font-weight: 400;
+  line-height: 20px;
+  font-size: 14px;
+  color: #1f2328;
+  .required {
+    color: red;
+    margin-left: 4px; // Adds a small space before the asterisk, adjust as needed
+  }
+  .optional {
+    color: #a3a7ab;
+    margin-left: 4px;
+  }
+  &.isSmallDevice {
+    font-size: 12px;
+    margin-bottom: 4px;
+    line-height: 16px;
+  }
+}
+.mn-form-input {
+  // margin-bottom: 16px;
+  height: 100%;
+  min-height: 44px !important;
+  --background: white;
+  --border-radius: 10px !important;
+  --border-color: #d0d5dd;
+  --highlight-color-focused: rgba(82, 160, 255, 0.555);
+  font-size: 15px;
+  color: #1f2328;
+  &.isSmallDevice {
+    // min-height: 36px !important; // remove this for small devices
+  }
+  &.has-focus {
+    border-radius: 10px;
+    box-shadow: 0px 0px 0px 4px #c4e9ff97 !important;
+    transition: box-shadow 200ms ease-out;
+  }
+  &.ion-invalid {
+    margin-bottom: 16px;
+    transition: all 100ms ease-out;
+  }
+
+  &.no-margin {
+    margin-bottom: 12px;
+  }
+  .input-bottom {
+    position: absolute;
+    width: 100%;
+    padding: 0px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    margin-top: 4px;
+  }
+
+  .input-clear-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+  }
+
+  .input-bottom {
+    text-transform: none;
+  }
+  .end-slots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .password-helper-btn {
+      z-index: 3;
+      padding-left: 8px;
+    }
+  }
+}
+.mn-search-icons {
+  &.search {
+    padding-top: 4px;
+  }
+  &.up {
+    color: var(--ion-color-primary);
+  }
+}
+
+.clear-icon {
+  cursor: pointer;
+  color: var(--ion-color-medium);
+  margin-right: 8px;
+}

@@ -28,7 +28,7 @@ const InApp: FC<iInApp> = ({ children }) => {
   const isMobile = breakpoint === "mobile";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
 
-  const { setLandingPageDivRef } = usePageStore();
+  const { setLandingPageDivRef, setContentRef } = usePageStore();
   const { pageView } = useAuthStore((store) => {
     return { pageView: store.pageView };
   }, shallow);
@@ -48,6 +48,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     if (contentRef && contentRef.current) {
       scrollToTop();
       setLandingPageDivRef(contentRef);
+      setContentRef(contentRef);
     }
   }, [location, contentRef]);
 

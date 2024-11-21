@@ -13,6 +13,9 @@ import "./MNFormInput.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 
+import { useMaskito } from "@maskito/react";
+import { MaskitoOptions } from "@maskito/core";
+
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
   React.ComponentProps<typeof IonInput>,
@@ -32,7 +35,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   isNewLetter?: boolean; // temp - dedicated for news letter input
   successMsg?: string;
   showOptionalMarker?: boolean;
-
+  mask?: MaskitoOptions;
   customOnChange?: (value: string | null | undefined) => void;
 }
 
@@ -65,6 +68,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     isNewLetter,
     successMsg,
     showOptionalMarker,
+    mask,
     ...remainingProps
   } = props;
 
@@ -78,6 +82,11 @@ export const MNFormInput = (props: MNFormInputProps) => {
   const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
 
   const formLoading = useFormsStore((state) => state.formLoading);
+
+  const inputMask = useMaskito({
+    options: mask,
+  });
+
   return (
     <Controller
       control={control}
@@ -126,6 +135,12 @@ export const MNFormInput = (props: MNFormInputProps) => {
               errorText={
                 hasErrors ? (errors[name]!.message as string) : "Input invalid"
               }
+              ref={async (inputRef) => {
+                if (inputRef) {
+                  const input = await inputRef.getInputElement();
+                  inputMask(input);
+                }
+              }}
             >
               {isNewLetter && (
                 <div slot="label">

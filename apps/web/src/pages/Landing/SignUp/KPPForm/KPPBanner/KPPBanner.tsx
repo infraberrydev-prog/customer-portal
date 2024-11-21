@@ -1,0 +1,23 @@
+import { IonImg } from "@ionic/react";
+import "./KPPBanner.scss";
+
+import desktopGuestBanner from "assets/banners/desktopGuestBanner.png";
+import mobileGuestBanner from "assets/banners/mobileGuestBanner.png";
+
+import { useBreakpoint } from "utils/global";
+
+const KPPBanner = () => {
+  const breakpoint = useBreakpoint();
+
+  return (
+    <div className="kpp-banner">
+      {breakpoint === "laptop" ? (
+        <IonImg className="kpp-banner-img long" src={desktopGuestBanner} />
+      ) : (
+        <IonImg className="kpp-banner-img mobile" src={mobileGuestBanner} />
+      )}
+    </div>
+  );
+};
+
+export default KPPBanner;

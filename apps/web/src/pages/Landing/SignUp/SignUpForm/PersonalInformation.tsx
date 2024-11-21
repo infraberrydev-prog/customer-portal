@@ -79,9 +79,11 @@ const PersonalInformation = () => {
     },
     showRequiredMarker: true,
   };
+
   return (
     <div className="fields-container">
       <IonLabel className="field-title">Personal Information</IonLabel>
+
       <div className="field-row">
         <MNFormInput {...firstNameField} />
         <MNFormInput {...lastNameField} />
