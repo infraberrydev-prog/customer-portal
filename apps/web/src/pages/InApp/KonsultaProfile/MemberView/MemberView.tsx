@@ -2,6 +2,7 @@ import "./MemberView.scss";
 import { useBreakpoint } from "../../../../utils/global";
 import MemberDetails from "./MemberDetails/MemberDetails";
 import MemberContactInfo from "./MemberContactInfo/MemberContactInfo";
+import DependentsTable from "./DependentsTable/DependentsTable";
 
 export interface Transactions {
   id: number;
@@ -20,6 +21,7 @@ const MemberView = () => {
     <div className={`user-view ${breakpoint}`}>
       <MemberDetails />
       <MemberContactInfo />
+      <DependentsTable />
     </div>
   );
 };

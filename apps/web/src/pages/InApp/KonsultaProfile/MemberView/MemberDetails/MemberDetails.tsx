@@ -1,6 +1,7 @@
 import { IonLabel } from "@ionic/react";
 import "./MemberDetails.scss";
 import MemberKppIdCard from "../MemberKppIdCard/MemberKppIdCard";
+import MemberQRDetails from "./MemberQRDetails/MemberQRDetails";
 
 const MemberDetails = () => {
   return (
@@ -29,7 +30,9 @@ const MemberDetails = () => {
 
       <div className="kpp-member-cards">
         <MemberKppIdCard />
-        <div className="kpp-member-qr-card mn-card secondary mn-bd-color"></div>
+        <div className="kpp-member-qr-card mn-card secondary mn-bd-color">
+          <MemberQRDetails />
+        </div>
       </div>
     </div>
   );
