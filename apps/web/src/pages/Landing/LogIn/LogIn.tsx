@@ -16,6 +16,7 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useAuthStore } from "stores/global/auth";
+import { includes } from "lodash";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -62,7 +63,11 @@ const LogIn = () => {
               <MNOtpScreen
                 emailAddress={emailAddress}
                 handleSubmitOTP={() => {
-                  setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
+                  // TODO: API integration - hardcoded to simulate member non member
+                  const isMember = includes(emailAddress, "member");
+                  setAuthUser({
+                    fullName: isMember ? "kppMember" : "nonMember",
+                  } as { [x: string]: string }); // todo: update API auth and typings
                   goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
                   // if (isFirstTimeLogin) {
                   //   showDialog({ dialogComponent: <ConsentDialog /> });
