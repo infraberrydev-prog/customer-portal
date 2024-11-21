@@ -1,11 +1,21 @@
+import QRCode from "react-qr-code";
 import { KeyValuePair } from "../../../KeyValuePair/KeyValuePair";
 import "./MemberQRDetails.scss";
 
 const MemberQRDetails = () => {
+  const konsultaID = "12312"; // todo BE integration
   return (
     <div className="member-qr-details">
       {/* TODO: update this placeholder once QR implem okay */}
-      <div className="qr-code-cntr"></div>
+      <div className="qr-code-cntr">
+        <QRCode
+          value={konsultaID}
+          className="summary-qr-code"
+          size={256}
+          style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+          viewBox={`0 0 256 256`}
+        />
+      </div>
       <div className="qr-details-items">
         <div className="mn-flex">
           <KeyValuePair

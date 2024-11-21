@@ -124,6 +124,9 @@ const EncountersTable = () => {
       ) : (
         <RenderNoDataView />
       )}
+      <IonLabel className="data-last-update">
+        Last updated: Oct 01 2024 12:45 PM
+      </IonLabel>
     </div>
   );
 };
