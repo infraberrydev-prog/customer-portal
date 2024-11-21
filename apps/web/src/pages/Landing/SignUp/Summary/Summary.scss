@@ -7,6 +7,17 @@
     .summary-action-btns {
       flex-direction: column;
     }
+    .fields-container {
+      .qr-personal-info {
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 5px;
+        .field-qr-container {
+          width: 112px;
+          
+        }
+      }
+    }
   }
 }
 
@@ -86,7 +97,24 @@
       font-weight: 400;
       font-size: 14px;
       line-height: 20px;
-      color: #1F2328;
+      color: #1f2328;
+    }
+  }
+
+  .qr-personal-info {
+    display: flex;
+    gap: 10px;
+    .field-qr-container {
+      display: flex;
+      .summary-qr-code {
+        width: 20px;
+      }
+    }
+
+    .field-title {
+      color: #21272A;
+      font-weight: 700;
+      font-size: 20px;
     }
   }
 }
@@ -129,4 +157,9 @@
   &.column {
     flex-direction: column;
   }
+}
+
+.other-action-btn {
+  display: flex;
+  gap: 10px;
 }

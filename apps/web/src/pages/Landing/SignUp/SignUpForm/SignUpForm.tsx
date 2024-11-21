@@ -31,6 +31,7 @@ export interface iSignUpForm {
   contactNumber: string;
   kppSignUp?: boolean;
   mediflexSignUp: boolean;
+  dateOfBirth: string;
 }
 
 const SignUpForm = () => {
