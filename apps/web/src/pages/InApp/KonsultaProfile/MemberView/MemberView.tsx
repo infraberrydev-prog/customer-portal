@@ -3,6 +3,7 @@ import { useBreakpoint } from "../../../../utils/global";
 import MemberDetails from "./MemberDetails/MemberDetails";
 import MemberContactInfo from "./MemberContactInfo/MemberContactInfo";
 import DependentsTable from "./DependentsTable/DependentsTable";
+import EncountersTable from "./EncountersTable/EncountersTable";
 
 export interface Transactions {
   id: number;
@@ -22,6 +23,7 @@ const MemberView = () => {
       <MemberDetails />
       <MemberContactInfo />
       <DependentsTable />
+      <EncountersTable />
     </div>
   );
 };
