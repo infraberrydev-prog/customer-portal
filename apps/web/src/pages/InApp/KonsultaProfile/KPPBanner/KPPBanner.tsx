@@ -1,12 +1,12 @@
 import { IonImg } from "@ionic/react";
-import "./GuestBanner.scss";
+import "./KPPBanner.scss";
 
 import desktopGuestBanner from "assets/banners/desktopGuestBanner.png";
 import mobileGuestBanner from "assets/banners/mobileGuestBanner.png";
 
 import { useBreakpoint } from "utils/global";
 
-const GuestBanner = () => {
+const KPPBanner = () => {
   const breakpoint = useBreakpoint();
 
   return (
@@ -20,4 +20,4 @@ const GuestBanner = () => {
   );
 };
 
-export default GuestBanner;
+export default KPPBanner;

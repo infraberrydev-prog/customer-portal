@@ -1,0 +1,44 @@
+.in-app-main-screen {
+  &.mobile,
+  &.tablet {
+    .konsulta-contents {
+      .gc-banner-cntr {
+        .learn-konsulta-btn {
+          top: 57%;
+          max-width: 70%;
+          font-size: 14px;
+          left: 0;
+          right: 0;
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+    }
+  }
+}
+
+.konsulta-contents {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.gc-banner-cntr {
+  position: relative;
+  margin-bottom: 32px;
+  .learn-konsulta-btn {
+    position: absolute;
+    top: 65%;
+    left: 21%;
+    color: #189949;
+    --border-color: #189949;
+    max-width: 25%;
+    font-size: 80%;
+    font-weight: 700;
+    line-height: 20px;
+
+    &::part(native) {
+      height: 36px;
+    }
+  }
+}
