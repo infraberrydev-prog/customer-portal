@@ -9,8 +9,36 @@ import {
 } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import "./SignUpForm.scss";
 import { emailValidation } from "../../../../utils/lib/common";
+import {
+  MNFormSearchAutoComplete,
+  MNFormSearchAutoCompleteProps,
+} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+import { PACKAGE_PROVIDER } from "../KPPForm/KPPForm";
+import { iSignUpForm } from "./SignUpForm";
+import { useFormContext } from "react-hook-form";
+import { useQuery } from "@tanstack/react-query";
+import { getProvincesWithCities } from "../../../../services/location";
 
 const ContactInformation = () => {
+  const { watch } = useFormContext<iSignUpForm>();
+
+  const watchProvinceField = watch("province");
+  console.log("watchProvinceField ---- ", watchProvinceField);
+
+  const { data: locationProvinces, isLoading: loadingProvinces } = useQuery({
+    queryKey: ["GET_LOCATION_PROVINCES", watchProvinceField],
+    queryFn: async () => {
+      if (watchProvinceField.length < 3) return;
+      const resp = await getProvincesWithCities({
+        searchValue: watchProvinceField,
+      });
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+  });
+
+  console.log("locationProvinces ----- ", locationProvinces, loadingProvinces);
+
   const streetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "streetAddress",
@@ -33,16 +61,36 @@ const ContactInformation = () => {
     },
   };
 
-  const provinceField: MNFormSelectInputProps = {
+  const provinceField: MNFormSearchAutoCompleteProps = {
     label: "Province",
     name: "province",
-    type: "text",
-    placeholder: "Province",
-    showRequiredMarker: true,
-    selectOptions: [{ value: "bulacan", key: "bulacan", label: "Bulacan" }], // todo: update this API integration
-    rules: {
-      required: "Please select a Province",
-    },
+    placeholder: "Please select a Province",
+    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
+      return {
+        value: value.name,
+        key: key,
+        label: value.name,
+        onSearch: async (query: string) => {
+          // Simulate an API call
+          return new Promise((resolve) =>
+            setTimeout(() => {
+              const results = Object.entries(PACKAGE_PROVIDER)
+                .map(([key, value]) => {
+                  return {
+                    value: value.name,
+                    key: key,
+                    label: value.name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            }, 500)
+          );
+        },
+      };
+    }),
   };
 
   const zipCodeField: MNFormInputProps = {
@@ -86,7 +134,7 @@ const ContactInformation = () => {
       <IonLabel className="field-title">Contact Information</IonLabel>
       <div className="field-row">
         <MNFormInput {...streetAddressField} />
-        <MNFormSelectInput {...provinceField} />
+        <MNFormSearchAutoComplete {...provinceField} />
       </div>
       <div className="field-row">
         <MNFormSelectInput {...municipalityCityField} />

@@ -1,4 +1,4 @@
-import { PageView } from "./Global";
+import { PageView } from "./global";
 
 export const PAGE_VIEW_CONFIG = {
   hr: "hr",

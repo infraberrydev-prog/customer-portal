@@ -1,5 +1,5 @@
 import axios from "axios";
-import { iServicePayload } from "types/Global/Global";
+import { iServicePayload } from "types/Global/global";
 
 const API_URL = import.meta.env.VITE_APP_URL;
 
