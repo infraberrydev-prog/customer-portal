@@ -48,6 +48,9 @@ const ROUTES_URL = {
   authentication: {
     index: "/authentication",
   },
+  member: {
+    index: "/sign-up/member/kpp"
+  },
   notAllowed: "/403",
   signUp: "/sign-up",
   logIn: "/login",

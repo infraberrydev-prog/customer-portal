@@ -14,6 +14,7 @@ import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfigura
 import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
 import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
 import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
+import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 
 const PrivateRoutes = () => {
   return [
@@ -125,12 +126,26 @@ const PrivateRoutes = () => {
           element: <Outlet />, // accessPermision
           children: [
             {
+              path: ROUTES_URL.member.index,
+              element: <MemberKppSignUp />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
               path: ROUTES_URL.notAllowed,
               element: <>Not Allowed</>,
             },
           ],
         },
       ],
+
+    },
+    {
+      element: <MemberKppSignUp />,
+      path: ROUTES_URL.member.index,
     },
   ];
 };
