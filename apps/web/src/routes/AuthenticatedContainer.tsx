@@ -7,6 +7,7 @@ import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "../components/MNSideMenu/store";
 import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
+import Landing from "../pages/Landing";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
@@ -31,6 +32,14 @@ const AuthenticatedContainer = () => {
       goTo(ROUTES_URL.konsultaProfile.index);
     }
   }, [location, pageView, sideMenuItems]);
+
+  if (location.pathname === ROUTES_URL.member.index) {
+    return (
+      <Landing>
+        <Outlet />
+      </Landing>
+    );
+  }
 
   return authUser ? (
     <InApp>

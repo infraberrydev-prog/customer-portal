@@ -3,12 +3,24 @@ import "./Summary.scss";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
+import { useAuthStore } from "stores/global/auth";
 
 const ContactInformation = () => {
   const [signUpFormValues] = useSignUpStore(
     (store) => [store.signUpFormValues],
     shallow
   );
+
+  const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
+  // static info from authenticated user kpp registration
+  const contactInfo = {
+    streetAddress: "42 Bel-Air",
+    province: "Metro Manila",
+    municipalityCity: "Taguig City",
+    zipCode: "1227",
+    emailAddress: "juandelacruz@gmail.com",
+    contactNumber: "+639166178888",
+  };
 
   return (
     <>
@@ -17,35 +29,54 @@ const ContactInformation = () => {
         <div className="field-row">
           <TextValuePair
             text="Street Address"
-            value={signUpFormValues?.streetAddress ?? ""}
+            value={
+              authUser
+                ? contactInfo.streetAddress
+                : signUpFormValues?.streetAddress ?? ""
+            }
           />
           <TextValuePair
             text="Province"
-            value={signUpFormValues?.province ?? ""}
+            value={
+              authUser ? contactInfo.province : signUpFormValues?.province ?? ""
+            }
           />
           <TextValuePair
             text="Municipality / City"
-            value={signUpFormValues?.municipalityCity ?? ""}
+            value={
+              authUser
+                ? contactInfo.municipalityCity
+                : signUpFormValues?.municipalityCity ?? ""
+            }
           />
           <TextValuePair
             text="ZIP Code"
-            value={signUpFormValues?.zipCode ?? ""}
+            value={
+              authUser ? contactInfo.zipCode : signUpFormValues?.zipCode ?? ""
+            }
           />
         </div>
         <div className="field-row">
           <TextValuePair
             text="Email Address"
-            value={signUpFormValues?.emailAddress ?? ""}
+            value={
+              authUser
+                ? contactInfo.emailAddress
+                : signUpFormValues?.emailAddress ?? ""
+            }
             className="long-input"
           />
           <TextValuePair
             text="Contact Number"
-            value={signUpFormValues?.contactNumber ?? ""}
+            value={
+              authUser
+                ? contactInfo.contactNumber
+                : signUpFormValues?.contactNumber ?? ""
+            }
             className="long-input"
           />
         </div>
       </div>
-
     </>
   );
 };

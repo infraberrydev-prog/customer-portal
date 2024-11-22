@@ -19,6 +19,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.healthGoals.viewHealthGoal, // static for now
   ROUTES_URL.products.index,
   ROUTES_URL.profile.index,
+  ROUTES_URL.member.index,
 ];
 export const HR_ALLOWED_URLS = [
   ROUTES_URL.home.index,
