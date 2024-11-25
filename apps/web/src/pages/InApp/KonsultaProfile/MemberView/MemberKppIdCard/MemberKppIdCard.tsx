@@ -7,8 +7,12 @@ import {
   KppLogo,
   TaguigLogo,
 } from "../../../../../assets";
+import { useMNDialogStore } from "components/MNDialog/store";
+import MemberCardDialog from "../MemberCardDialog/MemberCardDialog";
 
 const MemberKppIdCard = () => {
+  const { showDialog } = useMNDialogStore();
+
   return (
     <div className="kpp-member-id">
       <div className="id-card-logos">
@@ -32,6 +36,7 @@ const MemberKppIdCard = () => {
             color="primary"
             onClick={() => {
               // todo: create dialog to show card details
+              showDialog({ dialogComponent: <MemberCardDialog /> });
             }}
           >
             View Card
