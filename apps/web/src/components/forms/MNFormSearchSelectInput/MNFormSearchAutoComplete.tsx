@@ -193,39 +193,40 @@ export const MNFormSearchAutoComplete = ({
                 ></IonIcon>
               </div>
             </IonInput>
-            {showDropdown && searchTerm.length >= 3 && (
-              <IonList
-                className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
-              >
-                {loading && (
-                  <IonItem lines="none">
-                    <IonSpinner color="primary" />
-                  </IonItem>
-                )}
-                {!loading &&
-                  options.map((option) => (
-                    <div
-                      key={option.value}
-                      className={`mn-search-item`}
-                      onMouseDown={() => {
-                        handleSelect(option);
-                        onChange(option);
-                      }}
-                    >
+            {showDropdown &&
+              searchTerm.length >= 3 && ( // todo: move this somewhere in useQuery or API call
+                <IonList
+                  className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
+                >
+                  {loading && (
+                    <IonItem lines="none">
+                      <IonSpinner color="primary" />
+                    </IonItem>
+                  )}
+                  {!loading &&
+                    options.map((option) => (
+                      <div
+                        key={option.value}
+                        className={`mn-search-item`}
+                        onMouseDown={() => {
+                          handleSelect(option);
+                          onChange(option);
+                        }}
+                      >
+                        <IonLabel className="mn-search-item-label dark">
+                          {option.label}
+                        </IonLabel>
+                      </div>
+                    ))}
+                  {!loading && options.length === 0 && (
+                    <div className="mn-search-item">
                       <IonLabel className="mn-search-item-label dark">
-                        {option.label}
+                        No results found
                       </IonLabel>
                     </div>
-                  ))}
-                {!loading && options.length === 0 && (
-                  <div className="mn-search-item">
-                    <IonLabel className="mn-search-item-label dark">
-                      No results found
-                    </IonLabel>
-                  </div>
-                )}
-              </IonList>
-            )}
+                  )}
+                </IonList>
+              )}
           </div>
         );
       }}

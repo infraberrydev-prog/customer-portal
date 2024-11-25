@@ -6,12 +6,12 @@ const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 export const getProvincesWithCities = async ({
   searchValue,
 }: {
-  searchValue: string;
+  searchValue?: string;
 }) => {
   const params = {
     searchValue: searchValue, //or Zamboanga Del Sur
     pageNumber: 1,
-    displayPerPage: 1,
+    displayPerPage: 100,
     sortBy: "provinceCode",
     orderBy: "asc",
   };

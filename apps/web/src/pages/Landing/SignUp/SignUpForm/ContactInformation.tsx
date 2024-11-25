@@ -3,41 +3,31 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
-import {
-  MNFormSelectInput,
-  MNFormSelectInputProps,
-} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import { MNFormSelectInputProps } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import "./SignUpForm.scss";
 import { emailValidation } from "../../../../utils/lib/common";
 import {
   MNFormSearchAutoComplete,
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
-import { PACKAGE_PROVIDER } from "../KPPForm/KPPForm";
 import { iSignUpForm } from "./SignUpForm";
 import { useFormContext } from "react-hook-form";
-import { useQuery } from "@tanstack/react-query";
-import { getProvincesWithCities } from "../../../../services/location";
+import { useLocationStore } from "../../../../stores/global/location";
+import { shallow } from "zustand/shallow";
+import { useMemo } from "react";
+import useLocationProvider from "../../../../providers/useLocationProvider";
+import { find, isEmpty } from "lodash";
+import { Province } from "../../../../types/User/location";
+import { iStaticOptions } from "../../../../types/Global/constants";
 
 const ContactInformation = () => {
   const { watch } = useFormContext<iSignUpForm>();
 
+  useLocationProvider();
+  const [provinces] = useLocationStore((store) => [store.provinces], shallow);
+
   const watchProvinceField = watch("province");
   console.log("watchProvinceField ---- ", watchProvinceField);
-
-  const { data: locationProvinces, isLoading: loadingProvinces } = useQuery({
-    queryKey: ["GET_LOCATION_PROVINCES", watchProvinceField],
-    queryFn: async () => {
-      if (watchProvinceField.length < 3) return;
-      const resp = await getProvincesWithCities({
-        searchValue: watchProvinceField,
-      });
-      return resp;
-    },
-    refetchOnWindowFocus: false,
-  });
-
-  console.log("locationProvinces ----- ", locationProvinces, loadingProvinces);
 
   const streetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -49,49 +39,75 @@ const ContactInformation = () => {
     },
     showRequiredMarker: true,
   };
-  const municipalityCityField: MNFormSelectInputProps = {
-    label: "Municipality / City",
-    name: "municipalityCity",
-    type: "text",
-    placeholder: "Municipality / City",
-    showRequiredMarker: true,
-    selectOptions: [{ value: "manila", key: "manila", label: "Manila" }], // todo: update this API integration
-    rules: {
-      required: "Please select a Municipality / City",
-    },
-  };
 
-  const provinceField: MNFormSearchAutoCompleteProps = {
-    label: "Province",
-    name: "province",
-    placeholder: "Please select a Province",
-    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
-      return {
-        value: value.name,
-        key: key,
-        label: value.name,
-      };
-    }),
-    onSearch: async (query: string) => {
-      // Simulate an API call
-      return new Promise((resolve) =>
-        setTimeout(() => {
-          const results = Object.entries(PACKAGE_PROVIDER)
-            .map(([key, value]) => {
-              return {
-                value: value.name,
-                key: key,
-                label: value.name,
-              };
-            })
-            .filter((item) =>
-              item.label.toLowerCase().includes(query.toLowerCase())
-            );
-          resolve(results);
-        }, 500)
-      );
-    },
-  };
+  const provinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Province",
+      name: "province",
+      placeholder: "Please select a Province",
+      selectOptions: (provinces || []).map((value) => {
+        return {
+          value: value.provinceCode,
+          key: value.provinceCode,
+          label: value.provinceName,
+        };
+      }),
+      onSearch: async (query: string) => {
+        // Simulate an API call
+        return new Promise((resolve) =>
+          setTimeout(() => {
+            const results = (provinces || [])
+              .map((value) => {
+                return {
+                  value: value.provinceCode,
+                  key: value.provinceCode,
+                  label: value.provinceName,
+                };
+              })
+              .filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+            resolve(results);
+          }, 500)
+        );
+      },
+    };
+  }, [provinces]);
+
+  const selectedFilteredProvince = useMemo(() => {
+    if (typeof watchProvinceField === "object") {
+      const selectedProvince = watchProvinceField as iStaticOptions;
+      return find(provinces, (value: Province) => {
+        console.log("VALR --- ", value, watchProvinceField);
+        return value.provinceCode === selectedProvince.value;
+      });
+    } else {
+      return null;
+    }
+  }, [watchProvinceField]);
+  console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+  const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
+    return {
+      label: "Municipality / City",
+      name: "municipalityCity",
+      type: "text",
+      placeholder: "Municipality / City",
+      showRequiredMarker: true,
+      disabled: isEmpty(selectedFilteredProvince),
+      selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
+        (value) => {
+          return {
+            value: value.cityMunicipalCode,
+            key: value.cityMunicipalCode,
+            label: value.cityMunicipalName,
+          };
+        }
+      ),
+      rules: {
+        required: "Please select a Municipality / City",
+      },
+    };
+  }, [selectedFilteredProvince]);
 
   const zipCodeField: MNFormInputProps = {
     label: "ZIP Code",
@@ -137,7 +153,7 @@ const ContactInformation = () => {
         <MNFormSearchAutoComplete {...provinceField} />
       </div>
       <div className="field-row">
-        <MNFormSelectInput {...municipalityCityField} />
+        <MNFormSearchAutoComplete {...municipalityCityField} />
         <MNFormInput {...zipCodeField} />
       </div>
       <div className="field-row">

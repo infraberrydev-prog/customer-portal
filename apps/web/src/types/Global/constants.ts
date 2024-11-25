@@ -30,3 +30,9 @@ export const GENDER_CONFIG: {
     name: "Female",
   },
 };
+
+export interface iStaticOptions {
+  value: string;
+  key: string;
+  label: string;
+}
