@@ -4,6 +4,7 @@ import MemberDetails from "./MemberDetails/MemberDetails";
 import MemberContactInfo from "./MemberContactInfo/MemberContactInfo";
 import DependentsTable from "./DependentsTable/DependentsTable";
 import EncountersTable from "./EncountersTable/EncountersTable";
+import { useAuthStore } from "stores/global/auth";
 
 export interface Transactions {
   id: number;
@@ -17,12 +18,13 @@ export interface Transactions {
 
 const MemberView = () => {
   const breakpoint = useBreakpoint();
+  const { authUser } = useAuthStore();
 
   return (
     <div className={`user-view ${breakpoint}`}>
       <MemberDetails />
       <MemberContactInfo />
-      <DependentsTable />
+      {authUser?.memberType === "principal" && <DependentsTable />}
       <EncountersTable />
     </div>
   );

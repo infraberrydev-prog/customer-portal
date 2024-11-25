@@ -65,8 +65,10 @@ const LogIn = () => {
                 handleSubmitOTP={() => {
                   // TODO: API integration - hardcoded to simulate member non member
                   const isMember = includes(emailAddress, "member");
+                  const memberType = includes(emailAddress, "dependent"); // hardcore to set member type
                   setAuthUser({
                     fullName: isMember ? "kppMember" : "nonMember",
+                    memberType: memberType ? "dependent" : "principal",
                   } as { [x: string]: string }); // todo: update API auth and typings
                   goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
                   // if (isFirstTimeLogin) {
