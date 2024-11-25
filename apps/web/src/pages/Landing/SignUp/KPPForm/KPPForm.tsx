@@ -15,6 +15,7 @@ import {
 import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
+import { RENDER_KPP_PAGE } from "pages/Landing/MemberKppSignUp/config";
 import KPPBanner from "./KPPBanner/KPPBanner";
 import DependentInformation from "./DependentInformation";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -23,6 +24,8 @@ import {
   MNFormSearchAutoComplete,
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+import { useAuthStore } from "stores/global/auth";
+import { isEmpty } from "lodash";
 
 export interface iDependent {
   firstName?: string;
@@ -51,6 +54,7 @@ export const PACKAGE_PROVIDER = [
 
 const KPPForm = () => {
   const breakpoint = useBreakpoint();
+  const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
   const { showDialog } = useMNDialogStore();
   const [setKppFormValues, setRenderPage, kppFormValues] = useSignUpStore(
     (store) => [
@@ -230,9 +234,10 @@ const KPPForm = () => {
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
     console.log("data --- ", data);
+    const renderPage = authUser ? RENDER_KPP_PAGE : RENDER_PAGE;
     try {
       setKppFormValues(data);
-      setRenderPage(RENDER_PAGE.summary);
+      setRenderPage(renderPage.summary);
     } catch (error) {
       console.log("onSubmit -- ", error);
     }
@@ -320,8 +325,8 @@ const KPPForm = () => {
         {watchMemberType === "Member" && <DependentInformation />}
         <div className={`kpp-action-btns`}>
           <MNButton
-            fill="outline"
-            color="primary"
+            fill={isEmpty(authUser) ? "outline" : undefined}
+            color={isEmpty(authUser) ? "primary" : ''}
             onClick={() => {
               // show dialog if the form has been touched
               console.info(formState);
@@ -332,6 +337,7 @@ const KPPForm = () => {
               //   setRenderPage(RENDER_PAGE.signUp);
               // }
             }}
+            disabled={!isEmpty(authUser)}
           >
             Previous
           </MNButton>

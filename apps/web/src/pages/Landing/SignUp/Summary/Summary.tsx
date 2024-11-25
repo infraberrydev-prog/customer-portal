@@ -18,6 +18,7 @@ import { MNButton } from "../../../../components/MNButton/MNButton";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { RENDER_PAGE } from "../config";
+import { RENDER_KPP_PAGE } from "pages/Landing/MemberKppSignUp/config";
 import { useMNDialogStore } from "../../../../components/MNDialog/store";
 import ConsentDialog from "../ConsentDialog/ConsentDialog";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
@@ -26,6 +27,7 @@ import BeneficiaryIdentification from "./BeneficiaryIdentification";
 import PersonalInformation from "./PersonalInformation";
 import QRInformation from "./QRInformation";
 import ContactInformation from "./ContactInformation";
+import { useAuthStore } from "stores/global/auth";
 // import { Document, Page } from 'react-pdf';
 
 export interface iSummaryForm {
@@ -56,6 +58,8 @@ const Summary = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
+
+  const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
 
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -132,7 +136,8 @@ const Summary = () => {
       )}
 
       {isSuccess && kppFormValues?.philHealthId && <QRInformation />}
-      {isSuccess && !kppFormValues?.philHealthId && <PersonalInformation />}
+      {((isSuccess && !kppFormValues?.philHealthId) ||
+        (!isSuccess && authUser)) && <PersonalInformation />}
       <ContactInformation />
 
       {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
@@ -176,28 +181,33 @@ const Summary = () => {
           </MNButton>
         </div>
       )}
+
       <div className={`summary-action-btns ${isSuccess && "column"}`}>
         {isSuccess ? (
           <>
             <MNButton
               onClick={() => {
-                goTo(ROUTES_URL.logIn);
+                goTo(
+                  authUser ? ROUTES_URL.konsultaProfile.index : ROUTES_URL.logIn
+                );
                 resetSignUp();
               }}
               disabled={!isFormValid}
             >
-              Login to MediFlex
+              {authUser ? "Back to MediFlex" : "Login to MediFlex"}
             </MNButton>
-            <MNButton
-              fill="clear"
-              color="medium"
-              onClick={() => {
-                setRenderPage(RENDER_PAGE.signUp);
-                resetSignUp();
-              }}
-            >
-              Back to Sign Up
-            </MNButton>
+            {!authUser && (
+              <MNButton
+                fill="clear"
+                color="medium"
+                onClick={() => {
+                  setRenderPage(RENDER_PAGE.signUp);
+                  resetSignUp();
+                }}
+              >
+                Back to Sign Up
+              </MNButton>
+            )}
           </>
         ) : (
           <>
@@ -205,9 +215,10 @@ const Summary = () => {
               fill="outline"
               color="primary"
               onClick={() => {
+                const renderPage = authUser ? RENDER_KPP_PAGE : RENDER_PAGE;
                 setRenderPage(
                   kppFormValues?.philHealthId
-                    ? RENDER_PAGE.kppForm
+                    ? renderPage.kppForm
                     : RENDER_PAGE.signUp
                 );
               }}
