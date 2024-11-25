@@ -1,5 +1,5 @@
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
-import "./GuestView.scss";
+import "./NonMemberView.scss";
 import { useBreakpoint } from "../../../../utils/global";
 import PHicon from "assets/genericPNG/phil-health-Icon.png";
 import { MNButton } from "components/MNButton/MNButton";
