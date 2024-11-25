@@ -70,27 +70,27 @@ const ContactInformation = () => {
         value: value.name,
         key: key,
         label: value.name,
-        onSearch: async (query: string) => {
-          // Simulate an API call
-          return new Promise((resolve) =>
-            setTimeout(() => {
-              const results = Object.entries(PACKAGE_PROVIDER)
-                .map(([key, value]) => {
-                  return {
-                    value: value.name,
-                    key: key,
-                    label: value.name,
-                  };
-                })
-                .filter((item) =>
-                  item.label.toLowerCase().includes(query.toLowerCase())
-                );
-              resolve(results);
-            }, 500)
-          );
-        },
       };
     }),
+    onSearch: async (query: string) => {
+      // Simulate an API call
+      return new Promise((resolve) =>
+        setTimeout(() => {
+          const results = Object.entries(PACKAGE_PROVIDER)
+            .map(([key, value]) => {
+              return {
+                value: value.name,
+                key: key,
+                label: value.name,
+              };
+            })
+            .filter((item) =>
+              item.label.toLowerCase().includes(query.toLowerCase())
+            );
+          resolve(results);
+        }, 500)
+      );
+    },
   };
 
   const zipCodeField: MNFormInputProps = {

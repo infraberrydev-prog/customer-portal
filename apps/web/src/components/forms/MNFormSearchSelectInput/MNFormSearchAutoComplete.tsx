@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import debounce from "lodash/debounce";
 import isEmpty from "lodash/isEmpty";
 import {
@@ -34,9 +34,9 @@ export interface MNFormSearchAutoCompleteProps {
   className?: string;
   noMargin?: boolean;
   disabled?: boolean;
-  selectOptions?: iSelectOptions[];
+  selectOptions: iSelectOptions[];
   onSearch?: (query: string) => Promise<iSelectOptions[]>;
-  customOnChange?: (value: string | null | undefined) => void;
+  customOnChange?: (value: string | iSelectOptions) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
 }
@@ -57,83 +57,72 @@ export const MNFormSearchAutoComplete = ({
 }: MNFormSearchAutoCompleteProps) => {
   const {
     control,
-    formState: { errors },
+    formState: { defaultValues, errors },
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [options, setOptions] = useState<iSelectOptions[]>(selectOptions);
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const [options, setOptions] = useState<iSelectOptions[]>([]);
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [focusedIndex, setFocusedIndex] = useState(-1); // Track keyboard navigation
 
   const formLoading = useFormsStore((state) => state.formLoading);
   const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
-  const inputRef = useRef<HTMLIonInputElement>(null);
 
-  // Debounced search handler
-  const debouncedSearch = debounce(async (query: string) => {
-    if (onSearch) {
-      setLoading(true);
-      try {
-        const results = await onSearch(query);
-        setOptions(results);
-      } catch (error) {
-        console.error("Error fetching search options:", error);
-      } finally {
-        setLoading(false);
+  // Debounce the search function
+  const debouncedSearch = useMemo(() => {
+    return debounce(async (query: string) => {
+      if (onSearch) {
+        setLoading(true);
+        try {
+          const results = await onSearch(query);
+          setOptions(results);
+        } catch (error) {
+          console.error("Error fetching search options:", error);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        // Static filtering fallback
+        setOptions(
+          selectOptions.filter((option) =>
+            option.label.toLowerCase().includes(query.toLowerCase())
+          )
+        );
       }
-    } else {
-      // Static filtering
-      setOptions(
-        selectOptions.filter((option) =>
-          option.label.toLowerCase().includes(query.toLowerCase())
-        )
-      );
-    }
-  }, 300);
+    }, 300);
+  }, [onSearch, selectOptions]);
 
-  // Handle input change
+  // Cleanup for debounce
   useEffect(() => {
-    if (searchTerm) {
-      setShowDropdown(true);
+    return () => debouncedSearch.cancel();
+  }, [debouncedSearch]);
+
+  useEffect(() => {
+    if (defaultValues && !isEmpty(defaultValues[name])) {
+      setSearchTerm(defaultValues[name]);
+    }
+  }, [defaultValues]);
+
+  // Handle input changes
+  useEffect(() => {
+    if (searchTerm.trim()) {
       debouncedSearch(searchTerm);
     } else {
-      setShowDropdown(false);
-      setOptions(selectOptions);
+      setOptions([]);
     }
-    return debouncedSearch.cancel; // Cleanup on unmount
   }, [searchTerm]);
-
-  // Handle keyboard navigation
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setFocusedIndex((prev) => Math.min(prev + 1, options.length - 1));
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setFocusedIndex((prev) => Math.max(prev - 1, 0));
-    } else if (e.key === "Enter" && focusedIndex >= 0) {
-      e.preventDefault();
-      handleSelect(options[focusedIndex]);
-    } else if (e.key === "Escape") {
-      setShowDropdown(false);
-    }
-  };
 
   const handleSelect = (option: iSelectOptions) => {
     setSearchTerm(option.label);
-    setShowDropdown(false); // Hide dropdown on selection
+    setShowDropdown(false);
+    customOnChange?.(option || "");
   };
 
-  const handleBlur = (e: React.FocusEvent<HTMLDivElement>) => {
+  const handleBlur = () => {
     setTimeout(() => {
-      e.stopPropagation();
-      const relatedTarget = e.relatedTarget as HTMLElement;
-      if (relatedTarget?.classList.contains("mn-search-item")) {
-        return;
-      }
       setShowDropdown(false);
     }, 100);
   };
@@ -142,116 +131,104 @@ export const MNFormSearchAutoComplete = ({
     <Controller
       control={control}
       name={name}
-      render={({ field: { onChange } }) => (
-        <div
-          className={`mn-input-cta ${className}`}
-          onKeyDown={handleKeyDown}
-          onBlur={handleBlur}
-          role="combobox"
-          aria-expanded={showDropdown}
-        >
-          {!isEmpty(label) && (
-            <IonLabel
-              className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
-            >
-              {label}
-              {rules !== undefined &&
-              rules.required !== undefined &&
-              showRequiredMarker ? (
-                <span className="required">*</span>
-              ) : showOptionalMarker ? (
-                <span className="optional">(optional)</span>
-              ) : (
-                <></>
-              )}
-            </IonLabel>
-          )}
-          <input hidden autoComplete="off" type="text" />
-          <IonInput
-            ref={inputRef}
-            autocomplete="off"
-            type="text"
-            mode="md"
-            fill="outline"
-            placeholder={placeholder}
-            value={searchTerm}
-            onIonInput={({ detail: { value } }) => {
-              onChange(value);
-              setSearchTerm(value ?? "");
-              customOnChange?.(value);
-            }}
-            onIonFocus={() => setShowDropdown(true)}
-            readonly={formLoading}
-            className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
-              hasErrors && "ion-invalid"
-            } ${true && "ion-touched"} ${noMargin ? "no-margin" : ""} } ${
-              className !== undefined ? className : ""
-            } `} // !workaround istouched in react-hook-form not working??
-            disabled={disabled}
-            errorText={
-              hasErrors ? (errors[name]!.message as string) : "Input invalid"
-            }
+      render={({ field: { value, onChange } }) => {
+        const inputVal = typeof value === "object" ? value.label : value;
+        return (
+          <div
+            className={`mn-input-cta ${className}`}
+            onBlur={handleBlur}
+            role="combobox"
+            aria-expanded={showDropdown}
           >
-            <div slot="label">
-              <IonIcon
-                className="mn-search-icons search"
-                src={search}
-              ></IonIcon>
-            </div>
-            <div className="end-slots" slot="end">
-              {hasErrors && (
-                <IonIcon icon={alertCircleOutline} color={"danger"} />
-              )}
-              <IonIcon
-                className={`mn-search-icons ${showDropdown ? "up" : "down"}`}
-                src={showDropdown ? chevronUp : chevronDown}
-              ></IonIcon>
-            </div>
-          </IonInput>
-          {showDropdown && (
-            <IonList className="mn-autocomplete-dropdown swiper-no-swiping ion-no-margin ion-no-padding">
-              {loading && (
-                <IonItem lines="none">
-                  <IonSpinner color="primary" />
-                </IonItem>
-              )}
-              {!loading &&
-                options.map((option, index) => (
-                  <div
-                    key={option.value}
-                    className={`mn-search-item mn-color dark ${
-                      focusedIndex === index ? "focused" : ""
-                    } ion-no-margin ion-no-padding`}
-                    onMouseDown={(e) => {
-                      e.stopPropagation();
-                      onChange(option.value);
-                      handleSelect(option);
-                    }}
-                    onTouchStart={(e) => {
-                      e.stopPropagation();
-                      onChange(option.value);
-                      handleSelect(option);
-                    }}
-                    tabIndex={0} // Allow focus for blur handling
-                  >
-                    <IonLabel className="mn-search-item-label">
-                      {option.label}
+            {!isEmpty(label) && (
+              <IonLabel
+                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
+              >
+                {label}
+                {rules?.required && showRequiredMarker ? (
+                  <span className="required">*</span>
+                ) : showOptionalMarker ? (
+                  <span className="optional">(optional)</span>
+                ) : null}
+              </IonLabel>
+            )}
+            <IonInput
+              autocomplete="off"
+              type="text"
+              mode="md"
+              fill="outline"
+              onIonFocus={() => setShowDropdown(true)}
+              placeholder={placeholder}
+              value={inputVal}
+              onIonInput={({ detail: { value } }) => {
+                if (value !== searchTerm) {
+                  setSearchTerm(value || "");
+                  onChange(value);
+                }
+              }}
+              readonly={formLoading}
+              className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
+                hasErrors && "ion-invalid"
+              } ${true && "ion-touched"} ${noMargin ? "no-margin" : ""} } ${
+                className !== undefined ? className : ""
+              } `} // !workaround istouched in react-hook-form not working??
+              disabled={disabled}
+              errorText={
+                hasErrors ? (errors[name]!.message as string) : "Input invalid"
+              }
+            >
+              <div slot="label">
+                <IonIcon
+                  className="mn-search-icons search"
+                  src={search}
+                ></IonIcon>
+              </div>
+              <div className="end-slots" slot="end">
+                {hasErrors && (
+                  <IonIcon icon={alertCircleOutline} color={"danger"} />
+                )}
+                <IonIcon
+                  className={`mn-search-icons ${showDropdown ? "up" : "down"}`}
+                  src={showDropdown ? chevronUp : chevronDown}
+                ></IonIcon>
+              </div>
+            </IonInput>
+            {showDropdown && searchTerm.length >= 3 && (
+              <IonList
+                className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
+              >
+                {loading && (
+                  <IonItem lines="none">
+                    <IonSpinner color="primary" />
+                  </IonItem>
+                )}
+                {!loading &&
+                  options.map((option) => (
+                    <div
+                      key={option.value}
+                      className={`mn-search-item`}
+                      onMouseDown={() => {
+                        handleSelect(option);
+                        onChange(option);
+                      }}
+                    >
+                      <IonLabel className="mn-search-item-label dark">
+                        {option.label}
+                      </IonLabel>
+                    </div>
+                  ))}
+                {!loading && options.length === 0 && (
+                  <div className="mn-search-item">
+                    <IonLabel className="mn-search-item-label dark">
+                      No results found
                     </IonLabel>
                   </div>
-                ))}
-              {!loading && options.length === 0 && (
-                <div
-                  className={`mn-search-item mn-color dark  ion-no-margin ion-no-padding`}
-                >
-                  <IonLabel className="mn-search-item-label">
-                    No results found
-                  </IonLabel>
-                </div>
-              )}
-            </IonList>
-          )}
-        </div>
-      )}
+                )}
+              </IonList>
+            )}
+          </div>
+        );
+      }}
       rules={rules}
     />
   );
