@@ -4,9 +4,12 @@ import { useBreakpoint } from "../../../../utils/global";
 import PHicon from "assets/genericPNG/phil-health-Icon.png";
 import ROUTES_URL from "routes/constants/routes";
 import { chevronForward } from "ionicons/icons";
+import { MNButton } from "../../../../components/MNButton/MNButton";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 
 const NonMemberView = () => {
   const breakpoint = useBreakpoint();
+  const { goTo } = useNavigateAnimation();
 
   return (
     <div className={`guest-home ${breakpoint}`}>
@@ -29,10 +32,15 @@ const NonMemberView = () => {
             </div>
           </div>
           <div className="gc-actions">
-            <a href={`${ROUTES_URL.member.index}`} className="redirection-btn-kpp" target="_blank">
-              Be a Konsulta Member&nbsp;
-              <IonIcon src={chevronForward} size="small" />
-            </a>
+            <MNButton
+              onClick={() => goTo(ROUTES_URL.member.index)}
+              children={
+                <>
+                  Be a Konsulta Member&nbsp;
+                  <IonIcon src={chevronForward} size="small" />
+                </>
+              }
+            />
           </div>
         </div>
       </div>

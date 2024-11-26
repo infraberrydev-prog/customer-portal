@@ -7,7 +7,7 @@ import NonMemberView from "./NonMemberView/NonMemberView";
 import MemberView from "./MemberView/MemberView";
 import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
-import GuestBanner from "./KPPBanner/KPPBanner";
+import KPPBanner from "./KPPBanner/KPPBanner";
 import { MNButton } from "../../../components/MNButton/MNButton";
 
 const KonsultaProfile = () => {
@@ -29,7 +29,7 @@ const KonsultaProfile = () => {
       <div className={`in-app-main-screen ${breakpoint}`}>
         <div className="konsulta-contents">
           <div className="gc-banner-cntr">
-            <GuestBanner />
+            <KPPBanner />
             <MNButton
               fill="outline"
               className="learn-konsulta-btn"

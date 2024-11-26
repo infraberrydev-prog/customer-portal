@@ -1,4 +1,4 @@
-import { PageView } from "./Global";
+import { PageView } from "./global";
 
 export const PAGE_VIEW_CONFIG = {
   hr: "hr",
@@ -30,3 +30,9 @@ export const GENDER_CONFIG: {
     name: "Female",
   },
 };
+
+export interface iStaticOptions {
+  value: string;
+  key: string;
+  label: string;
+}

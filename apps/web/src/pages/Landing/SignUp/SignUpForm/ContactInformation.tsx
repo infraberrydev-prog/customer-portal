@@ -3,14 +3,32 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
-import {
-  MNFormSelectInput,
-  MNFormSelectInputProps,
-} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import { MNFormSelectInputProps } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import "./SignUpForm.scss";
 import { emailValidation } from "../../../../utils/lib/common";
+import {
+  MNFormSearchAutoComplete,
+  MNFormSearchAutoCompleteProps,
+} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+import { iSignUpForm } from "./SignUpForm";
+import { useFormContext } from "react-hook-form";
+import { useLocationStore } from "../../../../stores/global/location";
+import { shallow } from "zustand/shallow";
+import { useMemo } from "react";
+import useLocationProvider from "../../../../providers/useLocationProvider";
+import { find, isEmpty } from "lodash";
+import { Province } from "../../../../types/User/location";
+import { iStaticOptions } from "../../../../types/Global/constants";
 
 const ContactInformation = () => {
+  const { watch } = useFormContext<iSignUpForm>();
+
+  useLocationProvider();
+  const [provinces] = useLocationStore((store) => [store.provinces], shallow);
+
+  const watchProvinceField = watch("province");
+  console.log("watchProvinceField ---- ", watchProvinceField);
+
   const streetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "streetAddress",
@@ -21,29 +39,75 @@ const ContactInformation = () => {
     },
     showRequiredMarker: true,
   };
-  const municipalityCityField: MNFormSelectInputProps = {
-    label: "Municipality / City",
-    name: "municipalityCity",
-    type: "text",
-    placeholder: "Municipality / City",
-    showRequiredMarker: true,
-    selectOptions: [{ value: "manila", key: "manila", label: "Manila" }], // todo: update this API integration
-    rules: {
-      required: "Please select a Municipality / City",
-    },
-  };
 
-  const provinceField: MNFormSelectInputProps = {
-    label: "Province",
-    name: "province",
-    type: "text",
-    placeholder: "Province",
-    showRequiredMarker: true,
-    selectOptions: [{ value: "bulacan", key: "bulacan", label: "Bulacan" }], // todo: update this API integration
-    rules: {
-      required: "Please select a Province",
-    },
-  };
+  const provinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Province",
+      name: "province",
+      placeholder: "Please select a Province",
+      selectOptions: (provinces || []).map((value) => {
+        return {
+          value: value.provinceCode,
+          key: value.provinceCode,
+          label: value.provinceName,
+        };
+      }),
+      onSearch: async (query: string) => {
+        // Simulate an API call
+        return new Promise((resolve) =>
+          setTimeout(() => {
+            const results = (provinces || [])
+              .map((value) => {
+                return {
+                  value: value.provinceCode,
+                  key: value.provinceCode,
+                  label: value.provinceName,
+                };
+              })
+              .filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+            resolve(results);
+          }, 500)
+        );
+      },
+    };
+  }, [provinces]);
+
+  const selectedFilteredProvince = useMemo(() => {
+    if (typeof watchProvinceField === "object") {
+      const selectedProvince = watchProvinceField as iStaticOptions;
+      return find(provinces, (value: Province) => {
+        console.log("VALR --- ", value, watchProvinceField);
+        return value.provinceCode === selectedProvince.value;
+      });
+    } else {
+      return null;
+    }
+  }, [watchProvinceField]);
+  console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+  const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
+    return {
+      label: "Municipality / City",
+      name: "municipalityCity",
+      type: "text",
+      placeholder: "Municipality / City",
+      showRequiredMarker: true,
+      disabled: isEmpty(selectedFilteredProvince),
+      selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
+        (value) => {
+          return {
+            value: value.cityMunicipalCode,
+            key: value.cityMunicipalCode,
+            label: value.cityMunicipalName,
+          };
+        }
+      ),
+      rules: {
+        required: "Please select a Municipality / City",
+      },
+    };
+  }, [selectedFilteredProvince]);
 
   const zipCodeField: MNFormInputProps = {
     label: "ZIP Code",
@@ -86,10 +150,10 @@ const ContactInformation = () => {
       <IonLabel className="field-title">Contact Information</IonLabel>
       <div className="field-row">
         <MNFormInput {...streetAddressField} />
-        <MNFormSelectInput {...provinceField} />
+        <MNFormSearchAutoComplete {...provinceField} />
       </div>
       <div className="field-row">
-        <MNFormSelectInput {...municipalityCityField} />
+        <MNFormSearchAutoComplete {...municipalityCityField} />
         <MNFormInput {...zipCodeField} />
       </div>
       <div className="field-row">
