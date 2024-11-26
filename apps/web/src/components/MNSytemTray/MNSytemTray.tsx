@@ -122,8 +122,7 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
                 {userName}
               </IonLabel>
               <div className={`mn-header-user-role ${userRole}`}>
-                {/* {userRole} // temporary comment*/}
-                Customer
+                {userRole}
               </div>
             </div>
           )}

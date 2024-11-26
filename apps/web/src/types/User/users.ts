@@ -15,12 +15,7 @@ export interface UserDetails {
   provinceName: string;
   postalCode: string;
   is_kpp_member: boolean;
-  role: [
-    {
-      roleId: number;
-      roleName: string;
-    }
-  ];
+  role: UserRole[];
   first_time_login: boolean;
 }
 
@@ -32,4 +27,9 @@ export interface AuthUser {
 export interface AuthToken {
   token: string;
   tokenExpiry: string;
+}
+
+export interface UserRole {
+  roleId: number;
+  roleName: string;
 }

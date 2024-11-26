@@ -13,7 +13,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import { emailValidation } from "utils/lib/common";
 import { useLoginStore } from "../useLoginStore";
 import { RENDER_PAGE } from "../config";
-import { isEmpty } from "lodash";
+import { includes, isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { loginUser } from "../../../../services/auth";
@@ -79,23 +79,32 @@ const LoginForm = () => {
     setEmailAddress(data.emailAddress);
     setPassword(data.password);
     setFormLoading(true);
-    try {
-      const response = await loginUser({
-        email: data.emailAddress,
-        password: data.password,
-      });
-      console.log("response ---- ", response);
-      if (response && response.success) {
-        setRenderPage(RENDER_PAGE.otp);
+    // TODO: API integration - hardcoded to simulate member non member
+    const isMember = includes(data.emailAddress, "member");
+    const memberType = includes(data.emailAddress, "dependent"); // hardcore to set member type
+
+    if (isMember || memberType) {
+      setRenderPage(RENDER_PAGE.otp);
+      setFormLoading(false);
+    } else {
+      try {
+        const response = await loginUser({
+          email: data.emailAddress,
+          password: data.password,
+        });
+        console.log("response ---- ", response);
+        if (response && response.success) {
+          setRenderPage(RENDER_PAGE.otp);
+        }
+        setFormLoading(false);
+      } catch (error) {
+        console.log("error -- ", error);
+        const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+        showToast("error", {
+          message: errorResp,
+        });
+        setFormLoading(false);
       }
-      setFormLoading(false);
-    } catch (error) {
-      console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
-      setFormLoading(false);
     }
   };
 
