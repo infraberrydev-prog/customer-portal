@@ -11,7 +11,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
-import { useAuthStore } from "../../../../stores/global/auth";
+// import { useAuthStore } from "../../../../stores/global/auth";
 
 interface iConsentForm {
   chkTerms: boolean;
@@ -20,7 +20,7 @@ interface iConsentForm {
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
-  const { setAuthUser } = useAuthStore();
+  // const { setAuthUser } = useAuthStore();
 
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
@@ -38,7 +38,7 @@ const ConsentDialog = () => {
 
   const onSubmit: SubmitHandler<iConsentForm> = (data) => {
     console.log("consent -- ", data);
-    setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
+    // setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
     // goTo(ROUTES_URL.home.index);
     goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
     hideDialog();
