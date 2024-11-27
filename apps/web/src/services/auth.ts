@@ -1,0 +1,45 @@
+import { doPost, getRequestHeaders } from "../api/api";
+import { AuthToken, UserDetails } from "../types/User/users";
+const USER_API_URL = import.meta.env.VITE_USER_API_URL;
+
+const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
+
+export const loginUser = async ({
+  email,
+  password,
+}: {
+  email: string;
+  password: string;
+}) => {
+  const data = {
+    email,
+    password,
+    productCode: APP_PRODUCT_CODE,
+  };
+  const url = `${USER_API_URL}/auth/login`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
+
+export const validateOTPLogin = async ({
+  email,
+  otp,
+}: {
+  email: string;
+  otp: string;
+}) => {
+  const data = {
+    email,
+    otp,
+  };
+  const url = `${USER_API_URL}/auth/validate-login`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return {
+    access: response.data.access as AuthToken,
+    user: response.data.user as UserDetails,
+  };
+};

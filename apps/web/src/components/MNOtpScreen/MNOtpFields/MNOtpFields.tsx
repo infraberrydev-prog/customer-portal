@@ -10,7 +10,7 @@ import { useWindowSize } from "react-use";
 
 const OTP_COOLDOWN = 300;
 interface iMNOtpFields {
-  handleVerify: () => void;
+  handleVerify: (otpCode: string) => void;
 }
 
 const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
@@ -145,7 +145,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
         disabled={isEmpty(otpCode) || otpCode.length < 6}
         className="otp-verify-btn"
         onClick={() => {
-          handleVerify();
+          handleVerify(otpCode);
         }}
       >
         Verify
