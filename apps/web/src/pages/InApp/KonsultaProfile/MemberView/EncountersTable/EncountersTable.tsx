@@ -15,6 +15,52 @@ import {
   MemberEncountersMobileColumns,
   MemberEncountersColumns,
 } from "./Columns";
+import MNDataTableFilter, {
+  iSelectOptionsProps,
+} from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+
+const sortOptions = [
+  {
+    label: "Newest to oldest",
+    value: "Newest to oldest",
+  },
+  {
+    label: "Oldest to newest",
+    value: "Oldest to newest",
+  },
+  {
+    label: "Highest amount to lowest amount",
+    value: "Highest amount to lowest amount",
+  },
+  {
+    label: "Lowest amount to highest amount",
+    value: "Lowest amount to highest amount",
+  },
+] as iSelectOptionsProps[];
+
+const availmentType = [
+  {
+    label: `All`,
+    name: "all",
+    className: "ion-no-padding ion-no-margin",
+  },
+  {
+    label: `Health Screening`,
+    name: "healthScreening",
+    className: "ion-no-padding ion-no-margin",
+  },
+  {
+    label: `Prescription`,
+    name: "prescription",
+    className: "ion-no-padding ion-no-margin",
+  },
+  {
+    label: `Consultation`,
+    name: "consultation",
+    className: "ion-no-padding ion-no-margin",
+  },
+] as MNFormCheckboxProps[];
 
 const EncountersTable = () => {
   const breakpoint = useBreakpoint();
@@ -101,14 +147,25 @@ const EncountersTable = () => {
       </div>
 
       {/* SHOW MORE */}
-      <IonSearchbar
-        placeholder="Search Encounter ID"
-        className="mn-search-input"
-        onIonChange={({ detail: { value } }) =>
-          handleSetSearchValue(value ?? "")
-        }
-        value={searchValue}
-      />
+      <div className="konsulta-encounter-table">
+        <div className="search-encounter-cntr">
+          <IonSearchbar
+            placeholder="Search Encounter ID"
+            className="mn-search-input"
+            onIonChange={({ detail: { value } }) =>
+              handleSetSearchValue(value ?? "")
+            }
+            value={searchValue}
+          />
+        </div>
+        <MNDataTableFilter
+          sortOptions={sortOptions}
+          availmentTypes={availmentType}
+          onFilterSubmitted={(data) => {
+            console.info(data);
+          }}
+        />
+      </div>
       {dataTable.length ? (
         <>
           <RenderTableView />
