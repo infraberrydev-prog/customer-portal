@@ -14,6 +14,7 @@ import { chevronDown } from "ionicons/icons";
 import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
 import { useAuthStore } from "../../stores/global/auth";
 import { useBreakpoint } from "../../utils/global";
+import { shallow } from "zustand/shallow";
 
 interface iMNSytemTray {
   dropdownItems: {
@@ -32,13 +33,16 @@ const getInitials = (name: string) => {
 };
 
 const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
-  const { pageView } = useAuthStore();
+  const [pageView, authUser] = useAuthStore(
+    (store) => [store.pageView, store.authUser],
+    shallow
+  );
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const userRole = useMemo(() => {
-    return pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
-  }, [pageView]); // todo: API integration pass the user role here via store
-  const userName = "John Doe"; // todo: API integration pass the email here via store
+    return authUser?.userDetails.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+  }, [pageView]);
+  const userName = `${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`;
 
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -118,8 +122,7 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
                 {userName}
               </IonLabel>
               <div className={`mn-header-user-role ${userRole}`}>
-                {/* {userRole} // temporary comment*/}
-                Customer
+                {userRole}
               </div>
             </div>
           )}

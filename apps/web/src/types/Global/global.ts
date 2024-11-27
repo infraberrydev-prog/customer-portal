@@ -4,7 +4,11 @@ export interface BreadcrumbsItem {
 }
 
 export interface iParams {
-  searchValue: string;
+  searchValue?: string;
+  pageNumber?: number;
+  displayPerPage?: number;
+  sortBy?: string;
+  orderBy?: string;
 }
 export interface iServicePayload {
   params?: iParams;

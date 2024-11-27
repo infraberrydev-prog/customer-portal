@@ -8,7 +8,7 @@ import { FC, memo } from "react";
 import { useBreakpoint } from "../../utils/global";
 
 interface iMNOtpScreen {
-  handleSubmitOTP: () => void;
+  handleSubmitOTP: (otpCode: string) => void;
   emailAddress: string;
   backBtnLabel?: string;
   handleClickBack?: () => void;

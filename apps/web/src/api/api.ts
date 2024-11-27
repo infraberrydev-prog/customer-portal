@@ -1,20 +1,93 @@
-import axios from "axios";
+import axios, { AxiosRequestHeaders } from "axios";
+import { iServicePayload } from "../types/Global/global";
 
-// Create an Axios instance
-const api = axios.create({
-  baseURL: `${import.meta.env.VITE_CUSTOMER_API_URL}/api`,
-  headers: {
+type MNRequestBody<T = Record<string, unknown>> = T;
+
+// const HTTP_STATUS = {
+//   ok: 200,
+//   created: 201,
+//   noContent: 204, // Often used for successful PUT or DELETE operations
+//   badRequest: 400, // Bad request error
+//   unauthorized: 401, // Authentication has not yet been provided or is failed
+//   forbidden: 403, // No Permission
+//   notFound: 404, // Resource not found
+//   internalServerError: 500, // Generic error message, a server-side error
+// };
+
+export const getRequestHeaders = async (
+  authenticated = false,
+  tokenKey = "token"
+) => {
+  let headers: Partial<AxiosRequestHeaders> = {
     "Content-Type": "application/json",
-  },
-});
+  };
 
-// Interceptor to add the token to headers
-api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token"); // Assuming you're storing the token in localStorage
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
+  if (authenticated) {
+    const token = localStorage.getItem(tokenKey); // Assuming you're storing the token in localStorage, pass the key used
+    if (token) {
+      headers = {
+        ...headers,
+        Authorization: `Bearer ${token}`, // Add the Bearer token
+      };
+    } else {
+      console.warn("No token found for authenticated request");
+    }
   }
-  return config;
-});
 
-export default api;
+  return headers as AxiosRequestHeaders;
+};
+
+export const doGet = ({
+  url,
+  headers,
+  params,
+}: {
+  url: string;
+  headers: AxiosRequestHeaders;
+  params: iServicePayload;
+}) => {
+  return axios.get(url, {
+    headers: headers,
+    params,
+  });
+};
+
+export const doPost = ({
+  url,
+  headers,
+  data,
+}: {
+  url: string;
+  headers: AxiosRequestHeaders;
+  data: MNRequestBody;
+}) => {
+  return axios.post(url, data, {
+    headers: headers,
+  });
+};
+
+export const doPatch = ({
+  url,
+  headers,
+  data,
+}: {
+  url: string;
+  headers: AxiosRequestHeaders;
+  data: MNRequestBody;
+}) => {
+  return axios.patch(url, data, {
+    headers: headers,
+  });
+};
+
+export const doDelete = ({
+  url,
+  headers,
+}: {
+  url: string;
+  headers: AxiosRequestHeaders;
+}) => {
+  return axios.delete(url, {
+    headers: headers,
+  });
+};
