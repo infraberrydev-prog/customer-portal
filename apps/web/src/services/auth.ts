@@ -43,3 +43,15 @@ export const validateOTPLogin = async ({
     user: response.data.user as UserDetails,
   };
 };
+
+export const sendForgotPassword = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+    productCode: APP_PRODUCT_CODE,
+  };
+  const url = `${USER_API_URL}/auth/forgot-password`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
