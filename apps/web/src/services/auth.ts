@@ -27,6 +27,35 @@ export const loginUser = async ({
   return response.data;
 };
 
+export const generateOtpSend = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+  };
+  const url = `${USER_API_URL}/auth/otp/generate`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
+
+export const validateOtp = async ({
+  email,
+  otp,
+}: {
+  email: string;
+  otp: string;
+}) => {
+  const data = {
+    email,
+    otp,
+  };
+  const url = `${USER_API_URL}/auth/otp/validate`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
+
 export const validateOTPLogin = async ({
   email,
   otp,
