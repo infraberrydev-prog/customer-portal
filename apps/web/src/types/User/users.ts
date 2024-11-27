@@ -33,3 +33,24 @@ export interface UserRole {
   roleId: number;
   roleName: string;
 }
+
+export interface ValidateUserPassword
+  extends Omit<
+    UserDetails,
+    | "gender"
+    | "suffix"
+    | "phoneNumber"
+    | "birthDate"
+    | "address"
+    | "cityMunicipalCode"
+    | "cityMunicipalName"
+    | "provinceCode"
+    | "provinceName"
+    | "postalCode"
+    | "is_kpp_member"
+    | "role"
+    | "first_time_login"
+    | "subscriptionStatus"
+  > {
+  success: boolean;
+}

@@ -11,9 +11,13 @@ import { MNButton } from "../MNButton/MNButton";
 import { isEmpty, every, isUndefined } from "lodash";
 // import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
 // import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
-import { useBreakpoint } from "../../utils/global";
+import { getApiErrorMsg, useBreakpoint } from "../../utils/global";
 import ConfirmDialog from "pages/Landing/ResetPassword/ConfirmDialog/ConfirmDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useFormsStore } from "../../stores/global/forms";
+import { updateUserPassword } from "../../services/auth";
+import { showToast } from "../MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
 
 export type ResetPasswordFormTypes = "reset" | "setup" | "change";
 
@@ -32,9 +36,13 @@ interface iConditions {
 
 interface iMNResetPasswordForm {
   type: ResetPasswordFormTypes;
+  changeToken?: string;
 }
 
-const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
+const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
+  type,
+  changeToken,
+}) => {
   // const { setRenderPage } = useResetPwdStore();
   const { showDialog } = useMNDialogStore();
   const isResetPassword = type === "reset";
@@ -142,14 +150,39 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     }
   }, [newPassword]);
 
-  const onSubmit: SubmitHandler<iResetPwdForm> = (data) => {
-    console.log("mn-reset-pwd -- ", data);
-    // setRenderPage(RENDER_PAGE.otpForm);
+  const { setFormLoading } = useFormsStore();
 
-    showDialog({
-      dialogComponent: <ConfirmDialog />,
-      hideCloseBtn: true,
-    });
+  const onSubmit: SubmitHandler<iResetPwdForm> = async (data) => {
+    console.log("mn-reset-pwd -- ", data);
+    setFormLoading(true);
+
+    try {
+      if (changeToken) {
+        const response = await updateUserPassword({
+          changeToken,
+          password: data.newPassword,
+        });
+        console.log("response ---- ", response);
+        if (response && response.success) {
+          showDialog({
+            dialogComponent: <ConfirmDialog />,
+            hideCloseBtn: true,
+          });
+        }
+      } else {
+        showToast("error", {
+          message: "Please Try again, or change the password request.",
+        });
+      }
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
   };
 
   const emailAddress = "gastrojointcustomer@gmail.com"; // todo: API integration, update this once api is ready
@@ -198,6 +231,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
             className="mn-reset-password-submit"
             disabled={hasEmptyFields}
             onClick={handleSubmit(onSubmit)}
+            isFormComponent
           >
             {isResetPassword ? "Set New Password" : "Update Password"}
           </MNButton>

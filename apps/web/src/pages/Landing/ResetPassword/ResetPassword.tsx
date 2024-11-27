@@ -14,6 +14,7 @@ import ConfirmDialog from "./ConfirmDialog/ConfirmDialog";
 import MNResetPasswordForm, {
   ResetPasswordFormTypes,
 } from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
+import { shallow } from "zustand/shallow";
 
 interface iResetPassword {
   type: ResetPasswordFormTypes;
@@ -22,17 +23,16 @@ interface iResetPassword {
 const ResetPassword: FC<iResetPassword> = ({ type }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { renderPage, emailAddress, setEmailAddress } = useResetPwdStore();
+  const [renderPage, emailAddress, changeToken] = useResetPwdStore(
+    (store) => [store.renderPage, store.emailAddress, store.changeToken],
+    shallow
+  );
   const swiper = useRef<SwiperRef>(null);
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
       swiper.current.swiper.slideTo(renderPage);
     }
   }, [renderPage, swiper]);
-
-  useEffect(() => {
-    setEmailAddress("gastrojointcustomer@gmail.com");
-  }, []);
 
   return (
     <MNPageNavAnimation>
@@ -55,7 +55,10 @@ const ResetPassword: FC<iResetPassword> = ({ type }) => {
 
             <SwiperSlide>
               <div className="reset-card-container">
-                <MNResetPasswordForm type={type} />
+                <MNResetPasswordForm
+                  type={type}
+                  changeToken={changeToken ?? ""}
+                />
               </div>
             </SwiperSlide>
 
