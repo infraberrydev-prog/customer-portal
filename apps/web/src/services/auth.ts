@@ -1,5 +1,9 @@
 import { doPost, getRequestHeaders } from "../api/api";
-import { AuthToken, UserDetails } from "../types/User/users";
+import {
+  AuthToken,
+  UserDetails,
+  ValidateUserPassword,
+} from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
@@ -17,6 +21,35 @@ export const loginUser = async ({
     productCode: APP_PRODUCT_CODE,
   };
   const url = `${USER_API_URL}/auth/login`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
+
+export const generateOtpSend = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+  };
+  const url = `${USER_API_URL}/auth/otp/generate`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
+
+export const validateOtp = async ({
+  email,
+  otp,
+}: {
+  email: string;
+  otp: string;
+}) => {
+  const data = {
+    email,
+    otp,
+  };
+  const url = `${USER_API_URL}/auth/otp/validate`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
@@ -42,4 +75,49 @@ export const validateOTPLogin = async ({
     access: response.data.access as AuthToken,
     user: response.data.user as UserDetails,
   };
+};
+
+export const sendForgotPassword = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+    productCode: APP_PRODUCT_CODE,
+  };
+  const url = `${USER_API_URL}/auth/forgot-password`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
+
+export const validateChangePasswordRequest = async ({
+  changeToken,
+}: {
+  changeToken: string;
+}) => {
+  const data = {
+    token: changeToken,
+  };
+  const url = `${USER_API_URL}/auth/get-user-by-change-password-token`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as ValidateUserPassword;
+};
+
+export const updateUserPassword = async ({
+  changeToken,
+  password,
+}: {
+  changeToken: string;
+  password: string;
+}) => {
+  const data = {
+    token: changeToken,
+    password,
+  };
+  const url = `${USER_API_URL}/auth/update-password`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as ValidateUserPassword;
 };

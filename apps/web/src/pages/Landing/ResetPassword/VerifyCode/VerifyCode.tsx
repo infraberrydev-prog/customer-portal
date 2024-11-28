@@ -3,20 +3,37 @@ import { useParams } from "react-router-dom";
 import { RENDER_PAGE } from "../config";
 import { useResetPwdStore } from "../useResetPwdStore";
 import { useEffect } from "react";
+import { validateChangePasswordRequest } from "../../../../services/auth";
+import { getApiErrorMsg } from "../../../../utils/global";
+import { AxiosError } from "axios";
 
 const VerifyCode = () => {
   const { token } = useParams();
-  const { setRenderPage } = useResetPwdStore();
+  const { setRenderPage, setEmailAddress, setChangeToken } = useResetPwdStore();
+  const handleValidateToken = async () => {
+    try {
+      const response = await validateChangePasswordRequest({
+        changeToken: token ?? "",
+      });
+      console.log("response ---- ", response);
+      if (response && response.success) {
+        setEmailAddress(response.email);
+        setChangeToken(token ?? "");
+        setRenderPage(RENDER_PAGE.resetPassword);
+      }
+    } catch (error) {
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      console.log("errorResp -- ", errorResp);
+      setRenderPage(RENDER_PAGE.tokenExpired);
+    }
+  };
 
   useEffect(() => {
-    setTimeout(() => {
-      const redirect =
-        token === "token"
-          ? RENDER_PAGE.resetPassword
-          : RENDER_PAGE.tokenExpired;
-      setRenderPage(redirect);
-    }, 1000);
+    if (token) {
+      handleValidateToken();
+    }
   }, [token]);
+
   return (
     <div className="verify-code-contents">
       <div className="verify-code-card mn-card secondary mn-border-color">
