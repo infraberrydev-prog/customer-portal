@@ -14,6 +14,7 @@ const Profile = () => {
   const breakpoint = useBreakpoint();
 
   const isUserKppMember = true; // todo: update this add this to userAuthStore and API integration
+  const emailAddress = ""; // todo: integration getProfileDetails API when ready
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
@@ -47,7 +48,7 @@ const Profile = () => {
           )}
         </div>
         <UserInfo />
-        <ResetPasswordForm type="change" />
+        <ResetPasswordForm type="change" emailAddress={emailAddress} />
       </div>
     </MNPageNavAnimation>
   );

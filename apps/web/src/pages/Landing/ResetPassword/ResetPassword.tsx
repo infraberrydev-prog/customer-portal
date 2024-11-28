@@ -58,6 +58,7 @@ const ResetPassword: FC<iResetPassword> = ({ type }) => {
                 <MNResetPasswordForm
                   type={type}
                   changeToken={changeToken ?? ""}
+                  emailAddress={emailAddress}
                 />
               </div>
             </SwiperSlide>

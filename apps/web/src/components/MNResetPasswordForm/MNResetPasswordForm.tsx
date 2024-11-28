@@ -36,11 +36,13 @@ interface iConditions {
 
 interface iMNResetPasswordForm {
   type: ResetPasswordFormTypes;
+  emailAddress: string;
   changeToken?: string;
 }
 
 const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
   type,
+  emailAddress,
   changeToken,
 }) => {
   // const { setRenderPage } = useResetPwdStore();
@@ -185,7 +187,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     }
   };
 
-  const emailAddress = "gastrojointcustomer@gmail.com"; // todo: API integration, update this once api is ready
   return type !== "change" ? (
     <div
       className={`mn-reset-pwd-form-card ${breakpoint} mn-card secondary mn-border-color`}
