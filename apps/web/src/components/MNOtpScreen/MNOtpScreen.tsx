@@ -8,7 +8,7 @@ import { FC, memo } from "react";
 import { useBreakpoint } from "../../utils/global";
 
 interface iMNOtpScreen {
-  handleSubmitOTP: () => void;
+  handleSubmitOTP: (otpCode: string) => void;
   emailAddress: string;
   backBtnLabel?: string;
   handleClickBack?: () => void;
@@ -34,7 +34,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
             <IonLabel className="email">{emailAddress ?? "-"}</IonLabel>
           </div>
         </div>
-        <MNOtpFields handleVerify={handleSubmitOTP} />
+        <MNOtpFields handleVerify={handleSubmitOTP} email={emailAddress} />
         {backBtnLabel && handleClickBack && (
           <MNButton
             className="otp-back-btn"

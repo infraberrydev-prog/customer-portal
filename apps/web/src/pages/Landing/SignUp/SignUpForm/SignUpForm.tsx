@@ -31,6 +31,7 @@ export interface iSignUpForm {
   contactNumber: string;
   kppSignUp?: boolean;
   mediflexSignUp: boolean;
+  dateOfBirth: string;
 }
 
 const SignUpForm = () => {
@@ -48,7 +49,7 @@ const SignUpForm = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, setValue, formState, reset } = useFormMethods;
+  const { handleSubmit, watch, setValue, reset } = useFormMethods;
 
   const kppSignUpField: MNFormCheckboxProps = {
     label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
@@ -66,7 +67,11 @@ const SignUpForm = () => {
     console.log("data --- ", data);
     try {
       setSignUpFormValues(data);
-      setRenderPage(RENDER_PAGE.summary);
+      if (data.mediflexSignUp) {
+        setRenderPage(RENDER_PAGE.summary);
+      } else if (data.kppSignUp) {
+        setRenderPage(RENDER_PAGE.kppForm);
+      }
     } catch (error) {
       console.log("onSubmit -- ", error);
     }
@@ -76,16 +81,17 @@ const SignUpForm = () => {
   const watchMediflexSignUp = watch("mediflexSignUp");
 
   useEffect(() => {
-    if (watchKppSignUp === undefined) return;
-    setValue("kppSignUp", watchKppSignUp);
-    setValue("mediflexSignUp", !watchKppSignUp);
-  }, [watchKppSignUp]);
+    if (watchKppSignUp === true) {
+      setValue("mediflexSignUp", false);
+    }
+  }, [watchKppSignUp, setValue]);
 
   useEffect(() => {
-    if (watchMediflexSignUp === undefined) return;
-    setValue("kppSignUp", !watchMediflexSignUp);
-    setValue("mediflexSignUp", watchMediflexSignUp);
-  }, [watchMediflexSignUp]);
+    if (watchMediflexSignUp === true) {
+      setValue("kppSignUp", false);
+    }
+  }, [watchMediflexSignUp, setValue]);
+
   // Watch all form fields
   const formValues = watch();
 
@@ -99,9 +105,7 @@ const SignUpForm = () => {
     formValues.province &&
     formValues.emailAddress &&
     formValues.contactNumber &&
-    formValues.mediflexSignUp;
-
-  console.log("formState --- ", formState, formState.defaultValues);
+    (formValues.mediflexSignUp || formValues.kppSignUp);
 
   useEffect(() => {
     if (isNull(signUpFormValues)) {

@@ -1,11 +1,12 @@
 import { persist } from "zustand/middleware";
 import { createWithEqualityFn } from "zustand/traditional";
 import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
-import { PageView } from "../../types/Global/Global";
+import { PageView } from "../../types/Global/global";
+import { AuthUser } from "../../types/User/users";
 
 export interface State {
-  authUser: null | { [x: string]: string }; // todo: update the authuser Typings
-  setAuthUser: (authUser: null | { [x: string]: string }) => void;
+  authUser: null | AuthUser;
+  setAuthUser: (authUser: null | AuthUser) => void;
 
   pageView: PageView;
   setPageView: (pageView: PageView) => void;
@@ -17,7 +18,10 @@ export interface State {
   cleanUpAuth: () => void;
 }
 
-export const useAuthStore = createWithEqualityFn<State, [["zustand/persist", State]]>(
+export const useAuthStore = createWithEqualityFn<
+  State,
+  [["zustand/persist", State]]
+>(
   persist(
     (set) => ({
       authUser: null,

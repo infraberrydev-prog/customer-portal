@@ -1,6 +1,12 @@
 import React from "react";
 import get from "lodash/get";
-import { IonInput, IonLabel, IonSelect, IonSelectOption } from "@ionic/react";
+import {
+  IonInput,
+  IonLabel,
+  IonSelect,
+  IonSelectOption,
+  IonIcon,
+} from "@ionic/react";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 
 import "./MNFormSelectInput.scss";
@@ -28,6 +34,7 @@ export interface MNFormSelectInputProps
   className?: string;
   rules?: RegisterOptions;
   label?: string;
+  labelIcon?: string;
   noMargin?: boolean;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
@@ -58,6 +65,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
     showOptionalMarker,
     disabled,
     isFormComponent,
+    labelIcon,
   } = props;
 
   const {
@@ -112,6 +120,11 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               expandedIcon={chevronUp}
               toggleIcon={chevronDown}
             >
+              {labelIcon && <IonIcon
+                slot="start"
+                icon={labelIcon}
+                aria-hidden="true"
+              />}
               {selectOptions &&
                 selectOptions.map((option, index) => {
                   return (

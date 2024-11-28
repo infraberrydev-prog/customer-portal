@@ -7,13 +7,19 @@ import { useCountdownTimer } from "../../../utils/hooks/useCountdownTimer";
 import { formatTime } from "../../../utils/lib/common";
 import { MNButton } from "../../MNButton/MNButton";
 import { useWindowSize } from "react-use";
+import { useFormsStore } from "../../../stores/global/forms";
+import { generateOtpSend } from "../../../services/auth";
+import { showToast } from "../../MNToastMessage/MNToastMessage";
+import { getApiErrorMsg } from "../../../utils/global";
+import { AxiosError } from "axios";
 
 const OTP_COOLDOWN = 300;
 interface iMNOtpFields {
-  handleVerify: () => void;
+  handleVerify: (otpCode: string) => void;
+  email: string;
 }
 
-const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
+const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
   const { isCooldown, setIsCooldown, timeLeft, setTimeLeft } =
     useCountdownTimer({ cooldownTime: OTP_COOLDOWN });
 
@@ -23,8 +29,8 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
   const [otpCode, setOtpCode] = useState<string>("");
   const inputOtpCodeRef = useRef<HTMLIonInputElement>(null);
 
-  const isVerifyError = false; // todo: change this from API
-  const isVerifyPending = false; // todo: change this from API
+  const isVerifyError = false; // todo: change this from API - ignore this
+  const isVerifyPending = false; // todo: change this from API - ignore this
 
   useEffect(() => {
     // set cooldown into true | added 3sec delay for the swipe transition
@@ -34,15 +40,36 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
       setOtpCode("");
     };
   }, []);
-  const handleSendOTP = () => {
+
+  const { setFormLoading } = useFormsStore();
+
+  const handleSendOTP = async () => {
     // Your logic to send OTP
     console.log("OTP sent");
 
-    // Start cooldown
-    const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
-    localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
-    setIsCooldown(true);
-    setTimeLeft(OTP_COOLDOWN);
+    setFormLoading(true);
+
+    try {
+      const response = await generateOtpSend({
+        email,
+      });
+      console.log("response ---- ", response);
+      if (response && response.success) {
+        // Start cooldown
+        const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
+        localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
+        setIsCooldown(true);
+        setTimeLeft(OTP_COOLDOWN);
+      }
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
   };
 
   const renderOtpBox = useMemo(() => {
@@ -145,7 +172,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify }) => {
         disabled={isEmpty(otpCode) || otpCode.length < 6}
         className="otp-verify-btn"
         onClick={() => {
-          handleVerify();
+          handleVerify(otpCode);
         }}
       >
         Verify

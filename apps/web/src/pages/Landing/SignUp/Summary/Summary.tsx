@@ -1,8 +1,13 @@
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../../utils/global";
 import "./Summary.scss";
-import { SuccessStarsIcon, SummaryIcon } from "../../../../assets";
-import { FC } from "react";
+import {
+  SuccessStarsIcon,
+  SummaryIcon,
+  DownloadIcon,
+  FileIcon,
+} from "../../../../assets";
+import { FC, useEffect, useState } from "react";
 import { isEmpty } from "lodash";
 import {
   MNFormCheckbox,
@@ -13,29 +18,34 @@ import { MNButton } from "../../../../components/MNButton/MNButton";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { RENDER_PAGE } from "../config";
+import { RENDER_KPP_PAGE } from "pages/Landing/MemberKppSignUp/config";
 import { useMNDialogStore } from "../../../../components/MNDialog/store";
 import ConsentDialog from "../ConsentDialog/ConsentDialog";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import BeneficiaryIdentification from "./BeneficiaryIdentification";
+import PersonalInformation from "./PersonalInformation";
+import QRInformation from "./QRInformation";
+import ContactInformation from "./ContactInformation";
+import { useAuthStore } from "stores/global/auth";
+// import { Document, Page } from 'react-pdf';
 
 export interface iSummaryForm {
   isAgreeConsent: boolean;
 }
 
-const TextValuePair: FC<{
+export const TextValuePair: FC<{
   text: string;
   value: string;
   className?: string;
 }> = ({ text, value, className }) => {
   return (
     <div className={`mn-flex column`}>
-      <IonLabel className={`pair text mn-ellipsis ${className}`}>
+      <IonLabel className={`pair mn-text-nowrap text ${className}`}>
         {text}
       </IonLabel>
       <IonLabel
-        className={`pair value ${
-          isEmpty(value) && "empty"
-        } mn-ellipsis ${className}`}
+        className={`pair value ${isEmpty(value) && "empty"} ${className}`}
       >
         {!isEmpty(value) ? value : "N/A"}
       </IonLabel>
@@ -49,24 +59,36 @@ const Summary = () => {
     reValidateMode: "onChange",
   });
 
+  const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
+
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
-  const [setRenderPage, signUpFormValues, isSuccess, resetSignUp] =
-    useSignUpStore(
-      (store) => [
-        store.setRenderPage,
-        store.signUpFormValues,
-        store.isSuccess,
-        store.resetSignUp,
-      ],
-      shallow
-    );
+  const [setRenderPage, kppFormValues, isSuccess, resetSignUp] = useSignUpStore(
+    (store) => [
+      store.setRenderPage,
+      store.kppFormValues,
+      store.isSuccess,
+      store.resetSignUp,
+    ],
+    shallow
+  );
   const { handleSubmit, watch } = useFormMethods;
   const breakpoint = useBreakpoint();
+  const [agreeConsentLabel, setAgreeConnsentLabel] = useState<string>("");
+
+  useEffect(
+    () =>
+      setAgreeConnsentLabel(
+        kppFormValues?.philHealthId
+          ? "(REQUIRED) I confirm that I agree to the"
+          : "I agree to the"
+      ),
+    [kppFormValues?.philHealthId]
+  );
 
   const agreeConsentField: MNFormCheckboxProps = {
-    label: `I agree to the <span class="highlight-text">Terms & Conditions</span> and <span class="highlight-text">Privacy Policy</span>.`,
+    label: `${agreeConsentLabel} <span class="highlight-text">Terms & Conditions</span> and <span class="highlight-text">Privacy Policy</span>.`,
     name: "isAgreeConsent",
     className: "ion-no-padding ion-no-margin",
   };
@@ -89,7 +111,9 @@ const Summary = () => {
             <SuccessStarsIcon />
             <IonLabel className="su-title">Successfully registered!</IonLabel>
             <IonLabel className="su-description">
-              A verification email will be sent to confirm your registration.
+              {kppFormValues?.philHealthId
+                ? "Present the QR below to verify your registration."
+                : "A verification email will be sent to confirm your registration."}
             </IonLabel>
           </>
         ) : (
@@ -111,89 +135,79 @@ const Summary = () => {
         </div>
       )}
 
-      <div className="fields-container">
-        <IonLabel className="field-title">Personal Information</IonLabel>
-        <div className="field-row">
-          <TextValuePair
-            text="First Name"
-            value={signUpFormValues?.firstName ?? ""}
-          />
-          <TextValuePair
-            text="Middle Name"
-            value={signUpFormValues?.middleName ?? ""}
-          />
-          <TextValuePair
-            text="Last Name"
-            value={signUpFormValues?.lastName ?? ""}
-          />
-          <TextValuePair
-            text="Suffix"
-            value={signUpFormValues?.extensionName ?? ""}
-          />
-        </div>
-      </div>
-      <div className="fields-container">
-        <IonLabel className="field-title">Contact Information</IonLabel>
-        <div className="field-row">
-          <TextValuePair
-            text="Street Address"
-            value={signUpFormValues?.streetAddress ?? ""}
-          />
-          <TextValuePair
-            text="Province"
-            value={signUpFormValues?.province ?? ""}
-          />
-          <TextValuePair
-            text="Municipality / City"
-            value={signUpFormValues?.municipalityCity ?? ""}
-          />
-          <TextValuePair
-            text="ZIP Code"
-            value={signUpFormValues?.zipCode ?? ""}
-          />
-        </div>
-        <div className="field-row">
-          <TextValuePair
-            text="Email Address"
-            value={signUpFormValues?.emailAddress ?? ""}
-            className="long-input"
-          />
-          <TextValuePair
-            text="Contact Number"
-            value={signUpFormValues?.contactNumber ?? ""}
-            className="long-input"
-          />
-        </div>
-      </div>
+      {isSuccess && kppFormValues?.philHealthId && <QRInformation />}
+      {((isSuccess && !kppFormValues?.philHealthId) ||
+        (!isSuccess && authUser)) && <PersonalInformation />}
+      <ContactInformation />
+
+      {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
+
       {!isSuccess && (
-        <div className="field-row box">
-          <FormProvider {...useFormMethods}>
-            <MNFormCheckbox {...agreeConsentField} />
-          </FormProvider>
+        <div className="fields-container box">
+          {kppFormValues?.philHealthId && (
+            <div className="consent-content">
+              <IonLabel className="field-title">
+                Certification and Consent for Data Processing and FPE
+                Declaration
+              </IonLabel>
+              <div className="field-desc">
+                By completing and submitting this
+                <strong>PhilHealth Konsulta Registration Form</strong>, I hereby
+                certify that I did not avail of FPE in other KPP. Moreover, I
+                grant my free and voluntary consent to the collection,
+                transmission and processing of my personal data and health
+                records to PhilHealth for the purpose of paying and monitoring
+                the provider for the Konsulta benefit in accordance with
+                Republic Act No. 10173, otherwise known as the “Data Privacy Act
+                of 2012”.
+              </div>
+            </div>
+          )}
+          <div className="consent-chk-box">
+            <FormProvider {...useFormMethods}>
+              <MNFormCheckbox {...agreeConsentField} />
+            </FormProvider>
+          </div>
         </div>
       )}
+      {/* here is the buttons to download and print pdf */}
+      {isSuccess && kppFormValues?.philHealthId && (
+        <div className="other-action-btn">
+          <MNButton fill="outline" color="primary" onClick={() => {}}>
+            <DownloadIcon /> Download
+          </MNButton>
+          <MNButton fill="outline" color="primary" onClick={() => {}}>
+            <FileIcon /> Print
+          </MNButton>
+        </div>
+      )}
+
       <div className={`summary-action-btns ${isSuccess && "column"}`}>
         {isSuccess ? (
           <>
             <MNButton
               onClick={() => {
-                goTo(ROUTES_URL.logIn);
+                goTo(
+                  authUser ? ROUTES_URL.konsultaProfile.index : ROUTES_URL.logIn
+                );
                 resetSignUp();
               }}
               disabled={!isFormValid}
             >
-              Login to MediFlex
+              {authUser ? "Back to MediFlex" : "Login to MediFlex"}
             </MNButton>
-            <MNButton
-              fill="clear"
-              color="medium"
-              onClick={() => {
-                setRenderPage(RENDER_PAGE.signUp);
-                resetSignUp();
-              }}
-            >
-              Back to Sign Up
-            </MNButton>
+            {!authUser && (
+              <MNButton
+                fill="clear"
+                color="medium"
+                onClick={() => {
+                  setRenderPage(RENDER_PAGE.signUp);
+                  resetSignUp();
+                }}
+              >
+                Back to Sign Up
+              </MNButton>
+            )}
           </>
         ) : (
           <>
@@ -201,7 +215,12 @@ const Summary = () => {
               fill="outline"
               color="primary"
               onClick={() => {
-                setRenderPage(RENDER_PAGE.signUp);
+                const renderPage = authUser ? RENDER_KPP_PAGE : RENDER_PAGE;
+                setRenderPage(
+                  kppFormValues?.philHealthId
+                    ? renderPage.kppForm
+                    : RENDER_PAGE.signUp
+                );
               }}
             >
               Previous

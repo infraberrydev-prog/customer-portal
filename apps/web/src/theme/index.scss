@@ -63,6 +63,10 @@ ion-content::part(scroll) {
   text-overflow: ellipsis;
 }
 
+.mn-text-nowrap {
+  text-wrap: nowrap;
+}
+
 .mn-font-m {
   font-size: $fontSizeMedium;
 }
@@ -198,7 +202,19 @@ ion-content::part(scroll) {
   color: #52a1ff;
 }
 
-// status tag
+.mn-key-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #60656d;
+}
+
+.mn-key-value {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #1f2328;
+}
 
 // search input
 .mn-search-input {
@@ -289,4 +305,8 @@ ion-content::part(scroll) {
     left: unset;
     margin: 0;
   }
+}
+
+.swiper-no-swiping {
+  pointer-events: auto; // Ensure interaction is allowed
 }

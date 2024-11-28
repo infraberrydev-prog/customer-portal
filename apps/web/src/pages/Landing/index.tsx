@@ -1,13 +1,22 @@
 import "./Landing.scss";
 import { Navigate, useLocation } from "react-router-dom";
-import React, { FC, MutableRefObject, useEffect, useRef } from "react";
+import React, {
+  FC,
+  lazy,
+  MutableRefObject,
+  Suspense,
+  useEffect,
+  useRef,
+} from "react";
 import useMNGoogleAnalyticsTracker from "src/utils/hooks/useMNGoogleAnalyticsTracker";
 import { usePageStore } from "../../stores/global/page";
 import { IonContent, IonPage, isPlatform } from "@ionic/react";
 import Header from "../../components/public/Header/Header";
-import Footer from "../../components/public/Footer/Footer";
+
 import { MNDialog } from "../../components/MNDialog/MNDialog";
 import ROUTES_URL from "../../routes/constants/routes";
+
+const Footer = lazy(() => import("../../components/public/Footer/Footer"));
 
 interface iLanding {
   children: React.ReactNode;
@@ -16,7 +25,7 @@ interface iLanding {
 const Landing: FC<iLanding> = ({ children }) => {
   const location = useLocation();
   const contentRef = useRef<HTMLIonContentElement | null>(null);
-  const { setLandingPageDivRef } = usePageStore();
+  const { setLandingPageDivRef, setContentRef } = usePageStore();
   const scrollToTop = () => {
     if (contentRef.current) {
       contentRef.current.scrollToTop(500); // smooth scroll to top - ionic - react way of scroll top
@@ -30,6 +39,7 @@ const Landing: FC<iLanding> = ({ children }) => {
     if (contentRef && contentRef.current) {
       scrollToTop();
       setLandingPageDivRef(contentRef);
+      setContentRef(contentRef);
     }
   }, [location, contentRef]);
 
@@ -44,7 +54,9 @@ const Landing: FC<iLanding> = ({ children }) => {
         ) : (
           children
         )}
-        <Footer />
+        <Suspense fallback={<></>}>
+          <Footer />
+        </Suspense>
       </IonContent>
       <MNDialog />
     </IonPage>

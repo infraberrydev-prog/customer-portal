@@ -1,28 +1,50 @@
 import { useMemo } from "react";
+import { IonIcon } from "@ionic/react";
+import { chevronForward } from "ionicons/icons";
 import "./KonsultaProfile.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import { PAGE_VIEW_CONFIG } from "../../../types/Global/constants";
-import GuestView from "./GuestView/GuestView";
-import UserView from "./UserView/UserView";
+import NonMemberView from "./NonMemberView/NonMemberView";
+import MemberView from "./MemberView/MemberView";
 import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
+import KPPBanner from "./KPPBanner/KPPBanner";
+import { MNButton } from "../../../components/MNButton/MNButton";
 
 const KonsultaProfile = () => {
   const breakpoint = useBreakpoint();
-  const { pageView } = useAuthStore();
+  const { authUser } = useAuthStore();
 
   const renderPageView = useMemo(() => {
-    return pageView === PAGE_VIEW_CONFIG.employee ? (
-      <GuestView />
+    console.log("authUser -- ", authUser);
+    return authUser && authUser.userDetails.firstName === "nonMember" ? ( // TODO:
+      // TODO: API integration - hardcoded to simulate member non member
+      <NonMemberView />
     ) : (
-      <UserView />
+      <MemberView />
     );
-  }, [pageView]);
+  }, [authUser]);
 
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
-        <div className="konsulta-contents">{renderPageView}</div>
+        <div className="konsulta-contents">
+          <div className="gc-banner-cntr">
+            <KPPBanner />
+            <MNButton
+              fill="outline"
+              className="learn-konsulta-btn"
+              onClick={() => {}}
+              children={
+                <>
+                  Learn more about Konsulta &nbsp;
+                  <IonIcon src={chevronForward} />
+                </>
+              }
+            />
+          </div>
+
+          {renderPageView}
+        </div>
       </div>
     </MNPageNavAnimation>
   );

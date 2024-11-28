@@ -4,7 +4,7 @@ import "swiper/css";
 import "./LogIn.scss";
 import { useEffect, useRef } from "react";
 
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { SiteLogo } from "assets";
 // import { useMNDialogStore } from "components/MNDialog/store";
 // import ConsentDialog from "./ConsentDialog/ConsentDialog";
@@ -16,6 +16,11 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useAuthStore } from "stores/global/auth";
+// import { includes } from "lodash";
+import { validateOTPLogin } from "../../../services/auth";
+import { showToast } from "../../../components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { includes } from "lodash";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -39,6 +44,75 @@ const LogIn = () => {
     };
   }, []);
 
+  const handleSubmit = async (otpCode: string) => {
+    // TODO: API integration - hardcoded to simulate member non member
+    const isMember = includes(emailAddress, "member");
+    const memberType = includes(emailAddress, "dependent"); // hardcore to set member type
+
+    // TODO: REMOVE THIS CONDITION - this is for demo purpose only - ELSE condition is the thru code-integration
+    if (isMember || memberType) {
+      const dummyUserData = {
+        access: {
+          token:
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlb2Rvcm9fbWFuYWJhdEBtZWRpbGluay5waCIsInN1YiI6NTgsImp0aSI6IjZmNHZKdkFGUVciLCJpYXQiOjE3MzIxNzUwODcsImV4cCI6MTczMjE3ODY4N30.HbLdZqd-t9d_do-Xi7kxTSO3ZHyvrzbJhDUUHixd7JQ",
+          tokenExpiry: "2024-11-21 16:44:47",
+        },
+        user: {
+          code: "qIxRznKz8l",
+          email: "teodoro_manabat@medilink.ph",
+          firstName: isMember ? "kppMember" : "nonMember",
+          middleName: "Castillon",
+          lastName: "Manabat",
+          suffix: "",
+          gender: "M",
+          phoneNumber: "09123456789",
+          birthDate: "1999-10-10T00:00:00.000Z",
+          address: "#100 Somewhere Street",
+          cityMunicipalCode: "CMC872",
+          cityMunicipalName: "Manila City",
+          provinceCode: "PC47",
+          provinceName: "Metro Manila",
+          postalCode: "1781",
+          is_kpp_member: false,
+          role: [
+            {
+              roleId: 2,
+              roleName: memberType ? "dependent" : "principal",
+            },
+          ],
+          first_time_login: true,
+        },
+      };
+      setAuthUser({
+        userDetails: dummyUserData.user,
+        token: dummyUserData.access,
+      });
+      goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
+      // TODO: line 52 - 91 should be remove once API for KPP is okay
+    } else {
+      try {
+        const response = await validateOTPLogin({
+          email: emailAddress,
+          otp: otpCode,
+        });
+        console.log("response ---- ", response);
+        if (response && response.access && response.user) {
+          setAuthUser({
+            userDetails: response.user,
+            token: response.access,
+          });
+          goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
+        }
+      } catch (error) {
+        console.log("error -- ", error);
+        const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+        showToast("error", {
+          message: errorResp,
+        });
+      }
+    }
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`login-page-content ${breakpoint}`}>
@@ -61,13 +135,7 @@ const LogIn = () => {
             <SwiperSlide>
               <MNOtpScreen
                 emailAddress={emailAddress}
-                handleSubmitOTP={() => {
-                  setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
-                  goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
-                  // if (isFirstTimeLogin) {
-                  //   showDialog({ dialogComponent: <ConsentDialog /> });
-                  // }
-                }}
+                handleSubmitOTP={handleSubmit}
               />
             </SwiperSlide>
           </Swiper>

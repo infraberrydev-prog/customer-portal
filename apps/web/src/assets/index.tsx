@@ -36,6 +36,12 @@ import TablerStethoscope from "./tabler_stethoscope.svg?react";
 
 import SummaryIcon from "./summary.svg?react";
 import SuccessStarsIcon from "./success-stars.svg?react";
+import DownloadIcon from "./download.svg?react";
+import FileIcon from "./file.svg?react";
+
+import KppLogo from "./kpp/kpp-logo.svg?react";
+import CareSpanLogo from "./kpp/carespan-logo.svg?react";
+import TaguigLogo from "./locationLogos/taguig.svg?react";
 
 export {
   SiteLogo,
@@ -74,4 +80,9 @@ export {
   TablerStethoscope,
   SummaryIcon,
   SuccessStarsIcon,
+  DownloadIcon,
+  FileIcon,
+  KppLogo,
+  CareSpanLogo,
+  TaguigLogo,
 };

@@ -9,6 +9,11 @@ export interface State {
 
   handleDropdownClose: () => void;
   setDropdownClose: (handleDropdownClose: () => void) => void;
+
+  contentRef: React.MutableRefObject<HTMLIonContentElement | null> | null;
+  setContentRef: (
+    contentRef: React.MutableRefObject<HTMLIonContentElement | null> | null
+  ) => void;
 }
 
 export const usePageStore = createWithEqualityFn<State>((set) => ({
@@ -16,6 +21,11 @@ export const usePageStore = createWithEqualityFn<State>((set) => ({
   setLandingPageDivRef: (
     landingPageDivRef: MutableRefObject<HTMLIonContentElement | null>
   ) => set({ landingPageDivRef }),
+
+  contentRef: null,
+  setContentRef: (
+    contentRef: MutableRefObject<HTMLIonContentElement | null> | null
+  ) => set({ contentRef }),
 
   handleDropdownClose: () => {}, // work around - swiper js, cancel the html events
   setDropdownClose: (

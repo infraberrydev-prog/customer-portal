@@ -10,7 +10,11 @@ import { MNButton } from "../../../../components/MNButton/MNButton";
 import { emailValidation } from "utils/lib/common";
 import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-
+import { useFormsStore } from "../../../../stores/global/forms";
+import { sendForgotPassword } from "../../../../services/auth";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { getApiErrorMsg } from "../../../../utils/global";
+import { AxiosError } from "axios";
 
 interface iForgotPwdForm {
   emailAddress: string;
@@ -46,10 +50,29 @@ const ForgotPasswordForm = () => {
     return fieldsEmpty;
   }, [emailWatch]);
 
-  const onSubmit: SubmitHandler<iForgotPwdForm> = (data) => {
+  const { setFormLoading } = useFormsStore();
+
+  const onSubmit: SubmitHandler<iForgotPwdForm> = async (data) => {
     console.log("forgot-pwd -- ", data);
-    // Do call api here
-    setIsSubmitted(true);
+    setFormLoading(true);
+
+    try {
+      const response = await sendForgotPassword({
+        email: data.emailAddress,
+      });
+      console.log("response ---- ", response);
+      if (response && response.success) {
+        setIsSubmitted(true);
+      }
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
   };
 
   const backToLogin = () => {
@@ -80,6 +103,7 @@ const ForgotPasswordForm = () => {
                   className="contact-btn-submit"
                   disabled={hasEmptyFields}
                   onClick={handleSubmit(onSubmit)}
+                  isFormComponent
                 >
                   Submit
                 </MNButton>
