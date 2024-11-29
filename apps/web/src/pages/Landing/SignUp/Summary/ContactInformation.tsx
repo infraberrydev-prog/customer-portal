@@ -38,7 +38,9 @@ const ContactInformation = () => {
           <TextValuePair
             text="Province"
             value={
-              authUser ? contactInfo.province : signUpFormValues?.province ?? ""
+              authUser
+                ? contactInfo.province
+                : signUpFormValues?.province.label ?? ""
             }
           />
           <TextValuePair
@@ -46,7 +48,7 @@ const ContactInformation = () => {
             value={
               authUser
                 ? contactInfo.municipalityCity
-                : signUpFormValues?.municipalityCity ?? ""
+                : signUpFormValues?.municipalityCity.label ?? ""
             }
           />
           <TextValuePair

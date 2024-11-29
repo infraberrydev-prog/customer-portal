@@ -16,6 +16,7 @@ import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import { isNull } from "lodash";
+import { iSelectOptions } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
 
 export interface iSignUpForm {
   firstName: string;
@@ -24,8 +25,8 @@ export interface iSignUpForm {
   extensionName?: string;
   gender: string;
   streetAddress: string;
-  municipalityCity: string;
-  province: string;
+  municipalityCity: iSelectOptions;
+  province: iSelectOptions;
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;

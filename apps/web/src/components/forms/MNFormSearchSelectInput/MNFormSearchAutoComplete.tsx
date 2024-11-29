@@ -24,6 +24,7 @@ import { useFormsStore } from "../../../stores/global/forms";
 export interface iSelectOptions {
   value: string | number | undefined;
   label: string;
+  key?: string;
 }
 
 export interface MNFormSearchAutoCompleteProps {
