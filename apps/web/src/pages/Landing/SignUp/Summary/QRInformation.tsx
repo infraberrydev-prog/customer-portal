@@ -4,6 +4,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import QRCode from "react-qr-code";
+import dayjs from "dayjs";
 
 const QRInformation = () => {
   const [signUpFormValues, kppFormValues] = useSignUpStore(
@@ -35,7 +36,11 @@ const QRInformation = () => {
               />
               <TextValuePair
                 text="Date of Birth"
-                value={signUpFormValues?.dateOfBirth ?? ""}
+                value={
+                  dayjs(signUpFormValues?.dateOfBirth)
+                    .format("mm-dd-yyyy")
+                    .toString() ?? ""
+                }
               />
               <TextValuePair
                 text="PhilHealth Number"

@@ -5,7 +5,7 @@ export const PAGE_VIEW_CONFIG = {
   employee: "employee",
 } satisfies { [x: string]: PageView };
 
-export type GenderType = "male" | "female";
+export type GenderType = "M" | "F";
 
 // we chose mapped object because the display texts might change
 export const GENDER_MAP: {
@@ -21,12 +21,12 @@ export const GENDER_CONFIG: {
     name: string;
   };
 } = {
-  male: {
-    id: "male",
+  M: {
+    id: "M",
     name: "Male",
   },
-  female: {
-    id: "female",
+  F: {
+    id: "F",
     name: "Female",
   },
 };

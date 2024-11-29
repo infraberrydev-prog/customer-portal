@@ -3,11 +3,15 @@ import { memo } from "react";
 import "./ConsentDialog.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { signUpUser } from "../../../../services/auth";
+import { SignUpMediflex } from "../../../../types/User/users";
+import dayjs from "dayjs";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -18,13 +22,32 @@ const ConsentDialog = () => {
   );
   const breakpoint = useBreakpoint();
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     // TODO: API HERE
     setFormLoading(true);
     // params for API
     console.log("signUpFormValues ---- ", signUpFormValues);
+
     try {
-      setTimeout(() => {
+      if (signUpFormValues) {
+        const userSignUp = {
+          roleId: 2, // todo: integrate correct RBAC here
+          email: signUpFormValues.emailAddress,
+          firstName: signUpFormValues.firstName,
+          middleName: signUpFormValues.middleName,
+          lastName: signUpFormValues.lastName,
+          suffix: signUpFormValues.extensionName,
+          phoneNumber: signUpFormValues.contactNumber,
+          gender: signUpFormValues.gender,
+          birthDate: dayjs(signUpFormValues.dateOfBirth).toString(),
+          address: signUpFormValues.streetAddress,
+          city: signUpFormValues.municipalityCity.value,
+          postalCode: signUpFormValues.zipCode,
+          isKppMember: signUpFormValues.kppSignUp,
+          // data?: KPPInformation, // todo: handle this if KPP
+        } as SignUpMediflex;
+        console.log("userSignUp --- ", userSignUp);
+        await signUpUser(userSignUp);
         showToast("success", {
           message:
             "Successfully registered. Check your email to access your new MediFlex account.",
@@ -32,10 +55,14 @@ const ConsentDialog = () => {
         setSuccessSignUp(true);
         hideDialog();
         setFormLoading(false);
-      }, 1500);
+      }
     } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
       setFormLoading(false);
-      console.log("onSubmit Error -- ", error);
     }
   };
 

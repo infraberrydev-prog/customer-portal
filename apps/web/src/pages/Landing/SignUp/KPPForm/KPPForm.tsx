@@ -33,8 +33,8 @@ export interface iDependent {
   lastName?: string;
   middleName?: string;
   extensionName?: string;
-  firstPackage?: iSearchSelectOptions | string;
-  secondPackage?: iSearchSelectOptions | string;
+  firstPackage?: iSearchSelectOptions;
+  secondPackage?: iSearchSelectOptions;
 }
 
 export interface iKPPForm {
@@ -42,8 +42,8 @@ export interface iKPPForm {
   memberType: string;
   registrationType: string;
   previousPackage?: string;
-  firstPackage: iSearchSelectOptions | string;
-  secondPackage: iSearchSelectOptions | string;
+  firstPackage: iSearchSelectOptions;
+  secondPackage: iSearchSelectOptions;
   dependents?: iDependent[];
 }
 
