@@ -43,15 +43,24 @@ const BeneficiaryIdentification = () => {
             />
           </div>
         )}
-
         <div className="field-row">
           <TextValuePair
             text="1st Choice of Konsulta Package Provider (KPP)"
-            value={kppFormValues?.firstPackage ?? ""}
+            value={
+              (kppFormValues?.firstPackage &&
+              typeof kppFormValues?.firstPackage === "object"
+                ? kppFormValues?.firstPackage.value
+                : "") as string
+            }
           />
           <TextValuePair
             text="2nd Choice of Konsulta Package Provider (KPP)"
-            value={kppFormValues?.secondPackage ?? ""}
+            value={
+              (kppFormValues?.secondPackage &&
+              typeof kppFormValues?.secondPackage === "object"
+                ? kppFormValues?.secondPackage.value
+                : "") as string
+            }
           />
         </div>
       </div>
@@ -86,11 +95,21 @@ const BeneficiaryIdentification = () => {
               <div className="field-row">
                 <TextValuePair
                   text="1st Choice of Konsulta Package Provider (KPP)"
-                  value={dependent?.firstPackage ?? ""}
+                  value={
+                    (dependent?.firstPackage &&
+                    typeof dependent?.firstPackage === "object"
+                      ? dependent?.firstPackage.value
+                      : "") as string
+                  }
                 />
                 <TextValuePair
                   text="2nd Choice of Konsulta Package Provider (KPP)"
-                  value={dependent?.secondPackage ?? ""}
+                  value={
+                    (dependent?.secondPackage &&
+                    typeof dependent?.secondPackage === "object"
+                      ? dependent?.secondPackage.value
+                      : "") as string
+                  }
                 />
               </div>
             </React.Fragment>

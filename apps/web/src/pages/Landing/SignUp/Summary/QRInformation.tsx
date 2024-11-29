@@ -46,7 +46,12 @@ const QRInformation = () => {
               <TextValuePair text="Konsulta ID Number" value={konsultaID} />
               <TextValuePair
                 text="Konsulta Package Provider"
-                value={kppFormValues?.firstPackage ?? ""}
+                value={
+                  (kppFormValues?.firstPackage &&
+                  typeof kppFormValues?.firstPackage === "object"
+                    ? kppFormValues?.firstPackage.value
+                    : "") as string
+                }
               />
             </div>
           </div>

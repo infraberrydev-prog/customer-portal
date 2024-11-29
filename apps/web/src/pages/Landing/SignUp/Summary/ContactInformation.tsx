@@ -4,6 +4,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
+import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
 
 const ContactInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -39,16 +40,21 @@ const ContactInformation = () => {
             text="Province"
             value={
               authUser
-                ? contactInfo.province
-                : signUpFormValues?.province.label ?? ""
+                ? typeof contactInfo.province === "object"
+                  ? (signUpFormValues?.province as iSearchSelectOptions).label
+                  : ""
+                : ""
             }
           />
           <TextValuePair
             text="Municipality / City"
             value={
               authUser
-                ? contactInfo.municipalityCity
-                : signUpFormValues?.municipalityCity.label ?? ""
+                ? typeof contactInfo.municipalityCity === "object"
+                  ? (signUpFormValues?.municipalityCity as iSearchSelectOptions)
+                      .label
+                  : ""
+                : ""
             }
           />
           <TextValuePair

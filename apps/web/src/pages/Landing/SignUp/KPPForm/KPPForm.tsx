@@ -21,6 +21,7 @@ import DependentInformation from "./DependentInformation";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningDialog from "../WarningDialog/WarningDialog";
 import {
+  iSearchSelectOptions,
   MNFormSearchAutoComplete,
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
@@ -32,8 +33,8 @@ export interface iDependent {
   lastName?: string;
   middleName?: string;
   extensionName?: string;
-  firstPackage?: string;
-  secondPackage?: string;
+  firstPackage?: iSearchSelectOptions | string;
+  secondPackage?: iSearchSelectOptions | string;
 }
 
 export interface iKPPForm {
@@ -41,8 +42,8 @@ export interface iKPPForm {
   memberType: string;
   registrationType: string;
   previousPackage?: string;
-  firstPackage: string;
-  secondPackage: string;
+  firstPackage: iSearchSelectOptions | string;
+  secondPackage: iSearchSelectOptions | string;
   dependents?: iDependent[];
 }
 
@@ -326,7 +327,7 @@ const KPPForm = () => {
         <div className={`kpp-action-btns`}>
           <MNButton
             fill={isEmpty(authUser) ? "outline" : undefined}
-            color={isEmpty(authUser) ? "primary" : ''}
+            color={isEmpty(authUser) ? "primary" : ""}
             onClick={() => {
               // show dialog if the form has been touched
               console.info(formState);

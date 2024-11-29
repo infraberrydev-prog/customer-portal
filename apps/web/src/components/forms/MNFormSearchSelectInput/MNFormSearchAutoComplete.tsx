@@ -21,7 +21,7 @@ import "./MNFormSearchAutoComplete.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 
-export interface iSelectOptions {
+export interface iSearchSelectOptions {
   value: string | number | undefined;
   label: string;
   key?: string;
@@ -35,9 +35,9 @@ export interface MNFormSearchAutoCompleteProps {
   className?: string;
   noMargin?: boolean;
   disabled?: boolean;
-  selectOptions: iSelectOptions[];
-  onSearch?: (query: string) => Promise<iSelectOptions[]>;
-  customOnChange?: (value: string | iSelectOptions) => void;
+  selectOptions: iSearchSelectOptions[];
+  onSearch?: (query: string) => Promise<iSearchSelectOptions[]>;
+  customOnChange?: (value: string | iSearchSelectOptions) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
 }
@@ -65,7 +65,7 @@ export const MNFormSearchAutoComplete = ({
 
   const [searchTerm, setSearchTerm] = useState<string>("");
 
-  const [options, setOptions] = useState<iSelectOptions[]>([]);
+  const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
   const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
 
@@ -109,14 +109,15 @@ export const MNFormSearchAutoComplete = ({
 
   // Handle input changes
   useEffect(() => {
-    if (searchTerm.trim()) {
+    console.log("searchTerm --- ", searchTerm);
+    if (typeof searchTerm === "string" && searchTerm && searchTerm.trim()) {
       debouncedSearch(searchTerm);
     } else {
       setOptions([]);
     }
   }, [searchTerm]);
 
-  const handleSelect = (option: iSelectOptions) => {
+  const handleSelect = (option: iSearchSelectOptions) => {
     setSearchTerm(option.label);
     setShowDropdown(false);
     customOnChange?.(option || "");
