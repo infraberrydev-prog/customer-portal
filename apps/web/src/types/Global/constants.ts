@@ -31,6 +31,58 @@ export const GENDER_CONFIG: {
   },
 };
 
+export type KppMemberType = "MEMBER" | "DEPENDENT";
+
+// we chose mapped object because the display texts might change
+export const MEMBER_TYPE_MAP: {
+  [id: string]: string;
+} = {
+  MEMBER: "Member",
+  DEPENDENT: "Dependent",
+};
+
+export const KPP_MEMBER_TYPE_CONFIG: {
+  [id: string]: {
+    id: KppMemberType;
+    name: string;
+  };
+} = {
+  MEMBER: {
+    id: "MEMBER",
+    name: "Member",
+  },
+  DEPENDENT: {
+    id: "DEPENDENT",
+    name: "Dependent",
+  },
+};
+
+export type KppRegistrationType = "NEW" | "TRANSFER";
+
+// we chose mapped object because the display texts might change
+export const REGISTRATION_TYPE_MAP: {
+  [id: string]: string;
+} = {
+  NEW: "New Registration of KPP",
+  TRANSFER: "Transfer of KPP",
+};
+
+export const KPP_REGISTRATION_TYPE_CONFIG: {
+  [id: string]: {
+    id: KppRegistrationType;
+    name: string;
+  };
+} = {
+  NEW: {
+    id: "NEW",
+    name: "New Registration of KPP",
+  },
+  TRANSFER: {
+    id: "TRANSFER",
+    name: "Transfer of KPP",
+  },
+};
+
 export interface iStaticOptions {
   value: string;
   key: string;

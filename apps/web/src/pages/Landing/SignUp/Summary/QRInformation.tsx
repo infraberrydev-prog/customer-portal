@@ -12,7 +12,7 @@ const QRInformation = () => {
     shallow
   );
 
-  const konsultaID = "1839487591";
+  const konsultaID = "1839487591"; //TODO: check this with BE or if API is ready
 
   return (
     <>
@@ -28,7 +28,7 @@ const QRInformation = () => {
             />
           </div>
           <div className="field-info">
-            <IonLabel className="field-title">Dela Cruz, Juan</IonLabel>
+            <IonLabel className="field-title">{`${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`}</IonLabel>
             <div className="field-row">
               <TextValuePair
                 text="Gender"
@@ -38,7 +38,7 @@ const QRInformation = () => {
                 text="Date of Birth"
                 value={
                   dayjs(signUpFormValues?.dateOfBirth)
-                    .format("mm-dd-yyyy")
+                    .format("MM-DD-YYYY")
                     .toString() ?? ""
                 }
               />

@@ -5,15 +5,10 @@ import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import "./MNFormRadioBox.scss";
 import { useFormsStore } from "../../../stores/global/forms";
 import { useBreakpoint } from "utils/global";
-
-export interface iRadioList {
-  label: string;
-  name: string;
-  value: string;
-}
+import { iStaticOptions } from "../../../types/Global/constants";
 
 export interface MNFormRadioBoxProps {
-  radioOption: iRadioList[];
+  radioOption: iStaticOptions[];
   label: string;
   name: string;
   className?: string;
@@ -83,8 +78,8 @@ export const MNFormRadioBox = (props: MNFormRadioBoxProps) => {
                 value={value}
                 onIonChange={({ detail: { value } }) => onChange(value)}
               >
-                {radioOption.map(({ label, name, value }) => (
-                  <div className="mn-radio-selection-container" key={name}>
+                {radioOption.map(({ label, key, value }) => (
+                  <div className="mn-radio-selection-container" key={key}>
                     <IonRadio
                       className={`mn-radio ${breakpoint}`}
                       mode="md"
