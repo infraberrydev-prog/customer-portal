@@ -8,7 +8,10 @@ import PersonalInformation from "./PersonalInformation";
 import { MNButton } from "../../../../components/MNButton/MNButton";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-import { MNFormRadioBox, MNFormRadioBoxProps } from "components/forms/MNFormRadioBox/MNFormRadioBox";
+import {
+  MNFormRadioBox,
+  MNFormRadioBoxProps,
+} from "components/forms/MNFormRadioBox/MNFormRadioBox";
 import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
@@ -27,7 +30,7 @@ export interface iSignUpForm {
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;
-  signupConcent: boolean;
+  signupConcent: string;
   dateOfBirth: string;
 }
 
@@ -47,7 +50,6 @@ const SignUpForm = () => {
     reValidateMode: "onChange",
   });
   const { handleSubmit, watch, reset } = useFormMethods;
-
 
   const signupConcentField: MNFormRadioBoxProps = {
     radioOption: [
@@ -74,7 +76,9 @@ const SignUpForm = () => {
     console.log("data --- ", data);
     try {
       setSignUpFormValues(data);
-      setRenderPage(data.signupConcent ? RENDER_PAGE.summary : RENDER_PAGE.kppForm);
+      setRenderPage(
+        data.signupConcent == "no" ? RENDER_PAGE.summary : RENDER_PAGE.kppForm
+      );
     } catch (error) {
       console.log("onSubmit -- ", error);
     }
@@ -129,7 +133,6 @@ const SignUpForm = () => {
             <span className="required">*</span>
           </IonLabel>
           <MNFormRadioBox {...signupConcentField} />
-
         </div>
         <MNButton
           className="contact-btn-submit"

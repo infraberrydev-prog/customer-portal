@@ -28,7 +28,7 @@ const QRInformation = () => {
           </div>
           <div className="field-info">
             <IonLabel className="field-title">Dela Cruz, Juan</IonLabel>
-            <div className="field-row">
+            <div className="field-row first-row">
               <TextValuePair
                 text="Gender"
                 value={signUpFormValues?.gender ?? ""}
@@ -39,7 +39,7 @@ const QRInformation = () => {
               />
               <TextValuePair
                 text="PhilHealth Number"
-                value={signUpFormValues?.lastName ?? ""}
+                value={kppFormValues?.philHealthId ?? ""}
               />
             </div>
             <div className="field-row">

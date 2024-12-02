@@ -7,8 +7,8 @@ import { TextValuePair } from "./Summary";
 import { isEmpty } from "lodash";
 
 const BeneficiaryIdentification = () => {
-  const [kppFormValues] = useSignUpStore(
-    (store) => [store.kppFormValues],
+  const [kppFormValues, isSuccess] = useSignUpStore(
+    (store) => [store.kppFormValues, store.isSuccess],
     shallow
   );
 
@@ -16,12 +16,15 @@ const BeneficiaryIdentification = () => {
     <>
       <div className="fields-container">
         <IonLabel className="field-title">Beneficiary Identification</IonLabel>
-        <div className="field-row">
-          <TextValuePair
-            text="PhilHealth Identification Number"
-            value={kppFormValues?.philHealthId ?? ""}
-          />
-        </div>
+        {!isSuccess && (
+          <div className="field-row">
+            <TextValuePair
+              text="PhilHealth Identification Number"
+              value={kppFormValues?.philHealthId ?? ""}
+            />
+          </div>
+        )}
+
         <div className="field-row">
           <TextValuePair
             text="Membership Type"
@@ -88,7 +91,7 @@ const BeneficiaryIdentification = () => {
                   value={dependent?.lastName ?? ""}
                 />
                 <TextValuePair
-                  text="Suffix"
+                  text="Extension / Suffix"
                   value={dependent?.extensionName ?? ""}
                 />
               </div>
