@@ -14,7 +14,7 @@ export interface iRadioList {
 
 export interface MNFormRadioBoxProps {
   radioOption: iRadioList[];
-  label: string;
+  label?: string;
   name: string;
   className?: string;
   showRequiredMarker?: boolean;

@@ -8,6 +8,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { InfoBlueCircleIcon } from "assets/index";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -42,6 +43,7 @@ const ConsentDialog = () => {
   return (
     <div className={`consent-dialog ${breakpoint}`}>
       <div className="consent-ctnr">
+        <InfoBlueCircleIcon />
         <IonLabel className="consent-title">Confirm Information</IonLabel>
         <IonLabel className="consent-text">
           By submitting, you confirm that the information provided is accurate
