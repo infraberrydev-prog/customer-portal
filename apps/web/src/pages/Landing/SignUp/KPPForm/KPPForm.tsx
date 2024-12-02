@@ -41,9 +41,9 @@ export interface iKPPForm {
   philHealthId: string;
   memberType: string;
   registrationType: string;
-  previousPackage?: string;
-  firstPackage: iSearchSelectOptions | string;
-  secondPackage: iSearchSelectOptions | string;
+  previousPackage?: iSearchSelectOptions;
+  firstPackage: iSearchSelectOptions;
+  secondPackage: iSearchSelectOptions;
   dependents?: iDependent[];
 }
 
