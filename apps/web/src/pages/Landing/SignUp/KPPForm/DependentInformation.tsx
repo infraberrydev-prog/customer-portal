@@ -5,19 +5,22 @@ import {
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
 import { trashOutline, addOutline } from "ionicons/icons";
-import { PACKAGE_PROVIDER } from "./KPPForm";
 import { MNButton } from "components/MNButton/MNButton";
 import { useFieldArray } from "react-hook-form";
-import {
-  MNFormSearchAutoComplete,
+import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
-} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+} from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { useHospitalPackageStore } from "../../../../stores/global/provider";
+import { shallow } from "zustand/shallow";
 
 const DependentInformation = () => {
   const { fields, append, remove } = useFieldArray({
     name: "dependents",
   });
-
+  const [hospitalProviders, setSearchProvider] = useHospitalPackageStore(
+    (state) => [state.hospitalProviders, state.setSearchProvider],
+    shallow
+  );
   const handleAddDependents = useCallback(() => {
     const newDependent = {
       firstName: "",
@@ -85,37 +88,34 @@ const DependentInformation = () => {
           label: "1st Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.firstPackage`,
           placeholder: "Provider Name",
-          selectOptions: Object.entries(PACKAGE_PROVIDER).map(
-            ([key, value]) => {
-              return {
-                value: value.name,
-                key: key,
-                label: value.name,
-              };
-            }
-          ),
+          selectOptions: (hospitalProviders || []).map((item) => {
+            return {
+              value: item.provider_code,
+              key: item.provider_code,
+              label: item.provider_name,
+            };
+          }),
           rules: {
             required: "Please provider Name",
           },
           showRequiredMarker: true,
-          onSearch: async (query) => {
-            // Simulate an API call
-            return new Promise((resolve) =>
-              setTimeout(() => {
-                const results = Object.entries(PACKAGE_PROVIDER)
-                  .map(([key, value]) => {
-                    return {
-                      value: value.name,
-                      key: key,
-                      label: value.name,
-                    };
-                  })
-                  .filter((item) =>
-                    item.label.toLowerCase().includes(query.toLowerCase())
-                  );
-                resolve(results);
-              }, 500)
-            );
+          onSearch: async (query: string) => {
+            setSearchProvider(query);
+            // todo: recheck implementation - for enhancements
+            return new Promise((resolve) => {
+              const results = (hospitalProviders || [])
+                .map((item) => {
+                  return {
+                    value: item.provider_code,
+                    key: item.provider_code,
+                    label: item.provider_name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            });
           },
         };
 
@@ -123,33 +123,30 @@ const DependentInformation = () => {
           label: "2nd Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.secondPackage`,
           placeholder: "Provider Name",
-          selectOptions: Object.entries(PACKAGE_PROVIDER).map(
-            ([key, value]) => {
-              return {
-                value: value.name,
-                key: key,
-                label: value.name,
-              };
-            }
-          ),
-          onSearch: async (query) => {
-            // Simulate an API call
-            return new Promise((resolve) =>
-              setTimeout(() => {
-                const results = Object.entries(PACKAGE_PROVIDER)
-                  .map(([key, value]) => {
-                    return {
-                      value: value.name,
-                      key: key,
-                      label: value.name,
-                    };
-                  })
-                  .filter((item) =>
-                    item.label.toLowerCase().includes(query.toLowerCase())
-                  );
-                resolve(results);
-              }, 500)
-            );
+          selectOptions: (hospitalProviders || []).map((item) => {
+            return {
+              value: item.provider_code,
+              key: item.provider_code,
+              label: item.provider_name,
+            };
+          }),
+          onSearch: async (query: string) => {
+            setSearchProvider(query);
+            // todo: recheck implementation - for enhancements
+            return new Promise((resolve) => {
+              const results = (hospitalProviders || [])
+                .map((item) => {
+                  return {
+                    value: item.provider_code,
+                    key: item.provider_code,
+                    label: item.provider_name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            });
           },
         };
 
