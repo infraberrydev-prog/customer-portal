@@ -4,7 +4,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
-import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 
 const ContactInformation = () => {
   const [signUpFormValues] = useSignUpStore(

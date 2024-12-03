@@ -6,10 +6,9 @@ import {
 import { MNFormSelectInputProps } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import "./SignUpForm.scss";
 import { emailValidation } from "../../../../utils/lib/common";
-import {
-  MNFormSearchAutoComplete,
+import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
-} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+} from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { iSignUpForm } from "./SignUpForm";
 import { useFormContext } from "react-hook-form";
 import { useLocationStore } from "../../../../stores/global/location";
