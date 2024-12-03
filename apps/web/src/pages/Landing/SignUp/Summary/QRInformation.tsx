@@ -5,6 +5,7 @@ import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import QRCode from "react-qr-code";
 import dayjs from "dayjs";
+import { GENDER_MAP } from "../../../../types/Global/constants";
 
 const QRInformation = () => {
   const [signUpFormValues, kppFormValues] = useSignUpStore(
@@ -32,7 +33,7 @@ const QRInformation = () => {
             <div className="field-row">
               <TextValuePair
                 text="Gender"
-                value={signUpFormValues?.gender ?? ""}
+                value={GENDER_MAP[signUpFormValues?.gender ?? ""] ?? ""}
               />
               <TextValuePair
                 text="Date of Birth"

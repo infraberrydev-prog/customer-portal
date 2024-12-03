@@ -16,7 +16,9 @@ const KonsultaProfile = () => {
 
   const renderPageView = useMemo(() => {
     console.log("authUser -- ", authUser);
-    return authUser && authUser?.userDetails?.firstName === "nonMember" ? ( // TODO:
+    return authUser &&
+      (authUser.userDetails.firstName === "nonMember" ||
+        !authUser.userDetails.is_kpp_member) ? ( // TODO:
       // TODO: API integration - hardcoded to simulate member non member
       <NonMemberView />
     ) : (
