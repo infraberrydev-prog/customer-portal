@@ -25,14 +25,14 @@ export interface iSignUpForm {
   extensionName?: string;
   gender: string;
   streetAddress: string;
-  municipalityCity: iSearchSelectOptions | string;
-  province: iSearchSelectOptions | string;
+  municipalityCity: iSearchSelectOptions;
+  province: iSearchSelectOptions;
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;
   kppSignUp?: boolean;
   mediflexSignUp: boolean;
-  dateOfBirth: string;
+  dateOfBirth: number;
 }
 
 const SignUpForm = () => {

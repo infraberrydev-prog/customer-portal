@@ -5,6 +5,11 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { isEmpty } from "lodash";
+import {
+  KPP_MEMBER_TYPE_CONFIG,
+  MEMBER_TYPE_MAP,
+  REGISTRATION_TYPE_MAP,
+} from "../../../../types/Global/constants";
 
 const BeneficiaryIdentification = () => {
   const [kppFormValues] = useSignUpStore(
@@ -25,13 +30,15 @@ const BeneficiaryIdentification = () => {
         <div className="field-row">
           <TextValuePair
             text="Membership Type"
-            value={kppFormValues?.memberType ?? ""}
+            value={MEMBER_TYPE_MAP[kppFormValues?.memberType ?? ""] ?? ""}
           />
         </div>
         <div className="field-row">
           <TextValuePair
             text="Registration Type"
-            value={kppFormValues?.registrationType ?? ""}
+            value={
+              REGISTRATION_TYPE_MAP[kppFormValues?.registrationType ?? ""] ?? ""
+            }
           />
         </div>
 
@@ -69,7 +76,7 @@ const BeneficiaryIdentification = () => {
           />
         </div>
       </div>
-      {kppFormValues?.memberType === "Member" && (
+      {kppFormValues?.memberType === KPP_MEMBER_TYPE_CONFIG.MEMBER.id && (
         <div className="fields-container">
           {!isEmpty(kppFormValues?.dependents) && (
             <IonLabel className="field-title">

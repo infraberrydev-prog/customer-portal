@@ -30,7 +30,6 @@
 
 .role-name-ctnr {
   display: flex;
-  align-items: center;
   flex-direction: column;
   gap: 4px;
 }
@@ -55,7 +54,6 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  text-align: center;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
