@@ -46,7 +46,12 @@ const BeneficiaryIdentification = () => {
           <div className="field-row">
             <TextValuePair
               text="Previous Konsulta Package Provider (KPP)"
-              value={kppFormValues?.previousPackage ?? ""}
+              value={
+                (kppFormValues?.previousPackage &&
+                typeof kppFormValues?.previousPackage === "object"
+                  ? kppFormValues?.previousPackage.value
+                  : "") as string
+              }
             />
           </div>
         )}
