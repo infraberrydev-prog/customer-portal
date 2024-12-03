@@ -7,6 +7,7 @@ import { TextValuePair } from "./Summary";
 import { isEmpty } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
+  KPP_REGISTRATION_TYPE_CONFIG,
   MEMBER_TYPE_MAP,
   REGISTRATION_TYPE_MAP,
 } from "../../../../types/Global/constants";
@@ -42,7 +43,8 @@ const BeneficiaryIdentification = () => {
           />
         </div>
 
-        {kppFormValues?.registrationType === "Transfer of KPP" && (
+        {kppFormValues?.registrationType ===
+          KPP_REGISTRATION_TYPE_CONFIG.TRANSFER.id && (
           <div className="field-row">
             <TextValuePair
               text="Previous Konsulta Package Provider (KPP)"

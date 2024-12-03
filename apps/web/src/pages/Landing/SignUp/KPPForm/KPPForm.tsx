@@ -246,7 +246,7 @@ const KPPForm = () => {
   const watchMemberType = watch("memberType");
 
   useEffect(() => {
-    if (watchRegistrationType != "Transfer of KPP") {
+    if (watchRegistrationType != KPP_REGISTRATION_TYPE_CONFIG.TRANSFER.id) {
       setValue("previousPackage", undefined);
     }
   }, [watchRegistrationType]);
@@ -309,7 +309,8 @@ const KPPForm = () => {
               Select Konsulta Package Provider
             </IonLabel>
           </div>
-          {watchRegistrationType === "Transfer of KPP" && (
+          {watchRegistrationType ===
+            KPP_REGISTRATION_TYPE_CONFIG.TRANSFER.id && (
             <div className="field-row">
               <MNFormSearchAutoComplete {...previousPackageField} />
             </div>
