@@ -37,11 +37,12 @@ const ConsentDialog = () => {
       if (signUpFormValues) {
         const kppData = kppFormValues
           ? {
-              user_id: 1, // todo: should be remove
               philhealth_id: kppFormValues.philHealthId,
               membership_type: kppFormValues.memberType,
               registration_type: kppFormValues.registrationType,
-              previous_provider: kppFormValues.previousPackage ?? "",
+              ...(kppFormValues.previousPackage && {
+                previous_provider: kppFormValues.previousPackage ?? "",
+              }),
               first_choice_provider: kppFormValues.firstPackage.value,
               second_choice_provider: kppFormValues.secondPackage.value,
               ...(kppFormValues.dependents &&
@@ -52,7 +53,6 @@ const ConsentDialog = () => {
                       middle_name: item.middleName,
                       lastname: item.lastName,
                       suffix: item.extensionName,
-                      previous_provider: "", // todo: check this with BE
                       first_choice_provider: item.firstPackage?.value,
                       second_choice_provider: item.secondPackage?.value,
                     };
