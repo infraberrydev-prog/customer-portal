@@ -27,14 +27,18 @@ import {
 } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
+import {
+  KPP_MEMBER_TYPE_CONFIG,
+  KPP_REGISTRATION_TYPE_CONFIG,
+} from "../../../../types/Global/constants";
 
 export interface iDependent {
   firstName?: string;
   lastName?: string;
   middleName?: string;
   extensionName?: string;
-  firstPackage?: iSearchSelectOptions | string;
-  secondPackage?: iSearchSelectOptions | string;
+  firstPackage?: iSearchSelectOptions;
+  secondPackage?: iSearchSelectOptions;
 }
 
 export interface iKPPForm {
@@ -90,18 +94,13 @@ const KPPForm = () => {
   };
 
   const membershipField: MNFormRadioBoxProps = {
-    radioOption: [
-      {
-        label: "Member",
-        name: "member",
-        value: "Member",
-      },
-      {
-        label: "Dependent",
-        name: "dependent",
-        value: "Dependent",
-      },
-    ],
+    radioOption: Object.entries(KPP_MEMBER_TYPE_CONFIG).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
     label: "Member Type",
     name: "memberType",
     className: "ion-no-padding ion-no-margin kkp-radio-group",
@@ -112,18 +111,15 @@ const KPPForm = () => {
   };
 
   const registrationField: MNFormRadioBoxProps = {
-    radioOption: [
-      {
-        label: "New Registration of KPP ",
-        name: "newRegistration",
-        value: "New Registration of KPP",
-      },
-      {
-        label: "Transfer of KPP",
-        name: "transferRegistration",
-        value: "Transfer of KPP",
-      },
-    ],
+    radioOption: Object.entries(KPP_REGISTRATION_TYPE_CONFIG).map(
+      ([key, value]) => {
+        return {
+          value: value.id,
+          key: key,
+          label: value.name,
+        };
+      }
+    ),
     label: "Registration Type",
     name: "registrationType",
     className: "ion-no-padding ion-no-margin kkp-radio-group",
@@ -323,7 +319,9 @@ const KPPForm = () => {
             <MNFormSearchAutoComplete {...secondPackageField} />
           </div>
         </div>
-        {watchMemberType === "Member" && <DependentInformation />}
+        {watchMemberType === KPP_MEMBER_TYPE_CONFIG.MEMBER.id && (
+          <DependentInformation />
+        )}
         <div className={`kpp-action-btns`}>
           <MNButton
             fill={isEmpty(authUser) ? "outline" : undefined}

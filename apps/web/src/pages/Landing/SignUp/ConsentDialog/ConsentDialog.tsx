@@ -1,30 +1,83 @@
 import { IonLabel } from "@ionic/react";
+import isEmpty from "lodash/isEmpty";
 import { memo } from "react";
 import "./ConsentDialog.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { signUpUser } from "../../../../services/auth";
+import { SignUpMediflex } from "../../../../types/User/users";
+import dayjs from "dayjs";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading, formLoading } = useFormsStore();
-  const [signUpFormValues, setSuccessSignUp] = useSignUpStore(
-    (store) => [store.signUpFormValues, store.setSuccessSignUp],
+  const [signUpFormValues, setSuccessSignUp, kppFormValues] = useSignUpStore(
+    (store) => [
+      store.signUpFormValues,
+      store.setSuccessSignUp,
+      store.kppFormValues,
+    ],
     shallow
   );
   const breakpoint = useBreakpoint();
 
-  const handleSignUp = () => {
+  const handleSignUp = async () => {
     // TODO: API HERE
     setFormLoading(true);
     // params for API
     console.log("signUpFormValues ---- ", signUpFormValues);
+
     try {
-      setTimeout(() => {
+      if (signUpFormValues) {
+        const kppData = kppFormValues
+          ? {
+              user_id: 1, // todo: should be remove
+              philhealth_id: kppFormValues.philHealthId,
+              membership_type: kppFormValues.memberType,
+              registration_type: kppFormValues.registrationType,
+              previous_provider: kppFormValues.previousPackage ?? "",
+              first_choice_provider: kppFormValues.firstPackage.value,
+              second_choice_provider: kppFormValues.secondPackage.value,
+              ...(kppFormValues.dependents &&
+                !isEmpty(kppFormValues.dependents) && {
+                  dependent: kppFormValues.dependents.map((item) => {
+                    return {
+                      first_name: item.firstName,
+                      middle_name: item.middleName,
+                      lastname: item.lastName,
+                      suffix: item.extensionName,
+                      previous_provider: "", // todo: check this with BE
+                      first_choice_provider: item.firstPackage?.value,
+                      second_choice_provider: item.secondPackage?.value,
+                    };
+                  }),
+                }),
+            }
+          : null;
+        const userSignUp = {
+          roleId: 2, // todo: integrate correct RBAC here
+          email: signUpFormValues.emailAddress,
+          firstName: signUpFormValues.firstName,
+          middleName: signUpFormValues.middleName,
+          lastName: signUpFormValues.lastName,
+          suffix: signUpFormValues.extensionName,
+          phoneNumber: signUpFormValues.contactNumber,
+          gender: signUpFormValues.gender,
+          birthDate: dayjs(signUpFormValues.dateOfBirth).toString(),
+          address: signUpFormValues.streetAddress,
+          city: signUpFormValues.municipalityCity.value,
+          postalCode: signUpFormValues.zipCode,
+          isKppMember: signUpFormValues.kppSignUp,
+          ...(signUpFormValues.kppSignUp && kppFormValues && { data: kppData }),
+        } as SignUpMediflex;
+        console.log("userSignUp --- ", userSignUp);
+        await signUpUser(userSignUp);
         showToast("success", {
           message:
             "Successfully registered. Check your email to access your new MediFlex account.",
@@ -32,10 +85,14 @@ const ConsentDialog = () => {
         setSuccessSignUp(true);
         hideDialog();
         setFormLoading(false);
-      }, 1500);
+      }
     } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
       setFormLoading(false);
-      console.log("onSubmit Error -- ", error);
     }
   };
 
