@@ -39,7 +39,7 @@ const MemberQRDetails = () => {
             }
           />
           <KeyValuePair
-            className="qr-details-item"
+            className="qr-details-item provider"
             keyText="Konsulta Package Provider"
             value={
               (userKppProfile
