@@ -11,6 +11,7 @@ import { InfoDialogIcon } from "assets/index";
 import { useAuthStore } from "../../../../stores/global/auth";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 
 const WarningDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -20,7 +21,7 @@ const WarningDialog = () => {
     shallow
   );
   const { goTo } = useNavigateAnimation();
-
+  const { handleRefetchUserData } = useInitAuthUser();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const breakpoint = useBreakpoint();
 
@@ -33,6 +34,7 @@ const WarningDialog = () => {
       if (authUser) {
         setTimeout(() => {
           setFormLoading(false);
+          handleRefetchUserData();
           goTo(ROUTES_URL.konsultaProfile.index);
           hideDialog();
           resetSignUp();

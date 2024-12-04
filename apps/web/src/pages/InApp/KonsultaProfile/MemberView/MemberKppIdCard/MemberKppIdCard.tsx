@@ -29,7 +29,7 @@ const MemberKppIdCard = () => {
 
       <div className="id-member-details">
         <div className="id-details">
-          <IonLabel className="id-name">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
+          <IonLabel className="id-name mn-ellipsis">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
           <div className="mn-flex gap-8 item-center">
             <IonLabel className="id-number">
               {userKppProfile && authUser?.userDetails.is_kpp_member

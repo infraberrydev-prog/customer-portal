@@ -17,7 +17,9 @@ const MemberQRDetails = () => {
       <div className="qr-code-cntr">
         <QRCode
           value={
-            (userKppProfile ? userKppProfile?.beneficiary_id : "") as string
+            (userKppProfile
+              ? userKppProfile?.beneficiary_id.toString()
+              : "") as string
           }
           className="summary-qr-code"
           size={256}
@@ -31,7 +33,9 @@ const MemberQRDetails = () => {
             className="qr-details-item"
             keyText="Konsulta ID Number"
             value={
-              (userKppProfile ? userKppProfile?.beneficiary_id : "") as string
+              (userKppProfile
+                ? userKppProfile?.beneficiary_id.toString()
+                : "") as string
             }
           />
           <KeyValuePair
