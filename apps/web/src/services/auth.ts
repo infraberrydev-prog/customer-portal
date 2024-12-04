@@ -1,6 +1,7 @@
 import { doPost, getRequestHeaders } from "../api/api";
 import {
   AuthToken,
+  SignUpMediflex,
   UserDetails,
   ValidateUserPassword,
 } from "../types/User/users";
@@ -116,6 +117,18 @@ export const updateUserPassword = async ({
     password,
   };
   const url = `${USER_API_URL}/auth/update-password`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as ValidateUserPassword;
+};
+
+export const signUpUser = async (userSignUp: SignUpMediflex) => {
+  const data = {
+    ...userSignUp,
+    productCode: APP_PRODUCT_CODE,
+  };
+  const url = `${USER_API_URL}/users/signup`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 

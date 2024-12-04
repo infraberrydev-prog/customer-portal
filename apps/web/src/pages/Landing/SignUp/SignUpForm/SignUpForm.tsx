@@ -16,7 +16,7 @@ import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import { isNull } from "lodash";
-import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 
 export interface iSignUpForm {
   firstName: string;
@@ -25,13 +25,15 @@ export interface iSignUpForm {
   extensionName?: string;
   gender: string;
   streetAddress: string;
-  municipalityCity: iSearchSelectOptions | string;
-  province: iSearchSelectOptions | string;
+  municipalityCity: iSearchSelectOptions;
+  province: iSearchSelectOptions;
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;
   signupConcent: string;
-  dateOfBirth: string;
+  kppSignUp?: boolean;
+  mediflexSignUp: boolean;
+  dateOfBirth: number;
 }
 
 const SignUpForm = () => {
@@ -55,15 +57,16 @@ const SignUpForm = () => {
     radioOption: [
       {
         label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
-        name: "kppSignUp",
+        key: "kppSignUp",
         value: "yes",
       },
       {
         label: `No, thanks. I only want to sign up as a MediFlex customer.`,
-        name: "mediflexSignUp",
+        key: "mediflexSignUp",
         value: "no",
       },
     ],
+    label: "",
     name: "signupConcent",
     className: "ion-no-padding ion-no-margin signup-radio-group",
     rules: {

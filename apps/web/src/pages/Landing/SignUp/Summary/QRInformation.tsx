@@ -4,6 +4,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import QRCode from "react-qr-code";
+import dayjs from "dayjs";
 
 const QRInformation = () => {
   const [signUpFormValues, kppFormValues] = useSignUpStore(
@@ -11,7 +12,7 @@ const QRInformation = () => {
     shallow
   );
 
-  const konsultaID = "1839487591";
+  const konsultaID = "1839487591"; //TODO: check this with BE or if API is ready
 
   return (
     <>
@@ -27,15 +28,19 @@ const QRInformation = () => {
             />
           </div>
           <div className="field-info">
-            <IonLabel className="field-title">Dela Cruz, Juan</IonLabel>
-            <div className="field-row first-row">
+            <IonLabel className="field-title">{`${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`}</IonLabel>
+            <div className="field-row">
               <TextValuePair
                 text="Gender"
                 value={signUpFormValues?.gender ?? ""}
               />
               <TextValuePair
                 text="Date of Birth"
-                value={signUpFormValues?.dateOfBirth ?? ""}
+                value={
+                  dayjs(signUpFormValues?.dateOfBirth)
+                    .format("MM-DD-YYYY")
+                    .toString() ?? ""
+                }
               />
               <TextValuePair
                 text="PhilHealth Number"

@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, memo, FC } from "react";
 import debounce from "lodash/debounce";
 import isEmpty from "lodash/isEmpty";
 import {
@@ -40,9 +40,10 @@ export interface MNFormSearchAutoCompleteProps {
   customOnChange?: (value: string | iSearchSelectOptions) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
+  queryLoading?: boolean;
 }
 
-export const MNFormSearchAutoComplete = ({
+const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   name,
   label,
   placeholder = "Search...",
@@ -55,7 +56,8 @@ export const MNFormSearchAutoComplete = ({
   customOnChange,
   showRequiredMarker,
   showOptionalMarker,
-}: MNFormSearchAutoCompleteProps) => {
+  queryLoading,
+}) => {
   const {
     control,
     formState: { defaultValues, errors },
@@ -79,7 +81,7 @@ export const MNFormSearchAutoComplete = ({
         setLoading(true);
         try {
           const results = await onSearch(query);
-          setOptions(results);
+          setOptions(!isEmpty(results) ? results : selectOptions);
         } catch (error) {
           console.error("Error fetching search options:", error);
         } finally {
@@ -128,6 +130,14 @@ export const MNFormSearchAutoComplete = ({
       setShowDropdown(false);
     }, 100);
   };
+
+  useEffect(() => {
+    setOptions(selectOptions);
+  }, [selectOptions]);
+
+  useEffect(() => {
+    setLoading(!!queryLoading);
+  }, [queryLoading]);
 
   return (
     <Controller
@@ -195,40 +205,39 @@ export const MNFormSearchAutoComplete = ({
                 ></IonIcon>
               </div>
             </IonInput>
-            {showDropdown &&
-              searchTerm.length >= 3 && ( // todo: move this somewhere in useQuery or API call
-                <IonList
-                  className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
-                >
-                  {loading && (
-                    <IonItem lines="none">
-                      <IonSpinner color="primary" />
-                    </IonItem>
-                  )}
-                  {!loading &&
-                    options.map((option) => (
-                      <div
-                        key={option.value}
-                        className={`mn-search-item`}
-                        onMouseDown={() => {
-                          handleSelect(option);
-                          onChange(option);
-                        }}
-                      >
-                        <IonLabel className="mn-search-item-label dark">
-                          {option.label}
-                        </IonLabel>
-                      </div>
-                    ))}
-                  {!loading && options.length === 0 && (
-                    <div className="mn-search-item">
+            {showDropdown && searchTerm.length >= 3 && (
+              <IonList
+                className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
+              >
+                {loading && (
+                  <IonItem lines="none">
+                    <IonSpinner color="primary" />
+                  </IonItem>
+                )}
+                {!loading &&
+                  options.map((option) => (
+                    <div
+                      key={option.value}
+                      className={`mn-search-item`}
+                      onMouseDown={() => {
+                        handleSelect(option);
+                        onChange(option);
+                      }}
+                    >
                       <IonLabel className="mn-search-item-label dark">
-                        No results found
+                        {option.label}
                       </IonLabel>
                     </div>
-                  )}
-                </IonList>
-              )}
+                  ))}
+                {!loading && options.length === 0 && (
+                  <div className="mn-search-item">
+                    <IonLabel className="mn-search-item-label dark">
+                      No results found
+                    </IonLabel>
+                  </div>
+                )}
+              </IonList>
+            )}
           </div>
         );
       }}
@@ -236,3 +245,5 @@ export const MNFormSearchAutoComplete = ({
     />
   );
 };
+
+export default memo(MNFormSearchAutoComplete);
