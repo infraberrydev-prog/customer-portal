@@ -12,7 +12,7 @@ import {
   MNFormRadioBox,
   MNFormRadioBoxProps,
 } from "components/forms/MNFormRadioBox/MNFormRadioBox";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import { RENDER_KPP_PAGE } from "pages/Landing/MemberKppSignUp/config";
@@ -20,17 +20,18 @@ import KPPBanner from "./KPPBanner/KPPBanner";
 import DependentInformation from "./DependentInformation";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningDialog from "../WarningDialog/WarningDialog";
-import {
+import MNFormSearchAutoComplete, {
   iSearchSelectOptions,
-  MNFormSearchAutoComplete,
   MNFormSearchAutoCompleteProps,
-} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+} from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
   KPP_REGISTRATION_TYPE_CONFIG,
 } from "../../../../types/Global/constants";
+import useHospitalPackageProvider from "../../../../providers/useHospitalPackageProvider";
+import { useHospitalPackageStore } from "../../../../stores/global/provider";
 
 export interface iDependent {
   firstName?: string;
@@ -51,13 +52,12 @@ export interface iKPPForm {
   dependents?: iDependent[];
 }
 
-export const PACKAGE_PROVIDER = [
-  { id: 1, name: "The Medical City - Makati" },
-  { id: 2, name: "Hi-Precision Diagnostics - Bulacan" },
-  { id: 3, name: "MyHealth Clinic - Quezon City" },
-];
-
 const KPPForm = () => {
+  useHospitalPackageProvider();
+  const [hospitalProviders, setSearchProvider] = useHospitalPackageStore(
+    (state) => [state.hospitalProviders, state.setSearchProvider],
+    shallow
+  );
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
   const { showDialog } = useMNDialogStore();
@@ -128,106 +128,108 @@ const KPPForm = () => {
     },
     showRequiredMarker: true,
   };
-
-  const previousPackageField: MNFormSearchAutoCompleteProps = {
-    label: "Previous Konsulta Package Provider (KPP)",
-    name: "previousPackage",
-    placeholder: "Provider Name",
-    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
-      return {
-        value: value.name,
-        key: key,
-        label: value.name,
-        onSearch: async (query: string) => {
-          // Simulate an API call
-          return new Promise((resolve) =>
-            setTimeout(() => {
-              const results = Object.entries(PACKAGE_PROVIDER)
-                .map(([key, value]) => {
-                  return {
-                    value: value.name,
-                    key: key,
-                    label: value.name,
-                  };
-                })
-                .filter((item) =>
-                  item.label.toLowerCase().includes(query.toLowerCase())
-                );
-              resolve(results);
-            }, 500)
-          );
-        },
-      };
-    }),
-  };
-
-  const firstPackageField: MNFormSearchAutoCompleteProps = {
-    label: "1st Choice of Konsulta Package Provider (KPP)",
-    name: "firstPackage",
-    placeholder: "Provider Name",
-    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
-      return {
-        value: value.name,
-        key: key,
-        label: value.name,
-      };
-    }),
-    rules: {
-      required: "Please provider Name",
-    },
-    showRequiredMarker: true,
-    onSearch: async (query: string) => {
-      // Simulate an API call
-      return new Promise((resolve) =>
-        setTimeout(() => {
-          const results = Object.entries(PACKAGE_PROVIDER)
-            .map(([key, value]) => {
+  console.log("hospitalProviders ------- ", hospitalProviders);
+  const previousPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Previous Konsulta Package Provider (KPP)",
+      name: "previousPackage",
+      placeholder: "Provider Name",
+      selectOptions: (hospitalProviders || []).map((item) => {
+        return {
+          value: item.provider_code,
+          key: item.provider_code,
+          label: item.provider_name,
+        };
+      }),
+      onSearch: async (query: string) => {
+        setSearchProvider(query);
+        // todo: recheck implementation - for enhancements
+        return new Promise((resolve) => {
+          const results = (hospitalProviders || [])
+            .map((item) => {
               return {
-                value: value.name,
-                key: key,
-                label: value.name,
+                value: item.provider_code,
+                key: item.provider_code,
+                label: item.provider_name,
               };
             })
             .filter((item) =>
               item.label.toLowerCase().includes(query.toLowerCase())
             );
           resolve(results);
-        }, 500)
-      );
-    },
-  };
+        });
+      },
+    };
+  }, [hospitalProviders, setSearchProvider]);
 
-  const secondPackageField: MNFormSearchAutoCompleteProps = {
-    label: "2nd Choice of Konsulta Package Provider (KPP)",
-    name: "secondPackage",
-    placeholder: "Provider Name",
-    selectOptions: Object.entries(PACKAGE_PROVIDER).map(([key, value]) => {
-      return {
-        value: value.name,
-        key: key,
-        label: value.name,
-      };
-    }),
-    onSearch: async (query: string) => {
-      // Simulate an API call
-      return new Promise((resolve) =>
-        setTimeout(() => {
-          const results = Object.entries(PACKAGE_PROVIDER)
-            .map(([key, value]) => {
+  const firstPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "1st Choice of Konsulta Package Provider (KPP)",
+      name: "firstPackage",
+      placeholder: "Provider Name",
+      selectOptions: (hospitalProviders || []).map((item) => {
+        return {
+          value: item.provider_code,
+          key: item.provider_code,
+          label: item.provider_name,
+        };
+      }),
+      rules: {
+        required: "Please provider Name",
+      },
+      showRequiredMarker: true,
+      onSearch: async (query: string) => {
+        setSearchProvider(query);
+        return new Promise((resolve) => {
+          const results = (hospitalProviders || [])
+            .map((item) => {
               return {
-                value: value.name,
-                key: key,
-                label: value.name,
+                value: item.provider_code,
+                key: item.provider_code,
+                label: item.provider_name,
               };
             })
             .filter((item) =>
               item.label.toLowerCase().includes(query.toLowerCase())
             );
           resolve(results);
-        }, 500)
-      );
-    },
-  };
+        });
+      },
+    };
+  }, [hospitalProviders, setSearchProvider]);
+
+  const secondPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "2nd Choice of Konsulta Package Provider (KPP)",
+      name: "secondPackage",
+      placeholder: "Provider Name",
+      selectOptions: (hospitalProviders || []).map((item) => {
+        return {
+          value: item.provider_code,
+          key: item.provider_code,
+          label: item.provider_name,
+        };
+      }),
+      onSearch: async (query: string) => {
+        setSearchProvider(query);
+        // todo: recheck implementation - for enhancements
+        return new Promise((resolve) => {
+          const results = (hospitalProviders || [])
+            .map((item) => {
+              return {
+                value: item.provider_code,
+                key: item.provider_code,
+                label: item.provider_name,
+              };
+            })
+            .filter((item) =>
+              item.label.toLowerCase().includes(query.toLowerCase())
+            );
+          resolve(results);
+        });
+      },
+    };
+  }, [hospitalProviders, setSearchProvider]);
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
     console.log("data --- ", data);
@@ -244,7 +246,7 @@ const KPPForm = () => {
   const watchMemberType = watch("memberType");
 
   useEffect(() => {
-    if (watchRegistrationType != "Transfer of KPP") {
+    if (watchRegistrationType != KPP_REGISTRATION_TYPE_CONFIG.TRANSFER.id) {
       setValue("previousPackage", undefined);
     }
   }, [watchRegistrationType]);
@@ -307,7 +309,8 @@ const KPPForm = () => {
               Select Konsulta Package Provider
             </IonLabel>
           </div>
-          {watchRegistrationType === "Transfer of KPP" && (
+          {watchRegistrationType ===
+            KPP_REGISTRATION_TYPE_CONFIG.TRANSFER.id && (
             <div className="field-row">
               <MNFormSearchAutoComplete {...previousPackageField} />
             </div>
@@ -336,9 +339,8 @@ const KPPForm = () => {
               //   setRenderPage(RENDER_PAGE.signUp);
               // }
             }}
-            disabled={!isEmpty(authUser)}
           >
-            Previous
+            {authUser ? "Back to Konsulta Profile" : "Previous"}
           </MNButton>
           <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
             Next

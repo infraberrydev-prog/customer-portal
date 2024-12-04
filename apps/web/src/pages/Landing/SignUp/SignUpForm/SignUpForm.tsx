@@ -9,14 +9,14 @@ import { MNButton } from "../../../../components/MNButton/MNButton";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import {
-  MNFormCheckbox,
-  MNFormCheckboxProps,
-} from "../../../../components/forms/MNFormCheckbox/MNFormCheckbox";
+  MNFormRadioBox,
+  MNFormRadioBoxProps,
+} from "components/forms/MNFormRadioBox/MNFormRadioBox";
 import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import { isNull } from "lodash";
-import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 
 export interface iSignUpForm {
   firstName: string;
@@ -30,7 +30,7 @@ export interface iSignUpForm {
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;
-  kppSignUp?: boolean;
+  kppSignUp: string;
   mediflexSignUp: boolean;
   dateOfBirth: number;
 }
@@ -50,48 +50,41 @@ const SignUpForm = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, setValue, reset } = useFormMethods;
+  const { handleSubmit, watch, reset } = useFormMethods;
 
-  const kppSignUpField: MNFormCheckboxProps = {
-    label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
+  const signupConcentField: MNFormRadioBoxProps = {
+    radioOption: [
+      {
+        label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
+        key: "kppSignUp",
+        value: "yes",
+      },
+      {
+        label: `No, thanks. I only want to sign up as a MediFlex customer.`,
+        key: "mediflexSignUp",
+        value: "no",
+      },
+    ],
+    label: "",
     name: "kppSignUp",
-    className: "ion-no-padding ion-no-margin",
-  };
-
-  const mediflexSignUpField: MNFormCheckboxProps = {
-    label: `No, thanks. I only want to sign up as a MediFlex customer.`,
-    name: "mediflexSignUp",
-    className: "ion-no-padding ion-no-margin",
+    className: "ion-no-padding ion-no-margin signup-radio-group",
+    rules: {
+      required: "This is required.",
+    },
+    showRequiredMarker: true,
   };
 
   const onSubmit: SubmitHandler<iSignUpForm> = (data) => {
     console.log("data --- ", data);
     try {
       setSignUpFormValues(data);
-      if (data.mediflexSignUp) {
-        setRenderPage(RENDER_PAGE.summary);
-      } else if (data.kppSignUp) {
-        setRenderPage(RENDER_PAGE.kppForm);
-      }
+      setRenderPage(
+        data.kppSignUp == "no" ? RENDER_PAGE.summary : RENDER_PAGE.kppForm
+      );
     } catch (error) {
       console.log("onSubmit -- ", error);
     }
   };
-
-  const watchKppSignUp = watch("kppSignUp");
-  const watchMediflexSignUp = watch("mediflexSignUp");
-
-  useEffect(() => {
-    if (watchKppSignUp === true) {
-      setValue("mediflexSignUp", false);
-    }
-  }, [watchKppSignUp, setValue]);
-
-  useEffect(() => {
-    if (watchMediflexSignUp === true) {
-      setValue("kppSignUp", false);
-    }
-  }, [watchMediflexSignUp, setValue]);
 
   // Watch all form fields
   const formValues = watch();
@@ -106,7 +99,7 @@ const SignUpForm = () => {
     formValues.province &&
     formValues.emailAddress &&
     formValues.contactNumber &&
-    (formValues.mediflexSignUp || formValues.kppSignUp);
+    formValues.kppSignUp;
 
   useEffect(() => {
     if (isNull(signUpFormValues)) {
@@ -141,12 +134,7 @@ const SignUpForm = () => {
             Select an option below to proceed{" "}
             <span className="required">*</span>
           </IonLabel>
-          <div className="field-row box">
-            <MNFormCheckbox {...kppSignUpField} />
-          </div>
-          <div className="field-row box">
-            <MNFormCheckbox {...mediflexSignUpField} />
-          </div>
+          <MNFormRadioBox {...signupConcentField} />
         </div>
         <MNButton
           className="contact-btn-submit"

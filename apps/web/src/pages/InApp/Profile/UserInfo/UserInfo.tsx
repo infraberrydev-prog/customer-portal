@@ -253,7 +253,7 @@ const UserInfo = () => {
         </div>
       </FormProvider>
       <IonLabel className="user-info-updated-date">{`Last updated: ${lastUpdateDate}`}</IonLabel>
-      <MNButton className="user-info-save-btn" onClick={handleSubmit(onSubmit)}>
+      <MNButton className="user-info-save-btn" onClick={handleSubmit(onSubmit)} disabled>
         Save Changes
       </MNButton>
     </div>

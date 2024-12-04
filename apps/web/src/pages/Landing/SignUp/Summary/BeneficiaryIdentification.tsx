@@ -7,13 +7,14 @@ import { TextValuePair } from "./Summary";
 import { isEmpty } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
+  KPP_REGISTRATION_TYPE_CONFIG,
   MEMBER_TYPE_MAP,
   REGISTRATION_TYPE_MAP,
 } from "../../../../types/Global/constants";
 
 const BeneficiaryIdentification = () => {
-  const [kppFormValues] = useSignUpStore(
-    (store) => [store.kppFormValues],
+  const [kppFormValues, isSuccess] = useSignUpStore(
+    (store) => [store.kppFormValues, store.isSuccess],
     shallow
   );
 
@@ -21,12 +22,15 @@ const BeneficiaryIdentification = () => {
     <>
       <div className="fields-container">
         <IonLabel className="field-title">Beneficiary Identification</IonLabel>
-        <div className="field-row">
-          <TextValuePair
-            text="PhilHealth Identification Number"
-            value={kppFormValues?.philHealthId ?? ""}
-          />
-        </div>
+        {!isSuccess && (
+          <div className="field-row">
+            <TextValuePair
+              text="PhilHealth Identification Number"
+              value={kppFormValues?.philHealthId ?? ""}
+            />
+          </div>
+        )}
+
         <div className="field-row">
           <TextValuePair
             text="Membership Type"
@@ -42,14 +46,15 @@ const BeneficiaryIdentification = () => {
           />
         </div>
 
-        {kppFormValues?.registrationType === "Transfer of KPP" && (
+        {kppFormValues?.registrationType ===
+          KPP_REGISTRATION_TYPE_CONFIG.TRANSFER.id && (
           <div className="field-row">
             <TextValuePair
               text="Previous Konsulta Package Provider (KPP)"
               value={
                 (kppFormValues?.previousPackage &&
                 typeof kppFormValues?.previousPackage === "object"
-                  ? kppFormValues?.previousPackage.value
+                  ? kppFormValues?.previousPackage.label
                   : "") as string
               }
             />
@@ -61,7 +66,7 @@ const BeneficiaryIdentification = () => {
             value={
               (kppFormValues?.firstPackage &&
               typeof kppFormValues?.firstPackage === "object"
-                ? kppFormValues?.firstPackage.value
+                ? kppFormValues?.firstPackage.label
                 : "") as string
             }
           />
@@ -70,7 +75,7 @@ const BeneficiaryIdentification = () => {
             value={
               (kppFormValues?.secondPackage &&
               typeof kppFormValues?.secondPackage === "object"
-                ? kppFormValues?.secondPackage.value
+                ? kppFormValues?.secondPackage.label
                 : "") as string
             }
           />
@@ -100,7 +105,7 @@ const BeneficiaryIdentification = () => {
                   value={dependent?.lastName ?? ""}
                 />
                 <TextValuePair
-                  text="Suffix"
+                  text="Extension / Suffix"
                   value={dependent?.extensionName ?? ""}
                 />
               </div>
@@ -110,7 +115,7 @@ const BeneficiaryIdentification = () => {
                   value={
                     (dependent?.firstPackage &&
                     typeof dependent?.firstPackage === "object"
-                      ? dependent?.firstPackage.value
+                      ? dependent?.firstPackage.label
                       : "") as string
                   }
                 />
@@ -119,7 +124,7 @@ const BeneficiaryIdentification = () => {
                   value={
                     (dependent?.secondPackage &&
                     typeof dependent?.secondPackage === "object"
-                      ? dependent?.secondPackage.value
+                      ? dependent?.secondPackage.label
                       : "") as string
                   }
                 />

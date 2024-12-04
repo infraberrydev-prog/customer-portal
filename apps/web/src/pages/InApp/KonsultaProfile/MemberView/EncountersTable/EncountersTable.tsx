@@ -47,7 +47,9 @@ const EncountersTable = () => {
       // temporary no data
       handleSetTableData([]);
     } else if (dummyData) {
-      handleSetTableData(dummyData as []);
+      // set it into empty array to hide Encounters table for withou carespan
+      handleSetTableData([]);
+      // handleSetTableData(dummyData as []);
     }
 
     return {
@@ -57,8 +59,10 @@ const EncountersTable = () => {
 
   useEffect(() => {
     console.info("recall");
+    // set it into empty array to hide Encounters table for withou carespan
     if (dummyData) {
-      handleSetTableData(dummyData as []);
+      // handleSetTableData(dummyData as []);
+      handleSetTableData([]);
     }
   }, [dummyData]);
 
@@ -66,7 +70,7 @@ const EncountersTable = () => {
 
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (
-      <MNDataTable columns={MemberEncountersColumns} data={dataTable} />
+      <MNDataTable columns={MemberEncountersColumns} data={[]} />
     ) : (
       <MNMobileDataTable
         columns={MemberEncountersMobileColumns}
@@ -85,7 +89,8 @@ const EncountersTable = () => {
     ) : (
       <MNNoDataAvailable
         icon={<TransactionNoDataIcon />}
-        text="No updates are currently available."
+        text="No encounters available yet."
+        description="Schedule your first comprehensive medical screening to get started."
       />
     );
   };
@@ -93,25 +98,29 @@ const EncountersTable = () => {
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
     >
-      <div className="transaction-title-desc">
-        <IonLabel className="transaction-title">Konsulta Encounters</IonLabel>
-        <IonLabel className="transaction-desc">
-          View your list of encounters below.
-        </IonLabel>
-      </div>
-
-      {/* SHOW MORE */}
-      <IonSearchbar
-        placeholder="Search Encounter ID"
-        className="mn-search-input"
-        onIonChange={({ detail: { value } }) =>
-          handleSetSearchValue(value ?? "")
-        }
-        value={searchValue}
-      />
       {dataTable.length ? (
         <>
+          <div className="transaction-title-desc">
+            <IonLabel className="transaction-title">
+              Konsulta Encounters
+            </IonLabel>
+            <IonLabel className="transaction-desc">
+              View your list of encounters below.
+            </IonLabel>
+          </div>
+
+          {/* SHOW MORE */}
+          <IonSearchbar
+            placeholder="Search Encounter ID"
+            className="mn-search-input"
+            onIonChange={({ detail: { value } }) =>
+              handleSetSearchValue(value ?? "")
+            }
+            value={searchValue}
+          />
+
           <RenderTableView />
+
           <MNTableFooterButton
             btnLabel="Show More"
             icon={<IonIcon src={add} />}
@@ -120,13 +129,14 @@ const EncountersTable = () => {
               handleLoadMoreData(dummyData);
             }}
           />
+
+          <IonLabel className="data-last-update">
+            Last updated: Oct 01 2024 12:45 PM
+          </IonLabel>
         </>
       ) : (
         <RenderNoDataView />
       )}
-      <IonLabel className="data-last-update">
-        Last updated: Oct 01 2024 12:45 PM
-      </IonLabel>
     </div>
   );
 };

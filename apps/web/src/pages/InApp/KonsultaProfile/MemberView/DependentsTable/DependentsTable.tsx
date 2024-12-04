@@ -7,7 +7,7 @@ import { IonLabel } from "@ionic/react";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
-import { TransactionNoDataIcon } from "assets/index";
+import { HealthGoalNoDataIcon } from "assets/index";
 import { getMemberDependents } from "../../../../../services/kpp/members";
 import { DependentsColumns, DependentsMobileColumns } from "./Columns";
 
@@ -36,8 +36,10 @@ const DependentsTable = () => {
   });
 
   useEffect(() => {
+    // set it into empty array to hide dependent table for withou carespan
     if (dummyData) {
-      handleSetTableData(dummyData as []);
+      // handleSetTableData(dummyData as []);
+      handleSetTableData([]);
     }
   }, [dummyData]);
 
@@ -65,17 +67,18 @@ const DependentsTable = () => {
 
           {/* SHOW MORE */}
           <RenderTableView />
+
+          <IonLabel className="data-last-update">
+            Last updated: Oct 01 2024 12:45 PM
+          </IonLabel>
         </>
       ) : (
         <MNNoDataAvailable
-          icon={<TransactionNoDataIcon />}
-          text="No updates are currently available."
+          icon={<HealthGoalNoDataIcon />}
+          text="No dependents added."
+          description="Once you add a dependent, their personal information and selected KPP will be displayed here."
         />
       )}
-
-      <IonLabel className="data-last-update">
-        Last updated: Oct 01 2024 12:45 PM
-      </IonLabel>
     </div>
   );
 };

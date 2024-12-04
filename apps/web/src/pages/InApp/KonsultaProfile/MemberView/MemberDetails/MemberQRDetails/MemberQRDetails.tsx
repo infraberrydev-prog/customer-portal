@@ -1,15 +1,26 @@
 import QRCode from "react-qr-code";
 import { KeyValuePair } from "../../../KeyValuePair/KeyValuePair";
 import "./MemberQRDetails.scss";
+import { useAuthStore } from "../../../../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
+import dayjs from "dayjs";
+import { GENDER_MAP } from "../../../../../../types/Global/constants";
 
 const MemberQRDetails = () => {
-  const konsultaID = "12312"; // todo BE integration
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile],
+    shallow
+  );
   return (
     <div className="member-qr-details">
       {/* TODO: update this placeholder once QR implem okay */}
       <div className="qr-code-cntr">
         <QRCode
-          value={konsultaID}
+          value={
+            (userKppProfile
+              ? userKppProfile?.beneficiary_id.toString()
+              : "") as string
+          }
           className="summary-qr-code"
           size={256}
           style={{ height: "auto", maxWidth: "100%", width: "100%" }}
@@ -21,29 +32,47 @@ const MemberQRDetails = () => {
           <KeyValuePair
             className="qr-details-item"
             keyText="Konsulta ID Number"
-            value="183948759"
+            value={
+              (userKppProfile
+                ? userKppProfile?.beneficiary_id.toString()
+                : "") as string
+            }
           />
           <KeyValuePair
-            className="qr-details-item"
+            className="qr-details-item provider"
             keyText="Konsulta Package Provider"
-            value="Hi-Precision Diagnostics - Bulacan"
+            value={
+              (userKppProfile
+                ? userKppProfile?.member_first_choice_provider_name
+                : "") as string
+            }
           />
         </div>
         <div className="mn-flex">
           <KeyValuePair
             className="qr-details-item"
             keyText="PhilHealth Number"
-            value="09-918274891-5"
+            value={
+              (userKppProfile ? userKppProfile?.philhealth_id : "") as string
+            }
           />
           <KeyValuePair
             className="qr-details-item half"
             keyText="Date of Birth"
-            value="10/09/1991"
+            value={
+              (authUser
+                ? dayjs(authUser?.userDetails.birthDate).format("MM-DD-YYYY")
+                : "") as string
+            }
           />
           <KeyValuePair
             className="qr-details-item half"
             keyText="Gender"
-            value="Male"
+            value={
+              (authUser
+                ? GENDER_MAP[authUser?.userDetails.gender]
+                : "") as string
+            }
           />
         </div>
       </div>
