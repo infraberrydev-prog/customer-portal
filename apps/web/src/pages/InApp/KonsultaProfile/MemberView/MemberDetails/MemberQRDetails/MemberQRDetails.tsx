@@ -21,12 +21,12 @@ const MemberQRDetails = () => {
           <KeyValuePair
             className="qr-details-item"
             keyText="Konsulta ID Number"
-            value="183948759"
+            value="--"
           />
           <KeyValuePair
             className="qr-details-item"
             keyText="Konsulta Package Provider"
-            value="Hi-Precision Diagnostics - Bulacan"
+            value="--"
           />
         </div>
         <div className="mn-flex">

@@ -45,7 +45,7 @@ const ConsentDialog = () => {
                 previous_provider: kppFormValues.previousPackage ?? "",
               }),
               first_choice_provider: kppFormValues.firstPackage.value,
-              second_choice_provider: kppFormValues.secondPackage.value,
+              second_choice_provider: kppFormValues.secondPackage?.value,
               ...(kppFormValues.dependents &&
                 !isEmpty(kppFormValues.dependents) && {
                   dependent: kppFormValues.dependents.map((item) => {
