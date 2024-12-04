@@ -25,8 +25,7 @@ export type KppMemberType = "MEMBER" | "DEPENDENT";
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
 export interface AuthUser {
-  userDetails: UserDetails;
-  token: AuthToken;
+  userDetails: ViewUserProfile;
 }
 
 export interface AuthToken {
@@ -55,7 +54,6 @@ export interface ValidateUserPassword
     | "is_kpp_member"
     | "role"
     | "first_time_login"
-    | "subscriptionStatus"
   > {
   success: boolean;
 }
@@ -95,4 +93,40 @@ export interface KppDependentInformation {
   previous_provider: string;
   first_choice_provider: string;
   second_choice_provider: string;
+}
+
+export interface ViewUserProfile extends Omit<UserDetails, "first_time_login"> {
+  userId: number;
+}
+
+export interface ViewKppInformation
+  extends Omit<
+    UserDetails,
+    | "previous_provider"
+    | "first_choice_provider"
+    | "second_choice_provider"
+    | "dependent"
+  > {
+  beneficiary_i: number;
+  member_previous_provider?: string;
+  member_previous_provider_name?: string;
+  member_first_choice_provider: string;
+  member_first_choice_provider_name: string;
+  member_second_choice_provider: string;
+  member_second_choice_provider_name: string;
+  dependent?: ViewKppDependentInformation[];
+}
+
+export interface ViewKppDependentInformation
+  extends Omit<
+    KppDependentInformation,
+    "previous_provider" | "first_choice_provider" | "second_choice_provider"
+  > {
+  dependent_id: number;
+  dependent_previous_provider?: string;
+  dependent_previous_provider_name?: string;
+  dependent_first_choice_provider: string;
+  dependent_first_choice_provider_name: string;
+  dependent_second_choice_provider: string;
+  dependent_second_choice_provider_name: string;
 }
