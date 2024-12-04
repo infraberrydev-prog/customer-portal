@@ -339,9 +339,8 @@ const KPPForm = () => {
               //   setRenderPage(RENDER_PAGE.signUp);
               // }
             }}
-            disabled={!isEmpty(authUser)}
           >
-            Previous
+            {authUser ? "Back to Konsulta Profile" : "Profile"}
           </MNButton>
           <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
             Next

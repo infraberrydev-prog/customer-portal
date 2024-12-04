@@ -3,6 +3,16 @@ import { iServicePayload } from "../types/Global/global";
 
 type MNRequestBody<T = Record<string, unknown>> = T;
 
+interface ZustandLocal<
+  TState extends Record<string, unknown> = Record<string, unknown>
+> {
+  state: TState;
+  version: number;
+}
+
+interface GenericToken {
+  [x: string]: { token: { token: string } };
+}
 // const HTTP_STATUS = {
 //   ok: 200,
 //   created: 201,
@@ -23,7 +33,10 @@ export const getRequestHeaders = async (
   };
 
   if (authenticated) {
-    const token = localStorage.getItem(tokenKey); // Assuming you're storing the token in localStorage, pass the key used
+    const localData = JSON.parse(
+      localStorage.getItem(tokenKey) as string
+    ) as ZustandLocal; // Assuming you're storing the token in localStorage/zustand, pass the key used
+    const token = (localData.state[tokenKey] as GenericToken)?.token?.token;
     if (token) {
       headers = {
         ...headers,

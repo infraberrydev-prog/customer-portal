@@ -11,9 +11,10 @@ import { useFormsStore } from "../../../../stores/global/forms";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { InfoBlueCircleIcon } from "assets/index";
 import { AxiosError } from "axios";
-import { signUpUser } from "../../../../services/auth";
-import { SignUpMediflex } from "../../../../types/User/users";
+import { signUpKppUser, signUpUser } from "../../../../services/auth";
+import { KPPInformation, SignUpMediflex } from "../../../../types/User/users";
 import dayjs from "dayjs";
+import { useAuthStore } from "../../../../stores/global/auth";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -26,67 +27,77 @@ const ConsentDialog = () => {
     ],
     shallow
   );
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const breakpoint = useBreakpoint();
 
   const handleSignUp = async () => {
-    // TODO: API HERE
     setFormLoading(true);
-    // params for API
     console.log("signUpFormValues ---- ", signUpFormValues);
 
     try {
-      if (signUpFormValues) {
-        const kppData = kppFormValues
-          ? {
-              philhealth_id: kppFormValues.philHealthId,
-              membership_type: kppFormValues.memberType,
-              registration_type: kppFormValues.registrationType,
-              ...(kppFormValues.previousPackage && {
-                previous_provider: kppFormValues.previousPackage ?? "",
-              }),
-              first_choice_provider: kppFormValues.firstPackage.value,
-              second_choice_provider: kppFormValues.secondPackage?.value,
-              ...(kppFormValues.dependents &&
-                !isEmpty(kppFormValues.dependents) && {
-                  dependent: kppFormValues.dependents.map((item) => {
-                    return {
-                      first_name: item.firstName,
-                      middle_name: item.middleName,
-                      lastname: item.lastName,
-                      suffix: item.extensionName,
-                      first_choice_provider: item.firstPackage?.value,
-                      second_choice_provider: item.secondPackage?.value,
-                    };
-                  }),
+      const kppData = kppFormValues
+        ? ({
+            philhealth_id: kppFormValues.philHealthId,
+            membership_type: kppFormValues.memberType,
+            registration_type: kppFormValues.registrationType,
+            ...(kppFormValues.previousPackage && {
+              previous_provider: kppFormValues.previousPackage ?? "",
+            }),
+            first_choice_provider: kppFormValues.firstPackage.value,
+            second_choice_provider: kppFormValues.secondPackage.value,
+            ...(kppFormValues.dependents &&
+              !isEmpty(kppFormValues.dependents) && {
+                dependent: kppFormValues.dependents.map((item) => {
+                  return {
+                    first_name: item.firstName,
+                    middle_name: item.middleName,
+                    lastname: item.lastName,
+                    suffix: item.extensionName,
+                    first_choice_provider: item.firstPackage?.value,
+                    second_choice_provider: item.secondPackage?.value,
+                  };
                 }),
-            }
+              }),
+          } as KPPInformation)
+        : null;
+
+      const userSignUp =
+        signUpFormValues && !isEmpty(signUpFormValues)
+          ? ({
+              roleId: 2, // todo: integrate correct RBAC here
+              email: signUpFormValues?.emailAddress,
+              firstName: signUpFormValues?.firstName,
+              middleName: signUpFormValues?.middleName,
+              lastName: signUpFormValues?.lastName,
+              suffix: signUpFormValues?.extensionName,
+              phoneNumber: signUpFormValues?.contactNumber,
+              gender: signUpFormValues?.gender,
+              birthDate: dayjs(signUpFormValues?.dateOfBirth).toString(),
+              address: signUpFormValues?.streetAddress,
+              city: signUpFormValues?.municipalityCity.value,
+              postalCode: signUpFormValues?.zipCode,
+              isKppMember: signUpFormValues?.kppSignUp,
+              ...(signUpFormValues?.kppSignUp &&
+                kppFormValues && { data: kppData }),
+            } as SignUpMediflex)
           : null;
-        const userSignUp = {
-          roleId: 2, // todo: integrate correct RBAC here
-          email: signUpFormValues.emailAddress,
-          firstName: signUpFormValues.firstName,
-          middleName: signUpFormValues.middleName,
-          lastName: signUpFormValues.lastName,
-          suffix: signUpFormValues.extensionName,
-          phoneNumber: signUpFormValues.contactNumber,
-          gender: signUpFormValues.gender,
-          birthDate: dayjs(signUpFormValues.dateOfBirth).toString(),
-          address: signUpFormValues.streetAddress,
-          city: signUpFormValues.municipalityCity.value,
-          postalCode: signUpFormValues.zipCode,
-          isKppMember: signUpFormValues.kppSignUp,
-          ...(signUpFormValues.kppSignUp && kppFormValues && { data: kppData }),
-        } as SignUpMediflex;
-        console.log("userSignUp --- ", userSignUp);
+
+      console.log("userSignUp --- ", userSignUp);
+      if (userSignUp && !authUser) {
         await signUpUser(userSignUp);
-        showToast("success", {
-          message:
-            "Successfully registered. Check your email to access your new MediFlex account.",
+      } else if (authUser && kppData) {
+        await signUpKppUser({
+          email: authUser.userDetails.email,
+          kppInformation: kppData,
         });
-        setSuccessSignUp(true);
-        hideDialog();
-        setFormLoading(false);
       }
+      showToast("success", {
+        message:
+          "Successfully registered. Check your email to access your new MediFlex account.",
+      });
+      setSuccessSignUp(true);
+      hideDialog();
+      setFormLoading(false);
     } catch (error) {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);

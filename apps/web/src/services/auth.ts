@@ -1,6 +1,7 @@
 import { doPost, getRequestHeaders } from "../api/api";
 import {
   AuthToken,
+  KPPInformation,
   SignUpMediflex,
   UserDetails,
   ValidateUserPassword,
@@ -130,6 +131,24 @@ export const signUpUser = async (userSignUp: SignUpMediflex) => {
   };
   const url = `${USER_API_URL}/users/signup`;
   const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as ValidateUserPassword;
+};
+
+export const signUpKppUser = async ({
+  email,
+  kppInformation,
+}: {
+  email: string;
+  kppInformation: KPPInformation;
+}) => {
+  const data = {
+    email,
+    data: kppInformation,
+  };
+  const url = `${USER_API_URL}/users/signup/kpp`;
+  const headers = await getRequestHeaders(true, "authUser");
   const response = await doPost({ url, headers, data });
 
   return response.data as ValidateUserPassword;

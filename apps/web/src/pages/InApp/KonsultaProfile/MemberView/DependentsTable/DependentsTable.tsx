@@ -52,6 +52,8 @@ const DependentsTable = () => {
       <MNMobileDataTable columns={DependentsMobileColumns} data={dataTable} />
     );
   };
+  const emptyData = true; // todo: api integration and placeholder
+
   return (
     <div
       className={`member-dependents-table mn-card secondary mn-bd-color ${breakpoint}`}

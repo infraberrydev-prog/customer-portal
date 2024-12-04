@@ -78,11 +78,10 @@ export interface SignUpMediflex {
 }
 
 export interface KPPInformation {
-  user_id: number;
   philhealth_id: string;
   membership_type: KppMemberType;
   registration_type: KppRegistrationType;
-  previous_provider: string;
+  previous_provider?: string;
   first_choice_provider: string;
   second_choice_provider: string;
   dependent?: KppDependentInformation[];

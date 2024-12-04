@@ -70,7 +70,7 @@ const EncountersTable = () => {
 
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (
-      <MNDataTable columns={MemberEncountersColumns} data={dataTable} />
+      <MNDataTable columns={MemberEncountersColumns} data={[]} />
     ) : (
       <MNMobileDataTable
         columns={MemberEncountersMobileColumns}
