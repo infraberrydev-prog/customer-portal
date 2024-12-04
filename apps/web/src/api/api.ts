@@ -1,7 +1,15 @@
 import axios, { AxiosRequestHeaders } from "axios";
 import { iServicePayload } from "../types/Global/global";
+import { AuthToken } from "../types/User/users";
 
 type MNRequestBody<T = Record<string, unknown>> = T;
+
+interface ZustandLocal<
+  TState extends Record<string, unknown> = Record<string, unknown>
+> {
+  state: TState;
+  version: number;
+}
 
 // const HTTP_STATUS = {
 //   ok: 200,
@@ -16,14 +24,18 @@ type MNRequestBody<T = Record<string, unknown>> = T;
 
 export const getRequestHeaders = async (
   authenticated = false,
-  tokenKey = "token"
+  storageKey = "authUser",
+  tokenKey = "authToken"
 ) => {
   let headers: Partial<AxiosRequestHeaders> = {
     "Content-Type": "application/json",
   };
 
   if (authenticated) {
-    const token = localStorage.getItem(tokenKey); // Assuming you're storing the token in localStorage, pass the key used
+    const localData = JSON.parse(
+      localStorage.getItem(storageKey) as string
+    ) as ZustandLocal; // Assuming you're storing the token in localStorage/zustand, pass the key used
+    const token = (localData.state[tokenKey] as AuthToken)?.token;
     if (token) {
       headers = {
         ...headers,

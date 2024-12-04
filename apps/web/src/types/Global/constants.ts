@@ -11,8 +11,8 @@ export type GenderType = "M" | "F";
 export const GENDER_MAP: {
   [id: string]: string;
 } = {
-  male: "Male",
-  female: "Female",
+  M: "Male",
+  F: "Female",
 };
 
 export const GENDER_CONFIG: {

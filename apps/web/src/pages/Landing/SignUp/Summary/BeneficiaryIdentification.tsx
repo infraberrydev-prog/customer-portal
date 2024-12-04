@@ -54,7 +54,7 @@ const BeneficiaryIdentification = () => {
               value={
                 (kppFormValues?.previousPackage &&
                 typeof kppFormValues?.previousPackage === "object"
-                  ? kppFormValues?.previousPackage.value
+                  ? kppFormValues?.previousPackage.label
                   : "") as string
               }
             />
@@ -66,7 +66,7 @@ const BeneficiaryIdentification = () => {
             value={
               (kppFormValues?.firstPackage &&
               typeof kppFormValues?.firstPackage === "object"
-                ? kppFormValues?.firstPackage.value
+                ? kppFormValues?.firstPackage.label
                 : "") as string
             }
           />
@@ -75,7 +75,7 @@ const BeneficiaryIdentification = () => {
             value={
               (kppFormValues?.secondPackage &&
               typeof kppFormValues?.secondPackage === "object"
-                ? kppFormValues?.secondPackage.value
+                ? kppFormValues?.secondPackage.label
                 : "") as string
             }
           />
@@ -115,7 +115,7 @@ const BeneficiaryIdentification = () => {
                   value={
                     (dependent?.firstPackage &&
                     typeof dependent?.firstPackage === "object"
-                      ? dependent?.firstPackage.value
+                      ? dependent?.firstPackage.label
                       : "") as string
                   }
                 />
@@ -124,7 +124,7 @@ const BeneficiaryIdentification = () => {
                   value={
                     (dependent?.secondPackage &&
                     typeof dependent?.secondPackage === "object"
-                      ? dependent?.secondPackage.value
+                      ? dependent?.secondPackage.label
                       : "") as string
                   }
                 />

@@ -59,7 +59,7 @@ const Summary = () => {
     reValidateMode: "onChange",
   });
 
-  const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow); // this is for from member registration (need authenticated)
 
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();

@@ -1,9 +1,12 @@
 import { doPost, getRequestHeaders } from "../api/api";
 import {
   AuthToken,
+  KPPInformation,
   SignUpMediflex,
   UserDetails,
   ValidateUserPassword,
+  ViewKppInformation,
+  ViewUserProfile,
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -133,4 +136,37 @@ export const signUpUser = async (userSignUp: SignUpMediflex) => {
   const response = await doPost({ url, headers, data });
 
   return response.data as ValidateUserPassword;
+};
+
+export const signUpKppUser = async ({
+  email,
+  kppInformation,
+}: {
+  email: string;
+  kppInformation: KPPInformation;
+}) => {
+  const data = {
+    email,
+    data: kppInformation,
+  };
+  const url = `${USER_API_URL}/users/signup/kpp`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
+
+  return response.data as ValidateUserPassword;
+};
+
+export const getUserProfile = async ({ email }: { email: string }) => {
+  const data = {
+    productCode: APP_PRODUCT_CODE,
+    email,
+  };
+  const url = `${USER_API_URL}/users/get-profile`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
+
+  return {
+    user: response.data.user as ViewUserProfile,
+    konsulta: response.data.konsulta as ViewKppInformation,
+  };
 };

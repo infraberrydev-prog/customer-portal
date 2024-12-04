@@ -1,9 +1,11 @@
 import { IonLabel } from "@ionic/react";
+import dayjs from "dayjs";
 import "./Summary.scss";
 import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
+import { GENDER_MAP } from "../../../../types/Global/constants";
 
 const PersonalInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -11,15 +13,6 @@ const PersonalInformation = () => {
     shallow
   );
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
-  // static info from authenticated user kpp registration
-  const personalInfo = {
-    firstName: "Juan",
-    middleName: "Santos",
-    lastName: "Dela Cruz",
-    extensionName: "",
-    gender: "Male",
-    dateOfBirth: "10/09/1991",
-  };
   return (
     <>
       <div className="fields-container">
@@ -29,7 +22,7 @@ const PersonalInformation = () => {
             text="First Name"
             value={
               authUser
-                ? personalInfo.firstName
+                ? authUser.userDetails.firstName
                 : signUpFormValues?.firstName ?? ""
             }
           />
@@ -37,7 +30,7 @@ const PersonalInformation = () => {
             text="Middle Name"
             value={
               authUser
-                ? personalInfo.middleName
+                ? authUser.userDetails.middleName
                 : signUpFormValues?.middleName ?? ""
             }
           />
@@ -45,7 +38,7 @@ const PersonalInformation = () => {
             text="Last Name"
             value={
               authUser
-                ? personalInfo.lastName
+                ? authUser.userDetails.lastName
                 : signUpFormValues?.lastName ?? ""
             }
           />
@@ -53,7 +46,7 @@ const PersonalInformation = () => {
             text="Suffix"
             value={
               authUser
-                ? personalInfo.extensionName
+                ? authUser.userDetails.suffix
                 : signUpFormValues?.extensionName ?? ""
             }
           />
@@ -61,16 +54,24 @@ const PersonalInformation = () => {
         {authUser && (
           <div className="field-row">
             <TextValuePair
-              text="Suffix"
+              text="Gender"
               value={
-                personalInfo.gender ?? ""
+                GENDER_MAP[
+                  authUser
+                    ? authUser.userDetails.gender
+                    : signUpFormValues?.gender ?? ""
+                ]
               }
             />
             <TextValuePair
-              text="Suffix"
-              value={
-                personalInfo.dateOfBirth ?? ""
-              }
+              text="Birth Date"
+              value={dayjs(
+                authUser
+                  ? authUser.userDetails.birthDate
+                  : signUpFormValues?.dateOfBirth ?? ""
+              )
+                .format("MM-DD-YYYY")
+                .toString()}
             />
           </div>
         )}
