@@ -19,6 +19,7 @@ export interface UserDetails {
   is_kpp_member: boolean;
   role: UserRole[];
   first_time_login: boolean;
+  dateRegistered: string;
 }
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";
@@ -101,13 +102,13 @@ export interface ViewUserProfile extends Omit<UserDetails, "first_time_login"> {
 
 export interface ViewKppInformation
   extends Omit<
-    UserDetails,
+    KPPInformation,
     | "previous_provider"
     | "first_choice_provider"
     | "second_choice_provider"
     | "dependent"
   > {
-  beneficiary_i: number;
+  beneficiary_id: number;
   member_previous_provider?: string;
   member_previous_provider_name?: string;
   member_first_choice_provider: string;

@@ -3,14 +3,17 @@ import "./MemberDetails.scss";
 import MemberKppIdCard from "../MemberKppIdCard/MemberKppIdCard";
 import MemberQRDetails from "./MemberQRDetails/MemberQRDetails";
 import { useBreakpoint } from "../../../../../utils/global";
+import { useAuthStore } from "../../../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
 
   return (
     <div className={`kpp-member-details-cntr ${breakpoint}`}>
       <div className="kpp-details-contents">
-        <IonLabel className="kpp-member-details-name">Hi, Juan!</IonLabel>
+        <IonLabel className="kpp-member-details-name">{`Hi, ${authUser?.userDetails.firstName}!`}</IonLabel>
         <IonLabel className="kpp-member-details-text">
           How can we help you today?
         </IonLabel>

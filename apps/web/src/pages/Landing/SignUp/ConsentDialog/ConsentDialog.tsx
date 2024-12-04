@@ -15,6 +15,7 @@ import { signUpKppUser, signUpUser } from "../../../../services/auth";
 import { KPPInformation, SignUpMediflex } from "../../../../types/User/users";
 import dayjs from "dayjs";
 import { useAuthStore } from "../../../../stores/global/auth";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -28,6 +29,7 @@ const ConsentDialog = () => {
     shallow
   );
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+  const { handleRefetchUserData } = useInitAuthUser();
   const breakpoint = useBreakpoint();
 
   const handleSignUp = async () => {
@@ -90,6 +92,7 @@ const ConsentDialog = () => {
           email: authUser.userDetails.email,
           kppInformation: kppData,
         });
+        handleRefetchUserData();
       }
       showToast("success", {
         message:
