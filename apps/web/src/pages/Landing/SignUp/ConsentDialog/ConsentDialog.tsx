@@ -78,8 +78,8 @@ const ConsentDialog = () => {
               address: signUpFormValues?.streetAddress,
               city: signUpFormValues?.municipalityCity.value,
               postalCode: signUpFormValues?.zipCode,
-              isKppMember: signUpFormValues?.kppSignUp,
-              ...(signUpFormValues?.kppSignUp &&
+              isKppMember: signUpFormValues?.kppSignUp === "yes" ? true : false,
+              ...(signUpFormValues?.kppSignUp === "yes" &&
                 kppFormValues && { data: kppData }),
             } as SignUpMediflex)
           : null;

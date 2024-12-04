@@ -340,7 +340,7 @@ const KPPForm = () => {
               // }
             }}
           >
-            {authUser ? "Back to Konsulta Profile" : "Profile"}
+            {authUser ? "Back to Konsulta Profile" : "Previous"}
           </MNButton>
           <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
             Next

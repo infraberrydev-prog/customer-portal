@@ -30,8 +30,7 @@ export interface iSignUpForm {
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;
-  signupConcent: string;
-  kppSignUp?: boolean;
+  kppSignUp: string;
   mediflexSignUp: boolean;
   dateOfBirth: number;
 }
@@ -67,7 +66,7 @@ const SignUpForm = () => {
       },
     ],
     label: "",
-    name: "signupConcent",
+    name: "kppSignUp",
     className: "ion-no-padding ion-no-margin signup-radio-group",
     rules: {
       required: "This is required.",
@@ -80,7 +79,7 @@ const SignUpForm = () => {
     try {
       setSignUpFormValues(data);
       setRenderPage(
-        data.signupConcent == "no" ? RENDER_PAGE.summary : RENDER_PAGE.kppForm
+        data.kppSignUp == "no" ? RENDER_PAGE.summary : RENDER_PAGE.kppForm
       );
     } catch (error) {
       console.log("onSubmit -- ", error);
@@ -100,7 +99,7 @@ const SignUpForm = () => {
     formValues.province &&
     formValues.emailAddress &&
     formValues.contactNumber &&
-    formValues.signupConcent;
+    formValues.kppSignUp;
 
   useEffect(() => {
     if (isNull(signUpFormValues)) {
