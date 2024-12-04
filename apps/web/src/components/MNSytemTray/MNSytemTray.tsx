@@ -40,9 +40,9 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const userRole = useMemo(() => {
-    return authUser?.userDetails.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+    return authUser?.userDetails?.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
   }, [pageView]);
-  const userName = `${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`;
+  const userName = `${authUser?.userDetails?.firstName} ${authUser?.userDetails?.lastName}`;
 
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);

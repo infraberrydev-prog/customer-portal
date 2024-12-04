@@ -44,7 +44,7 @@ const QRInformation = () => {
               />
               <TextValuePair
                 text="PhilHealth Number"
-                value={signUpFormValues?.lastName ?? ""}
+                value={kppFormValues?.philHealthId ?? ""}
               />
             </div>
             <div className="field-row">

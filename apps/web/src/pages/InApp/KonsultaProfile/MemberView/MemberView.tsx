@@ -24,7 +24,7 @@ const MemberView = () => {
     <div className={`user-view ${breakpoint}`}>
       <MemberDetails />
       <MemberContactInfo />
-      {authUser?.userDetails.role[0].roleName === "principal" && (
+      {authUser?.userDetails?.role[0].roleName === "principal" && (
         <DependentsTable />
       )}
       <EncountersTable />
