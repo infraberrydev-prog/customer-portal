@@ -170,8 +170,8 @@ const Summary = () => {
           </div>
         </div>
       )}
-      {/* here is the buttons to download and print pdf */}
-      {isSuccess && kppFormValues?.philHealthId && (
+      {/* here is the buttons to download and print pdf hide it for the meantime */}
+      {isSuccess && kppFormValues?.philHealthId && false && (
         <div className="other-action-btn">
           <MNButton fill="outline" color="primary" onClick={() => {}}>
             <DownloadIcon /> Download
