@@ -135,7 +135,10 @@ export const signUpUser = async (userSignUp: SignUpMediflex) => {
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  return response.data as ValidateUserPassword;
+  return {
+    user: response.data.user as ViewUserProfile,
+    konsulta: response.data.konsulta as ViewKppInformation,
+  };
 };
 
 export const signUpKppUser = async ({

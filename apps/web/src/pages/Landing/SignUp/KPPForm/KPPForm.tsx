@@ -48,7 +48,7 @@ export interface iKPPForm {
   registrationType: string;
   previousPackage?: iSearchSelectOptions;
   firstPackage: iSearchSelectOptions;
-  secondPackage: iSearchSelectOptions;
+  secondPackage?: iSearchSelectOptions;
   dependents?: iDependent[];
 }
 

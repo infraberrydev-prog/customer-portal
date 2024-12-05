@@ -8,12 +8,14 @@ import dayjs from "dayjs";
 import { GENDER_MAP } from "../../../../types/Global/constants";
 
 const QRInformation = () => {
-  const [signUpFormValues, kppFormValues] = useSignUpStore(
-    (store) => [store.signUpFormValues, store.kppFormValues],
+  const [signUpFormValues, kppFormValues, successKonsulta] = useSignUpStore(
+    (store) => [
+      store.signUpFormValues,
+      store.kppFormValues,
+      store.successKonsulta,
+    ],
     shallow
   );
-
-  const konsultaID = "1839487591"; //TODO: check this with BE or if API is ready
 
   return (
     <>
@@ -21,7 +23,11 @@ const QRInformation = () => {
         <div className="qr-personal-info">
           <div className="field-qr-container">
             <QRCode
-              value={konsultaID}
+              value={
+                successKonsulta && successKonsulta.beneficiary_id
+                  ? successKonsulta.beneficiary_id.toString()
+                  : "0"
+              }
               className="summary-qr-code"
               size={256}
               style={{ height: "auto", maxWidth: "100%", width: "100%" }}
@@ -49,13 +55,20 @@ const QRInformation = () => {
               />
             </div>
             <div className="field-row">
-              <TextValuePair text="Konsulta ID Number" value={konsultaID} />
+              <TextValuePair
+                text="Konsulta ID Number"
+                value={
+                  successKonsulta && successKonsulta.beneficiary_id
+                    ? successKonsulta.beneficiary_id.toString()
+                    : "0"
+                }
+              />
               <TextValuePair
                 text="Konsulta Package Provider"
                 value={
                   (kppFormValues?.firstPackage &&
                   typeof kppFormValues?.firstPackage === "object"
-                    ? kppFormValues?.firstPackage.value
+                    ? kppFormValues?.firstPackage.label
                     : "") as string
                 }
               />
