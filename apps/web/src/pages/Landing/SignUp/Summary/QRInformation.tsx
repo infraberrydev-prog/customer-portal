@@ -6,22 +6,36 @@ import { TextValuePair } from "./Summary";
 import QRCode from "react-qr-code";
 import dayjs from "dayjs";
 import { GENDER_MAP } from "../../../../types/Global/constants";
+import { useAuthStore } from "../../../../stores/global/auth";
 
 const QRInformation = () => {
-  const [signUpFormValues, kppFormValues] = useSignUpStore(
-    (store) => [store.signUpFormValues, store.kppFormValues],
+  const [signUpFormValues, kppFormValues, successKonsulta] = useSignUpStore(
+    (store) => [
+      store.signUpFormValues,
+      store.kppFormValues,
+      store.successKonsulta,
+    ],
     shallow
   );
 
-  const konsultaID = "1839487591"; //TODO: check this with BE or if API is ready
-
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile],
+    shallow
+  );
+  console.log("@@@@@ userKppProfile ------ ", userKppProfile);
   return (
     <>
       <div className="fields-container box">
         <div className="qr-personal-info">
           <div className="field-qr-container">
             <QRCode
-              value={konsultaID}
+              value={
+                authUser && userKppProfile && userKppProfile.beneficiary_id
+                  ? userKppProfile.beneficiary_id.toString()
+                  : successKonsulta && successKonsulta.beneficiary_id
+                  ? successKonsulta.beneficiary_id.toString()
+                  : "0"
+              }
               className="summary-qr-code"
               size={256}
               style={{ height: "auto", maxWidth: "100%", width: "100%" }}
@@ -29,18 +43,30 @@ const QRInformation = () => {
             />
           </div>
           <div className="field-info">
-            <IonLabel className="field-title">{`${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`}</IonLabel>
+            <IonLabel className="field-title">{`${
+              authUser && authUser.userDetails
+                ? `${authUser.userDetails.lastName}, ${authUser.userDetails.firstName}`
+                : `${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`
+            }`}</IonLabel>
             <div className="field-row">
               <TextValuePair
                 text="Gender"
-                value={GENDER_MAP[signUpFormValues?.gender ?? ""] ?? ""}
+                value={
+                  authUser && authUser.userDetails
+                    ? GENDER_MAP[authUser.userDetails.gender ?? ""]
+                    : GENDER_MAP[signUpFormValues?.gender ?? ""] ?? ""
+                }
               />
               <TextValuePair
                 text="Date of Birth"
                 value={
-                  dayjs(signUpFormValues?.dateOfBirth)
-                    .format("MM-DD-YYYY")
-                    .toString() ?? ""
+                  authUser && authUser.userDetails
+                    ? dayjs(authUser.userDetails.birthDate)
+                        .format("MM-DD-YYYY")
+                        .toString()
+                    : dayjs(signUpFormValues?.dateOfBirth)
+                        .format("MM-DD-YYYY")
+                        .toString() ?? ""
                 }
               />
               <TextValuePair
@@ -49,13 +75,22 @@ const QRInformation = () => {
               />
             </div>
             <div className="field-row">
-              <TextValuePair text="Konsulta ID Number" value={konsultaID} />
+              <TextValuePair
+                text="Konsulta ID Number"
+                value={
+                  authUser && userKppProfile && userKppProfile.beneficiary_id
+                    ? userKppProfile.beneficiary_id.toString()
+                    : successKonsulta && successKonsulta.beneficiary_id
+                    ? successKonsulta.beneficiary_id.toString()
+                    : "0"
+                }
+              />
               <TextValuePair
                 text="Konsulta Package Provider"
                 value={
                   (kppFormValues?.firstPackage &&
                   typeof kppFormValues?.firstPackage === "object"
-                    ? kppFormValues?.firstPackage.value
+                    ? kppFormValues?.firstPackage.label
                     : "") as string
                 }
               />

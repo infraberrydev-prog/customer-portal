@@ -20,11 +20,19 @@ import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading, formLoading } = useFormsStore();
-  const [signUpFormValues, setSuccessSignUp, kppFormValues] = useSignUpStore(
+  const [
+    signUpFormValues,
+    setSuccessSignUp,
+    kppFormValues,
+    setSuccessUser,
+    setSuccessKonsulta,
+  ] = useSignUpStore(
     (store) => [
       store.signUpFormValues,
       store.setSuccessSignUp,
       store.kppFormValues,
+      store.setSuccessUser,
+      store.setSuccessKonsulta,
     ],
     shallow
   );
@@ -46,7 +54,9 @@ const ConsentDialog = () => {
               previous_provider: kppFormValues.previousPackage ?? "",
             }),
             first_choice_provider: kppFormValues.firstPackage.value,
-            second_choice_provider: kppFormValues.secondPackage.value,
+            ...(kppFormValues.secondPackage && {
+              second_choice_provider: kppFormValues.secondPackage.value,
+            }),
             ...(kppFormValues.dependents &&
               !isEmpty(kppFormValues.dependents) && {
                 dependent: kppFormValues.dependents.map((item) => {
@@ -56,7 +66,9 @@ const ConsentDialog = () => {
                     lastname: item.lastName,
                     suffix: item.extensionName,
                     first_choice_provider: item.firstPackage?.value,
-                    second_choice_provider: item.secondPackage?.value,
+                    ...(item.secondPackage && {
+                      second_choice_provider: item.secondPackage?.value,
+                    }),
                   };
                 }),
               }),
@@ -86,7 +98,11 @@ const ConsentDialog = () => {
 
       console.log("userSignUp --- ", userSignUp);
       if (userSignUp && !authUser) {
-        await signUpUser(userSignUp);
+        const response = await signUpUser(userSignUp);
+        if (response && response.user && response.konsulta) {
+          setSuccessUser({ userDetails: response.user });
+          setSuccessKonsulta(response.konsulta);
+        }
       } else if (authUser && kppData) {
         await signUpKppUser({
           email: authUser.userDetails.email,

@@ -48,7 +48,7 @@ export interface iKPPForm {
   registrationType: string;
   previousPackage?: iSearchSelectOptions;
   firstPackage: iSearchSelectOptions;
-  secondPackage: iSearchSelectOptions;
+  secondPackage?: iSearchSelectOptions;
   dependents?: iDependent[];
 }
 
@@ -128,7 +128,6 @@ const KPPForm = () => {
     },
     showRequiredMarker: true,
   };
-  console.log("hospitalProviders ------- ", hospitalProviders);
   const previousPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "Previous Konsulta Package Provider (KPP)",
