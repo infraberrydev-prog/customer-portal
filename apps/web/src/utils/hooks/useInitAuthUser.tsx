@@ -21,14 +21,14 @@ export const useInitAuthUser = () => {
     );
 
   const { data: respUserDetails, refetch } = useQuery({
-    queryKey: ["GET_USER_PROFILE", userEmail, authToken],
+    queryKey: ["GET_USER_PROFILE", userEmail, authToken, authUser],
     queryFn: async () => {
       const emailParams = userEmail
         ? userEmail
         : authUser
         ? authUser?.userDetails.email
         : "";
-      if (!userEmail && !authToken && isEmpty(emailParams)) return null;
+      if (isEmpty(emailParams)) return null;
 
       const resp = await getUserProfile({ email: emailParams });
       return resp;
@@ -46,8 +46,6 @@ export const useInitAuthUser = () => {
       setUserKppProfile(respUserDetails.konsulta);
     }
   }, [respUserDetails]);
-
-  console.log("authToken -- userEmail ---- ", authToken, userEmail);
 
   const handleFetchUser = ({
     email,

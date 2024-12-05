@@ -128,7 +128,6 @@ const KPPForm = () => {
     },
     showRequiredMarker: true,
   };
-  console.log("hospitalProviders ------- ", hospitalProviders);
   const previousPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "Previous Konsulta Package Provider (KPP)",
