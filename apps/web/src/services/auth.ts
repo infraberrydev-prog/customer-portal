@@ -137,7 +137,7 @@ export const signUpUser = async (userSignUp: SignUpMediflex) => {
 
   return {
     user: response.data.user as ViewUserProfile,
-    konsulta: response.data.konsulta as ViewKppInformation,
+    konsulta: response.data.konsultaProfile as ViewKppInformation,
   };
 };
 
