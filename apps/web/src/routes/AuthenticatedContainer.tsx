@@ -8,10 +8,15 @@ import { useMNSideMenuStore } from "../components/MNSideMenu/store";
 import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
 import Landing from "../pages/Landing";
+import { shallow } from "zustand/shallow";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
-  const { authUser, pageView, userAllowedUrls } = useAuthStore();
+  const [authUser, pageView, userAllowedUrls] = useAuthStore(
+    (store) => [store.authUser, store.pageView, store.userAllowedUrls],
+    shallow
+  );
+
   const { sideMenuItems } = useMNSideMenuStore();
   const { goTo } = useNavigateAnimation();
 
@@ -41,7 +46,7 @@ const AuthenticatedContainer = () => {
     );
   }
 
-  return authUser ? (
+  return authUser && !isEmpty(authUser) ? (
     <InApp>
       <Outlet />
     </InApp>
