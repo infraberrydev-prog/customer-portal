@@ -7,6 +7,7 @@ import {
   ValidateUserPassword,
   ViewKppInformation,
   ViewUserProfile,
+  UpdateUserMediflex
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -171,5 +172,18 @@ export const getUserProfile = async ({ email }: { email: string }) => {
   return {
     user: response.data.user as ViewUserProfile,
     konsulta: response.data.konsulta as ViewKppInformation,
+  };
+};
+
+export const updateUserProfile = async (userData: UpdateUserMediflex) => {
+  const data = {
+    ...userData
+  };
+  const url = `${USER_API_URL}/users/update-profile`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
+
+  return {
+    user: response.data.user as ViewUserProfile
   };
 };
