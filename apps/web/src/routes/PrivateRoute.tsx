@@ -3,7 +3,7 @@ import ROUTES_URL from "./constants/routes";
 import AuthenticatedContainer from "./AuthenticatedContainer";
 import Profile from "../pages/InApp/Profile/Profile";
 import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
-import Home from "../pages/InApp/Home/Home";
+// import Home from "../pages/InApp/Home/Home";
 import HealthCredits from "../pages/InApp/HealthCredits/HealthCredits";
 import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
 import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalForm";
@@ -21,15 +21,15 @@ const PrivateRoutes = () => {
     {
       element: <AuthenticatedContainer />,
       children: [
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.home.index,
-              element: <Home />,
-            },
-          ],
-        },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.home.index,
+        //       element: <Home />,
+        //     },
+        //   ],
+        // },
         {
           element: <Outlet />, // accessPermision
           children: [
@@ -141,7 +141,6 @@ const PrivateRoutes = () => {
           ],
         },
       ],
-
     },
     {
       element: <MemberKppSignUp />,

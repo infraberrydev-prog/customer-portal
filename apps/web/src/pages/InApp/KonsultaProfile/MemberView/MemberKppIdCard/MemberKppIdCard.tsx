@@ -19,6 +19,11 @@ const MemberKppIdCard = () => {
     shallow
   );
 
+  const userName =
+    authUser && authUser.userDetails
+      ? `${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`
+      : "-";
+
   return (
     <div className="kpp-member-id">
       <div className="id-card-logos">
@@ -29,15 +34,15 @@ const MemberKppIdCard = () => {
 
       <div className="id-member-details">
         <div className="id-details">
-          <IonLabel className="id-name mn-ellipsis">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
+          <IonLabel className="id-name mn-ellipsis">{userName}</IonLabel>
           <div className="mn-flex gap-8 item-center">
             <IonLabel className="id-number">
-              {userKppProfile && authUser?.userDetails.is_kpp_member
+              {userKppProfile && authUser && authUser?.userDetails.is_kpp_member
                 ? userKppProfile.philhealth_id
                 : "N/A"}
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              {authUser?.userDetails.is_kpp_member && userKppProfile
+              {authUser && authUser?.userDetails.is_kpp_member && userKppProfile
                 ? "Member"
                 : "Non-Member"}
             </IonChip>
