@@ -79,8 +79,10 @@ const ContactInformation = () => {
             text="Contact Number"
             value={
               authUser
-                ? authUser.userDetails.phoneNumber
-                : signUpFormValues?.contactNumber ?? ""
+                ? `+63${authUser.userDetails.phoneNumber}`
+                : signUpFormValues?.contactNumber
+                ? `+63${signUpFormValues?.contactNumber}`
+                : ""
             }
             className="long-input"
           />
