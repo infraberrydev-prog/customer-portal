@@ -7,7 +7,7 @@ import {
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
 import { MNButton } from "../../../../components/MNButton/MNButton";
-import { emailValidation } from "utils/lib/common";
+import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useFormsStore } from "../../../../stores/global/forms";
@@ -15,6 +15,7 @@ import { sendForgotPassword } from "../../../../services/auth";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { getApiErrorMsg } from "../../../../utils/global";
 import { AxiosError } from "axios";
+import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
 
 interface iForgotPwdForm {
   emailAddress: string;
@@ -38,7 +39,9 @@ const ForgotPasswordForm = () => {
     placeholder: "email@domain.ph",
     rules: {
       required: "Email is required.",
+      ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
+      validate: emailValidateChars,
     },
   };
 

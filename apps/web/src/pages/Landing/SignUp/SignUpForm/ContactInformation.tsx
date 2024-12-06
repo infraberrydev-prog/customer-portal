@@ -5,7 +5,10 @@ import {
 } from "../../../../components/forms/MNFormInput/MNFormInput";
 import { MNFormSelectInputProps } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import "./SignUpForm.scss";
-import { emailValidation } from "../../../../utils/lib/common";
+import {
+  emailValidateChars,
+  emailValidation,
+} from "../../../../utils/lib/common";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -18,6 +21,7 @@ import useLocationProvider from "../../../../providers/useLocationProvider";
 import { find, isEmpty } from "lodash";
 import { Province } from "../../../../types/User/location";
 import { iStaticOptions } from "../../../../types/Global/constants";
+import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
 
 const ContactInformation = () => {
   const { watch } = useFormContext<iSignUpForm>();
@@ -128,7 +132,9 @@ const ContactInformation = () => {
     showRequiredMarker: true,
     rules: {
       required: "This is required.",
+      ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
+      validate: emailValidateChars,
     },
   };
 
