@@ -76,7 +76,7 @@ const UserInfo = () => {
       dateRegistered: "",
     },
   });
-  const { handleSubmit, watch, resetField } = useFormMethods;
+  const { handleSubmit, watch, resetField, formState: { isDirty } } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
 
   useLocationProvider();
@@ -406,7 +406,7 @@ const UserInfo = () => {
       <MNButton
         className="user-info-save-btn"
         onClick={handleSubmit(onSubmit)}
-        disabled={formLoading}
+        disabled={formLoading || !isDirty}
         isFormComponent
       >
         Save Changes
