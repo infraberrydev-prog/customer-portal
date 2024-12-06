@@ -60,8 +60,23 @@ const UserInfo = () => {
   const useFormMethods = useForm<iUserInfoForm>({
     mode: "onChange",
     reValidateMode: "onChange",
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      middleName: "",
+      extensionName: "",
+      gender: "",
+      streetAddress: "",
+      province: {},
+      municipality: {},
+      zipCode: "",
+      contactNumber: "",
+      dateOfBirth: "",
+      emailAddress: "",
+      dateRegistered: "",
+    },
   });
-  const { handleSubmit, setValue, watch } = useFormMethods;
+  const { handleSubmit, setValue, watch, resetField } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
 
   useLocationProvider();
@@ -275,8 +290,7 @@ const UserInfo = () => {
       await updateUserProfile(userData);
 
       showToast("success", {
-        message:
-          "Successfully update profile.",
+        message: "Successfully update profile.",
       });
 
       handleRefetchUserData();
@@ -295,31 +309,54 @@ const UserInfo = () => {
     console.info("@@", authUser);
   }, []);
 
+  const handlSetDefaultValues = () => {
+    if (authUser) {
+      resetField("firstName", {
+        defaultValue: authUser?.userDetails.firstName,
+      });
+      resetField("lastName", { defaultValue: authUser?.userDetails.lastName });
+      resetField("middleName", {
+        defaultValue: authUser?.userDetails.middleName,
+      });
+      resetField("extensionName", {
+        defaultValue: authUser?.userDetails.suffix,
+      });
+      resetField("gender", { defaultValue: authUser?.userDetails.gender });
+      resetField("streetAddress", {
+        defaultValue: authUser?.userDetails.address,
+      });
+      resetField("province", {
+        defaultValue: {
+          key: authUser?.userDetails.provinceCode,
+          label: authUser?.userDetails.provinceName || "",
+          value: authUser?.userDetails.provinceCode,
+        },
+      });
+      resetField("municipality", {
+        defaultValue: {
+          key: authUser?.userDetails.cityMunicipalCode,
+          label: authUser?.userDetails.cityMunicipalName || "",
+          value: authUser?.userDetails.cityMunicipalCode,
+        },
+      });
+      resetField("zipCode", { defaultValue: authUser?.userDetails.postalCode });
+      resetField("contactNumber", {
+        defaultValue: authUser?.userDetails.phoneNumber,
+      });
+      resetField("dateOfBirth", {
+        defaultValue: authUser?.userDetails.birthDate,
+      });
+      resetField("emailAddress", { defaultValue: authUser?.userDetails.email });
+      resetField("dateRegistered", {
+        defaultValue: dayjs(authUser?.userDetails.dateRegistered).format(
+          "MMM DD, YYYY"
+        ),
+      });
+    }
+  };
+
   useEffect(() => {
-    setValue("firstName", authUser?.userDetails.firstName || "");
-    setValue("lastName", authUser?.userDetails.lastName || "");
-    setValue("middleName", authUser?.userDetails.middleName || "");
-    setValue("extensionName", authUser?.userDetails.suffix || "");
-    setValue("gender", authUser?.userDetails.gender || "");
-    setValue("streetAddress", authUser?.userDetails.address || "");
-    setValue("province", {
-      key: authUser?.userDetails.provinceCode,
-      label: authUser?.userDetails.provinceName || "",
-      value: authUser?.userDetails.provinceCode,
-    });
-    setValue("municipality", {
-      key: authUser?.userDetails.cityMunicipalCode,
-      label: authUser?.userDetails.cityMunicipalName || "",
-      value: authUser?.userDetails.cityMunicipalCode,
-    });
-    setValue("zipCode", authUser?.userDetails.postalCode || "");
-    setValue("contactNumber", authUser?.userDetails.phoneNumber || "");
-    setValue("dateOfBirth", authUser?.userDetails.birthDate || "");
-    setValue("emailAddress", authUser?.userDetails.email || "");
-    setValue(
-      "dateRegistered",
-      dayjs(authUser?.userDetails.dateRegistered).format("MMM DD, YYYY") || ""
-    );
+    handlSetDefaultValues();
   }, [authUser]);
 
   useEffect(() => {
