@@ -13,6 +13,13 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "../../../../components/forms/MNFormDateInput/MNFormDateInput";
+import {
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
+} from "../../../../utils/lib/validations";
 
 const PersonalInformation = () => {
   const firstNameField: MNFormInputProps = {
@@ -22,6 +29,8 @@ const PersonalInformation = () => {
     placeholder: "Enter First Name",
     rules: {
       required: "This is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN,
     },
     showRequiredMarker: true,
   };
@@ -32,6 +41,8 @@ const PersonalInformation = () => {
     placeholder: "Enter Last Name",
     rules: {
       required: "This is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN,
     },
 
     showRequiredMarker: true,
@@ -42,6 +53,10 @@ const PersonalInformation = () => {
     name: "middleName",
     type: "text",
     placeholder: "Enter Middle Name",
+    rules: {
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN,
+    },
   };
 
   const extensionNameField: MNFormInputProps = {
@@ -49,6 +64,17 @@ const PersonalInformation = () => {
     name: "extensionName",
     type: "text",
     placeholder: "Jr., Sr., I, II, III, etc. ",
+    rules: {
+      maxLength: {
+        value: 3,
+        message: getMaxLengthValidationMsg(3),
+      },
+      minLength: {
+        value: 1,
+        message: getMinLengthValidationMsg(1),
+      },
+      ...SUFFIX_EXTN_PATTERN,
+    },
   };
 
   const genderField: MNFormSelectInputProps = {
