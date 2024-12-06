@@ -15,7 +15,10 @@ import { getApiErrorMsg, useBreakpoint } from "../../utils/global";
 import ConfirmDialog from "pages/Landing/ResetPassword/ConfirmDialog/ConfirmDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useFormsStore } from "../../stores/global/forms";
-import { updateUserPassword } from "../../services/auth";
+import {
+  updateUserPassword,
+  updateUserCurrentPassword,
+} from "../../services/auth";
 import { showToast } from "../MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 
@@ -152,14 +155,27 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     }
   }, [newPassword]);
 
-  const { setFormLoading } = useFormsStore();
+  const { setFormLoading, formLoading } = useFormsStore();
 
   const onSubmit: SubmitHandler<iResetPwdForm> = async (data) => {
     console.log("mn-reset-pwd -- ", data);
     setFormLoading(true);
 
     try {
-      if (changeToken) {
+      if (type == "change") {
+        const response = await updateUserCurrentPassword({
+          email: emailAddress,
+          newPassword: data.newPassword,
+          currentPassword: data.currentPassword,
+        });
+        console.log("response ---- ", response);
+        if (response && response.success) {
+          showDialog({
+            dialogComponent: <ConfirmDialog />,
+            hideCloseBtn: true,
+          });
+        }
+      } else if (changeToken) {
         const response = await updateUserPassword({
           changeToken,
           password: data.newPassword,
@@ -267,7 +283,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
           </div>
           <MNButton
             className="mn-reset-password-submit change-password"
-            disabled={hasEmptyFields}
+            disabled={hasEmptyFields || formLoading}
             onClick={handleSubmit(onSubmit)}
           >
             Update Password
