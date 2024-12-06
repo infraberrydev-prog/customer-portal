@@ -144,7 +144,7 @@ const SignUpForm = () => {
           Next
         </MNButton>
         <div className="mn-policies-container text-center dark">
-          Don't have an account?{" "}
+          Already a MediFlex member?{" "}
           <span
             className="highlight-text"
             onClick={() => {
