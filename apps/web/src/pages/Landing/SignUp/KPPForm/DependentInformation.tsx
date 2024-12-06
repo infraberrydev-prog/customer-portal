@@ -104,7 +104,7 @@ const DependentInformation = () => {
             };
           }),
           rules: {
-            required: "Please provider Name",
+            required: "This is required.",
           },
           showRequiredMarker: true,
           onSearch: async (query: string) => {
