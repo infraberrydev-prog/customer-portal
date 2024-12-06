@@ -56,7 +56,7 @@ interface iUserInfoForm {
 
 const UserInfo = () => {
   const breakpoint = useBreakpoint();
-  const { setFormLoading, formLoading } = useFormsStore();
+  const { setFormLoading } = useFormsStore();
   const useFormMethods = useForm<iUserInfoForm>({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -76,7 +76,12 @@ const UserInfo = () => {
       dateRegistered: "",
     },
   });
-  const { handleSubmit, watch, resetField, formState: { isDirty } } = useFormMethods;
+  const {
+    handleSubmit,
+    watch,
+    resetField,
+    formState: { isDirty },
+  } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
 
   useLocationProvider();
@@ -296,8 +301,7 @@ const UserInfo = () => {
 
       handleRefetchUserData();
 
-
-    setFormLoading(false);
+      setFormLoading(false);
     } catch (error) {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
@@ -406,8 +410,7 @@ const UserInfo = () => {
       <MNButton
         className="user-info-save-btn"
         onClick={handleSubmit(onSubmit)}
-        disabled={formLoading || !isDirty}
-        isFormComponent
+        disabled={!isDirty}
       >
         Save Changes
       </MNButton>
