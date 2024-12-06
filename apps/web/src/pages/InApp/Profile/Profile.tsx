@@ -7,14 +7,18 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../utils/global";
 import UserInfo from "./UserInfo/UserInfo";
 import ResetPasswordForm from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
+import { useAuthStore } from "stores/global/auth";
+import { shallow } from "zustand/shallow";
 
 const BREADCRUMBS_ITEMS = [{ url: ROUTES_URL.profile.index, text: "Profile" }];
 const Profile = () => {
   const { setBreadcrumbsItems } = useHeaderStore();
   const breakpoint = useBreakpoint();
 
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+
   const isUserKppMember = true; // todo: update this add this to userAuthStore and API integration
-  const emailAddress = ""; // todo: integration getProfileDetails API when ready
+  // const emailAddress = ""; // todo: integration getProfileDetails API when ready
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
@@ -48,7 +52,10 @@ const Profile = () => {
           )}
         </div>
         <UserInfo />
-        <ResetPasswordForm type="change" emailAddress={emailAddress} />
+        <ResetPasswordForm
+          type={"change"}
+          emailAddress={authUser?.userDetails.email || ""}
+        />
       </div>
     </MNPageNavAnimation>
   );
