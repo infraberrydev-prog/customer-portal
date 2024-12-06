@@ -39,11 +39,16 @@ const ContactInformation = () => {
     showRequiredMarker: true,
   };
 
+  console.log(provinces);
   const provinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "Province",
       name: "province",
       placeholder: "Please select a Province",
+      showRequiredMarker: true,
+      rules: {
+        required: "Please select a Province",
+      },
       selectOptions: (provinces || []).map((value) => {
         return {
           value: value.provinceCode,
