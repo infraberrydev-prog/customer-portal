@@ -10,7 +10,7 @@ import {
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNButton } from "components/MNButton/MNButton";
-import { emailValidation } from "utils/lib/common";
+import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { useLoginStore } from "../useLoginStore";
 import { RENDER_PAGE } from "../config";
 import { isEmpty } from "lodash";
@@ -21,6 +21,7 @@ import { getApiErrorMsg } from "../../../../utils/global";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
+import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
 
 interface iLogInForm {
   emailAddress: string;
@@ -46,7 +47,9 @@ const LoginForm = () => {
     placeholder: "email@domain.com",
     rules: {
       required: "This is required.",
+      ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
+      validate: emailValidateChars,
     },
   };
 

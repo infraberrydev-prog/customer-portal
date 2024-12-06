@@ -41,11 +41,13 @@ export const TextValuePair: FC<{
 }> = ({ text, value, className }) => {
   return (
     <div className={`mn-flex column`}>
-      <IonLabel className={`pair mn-text-nowrap text ${className}`}>
+      <IonLabel className={`mn-ellipsis pair text ${className}`}>
         {text}
       </IonLabel>
       <IonLabel
-        className={`pair value ${isEmpty(value) && "empty"} ${className}`}
+        className={`mn-ellipsis pair value ${
+          isEmpty(value) && "empty"
+        } ${className}`}
       >
         {!isEmpty(value) ? value : "N/A"}
       </IonLabel>

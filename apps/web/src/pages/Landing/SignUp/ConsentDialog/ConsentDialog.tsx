@@ -51,7 +51,7 @@ const ConsentDialog = () => {
             membership_type: kppFormValues.memberType,
             registration_type: kppFormValues.registrationType,
             ...(kppFormValues.previousPackage && {
-              previous_provider: kppFormValues.previousPackage ?? "",
+              previous_provider: kppFormValues.previousPackage.value ?? "",
             }),
             first_choice_provider: kppFormValues.firstPackage.value,
             ...(kppFormValues.secondPackage && {

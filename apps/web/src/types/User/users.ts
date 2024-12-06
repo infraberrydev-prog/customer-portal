@@ -76,6 +76,21 @@ export interface SignUpMediflex {
   data?: KPPInformation;
 }
 
+export interface UpdateUserMediflex {
+  roleId: number;
+  email: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  phoneNumber: string;
+  gender: GenderType;
+  birthDate: string;
+  address: string;
+  city: string;
+  postalCode: string;
+}
+
 export interface KPPInformation {
   philhealth_id: string;
   membership_type: KppMemberType;

@@ -7,15 +7,24 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
 import { SuccessGreenCircleCheck } from "assets/index";
+import { useAuthStore } from "stores/global/auth";
+import { shallow } from "zustand/shallow";
 
 
 const ConfirmDialog = () => {
   const { hideDialog } = useMNDialogStore();
-
+  const [cleanUpAuth] = useAuthStore(
+    (store) => [store.cleanUpAuth, store.authUser],
+    shallow
+  );
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
 
   const handleSubmit = () => {
+    cleanUpAuth();
+    useAuthStore.persist.clearStorage();
+    localStorage.removeItem("authUser");
+    localStorage.clear();
     hideDialog();
     goTo(ROUTES_URL.logIn);
   }
