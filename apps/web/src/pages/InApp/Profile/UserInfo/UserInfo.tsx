@@ -271,6 +271,7 @@ const UserInfo = () => {
     console.log("data -- ", data);
     const dateOfBirth = dayjs(data.dateOfBirth).toString();
     console.log("dateOfBirth ---- ", dateOfBirth);
+    setFormLoading(true);
     try {
       const userData = {
         email: data?.emailAddress,
@@ -294,6 +295,9 @@ const UserInfo = () => {
       });
 
       handleRefetchUserData();
+
+
+    setFormLoading(false);
     } catch (error) {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
@@ -354,10 +358,6 @@ const UserInfo = () => {
     handlSetDefaultValues();
   }, [authUser]);
 
-  useEffect(() => {
-    console.info(provinces);
-  }, [provinces]);
-
   const lastUpdateDate = dayjs(new Date()).format("MMM DD, YYYY hh:mm A");
   return (
     <div
@@ -407,6 +407,7 @@ const UserInfo = () => {
         className="user-info-save-btn"
         onClick={handleSubmit(onSubmit)}
         disabled={formLoading}
+        isFormComponent
       >
         Save Changes
       </MNButton>
