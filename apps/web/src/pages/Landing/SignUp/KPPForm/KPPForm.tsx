@@ -76,7 +76,7 @@ const KPPForm = () => {
       ...kppFormValues,
     },
   });
-  const { handleSubmit, watch, setValue, formState } = useFormMethods;
+  const { handleSubmit, watch, setValue, formState: {isValid} } = useFormMethods;
   const philHealthField: MNFormInputProps = {
     label: "PhilHealth Identification Number",
     name: "philHealthId",
@@ -92,6 +92,7 @@ const KPPForm = () => {
     },
     showRequiredMarker: true,
   };
+
 
   const membershipField: MNFormRadioBoxProps = {
     radioOption: Object.entries(KPP_MEMBER_TYPE_CONFIG).map(([key, value]) => {
@@ -250,15 +251,7 @@ const KPPForm = () => {
     }
   }, [watchRegistrationType]);
 
-  // Watch all form fields
-  const formValues = watch();
 
-  // Check if all required fields have values
-  const isFormValid =
-    formValues.philHealthId &&
-    formValues.memberType &&
-    formValues.registrationType &&
-    formValues.firstPackage;
   return (
     <div
       className={`kpp-form-card ${breakpoint} mn-card secondary mn-bd-color`}
@@ -330,7 +323,6 @@ const KPPForm = () => {
             color={isEmpty(authUser) ? "primary" : ""}
             onClick={() => {
               // show dialog if the form has been touched
-              console.info(formState);
               showDialog({ dialogComponent: <WarningDialog /> });
               // if (formState.isDirty) {
               //   showDialog({ dialogComponent: <WarningDialog /> });
@@ -341,7 +333,7 @@ const KPPForm = () => {
           >
             {authUser ? "Back to Konsulta Profile" : "Previous"}
           </MNButton>
-          <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
+          <MNButton onClick={handleSubmit(onSubmit)} disabled={!isValid}>
             Next
           </MNButton>
         </div>
