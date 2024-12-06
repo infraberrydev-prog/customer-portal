@@ -61,6 +61,10 @@ const DependentInformation = () => {
           name: `dependents.${index}.firstName`,
           type: "text",
           placeholder: "Enter First Name",
+          rules: {
+            required: "This is required.",
+          },
+          showRequiredMarker: true,
         };
 
         const lastNameField: MNFormInputProps = {
@@ -68,6 +72,10 @@ const DependentInformation = () => {
           name: `dependents.${index}.lastName`,
           type: "text",
           placeholder: "Enter Last Name",
+          rules: {
+            required: "This is required.",
+          },
+          showRequiredMarker: true,
         };
 
         const middleNameField: MNFormInputProps = {
