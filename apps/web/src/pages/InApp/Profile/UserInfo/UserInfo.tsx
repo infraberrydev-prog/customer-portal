@@ -76,7 +76,7 @@ const UserInfo = () => {
       dateRegistered: "",
     },
   });
-  const { handleSubmit, setValue, watch, resetField } = useFormMethods;
+  const { handleSubmit, watch, resetField } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
 
   useLocationProvider();
@@ -303,11 +303,6 @@ const UserInfo = () => {
       setFormLoading(false);
     }
   };
-
-  useEffect(() => {
-    setValue("dateOfBirth", dayjs(new Date()).toString());
-    console.info("@@", authUser);
-  }, []);
 
   const handlSetDefaultValues = () => {
     if (authUser) {
