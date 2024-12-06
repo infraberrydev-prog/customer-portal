@@ -7,7 +7,7 @@ import {
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import dayjs from "dayjs";
 import { MNButton } from "components/MNButton/MNButton";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import {
   MNFormInput,
   MNFormInputProps,
@@ -16,9 +16,27 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import MNFormSearchAutoComplete, {
+  MNFormSearchAutoCompleteProps,
+} from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { GENDER_CONFIG } from "types/Global/constants";
 import { IonLabel } from "@ionic/react";
-import { useBreakpoint } from "utils/global";
+import { useBreakpoint, getApiErrorMsg } from "utils/global";
+import { useFormsStore } from "stores/global/forms";
+
+import { useAuthStore } from "stores/global/auth";
+import { useLocationStore } from "stores/global/location";
+import useLocationProvider from "src/providers/useLocationProvider";
+import { shallow } from "zustand/shallow";
+import { iStaticOptions } from "types/Global/constants";
+import { Province } from "types/User/location";
+import { find, isEmpty } from "lodash";
+import { iSearchSelectOptions } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { UpdateUserMediflex } from "types/User/users";
+import { updateUserProfile } from "services/auth";
+import { AxiosError } from "axios";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 
 interface iUserInfoForm {
   firstName: string;
@@ -27,22 +45,51 @@ interface iUserInfoForm {
   extensionName: string;
   gender: string;
   dateOfBirth: string;
-  height: string;
-  weight: string;
-  bmi: string;
-  bloodPressure: string;
-  bloodSugar: string;
+  dateRegistered: string;
+  streetAddress: string;
+  zipCode: string;
+  emailAddress: string;
+  municipality: iSearchSelectOptions;
+  province: iSearchSelectOptions;
   contactNumber: string;
 }
 
 const UserInfo = () => {
   const breakpoint = useBreakpoint();
+  const { setFormLoading } = useFormsStore();
   const useFormMethods = useForm<iUserInfoForm>({
     mode: "onChange",
     reValidateMode: "onChange",
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      middleName: "",
+      extensionName: "",
+      gender: "",
+      streetAddress: "",
+      province: {},
+      municipality: {},
+      zipCode: "",
+      contactNumber: "",
+      dateOfBirth: "",
+      emailAddress: "",
+      dateRegistered: "",
+    },
   });
-  const { handleSubmit, setValue } = useFormMethods;
+  const {
+    handleSubmit,
+    watch,
+    resetField,
+    formState: { isDirty },
+  } = useFormMethods;
+  const { handleRefetchUserData } = useInitAuthUser();
 
+  useLocationProvider();
+
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+  const [provinces] = useLocationStore((store) => [store.provinces], shallow);
+
+  const watchProvinceField = watch("province");
   const dateOfBirthField: MNFormDateInputProps = {
     label: "Date of Birth",
     name: "dateOfBirth",
@@ -118,45 +165,78 @@ const UserInfo = () => {
     },
   };
 
-  const municipalityField: MNFormSelectInputProps = {
-    label: "Municipality / City",
-    name: "municipality",
-    type: "text",
-    placeholder: "Select Municipality / City",
-    showRequiredMarker: true,
-    selectOptions: Object.entries({ mm: { name: "Taguig City", id: 1 } }).map(
-      ([key, value]) => {
+  const provinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Province",
+      name: "province",
+      placeholder: "Please select a Province",
+      showRequiredMarker: true,
+      selectOptions: (provinces || []).map((value) => {
         return {
-          value: value.id,
-          key: key,
-          label: value.name,
+          value: value.provinceCode,
+          key: value.provinceCode,
+          label: value.provinceName,
         };
-      }
-    ),
-    rules: {
-      required: "Please Select Municipality / City",
-    },
-  };
+      }),
+      onSearch: async (query: string) => {
+        // Simulate an API call
+        return new Promise((resolve) =>
+          setTimeout(() => {
+            const results = (provinces || [])
+              .map((value) => {
+                return {
+                  value: value.provinceCode,
+                  key: value.provinceCode,
+                  label: value.provinceName,
+                };
+              })
+              .filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+            resolve(results);
+          }, 500)
+        );
+      },
+    };
+  }, [provinces]);
 
-  const provinceField: MNFormSelectInputProps = {
-    label: "Province",
-    name: "province",
-    type: "text",
-    placeholder: "Please Select Province",
-    showRequiredMarker: true,
-    selectOptions: Object.entries({ ph: { name: "Metro Manila", id: 1 } }).map(
-      ([key, value]) => {
-        return {
-          value: value.id,
-          key: key,
-          label: value.name,
-        };
-      }
-    ),
-    rules: {
-      required: "Please Select Province",
-    },
-  };
+  const selectedFilteredProvince = useMemo(() => {
+    console.info("$$", watchProvinceField);
+    console.info(provinces);
+    if (typeof watchProvinceField === "object") {
+      const selectedProvince = watchProvinceField as iStaticOptions;
+
+      return find(provinces, (value: Province) => {
+        console.log("VALR --- ", value, watchProvinceField);
+        return value.provinceCode === selectedProvince.value;
+      });
+    } else {
+      return null;
+    }
+  }, [watchProvinceField, provinces]);
+  console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+  const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
+    return {
+      label: "Municipality / City",
+      name: "municipality",
+      type: "text",
+      placeholder: "Municipality / City",
+      showRequiredMarker: true,
+      disabled: isEmpty(selectedFilteredProvince),
+      selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
+        (value) => {
+          return {
+            value: value.cityMunicipalCode,
+            key: value.cityMunicipalCode,
+            label: value.cityMunicipalName,
+          };
+        }
+      ),
+      rules: {
+        required: "Please select a Municipality / City",
+      },
+    };
+  }, [selectedFilteredProvince]);
 
   const zipCodeField: MNFormInputProps = {
     label: "Zip Code",
@@ -167,11 +247,10 @@ const UserInfo = () => {
 
   const emailField: MNFormInputProps = {
     label: "Email",
-    name: "email",
+    name: "emailAddress",
     type: "text",
     placeholder: "juandelacruz@gmail.com",
     disabled: true,
-    defaultValue: "juandelacruz@gmail.com",
   };
 
   const contactNumberField: MNFormInputProps = {
@@ -187,21 +266,101 @@ const UserInfo = () => {
 
   const registrationDateField: MNFormInputProps = {
     label: "Date of Registration",
-    name: "contactNumber",
+    name: "dateRegistered",
     type: "text",
     placeholder: "11/11/2024",
     disabled: true,
   };
 
-  const onSubmit: SubmitHandler<iUserInfoForm> = (data) => {
+  const onSubmit: SubmitHandler<iUserInfoForm> = async (data) => {
     console.log("data -- ", data);
     const dateOfBirth = dayjs(data.dateOfBirth).toString();
     console.log("dateOfBirth ---- ", dateOfBirth);
+    setFormLoading(true);
+    try {
+      const userData = {
+        email: data?.emailAddress,
+        firstName: data?.firstName,
+        middleName: data?.middleName,
+        lastName: data?.lastName,
+        suffix: data?.extensionName,
+        phoneNumber: data?.contactNumber,
+        gender: data?.gender,
+        birthDate: dayjs(data?.dateOfBirth).format("MM-DD-YYYY"),
+        address: data?.streetAddress,
+        city: data?.municipality.value,
+        postalCode: data?.zipCode,
+      } as UpdateUserMediflex;
+      console.info(userData);
+
+      await updateUserProfile(userData);
+
+      showToast("success", {
+        message: "Successfully update profile.",
+      });
+
+      handleRefetchUserData();
+
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
+  };
+
+  const handlSetDefaultValues = () => {
+    if (authUser) {
+      resetField("firstName", {
+        defaultValue: authUser?.userDetails.firstName,
+      });
+      resetField("lastName", { defaultValue: authUser?.userDetails.lastName });
+      resetField("middleName", {
+        defaultValue: authUser?.userDetails.middleName,
+      });
+      resetField("extensionName", {
+        defaultValue: authUser?.userDetails.suffix,
+      });
+      resetField("gender", { defaultValue: authUser?.userDetails.gender });
+      resetField("streetAddress", {
+        defaultValue: authUser?.userDetails.address,
+      });
+      resetField("province", {
+        defaultValue: {
+          key: authUser?.userDetails.provinceCode,
+          label: authUser?.userDetails.provinceName || "",
+          value: authUser?.userDetails.provinceCode,
+        },
+      });
+      resetField("municipality", {
+        defaultValue: {
+          key: authUser?.userDetails.cityMunicipalCode,
+          label: authUser?.userDetails.cityMunicipalName || "",
+          value: authUser?.userDetails.cityMunicipalCode,
+        },
+      });
+      resetField("zipCode", { defaultValue: authUser?.userDetails.postalCode });
+      resetField("contactNumber", {
+        defaultValue: authUser?.userDetails.phoneNumber,
+      });
+      resetField("dateOfBirth", {
+        defaultValue: authUser?.userDetails.birthDate,
+      });
+      resetField("emailAddress", { defaultValue: authUser?.userDetails.email });
+      resetField("dateRegistered", {
+        defaultValue: dayjs(authUser?.userDetails.dateRegistered).format(
+          "MMM DD, YYYY"
+        ),
+      });
+    }
   };
 
   useEffect(() => {
-    setValue("dateOfBirth", dayjs(new Date()).toString());
-  }, []);
+    handlSetDefaultValues();
+  }, [authUser]);
 
   const lastUpdateDate = dayjs(new Date()).format("MMM DD, YYYY hh:mm A");
   return (
@@ -228,16 +387,11 @@ const UserInfo = () => {
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormInput className="user-info-inputs" {...streeAddressField} />
-            <MNFormSelectInput
-              className="user-info-inputs"
-              {...municipalityField}
-            />
+
+            <MNFormSearchAutoComplete {...provinceField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormSelectInput
-              className="user-info-inputs"
-              {...provinceField}
-            />
+            <MNFormSearchAutoComplete {...municipalityCityField} />
             <MNFormInput className="user-info-inputs" {...zipCodeField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
@@ -253,7 +407,11 @@ const UserInfo = () => {
         </div>
       </FormProvider>
       <IonLabel className="user-info-updated-date">{`Last updated: ${lastUpdateDate}`}</IonLabel>
-      <MNButton className="user-info-save-btn" onClick={handleSubmit(onSubmit)} disabled>
+      <MNButton
+        className="user-info-save-btn"
+        onClick={handleSubmit(onSubmit)}
+        disabled={!isDirty}
+      >
         Save Changes
       </MNButton>
     </div>
