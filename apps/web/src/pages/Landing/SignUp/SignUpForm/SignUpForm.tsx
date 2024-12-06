@@ -52,10 +52,19 @@ const SignUpForm = () => {
   });
   const { handleSubmit, watch, reset } = useFormMethods;
 
+  const renderLink = `
+    <a
+      class="kpp-text"
+      onclick="event.preventDefault(); event.stopPropagation(); window.open('https://www.philhealth.gov.ph/konsulta/', '_blank');"
+    >
+      PhilHealth Konsulta
+    </a>
+  `;
+
   const signupConcentField: MNFormRadioBoxProps = {
     radioOption: [
       {
-        label: `Yes, I would like to sign up as a <span class="kpp-text">PhilHealth Konsulta</span> member.`,
+        label: `Yes, I would like to sign up as a ${renderLink} member.`,
         key: "kppSignUp",
         value: "yes",
       },
