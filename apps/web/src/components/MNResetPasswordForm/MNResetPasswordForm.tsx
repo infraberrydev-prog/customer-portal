@@ -285,6 +285,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
             className="mn-reset-password-submit change-password"
             disabled={hasEmptyFields || formLoading}
             onClick={handleSubmit(onSubmit)}
+            isFormComponent
           >
             Update Password
           </MNButton>
