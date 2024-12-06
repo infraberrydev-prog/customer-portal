@@ -66,7 +66,7 @@ const DependentInformation = () => {
       {fields.map((field, index) => {
         const firstNameField: MNFormInputProps = {
           label: "First Name",
-          name: "firstName",
+          name: `dependents.${index}.firstName`,
           type: "text",
           placeholder: "Enter First Name",
           rules: {
@@ -79,7 +79,7 @@ const DependentInformation = () => {
 
         const lastNameField: MNFormInputProps = {
           label: "Last Name",
-          name: "lastName",
+          name: `dependents.${index}.lastName`,
           type: "text",
           placeholder: "Enter Last Name",
           rules: {
@@ -93,7 +93,7 @@ const DependentInformation = () => {
 
         const middleNameField: MNFormInputProps = {
           label: "Middle Name",
-          name: "middleName",
+          name: `dependents.${index}.middleName`,
           type: "text",
           placeholder: "Enter Middle Name",
           rules: {
@@ -104,7 +104,7 @@ const DependentInformation = () => {
 
         const extensionNameField: MNFormInputProps = {
           label: "Extension / Suffix",
-          name: "extensionName",
+          name: `dependents.${index}.extensionName`,
           type: "text",
           placeholder: "Jr., Sr., I, II, III, etc. ",
           rules: {
