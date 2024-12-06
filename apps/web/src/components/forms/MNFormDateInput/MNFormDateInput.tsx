@@ -106,7 +106,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               id={name}
               type="text"
               mode="md"
-              placeholder="DD/MM/YYYY"
+              placeholder="MM/DD/YYYY"
               className={`mn-form-input ion-no-margin ${
                 hasErrors && "ion-invalid"
               } ${true && "ion-touched"} ${
@@ -118,8 +118,8 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
                   ? dateValue
                   : dayjs(dateValue).format(
                       presentation === "date-time"
-                        ? "MMM DD, YYYY hh:mmA"
-                        : "MMM DD, YYYY"
+                        ? "MM/DD/YYYY hh:mmA"
+                        : "MM/DD/YYYY"
                     )
               }
               fill="outline"

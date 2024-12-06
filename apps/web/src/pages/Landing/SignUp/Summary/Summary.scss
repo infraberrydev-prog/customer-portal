@@ -14,7 +14,6 @@
         margin-top: 5px;
         .field-qr-container {
           width: 112px;
-          
         }
       }
     }
@@ -112,7 +111,7 @@
     }
 
     .field-title {
-      color: #21272A;
+      color: #21272a;
       font-weight: 700;
       font-size: 20px;
     }
@@ -127,6 +126,7 @@
   line-height: 24px;
   min-width: 150px;
   justify-content: space-evenly;
+  width: 150px;
   &.text {
     font-size: 14px;
     color: #60656d;

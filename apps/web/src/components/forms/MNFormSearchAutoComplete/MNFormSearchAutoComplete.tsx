@@ -138,7 +138,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   useEffect(() => {
     setLoading(!!queryLoading);
   }, [queryLoading]);
-
+  console.log("loading ---- ", loading);
   return (
     <Controller
       control={control}
@@ -205,7 +205,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 ></IonIcon>
               </div>
             </IonInput>
-            {showDropdown && searchTerm.length >= 3 && (
+            {showDropdown && (
               <IonList
                 className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
               >
