@@ -51,6 +51,7 @@ export const useAuthStore = createWithEqualityFn<
         set({
           authUser: null,
           userKppProfile: null,
+          authToken: null,
           pageView: PAGE_VIEW_CONFIG.employee,
           userAllowedUrls: [],
         }),

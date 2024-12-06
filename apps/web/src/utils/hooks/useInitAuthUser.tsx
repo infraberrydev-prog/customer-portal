@@ -21,11 +21,11 @@ export const useInitAuthUser = () => {
     );
 
   const { data: respUserDetails, refetch } = useQuery({
-    queryKey: ["GET_USER_PROFILE", userEmail, authToken, authUser],
+    queryKey: ["GET_USER_PROFILE", userEmail, authToken],
     queryFn: async () => {
       const emailParams = userEmail
         ? userEmail
-        : authUser
+        : authUser && authToken
         ? authUser?.userDetails.email
         : "";
       if (isEmpty(emailParams)) return null;
