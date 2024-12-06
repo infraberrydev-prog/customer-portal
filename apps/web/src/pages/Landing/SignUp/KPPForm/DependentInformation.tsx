@@ -13,6 +13,14 @@ import MNFormSearchAutoComplete, {
 import { useHospitalPackageStore } from "../../../../stores/global/provider";
 import { shallow } from "zustand/shallow";
 
+import {
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
+} from "../../../../utils/lib/validations";
+
 const DependentInformation = () => {
   const { fields, append, remove } = useFieldArray({
     name: "dependents",
@@ -58,38 +66,58 @@ const DependentInformation = () => {
       {fields.map((field, index) => {
         const firstNameField: MNFormInputProps = {
           label: "First Name",
-          name: `dependents.${index}.firstName`,
+          name: "firstName",
           type: "text",
           placeholder: "Enter First Name",
           rules: {
             required: "This is required.",
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN,
           },
           showRequiredMarker: true,
         };
 
         const lastNameField: MNFormInputProps = {
           label: "Last Name",
-          name: `dependents.${index}.lastName`,
+          name: "lastName",
           type: "text",
           placeholder: "Enter Last Name",
           rules: {
             required: "This is required.",
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN,
           },
+      
           showRequiredMarker: true,
         };
 
         const middleNameField: MNFormInputProps = {
           label: "Middle Name",
-          name: `dependents.${index}.middleName`,
+          name: "middleName",
           type: "text",
           placeholder: "Enter Middle Name",
+          rules: {
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN,
+          },
         };
 
         const extensionNameField: MNFormInputProps = {
           label: "Extension / Suffix",
-          name: `dependents.${index}.extensionName`,
+          name: "extensionName",
           type: "text",
           placeholder: "Jr., Sr., I, II, III, etc. ",
+          rules: {
+            maxLength: {
+              value: 3,
+              message: getMaxLengthValidationMsg(3),
+            },
+            minLength: {
+              value: 1,
+              message: getMinLengthValidationMsg(1),
+            },
+            ...SUFFIX_EXTN_PATTERN,
+          },
         };
 
         const firstPackageField: MNFormSearchAutoCompleteProps = {
