@@ -136,7 +136,7 @@ const Summary = () => {
       )}
 
       {isSuccess && kppFormValues?.philHealthId && <QRInformation />}
-      <PersonalInformation />
+      {isSuccess && !kppFormValues?.philHealthId && <PersonalInformation />}
       <ContactInformation />
 
       {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
