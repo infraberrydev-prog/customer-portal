@@ -55,7 +55,7 @@ const DependentInformation = () => {
         The beneficiary is considered a minor if under 21, and a parent or
         guardian must act as the signatory.
       </p>
-      {fields.map((_, index) => {
+      {fields.map((field, index) => {
         const firstNameField: MNFormInputProps = {
           label: "First Name",
           name: `dependents.${index}.firstName`,
@@ -151,7 +151,7 @@ const DependentInformation = () => {
         };
 
         return (
-          <div className="fields-container" key={index}>
+          <div className="fields-container" key={field.id}>
             <div className="field-header">
               <IonLabel className="field-title">Dependent {index + 1}</IonLabel>
               <div>
