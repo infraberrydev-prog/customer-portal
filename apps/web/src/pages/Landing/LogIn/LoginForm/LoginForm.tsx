@@ -22,19 +22,27 @@ import { showToast } from "../../../../components/MNToastMessage/MNToastMessage"
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
+import { useRememberMeStore } from "../useRememberMeStore";
 
 interface iLogInForm {
   emailAddress: string;
   password: string;
+  rememberMe: boolean;
 }
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
   const { setRenderPage, setEmailAddress, setPassword } = useLoginStore();
+  const { rememberMe, setRememberMe, cleanUpRememberMe } = useRememberMeStore();
 
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
     reValidateMode: "onChange",
+    defaultValues: {
+      rememberMe: !isEmpty(rememberMe),
+      emailAddress: !isEmpty(rememberMe) ? rememberMe.email : "",
+      password: !isEmpty(rememberMe) ? rememberMe.password : "",
+    },
   });
   const { handleSubmit, watch } = useFormMethods;
 
@@ -80,6 +88,17 @@ const LoginForm = () => {
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
     console.log("login -- ", data);
+
+    // set remember me
+    if (data.rememberMe) {
+      setRememberMe({
+        email: data.emailAddress,
+        password: data.password,
+      });
+    } else {
+      cleanUpRememberMe();
+    }
+
     setEmailAddress(data.emailAddress);
     setPassword(data.password);
     setFormLoading(true);
