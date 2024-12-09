@@ -32,6 +32,18 @@ export const loginUser = async ({
   return response.data;
 };
 
+export const logoutUser = async () => {
+  const data = {};
+  const url = `${USER_API_URL}/auth/revoke-token`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
+
+  return {
+    data: response.data
+  };
+};
+
+
 export const generateOtpSend = async ({ email }: { email: string }) => {
   const data = {
     email,
