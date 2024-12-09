@@ -170,7 +170,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         >
           {isCooldown
             ? `I didn't receive a code ${formatTime(timeLeft)}`
-            : "I didn't receive a code, resend"}
+            : <span className="resend">I didn't receive a code, <span>Resend</span></span>}
         </button>
       </div>
       <MNButton
