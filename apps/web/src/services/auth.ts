@@ -7,7 +7,7 @@ import {
   ValidateUserPassword,
   ViewKppInformation,
   ViewUserProfile,
-  UpdateUserMediflex
+  UpdateUserMediflex,
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -30,6 +30,17 @@ export const loginUser = async ({
   const response = await doPost({ url, headers, data });
 
   return response.data;
+};
+
+export const logoutUser = async () => {
+  const data = {};
+  const url = `${USER_API_URL}/auth/revoke-token`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
+
+  return {
+    data: response.data,
+  };
 };
 
 export const generateOtpSend = async ({ email }: { email: string }) => {
@@ -139,7 +150,7 @@ export const updateUserCurrentPassword = async ({
   const data = {
     email,
     currentPassword,
-    newPassword
+    newPassword,
   };
   const url = `${USER_API_URL}/users/update-current-password`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
@@ -198,13 +209,24 @@ export const getUserProfile = async ({ email }: { email: string }) => {
 
 export const updateUserProfile = async (userData: UpdateUserMediflex) => {
   const data = {
-    ...userData
+    ...userData,
   };
   const url = `${USER_API_URL}/users/update-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   return {
-    user: response.data.user as ViewUserProfile
+    user: response.data.user as ViewUserProfile,
   };
+};
+
+export const validateUserEmailExists = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+  };
+  const url = `${USER_API_URL}/users/is-registered`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return { isExists: response.data.isExists };
 };

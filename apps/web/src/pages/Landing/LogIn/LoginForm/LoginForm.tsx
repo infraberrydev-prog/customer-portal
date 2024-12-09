@@ -21,7 +21,10 @@ import { getApiErrorMsg } from "../../../../utils/global";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
-import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "../../../../utils/lib/validations";
 
 interface iLogInForm {
   emailAddress: string;
@@ -45,6 +48,7 @@ const LoginForm = () => {
     name: "emailAddress",
     type: "email",
     placeholder: "email@domain.com",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This is required.",
       ...DEFAULT_MIN_MAX,

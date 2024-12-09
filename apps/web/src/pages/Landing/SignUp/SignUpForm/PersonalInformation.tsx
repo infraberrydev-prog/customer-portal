@@ -14,6 +14,7 @@ import {
   MNFormDateInputProps,
 } from "../../../../components/forms/MNFormDateInput/MNFormDateInput";
 import {
+  DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_PATTERN,
   getMaxLengthValidationMsg,
@@ -27,6 +28,7 @@ const PersonalInformation = () => {
     name: "firstName",
     type: "text",
     placeholder: "Enter First Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This is required.",
       ...DEFAULT_MIN_MAX,
@@ -39,6 +41,7 @@ const PersonalInformation = () => {
     name: "lastName",
     type: "text",
     placeholder: "Enter Last Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This is required.",
       ...DEFAULT_MIN_MAX,
@@ -53,6 +56,7 @@ const PersonalInformation = () => {
     name: "middleName",
     type: "text",
     placeholder: "Enter Middle Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       ...DEFAULT_MIN_MAX,
       ...DEFAULT_PATTERN,
@@ -64,6 +68,7 @@ const PersonalInformation = () => {
     name: "extensionName",
     type: "text",
     placeholder: "Jr., Sr., I, II, III, etc. ",
+    maxlength: 3,
     rules: {
       maxLength: {
         value: 3,
