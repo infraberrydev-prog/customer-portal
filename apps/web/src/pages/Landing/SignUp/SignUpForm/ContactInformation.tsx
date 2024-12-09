@@ -22,6 +22,7 @@ import { find, isEmpty } from "lodash";
 import { Province } from "../../../../types/User/location";
 import { iStaticOptions } from "../../../../types/Global/constants";
 import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
+import { validateUserEmailExists } from "../../../../services/auth";
 
 const ContactInformation = () => {
   const { watch } = useFormContext<iSignUpForm>();
@@ -43,7 +44,6 @@ const ContactInformation = () => {
     showRequiredMarker: true,
   };
 
-  console.log(provinces);
   const provinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "Province",
@@ -134,7 +134,25 @@ const ContactInformation = () => {
       required: "This is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
-      validate: emailValidateChars,
+      validate: async (value: string) => {
+        console.log(emailValidateChars(value));
+        if (emailValidateChars(value) === true) {
+          try {
+            console.log("CALL API -- inputVal -- ", value);
+            const respEmailValidate = await validateUserEmailExists({
+              email: value,
+            });
+            if (respEmailValidate.isExists) {
+              return "User already exists.";
+            }
+          } catch (error) {
+            // silent error - api returns not found
+            console.log(error);
+          }
+        } else {
+          return emailValidateChars(value);
+        }
+      },
     },
   };
 
