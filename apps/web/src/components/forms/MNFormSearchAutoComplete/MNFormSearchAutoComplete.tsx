@@ -170,7 +170,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               type="text"
               mode="md"
               fill="outline"
-              onIonFocus={() => setShowDropdown(true)}
+              // onIonFocus={() => setShowDropdown(true)}
               onIonBlur={() => {
                 const checkValue = selectOptions.filter(
                   (option) =>
@@ -185,6 +185,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               value={inputVal}
               onIonInput={({ detail: { value } }) => {
                 if (value !== searchTerm) {
+                  setShowDropdown(true)
                   setSearchTerm(value || "");
                   onChange(value);
                 }
