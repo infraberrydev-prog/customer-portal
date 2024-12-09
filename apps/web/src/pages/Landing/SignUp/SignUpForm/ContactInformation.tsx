@@ -21,7 +21,10 @@ import useLocationProvider from "../../../../providers/useLocationProvider";
 import { find, isEmpty } from "lodash";
 import { Province } from "../../../../types/User/location";
 import { iStaticOptions } from "../../../../types/Global/constants";
-import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "../../../../utils/lib/validations";
 import { validateUserEmailExists } from "../../../../services/auth";
 
 const ContactInformation = () => {
@@ -130,6 +133,7 @@ const ContactInformation = () => {
     type: "email",
     placeholder: "email@domain.com",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This is required.",
       ...DEFAULT_MIN_MAX,

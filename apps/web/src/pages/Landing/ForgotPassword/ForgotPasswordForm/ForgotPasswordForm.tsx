@@ -15,7 +15,10 @@ import { sendForgotPassword } from "../../../../services/auth";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { getApiErrorMsg } from "../../../../utils/global";
 import { AxiosError } from "axios";
-import { DEFAULT_MIN_MAX } from "../../../../utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "../../../../utils/lib/validations";
 
 interface iForgotPwdForm {
   emailAddress: string;
@@ -37,6 +40,7 @@ const ForgotPasswordForm = () => {
     name: "emailAddress",
     type: "email",
     placeholder: "email@domain.ph",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "Email is required.",
       ...DEFAULT_MIN_MAX,
