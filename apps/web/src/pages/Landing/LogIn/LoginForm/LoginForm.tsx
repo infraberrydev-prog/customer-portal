@@ -58,6 +58,7 @@ const LoginForm = () => {
     name: "password",
     type: "password",
     placeholder: "********",
+    showPasswordHelper: true,
     rules: {
       required: "This is required.",
     },
