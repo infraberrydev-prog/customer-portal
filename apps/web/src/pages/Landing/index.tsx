@@ -32,6 +32,8 @@ const Landing: FC<iLanding> = ({ children }) => {
     }
   };
   useMNGoogleAnalyticsTracker();
+  const path = `/${ROUTES_URL.setPassword?.split("/")[1]}`;
+  const isSetNewPassword = location?.pathname.includes(path);
 
   useEffect(() => {
     // window.scrollTo({ top: 0, behavior: "smooth" });
@@ -48,15 +50,14 @@ const Landing: FC<iLanding> = ({ children }) => {
       <IonContent ref={contentRef} scrollY={true} scrollEvents={true}>
         <Header
           pageRef={contentRef as MutableRefObject<HTMLIonContentElement>}
+          hideItems={isSetNewPassword}
         />
         {!isPlatform("mobileweb") && !isPlatform("desktop") ? ( // if Mobile build display Login screen only, like usual app
           <Navigate to={ROUTES_URL.logIn} replace />
         ) : (
           children
         )}
-        <Suspense fallback={<></>}>
-          <Footer />
-        </Suspense>
+        <Suspense fallback={<></>}>{!isSetNewPassword && <Footer />}</Suspense>
       </IonContent>
       <MNDialog />
     </IonPage>
