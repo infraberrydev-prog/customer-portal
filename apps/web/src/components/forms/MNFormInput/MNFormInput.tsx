@@ -15,6 +15,7 @@ import { useFormsStore } from "../../../stores/global/forms";
 
 import { useMaskito } from "@maskito/react";
 import { MaskitoOptions } from "@maskito/core";
+import { get } from "lodash";
 
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
@@ -79,7 +80,11 @@ export const MNFormInput = (props: MNFormInputProps) => {
 
   const [showPassword, setShowPassword] = useState(false);
 
-  const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  const hasErrors = !!get(errors, name);
+
+  const errorMessage = !isEmpty(get(errors, `${name}.message`))
+    ? get(errors, `${name}.message`)
+    : "Input invalid";
 
   const formLoading = useFormsStore((state) => state.formLoading);
 
@@ -132,9 +137,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
               }}
               fill="outline"
               // labelPlacement="stacked"
-              errorText={
-                hasErrors ? (errors[name]!.message as string) : "Input invalid"
-              }
+              errorText={hasErrors ? (errorMessage as string) : "Input invalid"}
               ref={async (inputRef) => {
                 if (inputRef) {
                   const input = await inputRef.getInputElement();

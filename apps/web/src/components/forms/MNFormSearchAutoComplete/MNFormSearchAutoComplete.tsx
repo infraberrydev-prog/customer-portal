@@ -138,7 +138,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   useEffect(() => {
     setLoading(!!queryLoading);
   }, [queryLoading]);
-  console.log("loading ---- ", loading);
   return (
     <Controller
       control={control}

@@ -76,7 +76,12 @@ const KPPForm = () => {
       ...kppFormValues,
     },
   });
-  const { handleSubmit, watch, setValue, formState: {isValid} } = useFormMethods;
+  const {
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { isValid },
+  } = useFormMethods;
   const philHealthField: MNFormInputProps = {
     label: "PhilHealth Identification Number",
     name: "philHealthId",
@@ -92,7 +97,6 @@ const KPPForm = () => {
     },
     showRequiredMarker: true,
   };
-
 
   const membershipField: MNFormRadioBoxProps = {
     radioOption: Object.entries(KPP_MEMBER_TYPE_CONFIG).map(([key, value]) => {
@@ -250,7 +254,6 @@ const KPPForm = () => {
       setValue("previousPackage", undefined);
     }
   }, [watchRegistrationType]);
-
 
   return (
     <div
