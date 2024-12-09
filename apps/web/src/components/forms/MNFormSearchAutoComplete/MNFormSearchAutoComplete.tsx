@@ -40,6 +40,7 @@ export interface MNFormSearchAutoCompleteProps {
   customOnChange?: (value: string | iSearchSelectOptions) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
+  hideArrows?: boolean;
   queryLoading?: boolean;
 }
 
@@ -56,6 +57,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   customOnChange,
   showRequiredMarker,
   showOptionalMarker,
+  hideArrows,
   queryLoading,
 }) => {
   const {
@@ -138,7 +140,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   useEffect(() => {
     setLoading(!!queryLoading);
   }, [queryLoading]);
-  console.log("loading ---- ", loading);
   return (
     <Controller
       control={control}
@@ -170,6 +171,16 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               mode="md"
               fill="outline"
               onIonFocus={() => setShowDropdown(true)}
+              onIonBlur={() => {
+                const checkValue = selectOptions.filter(
+                  (option) =>
+                    option.label.toLowerCase() === inputVal.toLowerCase()
+                );
+                // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
+                if (isEmpty(checkValue)) {
+                  onChange("");
+                }
+              }}
               placeholder={placeholder}
               value={inputVal}
               onIonInput={({ detail: { value } }) => {
@@ -199,10 +210,14 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 {hasErrors && (
                   <IonIcon icon={alertCircleOutline} color={"danger"} />
                 )}
-                <IonIcon
-                  className={`mn-search-icons ${showDropdown ? "up" : "down"}`}
-                  src={showDropdown ? chevronUp : chevronDown}
-                ></IonIcon>
+                {!hideArrows && (
+                  <IonIcon
+                    className={`mn-search-icons ${
+                      showDropdown ? "up" : "down"
+                    }`}
+                    src={showDropdown ? chevronUp : chevronDown}
+                  ></IonIcon>
+                )}
               </div>
             </IonInput>
             {showDropdown && (
