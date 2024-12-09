@@ -19,23 +19,36 @@ const LogOutDialog = () => {
     shallow
   );
 
+  const completeLogout = () => {
+    cleanUpAuth();
+    useAuthStore.persist.clearStorage();
+    localStorage.removeItem("authUser");
+    localStorage.clear();
+    hideDialog();
+    goTo(ROUTES_URL.logIn, -1);
+  };
+
   const proceedToLogout = async () => {
     try {
       // call api to revoke token from backend
       await logoutUser();
       // todo: clear/remove users from store, invalidate the token, call the api logout
-      cleanUpAuth();
-      useAuthStore.persist.clearStorage();
-      localStorage.removeItem("authUser");
-      localStorage.clear();
-      hideDialog();
-      goTo(ROUTES_URL.logIn, -1);
+      completeLogout();
     } catch (error) {
       console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
+      const axiosError = error as unknown as AxiosError;
+      const errorResp = getApiErrorMsg(axiosError);
+      if (
+        axiosError &&
+        axiosError.response &&
+        axiosError.response?.status === 401
+      ) {
+        completeLogout(); // todo: when user token session expires logout it -> recheck this implement with BE
+      } else {
+        showToast("error", {
+          message: errorResp,
+        });
+      }
     }
   };
 
