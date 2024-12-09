@@ -8,13 +8,15 @@ export const getMaxLengthValidationMsg = (length: number) => {
   return `Must not exceed ${length} character.`;
 };
 
+export const DEFAULT_MAX = 80;
+
 export const DEFAULT_MIN_MAX = {
   minLength: {
     value: 1,
     message: getMinLengthValidationMsg(1),
   },
   maxLength: {
-    value: 80,
+    value: DEFAULT_MAX,
     message: getMaxLengthValidationMsg(80),
   },
 };
