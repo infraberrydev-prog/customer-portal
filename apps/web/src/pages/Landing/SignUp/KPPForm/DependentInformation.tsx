@@ -123,7 +123,7 @@ const DependentInformation = () => {
         const firstPackageField: MNFormSearchAutoCompleteProps = {
           label: "1st Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.firstPackage`,
-          placeholder: "Provider Name",
+          placeholder: "Search Provider Name or Location",
           selectOptions: (hospitalProviders || []).map((item) => {
             return {
               value: item.provider_code,
@@ -158,7 +158,8 @@ const DependentInformation = () => {
         const secondPackageField: MNFormSearchAutoCompleteProps = {
           label: "2nd Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.secondPackage`,
-          placeholder: "Provider Name",
+          placeholder: "Search Provider Name or Location",
+          hideArrows: true,
           selectOptions: (hospitalProviders || []).map((item) => {
             return {
               value: item.provider_code,

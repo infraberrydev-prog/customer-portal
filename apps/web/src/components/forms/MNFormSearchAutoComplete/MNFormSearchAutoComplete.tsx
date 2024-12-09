@@ -40,6 +40,7 @@ export interface MNFormSearchAutoCompleteProps {
   customOnChange?: (value: string | iSearchSelectOptions) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
+  hideArrows?: boolean;
   queryLoading?: boolean;
 }
 
@@ -56,6 +57,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   customOnChange,
   showRequiredMarker,
   showOptionalMarker,
+  hideArrows,
   queryLoading,
 }) => {
   const {
@@ -208,10 +210,14 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 {hasErrors && (
                   <IonIcon icon={alertCircleOutline} color={"danger"} />
                 )}
-                <IonIcon
-                  className={`mn-search-icons ${showDropdown ? "up" : "down"}`}
-                  src={showDropdown ? chevronUp : chevronDown}
-                ></IonIcon>
+                {!hideArrows && (
+                  <IonIcon
+                    className={`mn-search-icons ${
+                      showDropdown ? "up" : "down"
+                    }`}
+                    src={showDropdown ? chevronUp : chevronDown}
+                  ></IonIcon>
+                )}
               </div>
             </IonInput>
             {showDropdown && (

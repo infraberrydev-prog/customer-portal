@@ -137,7 +137,8 @@ const KPPForm = () => {
     return {
       label: "Previous Konsulta Package Provider (KPP)",
       name: "previousPackage",
-      placeholder: "Provider Name",
+      placeholder: "Search Search Provider Name or Location or Location",
+      hideArrows: true,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -170,7 +171,8 @@ const KPPForm = () => {
     return {
       label: "1st Choice of Konsulta Package Provider (KPP)",
       name: "firstPackage",
-      placeholder: "Provider Name",
+      placeholder: "Search Provider Name or Location",
+      hideArrows: true,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -206,7 +208,8 @@ const KPPForm = () => {
     return {
       label: "2nd Choice of Konsulta Package Provider (KPP)",
       name: "secondPackage",
-      placeholder: "Provider Name",
+      placeholder: "Search Provider Name or Location",
+      hideArrows: true,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
