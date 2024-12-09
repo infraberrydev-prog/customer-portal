@@ -11,7 +11,7 @@ const VerifyFailed = () => {
   const { goTo } = useNavigateAnimation();
 
   const backToLogin = () => {
-    goTo(ROUTES_URL.logIn);
+    goTo(ROUTES_URL.landing.index);
   };
 
   return (
@@ -28,7 +28,7 @@ const VerifyFailed = () => {
             <div className="form-contactus">
               <IonIcon icon={mailOutline} />
               <a href="" className="">
-                mediflex_contactus@medilink.com..
+                mediflex_contactus@medilink.com.
               </a>
             </div>
           </div>
