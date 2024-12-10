@@ -310,3 +310,8 @@ ion-content::part(scroll) {
 .swiper-no-swiping {
   pointer-events: auto; // Ensure interaction is allowed
 }
+
+.mn-toast-icon {
+  width: 24px;
+  height: 24px;
+}
