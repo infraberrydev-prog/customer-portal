@@ -25,13 +25,14 @@ import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useAuthStore } from "stores/global/auth";
-import { isEmpty } from "lodash";
+import { compact, filter, isEmpty } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
   KPP_REGISTRATION_TYPE_CONFIG,
 } from "../../../../types/Global/constants";
 import useHospitalPackageProvider from "../../../../providers/useHospitalPackageProvider";
 import { useHospitalPackageStore } from "../../../../stores/global/provider";
+import { Provider } from "../../../../types/Global/provider";
 
 export interface iDependent {
   firstName?: string;
@@ -96,8 +97,7 @@ const KPPForm = () => {
       required: "This field is required.",
       pattern: {
         value: /^\d{2}-\d{9}-\d$/,
-        message:
-          "Invalid PhilHealth Identification Number",
+        message: "Invalid PhilHealth Identification Number",
       },
     },
     showRequiredMarker: true,
@@ -173,6 +173,18 @@ const KPPForm = () => {
     };
   }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
+  const watchSecondPackage = watch("secondPackage");
+
+  console.log("watchSecondPackage ----- ", watchSecondPackage);
+  const filteredFirstProviders = watchSecondPackage
+    ? compact(
+        filter(
+          hospitalProviders,
+          (item: Provider) => item.provider_code !== watchSecondPackage.value
+        )
+      )
+    : hospitalProviders;
+
   const firstPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "1st Choice of Konsulta Package Provider (KPP)",
@@ -180,7 +192,7 @@ const KPPForm = () => {
       placeholder: "Search Provider Name or Location",
       hideArrows: true,
       queryLoading: loadingProviders,
-      selectOptions: (hospitalProviders || []).map((item) => {
+      selectOptions: (filteredFirstProviders || []).map((item) => {
         return {
           value: item.provider_code,
           key: item.provider_code,
@@ -194,7 +206,7 @@ const KPPForm = () => {
       onSearch: async (query: string) => {
         setSearchProvider(query);
         return new Promise((resolve) => {
-          const results = (hospitalProviders || [])
+          const results = (filteredFirstProviders || [])
             .map((item) => {
               return {
                 value: item.provider_code,
@@ -209,15 +221,28 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider, loadingProviders]);
+  }, [
+    filteredFirstProviders,
+    setSearchProvider,
+    loadingProviders,
+    watchSecondPackage,
+  ]);
 
+  const watchFirstPackage = watch("firstPackage");
+
+  const filteredSecondProviders = watchFirstPackage
+    ? filter(
+        hospitalProviders,
+        (item: Provider) => item.provider_code !== watchFirstPackage.value
+      )
+    : hospitalProviders;
   const secondPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "2nd Choice of Konsulta Package Provider (KPP)",
       name: "secondPackage",
       placeholder: "Search Provider Name or Location",
       hideArrows: true,
-      selectOptions: (hospitalProviders || []).map((item) => {
+      selectOptions: (filteredSecondProviders || []).map((item) => {
         return {
           value: item.provider_code,
           key: item.provider_code,
@@ -229,7 +254,7 @@ const KPPForm = () => {
         setSearchProvider(query);
         // todo: recheck implementation - for enhancements
         return new Promise((resolve) => {
-          const results = (hospitalProviders || [])
+          const results = (filteredSecondProviders || [])
             .map((item) => {
               return {
                 value: item.provider_code,
@@ -244,7 +269,12 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider, loadingProviders]);
+  }, [
+    filteredSecondProviders,
+    setSearchProvider,
+    loadingProviders,
+    watchFirstPackage,
+  ]);
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
     console.log("data --- ", data);
