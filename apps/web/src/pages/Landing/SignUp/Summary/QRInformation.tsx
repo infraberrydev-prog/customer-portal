@@ -37,9 +37,9 @@ const QRInformation = () => {
                   : "0"
               }
               className="summary-qr-code"
-              size={256}
+              size={100}
               style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-              viewBox={`0 0 256 256`}
+              viewBox={`0 0 100 100`}
             />
           </div>
           <div className="field-info">
@@ -48,7 +48,7 @@ const QRInformation = () => {
                 ? `${authUser.userDetails.lastName}, ${authUser.userDetails.firstName}`
                 : `${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`
             }`}</IonLabel>
-            <div className="field-row">
+            <div className="field-row top-details">
               <TextValuePair
                 text="Gender"
                 value={
@@ -77,22 +77,26 @@ const QRInformation = () => {
             <div className="field-row">
               <TextValuePair
                 text="Konsulta ID Number"
-                value={
-                  authUser && userKppProfile && userKppProfile.beneficiary_id
-                    ? userKppProfile.beneficiary_id.toString()
-                    : successKonsulta && successKonsulta.beneficiary_id
-                    ? successKonsulta.beneficiary_id.toString()
-                    : "0"
-                }
+                value="-"
+                // todo: dash for now should check the api to validate
+                // value={
+                //   authUser && userKppProfile && userKppProfile.beneficiary_id
+                //     ? userKppProfile.beneficiary_id.toString()
+                //     : successKonsulta && successKonsulta.beneficiary_id
+                //     ? successKonsulta.beneficiary_id.toString()
+                //     : "0"
+                // }
               />
               <TextValuePair
                 text="Konsulta Package Provider"
-                value={
-                  (kppFormValues?.firstPackage &&
-                  typeof kppFormValues?.firstPackage === "object"
-                    ? kppFormValues?.firstPackage.label
-                    : "") as string
-                }
+                value="-"
+                // todo: dash for now should check the api to validate
+                // value={
+                //   (kppFormValues?.firstPackage &&
+                //   typeof kppFormValues?.firstPackage === "object"
+                //     ? kppFormValues?.firstPackage.label
+                //     : "") as string
+                // }
               />
             </div>
           </div>

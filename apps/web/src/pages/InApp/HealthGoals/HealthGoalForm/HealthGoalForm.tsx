@@ -39,7 +39,7 @@ const HealthGoalForm = () => {
     type: "text",
     placeholder: "Enter Health Goal Type",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 
@@ -48,7 +48,7 @@ const HealthGoalForm = () => {
     name: "healthGoal",
     placeholder: "Enter Health Goal",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 

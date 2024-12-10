@@ -3,7 +3,10 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
-import { MNFormSelectInputProps } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import {
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 import "./SignUpForm.scss";
 import {
   emailValidateChars,
@@ -41,8 +44,13 @@ const ContactInformation = () => {
     name: "streetAddress",
     type: "text",
     placeholder: "Street Address",
+    maxlength: 255,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
+      pattern: {
+        value: /^[A-Za-z0-9 ,.&#']+$/,
+        message: "Invalid street address",
+      },
     },
     showRequiredMarker: true,
   };
@@ -51,10 +59,11 @@ const ContactInformation = () => {
     return {
       label: "Province",
       name: "province",
-      placeholder: "Please select a Province",
+      placeholder: "Province",
       showRequiredMarker: true,
+      hideArrows: true,
       rules: {
-        required: "Please select a Province",
+        required: "This field is required.",
       },
       selectOptions: (provinces || []).map((value) => {
         return {
@@ -97,6 +106,7 @@ const ContactInformation = () => {
     }
   }, [watchProvinceField]);
   console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+
   const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Municipality / City",
@@ -115,7 +125,7 @@ const ContactInformation = () => {
         }
       ),
       rules: {
-        required: "Please select a Municipality / City",
+        required: "This field is required.",
       },
     };
   }, [selectedFilteredProvince]);
@@ -135,7 +145,7 @@ const ContactInformation = () => {
     showRequiredMarker: true,
     maxlength: DEFAULT_MAX,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
       validate: async (value: string) => {
@@ -147,7 +157,7 @@ const ContactInformation = () => {
               email: value,
             });
             if (respEmailValidate.isExists) {
-              return "User already exists.";
+              return "Email address is already taken";
             }
           } catch (error) {
             // silent error - api returns not found
@@ -164,7 +174,11 @@ const ContactInformation = () => {
     name: "contactNumber",
     label: "Contact Number",
     rules: {
-      required: "this is required",
+      required: "This field is required",
+      minLength: {
+        value: 10,
+        message: "Invalid contact number",
+      },
     },
     showRequiredMarker: true,
   };
@@ -185,7 +199,7 @@ const ContactInformation = () => {
         <MNFormSearchAutoComplete {...provinceField} />
       </div>
       <div className="field-row">
-        <MNFormSearchAutoComplete {...municipalityCityField} />
+        <MNFormSelectInput {...municipalityCityField} />
         <MNFormInput {...zipCodeField} />
       </div>
       <div className="field-row">

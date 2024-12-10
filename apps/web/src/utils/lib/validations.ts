@@ -21,16 +21,18 @@ export const DEFAULT_MIN_MAX = {
   },
 };
 
-export const DEFAULT_PATTERN = {
+export const DEFAULT_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[A-Za-zÑñ.\- ]+$/,
-    message: "Only alphabetic characters, '.', '-', 'ñ', 'Ñ', and spaces",
+    message: `Invalid ${fieldName}`,
   },
-};
+});
 
-export const SUFFIX_EXTN_PATTERN = {
+export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[IVJRSivjrs.]+$/,
-    message: "Only characters 'I', 'V', 'J', 'R', 'S', and '.'",
+    message: `Invalid ${fieldName}`,
   },
-};
+});
+
+export const DEFAULT_DATE_FORMAT = "MM/DD/YYYY";

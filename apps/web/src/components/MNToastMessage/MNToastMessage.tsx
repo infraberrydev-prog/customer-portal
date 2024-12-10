@@ -1,3 +1,4 @@
+import { IonIcon } from "@ionic/react";
 import { isEmpty } from "lodash";
 import React from "react";
 import { ToastContainer, toast, ToastOptions } from "react-toastify";
@@ -8,9 +9,13 @@ type ToastType = "success" | "error" | "info" | "warning";
 interface ToastParams {
   title?: string;
   message: string;
+  icon?: string;
 }
 
-export const showToast = (type: ToastType, { title, message }: ToastParams) => {
+export const showToast = (
+  type: ToastType,
+  { title, message, icon }: ToastParams
+) => {
   const options: ToastOptions = {
     position: "top-right",
     autoClose: 5000,
@@ -20,7 +25,7 @@ export const showToast = (type: ToastType, { title, message }: ToastParams) => {
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    icon: false,
+    icon: <IonIcon className="mn-toast-icon" src={icon} />,
   };
 
   toast[type](

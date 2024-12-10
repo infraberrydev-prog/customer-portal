@@ -26,6 +26,7 @@ import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
 } from "../../../../utils/lib/validations";
+import { alertCircleOutline } from "ionicons/icons";
 
 interface iLogInForm {
   emailAddress: string;
@@ -58,7 +59,7 @@ const LoginForm = () => {
     placeholder: "email@domain.com",
     maxlength: DEFAULT_MAX,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
       validate: emailValidateChars,
@@ -72,7 +73,7 @@ const LoginForm = () => {
     placeholder: "********",
     showPasswordHelper: true,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
   const rememberMeField: MNFormCheckboxProps = {
@@ -121,6 +122,7 @@ const LoginForm = () => {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
+        icon: alertCircleOutline,
         message: errorResp,
       });
       setFormLoading(false);

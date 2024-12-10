@@ -167,6 +167,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               onIonBlur={() => {
                 const checkValue = selectOptions.filter(
                   (option) =>
+                    option &&
+                    inputVal &&
                     option.label.toLowerCase() === inputVal.toLowerCase()
                 );
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
