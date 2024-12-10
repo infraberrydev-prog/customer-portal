@@ -7,6 +7,9 @@ export interface State {
 
   searchProvider: string | null;
   setSearchProvider: (searchProvider: string | null) => void;
+
+  loadingProviders: boolean;
+  setLoadingProviders: (loadingProviders: boolean) => void;
 }
 
 export const useHospitalPackageStore = createWithEqualityFn<State>((set) => ({
@@ -16,4 +19,7 @@ export const useHospitalPackageStore = createWithEqualityFn<State>((set) => ({
 
   searchProvider: null,
   setSearchProvider: (searchProvider: string | null) => set({ searchProvider }),
+
+  loadingProviders: false,
+  setLoadingProviders: (loadingProviders: boolean) => set({ loadingProviders }),
 }));
