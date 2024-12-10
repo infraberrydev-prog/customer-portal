@@ -50,7 +50,7 @@ interface iUserInfoForm {
   streetAddress: string;
   zipCode: string;
   emailAddress: string;
-  municipality: iSearchSelectOptions;
+  municipality: string;
   province: iSearchSelectOptions;
   contactNumber: string;
 }
@@ -69,7 +69,7 @@ const UserInfo = () => {
       gender: "",
       streetAddress: "",
       province: {},
-      municipality: {},
+      municipality: "",
       zipCode: "",
       contactNumber: "",
       dateOfBirth: "",
@@ -81,7 +81,7 @@ const UserInfo = () => {
     handleSubmit,
     watch,
     resetField,
-    formState: { isDirty },
+    formState: { isDirty, isValid },
   } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
 
@@ -166,8 +166,13 @@ const UserInfo = () => {
     type: "text",
     placeholder: "Enter Street Address",
     showRequiredMarker: true,
+    maxlength: 255,
     rules: {
       required: "Please Enter Street Address",
+      pattern: {
+        value: /^[A-Za-z0-9 ,.&#']+$/,
+        message: "Invalid street address",
+      },
     },
   };
 
@@ -213,7 +218,6 @@ const UserInfo = () => {
       const selectedProvince = watchProvinceField as iStaticOptions;
 
       return find(provinces, (value: Province) => {
-        console.log("VALR --- ", value, watchProvinceField);
         return value.provinceCode === selectedProvince.value;
       });
     } else {
@@ -221,6 +225,7 @@ const UserInfo = () => {
     }
   }, [watchProvinceField, provinces]);
   console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+
   const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Municipality / City",
@@ -242,7 +247,7 @@ const UserInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [selectedFilteredProvince]);
+  }, [selectedFilteredProvince, authUser]);
 
   const zipCodeField: MNFormInputProps = {
     label: "Zip Code",
@@ -262,11 +267,13 @@ const UserInfo = () => {
   const contactNumberField: MNFormInputProps = {
     label: "Contact Number",
     name: "contactNumber",
-    type: "text",
-    placeholder: "+63",
     showRequiredMarker: true,
     rules: {
       required: "Please Enter Contact Number",
+      minLength: {
+        value: 10,
+        message: "Invalid contact number",
+      },
     },
   };
 
@@ -294,7 +301,7 @@ const UserInfo = () => {
         gender: data?.gender,
         birthDate: dayjs(data?.dateOfBirth).format(DEFAULT_DATE_FORMAT),
         address: data?.streetAddress,
-        city: data?.municipality.value,
+        city: data?.municipality,
         postalCode: data?.zipCode,
       } as UpdateUserMediflex;
       console.info(userData);
@@ -342,11 +349,7 @@ const UserInfo = () => {
         },
       });
       resetField("municipality", {
-        defaultValue: {
-          key: authUser?.userDetails.cityMunicipalCode,
-          label: authUser?.userDetails.cityMunicipalName || "",
-          value: authUser?.userDetails.cityMunicipalCode,
-        },
+        defaultValue: authUser?.userDetails.cityMunicipalCode,
       });
       resetField("zipCode", { defaultValue: authUser?.userDetails.postalCode });
       resetField("contactNumber", {
@@ -357,7 +360,9 @@ const UserInfo = () => {
       });
       resetField("emailAddress", { defaultValue: authUser?.userDetails.email });
       resetField("dateRegistered", {
-        defaultValue: dayjs(authUser?.userDetails.dateRegistered).format(""),
+        defaultValue: dayjs(authUser?.userDetails.dateRegistered).format(
+          `${DEFAULT_DATE_FORMAT} hh:mm A`
+        ),
       });
     }
   };
@@ -367,6 +372,13 @@ const UserInfo = () => {
   }, [authUser]);
 
   const lastUpdateDate = dayjs(new Date()).format("MMM DD, YYYY hh:mm A");
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const charCode = event.key;
+    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
+    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
+      event.preventDefault();
+    }
+  };
   return (
     <div
       className={`user-info-card mn-card secondary mn-border-color ${breakpoint}`}
@@ -395,12 +407,18 @@ const UserInfo = () => {
             <MNFormSearchAutoComplete {...provinceField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormSearchAutoComplete {...municipalityCityField} />
+            <MNFormSelectInput {...municipalityCityField} />
             <MNFormInput className="user-info-inputs" {...zipCodeField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormInput className="user-info-inputs" {...emailField} />
-            <MNFormInput className="user-info-inputs" {...contactNumberField} />
+            <MNFormInput
+              className="user-info-inputs"
+              {...contactNumberField}
+              maxlength={10}
+              onKeyDown={handleKeyDown}
+              type="tel"
+            />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormInput
@@ -414,7 +432,7 @@ const UserInfo = () => {
       <MNButton
         className="user-info-save-btn"
         onClick={handleSubmit(onSubmit)}
-        disabled={!isDirty}
+        disabled={!isDirty || !isValid}
       >
         Save Changes
       </MNButton>
