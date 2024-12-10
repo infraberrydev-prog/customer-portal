@@ -157,7 +157,7 @@ const ContactInformation = () => {
               email: value,
             });
             if (respEmailValidate.isExists) {
-              return "User already exists.";
+              return "Email address is already taken";
             }
           } catch (error) {
             // silent error - api returns not found
