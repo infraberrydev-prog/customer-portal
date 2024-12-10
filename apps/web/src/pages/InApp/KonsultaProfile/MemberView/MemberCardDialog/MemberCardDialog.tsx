@@ -48,12 +48,13 @@ const MemberCardDialog = () => {
             <div className="digital-member-qr-footer">
               <KppLogo />
               <IonLabel>
-                ID No.{" "}
-                {
+                ID No. -
+                {/* TODO: temp MVP display dash - carespan API to validate */}
+                {/* {
                   (userKppProfile
                     ? userKppProfile?.beneficiary_id.toString()
                     : "") as string
-                }
+                } */}
               </IonLabel>
             </div>
           </div>
@@ -83,10 +84,12 @@ const MemberCardDialog = () => {
                   Konsulta Package Provider
                 </IonLabel>
                 <IonLabel className="id-number">
-                  {userKppProfile &&
+                  -
+                  {/* TODO: temp MVP display dash - carespan API to validate */}
+                  {/* {userKppProfile &&
                   userKppProfile.member_first_choice_provider_name
                     ? userKppProfile.member_first_choice_provider_name
-                    : "N/A"}
+                    : "N/A"} */}
                 </IonLabel>
               </div>
             </div>
