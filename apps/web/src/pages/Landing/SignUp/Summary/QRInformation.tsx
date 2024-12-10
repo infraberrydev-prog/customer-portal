@@ -77,22 +77,26 @@ const QRInformation = () => {
             <div className="field-row">
               <TextValuePair
                 text="Konsulta ID Number"
-                value={
-                  authUser && userKppProfile && userKppProfile.beneficiary_id
-                    ? userKppProfile.beneficiary_id.toString()
-                    : successKonsulta && successKonsulta.beneficiary_id
-                    ? successKonsulta.beneficiary_id.toString()
-                    : "0"
-                }
+                value="-"
+                // todo: dash for now should check the api to validate
+                // value={
+                //   authUser && userKppProfile && userKppProfile.beneficiary_id
+                //     ? userKppProfile.beneficiary_id.toString()
+                //     : successKonsulta && successKonsulta.beneficiary_id
+                //     ? successKonsulta.beneficiary_id.toString()
+                //     : "0"
+                // }
               />
               <TextValuePair
                 text="Konsulta Package Provider"
-                value={
-                  (kppFormValues?.firstPackage &&
-                  typeof kppFormValues?.firstPackage === "object"
-                    ? kppFormValues?.firstPackage.label
-                    : "") as string
-                }
+                value="-"
+                // todo: dash for now should check the api to validate
+                // value={
+                //   (kppFormValues?.firstPackage &&
+                //   typeof kppFormValues?.firstPackage === "object"
+                //     ? kppFormValues?.firstPackage.label
+                //     : "") as string
+                // }
               />
             </div>
           </div>
