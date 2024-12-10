@@ -37,6 +37,7 @@ import { updateUserProfile } from "services/auth";
 import { AxiosError } from "axios";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 
 interface iUserInfoForm {
   firstName: string;
@@ -90,11 +91,16 @@ const UserInfo = () => {
   const [provinces] = useLocationStore((store) => [store.provinces], shallow);
 
   const watchProvinceField = watch("province");
+  const max21yrsOldDate = dayjs()
+    .subtract(18, "year")
+    .format(DEFAULT_DATE_FORMAT);
+
   const dateOfBirthField: MNFormDateInputProps = {
     label: "Date of Birth",
     name: "dateOfBirth",
     title: "Date of Birth",
     presentation: "date",
+    max: max21yrsOldDate,
     showRequiredMarker: true,
     rules: {
       required: "This field is required.",
@@ -268,7 +274,7 @@ const UserInfo = () => {
     label: "Date of Registration",
     name: "dateRegistered",
     type: "text",
-    placeholder: "11/11/2024",
+    placeholder: DEFAULT_DATE_FORMAT,
     disabled: true,
   };
 
@@ -286,7 +292,7 @@ const UserInfo = () => {
         suffix: data?.extensionName,
         phoneNumber: data?.contactNumber,
         gender: data?.gender,
-        birthDate: dayjs(data?.dateOfBirth).format("MM-DD-YYYY"),
+        birthDate: dayjs(data?.dateOfBirth).format(DEFAULT_DATE_FORMAT),
         address: data?.streetAddress,
         city: data?.municipality.value,
         postalCode: data?.zipCode,
@@ -351,9 +357,7 @@ const UserInfo = () => {
       });
       resetField("emailAddress", { defaultValue: authUser?.userDetails.email });
       resetField("dateRegistered", {
-        defaultValue: dayjs(authUser?.userDetails.dateRegistered).format(
-          "MMM DD, YYYY"
-        ),
+        defaultValue: dayjs(authUser?.userDetails.dateRegistered).format(""),
       });
     }
   };

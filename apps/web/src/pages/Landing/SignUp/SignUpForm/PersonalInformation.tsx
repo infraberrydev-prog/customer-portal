@@ -14,6 +14,7 @@ import {
   MNFormDateInputProps,
 } from "../../../../components/forms/MNFormDateInput/MNFormDateInput";
 import {
+  DEFAULT_DATE_FORMAT,
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_PATTERN,
@@ -21,6 +22,7 @@ import {
   getMinLengthValidationMsg,
   SUFFIX_EXTN_PATTERN,
 } from "../../../../utils/lib/validations";
+import dayjs from "dayjs";
 
 const PersonalInformation = () => {
   const firstNameField: MNFormInputProps = {
@@ -99,12 +101,16 @@ const PersonalInformation = () => {
     },
     showRequiredMarker: true,
   };
+  const max21yrsOldDate = dayjs()
+    .subtract(18, "year")
+    .format(DEFAULT_DATE_FORMAT);
 
   const dateOfBirthField: MNFormDateInputProps = {
     label: "Date of Birth",
     name: "dateOfBirth",
     title: "Date of Birth",
     presentation: "date",
+    max: max21yrsOldDate,
     rules: {
       required: "This field is required.",
     },

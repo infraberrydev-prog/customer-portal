@@ -1,6 +1,7 @@
 export const getMinLengthValidationMsg = (length: number) => {
-  return `Must be at least ${length} ${length < 1 ? "character" : "characters"
-    }.`;
+  return `Must be at least ${length} ${
+    length < 1 ? "character" : "characters"
+  }.`;
 };
 
 export const getMaxLengthValidationMsg = (length: number) => {
@@ -27,9 +28,11 @@ export const DEFAULT_PATTERN = (fieldName: string) => ({
   },
 });
 
-export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ( {
+export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[IVJRSivjrs.]+$/,
     message: `Invalid ${fieldName}`,
   },
 });
+
+export const DEFAULT_DATE_FORMAT = "MM/DD/YYYY";
