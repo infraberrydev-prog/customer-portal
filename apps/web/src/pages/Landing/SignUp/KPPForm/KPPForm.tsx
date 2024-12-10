@@ -93,7 +93,7 @@ const KPPForm = () => {
     type: "text",
     placeholder: "00-000000000-0",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       pattern: {
         value: /^\d{2}-\d{9}-\d$/,
         message:
@@ -115,7 +115,7 @@ const KPPForm = () => {
     name: "memberType",
     className: "ion-no-padding ion-no-margin kkp-radio-group",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
     showRequiredMarker: true,
   };
@@ -134,7 +134,7 @@ const KPPForm = () => {
     name: "registrationType",
     className: "ion-no-padding ion-no-margin kkp-radio-group",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
     showRequiredMarker: true,
   };
@@ -188,7 +188,7 @@ const KPPForm = () => {
         };
       }),
       rules: {
-        required: "This is required.",
+        required: "This field is required.",
       },
       showRequiredMarker: true,
       onSearch: async (query: string) => {

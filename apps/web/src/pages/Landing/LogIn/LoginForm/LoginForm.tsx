@@ -58,7 +58,7 @@ const LoginForm = () => {
     placeholder: "email@domain.com",
     maxlength: DEFAULT_MAX,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
       validate: emailValidateChars,
@@ -72,7 +72,7 @@ const LoginForm = () => {
     placeholder: "********",
     showPasswordHelper: true,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
   const rememberMeField: MNFormCheckboxProps = {

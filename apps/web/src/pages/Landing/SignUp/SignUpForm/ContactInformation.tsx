@@ -42,7 +42,7 @@ const ContactInformation = () => {
     type: "text",
     placeholder: "Street Address",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
     showRequiredMarker: true,
   };
@@ -54,7 +54,7 @@ const ContactInformation = () => {
       placeholder: "Please select a Province",
       showRequiredMarker: true,
       rules: {
-        required: "This is required.",
+        required: "This field is required.",
       },
       selectOptions: (provinces || []).map((value) => {
         return {
@@ -115,7 +115,7 @@ const ContactInformation = () => {
         }
       ),
       rules: {
-        required: "This is required.",
+        required: "This field is required.",
       },
     };
   }, [selectedFilteredProvince]);
@@ -135,7 +135,7 @@ const ContactInformation = () => {
     showRequiredMarker: true,
     maxlength: DEFAULT_MAX,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
       validate: async (value: string) => {
@@ -164,7 +164,7 @@ const ContactInformation = () => {
     name: "contactNumber",
     label: "Contact Number",
     rules: {
-      required: "this is required",
+      required: "This field is required",
     },
     showRequiredMarker: true,
   };

@@ -97,7 +97,7 @@ const UserInfo = () => {
     presentation: "date",
     showRequiredMarker: true,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 
@@ -108,7 +108,7 @@ const UserInfo = () => {
     placeholder: "Enter First Name",
     showRequiredMarker: true,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
   const lastNameField: MNFormInputProps = {
@@ -118,7 +118,7 @@ const UserInfo = () => {
     placeholder: "Enter Last Name",
     showRequiredMarker: true,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 
@@ -233,7 +233,7 @@ const UserInfo = () => {
         }
       ),
       rules: {
-        required: "This is required.",
+        required: "This field is required.",
       },
     };
   }, [selectedFilteredProvince]);
