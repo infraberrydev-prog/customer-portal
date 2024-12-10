@@ -120,6 +120,13 @@
       margin-bottom: 10px;
     }
   }
+
+  &.summary-dependent {
+
+    .mn-flex {
+      width: 100%;
+    }
+  }
 }
 .pair {
   font-weight: 400;
