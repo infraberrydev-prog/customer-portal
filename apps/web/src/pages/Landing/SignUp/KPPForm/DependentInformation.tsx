@@ -70,9 +70,9 @@ const DependentInformation = () => {
           type: "text",
           placeholder: "Enter First Name",
           rules: {
-            required: "This is required.",
+            required: "This field is required.",
             ...DEFAULT_MIN_MAX,
-            ...DEFAULT_PATTERN,
+            ...DEFAULT_PATTERN('first name'),
           },
           showRequiredMarker: true,
         };
@@ -83,9 +83,9 @@ const DependentInformation = () => {
           type: "text",
           placeholder: "Enter Last Name",
           rules: {
-            required: "This is required.",
+            required: "This field is required.",
             ...DEFAULT_MIN_MAX,
-            ...DEFAULT_PATTERN,
+            ...DEFAULT_PATTERN('last name'),
           },
       
           showRequiredMarker: true,
@@ -98,7 +98,7 @@ const DependentInformation = () => {
           placeholder: "Enter Middle Name",
           rules: {
             ...DEFAULT_MIN_MAX,
-            ...DEFAULT_PATTERN,
+            ...DEFAULT_PATTERN('middle name'),
           },
         };
 
@@ -116,7 +116,7 @@ const DependentInformation = () => {
               value: 1,
               message: getMinLengthValidationMsg(1),
             },
-            ...SUFFIX_EXTN_PATTERN,
+            ...SUFFIX_EXTN_PATTERN('Extension / Suffix'),
           },
         };
 
@@ -132,7 +132,7 @@ const DependentInformation = () => {
             };
           }),
           rules: {
-            required: "This is required.",
+            required: "This field is required.",
           },
           showRequiredMarker: true,
           onSearch: async (query: string) => {

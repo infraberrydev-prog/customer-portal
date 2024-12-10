@@ -78,7 +78,7 @@ const SignUpForm = () => {
     name: "kppSignUp",
     className: "ion-no-padding ion-no-margin signup-radio-group",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
     showRequiredMarker: true,
   };

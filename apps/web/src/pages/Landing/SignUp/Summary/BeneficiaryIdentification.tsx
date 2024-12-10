@@ -82,7 +82,7 @@ const BeneficiaryIdentification = () => {
         </div>
       </div>
       {kppFormValues?.memberType === KPP_MEMBER_TYPE_CONFIG.MEMBER.id && (
-        <div className="fields-container">
+        <div className="fields-container summary-dependent">
           {!isEmpty(kppFormValues?.dependents) && (
             <IonLabel className="field-title">
               Minor Dependents Declaration

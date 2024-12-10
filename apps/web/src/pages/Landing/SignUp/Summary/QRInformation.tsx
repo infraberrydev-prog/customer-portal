@@ -37,9 +37,9 @@ const QRInformation = () => {
                   : "0"
               }
               className="summary-qr-code"
-              size={256}
+              size={100}
               style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-              viewBox={`0 0 256 256`}
+              viewBox={`0 0 100 100`}
             />
           </div>
           <div className="field-info">
@@ -48,7 +48,7 @@ const QRInformation = () => {
                 ? `${authUser.userDetails.lastName}, ${authUser.userDetails.firstName}`
                 : `${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`
             }`}</IonLabel>
-            <div className="field-row">
+            <div className="field-row top-details">
               <TextValuePair
                 text="Gender"
                 value={

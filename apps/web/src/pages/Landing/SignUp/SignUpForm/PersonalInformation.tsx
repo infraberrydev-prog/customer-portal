@@ -30,9 +30,9 @@ const PersonalInformation = () => {
     placeholder: "Enter First Name",
     maxlength: DEFAULT_MAX,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN,
+      ...DEFAULT_PATTERN('first name'),
     },
     showRequiredMarker: true,
   };
@@ -43,9 +43,9 @@ const PersonalInformation = () => {
     placeholder: "Enter Last Name",
     maxlength: DEFAULT_MAX,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN,
+      ...DEFAULT_PATTERN('last name'),
     },
 
     showRequiredMarker: true,
@@ -59,7 +59,7 @@ const PersonalInformation = () => {
     maxlength: DEFAULT_MAX,
     rules: {
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN,
+      ...DEFAULT_PATTERN('middle name'),
     },
   };
 
@@ -78,7 +78,7 @@ const PersonalInformation = () => {
         value: 1,
         message: getMinLengthValidationMsg(1),
       },
-      ...SUFFIX_EXTN_PATTERN,
+      ...SUFFIX_EXTN_PATTERN('Extension / Suffix'),
     },
   };
 
@@ -106,7 +106,7 @@ const PersonalInformation = () => {
     title: "Date of Birth",
     presentation: "date",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
     showRequiredMarker: true,
   };
