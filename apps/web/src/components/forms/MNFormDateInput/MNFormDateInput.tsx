@@ -21,8 +21,8 @@ export interface MNFormDateInputProps
   className?: string;
   rules?: RegisterOptions;
   label?: string;
-  min?: number;
-  max?: number;
+  min?: string;
+  max?: string;
   isFormComponent?: boolean;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;

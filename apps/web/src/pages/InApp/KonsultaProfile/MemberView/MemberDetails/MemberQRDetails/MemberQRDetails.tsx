@@ -32,20 +32,22 @@ const MemberQRDetails = () => {
           <KeyValuePair
             className="qr-details-item"
             keyText="Konsulta ID Number"
-            value={
-              (userKppProfile
-                ? userKppProfile?.beneficiary_id.toString()
-                : "") as string
-            }
+            value={"-"}
+            // TODO: as MVP temp - display dash
+            // value={
+            //   (userKppProfile
+            //     ? userKppProfile?.beneficiary_id.toString()
+            //     : "") as string
+            // }
           />
           <KeyValuePair
             className="qr-details-item provider"
             keyText="Konsulta Package Provider"
-            value={
-              (userKppProfile
-                ? userKppProfile?.member_first_choice_provider_name
-                : "") as string
-            }
+            value={"-"}
+            // TODO: as MVP temp - display dash
+            // (userKppProfile
+            //   ? userKppProfile?.member_first_choice_provider_name
+            //   : "") as string
           />
         </div>
         <div className="mn-flex">

@@ -85,6 +85,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
+        console.log("value --------- ", value);
         return (
           <div className="mn-select-cta">
             {label && (
@@ -120,11 +121,9 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               expandedIcon={chevronUp}
               toggleIcon={chevronDown}
             >
-              {labelIcon && <IonIcon
-                slot="start"
-                icon={labelIcon}
-                aria-hidden="true"
-              />}
+              {labelIcon && (
+                <IonIcon slot="start" icon={labelIcon} aria-hidden="true" />
+              )}
               {selectOptions &&
                 selectOptions.map((option, index) => {
                   return (
