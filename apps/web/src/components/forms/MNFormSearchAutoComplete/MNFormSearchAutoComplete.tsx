@@ -40,6 +40,7 @@ export interface MNFormSearchAutoCompleteProps {
   customOnChange?: (value: string | iSearchSelectOptions) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
+  hideArrows?: boolean;
   queryLoading?: boolean;
 }
 
@@ -56,6 +57,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   customOnChange,
   showRequiredMarker,
   showOptionalMarker,
+  hideArrows,
   queryLoading,
 }) => {
   const {
@@ -68,7 +70,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
-  const [loading, setLoading] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
 
   const formLoading = useFormsStore((state) => state.formLoading);
@@ -78,14 +79,11 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const debouncedSearch = useMemo(() => {
     return debounce(async (query: string) => {
       if (onSearch) {
-        setLoading(true);
         try {
           const results = await onSearch(query);
           setOptions(!isEmpty(results) ? results : selectOptions);
         } catch (error) {
           console.error("Error fetching search options:", error);
-        } finally {
-          setLoading(false);
         }
       } else {
         // Static filtering fallback
@@ -135,10 +133,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
     setOptions(selectOptions);
   }, [selectOptions]);
 
-  useEffect(() => {
-    setLoading(!!queryLoading);
-  }, [queryLoading]);
-  console.log("loading ---- ", loading);
   return (
     <Controller
       control={control}
@@ -169,11 +163,22 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               type="text"
               mode="md"
               fill="outline"
-              onIonFocus={() => setShowDropdown(true)}
+              // onIonFocus={() => setShowDropdown(true)}
+              onIonBlur={() => {
+                const checkValue = selectOptions.filter(
+                  (option) =>
+                    option.label.toLowerCase() === inputVal.toLowerCase()
+                );
+                // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
+                if (isEmpty(checkValue)) {
+                  onChange("");
+                }
+              }}
               placeholder={placeholder}
               value={inputVal}
               onIonInput={({ detail: { value } }) => {
                 if (value !== searchTerm) {
+                  setShowDropdown(true);
                   setSearchTerm(value || "");
                   onChange(value);
                 }
@@ -199,25 +204,29 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 {hasErrors && (
                   <IonIcon icon={alertCircleOutline} color={"danger"} />
                 )}
-                <IonIcon
-                  className={`mn-search-icons ${showDropdown ? "up" : "down"}`}
-                  src={showDropdown ? chevronUp : chevronDown}
-                ></IonIcon>
+                {!hideArrows && (
+                  <IonIcon
+                    className={`mn-search-icons ${
+                      showDropdown ? "up" : "down"
+                    }`}
+                    src={showDropdown ? chevronUp : chevronDown}
+                  ></IonIcon>
+                )}
               </div>
             </IonInput>
-            {showDropdown && (
+            {showDropdown && !isEmpty(searchTerm) && (
               <IonList
                 className={`mn-autocomplete-dropdown ${hasErrors && "error"}`}
               >
-                {loading && (
+                {queryLoading && (
                   <IonItem lines="none">
                     <IonSpinner color="primary" />
                   </IonItem>
                 )}
-                {!loading &&
-                  options.map((option) => (
+                {!queryLoading &&
+                  options.map((option, index) => (
                     <div
-                      key={option.value}
+                      key={`${option.value}_${index}`}
                       className={`mn-search-item`}
                       onMouseDown={() => {
                         handleSelect(option);
@@ -229,7 +238,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                       </IonLabel>
                     </div>
                   ))}
-                {!loading && options.length === 0 && (
+                {!queryLoading && options.length === 0 && (
                   <div className="mn-search-item">
                     <IonLabel className="mn-search-item-label dark">
                       No results found

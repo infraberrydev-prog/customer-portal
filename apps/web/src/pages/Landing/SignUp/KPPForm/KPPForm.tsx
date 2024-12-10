@@ -54,10 +54,15 @@ export interface iKPPForm {
 
 const KPPForm = () => {
   useHospitalPackageProvider();
-  const [hospitalProviders, setSearchProvider] = useHospitalPackageStore(
-    (state) => [state.hospitalProviders, state.setSearchProvider],
-    shallow
-  );
+  const [hospitalProviders, setSearchProvider, loadingProviders] =
+    useHospitalPackageStore(
+      (state) => [
+        state.hospitalProviders,
+        state.setSearchProvider,
+        state.loadingProviders,
+      ],
+      shallow
+    );
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
   const { showDialog } = useMNDialogStore();
@@ -76,7 +81,12 @@ const KPPForm = () => {
       ...kppFormValues,
     },
   });
-  const { handleSubmit, watch, setValue, formState } = useFormMethods;
+  const {
+    handleSubmit,
+    watch,
+    setValue,
+    formState: { isValid },
+  } = useFormMethods;
   const philHealthField: MNFormInputProps = {
     label: "PhilHealth Identification Number",
     name: "philHealthId",
@@ -132,7 +142,9 @@ const KPPForm = () => {
     return {
       label: "Previous Konsulta Package Provider (KPP)",
       name: "previousPackage",
-      placeholder: "Provider Name",
+      placeholder: "Search Search Provider Name or Location or Location",
+      hideArrows: true,
+      queryLoading: loadingProviders,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -159,13 +171,15 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider]);
+  }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
   const firstPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "1st Choice of Konsulta Package Provider (KPP)",
       name: "firstPackage",
-      placeholder: "Provider Name",
+      placeholder: "Search Provider Name or Location",
+      hideArrows: true,
+      queryLoading: loadingProviders,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -174,7 +188,7 @@ const KPPForm = () => {
         };
       }),
       rules: {
-        required: "Please provider Name",
+        required: "This is required.",
       },
       showRequiredMarker: true,
       onSearch: async (query: string) => {
@@ -195,13 +209,14 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider]);
+  }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
   const secondPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "2nd Choice of Konsulta Package Provider (KPP)",
       name: "secondPackage",
-      placeholder: "Provider Name",
+      placeholder: "Search Provider Name or Location",
+      hideArrows: true,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -209,6 +224,7 @@ const KPPForm = () => {
           label: item.provider_name,
         };
       }),
+      queryLoading: loadingProviders,
       onSearch: async (query: string) => {
         setSearchProvider(query);
         // todo: recheck implementation - for enhancements
@@ -228,7 +244,7 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider]);
+  }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
     console.log("data --- ", data);
@@ -250,15 +266,6 @@ const KPPForm = () => {
     }
   }, [watchRegistrationType]);
 
-  // Watch all form fields
-  const formValues = watch();
-
-  // Check if all required fields have values
-  const isFormValid =
-    formValues.philHealthId &&
-    formValues.memberType &&
-    formValues.registrationType &&
-    formValues.firstPackage;
   return (
     <div
       className={`kpp-form-card ${breakpoint} mn-card secondary mn-bd-color`}
@@ -330,7 +337,6 @@ const KPPForm = () => {
             color={isEmpty(authUser) ? "primary" : ""}
             onClick={() => {
               // show dialog if the form has been touched
-              console.info(formState);
               showDialog({ dialogComponent: <WarningDialog /> });
               // if (formState.isDirty) {
               //   showDialog({ dialogComponent: <WarningDialog /> });
@@ -341,7 +347,7 @@ const KPPForm = () => {
           >
             {authUser ? "Back to Konsulta Profile" : "Previous"}
           </MNButton>
-          <MNButton onClick={handleSubmit(onSubmit)} disabled={!isFormValid}>
+          <MNButton onClick={handleSubmit(onSubmit)} disabled={!isValid}>
             Next
           </MNButton>
         </div>

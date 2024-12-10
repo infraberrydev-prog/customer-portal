@@ -13,6 +13,14 @@ import MNFormSearchAutoComplete, {
 import { useHospitalPackageStore } from "../../../../stores/global/provider";
 import { shallow } from "zustand/shallow";
 
+import {
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
+} from "../../../../utils/lib/validations";
+
 const DependentInformation = () => {
   const { fields, append, remove } = useFieldArray({
     name: "dependents",
@@ -55,12 +63,18 @@ const DependentInformation = () => {
         The beneficiary is considered a minor if under 21, and a parent or
         guardian must act as the signatory.
       </p>
-      {fields.map((_, index) => {
+      {fields.map((field, index) => {
         const firstNameField: MNFormInputProps = {
           label: "First Name",
           name: `dependents.${index}.firstName`,
           type: "text",
           placeholder: "Enter First Name",
+          rules: {
+            required: "This is required.",
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN,
+          },
+          showRequiredMarker: true,
         };
 
         const lastNameField: MNFormInputProps = {
@@ -68,6 +82,13 @@ const DependentInformation = () => {
           name: `dependents.${index}.lastName`,
           type: "text",
           placeholder: "Enter Last Name",
+          rules: {
+            required: "This is required.",
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN,
+          },
+      
+          showRequiredMarker: true,
         };
 
         const middleNameField: MNFormInputProps = {
@@ -75,6 +96,10 @@ const DependentInformation = () => {
           name: `dependents.${index}.middleName`,
           type: "text",
           placeholder: "Enter Middle Name",
+          rules: {
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN,
+          },
         };
 
         const extensionNameField: MNFormInputProps = {
@@ -82,12 +107,23 @@ const DependentInformation = () => {
           name: `dependents.${index}.extensionName`,
           type: "text",
           placeholder: "Jr., Sr., I, II, III, etc. ",
+          rules: {
+            maxLength: {
+              value: 3,
+              message: getMaxLengthValidationMsg(3),
+            },
+            minLength: {
+              value: 1,
+              message: getMinLengthValidationMsg(1),
+            },
+            ...SUFFIX_EXTN_PATTERN,
+          },
         };
 
         const firstPackageField: MNFormSearchAutoCompleteProps = {
           label: "1st Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.firstPackage`,
-          placeholder: "Provider Name",
+          placeholder: "Search Provider Name or Location",
           selectOptions: (hospitalProviders || []).map((item) => {
             return {
               value: item.provider_code,
@@ -96,7 +132,7 @@ const DependentInformation = () => {
             };
           }),
           rules: {
-            required: "Please provider Name",
+            required: "This is required.",
           },
           showRequiredMarker: true,
           onSearch: async (query: string) => {
@@ -122,7 +158,8 @@ const DependentInformation = () => {
         const secondPackageField: MNFormSearchAutoCompleteProps = {
           label: "2nd Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.secondPackage`,
-          placeholder: "Provider Name",
+          placeholder: "Search Provider Name or Location",
+          hideArrows: true,
           selectOptions: (hospitalProviders || []).map((item) => {
             return {
               value: item.provider_code,
@@ -151,7 +188,7 @@ const DependentInformation = () => {
         };
 
         return (
-          <div className="fields-container" key={index}>
+          <div className="fields-container" key={field.id}>
             <div className="field-header">
               <IonLabel className="field-title">Dependent {index + 1}</IonLabel>
               <div>

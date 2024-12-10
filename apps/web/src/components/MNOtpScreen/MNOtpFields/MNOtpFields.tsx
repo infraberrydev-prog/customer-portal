@@ -12,6 +12,8 @@ import { generateOtpSend } from "../../../services/auth";
 import { showToast } from "../../MNToastMessage/MNToastMessage";
 import { getApiErrorMsg } from "../../../utils/global";
 import { AxiosError } from "axios";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 
 const OTP_COOLDOWN = 300;
 interface iMNOtpFields {
@@ -20,6 +22,7 @@ interface iMNOtpFields {
 }
 
 const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
+  const { renderPage } = useLoginStore();
   const { isCooldown, setIsCooldown, timeLeft, setTimeLeft } =
     useCountdownTimer({ cooldownTime: OTP_COOLDOWN });
 
@@ -33,13 +36,15 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
   const isVerifyPending = false; // todo: change this from API - ignore this
 
   useEffect(() => {
-    // set cooldown into true | added 3sec delay for the swipe transition
-    setTimeout(() => setIsCooldown(true), 3000);
+    // check if the rendered page is OTP page, since this component is loaded together with login page we have to reset timer
+    if (renderPage === RENDER_PAGE.otp) {
+      setIsCooldown(true);
+    }
 
     return () => {
       setOtpCode("");
     };
-  }, []);
+  }, [renderPage]);
 
   const { setFormLoading } = useFormsStore();
 
@@ -165,7 +170,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         >
           {isCooldown
             ? `I didn't receive a code ${formatTime(timeLeft)}`
-            : "I didn't receive a code, resend"}
+            : <span className="resend">I didn't receive a code, <span>Resend</span></span>}
         </button>
       </div>
       <MNButton
