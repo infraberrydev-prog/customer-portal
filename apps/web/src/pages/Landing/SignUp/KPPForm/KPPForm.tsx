@@ -54,10 +54,15 @@ export interface iKPPForm {
 
 const KPPForm = () => {
   useHospitalPackageProvider();
-  const [hospitalProviders, setSearchProvider] = useHospitalPackageStore(
-    (state) => [state.hospitalProviders, state.setSearchProvider],
-    shallow
-  );
+  const [hospitalProviders, setSearchProvider, loadingProviders] =
+    useHospitalPackageStore(
+      (state) => [
+        state.hospitalProviders,
+        state.setSearchProvider,
+        state.loadingProviders,
+      ],
+      shallow
+    );
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
   const { showDialog } = useMNDialogStore();
@@ -139,6 +144,7 @@ const KPPForm = () => {
       name: "previousPackage",
       placeholder: "Search Search Provider Name or Location or Location",
       hideArrows: true,
+      queryLoading: loadingProviders,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -165,7 +171,7 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider]);
+  }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
   const firstPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
@@ -173,6 +179,7 @@ const KPPForm = () => {
       name: "firstPackage",
       placeholder: "Search Provider Name or Location",
       hideArrows: true,
+      queryLoading: loadingProviders,
       selectOptions: (hospitalProviders || []).map((item) => {
         return {
           value: item.provider_code,
@@ -202,7 +209,7 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider]);
+  }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
   const secondPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
@@ -217,6 +224,7 @@ const KPPForm = () => {
           label: item.provider_name,
         };
       }),
+      queryLoading: loadingProviders,
       onSearch: async (query: string) => {
         setSearchProvider(query);
         // todo: recheck implementation - for enhancements
@@ -236,7 +244,7 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider]);
+  }, [hospitalProviders, setSearchProvider, loadingProviders]);
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
     console.log("data --- ", data);

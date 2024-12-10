@@ -6,20 +6,20 @@ import { getProviders } from "../services/kpp/provider";
 import { shallow } from "zustand/shallow";
 
 const useHospitalPackageProvider = () => {
-  const [setHospitalProviders, searchProvider] = useHospitalPackageStore(
-    (state) => [state.setHospitalProviders, state.searchProvider],
-    shallow
-  );
+  const [setHospitalProviders, searchProvider, setLoadingProviders] =
+    useHospitalPackageStore(
+      (state) => [
+        state.setHospitalProviders,
+        state.searchProvider,
+        state.setLoadingProviders,
+      ],
+      shallow
+    );
 
-  const { data: respHospitalProviders } = useQuery({
+  const { data: respHospitalProviders, isLoading } = useQuery({
     queryKey: ["GET_ALL_LOCATIONS", searchProvider],
     queryFn: async () => {
-      if (
-        isNull(searchProvider) ||
-        isEmpty(searchProvider) ||
-        searchProvider.length < 3
-      )
-        return null;
+      if (isNull(searchProvider) || isEmpty(searchProvider)) return null;
       const resp = await getProviders({
         searchValue: searchProvider,
       });
@@ -28,6 +28,10 @@ const useHospitalPackageProvider = () => {
     refetchOnWindowFocus: false,
     retry: 1,
   });
+
+  useEffect(() => {
+    setLoadingProviders(isLoading);
+  }, [isLoading]);
 
   useEffect(() => {
     if (respHospitalProviders) {
