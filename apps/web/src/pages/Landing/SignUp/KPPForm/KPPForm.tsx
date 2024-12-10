@@ -97,7 +97,7 @@ const KPPForm = () => {
       pattern: {
         value: /^\d{2}-\d{9}-\d$/,
         message:
-          "Invalid format. Use numbers and dash (-) only, ex: 00-000000000-0",
+          "Invalid PhilHealth Identification Number",
       },
     },
     showRequiredMarker: true,
