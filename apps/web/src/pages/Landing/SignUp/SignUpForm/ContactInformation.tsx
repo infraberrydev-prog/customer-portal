@@ -54,7 +54,7 @@ const ContactInformation = () => {
       placeholder: "Please select a Province",
       showRequiredMarker: true,
       rules: {
-        required: "Please select a Province",
+        required: "This is required.",
       },
       selectOptions: (provinces || []).map((value) => {
         return {
@@ -115,7 +115,7 @@ const ContactInformation = () => {
         }
       ),
       rules: {
-        required: "Please select a Municipality / City",
+        required: "This is required.",
       },
     };
   }, [selectedFilteredProvince]);

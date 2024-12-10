@@ -233,7 +233,7 @@ const UserInfo = () => {
         }
       ),
       rules: {
-        required: "Please select a Municipality / City",
+        required: "This is required.",
       },
     };
   }, [selectedFilteredProvince]);
