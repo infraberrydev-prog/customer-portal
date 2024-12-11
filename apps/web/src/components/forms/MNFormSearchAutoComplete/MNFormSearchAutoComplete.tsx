@@ -179,7 +179,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               onIonBlur={() => {
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
                 console.log("selectedItem --- ", selectedItem, value);
-                if (!selectedItem) {
+                if (!selectedItem && typeof value !== "object") {
                   setError(name, {
                     type: "required",
                     message: "This field is required.",
