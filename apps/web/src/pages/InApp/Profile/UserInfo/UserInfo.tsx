@@ -195,7 +195,7 @@ const UserInfo = () => {
     label: "Street Address",
     name: "streetAddress",
     type: "text",
-    placeholder: "Enter Street Address",
+    placeholder: "Street Address",
     showRequiredMarker: true,
     maxlength: 255,
     rules: {
@@ -211,7 +211,7 @@ const UserInfo = () => {
     return {
       label: "Province",
       name: "province",
-      placeholder: "Please select a Province",
+      placeholder: "Province",
       showRequiredMarker: true,
       rules: {
         required: "This field is required.",
