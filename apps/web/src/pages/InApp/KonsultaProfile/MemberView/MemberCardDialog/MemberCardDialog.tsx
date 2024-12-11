@@ -11,6 +11,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import QRCode from "react-qr-code";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
+import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
 
 const MemberCardDialog = () => {
   const { setIsOpen } = useMNDialogStore();
@@ -66,7 +67,7 @@ const MemberCardDialog = () => {
             <IonLabel className="id-name">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {authUser && authUser.userDetails.is_kpp_member && userKppProfile
-                ? (userKppProfile.membership_type == "DEPENDENT" ? "Dependent" : "Member")
+                ? (userKppProfile.membership_type == KPP_MEMBER_TYPE_CONFIG.DEPENDENT.id ? "Dependent" : "Member")
                 : "Non-Member"}
             </IonChip>
             <div className="id-member-details-cntr">
