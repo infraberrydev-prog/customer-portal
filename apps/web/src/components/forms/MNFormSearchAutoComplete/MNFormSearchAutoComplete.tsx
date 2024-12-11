@@ -64,6 +64,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const {
     control,
     formState: { defaultValues, errors },
+    setError,
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
@@ -71,7 +72,12 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
-  const [showDropdown, setShowDropdown] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false); // add this if the user is select from the dropdown and not by typing it
+
+  const [selectedItem, setSelectedItem] = useState<null | iSearchSelectOptions>(
+    null
+  );
+
   const formLoading = useFormsStore((state) => state.formLoading);
   // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
   const hasErrors = !!get(errors, name);
@@ -125,6 +131,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const handleSelect = (option: iSearchSelectOptions) => {
     setSearchTerm(option.label);
     setShowDropdown(false);
+    setSelectedItem(option);
     customOnChange?.(option || "");
   };
 
@@ -170,15 +177,13 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               fill="outline"
               // onIonFocus={() => setShowDropdown(true)}
               onIonBlur={() => {
-                const checkValue = selectOptions.filter(
-                  (option) =>
-                    option &&
-                    inputVal &&
-                    option.label.toLowerCase() === inputVal.toLowerCase()
-                );
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
-                if (isEmpty(checkValue)) {
-                  onChange("");
+                console.log("selectedItem --- ", selectedItem, value);
+                if (!selectedItem) {
+                  setError(name, {
+                    type: "required",
+                    message: "This field is required.",
+                  });
                 }
               }}
               placeholder={placeholder}
@@ -188,6 +193,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   setShowDropdown(true);
                   setSearchTerm(value || "");
                   onChange(value);
+                  setSelectedItem(null);
                 }
               }}
               readonly={formLoading}
