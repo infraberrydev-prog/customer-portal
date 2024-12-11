@@ -65,8 +65,8 @@ const MemberCardDialog = () => {
           <div className="id-details">
             <IonLabel className="id-name">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              {authUser && authUser.userDetails.is_kpp_member
-                ? "Member"
+              {authUser && authUser.userDetails.is_kpp_member && userKppProfile
+                ? (userKppProfile.membership_type == "DEPENDENT" ? "Dependent" : "Member")
                 : "Non-Member"}
             </IonChip>
             <div className="id-member-details-cntr">

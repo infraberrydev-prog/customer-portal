@@ -43,7 +43,7 @@ const MemberKppIdCard = () => {
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {authUser && authUser?.userDetails.is_kpp_member && userKppProfile
-                ? "Member"
+                ? (userKppProfile.membership_type == "DEPENDENT" ? "Dependent" : "Member")
                 : "Non-Member"}
             </IonChip>
           </div>
