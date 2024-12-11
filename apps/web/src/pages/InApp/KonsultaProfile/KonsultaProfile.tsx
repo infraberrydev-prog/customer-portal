@@ -28,13 +28,18 @@ const KonsultaProfile = () => {
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
-        <div className="konsulta-contents">
+        <div className={`konsulta-contents ${breakpoint}`}>
           <div className="gc-banner-cntr">
             <KPPBanner />
             <MNButton
               fill="outline"
               className="learn-konsulta-btn"
-              onClick={() => {}}
+              onClick={() => {
+                window.open(
+                  "https://www.philhealth.gov.ph/konsulta/",
+                  "_blank"
+                );
+              }}
               children={
                 <>
                   Learn more about Konsulta &nbsp;

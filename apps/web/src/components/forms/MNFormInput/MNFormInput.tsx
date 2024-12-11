@@ -76,6 +76,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
   const {
     control,
     formState: { errors },
+    setError,
   } = useFormContext();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -118,6 +119,14 @@ export const MNFormInput = (props: MNFormInputProps) => {
             <IonInput
               autocomplete="new-password"
               {...remainingProps}
+              onIonBlur={() => {
+                if (isEmpty(value) && rules && rules?.required) {
+                  setError(name, {
+                    type: "required",
+                    message: "This field is required.",
+                  });
+                }
+              }}
               readonly={isFormComponent && formLoading}
               type={type === "password" && showPassword ? "text" : type}
               mode="md"

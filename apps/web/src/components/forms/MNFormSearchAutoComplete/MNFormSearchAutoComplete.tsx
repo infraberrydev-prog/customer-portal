@@ -20,6 +20,7 @@ import {
 import "./MNFormSearchAutoComplete.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
+import { get } from "lodash";
 
 export interface iSearchSelectOptions {
   value: string | number | undefined;
@@ -63,6 +64,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const {
     control,
     formState: { defaultValues, errors },
+    setError,
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
@@ -70,10 +72,19 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const [searchTerm, setSearchTerm] = useState<string>("");
 
   const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
-  const [showDropdown, setShowDropdown] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false); // add this if the user is select from the dropdown and not by typing it
+
+  const [selectedItem, setSelectedItem] = useState<null | iSearchSelectOptions>(
+    null
+  );
 
   const formLoading = useFormsStore((state) => state.formLoading);
-  const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  const hasErrors = !!get(errors, name);
+
+  const errorMessage = !isEmpty(get(errors, `${name}.message`))
+    ? get(errors, `${name}.message`)
+    : "Input invalid";
 
   // Debounce the search function
   const debouncedSearch = useMemo(() => {
@@ -120,6 +131,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const handleSelect = (option: iSearchSelectOptions) => {
     setSearchTerm(option.label);
     setShowDropdown(false);
+    setSelectedItem(option);
     customOnChange?.(option || "");
   };
 
@@ -165,15 +177,26 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               fill="outline"
               // onIonFocus={() => setShowDropdown(true)}
               onIonBlur={() => {
-                const checkValue = selectOptions.filter(
-                  (option) =>
-                    option &&
-                    inputVal &&
-                    option.label.toLowerCase() === inputVal.toLowerCase()
-                );
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
-                if (isEmpty(checkValue)) {
-                  onChange("");
+                if (!selectedItem && typeof value !== "object") {
+                  if (rules && rules.required) {
+                    if (typeof value === "string" && !isEmpty(value)) {
+                      setError(name, {
+                        type: "custom",
+                        message: "Invalid Input Value.",
+                      });
+                    } else {
+                      setError(name, {
+                        type: "required",
+                        message: "This field is required.",
+                      });
+                    }
+                  } else if (!isEmpty(value) && typeof value === "string") {
+                    setError(name, {
+                      type: "custom",
+                      message: "Invalid Input Value.",
+                    });
+                  }
                 }
               }}
               placeholder={placeholder}
@@ -183,6 +206,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   setShowDropdown(true);
                   setSearchTerm(value || "");
                   onChange(value);
+                  setSelectedItem(null);
                 }
               }}
               readonly={formLoading}
@@ -192,9 +216,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 className !== undefined ? className : ""
               } `} // !workaround istouched in react-hook-form not working??
               disabled={disabled}
-              errorText={
-                hasErrors ? (errors[name]!.message as string) : "Input invalid"
-              }
+              errorText={hasErrors ? (errorMessage as string) : "Input invalid"}
             >
               <div slot="label">
                 <IonIcon

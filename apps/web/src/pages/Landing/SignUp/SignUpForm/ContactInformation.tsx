@@ -27,6 +27,7 @@ import { iStaticOptions } from "../../../../types/Global/constants";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
 } from "../../../../utils/lib/validations";
 import { validateUserEmailExists } from "../../../../services/auth";
 
@@ -135,6 +136,13 @@ const ContactInformation = () => {
     name: "zipCode",
     type: "text",
     placeholder: "Enter Zip code",
+    maxlength: 4,
+    rules: {
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid ZIP code",
+      },
+    },
   };
 
   const emailField: MNFormInputProps = {
@@ -200,7 +208,7 @@ const ContactInformation = () => {
       </div>
       <div className="field-row">
         <MNFormSelectInput {...municipalityCityField} />
-        <MNFormInput {...zipCodeField} />
+        <MNFormInput {...zipCodeField} onKeyDown={handleKeyDown} />
       </div>
       <div className="field-row">
         <MNFormInput {...emailField} />

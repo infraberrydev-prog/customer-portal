@@ -34,7 +34,7 @@ const PersonalInformation = () => {
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN('first name'),
+      ...DEFAULT_PATTERN("first name"),
     },
     showRequiredMarker: true,
   };
@@ -47,7 +47,7 @@ const PersonalInformation = () => {
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN('last name'),
+      ...DEFAULT_PATTERN("last name"),
     },
 
     showRequiredMarker: true,
@@ -61,7 +61,7 @@ const PersonalInformation = () => {
     maxlength: DEFAULT_MAX,
     rules: {
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN('middle name'),
+      ...DEFAULT_PATTERN("middle name"),
     },
   };
 
@@ -80,7 +80,7 @@ const PersonalInformation = () => {
         value: 1,
         message: getMinLengthValidationMsg(1),
       },
-      ...SUFFIX_EXTN_PATTERN('Extension / Suffix'),
+      ...SUFFIX_EXTN_PATTERN("Extension / Suffix"),
     },
   };
 

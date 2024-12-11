@@ -17,15 +17,16 @@ import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import { isNull } from "lodash";
 import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { iSelectOptions } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 
 export interface iSignUpForm {
   firstName: string;
   lastName: string;
   middleName?: string;
   extensionName?: string;
-  gender: string;
+  gender: iSelectOptions;
   streetAddress: string;
-  municipalityCity: iSearchSelectOptions;
+  municipalityCity: iSelectOptions;
   province: iSearchSelectOptions;
   zipCode?: string;
   emailAddress: string;
@@ -47,7 +48,7 @@ const SignUpForm = () => {
   );
   const { goTo } = useNavigateAnimation();
   const useFormMethods = useForm<iSignUpForm>({
-    mode: "onChange",
+    mode: "all",
     reValidateMode: "onChange",
   });
   const { handleSubmit, watch, reset } = useFormMethods;
@@ -97,7 +98,6 @@ const SignUpForm = () => {
 
   // Watch all form fields
   const formValues = watch();
-
   // Check if all required fields have values
   const isFormValid =
     formValues.firstName &&

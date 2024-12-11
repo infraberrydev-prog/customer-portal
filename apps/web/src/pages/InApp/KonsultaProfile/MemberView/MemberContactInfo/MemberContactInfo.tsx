@@ -14,7 +14,7 @@ const MemberContactInfo = () => {
       className={`kpp-contact-info mn-card secondary mn-border-color ${breakpoint}`}
     >
       <IonLabel className="card-title">Contact Information</IonLabel>
-      <div className="kpp-info-items mn-flex">
+      <div className="kpp-info-items mn-flex gap-8">
         <KeyValuePair
           className="contact-item"
           keyText="Street Address"
@@ -36,7 +36,7 @@ const MemberContactInfo = () => {
           value={authUser ? authUser.userDetails.postalCode : "N/A"}
         />
       </div>
-      <div className="kpp-info-items mn-flex">
+      <div className="kpp-info-items mn-flex gap-8">
         <KeyValuePair
           className="contact-item"
           keyText="Email Address"
@@ -45,7 +45,7 @@ const MemberContactInfo = () => {
         <KeyValuePair
           className="contact-item"
           keyText="Contact Number"
-          value={authUser ? authUser.userDetails.phoneNumber : "N/A"}
+          value={authUser ? `+63${authUser.userDetails.phoneNumber}` : "N/A"}
         />
         <KeyValuePair
           className="contact-item"

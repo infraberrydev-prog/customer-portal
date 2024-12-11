@@ -13,6 +13,7 @@ import {
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
 import {
+  iSelectOptions,
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
@@ -37,14 +38,25 @@ import { updateUserProfile } from "services/auth";
 import { AxiosError } from "axios";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
-import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
+import {
+  DEFAULT_DATE_FORMAT,
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
+  DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
+} from "../../../../utils/lib/validations";
+import WarningLogOut from "../../../../routes/WarningLogOut";
+import { useMNDialogStore } from "../../../../components/MNDialog/store";
 
 interface iUserInfoForm {
   firstName: string;
   lastName: string;
   middleName: string;
   extensionName: string;
-  gender: string;
+  gender: string | iSelectOptions;
   dateOfBirth: string;
   dateRegistered: string;
   streetAddress: string;
@@ -84,6 +96,7 @@ const UserInfo = () => {
     formState: { isDirty, isValid },
   } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
+  const { showDialog } = useMNDialogStore();
 
   useLocationProvider();
 
@@ -113,8 +126,11 @@ const UserInfo = () => {
     type: "text",
     placeholder: "Enter First Name",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("first name"),
     },
   };
   const lastNameField: MNFormInputProps = {
@@ -123,8 +139,11 @@ const UserInfo = () => {
     type: "text",
     placeholder: "Enter Last Name",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("last name"),
     },
   };
 
@@ -133,6 +152,11 @@ const UserInfo = () => {
     name: "middleName",
     type: "text",
     placeholder: "Enter Middle Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("middle name"),
+    },
   };
 
   const extensionNameField: MNFormInputProps = {
@@ -140,6 +164,18 @@ const UserInfo = () => {
     name: "extensionName",
     type: "text",
     placeholder: "Jr., Sr., I, II, III, etc.",
+    maxlength: 3,
+    rules: {
+      maxLength: {
+        value: 3,
+        message: getMaxLengthValidationMsg(3),
+      },
+      minLength: {
+        value: 1,
+        message: getMinLengthValidationMsg(1),
+      },
+      ...SUFFIX_EXTN_PATTERN("Extension / Suffix"),
+    },
   };
 
   const genderField: MNFormSelectInputProps = {
@@ -164,7 +200,7 @@ const UserInfo = () => {
     label: "Street Address",
     name: "streetAddress",
     type: "text",
-    placeholder: "Enter Street Address",
+    placeholder: "Street Address",
     showRequiredMarker: true,
     maxlength: 255,
     rules: {
@@ -180,8 +216,12 @@ const UserInfo = () => {
     return {
       label: "Province",
       name: "province",
-      placeholder: "Please select a Province",
+      placeholder: "Province",
       showRequiredMarker: true,
+      hideArrows: true,
+      rules: {
+        required: "This field is required.",
+      },
       selectOptions: (provinces || []).map((value) => {
         return {
           value: value.provinceCode,
@@ -212,8 +252,6 @@ const UserInfo = () => {
   }, [provinces]);
 
   const selectedFilteredProvince = useMemo(() => {
-    console.info("$$", watchProvinceField);
-    console.info(provinces);
     if (typeof watchProvinceField === "object") {
       const selectedProvince = watchProvinceField as iStaticOptions;
 
@@ -254,13 +292,19 @@ const UserInfo = () => {
     name: "zipCode",
     type: "text",
     placeholder: "Enter Zip Code",
+    maxlength: 4,
+    rules: {
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid ZIP code",
+      },
+    },
   };
 
   const emailField: MNFormInputProps = {
     label: "Email",
     name: "emailAddress",
     type: "text",
-    placeholder: "juandelacruz@gmail.com",
     disabled: true,
   };
 
@@ -285,6 +329,10 @@ const UserInfo = () => {
     disabled: true,
   };
 
+  const handleShowLogOutWarning = () => {
+    showDialog({ dialogComponent: <WarningLogOut /> });
+  };
+
   const onSubmit: SubmitHandler<iUserInfoForm> = async (data) => {
     console.log("data -- ", data);
     const dateOfBirth = dayjs(data.dateOfBirth).toString();
@@ -298,7 +346,10 @@ const UserInfo = () => {
         lastName: data?.lastName,
         suffix: data?.extensionName,
         phoneNumber: data?.contactNumber,
-        gender: data?.gender,
+        gender:
+          data?.gender && typeof data.gender === "object"
+            ? data.gender.value
+            : data.gender,
         birthDate: dayjs(data?.dateOfBirth).format(DEFAULT_DATE_FORMAT),
         address: data?.streetAddress,
         city: data?.municipality,
@@ -309,7 +360,7 @@ const UserInfo = () => {
       await updateUserProfile(userData);
 
       showToast("success", {
-        message: "Successfully update profile.",
+        message: "Personal details updated",
       });
 
       handleRefetchUserData();
@@ -317,10 +368,20 @@ const UserInfo = () => {
       setFormLoading(false);
     } catch (error) {
       console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
+      const axiosError = error as unknown as AxiosError;
+      if (
+        axiosError &&
+        axiosError.response &&
+        axiosError.response?.status === 401
+      ) {
+        handleShowLogOutWarning(); // todo: when user token session expires logout it -> recheck this implement with BE
+      } else {
+        const errorResp = getApiErrorMsg(axiosError);
+        showToast("error", {
+          message: errorResp,
+        });
+      }
+
       setFormLoading(false);
     }
   };
@@ -408,7 +469,11 @@ const UserInfo = () => {
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormSelectInput {...municipalityCityField} />
-            <MNFormInput className="user-info-inputs" {...zipCodeField} />
+            <MNFormInput
+              className="user-info-inputs"
+              {...zipCodeField}
+              onKeyDown={handleKeyDown}
+            />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
             <MNFormInput className="user-info-inputs" {...emailField} />

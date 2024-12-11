@@ -16,6 +16,7 @@ import { KPPInformation, SignUpMediflex } from "../../../../types/User/users";
 import dayjs from "dayjs";
 import { useAuthStore } from "../../../../stores/global/auth";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
+import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -85,8 +86,10 @@ const ConsentDialog = () => {
               lastName: signUpFormValues?.lastName,
               suffix: signUpFormValues?.extensionName,
               phoneNumber: signUpFormValues?.contactNumber,
-              gender: signUpFormValues?.gender,
-              birthDate: dayjs(signUpFormValues?.dateOfBirth).toString(),
+              gender: signUpFormValues?.gender.value,
+              birthDate: dayjs(signUpFormValues?.dateOfBirth)
+                .format(DEFAULT_DATE_FORMAT)
+                .toString(),
               address: signUpFormValues?.streetAddress,
               city: signUpFormValues?.municipalityCity.value,
               postalCode: signUpFormValues?.zipCode,
