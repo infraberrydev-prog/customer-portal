@@ -13,6 +13,7 @@ import {
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
 import {
+  iSelectOptions,
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
@@ -53,7 +54,7 @@ interface iUserInfoForm {
   lastName: string;
   middleName: string;
   extensionName: string;
-  gender: string;
+  gender: string | iSelectOptions;
   dateOfBirth: string;
   dateRegistered: string;
   streetAddress: string;
@@ -336,7 +337,10 @@ const UserInfo = () => {
         lastName: data?.lastName,
         suffix: data?.extensionName,
         phoneNumber: data?.contactNumber,
-        gender: data?.gender,
+        gender:
+          data?.gender && typeof data.gender === "object"
+            ? data.gender.value
+            : data.gender,
         birthDate: dayjs(data?.dateOfBirth).format(DEFAULT_DATE_FORMAT),
         address: data?.streetAddress,
         city: data?.municipality,
@@ -347,7 +351,7 @@ const UserInfo = () => {
       await updateUserProfile(userData);
 
       showToast("success", {
-        message: "Successfully update profile.",
+        message: "Personal details updated",
       });
 
       handleRefetchUserData();

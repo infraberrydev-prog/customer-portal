@@ -1,4 +1,5 @@
 import { IonIcon } from "@ionic/react";
+import { alertCircleOutline, checkmarkCircleOutline } from "ionicons/icons";
 import { isEmpty } from "lodash";
 import React from "react";
 import { ToastContainer, toast, ToastOptions } from "react-toastify";
@@ -16,6 +17,11 @@ export const showToast = (
   type: ToastType,
   { title, message, icon }: ToastParams
 ) => {
+  const renderIcon = icon
+    ? icon
+    : type === "success"
+    ? checkmarkCircleOutline
+    : alertCircleOutline;
   const options: ToastOptions = {
     position: "top-right",
     autoClose: 5000,
@@ -25,7 +31,7 @@ export const showToast = (
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    icon: <IonIcon className="mn-toast-icon" src={icon} />,
+    icon: <IonIcon className="mn-toast-icon" src={renderIcon} />,
   };
 
   toast[type](
