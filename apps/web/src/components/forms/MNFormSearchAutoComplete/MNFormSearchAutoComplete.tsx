@@ -20,6 +20,7 @@ import {
 import "./MNFormSearchAutoComplete.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
+import { get } from "lodash";
 
 export interface iSearchSelectOptions {
   value: string | number | undefined;
@@ -73,7 +74,12 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const [showDropdown, setShowDropdown] = useState(false);
 
   const formLoading = useFormsStore((state) => state.formLoading);
-  const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  const hasErrors = !!get(errors, name);
+
+  const errorMessage = !isEmpty(get(errors, `${name}.message`))
+    ? get(errors, `${name}.message`)
+    : "Input invalid";
 
   // Debounce the search function
   const debouncedSearch = useMemo(() => {
@@ -192,9 +198,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 className !== undefined ? className : ""
               } `} // !workaround istouched in react-hook-form not working??
               disabled={disabled}
-              errorText={
-                hasErrors ? (errors[name]!.message as string) : "Input invalid"
-              }
+              errorText={hasErrors ? (errorMessage as string) : "Input invalid"}
             >
               <div slot="label">
                 <IonIcon
