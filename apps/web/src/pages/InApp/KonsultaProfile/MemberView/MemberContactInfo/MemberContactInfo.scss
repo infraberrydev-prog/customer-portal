@@ -5,6 +5,10 @@
   gap: 24px;
   &.mobile,
   &.tablet {
+    gap: 0px;
+    .card-title {
+      margin-bottom: 24px;
+    }
     .kpp-info-items {
       flex-direction: column;
       .contact-item {

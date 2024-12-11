@@ -5,14 +5,16 @@ import { useAuthStore } from "../../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import dayjs from "dayjs";
 import { GENDER_MAP } from "../../../../../../types/Global/constants";
+import { useBreakpoint } from "utils/global";
 
 const MemberQRDetails = () => {
+  const breakpoint = useBreakpoint();
   const [authUser, userKppProfile] = useAuthStore(
     (store) => [store.authUser, store.userKppProfile],
     shallow
   );
   return (
-    <div className="member-qr-details">
+    <div className={`member-qr-details ${breakpoint}`}>
       {/* TODO: update this placeholder once QR implem okay */}
       <div className="qr-code-cntr">
         <QRCode
