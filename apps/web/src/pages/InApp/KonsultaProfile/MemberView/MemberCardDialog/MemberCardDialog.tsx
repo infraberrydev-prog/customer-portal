@@ -11,6 +11,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import QRCode from "react-qr-code";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
+import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
 
 const MemberCardDialog = () => {
   const { setIsOpen } = useMNDialogStore();
@@ -35,9 +36,10 @@ const MemberCardDialog = () => {
             <div className="digital-member-qr-content">
               <QRCode
                 value={
-                  (userKppProfile
-                    ? userKppProfile?.beneficiary_id.toString()
-                    : "") as string
+                  "https://memberinquiry.philhealth.gov.ph/member/"
+                  // (userKppProfile
+                  //   ? userKppProfile?.beneficiary_id.toString()
+                  //   : "") as string
                 }
                 className="summary-qr-code"
                 size={256}
@@ -64,8 +66,10 @@ const MemberCardDialog = () => {
           <div className="id-details">
             <IonLabel className="id-name">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              {authUser && authUser.userDetails.is_kpp_member
-                ? "Member"
+              {authUser && authUser.userDetails.is_kpp_member && userKppProfile
+                ? userKppProfile.membership_type &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type] &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type].name
                 : "Non-Member"}
             </IonChip>
             <div className="id-member-details-cntr">

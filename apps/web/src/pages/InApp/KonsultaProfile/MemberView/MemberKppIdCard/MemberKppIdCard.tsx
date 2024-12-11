@@ -11,6 +11,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import MemberCardDialog from "../MemberCardDialog/MemberCardDialog";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
+import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
 
 const MemberKppIdCard = () => {
   const { showDialog } = useMNDialogStore();
@@ -43,7 +44,9 @@ const MemberKppIdCard = () => {
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {authUser && authUser?.userDetails.is_kpp_member && userKppProfile
-                ? "Member"
+                ? userKppProfile.membership_type &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type] &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type].name
                 : "Non-Member"}
             </IonChip>
           </div>

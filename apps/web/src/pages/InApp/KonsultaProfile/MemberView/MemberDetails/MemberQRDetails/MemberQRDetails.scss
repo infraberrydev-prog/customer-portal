@@ -24,4 +24,11 @@
       }
     }
   }
+
+  &.tablet,
+  &.mobile {
+    .qr-details-items {
+      gap: 0;
+    }
+  }
 }

@@ -34,7 +34,12 @@ const KonsultaProfile = () => {
             <MNButton
               fill="outline"
               className="learn-konsulta-btn"
-              onClick={() => {}}
+              onClick={() => {
+                window.open(
+                  "https://www.philhealth.gov.ph/konsulta/",
+                  "_blank"
+                );
+              }}
               children={
                 <>
                   Learn more about Konsulta &nbsp;
