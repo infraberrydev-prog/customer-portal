@@ -98,9 +98,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     type: "password",
     placeholder: "********",
     showPasswordHelper: true,
-    rules: {
-      required: "This field is required.",
-    },
   };
 
   const newPasswordField: MNFormInputProps = {
@@ -112,9 +109,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     onKeyUp: () => {
       if (confirmPassword) trigger("confirmPassword");
     },
-    rules: {
-      required: "This field is required.",
-    },
   };
 
   const confirmPasswordField: MNFormInputProps = {
@@ -124,7 +118,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     placeholder: "********",
     showPasswordHelper: true,
     rules: {
-      required: "This field is required.",
       validate: (val: string) => {
         if (newPassword != val) {
           return "Password does not match";
