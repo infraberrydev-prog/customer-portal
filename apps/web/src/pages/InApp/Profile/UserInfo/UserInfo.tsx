@@ -93,7 +93,7 @@ const UserInfo = () => {
     handleSubmit,
     watch,
     resetField,
-    formState: { isDirty, isValid },
+    formState: { isDirty, errors },
   } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
   const { showDialog } = useMNDialogStore();
@@ -440,6 +440,7 @@ const UserInfo = () => {
       event.preventDefault();
     }
   };
+
   return (
     <div
       className={`user-info-card mn-card secondary mn-border-color ${breakpoint}`}
@@ -497,7 +498,7 @@ const UserInfo = () => {
       <MNButton
         className="user-info-save-btn"
         onClick={handleSubmit(onSubmit)}
-        disabled={!isDirty || !isValid}
+        disabled={!isDirty || !isEmpty(errors)}
       >
         Save Changes
       </MNButton>
