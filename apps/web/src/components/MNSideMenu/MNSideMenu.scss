@@ -2,11 +2,11 @@
   width: 100%;
   max-width: 290px;
   height: 100%;
-  border: 1px solid #D6D7D8;
+  border: 1px solid #d6d7d8;
   padding: 24px 16px;
   z-index: 99;
   position: relative;
-  background-color: #FBF6ED;
+  background-color: #fbf6ed;
 }
 
 .mn-sidemenu-ctnr {
@@ -31,9 +31,10 @@
   width: 100%;
   .nav-item-btn {
     min-height: 48px;
+    min-width: 256px;
     --box-shadow: none;
     --background: transparent;
-    --color: #60656D;
+    --color: #60656d;
     --background-hover-opacity: 0.1;
     --background-activated-opacity: 0.4;
     .btn-contents {
@@ -47,10 +48,10 @@
       }
     }
     &.active {
-      --background: #E6EFFA;
+      --background: #e6effa;
       --color: var(--ion-color-tertiary);
       .nav-icon-ctnr {
-        svg{
+        svg {
           path {
             stroke: var(--ion-color-tertiary);
           }
@@ -59,8 +60,6 @@
     }
   }
 }
-
-
 
 .mni-tag {
   color: #60656d;
@@ -74,7 +73,7 @@
   align-items: center;
   row-gap: 8px;
   .side-footer-bullet {
-    background-color: #E3E4E5;;
+    background-color: #e3e4e5;
     height: 5px;
     width: 5px;
     border-radius: 50%;
