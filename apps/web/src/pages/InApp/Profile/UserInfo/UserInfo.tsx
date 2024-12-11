@@ -161,6 +161,7 @@ const UserInfo = () => {
     name: "extensionName",
     type: "text",
     placeholder: "Jr., Sr., I, II, III, etc.",
+    maxlength: 3,
     rules: {
       maxLength: {
         value: 3,
