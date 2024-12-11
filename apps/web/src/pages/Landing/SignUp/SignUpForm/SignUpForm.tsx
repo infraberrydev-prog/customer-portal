@@ -26,7 +26,7 @@ export interface iSignUpForm {
   extensionName?: string;
   gender: iSelectOptions;
   streetAddress: string;
-  municipalityCity: iSelectOptions;
+  municipalityCity: iSelectOptions | null;
   province: iSearchSelectOptions;
   zipCode?: string;
   emailAddress: string;

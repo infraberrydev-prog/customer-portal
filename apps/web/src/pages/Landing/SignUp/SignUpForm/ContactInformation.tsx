@@ -19,7 +19,7 @@ import { iSignUpForm } from "./SignUpForm";
 import { useFormContext } from "react-hook-form";
 import { useLocationStore } from "../../../../stores/global/location";
 import { shallow } from "zustand/shallow";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import useLocationProvider from "../../../../providers/useLocationProvider";
 import { find, isEmpty } from "lodash";
 import { Province } from "../../../../types/User/location";
@@ -32,7 +32,7 @@ import {
 import { validateUserEmailExists } from "../../../../services/auth";
 
 const ContactInformation = () => {
-  const { watch } = useFormContext<iSignUpForm>();
+  const { watch, resetField } = useFormContext<iSignUpForm>();
 
   useLocationProvider();
   const [provinces] = useLocationStore((store) => [store.provinces], shallow);
@@ -107,6 +107,10 @@ const ContactInformation = () => {
     }
   }, [watchProvinceField]);
   console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+
+  useEffect(() => {
+    resetField("municipalityCity");
+  }, [selectedFilteredProvince]);
 
   const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
     return {
