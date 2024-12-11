@@ -178,13 +178,33 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
               // onIonFocus={() => setShowDropdown(true)}
               onIonBlur={() => {
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
-                console.log("selectedItem --- ", selectedItem, value);
                 if (!selectedItem && typeof value !== "object") {
-                  setError(name, {
-                    type: "required",
-                    message: "This field is required.",
-                  });
+                  if (rules && rules.required) {
+                    if (typeof value === "string" && !isEmpty(value)) {
+                      setError(name, {
+                        type: "custom",
+                        message: "Invalid Input Value.",
+                      });
+                    } else {
+                      setError(name, {
+                        type: "required",
+                        message: "This field is required.",
+                      });
+                    }
+                  } else if (!isEmpty(value) && typeof value === "string") {
+                    setError(name, {
+                      type: "custom",
+                      message: "Invalid Input Value.",
+                    });
+                  }
                 }
+                // else if (typeof value !== "object") {
+                //   onChange("");
+                //   setError(name, {
+                //     type: "custom",
+                //     message: "Invalid Input Value.",
+                //   });
+                // }
               }}
               placeholder={placeholder}
               value={inputVal}
