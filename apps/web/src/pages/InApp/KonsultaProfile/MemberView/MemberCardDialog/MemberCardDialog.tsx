@@ -35,9 +35,10 @@ const MemberCardDialog = () => {
             <div className="digital-member-qr-content">
               <QRCode
                 value={
-                  (userKppProfile
-                    ? userKppProfile?.beneficiary_id.toString()
-                    : "") as string
+                  "https://memberinquiry.philhealth.gov.ph/member/"
+                  // (userKppProfile
+                  //   ? userKppProfile?.beneficiary_id.toString()
+                  //   : "") as string
                 }
                 className="summary-qr-code"
                 size={256}

@@ -9,11 +9,13 @@ import { GENDER_MAP } from "../../../../types/Global/constants";
 import { useAuthStore } from "../../../../stores/global/auth";
 
 const QRInformation = () => {
-  const [signUpFormValues, kppFormValues, successKonsulta] = useSignUpStore(
+  const [signUpFormValues, kppFormValues, 
+    // successKonsulta
+  ] = useSignUpStore(
     (store) => [
       store.signUpFormValues,
       store.kppFormValues,
-      store.successKonsulta,
+      // store.successKonsulta,
     ],
     shallow
   );
@@ -30,11 +32,12 @@ const QRInformation = () => {
           <div className="field-qr-container">
             <QRCode
               value={
-                authUser && userKppProfile && userKppProfile.beneficiary_id
-                  ? userKppProfile.beneficiary_id.toString()
-                  : successKonsulta && successKonsulta.beneficiary_id
-                  ? successKonsulta.beneficiary_id.toString()
-                  : "0"
+                "https://memberinquiry.philhealth.gov.ph/member/"
+                // authUser && userKppProfile && userKppProfile.beneficiary_id
+                //   ? userKppProfile.beneficiary_id.toString()
+                //   : successKonsulta && successKonsulta.beneficiary_id
+                //   ? successKonsulta.beneficiary_id.toString()
+                //   : "0"
               }
               className="summary-qr-code"
               size={100}
