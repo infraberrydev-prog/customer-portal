@@ -20,6 +20,7 @@ import {
 import "./MNFormSearchAutoComplete.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
+import { get } from "lodash";
 
 export interface iSearchSelectOptions {
   value: string | number | undefined;
@@ -71,9 +72,15 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
 
   const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [didSelect, setDidSelect] = useState(false); // add this if the user is select from the dropdown and not by typing it
 
   const formLoading = useFormsStore((state) => state.formLoading);
-  const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
+  const hasErrors = !!get(errors, name);
+
+  const errorMessage = !isEmpty(get(errors, `${name}.message`))
+    ? get(errors, `${name}.message`)
+    : "Input invalid";
 
   // Debounce the search function
   const debouncedSearch = useMemo(() => {
@@ -121,11 +128,13 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
     setSearchTerm(option.label);
     setShowDropdown(false);
     customOnChange?.(option || "");
+    setDidSelect(true);
   };
 
   const handleBlur = () => {
     setTimeout(() => {
       setShowDropdown(false);
+      setDidSelect(false);
     }, 100);
   };
 
@@ -172,7 +181,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                     option.label.toLowerCase() === inputVal.toLowerCase()
                 );
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
-                if (isEmpty(checkValue)) {
+                if (isEmpty(checkValue) || !didSelect) {
                   onChange("");
                 }
               }}
@@ -192,9 +201,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 className !== undefined ? className : ""
               } `} // !workaround istouched in react-hook-form not working??
               disabled={disabled}
-              errorText={
-                hasErrors ? (errors[name]!.message as string) : "Input invalid"
-              }
+              errorText={hasErrors ? (errorMessage as string) : "Input invalid"}
             >
               <div slot="label">
                 <IonIcon

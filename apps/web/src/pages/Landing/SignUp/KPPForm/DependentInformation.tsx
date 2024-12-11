@@ -30,10 +30,15 @@ const DependentInformation = () => {
 
   const { watch } = useFormContext();
 
-  const [hospitalProviders, setSearchProvider] = useHospitalPackageStore(
-    (state) => [state.hospitalProviders, state.setSearchProvider],
-    shallow
-  );
+  const [hospitalProviders, setSearchProvider, loadingProviders] =
+    useHospitalPackageStore(
+      (state) => [
+        state.hospitalProviders,
+        state.setSearchProvider,
+        state.loadingProviders,
+      ],
+      shallow
+    );
   const handleAddDependents = useCallback(() => {
     const newDependent = {
       firstName: "",
@@ -112,6 +117,7 @@ const DependentInformation = () => {
           name: `dependents.${index}.extensionName`,
           type: "text",
           placeholder: "Jr., Sr., I, II, III, etc. ",
+          maxlength: 3,
           rules: {
             maxLength: {
               value: 3,
@@ -142,6 +148,7 @@ const DependentInformation = () => {
           name: `dependents.${index}.firstPackage`,
           placeholder: "Search Provider Name or Location",
           hideArrows: true,
+          queryLoading: loadingProviders,
           selectOptions: (filteredFirstProviders || []).map((item) => {
             return {
               value: item.provider_code,

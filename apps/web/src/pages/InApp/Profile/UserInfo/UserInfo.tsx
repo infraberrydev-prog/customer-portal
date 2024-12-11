@@ -161,6 +161,7 @@ const UserInfo = () => {
     name: "extensionName",
     type: "text",
     placeholder: "Jr., Sr., I, II, III, etc.",
+    maxlength: 3,
     rules: {
       maxLength: {
         value: 3,
@@ -214,6 +215,7 @@ const UserInfo = () => {
       name: "province",
       placeholder: "Province",
       showRequiredMarker: true,
+      hideArrows: true,
       rules: {
         required: "This field is required.",
       },
