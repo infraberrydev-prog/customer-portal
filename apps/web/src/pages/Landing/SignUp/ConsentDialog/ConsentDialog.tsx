@@ -91,7 +91,10 @@ const ConsentDialog = () => {
                 .format(DEFAULT_DATE_FORMAT)
                 .toString(),
               address: signUpFormValues?.streetAddress,
-              city: signUpFormValues?.municipalityCity.value,
+              city:
+                signUpFormValues &&
+                signUpFormValues.municipalityCity &&
+                signUpFormValues?.municipalityCity.value,
               postalCode: signUpFormValues?.zipCode,
               isKppMember: signUpFormValues?.kppSignUp === "yes" ? true : false,
               ...(signUpFormValues?.kppSignUp === "yes" &&
