@@ -215,6 +215,7 @@ const UserInfo = () => {
       name: "province",
       placeholder: "Province",
       showRequiredMarker: true,
+      hideArrows: true,
       rules: {
         required: "This field is required.",
       },
