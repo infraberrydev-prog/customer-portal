@@ -25,13 +25,13 @@ const MemberQRDetails = () => {
             //   : "") as string
           }
           className="summary-qr-code"
-          size={256}
-          style={{ height: "auto", maxWidth: "100%", width: "100%" }}
-          viewBox={`0 0 256 256`}
+          size={100}
+          style={{ height: "auto", maxWidth: "100%" }}
+          viewBox={`0 0 100 100`}
         />
       </div>
       <div className="qr-details-items">
-        <div className="mn-flex">
+        <div className="mn-flex gap-8">
           <KeyValuePair
             className="qr-details-item"
             keyText="Konsulta ID Number"
@@ -53,7 +53,7 @@ const MemberQRDetails = () => {
             //   : "") as string
           />
         </div>
-        <div className="mn-flex">
+        <div className="mn-flex gap-8">
           <KeyValuePair
             className="qr-details-item"
             keyText="PhilHealth Number"
