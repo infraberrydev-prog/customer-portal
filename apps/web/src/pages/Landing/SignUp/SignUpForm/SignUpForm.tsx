@@ -48,7 +48,7 @@ const SignUpForm = () => {
   );
   const { goTo } = useNavigateAnimation();
   const useFormMethods = useForm<iSignUpForm>({
-    mode: "onChange",
+    mode: "all",
     reValidateMode: "onChange",
   });
   const { handleSubmit, watch, reset } = useFormMethods;
@@ -98,7 +98,6 @@ const SignUpForm = () => {
 
   // Watch all form fields
   const formValues = watch();
-
   // Check if all required fields have values
   const isFormValid =
     formValues.firstName &&

@@ -13,23 +13,46 @@ interface MNDialogState {
   content: null | ReactNode;
   showDialog: ({ dialogComponent, hideCloseBtn }: MNDialogComponent) => void;
   hideDialog: () => void;
+
+  customDialogDismiss: () => void;
+  setCustomDialogDismiss: (customDialogDismiss: () => void) => void;
 }
 
-export const useMNDialogStore = createWithEqualityFn<MNDialogState>((set) => ({
-  isOpen: false,
-  setIsOpen: (isOpen) => set({ isOpen }),
+export const useMNDialogStore = createWithEqualityFn<MNDialogState>(
+  (set, get) => ({
+    isOpen: false,
+    setIsOpen: (isOpen) => set({ isOpen }),
 
-  content: null,
-  hideCloseBtn: false,
+    content: null,
+    hideCloseBtn: false,
 
-  showDialog: ({ dialogComponent, hideCloseBtn = false }: MNDialogComponent) => {
-    set((state) => ({ ...state, content: dialogComponent, isOpen: true, hideCloseBtn: hideCloseBtn }));
-  },
+    showDialog: ({
+      dialogComponent,
+      hideCloseBtn = false,
+    }: MNDialogComponent) => {
+      set((state) => ({
+        ...state,
+        content: dialogComponent,
+        isOpen: true,
+        hideCloseBtn: hideCloseBtn,
+      }));
+    },
 
-  hideDialog: () =>
-    set((state) => ({
-      ...state,
-      isOpen: false,
-      component: undefined,
-    })),
-}));
+    customDialogDismiss: () => {},
+    setCustomDialogDismiss: (customDialogDismiss: () => void) =>
+      set({ customDialogDismiss }),
+
+    hideDialog: () => {
+      const customDismiss = get().customDialogDismiss;
+      if (customDismiss) {
+        customDismiss();
+      }
+      set((state) => ({
+        ...state,
+        isOpen: false,
+        component: undefined,
+        customDismiss: () => {},
+      }));
+    },
+  })
+);
