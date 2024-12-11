@@ -49,6 +49,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
   const {
     control,
     formState: { errors },
+    setError,
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
@@ -106,6 +107,14 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               id={name}
               type="text"
               mode="md"
+              onIonBlur={() => {
+                if (isEmpty(value) && rules && rules?.required) {
+                  setError(name, {
+                    type: "required",
+                    message: "This field is required.",
+                  });
+                }
+              }}
               placeholder="MM/DD/YYYY"
               className={`mn-form-input ion-no-margin ${
                 hasErrors && "ion-invalid"
