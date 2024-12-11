@@ -72,6 +72,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
 
   const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [didSelect, setDidSelect] = useState(false); // add this if the user is select from the dropdown and not by typing it
 
   const formLoading = useFormsStore((state) => state.formLoading);
   // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
@@ -127,11 +128,13 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
     setSearchTerm(option.label);
     setShowDropdown(false);
     customOnChange?.(option || "");
+    setDidSelect(true);
   };
 
   const handleBlur = () => {
     setTimeout(() => {
       setShowDropdown(false);
+      setDidSelect(false);
     }, 100);
   };
 
@@ -178,7 +181,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                     option.label.toLowerCase() === inputVal.toLowerCase()
                 );
                 // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
-                if (isEmpty(checkValue)) {
+                if (isEmpty(checkValue) || !didSelect) {
                   onChange("");
                 }
               }}
