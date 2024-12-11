@@ -45,7 +45,7 @@ const MemberContactInfo = () => {
         <KeyValuePair
           className="contact-item"
           keyText="Contact Number"
-          value={authUser ? authUser.userDetails.phoneNumber : "N/A"}
+          value={authUser ? `+63${authUser.userDetails.phoneNumber}` : "N/A"}
         />
         <KeyValuePair
           className="contact-item"
