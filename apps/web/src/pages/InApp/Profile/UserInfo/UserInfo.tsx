@@ -48,6 +48,8 @@ import {
   getMinLengthValidationMsg,
   SUFFIX_EXTN_PATTERN,
 } from "../../../../utils/lib/validations";
+import WarningLogOut from "../../../../routes/WarningLogOut";
+import { useMNDialogStore } from "../../../../components/MNDialog/store";
 
 interface iUserInfoForm {
   firstName: string;
@@ -94,6 +96,7 @@ const UserInfo = () => {
     formState: { isDirty, isValid },
   } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
+  const { showDialog } = useMNDialogStore();
 
   useLocationProvider();
 
@@ -326,6 +329,10 @@ const UserInfo = () => {
     disabled: true,
   };
 
+  const handleShowLogOutWarning = () => {
+    showDialog({ dialogComponent: <WarningLogOut /> });
+  };
+
   const onSubmit: SubmitHandler<iUserInfoForm> = async (data) => {
     console.log("data -- ", data);
     const dateOfBirth = dayjs(data.dateOfBirth).toString();
@@ -361,10 +368,20 @@ const UserInfo = () => {
       setFormLoading(false);
     } catch (error) {
       console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
+      const axiosError = error as unknown as AxiosError;
+      if (
+        axiosError &&
+        axiosError.response &&
+        axiosError.response?.status === 401
+      ) {
+        handleShowLogOutWarning(); // todo: when user token session expires logout it -> recheck this implement with BE
+      } else {
+        const errorResp = getApiErrorMsg(axiosError);
+        showToast("error", {
+          message: errorResp,
+        });
+      }
+
       setFormLoading(false);
     }
   };

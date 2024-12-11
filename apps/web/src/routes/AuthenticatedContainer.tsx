@@ -9,16 +9,44 @@ import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
 import Landing from "../pages/Landing";
 import { shallow } from "zustand/shallow";
+import { startTokenExpiryCheck } from "../utils/global";
+import { useMNDialogStore } from "../components/MNDialog/store";
+import WarningLogOut from "./WarningLogOut";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
-  const [authUser, pageView, userAllowedUrls] = useAuthStore(
-    (store) => [store.authUser, store.pageView, store.userAllowedUrls],
+  const [authUser, pageView, userAllowedUrls, authToken] = useAuthStore(
+    (store) => [
+      store.authUser,
+      store.pageView,
+      store.userAllowedUrls,
+      store.authToken,
+    ],
     shallow
   );
+  const { showDialog } = useMNDialogStore();
 
   const { sideMenuItems } = useMNSideMenuStore();
   const { goTo } = useNavigateAnimation();
+
+  const handleLogOutSession = () => {
+    const handleShowLogOutWarning = () => {
+      showDialog({ dialogComponent: <WarningLogOut /> });
+    };
+    if (authToken) {
+      // Start the token expiry check
+      const intervalId = startTokenExpiryCheck(
+        authToken?.tokenExpiry,
+        handleShowLogOutWarning
+      );
+      // Clean up the interval on component unmount
+      return () => clearInterval(intervalId);
+    }
+  };
+
+  useEffect(() => {
+    handleLogOutSession();
+  }, [location]);
 
   // handles if the location of user is not exists in pageView sideMenuItems redirects to home, else preserve the Page Location
   useEffect(() => {

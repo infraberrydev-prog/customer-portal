@@ -13,7 +13,7 @@ import "./MNFormSelectInput.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 import { chevronDown, chevronUp } from "ionicons/icons";
-import { find } from "lodash";
+import { find, isEmpty } from "lodash";
 
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
@@ -72,6 +72,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
   const {
     control,
     formState: { errors },
+    setError,
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
@@ -81,6 +82,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
   const hasErrors = !!errors && errorMsg;
 
   const formLoading = useFormsStore((state) => state.formLoading);
+
   return (
     <Controller
       control={control}
@@ -125,6 +127,14 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               }}
               expandedIcon={chevronUp}
               toggleIcon={chevronDown}
+              onIonDismiss={() => {
+                if (isEmpty(value) && rules && rules?.required) {
+                  setError(name, {
+                    type: "required",
+                    message: "This field is required.",
+                  });
+                }
+              }}
             >
               {labelIcon && (
                 <IonIcon slot="start" icon={labelIcon} aria-hidden="true" />
