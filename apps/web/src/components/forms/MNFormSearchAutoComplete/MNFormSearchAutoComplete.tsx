@@ -198,13 +198,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                     });
                   }
                 }
-                // else if (typeof value !== "object") {
-                //   onChange("");
-                //   setError(name, {
-                //     type: "custom",
-                //     message: "Invalid Input Value.",
-                //   });
-                // }
               }}
               placeholder={placeholder}
               value={inputVal}
