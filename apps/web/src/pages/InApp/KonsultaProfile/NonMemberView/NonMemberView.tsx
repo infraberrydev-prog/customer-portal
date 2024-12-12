@@ -28,7 +28,7 @@ const NonMemberView = () => {
               Health Care Law. UHC ensures that all Filipinos are guaranteed
               equitable access to quality and affordable health care goods and
               services, and protected against financial risks.. &nbsp;
-              <a href="#">Read More</a>
+              <a href="https://www.philhealth.gov.ph/konsulta/" target="_blank">Read More</a>
             </div>
           </div>
           <div className="gc-actions">
