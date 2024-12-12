@@ -367,7 +367,10 @@ const KPPForm = () => {
             color={isEmpty(authUser) ? "primary" : ""}
             onClick={() => {
               // show dialog if the form has been touched
-              showDialog({ dialogComponent: <WarningDialog /> });
+              showDialog({
+                dialogComponent: <WarningDialog />,
+                hideCloseBtn: true,
+              });
               // if (formState.isDirty) {
               //   showDialog({ dialogComponent: <WarningDialog /> });
               // } else {
