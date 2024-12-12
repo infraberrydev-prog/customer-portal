@@ -1,7 +1,11 @@
 import { shallow } from "zustand/shallow";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { useBreakpoint, getApiErrorMsg } from "../../../../utils/global";
+import {
+  useBreakpoint,
+  getApiErrorMsg,
+  stopTokenExpiryCheck,
+} from "../../../../utils/global";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { MNButton } from "../../../MNButton/MNButton";
 import { useMNDialogStore } from "../../../MNDialog/store";
@@ -21,6 +25,7 @@ const LogOutDialog = () => {
 
   const completeLogout = () => {
     cleanUpAuth();
+    stopTokenExpiryCheck();
     useAuthStore.persist.clearStorage();
     localStorage.removeItem("authUser");
     localStorage.clear();

@@ -7,6 +7,7 @@ import { shallow } from "zustand/shallow";
 import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "./constants/routes";
 import { InfoBlueCircleIcon } from "../assets";
+import { stopTokenExpiryCheck } from "../utils/global";
 
 const WarningLogOut = () => {
   const { setCustomDialogDismiss, hideDialog } = useMNDialogStore();
@@ -20,6 +21,7 @@ const WarningLogOut = () => {
   useEffect(() => {
     setCustomDialogDismiss(() => {
       cleanUpAuth();
+      stopTokenExpiryCheck();
       useAuthStore.persist.clearStorage();
       localStorage.removeItem("authUser");
       localStorage.clear();
@@ -35,12 +37,13 @@ const WarningLogOut = () => {
         </IonLabel>
       </div>
       <IonLabel className="">
-        Your session has expired due to inactivity. You are being logged out for
-        security purposes.
+        Your session has expired. You are being logged out for security
+        purposes.
       </IonLabel>
       <MNButton
         onClick={() => {
           cleanUpAuth();
+          stopTokenExpiryCheck();
           useAuthStore.persist.clearStorage();
           localStorage.removeItem("authUser");
           localStorage.clear();
