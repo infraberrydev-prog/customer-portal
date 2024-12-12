@@ -25,7 +25,7 @@ import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useAuthStore } from "stores/global/auth";
-import { compact, filter, isEmpty } from "lodash";
+import { compact, filter } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
   KPP_REGISTRATION_TYPE_CONFIG,
@@ -363,11 +363,14 @@ const KPPForm = () => {
         )}
         <div className={`kpp-action-btns`}>
           <MNButton
-            fill={isEmpty(authUser) ? "outline" : undefined}
-            color={isEmpty(authUser) ? "primary" : ""}
+            fill="outline"
+            color="primary"
             onClick={() => {
               // show dialog if the form has been touched
-              showDialog({ dialogComponent: <WarningDialog /> });
+              showDialog({
+                dialogComponent: <WarningDialog />,
+                hideCloseBtn: true,
+              });
               // if (formState.isDirty) {
               //   showDialog({ dialogComponent: <WarningDialog /> });
               // } else {

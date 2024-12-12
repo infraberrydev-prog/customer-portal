@@ -9,16 +9,17 @@ import UserInfo from "./UserInfo/UserInfo";
 import ResetPasswordForm from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
 import { useAuthStore } from "stores/global/auth";
 import { shallow } from "zustand/shallow";
+import { isEmpty } from "lodash";
 
 const BREADCRUMBS_ITEMS = [{ url: ROUTES_URL.profile.index, text: "Profile" }];
 const Profile = () => {
   const { setBreadcrumbsItems } = useHeaderStore();
   const breakpoint = useBreakpoint();
 
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
-
-  const isUserKppMember = true; // todo: update this add this to userAuthStore and API integration
-  // const emailAddress = ""; // todo: integration getProfileDetails API when ready
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile],
+    shallow
+  );
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
@@ -31,7 +32,7 @@ const Profile = () => {
           <IonLabel className="profile-description-page">
             Edit your personal details below.
           </IonLabel>
-          {isUserKppMember && (
+          {!isEmpty(userKppProfile) && (
             <IonLabel className="profile-kpp-note">
               Note: Updating your personal details will only affect your{" "}
               <b>MediFlex</b> profile. To update your Konsulta information, log
