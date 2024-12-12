@@ -1,3 +1,4 @@
+import { DependentStatus, DependentType } from "../User/users";
 import { PageView } from "./global";
 
 export const PAGE_VIEW_CONFIG = {
@@ -93,3 +94,44 @@ export interface iStaticOptions {
   key: string;
   label: string;
 }
+
+export const DEPENDENT_TYPE_MAP: {
+  [id: string]: string;
+} = {
+  MINOR: "Minor",
+};
+
+export const DEPENDENT_TYPE_CONFIG: {
+  [id: string]: {
+    id: DependentType;
+    name: string;
+  };
+} = {
+  MINOR: {
+    id: "MINOR",
+    name: "Minor",
+  },
+};
+
+export const DEPENDENT_STATUS_MAP: {
+  [id: string]: string;
+} = {
+  PENDING: "Pending",
+  VERIFIED: "Verified",
+};
+
+export const DEPENDENT_STATUS_CONFIG: {
+  [id: string]: {
+    id: DependentStatus;
+    name: string;
+  };
+} = {
+  PENDING: {
+    id: "PENDING",
+    name: "Pending",
+  },
+  VERIFIED: {
+    id: "VERIFIED",
+    name: "Verified",
+  },
+};
