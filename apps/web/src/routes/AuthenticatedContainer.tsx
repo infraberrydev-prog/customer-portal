@@ -9,7 +9,7 @@ import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
 import Landing from "../pages/Landing";
 import { shallow } from "zustand/shallow";
-import { startTokenExpiryCheck } from "../utils/global";
+import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
 import { useMNDialogStore } from "../components/MNDialog/store";
 import WarningLogOut from "./WarningLogOut";
 
@@ -31,22 +31,21 @@ const AuthenticatedContainer = () => {
 
   const handleLogOutSession = () => {
     const handleShowLogOutWarning = () => {
-      showDialog({ dialogComponent: <WarningLogOut /> });
+      showDialog({ dialogComponent: <WarningLogOut />, hideCloseBtn: true });
     };
-    if (authToken) {
+    if (authToken && authUser) {
       // Start the token expiry check
-      const intervalId = startTokenExpiryCheck(
-        authToken?.tokenExpiry,
-        handleShowLogOutWarning
-      );
-      // Clean up the interval on component unmount
-      return () => clearInterval(intervalId);
+      startTokenExpiryCheck(authToken?.tokenExpiry, handleShowLogOutWarning);
+      // Clean up the interval when the component unmounts
+      return () => stopTokenExpiryCheck();
     }
   };
 
   useEffect(() => {
-    handleLogOutSession();
-  }, [location]);
+    if (authToken && authUser) {
+      handleLogOutSession();
+    }
+  }, [location, authToken, authUser]);
 
   // handles if the location of user is not exists in pageView sideMenuItems redirects to home, else preserve the Page Location
   useEffect(() => {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import "./DependentsTable.scss";
 import { useMNTableUtil } from "../../../../../components/Table/useMNTableUtil";
 import { useQuery } from "@tanstack/react-query";
@@ -8,24 +8,24 @@ import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTa
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { HealthGoalNoDataIcon } from "assets/index";
-import { getMemberDependents } from "../../../../../services/kpp/members";
 import { DependentsColumns, DependentsMobileColumns } from "./Columns";
+import { useAuthStore } from "../../../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
+import { getMemberKppProfile } from "../../../../../services/kpp/members";
+import { ViewKppDependentInformation } from "../../../../../types/User/users";
 
 const DependentsTable = () => {
   const breakpoint = useBreakpoint();
-  const { dataTable, handleSetTableData, page, searchValue } = useMNTableUtil();
+  const { dataTable, handleSetTableData, page } = useMNTableUtil();
+  const [authUser] = useAuthStore((state) => [state.authUser], shallow);
 
-  const filter = useMemo(() => {
-    console.info(searchValue);
-    return {
-      searchValue,
-    };
-  }, [searchValue]);
-
-  const { data: dummyData } = useQuery({
-    queryKey: ["GET_MEMBER_DEPENDENTS"],
+  const { data: respKppProfile } = useQuery({
+    queryKey: ["GET_MEMBER_KPP_PROFILE", authUser],
     queryFn: async () => {
-      const fetchData = await getMemberDependents({ params: filter });
+      if (!authUser) return;
+      const fetchData = await getMemberKppProfile({
+        email: authUser?.userDetails.email,
+      });
       if (fetchData) {
         return fetchData;
       } else {
@@ -37,13 +37,14 @@ const DependentsTable = () => {
 
   useEffect(() => {
     // set it into empty array to hide dependent table for withou carespan
-    if (dummyData) {
-      // handleSetTableData(dummyData as []);
-      handleSetTableData([]);
-    }
-  }, [dummyData]);
+    const dependents =
+      respKppProfile && respKppProfile?.konsulta.dependent
+        ? (respKppProfile?.konsulta.dependent as ViewKppDependentInformation[])
+        : [];
+    handleSetTableData(dependents as []);
+  }, [respKppProfile]);
 
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
+  console.log("dataTable, page --- ", dataTable, page, respKppProfile);
 
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (

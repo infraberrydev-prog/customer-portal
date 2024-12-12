@@ -20,11 +20,12 @@ export const getApiErrorMsg = (error: AxiosError) => {
 };
 
 export const isTokenExpired = (tokenExpiry: string): boolean => {
-  console.log("checking.. token..");
   const expiryDate = new Date(tokenExpiry);
   const now = new Date();
   return now >= expiryDate;
 };
+
+let intervalId: NodeJS.Timeout | null = null;
 
 // Function to start an interval that checks token expiry every minute
 export const startTokenExpiryCheck = (
@@ -33,22 +34,34 @@ export const startTokenExpiryCheck = (
 ) => {
   const intervalTime = 60 * 1000; // Check every 60 seconds
 
-  const intervalId = setInterval(() => {
-    if (isTokenExpired(tokenExpiry)) {
-      console.log("Token expired. Logging out...");
-      onLogout();
-      clearInterval(intervalId);
-    } else {
-      console.log("Token still valid.");
-    }
-  }, intervalTime);
-
-  // Initial check
-  if (isTokenExpired(tokenExpiry)) {
-    console.log("Token expired. Logging out...");
-    onLogout();
+  // Clear any existing interval before setting a new one
+  if (intervalId) {
     clearInterval(intervalId);
   }
 
-  return intervalId; // Return the interval ID to allow manual clearing if needed
+  const checkToken = () => {
+    if (isTokenExpired(tokenExpiry)) {
+      console.log("Token expired. Logging out...");
+      onLogout();
+      clearInterval(intervalId!); // Clear the interval after logout
+      intervalId = null;
+    } else {
+      console.log("Token still valid.");
+    }
+  };
+
+  // Check immediately on function call
+  checkToken();
+
+  // Set interval to check periodically
+  intervalId = setInterval(checkToken, intervalTime);
+};
+
+// Function to clear the interval manually (call this during logout)
+export const stopTokenExpiryCheck = () => {
+  if (intervalId) {
+    clearInterval(intervalId);
+    intervalId = null;
+    console.log("Token expiry check stopped.");
+  }
 };

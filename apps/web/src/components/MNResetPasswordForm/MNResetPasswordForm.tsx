@@ -90,7 +90,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, trigger } = useFormMethods;
+  const { handleSubmit, watch, trigger, clearErrors } = useFormMethods;
 
   const currentPasswordField: MNFormInputProps = {
     label: "Current Password",
@@ -126,17 +126,25 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     },
   };
 
+  const currentPassword = watch("currentPassword");
   const newPassword = watch("newPassword");
   const confirmPassword = watch("confirmPassword");
 
   const hasEmptyFields = useMemo(() => {
     const fieldsEmpty =
+      isEmpty(currentPassword) ||
       isEmpty(newPassword) ||
       isEmpty(confirmPassword) ||
       !every(conditions, (con) => con.valid) ||
       newPassword != confirmPassword;
     return fieldsEmpty;
-  }, [newPassword, confirmPassword, conditions]);
+  }, [currentPassword, newPassword, confirmPassword, conditions]);
+
+  useEffect(() => {
+    if (isEmpty(confirmPassword) && isEmpty(newPassword)) {
+      clearErrors("confirmPassword");
+    }
+  }, [confirmPassword, newPassword]);
 
   useEffect(() => {
     if (!isUndefined(newPassword)) {

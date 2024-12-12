@@ -5,6 +5,7 @@ import { getUserProfile } from "../../services/auth";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { isEmpty } from "lodash";
+import { getMemberKppProfile } from "../../services/kpp/members";
 
 export const useInitAuthUser = () => {
   const [userEmail, setUserEmail] = useState<null | string>(null);
@@ -20,7 +21,11 @@ export const useInitAuthUser = () => {
       shallow
     );
 
-  const { data: respUserDetails, refetch } = useQuery({
+  const {
+    data: respUserDetails,
+    isFetching: fetchingUserProfile,
+    refetch: refetchUserProfile,
+  } = useQuery({
     queryKey: ["GET_USER_PROFILE", userEmail, authToken],
     queryFn: async () => {
       const emailParams = userEmail
@@ -34,18 +39,53 @@ export const useInitAuthUser = () => {
       return resp;
     },
     refetchOnWindowFocus: false,
+    retry: false,
+  });
+
+  const {
+    data: respKonsultaProfile,
+    isFetching: fetchingKppProfile,
+    refetch: refetchKPPProfile,
+    isError: errorKppProfile,
+  } = useQuery({
+    queryKey: ["GET_MEMBER_KPP_PROFILE", userEmail, authToken],
+    queryFn: async () => {
+      const emailParams = userEmail
+        ? userEmail
+        : authUser && authToken
+        ? authUser?.userDetails.email
+        : "";
+      if (isEmpty(emailParams)) return null;
+
+      const resp = await getMemberKppProfile({ email: emailParams });
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: false,
   });
 
   useEffect(() => {
-    if (respUserDetails) {
-      console.log(
-        "---- setAuthUSer this ----- and konsulta Profile",
-        respUserDetails
-      );
-      setAuthUser({ userDetails: respUserDetails.user });
-      setUserKppProfile(respUserDetails.konsulta);
+    if (!fetchingUserProfile && !fetchingKppProfile) {
+      if (respUserDetails) {
+        setAuthUser({ userDetails: respUserDetails.user });
+      }
+
+      if (respKonsultaProfile) {
+        setUserKppProfile(respKonsultaProfile.konsulta);
+      }
     }
-  }, [respUserDetails]);
+  }, [
+    respUserDetails,
+    respKonsultaProfile,
+    fetchingUserProfile,
+    fetchingKppProfile,
+  ]);
+
+  useEffect(() => {
+    if (errorKppProfile) {
+      setUserKppProfile(null);
+    }
+  }, [errorKppProfile]);
 
   const handleFetchUser = ({
     email,
@@ -59,7 +99,8 @@ export const useInitAuthUser = () => {
   };
 
   const handleRefetchUserData = () => {
-    refetch();
+    refetchUserProfile();
+    refetchKPPProfile();
   };
   const handleCleanUp = () => {};
   return {
