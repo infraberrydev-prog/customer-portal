@@ -33,7 +33,7 @@ const AuthenticatedContainer = () => {
     const handleShowLogOutWarning = () => {
       showDialog({ dialogComponent: <WarningLogOut />, hideCloseBtn: true });
     };
-    if (authToken) {
+    if (authToken && authUser) {
       // Start the token expiry check
       const intervalId = startTokenExpiryCheck(
         authToken?.tokenExpiry,
@@ -45,8 +45,10 @@ const AuthenticatedContainer = () => {
   };
 
   useEffect(() => {
-    handleLogOutSession();
-  }, [location]);
+    if (authToken && authUser) {
+      handleLogOutSession();
+    }
+  }, [location, authToken, authUser]);
 
   // handles if the location of user is not exists in pageView sideMenuItems redirects to home, else preserve the Page Location
   useEffect(() => {
