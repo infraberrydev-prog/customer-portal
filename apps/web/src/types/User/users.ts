@@ -135,6 +135,7 @@ export interface ViewKppInformation
   member_previous_provider_location_name?: string;
   member_first_choice_provider_location_name: string;
   member_second_choice_provider_location_name: string;
+  lastDateUpdated: string;
 }
 
 export type DependentType = "MINOR"; // todo this is hardcoded from BE - update this in the future
