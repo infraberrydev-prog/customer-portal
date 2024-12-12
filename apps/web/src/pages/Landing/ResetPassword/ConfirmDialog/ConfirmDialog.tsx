@@ -1,5 +1,5 @@
 import { IonLabel } from "@ionic/react";
-import { memo } from "react";
+import { memo, useEffect } from "react";
 import "./ConfirmDialog.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -10,9 +10,8 @@ import { SuccessGreenCircleCheck } from "assets/index";
 import { useAuthStore } from "stores/global/auth";
 import { shallow } from "zustand/shallow";
 
-
 const ConfirmDialog = () => {
-  const { hideDialog } = useMNDialogStore();
+  const { hideDialog, setCustomDialogDismiss } = useMNDialogStore();
   const [cleanUpAuth] = useAuthStore(
     (store) => [store.cleanUpAuth, store.authUser],
     shallow
@@ -20,14 +19,23 @@ const ConfirmDialog = () => {
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
 
-  const handleSubmit = () => {
+  const handleBackToLogin = () => {
     cleanUpAuth();
     useAuthStore.persist.clearStorage();
     localStorage.removeItem("authUser");
     localStorage.clear();
     hideDialog();
     goTo(ROUTES_URL.logIn);
-  }
+  };
+
+  useEffect(() => {
+    setCustomDialogDismiss(() => {
+      cleanUpAuth();
+      useAuthStore.persist.clearStorage();
+      localStorage.removeItem("authUser");
+      localStorage.clear();
+    });
+  }, []);
 
   return (
     <div className={`confirm-password-dialog ${breakpoint}`}>
@@ -42,10 +50,7 @@ const ConfirmDialog = () => {
       </div>
 
       <div className="confirm-password-action-btns">
-        <MNButton
-          color="primary"
-          onClick={handleSubmit}
-        >
+        <MNButton color="primary" onClick={handleBackToLogin}>
           Back to Login
         </MNButton>
       </div>

@@ -31,7 +31,7 @@ const AuthenticatedContainer = () => {
 
   const handleLogOutSession = () => {
     const handleShowLogOutWarning = () => {
-      showDialog({ dialogComponent: <WarningLogOut /> });
+      showDialog({ dialogComponent: <WarningLogOut />, hideCloseBtn: true });
     };
     if (authToken) {
       // Start the token expiry check
