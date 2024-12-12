@@ -439,7 +439,11 @@ const UserInfo = () => {
     resetField("municipality", { defaultValue: "" });
   }, [selectedFilteredProvince]);
 
-  const lastUpdateDate = dayjs(new Date()).format("MMM DD, YYYY hh:mm A");
+  const lastUpdateDate = dayjs(
+    authUser?.userDetails.lastDateUpdated
+      ? authUser?.userDetails.lastDateUpdated
+      : new Date()
+  ).format("MMM DD, YYYY hh:mm A");
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
     // Check if the pressed key is not a number (0-9) or control keys (like Backspace)

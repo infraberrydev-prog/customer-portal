@@ -20,6 +20,7 @@ export interface UserDetails {
   role: UserRole[];
   first_time_login: boolean;
   dateRegistered: string;
+  lastDateUpdated: string;
 }
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";
