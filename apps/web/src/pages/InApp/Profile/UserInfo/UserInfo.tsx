@@ -62,7 +62,7 @@ interface iUserInfoForm {
   streetAddress: string;
   zipCode: string;
   emailAddress: string;
-  municipality: string;
+  municipality: iSelectOptions | string;
   province: iSearchSelectOptions;
   contactNumber: string;
 }
@@ -93,7 +93,7 @@ const UserInfo = () => {
     handleSubmit,
     watch,
     resetField,
-    formState: { isDirty, errors },
+    formState: { isDirty, errors, isValid },
   } = useFormMethods;
   const { handleRefetchUserData } = useInitAuthUser();
   const { showDialog } = useMNDialogStore();
@@ -204,7 +204,7 @@ const UserInfo = () => {
     showRequiredMarker: true,
     maxlength: 255,
     rules: {
-      required: "Please Enter Street Address",
+      required: "This field is required.",
       pattern: {
         value: /^[A-Za-z0-9 ,.&#']+$/,
         message: "Invalid street address",
@@ -313,7 +313,7 @@ const UserInfo = () => {
     name: "contactNumber",
     showRequiredMarker: true,
     rules: {
-      required: "Please Enter Contact Number",
+      required: "This field is required",
       minLength: {
         value: 10,
         message: "Invalid contact number",
@@ -352,7 +352,10 @@ const UserInfo = () => {
             : data.gender,
         birthDate: dayjs(data?.dateOfBirth).format(DEFAULT_DATE_FORMAT),
         address: data?.streetAddress,
-        city: data?.municipality,
+        city:
+          data?.municipality && typeof data.municipality === "object"
+            ? data.municipality.value
+            : data.municipality,
         postalCode: data?.zipCode,
       } as UpdateUserMediflex;
       console.info(userData);
@@ -432,7 +435,15 @@ const UserInfo = () => {
     handlSetDefaultValues();
   }, [authUser]);
 
-  const lastUpdateDate = dayjs(new Date()).format("MMM DD, YYYY hh:mm A");
+  useEffect(() => {
+    resetField("municipality", { defaultValue: "" });
+  }, [selectedFilteredProvince]);
+
+  const lastUpdateDate = dayjs(
+    authUser?.userDetails.lastDateUpdated
+      ? authUser?.userDetails.lastDateUpdated
+      : new Date()
+  ).format("MMM DD, YYYY hh:mm A");
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
     // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
@@ -498,7 +509,7 @@ const UserInfo = () => {
       <MNButton
         className="user-info-save-btn"
         onClick={handleSubmit(onSubmit)}
-        disabled={!isDirty || !isEmpty(errors)}
+        disabled={!isDirty || !isEmpty(errors) || !isValid}
       >
         Save Changes
       </MNButton>

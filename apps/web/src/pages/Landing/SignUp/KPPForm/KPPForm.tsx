@@ -25,14 +25,13 @@ import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useAuthStore } from "stores/global/auth";
-import { compact, filter, isEmpty } from "lodash";
+import { compact } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
   KPP_REGISTRATION_TYPE_CONFIG,
 } from "../../../../types/Global/constants";
 import useHospitalPackageProvider from "../../../../providers/useHospitalPackageProvider";
 import { useHospitalPackageStore } from "../../../../stores/global/provider";
-import { Provider } from "../../../../types/Global/provider";
 
 export interface iDependent {
   firstName?: string;
@@ -138,6 +137,27 @@ const KPPForm = () => {
     },
     showRequiredMarker: true,
   };
+
+  const watchFirstPackage = watch("firstPackage");
+  const watchPreviousPackage = watch("previousPackage");
+  const watchSecondPackage = watch("secondPackage");
+
+  const filterDropdownItems = useMemo(() => {
+    // Collect all selected values and remove undefined/null entries.
+    const selectedValues = compact([
+      watchPreviousPackage?.value,
+      watchFirstPackage?.value,
+      watchSecondPackage?.value,
+    ]);
+
+    // Filter out the selected values from the array.
+    return hospitalProviders
+      ? hospitalProviders.filter(
+          (item) => !selectedValues.includes(item.provider_code)
+        )
+      : [];
+  }, [watchFirstPackage, watchPreviousPackage, watchSecondPackage]);
+
   const previousPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "Previous Konsulta Package Provider (KPP)",
@@ -145,7 +165,7 @@ const KPPForm = () => {
       placeholder: "Search Search Provider Name or Location or Location",
       hideArrows: true,
       queryLoading: loadingProviders,
-      selectOptions: (hospitalProviders || []).map((item) => {
+      selectOptions: (filterDropdownItems || []).map((item) => {
         return {
           value: item.provider_code,
           key: item.provider_code,
@@ -156,7 +176,7 @@ const KPPForm = () => {
         setSearchProvider(query);
         // todo: recheck implementation - for enhancements
         return new Promise((resolve) => {
-          const results = (hospitalProviders || [])
+          const results = (filterDropdownItems || [])
             .map((item) => {
               return {
                 value: item.provider_code,
@@ -171,19 +191,7 @@ const KPPForm = () => {
         });
       },
     };
-  }, [hospitalProviders, setSearchProvider, loadingProviders]);
-
-  const watchSecondPackage = watch("secondPackage");
-
-  console.log("watchSecondPackage ----- ", watchSecondPackage);
-  const filteredFirstProviders = watchSecondPackage
-    ? compact(
-        filter(
-          hospitalProviders,
-          (item: Provider) => item.provider_code !== watchSecondPackage.value
-        )
-      )
-    : hospitalProviders;
+  }, [filterDropdownItems, setSearchProvider, loadingProviders]);
 
   const firstPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
@@ -192,7 +200,7 @@ const KPPForm = () => {
       placeholder: "Search Provider Name or Location",
       hideArrows: true,
       queryLoading: loadingProviders,
-      selectOptions: (filteredFirstProviders || []).map((item) => {
+      selectOptions: (filterDropdownItems || []).map((item) => {
         return {
           value: item.provider_code,
           key: item.provider_code,
@@ -206,7 +214,7 @@ const KPPForm = () => {
       onSearch: async (query: string) => {
         setSearchProvider(query);
         return new Promise((resolve) => {
-          const results = (filteredFirstProviders || [])
+          const results = (filterDropdownItems || [])
             .map((item) => {
               return {
                 value: item.provider_code,
@@ -222,27 +230,19 @@ const KPPForm = () => {
       },
     };
   }, [
-    filteredFirstProviders,
+    filterDropdownItems,
     setSearchProvider,
     loadingProviders,
     watchSecondPackage,
   ]);
 
-  const watchFirstPackage = watch("firstPackage");
-
-  const filteredSecondProviders = watchFirstPackage
-    ? filter(
-        hospitalProviders,
-        (item: Provider) => item.provider_code !== watchFirstPackage.value
-      )
-    : hospitalProviders;
   const secondPackageField: MNFormSearchAutoCompleteProps = useMemo(() => {
     return {
       label: "2nd Choice of Konsulta Package Provider (KPP)",
       name: "secondPackage",
       placeholder: "Search Provider Name or Location",
       hideArrows: true,
-      selectOptions: (filteredSecondProviders || []).map((item) => {
+      selectOptions: (filterDropdownItems || []).map((item) => {
         return {
           value: item.provider_code,
           key: item.provider_code,
@@ -254,7 +254,7 @@ const KPPForm = () => {
         setSearchProvider(query);
         // todo: recheck implementation - for enhancements
         return new Promise((resolve) => {
-          const results = (filteredSecondProviders || [])
+          const results = (filterDropdownItems || [])
             .map((item) => {
               return {
                 value: item.provider_code,
@@ -270,7 +270,7 @@ const KPPForm = () => {
       },
     };
   }, [
-    filteredSecondProviders,
+    filterDropdownItems,
     setSearchProvider,
     loadingProviders,
     watchFirstPackage,
@@ -363,11 +363,14 @@ const KPPForm = () => {
         )}
         <div className={`kpp-action-btns`}>
           <MNButton
-            fill={isEmpty(authUser) ? "outline" : undefined}
-            color={isEmpty(authUser) ? "primary" : ""}
+            fill="outline"
+            color="primary"
             onClick={() => {
               // show dialog if the form has been touched
-              showDialog({ dialogComponent: <WarningDialog /> });
+              showDialog({
+                dialogComponent: <WarningDialog />,
+                hideCloseBtn: true,
+              });
               // if (formState.isDirty) {
               //   showDialog({ dialogComponent: <WarningDialog /> });
               // } else {

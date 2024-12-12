@@ -20,6 +20,7 @@ export interface UserDetails {
   role: UserRole[];
   first_time_login: boolean;
   dateRegistered: string;
+  lastDateUpdated: string;
 }
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";
@@ -131,8 +132,14 @@ export interface ViewKppInformation
   member_second_choice_provider: string;
   member_second_choice_provider_name: string;
   dependent?: ViewKppDependentInformation[];
+  member_previous_provider_location_name?: string;
+  member_first_choice_provider_location_name: string;
+  member_second_choice_provider_location_name: string;
+  lastDateUpdated: string;
 }
 
+export type DependentType = "MINOR"; // todo this is hardcoded from BE - update this in the future
+export type DependentStatus = "PENDING" | "VERIFIED"; // todo this is hardcoded from BE - update this in the future
 export interface ViewKppDependentInformation
   extends Omit<
     KppDependentInformation,
@@ -145,4 +152,10 @@ export interface ViewKppDependentInformation
   dependent_first_choice_provider_name: string;
   dependent_second_choice_provider: string;
   dependent_second_choice_provider_name: string;
+  dependent_type: DependentType;
+  status: DependentStatus;
+  dateRegistered: string;
+  dependent_previous_provider_location_name?: string;
+  dependent_first_choice_provider_location_name: string;
+  dependent_second_choice_provider_location_name: string;
 }

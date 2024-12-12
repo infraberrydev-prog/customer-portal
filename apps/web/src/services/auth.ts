@@ -203,7 +203,6 @@ export const getUserProfile = async ({ email }: { email: string }) => {
 
   return {
     user: response.data.user as ViewUserProfile,
-    konsulta: response.data.konsulta as ViewKppInformation,
   };
 };
 

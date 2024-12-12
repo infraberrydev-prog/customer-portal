@@ -1,5 +1,4 @@
-import { IonIcon, IonLabel } from "@ionic/react";
-import { warningOutline } from "ionicons/icons";
+import { IonLabel } from "@ionic/react";
 import { MNButton } from "../components/MNButton/MNButton";
 import { useMNDialogStore } from "../components/MNDialog/store";
 import { useEffect } from "react";
@@ -7,6 +6,8 @@ import { useAuthStore } from "../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "./constants/routes";
+import { InfoBlueCircleIcon } from "../assets";
+import { stopTokenExpiryCheck } from "../utils/global";
 
 const WarningLogOut = () => {
   const { setCustomDialogDismiss, hideDialog } = useMNDialogStore();
@@ -20,6 +21,7 @@ const WarningLogOut = () => {
   useEffect(() => {
     setCustomDialogDismiss(() => {
       cleanUpAuth();
+      stopTokenExpiryCheck();
       useAuthStore.persist.clearStorage();
       localStorage.removeItem("authUser");
       localStorage.clear();
@@ -29,18 +31,19 @@ const WarningLogOut = () => {
   return (
     <div className="mn-flex column gap-16 mn-warning-dialog item-center">
       <div className="mn-flex column gap-8 item-center">
-        <IonIcon className="warning-icon" src={warningOutline} />
+        <InfoBlueCircleIcon className="warning-icon" />
         <IonLabel className="mn-content-title warning">
           Session Expired
         </IonLabel>
       </div>
       <IonLabel className="">
-        Your session has expired due to inactivity or token expiration. You are
-        being logged out for security purposes.
+        Your session has expired. You are being logged out for security
+        purposes.
       </IonLabel>
       <MNButton
         onClick={() => {
           cleanUpAuth();
+          stopTokenExpiryCheck();
           useAuthStore.persist.clearStorage();
           localStorage.removeItem("authUser");
           localStorage.clear();
