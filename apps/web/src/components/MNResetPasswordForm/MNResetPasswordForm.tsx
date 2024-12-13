@@ -132,7 +132,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
 
   const hasEmptyFields = useMemo(() => {
     const fieldsEmpty =
-      isEmpty(currentPassword) ||
+      (type === "change" && isEmpty(currentPassword)) ||
       isEmpty(newPassword) ||
       isEmpty(confirmPassword) ||
       !every(conditions, (con) => con.valid) ||

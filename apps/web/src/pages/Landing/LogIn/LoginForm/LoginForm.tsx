@@ -58,6 +58,22 @@ const LoginForm = () => {
     type: "email",
     placeholder: "email@domain.com",
     maxlength: DEFAULT_MAX,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      const charCode = event.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+    },
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
