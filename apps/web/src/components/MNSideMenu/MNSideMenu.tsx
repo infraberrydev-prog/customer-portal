@@ -14,6 +14,7 @@ export interface iSideMenuItem {
   text: string;
   icon: React.ReactNode;
   hidden?: boolean;
+  disabled?: boolean;
 }
 
 const MNSideMenu = () => {
@@ -39,6 +40,7 @@ const MNSideMenu = () => {
               <IonButton
                 mode="ios"
                 key={`nav_${index}`}
+                disabled={navItem.disabled} // todo: remove this or implement proper rbac once API is ready
                 className={`nav-item-btn ${
                   location.pathname.indexOf(navItem.url) >= 0 && "active"
                 } ion-no-margin ion-no-padding`}
