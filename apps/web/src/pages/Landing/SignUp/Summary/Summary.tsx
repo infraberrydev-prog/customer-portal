@@ -28,6 +28,7 @@ import PersonalInformation from "./PersonalInformation";
 import QRInformation from "./QRInformation";
 import ContactInformation from "./ContactInformation";
 import { useAuthStore } from "stores/global/auth";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 // import { Document, Page } from 'react-pdf';
 
 export interface iSummaryForm {
@@ -62,6 +63,8 @@ const Summary = () => {
   });
 
   const [authUser] = useAuthStore((store) => [store.authUser], shallow); // this is for from member registration (need authenticated)
+
+  const { handleRefetchUserData } = useInitAuthUser();
 
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -103,6 +106,7 @@ const Summary = () => {
     console.log("sumamry - data -- ", data);
     showDialog({ dialogComponent: <ConsentDialog /> });
   };
+
   return (
     <div
       className={`sign-up-summary-card ${breakpoint} mn-card secondary mn-bd-color`}
@@ -194,6 +198,9 @@ const Summary = () => {
           <>
             <MNButton
               onClick={() => {
+                if (authUser) {
+                  handleRefetchUserData();
+                }
                 goTo(
                   authUser ? ROUTES_URL.konsultaProfile.index : ROUTES_URL.logIn
                 );
