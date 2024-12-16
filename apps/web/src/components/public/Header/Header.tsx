@@ -24,7 +24,7 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
   const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
 
   return isMobileandTablet ? (
-    <MobileHeader />
+    <MobileHeader hideItems={hideItems} />
   ) : (
     <div className={`landing-header stickyHeader`}>
       <div
