@@ -96,7 +96,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     label: "Current Password",
     name: "currentPassword",
     type: "password",
-    placeholder: "********",
+    placeholder: "Current Password",
     showPasswordHelper: true,
   };
 
@@ -104,7 +104,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     label: "New Password",
     name: "newPassword",
     type: "password",
-    placeholder: "********",
+    placeholder: "New Password",
     showPasswordHelper: true,
     onKeyUp: () => {
       if (confirmPassword) trigger("confirmPassword");
@@ -115,7 +115,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     label: "Confirm Password",
     name: "confirmPassword",
     type: "password",
-    placeholder: "********",
+    placeholder: "Confirm Password",
     showPasswordHelper: true,
     rules: {
       validate: (val: string) => {
