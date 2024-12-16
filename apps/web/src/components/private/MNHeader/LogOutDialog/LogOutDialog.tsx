@@ -66,7 +66,8 @@ const LogOutDialog = () => {
         <IonLabel className="mn-content-title warning">Confirm Logout</IonLabel>
       </div>
       <div>
-        Are you sure you want to log out? Your current session will be ended.
+        Are you sure you want to log out? You will be redirected to the login
+        screen.
       </div>
 
       <div className="consent-action-btns">
