@@ -59,3 +59,12 @@
 .otp-verify-btn {
   margin: 16px 0px;
 }
+
+.mn-otp-error {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ion-color-danger);
+  margin-top: 8px;
+}
