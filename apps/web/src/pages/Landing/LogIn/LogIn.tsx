@@ -2,7 +2,7 @@ import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
 
 import "swiper/css";
 import "./LogIn.scss";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { SiteLogo } from "assets";
@@ -18,7 +18,6 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useAuthStore } from "stores/global/auth";
 // import { includes } from "lodash";
 import { validateOTPLogin } from "../../../services/auth";
-import { showToast } from "../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
@@ -33,6 +32,8 @@ const LogIn = () => {
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const { goTo } = useNavigateAnimation();
+
+  const [isVerifyError, setIsVerifyError] = useState(false);
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -68,9 +69,8 @@ const LogIn = () => {
     } catch (error) {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
+      console.log("Validate OTP Error: ", errorResp);
+      setIsVerifyError(true);
     }
   };
 
@@ -97,6 +97,7 @@ const LogIn = () => {
               <MNOtpScreen
                 emailAddress={emailAddress}
                 handleSubmitOTP={handleSubmit}
+                isVerifyError={isVerifyError}
               />
             </SwiperSlide>
           </Swiper>
