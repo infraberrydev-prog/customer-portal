@@ -37,8 +37,8 @@ const WarningLogOut = () => {
         </IonLabel>
       </div>
       <IonLabel className="">
-        Your session has expired. You are being logged out for security
-        purposes.
+        For your security, your session has ended automatically. Please log in
+        again to continue.
       </IonLabel>
       <MNButton
         onClick={() => {

@@ -51,7 +51,7 @@ export const useMNDialogStore = createWithEqualityFn<MNDialogState>(
         ...state,
         isOpen: false,
         component: undefined,
-        customDismiss: () => {},
+        customDialogDismiss: () => {},
       }));
     },
   })
