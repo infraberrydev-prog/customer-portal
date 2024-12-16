@@ -185,18 +185,20 @@ const Footer = () => {
             Health Content
           </span>
           <span
-            className="footer-link"
-            onClick={() => {
-              navigate(ROUTES_URL.landing.termsAndConditions);
-            }}
+            className="footer-link disabled"
+            // todo: enable once content ready
+            // onClick={() => {
+            //   navigate(ROUTES_URL.landing.termsAndConditions);
+            // }}
           >
             Terms and Conditions
           </span>
           <span
-            className="footer-link"
-            onClick={() => {
-              navigate(ROUTES_URL.landing.privacyPolicy);
-            }}
+            className="footer-link disabled"
+            // todo: enable once content ready
+            // onClick={() => {
+            //   navigate(ROUTES_URL.landing.privacyPolicy);
+            // }}
           >
             Privacy Policy
           </span>

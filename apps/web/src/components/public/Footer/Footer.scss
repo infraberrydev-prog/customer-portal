@@ -125,6 +125,12 @@
       width: 170px;
       text-align: left;
       cursor: pointer;
+      &.disabled {
+        cursor: default;
+        &:hover {
+          color: white;
+        }
+      }
       &:hover {
         color: #52a1ff;
       }
