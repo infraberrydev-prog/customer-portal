@@ -1,6 +1,7 @@
 .logout-dialog {
   padding: 24px;
   width: 400px;
+  text-align: center;
 }
 .logout-title {
   font-size: 20px;
@@ -13,10 +14,9 @@
   --background: #b70000;
 }
 
-
-
 .logout-dialog {
-  &.mobile, &.tablet {
+  &.mobile,
+  &.tablet {
     padding: 16px;
     width: 100%;
   }

@@ -13,6 +13,8 @@ import { AxiosError } from "axios";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import "./LogOutDialog.scss";
 import { logoutUser } from "services/auth";
+import { InfoBlueCircleIcon } from "../../../../assets";
+import { IonLabel } from "@ionic/react";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -59,21 +61,24 @@ const LogOutDialog = () => {
 
   return (
     <div className={`logout-dialog ${breakpoint}`}>
-      <div className="logout-title">Are You Sure You Want to Log Out?</div>
+      <div className="mn-flex column gap-8 item-center">
+        <InfoBlueCircleIcon className="warning-icon" />
+        <IonLabel className="mn-content-title warning">Confirm Logout</IonLabel>
+      </div>
       <div>
         Are you sure you want to log out? Your current session will be ended.
       </div>
 
       <div className="consent-action-btns">
-        <MNButton fill="outline" color="medium" onClick={hideDialog}>
-          Cancel
+        <MNButton fill="outline" color="primary" onClick={hideDialog}>
+          No
         </MNButton>
         <MNButton
           className="mn-logout-btn"
           isFormComponent
           onClick={proceedToLogout}
         >
-          Log Out
+          Yes
         </MNButton>
       </div>
     </div>
