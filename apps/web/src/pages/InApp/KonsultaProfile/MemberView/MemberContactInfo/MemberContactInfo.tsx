@@ -5,6 +5,7 @@ import { useBreakpoint } from "../../../../../utils/global";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import dayjs from "dayjs";
+import { isEmpty } from "lodash";
 
 const MemberContactInfo = () => {
   const breakpoint = useBreakpoint();
@@ -18,22 +19,38 @@ const MemberContactInfo = () => {
         <KeyValuePair
           className="contact-item"
           keyText="Street Address"
-          value={authUser ? authUser.userDetails.address : "N/A"}
+          value={
+            authUser && !isEmpty(authUser.userDetails.address)
+              ? authUser.userDetails.address
+              : "N/A"
+          }
         />
         <KeyValuePair
           className="contact-item"
           keyText="Province"
-          value={authUser ? authUser.userDetails.provinceName : "N/A"}
+          value={
+            authUser && !isEmpty(authUser.userDetails.provinceName)
+              ? authUser.userDetails.provinceName
+              : "N/A"
+          }
         />
         <KeyValuePair
           className="contact-item"
           keyText="Municipality / City"
-          value={authUser ? authUser.userDetails.cityMunicipalName : "N/A"}
+          value={
+            authUser && !isEmpty(authUser.userDetails.cityMunicipalName)
+              ? authUser.userDetails.cityMunicipalName
+              : "N/A"
+          }
         />
         <KeyValuePair
           className="contact-item"
           keyText="ZIP Code"
-          value={authUser ? authUser.userDetails.postalCode : "N/A"}
+          value={
+            authUser && !isEmpty(authUser.userDetails.postalCode)
+              ? authUser.userDetails.postalCode
+              : "N/A"
+          }
         />
       </div>
       <div className="kpp-info-items mn-flex gap-8">

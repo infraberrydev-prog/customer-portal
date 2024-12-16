@@ -1,4 +1,4 @@
-import { IonButton, IonInput } from "@ionic/react";
+import { IonButton, IonInput, IonLabel } from "@ionic/react";
 import { isEmpty } from "lodash";
 import React, { useState, useMemo, useRef, useEffect } from "react";
 
@@ -19,21 +19,23 @@ const OTP_COOLDOWN = 300;
 interface iMNOtpFields {
   handleVerify: (otpCode: string) => void;
   email: string;
+  isVerifyError?: boolean;
 }
 
-const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
+const MNOtpFields: React.FC<iMNOtpFields> = ({
+  handleVerify,
+  email,
+  isVerifyError, //  todo check this implementation, enhancement: create and move it to separate zustand store
+}) => {
   const { renderPage } = useLoginStore();
   const { isCooldown, setIsCooldown, timeLeft, setTimeLeft } =
     useCountdownTimer({ cooldownTime: OTP_COOLDOWN });
 
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
-
+  const [error, setError] = useState(false);
   const [otpCode, setOtpCode] = useState<string>("");
   const inputOtpCodeRef = useRef<HTMLIonInputElement>(null);
-
-  const isVerifyError = false; // todo: change this from API - ignore this
-  const isVerifyPending = false; // todo: change this from API - ignore this
 
   useEffect(() => {
     // check if the rendered page is OTP page, since this component is loaded together with login page we have to reset timer
@@ -47,6 +49,14 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
   }, [renderPage]);
 
   const { setFormLoading } = useFormsStore();
+
+  useEffect(() => {
+    setError(false);
+  }, [otpCode]);
+
+  useEffect(() => {
+    setError(!!isVerifyError);
+  }, [isVerifyError]);
 
   const handleSendOTP = async () => {
     // Your logic to send OTP
@@ -82,7 +92,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
       <div className={`otp-fields-box ${isSmallDevice && "isSmallDevice"}`}>
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[0]) && "hasValue"} ${
-            !isVerifyPending && isVerifyError && "error"
+            error && "error"
           } ion-no-margin ion-no-padding`}
           fill="clear"
           onClick={() => {
@@ -93,7 +103,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         </IonButton>
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[1]) && "hasValue"} ${
-            !isVerifyPending && isVerifyError && "error"
+            error && "error"
           } ion-no-margin ion-no-padding`}
           fill="clear"
           onClick={() => {
@@ -104,7 +114,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         </IonButton>
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[2]) && "hasValue"} ${
-            !isVerifyPending && isVerifyError && "error"
+            error && "error"
           } ion-no-margin ion-no-padding`}
           fill="clear"
           onClick={() => {
@@ -115,7 +125,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         </IonButton>
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[3]) && "hasValue"} ${
-            !isVerifyPending && isVerifyError && "error"
+            error && "error"
           } ion-no-margin ion-no-padding`}
           fill="clear"
           onClick={() => {
@@ -126,7 +136,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         </IonButton>
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[4]) && "hasValue"} ${
-            !isVerifyPending && isVerifyError && "error"
+            error && "error"
           } ion-no-margin ion-no-padding`}
           fill="clear"
           onClick={() => {
@@ -137,7 +147,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         </IonButton>
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[5]) && "hasValue"} ${
-            !isVerifyPending && isVerifyError && "error"
+            error && "error"
           } ion-no-margin ion-no-padding`}
           fill="clear"
           onClick={() => {
@@ -148,12 +158,18 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
         </IonButton>
       </div>
     );
-  }, [otpCode]);
+  }, [otpCode, error]);
 
   return (
     <div className="otp-fields">
       <div className="otp-fields-ctnr">
         {renderOtpBox}
+        {/* todo check this implementation, enhancement: create and move it to separate zustand store */}
+        {error && (
+          <IonLabel className="mn-otp-error">
+            Incorrect OTP. Please check and try again.
+          </IonLabel>
+        )}
         <IonInput
           ref={inputOtpCodeRef}
           className="otp-input-field"
@@ -168,9 +184,13 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({ handleVerify, email }) => {
           onClick={handleSendOTP}
           disabled={isCooldown}
         >
-          {isCooldown
-            ? `I didn't receive a code ${formatTime(timeLeft)}`
-            : <span className="resend">I didn't receive a code, <span>Resend</span></span>}
+          {isCooldown ? (
+            `I didn't receive a code ${formatTime(timeLeft)}`
+          ) : (
+            <span className="resend">
+              I didn't receive a code, <span>Resend</span>
+            </span>
+          )}
         </button>
       </div>
       <MNButton

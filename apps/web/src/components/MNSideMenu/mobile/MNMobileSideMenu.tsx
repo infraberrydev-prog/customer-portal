@@ -38,7 +38,6 @@ const MNMobileSideMenu = () => {
           </div>
           <div className="nav-items">
             {sideMenuItems.map((navItem, index) => {
-
               if (navItem.hidden) {
                 return <></>;
               }
@@ -47,6 +46,7 @@ const MNMobileSideMenu = () => {
                 <IonButton
                   mode="ios"
                   key={`nav_${index}`}
+                  disabled={navItem.disabled} // todo: remove this or implement proper rbac once API is ready
                   className={`nav-item-btn ${
                     location.pathname === navItem.url && "active"
                   } ion-no-margin ion-no-padding`}
