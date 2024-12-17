@@ -51,6 +51,7 @@ const BeneficiaryIdentification = () => {
           <div className="field-row">
             <TextValuePair
               text="Previous Konsulta Package Provider (KPP)"
+              className="providerNameLong"
               value={
                 (kppFormValues?.previousPackage &&
                 typeof kppFormValues?.previousPackage === "object"
@@ -63,6 +64,7 @@ const BeneficiaryIdentification = () => {
         <div className="field-row">
           <TextValuePair
             text="1st Choice of Konsulta Package Provider (KPP)"
+            className="providerName"
             value={
               (kppFormValues?.firstPackage &&
               typeof kppFormValues?.firstPackage === "object"
@@ -72,6 +74,7 @@ const BeneficiaryIdentification = () => {
           />
           <TextValuePair
             text="2nd Choice of Konsulta Package Provider (KPP)"
+            className="providerName"
             value={
               (kppFormValues?.secondPackage &&
               typeof kppFormValues?.secondPackage === "object"

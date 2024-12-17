@@ -48,7 +48,7 @@ const SignUpForm = () => {
   );
   const { goTo } = useNavigateAnimation();
   const useFormMethods = useForm<iSignUpForm>({
-    mode: "all",
+    mode: "onChange",
     reValidateMode: "onChange",
   });
   const { handleSubmit, watch, reset } = useFormMethods;

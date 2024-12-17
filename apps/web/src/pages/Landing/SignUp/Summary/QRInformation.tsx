@@ -103,6 +103,7 @@ const QRInformation = () => {
               />
               <TextValuePair
                 text="Konsulta Package Provider"
+                className="providerName"
                 value="-"
                 // todo: dash for now should check the api to validate
                 // value={
