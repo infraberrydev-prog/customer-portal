@@ -14,6 +14,7 @@ import { useHospitalPackageStore } from "../../../../stores/global/provider";
 import { shallow } from "zustand/shallow";
 
 import {
+  DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_PATTERN,
   getMaxLengthValidationMsg,
@@ -79,6 +80,7 @@ const DependentInformation = () => {
           name: `dependents.${index}.firstName`,
           type: "text",
           placeholder: "Enter First Name",
+          maxlength: DEFAULT_MAX,
           rules: {
             required: "This field is required.",
             ...DEFAULT_MIN_MAX,
@@ -92,6 +94,7 @@ const DependentInformation = () => {
           name: `dependents.${index}.lastName`,
           type: "text",
           placeholder: "Enter Last Name",
+          maxlength: DEFAULT_MAX,
           rules: {
             required: "This field is required.",
             ...DEFAULT_MIN_MAX,
@@ -106,6 +109,7 @@ const DependentInformation = () => {
           name: `dependents.${index}.middleName`,
           type: "text",
           placeholder: "Enter Middle Name",
+          maxlength: DEFAULT_MAX,
           rules: {
             ...DEFAULT_MIN_MAX,
             ...DEFAULT_PATTERN("middle name"),
