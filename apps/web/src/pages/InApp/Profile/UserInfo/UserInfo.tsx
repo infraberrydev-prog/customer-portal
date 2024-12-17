@@ -420,7 +420,9 @@ const UserInfo = () => {
         defaultValue: authUser?.userDetails.phoneNumber,
       });
       resetField("dateOfBirth", {
-        defaultValue: authUser?.userDetails.birthDate,
+        defaultValue: dayjs(authUser?.userDetails.birthDate)
+          .format(DEFAULT_DATE_FORMAT)
+          .toString(),
       });
       resetField("emailAddress", { defaultValue: authUser?.userDetails.email });
       resetField("dateRegistered", {
@@ -447,6 +449,9 @@ const UserInfo = () => {
       event.preventDefault();
     }
   };
+
+  console.log("authUSer --- ", authUser);
+  console.log("dateOfBirthField --- ", watch("dateOfBirth"));
 
   return (
     <div

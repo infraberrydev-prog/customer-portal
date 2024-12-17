@@ -167,6 +167,9 @@
     &.providerName {
       width: 300px;
     }
+    &.longContact {
+      width: 316px;
+    }
     &.providerNameLong {
       width: 100%;
       max-width: 400px;
@@ -183,9 +186,6 @@
   }
 }
 
-.long-input {
-  width: 316px;
-}
 .field-row {
   display: flex;
   gap: 16px;
