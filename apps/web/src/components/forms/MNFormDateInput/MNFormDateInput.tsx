@@ -145,11 +145,14 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               errorText={
                 hasErrors ? (errors[name]!.message as string) : "Date invalid"
               }
-              onClick={() =>
-                !disabled &&
-                (isFormComponent ? !formLoading : true) &&
-                setDropdownOpen(!dropdownOpen)
-              }
+              onClick={() => {
+                if (!disabled && (isFormComponent ? !formLoading : true)) {
+                  setDropdownOpen(!dropdownOpen);
+                }
+                if (dateValue) {
+                  setStateValue(dateValue);
+                }
+              }}
             >
               <div className="start-slots" slot="start">
                 <IonIcon icon={calendarOutline} color={"medium"} />
