@@ -163,8 +163,11 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
                     value: toIsoDateTime(new Date(dateValue)),
                   })}
                   onIonChange={(e: CustomEvent) => {
-                    const selectedDate = dayjs(e.detail.value).valueOf();
-                    onChange(selectedDate);
+                    const inputVal = e.detail.value;
+                    if (inputVal) {
+                      const selectedDate = dayjs(inputVal).valueOf();
+                      onChange(selectedDate);
+                    }
                     setDropdownOpen(false);
                   }}
                   showDefaultButtons={true}
