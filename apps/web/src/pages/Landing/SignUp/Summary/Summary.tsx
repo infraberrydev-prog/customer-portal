@@ -104,7 +104,7 @@ const Summary = () => {
 
   const onSubmit: SubmitHandler<iSummaryForm> = (data) => {
     console.log("sumamry - data -- ", data);
-    showDialog({ dialogComponent: <ConsentDialog /> });
+    showDialog({ dialogComponent: <ConsentDialog />, hideCloseBtn: true });
   };
 
   return (
