@@ -159,6 +159,9 @@
     color: #21272a;
     font-size: 16px;
     width: 150px;
+    &.genericLong {
+      width: 200px;
+    }
     &.providerName {
       width: 300px;
     }

@@ -40,6 +40,7 @@ const BeneficiaryIdentification = () => {
         <div className="field-row">
           <TextValuePair
             text="Registration Type"
+            className="genericLong"
             value={
               REGISTRATION_TYPE_MAP[kppFormValues?.registrationType ?? ""] ?? ""
             }
@@ -115,6 +116,7 @@ const BeneficiaryIdentification = () => {
               <div className="field-row">
                 <TextValuePair
                   text="1st Choice of Konsulta Package Provider (KPP)"
+                  className="providerName"
                   value={
                     (dependent?.firstPackage &&
                     typeof dependent?.firstPackage === "object"
@@ -124,6 +126,7 @@ const BeneficiaryIdentification = () => {
                 />
                 <TextValuePair
                   text="2nd Choice of Konsulta Package Provider (KPP)"
+                  className="providerName"
                   value={
                     (dependent?.secondPackage &&
                     typeof dependent?.secondPackage === "object"
