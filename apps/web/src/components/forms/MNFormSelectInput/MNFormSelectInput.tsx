@@ -40,6 +40,7 @@ export interface MNFormSelectInputProps
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
   isFormComponent?: boolean;
+  formMode?: "editable";
 }
 
 /**
@@ -67,6 +68,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
     disabled,
     isFormComponent,
     labelIcon,
+    formMode,
   } = props;
 
   const {
@@ -123,7 +125,12 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
                   selectOptions,
                   (option: iSelectOptions) => option.value === value
                 );
-                onChange(selectedOption);
+                // todo: recheck this implement, value: string - if using the field to edit and display, ex: settings user info | object - if use to display value using other component, ex: summary
+                if (formMode && formMode === "editable") {
+                  onChange(selectedOption?.value);
+                } else {
+                  onChange(selectedOption);
+                }
               }}
               expandedIcon={chevronUp}
               toggleIcon={chevronDown}
