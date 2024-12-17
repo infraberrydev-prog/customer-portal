@@ -435,10 +435,6 @@ const UserInfo = () => {
     handlSetDefaultValues();
   }, [authUser]);
 
-  useEffect(() => {
-    resetField("municipality", { defaultValue: "" });
-  }, [selectedFilteredProvince]);
-
   const lastUpdateDate = dayjs(
     authUser?.userDetails.lastDateUpdated
       ? authUser?.userDetails.lastDateUpdated
