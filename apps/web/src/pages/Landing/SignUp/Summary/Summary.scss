@@ -80,7 +80,7 @@
     color: #21272a;
   }
   &.box {
-    padding: 16px 32px;
+    padding: 16px 24px;
     width: 100%;
     background-color: #f6f7f7;
     border-radius: 16px;
@@ -158,17 +158,25 @@
   &.value {
     color: #21272a;
     font-size: 16px;
-    width: 100%;
-    max-width: 300px;
-    min-width: 150px;
+    width: 150px;
+    &.genericLong {
+      width: 200px;
+    }
+    &.providerName {
+      width: 300px;
+    }
+    &.providerNameLong {
+      width: 100%;
+      max-width: 400px;
+    }
     &.empty {
       color: #a3a7ab;
     }
     &.col1 {
-      min-width: 125px;
+      width: 135px;
     }
     &.col2 {
-      min-width: 125px;
+      width: 135px;
     }
   }
 }

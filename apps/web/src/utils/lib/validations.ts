@@ -23,7 +23,7 @@ export const DEFAULT_MIN_MAX = {
 
 export const DEFAULT_PATTERN = (fieldName: string) => ({
   pattern: {
-    value: /^[A-Za-zÑñ.\- ]+$/,
+    value: /^(?!\s*$)(?!.*\s{2,})[A-Za-zÑñ.\- ]+$/, // (?!.*\s{2,}) prevent two or more consecutive spaces
     message: `Invalid ${fieldName}`,
   },
 });

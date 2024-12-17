@@ -104,9 +104,8 @@ export const DependentsMobileColumns: MobileCustomColumnDef<ViewKppDependentInfo
     {
       Header: () => <div>Name</div>,
       key: "first_name",
-      hideLabel: true,
       Cell: ({ row }) => (
-        <div>
+        <div className="kpp-dependent-name">
           {`${row.first_name} ${row.middle_name ?? ""} ${row.lastname} ${
             row.suffix ?? ""
           }`}
@@ -116,8 +115,11 @@ export const DependentsMobileColumns: MobileCustomColumnDef<ViewKppDependentInfo
     {
       Header: () => <div>Konsulta Package Provider</div>,
       key: "dependent_first_choice_provider_name",
-      hideLabel: true,
-      Cell: ({ row }) => <div>{row.dependent_first_choice_provider_name}</div>,
+      Cell: ({ row }) => (
+        <div className="kpp-provider-name">
+          {row.dependent_first_choice_provider_name}
+        </div>
+      ),
     },
     {
       Header: () => <div>Location</div>,
@@ -128,15 +130,34 @@ export const DependentsMobileColumns: MobileCustomColumnDef<ViewKppDependentInfo
     },
     {
       Header: () => <div>Dependent Type</div>,
-      key: "dependentType",
-      hideLabel: true,
+      key: "dependent_type",
       Cell: ({ row }) => (
         <div>{DEPENDENT_TYPE_MAP[row.dependent_type] || "N/A"}</div>
       ),
     },
     {
+      Header: () => <div>Status</div>,
+      key: "status",
+      Cell: ({ row }) => (
+        <div>
+          <div
+            className={`dependent-status-tag ${
+              row.status ? row.status.toLowerCase() : "pending"
+            } `}
+          >
+            <IonLabel>
+              {DEPENDENT_STATUS_MAP[row.status] ||
+                DEPENDENT_STATUS_MAP["PENDING"]}
+            </IonLabel>
+          </div>
+        </div>
+      ),
+    },
+    {
       Header: () => <div>Registration Date</div>,
       key: "dateRegistered",
-      Cell: ({ row }) => <div>{row.dateRegistered}</div>,
+      Cell: ({ row }) => (
+        <div>{dayjs(row.dateRegistered).format("MMM DD, YYYY")}</div>
+      ),
     },
   ];

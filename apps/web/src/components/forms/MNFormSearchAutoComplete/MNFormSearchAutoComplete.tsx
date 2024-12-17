@@ -92,7 +92,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
       if (onSearch) {
         try {
           const results = await onSearch(query);
-          setOptions(!isEmpty(results) ? results : selectOptions);
+          setOptions(!isEmpty(results) ? results : []);
         } catch (error) {
           console.error("Error fetching search options:", error);
         }

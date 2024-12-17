@@ -51,83 +51,90 @@ const MNDataTable = <T,>({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
   });
-
+  const renderTable = () => {
+    return (
+      <table className="mn-custom-table">
+        <thead>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <th
+                  key={header.id}
+                  onClick={
+                    header.column.columnDef.enableSorting !== false
+                      ? header.column.getToggleSortingHandler()
+                      : undefined
+                  }
+                  className="mn-header-cell"
+                >
+                  <div className="mn-header-label">
+                    {flexRender(
+                      header.column.columnDef.header,
+                      header.getContext()
+                    )}
+                    {header.column.getIsSorted() &&
+                      header.column.columnDef.enableSorting !== false && (
+                        <span>
+                          {{
+                            asc: (
+                              <IonIcon className="mn-sort-icon" src={arrowUp} />
+                            ),
+                            desc: (
+                              <IonIcon
+                                className="mn-sort-icon"
+                                src={arrowDown}
+                              />
+                            ),
+                          }[header.column.getIsSorted() as string] ?? null}
+                        </span>
+                      )}
+                  </div>
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody>
+          {table.getRowModel().rows.map((row) => (
+            <tr key={row.id} className="mn-table-row">
+              {row.getVisibleCells().map((cell) => (
+                <td className="mn-table-cell" key={cell.id}>
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  };
   return (
     <div className="mn-table-container">
-      <IonContent>
-        <table className="mn-custom-table">
-          <thead>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <tr key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    onClick={
-                      header.column.columnDef.enableSorting !== false
-                        ? header.column.getToggleSortingHandler()
-                        : undefined
-                    }
-                    className="mn-header-cell"
-                  >
-                    <div className="mn-header-label">
-                      {flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
-                      {header.column.getIsSorted() &&
-                        header.column.columnDef.enableSorting !== false && (
-                          <span>
-                            {{
-                              asc: (
-                                <IonIcon
-                                  className="mn-sort-icon"
-                                  src={arrowUp}
-                                />
-                              ),
-                              desc: (
-                                <IonIcon
-                                  className="mn-sort-icon"
-                                  src={arrowDown}
-                                />
-                              ),
-                            }[header.column.getIsSorted() as string] ?? null}
-                          </span>
-                        )}
-                    </div>
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
-          <tbody>
-            {table.getRowModel().rows.map((row) => (
-              <tr key={row.id} className="mn-table-row">
-                {row.getVisibleCells().map((cell) => (
-                  <td className="mn-table-cell" key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {enableInfiniteScroll && handleOnScrollLoadMore && (
-          <IonInfiniteScroll
-            position="bottom"
-            threshold="0px"
-            onIonInfinite={(event: CustomEvent<void>) => {
-              console.log("HIT - loadmore");
-              handleOnScrollLoadMore();
-              setTimeout(
-                () => (event.target as HTMLIonInfiniteScrollElement).complete(),
-                500
-              );
-            }}
-          >
-            <IonInfiniteScrollContent></IonInfiniteScrollContent>
-          </IonInfiniteScroll>
-        )}
-      </IonContent>
+      {enableInfiniteScroll && handleOnScrollLoadMore ? (
+        <IonContent>
+          {renderTable()}
+          {enableInfiniteScroll && handleOnScrollLoadMore && (
+            <IonInfiniteScroll
+              position="bottom"
+              threshold="0px"
+              onIonInfinite={(event: CustomEvent<void>) => {
+                console.log("HIT - loadmore");
+                handleOnScrollLoadMore();
+                setTimeout(
+                  () =>
+                    (event.target as HTMLIonInfiniteScrollElement).complete(),
+                  500
+                );
+              }}
+            >
+              <IonInfiniteScrollContent></IonInfiniteScrollContent>
+            </IonInfiniteScroll>
+          )}
+        </IonContent>
+      ) : (
+        // todo: revisit this, fit to height, ion-content has not fit-height, due to if has infiniteScroll needs to be wrap inside ionContent
+        <div>{renderTable()}</div>
+      )}
     </div>
   );
 };
