@@ -8,6 +8,7 @@ import { useWindowSize } from "react-use";
 import dayjs from "dayjs";
 import { toIsoDateTime } from "../../../utils/lib/common";
 import { useFormsStore } from "../../../stores/global/forms";
+import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 
 type OverriddentIonDatetimeProps = Omit<
   React.ComponentProps<typeof IonDatetime>,
@@ -54,7 +55,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [stateValue, setStateValue] = useState<null | number>(null);
+  const [stateValue, setStateValue] = useState<null | string>(null);
 
   const datePickerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -177,7 +178,9 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
                   onIonChange={(e: CustomEvent) => {
                     const inputVal = e.detail.value;
                     if (inputVal) {
-                      const selectedDate = dayjs(inputVal).valueOf();
+                      const selectedDate = dayjs(inputVal)
+                        .format(DEFAULT_DATE_FORMAT)
+                        .toString();
                       onChange(selectedDate);
                       setStateValue(selectedDate);
                     } else if (
