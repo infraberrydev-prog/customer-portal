@@ -162,7 +162,7 @@ const KPPForm = () => {
     return {
       label: "Previous Konsulta Package Provider (KPP)",
       name: "previousPackage",
-      placeholder: "Search Search Provider Name or Location or Location",
+      placeholder: "Search Provider Name or Location",
       hideArrows: true,
       queryLoading: loadingProviders,
       selectOptions: (filterDropdownItems || []).map((item) => {

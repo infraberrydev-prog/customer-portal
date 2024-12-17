@@ -54,6 +54,8 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [stateValue, setStateValue] = useState<null | number>(null);
+
   const datePickerRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -76,6 +78,21 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [datePickerRef]);
+
+  useEffect(() => {
+    if (
+      !stateValue &&
+      isEmpty(stateValue) &&
+      rules &&
+      rules?.required &&
+      !dropdownOpen
+    ) {
+      setError(name, {
+        type: "required",
+        message: "This field is required.",
+      });
+    }
+  }, [stateValue, dropdownOpen]);
 
   return (
     <Controller
@@ -107,14 +124,6 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               id={name}
               type="text"
               mode="md"
-              onIonBlur={() => {
-                if (isEmpty(value) && rules && rules?.required) {
-                  setError(name, {
-                    type: "required",
-                    message: "This field is required.",
-                  });
-                }
-              }}
               placeholder="MM/DD/YYYY"
               className={`mn-form-input ion-no-margin ${
                 hasErrors && "ion-invalid"
@@ -136,11 +145,14 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               errorText={
                 hasErrors ? (errors[name]!.message as string) : "Date invalid"
               }
-              onClick={() =>
-                !disabled &&
-                (isFormComponent ? !formLoading : true) &&
-                setDropdownOpen(!dropdownOpen)
-              }
+              onClick={() => {
+                if (!disabled && (isFormComponent ? !formLoading : true)) {
+                  setDropdownOpen(!dropdownOpen);
+                }
+                if (dateValue) {
+                  setStateValue(dateValue);
+                }
+              }}
             >
               <div className="start-slots" slot="start">
                 <IonIcon icon={calendarOutline} color={"medium"} />
@@ -163,8 +175,22 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
                     value: toIsoDateTime(new Date(dateValue)),
                   })}
                   onIonChange={(e: CustomEvent) => {
-                    const selectedDate = dayjs(e.detail.value).valueOf();
-                    onChange(selectedDate);
+                    const inputVal = e.detail.value;
+                    if (inputVal) {
+                      const selectedDate = dayjs(inputVal).valueOf();
+                      onChange(selectedDate);
+                      setStateValue(selectedDate);
+                    } else if (
+                      !inputVal &&
+                      isEmpty(inputVal) &&
+                      rules &&
+                      rules?.required
+                    ) {
+                      setError(name, {
+                        type: "required",
+                        message: "This field is required.",
+                      });
+                    }
                     setDropdownOpen(false);
                   }}
                   showDefaultButtons={true}
