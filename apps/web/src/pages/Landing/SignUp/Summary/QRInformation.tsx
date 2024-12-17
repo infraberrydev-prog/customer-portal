@@ -48,7 +48,7 @@ const QRInformation = () => {
             />
           </div>
           <div className="field-info">
-            <IonLabel className="field-title">{`${
+            <IonLabel className="field-title-qr-name">{`${
               authUser && authUser.userDetails
                 ? `${authUser.userDetails.lastName}, ${authUser.userDetails.firstName}`
                 : `${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`
