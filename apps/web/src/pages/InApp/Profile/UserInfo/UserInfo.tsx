@@ -450,9 +450,6 @@ const UserInfo = () => {
     }
   };
 
-  console.log("authUSer --- ", authUser);
-  console.log("dateOfBirthField --- ", watch("dateOfBirth"));
-
   return (
     <div
       className={`user-info-card mn-card secondary mn-border-color ${breakpoint}`}
@@ -468,7 +465,11 @@ const UserInfo = () => {
             <MNFormInput className="user-info-inputs" {...extensionNameField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormSelectInput className="user-info-inputs" {...genderField} />
+            <MNFormSelectInput
+              className="user-info-inputs"
+              {...genderField}
+              formMode={"editable"}
+            />
             <MNFormDateInput
               className="user-info-inputs"
               {...dateOfBirthField}
@@ -481,7 +482,10 @@ const UserInfo = () => {
             <MNFormSearchAutoComplete {...provinceField} />
           </div>
           <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-            <MNFormSelectInput {...municipalityCityField} />
+            <MNFormSelectInput
+              {...municipalityCityField}
+              formMode={"editable"}
+            />
             <MNFormInput
               className="user-info-inputs"
               {...zipCodeField}
