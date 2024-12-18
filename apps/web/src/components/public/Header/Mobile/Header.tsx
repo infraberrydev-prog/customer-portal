@@ -11,7 +11,7 @@ interface iMobileHeader {
   hideItems?: boolean;
 }
 
-const Header: React.FC<iMobileHeader> = (hideItems) => {
+const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { setDropdownClose } = usePageStore();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -55,11 +55,11 @@ const Header: React.FC<iMobileHeader> = (hideItems) => {
         <HeaderLogo />
       </div>
       <div ref={menuRef}>
-        {!hideItems &&
-        <div className="burger-menu" onClick={toggleMenu}>
-          {isMenuOpen ? <IonIcon src={close} /> : <IonIcon src={menu} />}
-        </div>
-        }
+        {!hideItems && (
+          <div className="burger-menu" onClick={toggleMenu}>
+            {isMenuOpen ? <IonIcon src={close} /> : <IonIcon src={menu} />}
+          </div>
+        )}
         {isMenuOpen && <Menu />}
       </div>
     </header>
