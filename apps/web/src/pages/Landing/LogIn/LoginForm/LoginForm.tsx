@@ -184,7 +184,7 @@ const LoginForm = () => {
                   goTo(ROUTES_URL.signUp);
                 }}
               >
-                Sign up
+                Sign Up
               </span>
             </div>
           </FormProvider>
