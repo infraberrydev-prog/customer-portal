@@ -229,6 +229,9 @@ const UserInfo = () => {
           label: value.provinceName,
         };
       }),
+      customOnChange: () => {
+        resetField("municipality", { defaultValue: "" });
+      },
       onSearch: async (query: string) => {
         // Simulate an API call
         return new Promise((resolve) =>
