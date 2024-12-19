@@ -10,6 +10,7 @@ import {
   DEPENDENT_TYPE_MAP,
 } from "../../../../../types/Global/constants";
 import dayjs from "dayjs";
+import "./DependentsTable.scss";
 
 export const DependentsColumns: CustomColumnDef<ViewKppDependentInformation>[] =
   [
@@ -18,7 +19,7 @@ export const DependentsColumns: CustomColumnDef<ViewKppDependentInformation>[] =
       header: "Name",
       enableSorting: false,
       cell: ({ row }: CustomRow<ViewKppDependentInformation>) => (
-        <div>
+        <div className="dep-name-col">
           <IonLabel>{`${row.original.first_name} ${
             row.original.middle_name ?? ""
           } ${row.original.lastname} ${row.original.suffix ?? ""}`}</IonLabel>
