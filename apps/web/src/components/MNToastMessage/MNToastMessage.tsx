@@ -11,11 +11,12 @@ interface ToastParams {
   title?: string;
   message: string;
   icon?: string;
+  hideIcon?: boolean;
 }
 
 export const showToast = (
   type: ToastType,
-  { title, message, icon }: ToastParams
+  { title, message, icon, hideIcon }: ToastParams
 ) => {
   const renderIcon = icon
     ? icon
@@ -31,7 +32,11 @@ export const showToast = (
     pauseOnHover: true,
     draggable: true,
     progress: undefined,
-    icon: <IonIcon className="mn-toast-icon" src={renderIcon} />,
+    icon: hideIcon ? (
+      false
+    ) : (
+      <IonIcon className="mn-toast-icon" src={renderIcon} />
+    ),
   };
 
   toast[type](
