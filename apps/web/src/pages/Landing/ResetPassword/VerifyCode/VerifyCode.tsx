@@ -9,7 +9,8 @@ import { AxiosError } from "axios";
 
 const VerifyCode = () => {
   const { token } = useParams();
-  const { setRenderPage, setEmailAddress, setChangeToken } = useResetPwdStore();
+  const { setRenderPage, setEmailAddress, setChangeToken, setIsValidRequest } =
+    useResetPwdStore();
   const handleValidateToken = async () => {
     try {
       const response = await validateChangePasswordRequest({
@@ -17,6 +18,7 @@ const VerifyCode = () => {
       });
       console.log("response ---- ", response);
       if (response && response.success) {
+        setIsValidRequest(true);
         setEmailAddress(response.email);
         setChangeToken(token ?? "");
         setRenderPage(RENDER_PAGE.resetPassword);
@@ -24,6 +26,7 @@ const VerifyCode = () => {
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("errorResp -- ", errorResp);
+      setIsValidRequest(false);
       setRenderPage(RENDER_PAGE.tokenExpired);
     }
   };
