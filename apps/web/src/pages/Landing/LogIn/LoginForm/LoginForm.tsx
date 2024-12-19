@@ -174,7 +174,7 @@ const LoginForm = () => {
               onClick={handleSubmit(onSubmit)}
               isFormComponent
             >
-              Log In as Customer
+              Log in as Customer
             </MNButton>
             <div className="mn-policies-container text-center dark">
               Don't have an account?{" "}
