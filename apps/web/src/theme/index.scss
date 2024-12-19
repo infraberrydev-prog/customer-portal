@@ -329,3 +329,13 @@ ion-content::part(scroll) {
     width: 56px;
   }
 }
+
+.mn-public-form-logo {
+  width: 325px;
+  height: 47px;
+  &.mobile,
+  &.tablet {
+    height: 32px;
+    width: 244px;
+  }
+}

@@ -85,3 +85,12 @@
   align-self: flex-start;
   padding-left: 16px;
 }
+
+.dep-name-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
+}

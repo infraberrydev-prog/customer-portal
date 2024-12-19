@@ -117,8 +117,10 @@ const ConsentDialog = () => {
         handleRefetchUserData();
       }
       showToast("success", {
-        message:
-          "Successfully registered. Check your email to access your new MediFlex account.",
+        message: authUser
+          ? "Successfully registered. You can now view your Konsulta profile in MediFlex."
+          : "Successfully registered. Check your email to access your new MediFlex account.",
+        hideIcon: true,
       });
       setSuccessSignUp(true);
       hideDialog();

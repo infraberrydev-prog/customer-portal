@@ -138,7 +138,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const handleBlur = () => {
     setTimeout(() => {
       setShowDropdown(false);
-    }, 100);
+    }, 550);
   };
 
   useEffect(() => {
@@ -249,10 +249,12 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 )}
                 {!queryLoading &&
                   options.map((option, index) => (
-                    <div
+                    <IonItem
+                      lines="none"
+                      type="button"
                       key={`${option.value}_${index}`}
                       className={`mn-search-item`}
-                      onMouseDown={() => {
+                      onClick={() => {
                         handleSelect(option);
                         onChange(option);
                       }}
@@ -260,7 +262,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                       <IonLabel className="mn-search-item-label dark">
                         {option.label}
                       </IonLabel>
-                    </div>
+                    </IonItem>
                   ))}
                 {!queryLoading && options.length === 0 && (
                   <div className="mn-search-item">
