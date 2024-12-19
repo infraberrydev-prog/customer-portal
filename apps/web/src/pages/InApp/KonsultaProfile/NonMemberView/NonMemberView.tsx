@@ -21,14 +21,16 @@ const NonMemberView = () => {
           <div className="guest-content-desc">
             <IonLabel className="gc-desc-title">
               <IonImg className="guest-icon" src={PHicon} />
-              What is PhilHealth Konsulta?
+              PhilHealth Konsulta
             </IonLabel>
             <div className="gc-desc-text">
               A comprehensive outpatient benefits as mandated by the. Universal
               Health Care Law. UHC ensures that all Filipinos are guaranteed
               equitable access to quality and affordable health care goods and
               services, and protected against financial risks.. &nbsp;
-              <a href="https://www.philhealth.gov.ph/konsulta/" target="_blank">Read More</a>
+              <a href="https://www.philhealth.gov.ph/konsulta/" target="_blank">
+                Read More
+              </a>
             </div>
           </div>
           <div className="gc-actions">
