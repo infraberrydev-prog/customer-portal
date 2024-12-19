@@ -138,7 +138,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const handleBlur = () => {
     setTimeout(() => {
       setShowDropdown(false);
-    }, 100);
+    }, 550);
   };
 
   useEffect(() => {
