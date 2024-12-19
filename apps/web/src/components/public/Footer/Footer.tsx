@@ -107,7 +107,7 @@ const Footer = () => {
         </div>
         <div className="social-links">
           <a
-            href="https://www.facebook.com/profile.php?id=61561869016744&mibextid=LQQJ4d"
+            href="https://www.facebook.com/mediflexphilippines/"
             className="social-btn"
             title="Facebook"
             target="_blank"
