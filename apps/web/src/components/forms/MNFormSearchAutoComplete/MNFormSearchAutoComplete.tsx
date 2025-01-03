@@ -120,7 +120,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
 
   // Handle input changes
   useEffect(() => {
-    console.log("searchTerm --- ", searchTerm);
     if (typeof searchTerm === "string" && searchTerm && searchTerm.trim()) {
       debouncedSearch(searchTerm);
     } else {

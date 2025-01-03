@@ -102,8 +102,7 @@ const Summary = () => {
 
   const isFormValid = !!watchAgree;
 
-  const onSubmit: SubmitHandler<iSummaryForm> = (data) => {
-    console.log("sumamry - data -- ", data);
+  const onSubmit: SubmitHandler<iSummaryForm> = () => {
     showDialog({ dialogComponent: <ConsentDialog />, hideCloseBtn: true });
   };
 

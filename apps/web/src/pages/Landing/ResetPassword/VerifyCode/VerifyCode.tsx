@@ -16,7 +16,6 @@ const VerifyCode = () => {
       const response = await validateChangePasswordRequest({
         changeToken: token ?? "",
       });
-      console.log("response ---- ", response);
       if (response && response.success) {
         setIsValidRequest(true);
         setEmailAddress(response.email);

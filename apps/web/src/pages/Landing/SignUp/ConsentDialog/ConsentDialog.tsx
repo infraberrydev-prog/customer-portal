@@ -43,7 +43,6 @@ const ConsentDialog = () => {
 
   const handleSignUp = async () => {
     setFormLoading(true);
-    console.log("signUpFormValues ---- ", signUpFormValues);
 
     try {
       const kppData = kppFormValues

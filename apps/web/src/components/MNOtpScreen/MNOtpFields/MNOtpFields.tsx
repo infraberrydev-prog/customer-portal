@@ -59,16 +59,12 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   }, [isVerifyError]);
 
   const handleSendOTP = async () => {
-    // Your logic to send OTP
-    console.log("OTP sent");
-
     setFormLoading(true);
 
     try {
       const response = await generateOtpSend({
         email,
       });
-      console.log("response ---- ", response);
       if (response && response.success) {
         // Start cooldown
         const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;

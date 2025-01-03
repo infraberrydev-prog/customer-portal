@@ -118,7 +118,6 @@ const MNDataTable = <T,>({
               position="bottom"
               threshold="0px"
               onIonInfinite={(event: CustomEvent<void>) => {
-                console.log("HIT - loadmore");
                 handleOnScrollLoadMore();
                 setTimeout(
                   () =>

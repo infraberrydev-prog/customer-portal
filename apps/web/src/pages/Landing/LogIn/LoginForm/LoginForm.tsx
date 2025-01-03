@@ -108,8 +108,6 @@ const LoginForm = () => {
   }, [emailWatch, passwordWatch]);
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
-    console.log("login -- ", data);
-
     // set remember me
     if (data.rememberMe) {
       setRememberMe({
@@ -129,7 +127,6 @@ const LoginForm = () => {
         email: data.emailAddress,
         password: data.password,
       });
-      console.log("response ---- ", response);
       if (response && response.success) {
         setRenderPage(RENDER_PAGE.otp);
       }
