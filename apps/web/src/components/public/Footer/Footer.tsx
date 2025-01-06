@@ -60,16 +60,14 @@ const Footer = () => {
 
   const onSubmit: SubmitHandler<iNewsletterForm> = async (data) => {
     const unsubscribeToken = generateRandomToken() + generateRandomToken();
-    console.log("data -- ", data, unsubscribeToken);
 
     setFormLoading(true);
 
     try {
-      const response = await subscribe({
+      await subscribe({
         emailAddress: data.emailAddress,
         unsubscribeToken,
       });
-      console.log("Email sent successfully:", response.data);
       setFormLoading(false);
       setSuccessMsg("Successfully subscribed");
       setTimeout(() => {

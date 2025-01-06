@@ -15,7 +15,6 @@ const KonsultaProfile = () => {
   const { authUser } = useAuthStore();
 
   const renderPageView = useMemo(() => {
-    console.log("authUser -- ", authUser);
     const isKPPMember = authUser && authUser.userDetails.is_kpp_member;
     return isKPPMember ? ( // TODO:
       // TODO: API integration - hardcoded to simulate member non member

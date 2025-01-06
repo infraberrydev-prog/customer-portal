@@ -76,14 +76,12 @@ const ForgotPasswordForm = () => {
   const { setFormLoading } = useFormsStore();
 
   const onSubmit: SubmitHandler<iForgotPwdForm> = async (data) => {
-    console.log("forgot-pwd -- ", data);
     setFormLoading(true);
 
     try {
       const response = await sendForgotPassword({
         email: data.emailAddress,
       });
-      console.log("response ---- ", response);
       if (response && response.success) {
         setIsSubmitted(true);
       }

@@ -38,7 +38,6 @@ const ContactInformation = () => {
   const [provinces] = useLocationStore((store) => [store.provinces], shallow);
 
   const watchProvinceField = watch("province");
-  console.log("watchProvinceField ---- ", watchProvinceField);
 
   const streetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -99,14 +98,12 @@ const ContactInformation = () => {
     if (typeof watchProvinceField === "object") {
       const selectedProvince = watchProvinceField as iStaticOptions;
       return find(provinces, (value: Province) => {
-        console.log("VALR --- ", value, watchProvinceField);
         return value.provinceCode === selectedProvince.value;
       });
     } else {
       return null;
     }
   }, [watchProvinceField]);
-  console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
 
   useEffect(() => {
     resetField("municipalityCity");
@@ -177,10 +174,8 @@ const ContactInformation = () => {
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
       validate: async (value: string) => {
-        console.log(emailValidateChars(value));
         if (emailValidateChars(value) === true) {
           try {
-            console.log("CALL API -- inputVal -- ", value);
             const respEmailValidate = await validateUserEmailExists({
               email: value,
             });

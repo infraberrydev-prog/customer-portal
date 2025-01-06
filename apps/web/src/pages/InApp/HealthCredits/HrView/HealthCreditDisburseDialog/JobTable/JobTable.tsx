@@ -10,11 +10,7 @@ import { useBreakpoint } from "utils/global";
 
 const JobTable = () => {
   const breakpoint = useBreakpoint();
-  const {
-    dataTable,
-    handleSetTableData,
-    page,
-  } = useMNTableUtil();
+  const { dataTable, handleSetTableData } = useMNTableUtil();
 
   const { data: dummyData } = useQuery({
     queryKey: ["GET_JOB"],
@@ -35,8 +31,6 @@ const JobTable = () => {
     }
   }, [dummyData]);
 
-  console.log("dataTable, page >> --- ", dataTable, page, dummyData);
-
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (
       <MNDataTable columns={JobColumns} data={dataTable} />
@@ -45,9 +39,7 @@ const JobTable = () => {
     );
   };
   return (
-    <div
-      className={`job-table mn-bd-color ${breakpoint}`}
-    >
+    <div className={`job-table mn-bd-color ${breakpoint}`}>
       <RenderTableView />
     </div>
   );

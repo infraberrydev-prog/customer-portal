@@ -59,7 +59,6 @@ const LogIn = () => {
         email: emailAddress,
         otp: otpCode,
       });
-      console.log("response ---- ", response);
       if (response && response.access && response.user) {
         handleFetchUser({
           email: response.user.email,

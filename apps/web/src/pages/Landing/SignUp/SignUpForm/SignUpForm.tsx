@@ -85,7 +85,6 @@ const SignUpForm = () => {
   };
 
   const onSubmit: SubmitHandler<iSignUpForm> = (data) => {
-    console.log("data --- ", data);
     try {
       setSignUpFormValues(data);
       setRenderPage(

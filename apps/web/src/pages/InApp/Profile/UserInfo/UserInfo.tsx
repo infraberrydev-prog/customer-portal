@@ -265,7 +265,6 @@ const UserInfo = () => {
       return null;
     }
   }, [watchProvinceField, provinces]);
-  console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
 
   const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -337,9 +336,6 @@ const UserInfo = () => {
   };
 
   const onSubmit: SubmitHandler<iUserInfoForm> = async (data) => {
-    console.log("data -- ", data);
-    const dateOfBirth = dayjs(data.dateOfBirth).toString();
-    console.log("dateOfBirth ---- ", dateOfBirth);
     setFormLoading(true);
     try {
       const userData = {

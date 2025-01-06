@@ -14,12 +14,6 @@ const ContactInformation = () => {
   );
 
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
-  // static info from authenticated user kpp registration
-
-  console.log(
-    "signUpFormValues ---- ContactInformation SUMMARY --- ",
-    signUpFormValues
-  );
 
   return (
     <>

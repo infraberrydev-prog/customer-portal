@@ -277,7 +277,6 @@ const KPPForm = () => {
   ]);
 
   const onSubmit: SubmitHandler<iKPPForm> = (data) => {
-    console.log("data --- ", data);
     const renderPage = authUser ? RENDER_KPP_PAGE : RENDER_PAGE;
     try {
       setKppFormValues(data);

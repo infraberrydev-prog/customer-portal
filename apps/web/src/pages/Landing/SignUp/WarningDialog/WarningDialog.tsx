@@ -16,10 +16,7 @@ import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 const WarningDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading, formLoading } = useFormsStore();
-  const [signUpFormValues, resetSignUp] = useSignUpStore(
-    (store) => [store.signUpFormValues, store.resetSignUp],
-    shallow
-  );
+  const [resetSignUp] = useSignUpStore((store) => [store.resetSignUp], shallow);
   const { goTo } = useNavigateAnimation();
   const { handleRefetchUserData } = useInitAuthUser();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
@@ -29,7 +26,6 @@ const WarningDialog = () => {
     // TODO: API HERE
     setFormLoading(true);
     // params for API
-    console.log("signUpFormValues ---- ", signUpFormValues);
     try {
       if (authUser) {
         setTimeout(() => {
