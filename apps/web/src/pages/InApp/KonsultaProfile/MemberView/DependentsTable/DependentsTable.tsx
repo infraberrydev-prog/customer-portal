@@ -13,6 +13,7 @@ import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { getMemberKppProfile } from "../../../../../services/kpp/members";
 import { ViewKppDependentInformation } from "../../../../../types/User/users";
+import dayjs from "dayjs";
 
 const DependentsTable = () => {
   const breakpoint = useBreakpoint();
@@ -70,7 +71,12 @@ const DependentsTable = () => {
           <RenderTableView />
 
           <IonLabel className="data-last-update">
-            Last updated: Oct 01 2024 12:45 PM
+            Last updated:&nbsp;
+            {respKppProfile?.konsulta?.lastDateUpdated
+              ? dayjs(respKppProfile?.konsulta?.lastDateUpdated).format(
+                  "MMM DD YYYY hh:mm A"
+                )
+              : "--"}
           </IonLabel>
         </>
       ) : (

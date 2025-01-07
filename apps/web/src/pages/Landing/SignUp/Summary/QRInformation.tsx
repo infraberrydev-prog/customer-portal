@@ -22,11 +22,7 @@ const QRInformation = () => {
     shallow
   );
 
-  const [authUser, userKppProfile] = useAuthStore(
-    (store) => [store.authUser, store.userKppProfile],
-    shallow
-  );
-  console.log("@@@@@ userKppProfile ------ ", userKppProfile);
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   return (
     <>
       <div className="fields-container box">

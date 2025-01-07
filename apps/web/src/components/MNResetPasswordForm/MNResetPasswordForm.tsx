@@ -159,7 +159,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
   const { setFormLoading, formLoading } = useFormsStore();
 
   const onSubmit: SubmitHandler<iResetPwdForm> = async (data) => {
-    console.log("mn-reset-pwd -- ", data);
     setFormLoading(true);
 
     try {
@@ -169,7 +168,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
           newPassword: data.newPassword,
           currentPassword: data.currentPassword,
         });
-        console.log("response ---- ", response);
         if (response && response.success) {
           showDialog({
             dialogComponent: <ConfirmDialog />,
@@ -181,7 +179,6 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
           changeToken,
           password: data.newPassword,
         });
-        console.log("response ---- ", response);
         if (response && response.success) {
           showDialog({
             dialogComponent: <ConfirmDialog />,

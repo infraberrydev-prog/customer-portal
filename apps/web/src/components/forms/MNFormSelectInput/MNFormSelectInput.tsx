@@ -120,7 +120,6 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               interfaceOptions={{}}
               value={inputVal}
               onIonChange={({ detail: { value } }) => {
-                console.log("calling internal change --", value);
                 const selectedOption = find(
                   selectOptions,
                   (option: iSelectOptions) => option.value === value
