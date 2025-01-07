@@ -2,17 +2,17 @@ import { Outlet } from "react-router-dom";
 import ROUTES_URL from "./constants/routes";
 import AuthenticatedContainer from "./AuthenticatedContainer";
 import Profile from "../pages/InApp/Profile/Profile";
-import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
-import Home from "../pages/InApp/Home/Home";
-import HealthCredits from "../pages/InApp/HealthCredits/HealthCredits";
-import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
-import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalForm";
-import Products from "../pages/InApp/Products/Products";
-import Accounts from "pages/InApp/Accounts/Accounts";
-import AccountDetails from "pages/InApp/Accounts/AccountDetails/AccountDetails";
-import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfiguration";
-import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
-import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
+// import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
+// import Home from "../pages/InApp/Home/Home";
+// import HealthCredits from "../pages/InApp/HealthCredits/HealthCredits";
+// import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
+// import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalForm";
+// import Products from "../pages/InApp/Products/Products";
+// import Accounts from "pages/InApp/Accounts/Accounts";
+// import AccountDetails from "pages/InApp/Accounts/AccountDetails/AccountDetails";
+// import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfiguration";
+// import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
+// import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
 import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 
@@ -21,15 +21,15 @@ const PrivateRoutes = () => {
     {
       element: <AuthenticatedContainer />,
       children: [
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.home.index,
-              element: <Home />,
-            },
-          ],
-        },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.home.index,
+        //       element: <Home />,
+        //     },
+        //   ],
+        // },
         {
           element: <Outlet />, // accessPermision
           children: [
@@ -39,71 +39,71 @@ const PrivateRoutes = () => {
             },
           ],
         },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.healthCredits.index,
-              element: <HealthCredits />,
-            },
-            {
-              path: ROUTES_URL.healthCredits.disburse,
-              element: <DisbursementBreakdown />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.healthConfig.index,
-              element: <HealthConfiguration />,
-            },
-            {
-              path: ROUTES_URL.healthConfig.setup,
-              element: <HealthConfigForm />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.accounts.index,
-              element: <Accounts />,
-            },
-            {
-              path: ROUTES_URL.accounts.accountDetails,
-              element: <AccountDetails />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.healthGoals.index,
-              element: <HealthGoals />,
-            },
-            {
-              path: ROUTES_URL.healthGoals.addHealthGoal,
-              element: <HealthGoalForm />,
-            },
-            {
-              path: ROUTES_URL.healthGoals.viewHealthGoal,
-              element: <HealthGoalForm />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.products.index,
-              element: <Products />,
-            },
-          ],
-        },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.healthCredits.index,
+        //       element: <HealthCredits />,
+        //     },
+        //     {
+        //       path: ROUTES_URL.healthCredits.disburse,
+        //       element: <DisbursementBreakdown />,
+        //     },
+        //   ],
+        // },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.healthConfig.index,
+        //       element: <HealthConfiguration />,
+        //     },
+        //     {
+        //       path: ROUTES_URL.healthConfig.setup,
+        //       element: <HealthConfigForm />,
+        //     },
+        //   ],
+        // },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.accounts.index,
+        //       element: <Accounts />,
+        //     },
+        //     {
+        //       path: ROUTES_URL.accounts.accountDetails,
+        //       element: <AccountDetails />,
+        //     },
+        //   ],
+        // },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.healthGoals.index,
+        //       element: <HealthGoals />,
+        //     },
+        //     {
+        //       path: ROUTES_URL.healthGoals.addHealthGoal,
+        //       element: <HealthGoalForm />,
+        //     },
+        //     {
+        //       path: ROUTES_URL.healthGoals.viewHealthGoal,
+        //       element: <HealthGoalForm />,
+        //     },
+        //   ],
+        // },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.products.index,
+        //       element: <Products />,
+        //     },
+        //   ],
+        // },
         {
           element: <Outlet />, // accessPermision
           children: [
@@ -113,15 +113,15 @@ const PrivateRoutes = () => {
             },
           ],
         },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.companyProfile.index,
-              element: <CompanyProfile />,
-            },
-          ],
-        },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.companyProfile.index,
+        //       element: <CompanyProfile />,
+        //     },
+        //   ],
+        // },
         {
           element: <Outlet />, // accessPermision
           children: [
@@ -141,7 +141,6 @@ const PrivateRoutes = () => {
           ],
         },
       ],
-
     },
     {
       element: <MemberKppSignUp />,

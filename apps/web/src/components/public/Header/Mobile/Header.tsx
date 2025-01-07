@@ -7,7 +7,11 @@ import { useLocation } from "react-use";
 import { usePageStore } from "../../../../stores/global/page";
 import { HeaderLogo } from "../../../../assets";
 
-const Header: React.FC = () => {
+interface iMobileHeader {
+  hideItems?: boolean;
+}
+
+const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { setDropdownClose } = usePageStore();
   const menuRef = useRef<HTMLDivElement>(null);
@@ -51,9 +55,11 @@ const Header: React.FC = () => {
         <HeaderLogo />
       </div>
       <div ref={menuRef}>
-        <div className="burger-menu" onClick={toggleMenu}>
-          {isMenuOpen ? <IonIcon src={close} /> : <IonIcon src={menu} />}
-        </div>
+        {!hideItems && (
+          <div className="burger-menu" onClick={toggleMenu}>
+            {isMenuOpen ? <IonIcon src={close} /> : <IonIcon src={menu} />}
+          </div>
+        )}
         {isMenuOpen && <Menu />}
       </div>
     </header>

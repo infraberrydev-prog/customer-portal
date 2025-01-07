@@ -8,9 +8,6 @@
   padding: 24px;
   align-items: center;
   overflow: hidden;
-  ion-content {
-    min-height: 120px;
-  }
 
   .dependents-title-desc {
     display: flex;
@@ -46,9 +43,39 @@
     .mn-search-table-container {
       padding: 0 15px;
     }
+    .dependent-status-tag {
+      font-size: 12px;
+      width: 80px;
+      height: 24px;
+    }
+    .kpp-provider-name {
+      font-size: 12px;
+      text-align: end;
+    }
+    .kpp-dependent-name {
+      font-size: 14px;
+      text-align: end;
+      width: 100%;
+      max-width: 225px;
+    }
   }
 }
 
+.dependent-status-tag {
+  border-radius: 24px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &.pending {
+    background-color: #fffbe6;
+    color: #6b5902;
+  }
+  &.verified {
+    color: #005826;
+    background-color: #e6efea;
+  }
+}
 .data-last-update {
   color: #858688;
   font-size: 14px;
@@ -57,4 +84,13 @@
   text-align: left;
   align-self: flex-start;
   padding-left: 16px;
+}
+
+.dep-name-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  text-align: center;
 }

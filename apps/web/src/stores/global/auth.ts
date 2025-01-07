@@ -2,11 +2,21 @@ import { persist } from "zustand/middleware";
 import { createWithEqualityFn } from "zustand/traditional";
 import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
 import { PageView } from "../../types/Global/global";
-import { AuthUser } from "../../types/User/users";
+import {
+  AuthToken,
+  AuthUser,
+  ViewKppInformation,
+} from "../../types/User/users";
 
 export interface State {
   authUser: null | AuthUser;
   setAuthUser: (authUser: null | AuthUser) => void;
+
+  authToken: null | AuthToken;
+  setAuthToken: (authToken: null | AuthToken) => void;
+
+  userKppProfile: null | ViewKppInformation;
+  setUserKppProfile: (userKppProfile: null | ViewKppInformation) => void;
 
   pageView: PageView;
   setPageView: (pageView: PageView) => void;
@@ -30,9 +40,18 @@ export const useAuthStore = createWithEqualityFn<
       pageView: PAGE_VIEW_CONFIG.employee,
       setPageView: (pageView: PageView) => set({ pageView }),
 
+      authToken: null,
+      setAuthToken: (authToken: null | AuthToken) => set({ authToken }),
+
+      userKppProfile: null,
+      setUserKppProfile: (userKppProfile: null | ViewKppInformation) =>
+        set({ userKppProfile }),
+
       cleanUpAuth: () =>
         set({
           authUser: null,
+          userKppProfile: null,
+          authToken: null,
           pageView: PAGE_VIEW_CONFIG.employee,
           userAllowedUrls: [],
         }),

@@ -1,39 +1,85 @@
+import { shallow } from "zustand/shallow";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { useBreakpoint } from "../../../../utils/global";
+import {
+  useBreakpoint,
+  getApiErrorMsg,
+  stopTokenExpiryCheck,
+} from "../../../../utils/global";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { MNButton } from "../../../MNButton/MNButton";
 import { useMNDialogStore } from "../../../MNDialog/store";
+import { AxiosError } from "axios";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 import "./LogOutDialog.scss";
+import { logoutUser } from "services/auth";
+import { InfoBlueCircleIcon } from "../../../../assets";
+import { IonLabel } from "@ionic/react";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { cleanUpAuth } = useAuthStore();
+  const [cleanUpAuth] = useAuthStore(
+    (store) => [store.cleanUpAuth, store.authUser],
+    shallow
+  );
+
+  const completeLogout = () => {
+    cleanUpAuth();
+    stopTokenExpiryCheck();
+    useAuthStore.persist.clearStorage();
+    localStorage.removeItem("authUser");
+    localStorage.clear();
+    hideDialog();
+    goTo(ROUTES_URL.logIn, -1);
+  };
+
+  const proceedToLogout = async () => {
+    try {
+      // call api to revoke token from backend
+      await logoutUser();
+      // todo: clear/remove users from store, invalidate the token, call the api logout
+      completeLogout();
+    } catch (error) {
+      console.log("error -- ", error);
+      const axiosError = error as unknown as AxiosError;
+      const errorResp = getApiErrorMsg(axiosError);
+      if (
+        axiosError &&
+        axiosError.response &&
+        axiosError.response?.status === 401
+      ) {
+        completeLogout(); // todo: when user token session expires logout it -> recheck this implement with BE
+      } else {
+        showToast("error", {
+          message: errorResp,
+        });
+      }
+    }
+  };
 
   return (
     <div className={`logout-dialog ${breakpoint}`}>
-      <div className="logout-title">Are You Sure You Want to Log Out?</div>
+      <div className="mn-flex column gap-8 item-center">
+        <InfoBlueCircleIcon className="warning-icon" />
+        <IonLabel className="mn-content-title warning">Confirm Logout</IonLabel>
+      </div>
       <div>
-        Are you sure you want to log out? Your current session will be ended.
+        Are you sure you want to log out? You will be redirected to the login
+        screen.
       </div>
 
       <div className="consent-action-btns">
-        <MNButton fill="outline" color="medium" onClick={hideDialog}>
-          Cancel
+        <MNButton fill="outline" color="primary" onClick={hideDialog}>
+          No
         </MNButton>
         <MNButton
           className="mn-logout-btn"
-          onClick={() => {
-            // todo: clear/remove users from store, invalidate the token, call the api logout
-            cleanUpAuth();
-            localStorage.clear();
-            hideDialog();
-            goTo(ROUTES_URL.logIn, -1);
-          }}
+          isFormComponent
+          onClick={proceedToLogout}
         >
-          Log Out
+          Yes
         </MNButton>
       </div>
     </div>

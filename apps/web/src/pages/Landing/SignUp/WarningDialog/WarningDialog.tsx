@@ -8,27 +8,40 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { InfoDialogIcon } from "assets/index";
+import { useAuthStore } from "../../../../stores/global/auth";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "../../../../routes/constants/routes";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 
 const WarningDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading, formLoading } = useFormsStore();
-  const [signUpFormValues, resetSignUp] = useSignUpStore(
-    (store) => [store.signUpFormValues, store.resetSignUp],
-    shallow
-  );
+  const [resetSignUp] = useSignUpStore((store) => [store.resetSignUp], shallow);
+  const { goTo } = useNavigateAnimation();
+  const { handleRefetchUserData } = useInitAuthUser();
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const breakpoint = useBreakpoint();
 
-  const handleSignUp = () => {
+  const handleProceedBack = () => {
     // TODO: API HERE
     setFormLoading(true);
     // params for API
-    console.log("signUpFormValues ---- ", signUpFormValues);
     try {
-      setTimeout(() => {
-        setFormLoading(false);
-        resetSignUp();
-        hideDialog();
-      }, 1500);
+      if (authUser) {
+        setTimeout(() => {
+          setFormLoading(false);
+          handleRefetchUserData();
+          goTo(ROUTES_URL.konsultaProfile.index);
+          hideDialog();
+          resetSignUp();
+        }, 1000);
+      } else {
+        setTimeout(() => {
+          setFormLoading(false);
+          resetSignUp();
+          hideDialog();
+        }, 1000);
+      }
     } catch (error) {
       setFormLoading(false);
       console.log("onSubmit Error -- ", error);
@@ -60,7 +73,7 @@ const WarningDialog = () => {
         <MNButton
           className="consent-proceed-btn"
           color="danger"
-          onClick={handleSignUp}
+          onClick={handleProceedBack}
           isFormComponent
         >
           Yes, proceed

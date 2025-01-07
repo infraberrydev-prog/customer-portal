@@ -51,6 +51,9 @@ ion-content::part(scroll) {
   font-size: 42px;
   font-weight: 800;
   line-height: 46.2px;
+  &.warning {
+    font-size: 24px;
+  }
 }
 
 .mn-font-s {
@@ -309,4 +312,30 @@ ion-content::part(scroll) {
 
 .swiper-no-swiping {
   pointer-events: auto; // Ensure interaction is allowed
+}
+
+.mn-toast-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.mn-warning-dialog {
+  padding: 32px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  .warning-icon {
+    height: 56px;
+    width: 56px;
+  }
+}
+
+.mn-public-form-logo {
+  width: 325px;
+  height: 47px;
+  &.mobile,
+  &.tablet {
+    height: 32px;
+    width: 244px;
+  }
 }

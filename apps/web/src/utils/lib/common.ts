@@ -11,19 +11,25 @@ export const stripMarkdown = (markdown: string): string => {
   return plainText;
 };
 
-
 export const formatTime = (seconds: number): string => {
-  const minutes = Math.floor(seconds / 60).toString().padStart(2, '0');
-  const secs = (seconds % 60).toString().padStart(2, '0');
+  const minutes = Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, "0");
+  const secs = (seconds % 60).toString().padStart(2, "0");
   return `${minutes}:${secs}`;
 };
 
 export const emailValidation = (errMsg?: string) => {
   return {
-    value: /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/,
-    message: errMsg || "Incorrect email address format.", // custom error message
-  }
-}
+    value: /^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+    message: errMsg || "Invalid email address", // custom error message
+  };
+};
+
+export const emailValidateChars = (value: string) => {
+  const repetitiveSpecialChars = /(\.\.|@@|__|--)/;
+  return !repetitiveSpecialChars.test(value) || "Invalid email address";
+};
 
 export const toIsoDateTime = (dateTimeString: Date): string => {
   const year = dateTimeString.getFullYear();
@@ -42,5 +48,5 @@ export const formatCurrency = (value: string, hidden?: boolean): string => {
     currency: "PHP",
   }).format(parseInt(numericValue, 10) || 0);
 
-  return hidden ? formatted.replace(/[\d,.]/g, '*') : formatted;
+  return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };

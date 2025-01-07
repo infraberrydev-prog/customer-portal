@@ -15,6 +15,7 @@ import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
 import { useAuthStore } from "../../stores/global/auth";
 import { useBreakpoint } from "../../utils/global";
 import { shallow } from "zustand/shallow";
+import { isEmpty } from "lodash";
 
 interface iMNSytemTray {
   dropdownItems: {
@@ -28,8 +29,8 @@ interface iMNSytemTray {
 
 const getInitials = (name: string) => {
   const nameArray = name.split(" ");
-  if (nameArray.length === 1) return nameArray[0][0].toUpperCase();
-  return `${nameArray[0][0].toUpperCase()}${nameArray[1][0].toUpperCase()}`;
+  if (nameArray.length === 1) return nameArray[0][0]?.toUpperCase();
+  return `${nameArray[0][0]?.toUpperCase()}${nameArray[1][0]?.toUpperCase()}`;
 };
 
 const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
@@ -40,9 +41,12 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const userRole = useMemo(() => {
-    return authUser?.userDetails.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+    return authUser?.userDetails?.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
   }, [pageView]);
-  const userName = `${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`;
+  const userName =
+    authUser && authUser.userDetails
+      ? `${authUser?.userDetails?.firstName} ${authUser?.userDetails?.lastName}`
+      : "";
 
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
@@ -111,7 +115,7 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
         <div className="mn-tray-btn-ctnr">
           <div className="mn-header-avatar">
             <IonLabel className="mn-avatar-name">
-              {getInitials(userName)}
+              {userName && !isEmpty(userName) ? getInitials(userName) : "-"}
             </IonLabel>
           </div>
           {!isMobile && (

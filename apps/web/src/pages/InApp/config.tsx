@@ -38,6 +38,7 @@ export const EMPLOYEE_NAV_ITEMS = [
     text: "Home",
     icon: <HomeIcon />,
     hidden: true,
+    disabled: true,
   },
   {
     url: ROUTES_URL.konsultaProfile.index,
@@ -48,13 +49,20 @@ export const EMPLOYEE_NAV_ITEMS = [
     url: ROUTES_URL.healthCredits.index,
     text: "Health Credits",
     icon: <WalletIcon />,
+    disabled: true,
   },
   {
     url: ROUTES_URL.healthGoals.index,
     text: "Health Goals",
     icon: <HeartIcon />,
+    disabled: true,
   },
-  { url: ROUTES_URL.products.index, text: "Products", icon: <ProductsIcon /> },
+  {
+    url: ROUTES_URL.products.index,
+    text: "Products",
+    icon: <ProductsIcon />,
+    disabled: true,
+  },
 ];
 
 export const HR_NAV_ITEMS = [
@@ -63,16 +71,19 @@ export const HR_NAV_ITEMS = [
     text: "Home",
     icon: <HomeIcon />,
     hidden: true,
+    disabled: true,
   },
   { url: ROUTES_URL.accounts.index, text: "Accounts", icon: <AccountsIcon /> },
   {
     url: ROUTES_URL.healthCredits.index,
     text: "Health Credits",
     icon: <WalletIcon />,
+    disabled: true,
   },
   {
     url: ROUTES_URL.healthConfig.index,
     text: "Health Configuration",
     icon: <HealthConfigIcon />,
+    disabled: true,
   },
 ];

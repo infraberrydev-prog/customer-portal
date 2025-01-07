@@ -2,6 +2,7 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
 import { iSignUpForm } from "./SignUpForm/SignUpForm";
 import { iKPPForm } from "./KPPForm/KPPForm";
+import { AuthUser, ViewKppInformation } from "../../../types/User/users";
 
 export interface State {
   renderPage: number;
@@ -14,6 +15,12 @@ export interface State {
   kppFormValues: iKPPForm | null;
   setKppFormValues: (kppFormValues: iKPPForm | null) => void;
 
+  successUser: null | AuthUser;
+  setSuccessUser: (successUser: null | AuthUser) => void;
+
+  successKonsulta: null | ViewKppInformation;
+  setSuccessKonsulta: (successKonsulta: null | ViewKppInformation) => void;
+
   isSuccess: boolean;
   setSuccessSignUp: (isSuccess: boolean) => void;
 }
@@ -21,6 +28,13 @@ export interface State {
 export const useSignUpStore = createWithEqualityFn<State>((set) => ({
   renderPage: RENDER_PAGE.signUp,
   setRenderPage: (renderPage: number) => set({ renderPage }),
+
+  successUser: null,
+  setSuccessUser: (successUser) => set({ successUser }),
+
+  successKonsulta: null,
+  setSuccessKonsulta: (successKonsulta: null | ViewKppInformation) =>
+    set({ successKonsulta }),
 
   signUpFormValues: null,
   setSignUpFormValues: (signUpFormValues: iSignUpForm | null) =>

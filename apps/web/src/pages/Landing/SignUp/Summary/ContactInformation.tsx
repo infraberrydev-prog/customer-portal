@@ -4,6 +4,8 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
+import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { iSelectOptions } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 
 const ContactInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -12,15 +14,6 @@ const ContactInformation = () => {
   );
 
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
-  // static info from authenticated user kpp registration
-  const contactInfo = {
-    streetAddress: "42 Bel-Air",
-    province: "Metro Manila",
-    municipalityCity: "Taguig City",
-    zipCode: "1227",
-    emailAddress: "juandelacruz@gmail.com",
-    contactNumber: "+639166178888",
-  };
 
   return (
     <>
@@ -31,28 +24,38 @@ const ContactInformation = () => {
             text="Street Address"
             value={
               authUser
-                ? contactInfo.streetAddress
+                ? authUser.userDetails.address
                 : signUpFormValues?.streetAddress ?? ""
             }
           />
           <TextValuePair
             text="Province"
             value={
-              authUser ? contactInfo.province : signUpFormValues?.province ?? ""
+              authUser
+                ? authUser.userDetails.provinceName
+                : signUpFormValues &&
+                  typeof signUpFormValues.province === "object"
+                ? (signUpFormValues?.province as iSearchSelectOptions).label
+                : ""
             }
           />
           <TextValuePair
             text="Municipality / City"
             value={
               authUser
-                ? contactInfo.municipalityCity
-                : signUpFormValues?.municipalityCity ?? ""
+                ? authUser.userDetails.cityMunicipalName
+                : signUpFormValues &&
+                  typeof signUpFormValues.municipalityCity === "object"
+                ? (signUpFormValues?.municipalityCity as iSelectOptions).label
+                : ""
             }
           />
           <TextValuePair
             text="ZIP Code"
             value={
-              authUser ? contactInfo.zipCode : signUpFormValues?.zipCode ?? ""
+              authUser
+                ? authUser.userDetails.postalCode
+                : signUpFormValues?.zipCode ?? ""
             }
           />
         </div>
@@ -61,19 +64,21 @@ const ContactInformation = () => {
             text="Email Address"
             value={
               authUser
-                ? contactInfo.emailAddress
+                ? authUser.userDetails.email
                 : signUpFormValues?.emailAddress ?? ""
             }
-            className="long-input"
+            className="longContact"
           />
           <TextValuePair
             text="Contact Number"
             value={
               authUser
-                ? contactInfo.contactNumber
-                : signUpFormValues?.contactNumber ?? ""
+                ? `+63${authUser.userDetails.phoneNumber}`
+                : signUpFormValues?.contactNumber
+                ? `+63${signUpFormValues?.contactNumber}`
+                : ""
             }
-            className="long-input"
+            className="longContact"
           />
         </div>
       </div>

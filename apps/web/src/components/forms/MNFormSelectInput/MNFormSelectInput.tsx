@@ -13,6 +13,7 @@ import "./MNFormSelectInput.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 import { chevronDown, chevronUp } from "ionicons/icons";
+import { find, isEmpty } from "lodash";
 
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
@@ -39,6 +40,7 @@ export interface MNFormSelectInputProps
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
   isFormComponent?: boolean;
+  formMode?: "editable";
 }
 
 /**
@@ -66,11 +68,13 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
     disabled,
     isFormComponent,
     labelIcon,
+    formMode,
   } = props;
 
   const {
     control,
     formState: { errors },
+    setError,
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
@@ -80,11 +84,13 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
   const hasErrors = !!errors && errorMsg;
 
   const formLoading = useFormsStore((state) => state.formLoading);
+
   return (
     <Controller
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
+        const inputVal = typeof value === "object" ? value.value : value;
         return (
           <div className="mn-select-cta">
             {label && (
@@ -112,19 +118,33 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               placeholder={placeholder}
               interface="popover"
               interfaceOptions={{}}
-              value={value}
+              value={inputVal}
               onIonChange={({ detail: { value } }) => {
-                console.log("calling internal change --", value);
-                onChange(value);
+                const selectedOption = find(
+                  selectOptions,
+                  (option: iSelectOptions) => option.value === value
+                );
+                // todo: recheck this implement, value: string - if using the field to edit and display, ex: settings user info | object - if use to display value using other component, ex: summary
+                if (formMode && formMode === "editable") {
+                  onChange(selectedOption?.value);
+                } else {
+                  onChange(selectedOption);
+                }
               }}
               expandedIcon={chevronUp}
               toggleIcon={chevronDown}
+              onIonDismiss={() => {
+                if (isEmpty(value) && rules && rules?.required) {
+                  setError(name, {
+                    type: "required",
+                    message: "This field is required.",
+                  });
+                }
+              }}
             >
-              {labelIcon && <IonIcon
-                slot="start"
-                icon={labelIcon}
-                aria-hidden="true"
-              />}
+              {labelIcon && (
+                <IonIcon slot="start" icon={labelIcon} aria-hidden="true" />
+              )}
               {selectOptions &&
                 selectOptions.map((option, index) => {
                   return (

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import "./DependentsTable.scss";
 import { useMNTableUtil } from "../../../../../components/Table/useMNTableUtil";
 import { useQuery } from "@tanstack/react-query";
@@ -7,25 +7,26 @@ import { IonLabel } from "@ionic/react";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
-import { TransactionNoDataIcon } from "assets/index";
-import { getMemberDependents } from "../../../../../services/kpp/members";
+import { HealthGoalNoDataIcon } from "assets/index";
 import { DependentsColumns, DependentsMobileColumns } from "./Columns";
+import { useAuthStore } from "../../../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
+import { getMemberKppProfile } from "../../../../../services/kpp/members";
+import { ViewKppDependentInformation } from "../../../../../types/User/users";
+import dayjs from "dayjs";
 
 const DependentsTable = () => {
   const breakpoint = useBreakpoint();
-  const { dataTable, handleSetTableData, page, searchValue } = useMNTableUtil();
+  const { dataTable, handleSetTableData, page } = useMNTableUtil();
+  const [authUser] = useAuthStore((state) => [state.authUser], shallow);
 
-  const filter = useMemo(() => {
-    console.info(searchValue);
-    return {
-      searchValue,
-    };
-  }, [searchValue]);
-
-  const { data: dummyData } = useQuery({
-    queryKey: ["GET_MEMBER_DEPENDENTS"],
+  const { data: respKppProfile } = useQuery({
+    queryKey: ["GET_MEMBER_KPP_PROFILE", authUser],
     queryFn: async () => {
-      const fetchData = await getMemberDependents({ params: filter });
+      if (!authUser) return;
+      const fetchData = await getMemberKppProfile({
+        email: authUser?.userDetails.email,
+      });
       if (fetchData) {
         return fetchData;
       } else {
@@ -36,12 +37,15 @@ const DependentsTable = () => {
   });
 
   useEffect(() => {
-    if (dummyData) {
-      handleSetTableData(dummyData as []);
-    }
-  }, [dummyData]);
+    // set it into empty array to hide dependent table for withou carespan
+    const dependents =
+      respKppProfile && respKppProfile?.konsulta.dependent
+        ? (respKppProfile?.konsulta.dependent as ViewKppDependentInformation[])
+        : [];
+    handleSetTableData(dependents as []);
+  }, [respKppProfile]);
 
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
+  console.log("dataTable, page --- ", dataTable, page, respKppProfile);
 
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (
@@ -65,17 +69,23 @@ const DependentsTable = () => {
 
           {/* SHOW MORE */}
           <RenderTableView />
+
+          <IonLabel className="data-last-update">
+            Last updated:&nbsp;
+            {respKppProfile?.konsulta?.lastDateUpdated
+              ? dayjs(respKppProfile?.konsulta?.lastDateUpdated).format(
+                  "MMM DD YYYY hh:mm A"
+                )
+              : "--"}
+          </IonLabel>
         </>
       ) : (
         <MNNoDataAvailable
-          icon={<TransactionNoDataIcon />}
-          text="No updates are currently available."
+          icon={<HealthGoalNoDataIcon />}
+          text="No dependents added."
+          description="Once you add a dependent, their personal information and selected KPP will be displayed here."
         />
       )}
-
-      <IonLabel className="data-last-update">
-        Last updated: Oct 01 2024 12:45 PM
-      </IonLabel>
     </div>
   );
 };

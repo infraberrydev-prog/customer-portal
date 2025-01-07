@@ -1,0 +1,40 @@
+export const getMinLengthValidationMsg = (length: number) => {
+  return `Must be at least ${length} ${
+    length < 1 ? "character" : "characters"
+  }.`;
+};
+
+export const getMaxLengthValidationMsg = (length: number) => {
+  return `Must not exceed ${length} character.`;
+};
+
+export const DEFAULT_MAX = 80;
+
+export const DEFAULT_MIN_MAX = {
+  minLength: {
+    value: 1,
+    message: getMinLengthValidationMsg(1),
+  },
+  maxLength: {
+    value: DEFAULT_MAX,
+    message: getMaxLengthValidationMsg(80),
+  },
+};
+
+export const DEFAULT_PATTERN = (fieldName: string) => ({
+  pattern: {
+    value: /^(?!\s*$)(?!.*\s{2,})[A-Za-zÑñ.\- ]+$/, // (?!.*\s{2,}) prevent two or more consecutive spaces
+    message: `Invalid ${fieldName}`,
+  },
+});
+
+export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
+  pattern: {
+    value: /^[IVJRSivjrs.]+$/,
+    message: `Invalid ${fieldName}`,
+  },
+});
+
+export const DEFAULT_DATE_FORMAT = "MM/DD/YYYY";
+
+export const DEFAULT_NUMBER_ONLY = /^[0-9]+$/;

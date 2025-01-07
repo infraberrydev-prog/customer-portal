@@ -3,39 +3,54 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
-import { MNFormSelectInputProps } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
-import "./SignUpForm.scss";
-import { emailValidation } from "../../../../utils/lib/common";
 import {
-  MNFormSearchAutoComplete,
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import "./SignUpForm.scss";
+import {
+  emailValidateChars,
+  emailValidation,
+} from "../../../../utils/lib/common";
+import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
-} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+} from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { iSignUpForm } from "./SignUpForm";
 import { useFormContext } from "react-hook-form";
 import { useLocationStore } from "../../../../stores/global/location";
 import { shallow } from "zustand/shallow";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import useLocationProvider from "../../../../providers/useLocationProvider";
 import { find, isEmpty } from "lodash";
 import { Province } from "../../../../types/User/location";
 import { iStaticOptions } from "../../../../types/Global/constants";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
+} from "../../../../utils/lib/validations";
+import { validateUserEmailExists } from "../../../../services/auth";
 
 const ContactInformation = () => {
-  const { watch } = useFormContext<iSignUpForm>();
+  const { watch, resetField } = useFormContext<iSignUpForm>();
 
   useLocationProvider();
   const [provinces] = useLocationStore((store) => [store.provinces], shallow);
 
   const watchProvinceField = watch("province");
-  console.log("watchProvinceField ---- ", watchProvinceField);
 
   const streetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "streetAddress",
     type: "text",
     placeholder: "Street Address",
+    maxlength: 255,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
+      pattern: {
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        message: "Invalid street address",
+      },
     },
     showRequiredMarker: true,
   };
@@ -44,7 +59,12 @@ const ContactInformation = () => {
     return {
       label: "Province",
       name: "province",
-      placeholder: "Please select a Province",
+      placeholder: "Province",
+      showRequiredMarker: true,
+      hideArrows: true,
+      rules: {
+        required: "This field is required.",
+      },
       selectOptions: (provinces || []).map((value) => {
         return {
           value: value.provinceCode,
@@ -78,14 +98,17 @@ const ContactInformation = () => {
     if (typeof watchProvinceField === "object") {
       const selectedProvince = watchProvinceField as iStaticOptions;
       return find(provinces, (value: Province) => {
-        console.log("VALR --- ", value, watchProvinceField);
         return value.provinceCode === selectedProvince.value;
       });
     } else {
       return null;
     }
   }, [watchProvinceField]);
-  console.log("selectedFilteredProvince --- ", selectedFilteredProvince);
+
+  useEffect(() => {
+    resetField("municipalityCity");
+  }, [selectedFilteredProvince]);
+
   const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Municipality / City",
@@ -104,7 +127,7 @@ const ContactInformation = () => {
         }
       ),
       rules: {
-        required: "Please select a Municipality / City",
+        required: "This field is required.",
       },
     };
   }, [selectedFilteredProvince]);
@@ -114,6 +137,13 @@ const ContactInformation = () => {
     name: "zipCode",
     type: "text",
     placeholder: "Enter Zip code",
+    maxlength: 4,
+    rules: {
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid ZIP code",
+      },
+    },
   };
 
   const emailField: MNFormInputProps = {
@@ -122,9 +152,44 @@ const ContactInformation = () => {
     type: "email",
     placeholder: "email@domain.com",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      const charCode = event.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+    },
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
+      validate: async (value: string) => {
+        if (emailValidateChars(value) === true) {
+          try {
+            const respEmailValidate = await validateUserEmailExists({
+              email: value,
+            });
+            if (respEmailValidate.isExists) {
+              return "Email address is already taken";
+            }
+          } catch (error) {
+            // silent error - api returns not found
+            console.log(error);
+          }
+        } else {
+          return emailValidateChars(value);
+        }
+      },
     },
   };
 
@@ -132,7 +197,11 @@ const ContactInformation = () => {
     name: "contactNumber",
     label: "Contact Number",
     rules: {
-      required: "this is required",
+      required: "This field is required",
+      minLength: {
+        value: 10,
+        message: "Invalid contact number",
+      },
     },
     showRequiredMarker: true,
   };
@@ -153,8 +222,8 @@ const ContactInformation = () => {
         <MNFormSearchAutoComplete {...provinceField} />
       </div>
       <div className="field-row">
-        <MNFormSearchAutoComplete {...municipalityCityField} />
-        <MNFormInput {...zipCodeField} />
+        <MNFormSelectInput {...municipalityCityField} />
+        <MNFormInput {...zipCodeField} onKeyDown={handleKeyDown} />
       </div>
       <div className="field-row">
         <MNFormInput {...emailField} />

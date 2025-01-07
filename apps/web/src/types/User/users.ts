@@ -1,3 +1,5 @@
+import { GenderType } from "../Global/constants";
+
 export interface UserDetails {
   code: string;
   email: string;
@@ -17,11 +19,15 @@ export interface UserDetails {
   is_kpp_member: boolean;
   role: UserRole[];
   first_time_login: boolean;
+  dateRegistered: string;
+  lastDateUpdated: string;
 }
 
+export type KppMemberType = "MEMBER" | "DEPENDENT";
+export type KppRegistrationType = "NEW" | "TRANSFER";
+
 export interface AuthUser {
-  userDetails: UserDetails;
-  token: AuthToken;
+  userDetails: ViewUserProfile;
 }
 
 export interface AuthToken {
@@ -32,4 +38,124 @@ export interface AuthToken {
 export interface UserRole {
   roleId: number;
   roleName: string;
+}
+
+export interface ValidateUserPassword
+  extends Omit<
+    UserDetails,
+    | "gender"
+    | "suffix"
+    | "phoneNumber"
+    | "birthDate"
+    | "address"
+    | "cityMunicipalCode"
+    | "cityMunicipalName"
+    | "provinceCode"
+    | "provinceName"
+    | "postalCode"
+    | "is_kpp_member"
+    | "role"
+    | "first_time_login"
+  > {
+  success: boolean;
+}
+
+export interface SignUpMediflex {
+  roleId: number;
+  email: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  phoneNumber: string;
+  gender: GenderType;
+  birthDate: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  isKppMember: boolean;
+  data?: KPPInformation;
+}
+
+export interface UpdateUserMediflex {
+  roleId: number;
+  email: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  phoneNumber: string;
+  gender: GenderType;
+  birthDate: string;
+  address: string;
+  city: string;
+  postalCode: string;
+}
+
+export interface KPPInformation {
+  philhealth_id: string;
+  membership_type: KppMemberType;
+  registration_type: KppRegistrationType;
+  previous_provider?: string;
+  first_choice_provider: string;
+  second_choice_provider: string;
+  dependent?: KppDependentInformation[];
+}
+
+export interface KppDependentInformation {
+  first_name: string;
+  middle_name: string;
+  lastname: string;
+  suffix: string;
+  previous_provider: string;
+  first_choice_provider: string;
+  second_choice_provider: string;
+}
+
+export interface ViewUserProfile extends Omit<UserDetails, "first_time_login"> {
+  userId: number;
+}
+
+export interface ViewKppInformation
+  extends Omit<
+    KPPInformation,
+    | "previous_provider"
+    | "first_choice_provider"
+    | "second_choice_provider"
+    | "dependent"
+  > {
+  beneficiary_id: number;
+  member_previous_provider?: string;
+  member_previous_provider_name?: string;
+  member_first_choice_provider: string;
+  member_first_choice_provider_name: string;
+  member_second_choice_provider: string;
+  member_second_choice_provider_name: string;
+  dependent?: ViewKppDependentInformation[];
+  member_previous_provider_location_name?: string;
+  member_first_choice_provider_location_name: string;
+  member_second_choice_provider_location_name: string;
+  lastDateUpdated: string;
+}
+
+export type DependentType = "MINOR"; // todo this is hardcoded from BE - update this in the future
+export type DependentStatus = "PENDING" | "VERIFIED"; // todo this is hardcoded from BE - update this in the future
+export interface ViewKppDependentInformation
+  extends Omit<
+    KppDependentInformation,
+    "previous_provider" | "first_choice_provider" | "second_choice_provider"
+  > {
+  dependent_id: number;
+  dependent_previous_provider?: string;
+  dependent_previous_provider_name?: string;
+  dependent_first_choice_provider: string;
+  dependent_first_choice_provider_name: string;
+  dependent_second_choice_provider: string;
+  dependent_second_choice_provider_name: string;
+  dependent_type: DependentType;
+  status: DependentStatus;
+  dateRegistered: string;
+  dependent_previous_provider_location_name?: string;
+  dependent_first_choice_provider_location_name: string;
+  dependent_second_choice_provider_location_name: string;
 }

@@ -34,13 +34,11 @@
   }
   .mn-table-cell {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 20px;
-    text-align: left;
     color: #666668;
     text-align: center;
     height: 68px;
-
   }
   .mn-table-row {
     &:nth-child(even) {
@@ -53,7 +51,7 @@
 }
 
 .mn-link-style {
-  color: #52A1FF;
+  color: #52a1ff;
   cursor: pointer;
   text-decoration: none;
 }

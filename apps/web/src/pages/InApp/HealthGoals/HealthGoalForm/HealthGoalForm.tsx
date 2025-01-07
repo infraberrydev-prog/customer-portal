@@ -39,7 +39,7 @@ const HealthGoalForm = () => {
     type: "text",
     placeholder: "Enter Health Goal Type",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 
@@ -48,7 +48,7 @@ const HealthGoalForm = () => {
     name: "healthGoal",
     placeholder: "Enter Health Goal",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 
@@ -86,7 +86,9 @@ const HealthGoalForm = () => {
           </div>
           <div className="hg-add-header">
             <div className="hg-add-title-description">
-              <IonLabel className="hg-add-title-page">{isEdit ? "Edit" : "Add"} Health Goal</IonLabel>
+              <IonLabel className="hg-add-title-page">
+                {isEdit ? "Edit" : "Add"} Health Goal
+              </IonLabel>
               <IonLabel className="hg-add-description-page">
                 Enter your health goal details below.
               </IonLabel>

@@ -30,7 +30,6 @@
 
 .role-name-ctnr {
   display: flex;
-  align-items: center;
   flex-direction: column;
   gap: 4px;
 }
@@ -55,7 +54,6 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  text-align: center;
   text-overflow: ellipsis;
   overflow: hidden;
   white-space: nowrap;
@@ -92,7 +90,6 @@
   right: 0;
   background-color: white;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-  z-index: 1;
   border-radius: 8px;
   min-width: 271px;
   .mn-header-dropdown-item {

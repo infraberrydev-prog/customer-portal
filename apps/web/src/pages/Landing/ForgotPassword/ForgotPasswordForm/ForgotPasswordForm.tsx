@@ -7,10 +7,18 @@ import {
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
 import { MNButton } from "../../../../components/MNButton/MNButton";
-import { emailValidation } from "utils/lib/common";
+import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-
+import { useFormsStore } from "../../../../stores/global/forms";
+import { sendForgotPassword } from "../../../../services/auth";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { getApiErrorMsg } from "../../../../utils/global";
+import { AxiosError } from "axios";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "../../../../utils/lib/validations";
 
 interface iForgotPwdForm {
   emailAddress: string;
@@ -32,9 +40,28 @@ const ForgotPasswordForm = () => {
     name: "emailAddress",
     type: "email",
     placeholder: "email@domain.ph",
+    maxlength: DEFAULT_MAX,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      const charCode = event.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+    },
     rules: {
       required: "Email is required.",
+      ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
+      validate: emailValidateChars,
     },
   };
 
@@ -46,10 +73,27 @@ const ForgotPasswordForm = () => {
     return fieldsEmpty;
   }, [emailWatch]);
 
-  const onSubmit: SubmitHandler<iForgotPwdForm> = (data) => {
-    console.log("forgot-pwd -- ", data);
-    // Do call api here
-    setIsSubmitted(true);
+  const { setFormLoading } = useFormsStore();
+
+  const onSubmit: SubmitHandler<iForgotPwdForm> = async (data) => {
+    setFormLoading(true);
+
+    try {
+      const response = await sendForgotPassword({
+        email: data.emailAddress,
+      });
+      if (response && response.success) {
+        setIsSubmitted(true);
+      }
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
   };
 
   const backToLogin = () => {
@@ -80,6 +124,7 @@ const ForgotPasswordForm = () => {
                   className="contact-btn-submit"
                   disabled={hasEmptyFields}
                   onClick={handleSubmit(onSubmit)}
+                  isFormComponent
                 >
                   Submit
                 </MNButton>

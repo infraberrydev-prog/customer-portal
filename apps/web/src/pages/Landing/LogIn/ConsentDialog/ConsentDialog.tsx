@@ -38,8 +38,6 @@ const ConsentDialog = () => {
 
   const onSubmit: SubmitHandler<iConsentForm> = (data) => {
     console.log("consent -- ", data);
-    // setAuthUser({ fullName: "test" } as { [x: string]: string }); // todo: update API auth and typings
-    // goTo(ROUTES_URL.home.index);
     goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
     hideDialog();
   };

@@ -58,17 +58,19 @@
       font-weight: 700;
       line-height: 32px;
       color: var(--ion-color-primary);
+      width: 190px;
     }
     .id-number {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 600;
       line-height: 28px;
       color: #21272a;
     }
     .id-status-tag {
       min-height: 20px !important;
-      font-size: 10px;
-      width: 54px;
+      font-size: 10px;    
+      padding-left: 10px;
+      padding-right: 10px;
       display: flex;
       align-items: center;
       justify-content: center;

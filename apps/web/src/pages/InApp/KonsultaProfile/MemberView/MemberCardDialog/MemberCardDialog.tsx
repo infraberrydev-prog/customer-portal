@@ -9,10 +9,17 @@ import {
 import { closeOutline } from "ionicons/icons";
 import { useMNDialogStore } from "components/MNDialog/store";
 import QRCode from "react-qr-code";
+import { useAuthStore } from "../../../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
+import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
 
 const MemberCardDialog = () => {
   const { setIsOpen } = useMNDialogStore();
-  const konsultaID = "12312"; // todo BE integration
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile],
+    shallow
+  );
+
   return (
     <div className="kpp-member-digital-id">
       <div className="kpp-member-digital-id-cntr">
@@ -28,7 +35,12 @@ const MemberCardDialog = () => {
           <div className="digital-member-qr">
             <div className="digital-member-qr-content">
               <QRCode
-                value={konsultaID}
+                value={
+                  "https://memberinquiry.philhealth.gov.ph/member/"
+                  // (userKppProfile
+                  //   ? userKppProfile?.beneficiary_id.toString()
+                  //   : "") as string
+                }
                 className="summary-qr-code"
                 size={256}
                 style={{ height: "auto", maxWidth: "100%", width: "100%" }}
@@ -37,35 +49,59 @@ const MemberCardDialog = () => {
             </div>
             <div className="digital-member-qr-footer">
               <KppLogo />
-              <IonLabel>ID No. {konsultaID}</IonLabel>
+              <IonLabel>
+                ID No. -
+                {/* TODO: temp MVP display dash - carespan API to validate */}
+                {/* {
+                  (userKppProfile
+                    ? userKppProfile?.beneficiary_id.toString()
+                    : "") as string
+                } */}
+              </IonLabel>
             </div>
           </div>
         </div>
 
         <div className="id-member-digital-details">
           <div className="id-details">
-            <IonLabel className="id-name">Juan Dela Cruz</IonLabel>
+            <IonLabel className="id-name">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              Member
+              {authUser && authUser.userDetails.is_kpp_member && userKppProfile
+                ? userKppProfile.membership_type &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type] &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type].name
+                : "Non-Member"}
             </IonChip>
             <div className="id-member-details-cntr">
               <div className="mn-flex item-center column">
                 <IonLabel className="id-number-label">
                   PhilHealth Number
                 </IonLabel>
-                <IonLabel className="id-number">09-918274891-5</IonLabel>
+                <IonLabel className="id-number">
+                  {userKppProfile && userKppProfile.philhealth_id
+                    ? userKppProfile.philhealth_id
+                    : "N/A"}
+                </IonLabel>
               </div>
               <div className="mn-flex item-center column">
                 <IonLabel className="id-number-label">
                   Konsulta Package Provider
                 </IonLabel>
-                <IonLabel className="id-number">MyHealth - Venice</IonLabel>
+                <IonLabel className="id-number">
+                  -
+                  {/* TODO: temp MVP display dash - carespan API to validate */}
+                  {/* {userKppProfile &&
+                  userKppProfile.member_first_choice_provider_name
+                    ? userKppProfile.member_first_choice_provider_name
+                    : "N/A"} */}
+                </IonLabel>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div className="id-member-digital-card-logos">
+        {/* TODO: LOGO FOR LGU implement solutions */}
         <TaguigLogo width={42} />
         <CareSpanLogo />
         <HeaderLogo className="id-mediflex-logo" />

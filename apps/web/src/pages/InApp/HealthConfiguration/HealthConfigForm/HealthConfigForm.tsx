@@ -54,7 +54,7 @@ const HealthConfigForm = () => {
     showRequiredMarker: true,
     placeholder: "Add Job Level",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
   const budgetField: MNFormInputProps = {
@@ -64,7 +64,7 @@ const HealthConfigForm = () => {
     showRequiredMarker: true,
     placeholder: "Enter Health Budget per Employee",
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
 

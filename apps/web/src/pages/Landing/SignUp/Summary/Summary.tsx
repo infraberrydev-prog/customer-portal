@@ -28,6 +28,7 @@ import PersonalInformation from "./PersonalInformation";
 import QRInformation from "./QRInformation";
 import ContactInformation from "./ContactInformation";
 import { useAuthStore } from "stores/global/auth";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 // import { Document, Page } from 'react-pdf';
 
 export interface iSummaryForm {
@@ -41,11 +42,13 @@ export const TextValuePair: FC<{
 }> = ({ text, value, className }) => {
   return (
     <div className={`mn-flex column`}>
-      <IonLabel className={`pair mn-text-nowrap text ${className}`}>
+      <IonLabel className={`mn-ellipsis pair text ${className}`}>
         {text}
       </IonLabel>
       <IonLabel
-        className={`pair value ${isEmpty(value) && "empty"} ${className}`}
+        className={`mn-ellipsis pair value ${
+          isEmpty(value) && "empty"
+        } ${className}`}
       >
         {!isEmpty(value) ? value : "N/A"}
       </IonLabel>
@@ -59,7 +62,9 @@ const Summary = () => {
     reValidateMode: "onChange",
   });
 
-  const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow); // this is for from member registration (need authenticated)
+
+  const { handleRefetchUserData } = useInitAuthUser();
 
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -97,10 +102,10 @@ const Summary = () => {
 
   const isFormValid = !!watchAgree;
 
-  const onSubmit: SubmitHandler<iSummaryForm> = (data) => {
-    console.log("sumamry - data -- ", data);
-    showDialog({ dialogComponent: <ConsentDialog /> });
+  const onSubmit: SubmitHandler<iSummaryForm> = () => {
+    showDialog({ dialogComponent: <ConsentDialog />, hideCloseBtn: true });
   };
+
   return (
     <div
       className={`sign-up-summary-card ${breakpoint} mn-card secondary mn-bd-color`}
@@ -135,9 +140,14 @@ const Summary = () => {
         </div>
       )}
 
-      {isSuccess && kppFormValues?.philHealthId && <QRInformation />}
-      {((isSuccess && !kppFormValues?.philHealthId) ||
-        (!isSuccess && authUser)) && <PersonalInformation />}
+      {isSuccess && kppFormValues?.philHealthId ? (
+        <QRInformation />
+      ) : !isSuccess ? (
+        <PersonalInformation />
+      ) : (
+        <PersonalInformation />
+      )}
+
       <ContactInformation />
 
       {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
@@ -170,8 +180,8 @@ const Summary = () => {
           </div>
         </div>
       )}
-      {/* here is the buttons to download and print pdf */}
-      {isSuccess && kppFormValues?.philHealthId && (
+      {/* here is the buttons to download and print pdf hide it for the meantime */}
+      {isSuccess && kppFormValues?.philHealthId && false && (
         <div className="other-action-btn">
           <MNButton fill="outline" color="primary" onClick={() => {}}>
             <DownloadIcon /> Download
@@ -187,6 +197,9 @@ const Summary = () => {
           <>
             <MNButton
               onClick={() => {
+                if (authUser) {
+                  handleRefetchUserData();
+                }
                 goTo(
                   authUser ? ROUTES_URL.konsultaProfile.index : ROUTES_URL.logIn
                 );

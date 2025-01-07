@@ -11,9 +11,16 @@ import { MNButton } from "../MNButton/MNButton";
 import { isEmpty, every, isUndefined } from "lodash";
 // import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
 // import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
-import { useBreakpoint } from "../../utils/global";
+import { getApiErrorMsg, useBreakpoint } from "../../utils/global";
 import ConfirmDialog from "pages/Landing/ResetPassword/ConfirmDialog/ConfirmDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useFormsStore } from "../../stores/global/forms";
+import {
+  updateUserPassword,
+  updateUserCurrentPassword,
+} from "../../services/auth";
+import { showToast } from "../MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
 
 export type ResetPasswordFormTypes = "reset" | "setup" | "change";
 
@@ -32,9 +39,15 @@ interface iConditions {
 
 interface iMNResetPasswordForm {
   type: ResetPasswordFormTypes;
+  emailAddress: string;
+  changeToken?: string;
 }
 
-const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
+const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
+  type,
+  emailAddress,
+  changeToken,
+}) => {
   // const { setRenderPage } = useResetPwdStore();
   const { showDialog } = useMNDialogStore();
   const isResetPassword = type === "reset";
@@ -77,30 +90,24 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, trigger } = useFormMethods;
+  const { handleSubmit, watch, trigger, clearErrors } = useFormMethods;
 
   const currentPasswordField: MNFormInputProps = {
     label: "Current Password",
     name: "currentPassword",
     type: "password",
-    placeholder: "********",
+    placeholder: "Current Password",
     showPasswordHelper: true,
-    rules: {
-      required: "This is required.",
-    },
   };
 
   const newPasswordField: MNFormInputProps = {
     label: "New Password",
     name: "newPassword",
     type: "password",
-    placeholder: "********",
+    placeholder: "New Password",
     showPasswordHelper: true,
     onKeyUp: () => {
       if (confirmPassword) trigger("confirmPassword");
-    },
-    rules: {
-      required: "This is required.",
     },
   };
 
@@ -108,10 +115,9 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     label: "Confirm Password",
     name: "confirmPassword",
     type: "password",
-    placeholder: "********",
+    placeholder: "Confirm Password",
     showPasswordHelper: true,
     rules: {
-      required: "This is required.",
       validate: (val: string) => {
         if (newPassword != val) {
           return "Password does not match";
@@ -120,17 +126,25 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     },
   };
 
+  const currentPassword = watch("currentPassword");
   const newPassword = watch("newPassword");
   const confirmPassword = watch("confirmPassword");
 
   const hasEmptyFields = useMemo(() => {
     const fieldsEmpty =
+      (type === "change" && isEmpty(currentPassword)) ||
       isEmpty(newPassword) ||
       isEmpty(confirmPassword) ||
       !every(conditions, (con) => con.valid) ||
       newPassword != confirmPassword;
     return fieldsEmpty;
-  }, [newPassword, confirmPassword, conditions]);
+  }, [currentPassword, newPassword, confirmPassword, conditions]);
+
+  useEffect(() => {
+    if (isEmpty(confirmPassword) && isEmpty(newPassword)) {
+      clearErrors("confirmPassword");
+    }
+  }, [confirmPassword, newPassword]);
 
   useEffect(() => {
     if (!isUndefined(newPassword)) {
@@ -142,17 +156,51 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
     }
   }, [newPassword]);
 
-  const onSubmit: SubmitHandler<iResetPwdForm> = (data) => {
-    console.log("mn-reset-pwd -- ", data);
-    // setRenderPage(RENDER_PAGE.otpForm);
+  const { setFormLoading, formLoading } = useFormsStore();
 
-    showDialog({
-      dialogComponent: <ConfirmDialog />,
-      hideCloseBtn: true,
-    });
+  const onSubmit: SubmitHandler<iResetPwdForm> = async (data) => {
+    setFormLoading(true);
+
+    try {
+      if (type == "change") {
+        const response = await updateUserCurrentPassword({
+          email: emailAddress,
+          newPassword: data.newPassword,
+          currentPassword: data.currentPassword,
+        });
+        if (response && response.success) {
+          showDialog({
+            dialogComponent: <ConfirmDialog />,
+            hideCloseBtn: true,
+          });
+        }
+      } else if (changeToken) {
+        const response = await updateUserPassword({
+          changeToken,
+          password: data.newPassword,
+        });
+        if (response && response.success) {
+          showDialog({
+            dialogComponent: <ConfirmDialog />,
+            hideCloseBtn: true,
+          });
+        }
+      } else {
+        showToast("error", {
+          message: "Please Try again, or change the password request.",
+        });
+      }
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
   };
 
-  const emailAddress = "gastrojointcustomer@gmail.com"; // todo: API integration, update this once api is ready
   return type !== "change" ? (
     <div
       className={`mn-reset-pwd-form-card ${breakpoint} mn-card secondary mn-border-color`}
@@ -198,6 +246,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
             className="mn-reset-password-submit"
             disabled={hasEmptyFields}
             onClick={handleSubmit(onSubmit)}
+            isFormComponent
           >
             {isResetPassword ? "Set New Password" : "Update Password"}
           </MNButton>
@@ -232,8 +281,9 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({ type }) => {
           </div>
           <MNButton
             className="mn-reset-password-submit change-password"
-            disabled={hasEmptyFields}
+            disabled={hasEmptyFields || formLoading}
             onClick={handleSubmit(onSubmit)}
+            isFormComponent
           >
             Update Password
           </MNButton>

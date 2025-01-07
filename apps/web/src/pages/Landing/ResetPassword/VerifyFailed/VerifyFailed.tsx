@@ -4,14 +4,12 @@ import { mailOutline } from "ionicons/icons";
 import { LinkIcon } from "assets/index";
 import { IonIcon } from "@ionic/react";
 import { MNButton } from "../../../../components/MNButton/MNButton";
-import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
 
 const VerifyFailed = () => {
-  const { goTo } = useNavigateAnimation();
 
   const backToLogin = () => {
-    goTo(ROUTES_URL.logIn);
+    window.location.href = ROUTES_URL.landing.index
   };
 
   return (
@@ -28,7 +26,7 @@ const VerifyFailed = () => {
             <div className="form-contactus">
               <IonIcon icon={mailOutline} />
               <a href="" className="">
-                mediflex_contactus@medilink.com..
+                mediflex_contactus@medilink.com.
               </a>
             </div>
           </div>

@@ -7,13 +7,19 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../utils/global";
 import UserInfo from "./UserInfo/UserInfo";
 import ResetPasswordForm from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
+import { useAuthStore } from "stores/global/auth";
+import { shallow } from "zustand/shallow";
+import { isEmpty } from "lodash";
 
 const BREADCRUMBS_ITEMS = [{ url: ROUTES_URL.profile.index, text: "Profile" }];
 const Profile = () => {
   const { setBreadcrumbsItems } = useHeaderStore();
   const breakpoint = useBreakpoint();
 
-  const isUserKppMember = true; // todo: update this add this to userAuthStore and API integration
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile],
+    shallow
+  );
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
@@ -26,7 +32,7 @@ const Profile = () => {
           <IonLabel className="profile-description-page">
             Edit your personal details below.
           </IonLabel>
-          {isUserKppMember && (
+          {!isEmpty(userKppProfile) && (
             <IonLabel className="profile-kpp-note">
               Note: Updating your personal details will only affect your{" "}
               <b>MediFlex</b> profile. To update your Konsulta information, log
@@ -47,7 +53,10 @@ const Profile = () => {
           )}
         </div>
         <UserInfo />
-        <ResetPasswordForm type="change" />
+        <ResetPasswordForm
+          type={"change"}
+          emailAddress={authUser?.userDetails.email || ""}
+        />
       </div>
     </MNPageNavAnimation>
   );

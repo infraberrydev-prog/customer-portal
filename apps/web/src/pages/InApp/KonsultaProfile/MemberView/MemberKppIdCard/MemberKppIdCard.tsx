@@ -9,9 +9,21 @@ import {
 } from "../../../../../assets";
 import { useMNDialogStore } from "components/MNDialog/store";
 import MemberCardDialog from "../MemberCardDialog/MemberCardDialog";
+import { useAuthStore } from "../../../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
+import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
 
 const MemberKppIdCard = () => {
   const { showDialog } = useMNDialogStore();
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile],
+    shallow
+  );
+
+  const userName =
+    authUser && authUser.userDetails
+      ? `${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`
+      : "-";
 
   return (
     <div className="kpp-member-id">
@@ -23,11 +35,19 @@ const MemberKppIdCard = () => {
 
       <div className="id-member-details">
         <div className="id-details">
-          <IonLabel className="id-name">Juan Dela Cruz</IonLabel>
+          <IonLabel className="id-name mn-ellipsis">{userName}</IonLabel>
           <div className="mn-flex gap-8 item-center">
-            <IonLabel className="id-number">09-918274891-5</IonLabel>
+            <IonLabel className="id-number">
+              {userKppProfile && authUser && authUser?.userDetails.is_kpp_member
+                ? userKppProfile.philhealth_id
+                : "N/A"}
+            </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              Member
+              {authUser && authUser?.userDetails.is_kpp_member && userKppProfile
+                ? userKppProfile.membership_type &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type] &&
+                  KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type].name
+                : "Non-Member"}
             </IonChip>
           </div>
           <MNButton
@@ -43,6 +63,7 @@ const MemberKppIdCard = () => {
           </MNButton>
         </div>
         <div className="id-address-logo">
+          {/* TODO: Implement MAPPING OF LGU LOGO BASED FROM USER ADDRESS PROVINCE / CITY */}
           <TaguigLogo />
         </div>
       </div>

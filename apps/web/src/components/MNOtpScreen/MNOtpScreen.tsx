@@ -12,12 +12,14 @@ interface iMNOtpScreen {
   emailAddress: string;
   backBtnLabel?: string;
   handleClickBack?: () => void;
+  isVerifyError?: boolean;
 }
 const MNOtpScreen: FC<iMNOtpScreen> = ({
   handleSubmitOTP,
   emailAddress,
   backBtnLabel,
   handleClickBack,
+  isVerifyError,
 }) => {
   const breakpoint = useBreakpoint();
 
@@ -34,7 +36,11 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
             <IonLabel className="email">{emailAddress ?? "-"}</IonLabel>
           </div>
         </div>
-        <MNOtpFields handleVerify={handleSubmitOTP} />
+        <MNOtpFields
+          handleVerify={handleSubmitOTP}
+          email={emailAddress}
+          isVerifyError={isVerifyError}
+        />
         {backBtnLabel && handleClickBack && (
           <MNButton
             className="otp-back-btn"

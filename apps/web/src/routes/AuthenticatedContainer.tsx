@@ -8,12 +8,44 @@ import { useMNSideMenuStore } from "../components/MNSideMenu/store";
 import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
 import Landing from "../pages/Landing";
+import { shallow } from "zustand/shallow";
+import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
+import { useMNDialogStore } from "../components/MNDialog/store";
+import WarningLogOut from "./WarningLogOut";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
-  const { authUser, pageView, userAllowedUrls } = useAuthStore();
+  const [authUser, pageView, userAllowedUrls, authToken] = useAuthStore(
+    (store) => [
+      store.authUser,
+      store.pageView,
+      store.userAllowedUrls,
+      store.authToken,
+    ],
+    shallow
+  );
+  const { showDialog } = useMNDialogStore();
+
   const { sideMenuItems } = useMNSideMenuStore();
   const { goTo } = useNavigateAnimation();
+
+  const handleLogOutSession = () => {
+    const handleShowLogOutWarning = () => {
+      showDialog({ dialogComponent: <WarningLogOut />, hideCloseBtn: true });
+    };
+    if (authToken && authUser) {
+      // Start the token expiry check
+      startTokenExpiryCheck(authToken?.tokenExpiry, handleShowLogOutWarning);
+      // Clean up the interval when the component unmounts
+      return () => stopTokenExpiryCheck();
+    }
+  };
+
+  useEffect(() => {
+    if (authToken && authUser) {
+      handleLogOutSession();
+    }
+  }, [location, authToken, authUser]);
 
   // handles if the location of user is not exists in pageView sideMenuItems redirects to home, else preserve the Page Location
   useEffect(() => {
@@ -41,7 +73,7 @@ const AuthenticatedContainer = () => {
     );
   }
 
-  return authUser ? (
+  return authUser && !isEmpty(authUser) ? (
     <InApp>
       <Outlet />
     </InApp>

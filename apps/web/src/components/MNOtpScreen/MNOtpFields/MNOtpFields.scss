@@ -19,7 +19,7 @@
     min-height: 46px;
     width: 46px;
     --background: #ffffff;
-    --border-color: #C3C5C7;
+    --border-color: #c3c5c7;
     --border-radius: 10px;
     --border-style: solid;
     --border-width: 1px;
@@ -28,7 +28,7 @@
     color: var(--ion-color-medium);
     --color: var(--ion-color-medium);
     &.hasValue {
-      --border-color: #C3C5C7;
+      --border-color: #c3c5c7;
     }
     &.error {
       --border-color: var(--ion-color-danger);
@@ -48,8 +48,23 @@
   font-weight: 400;
   line-height: 20px;
   color: #a3a7ab;
+
+  .resend {
+    span {
+      color: #52a1ff;
+    }
+  }
 }
 
 .otp-verify-btn {
   margin: 16px 0px;
+}
+
+.mn-otp-error {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  color: var(--ion-color-danger);
+  margin-top: 8px;
 }

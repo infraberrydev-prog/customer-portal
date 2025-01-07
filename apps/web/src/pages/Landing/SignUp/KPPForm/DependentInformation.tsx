@@ -5,19 +5,41 @@ import {
   MNFormInputProps,
 } from "../../../../components/forms/MNFormInput/MNFormInput";
 import { trashOutline, addOutline } from "ionicons/icons";
-import { PACKAGE_PROVIDER } from "./KPPForm";
 import { MNButton } from "components/MNButton/MNButton";
-import { useFieldArray } from "react-hook-form";
-import {
-  MNFormSearchAutoComplete,
+import { useFieldArray, useFormContext } from "react-hook-form";
+import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
-} from "../../../../components/forms/MNFormSearchSelectInput/MNFormSearchAutoComplete";
+} from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { useHospitalPackageStore } from "../../../../stores/global/provider";
+import { shallow } from "zustand/shallow";
+
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
+} from "../../../../utils/lib/validations";
+import { filter } from "lodash";
+import { Provider } from "../../../../types/Global/provider";
 
 const DependentInformation = () => {
   const { fields, append, remove } = useFieldArray({
     name: "dependents",
   });
 
+  const { watch } = useFormContext();
+
+  const [hospitalProviders, setSearchProvider, loadingProviders] =
+    useHospitalPackageStore(
+      (state) => [
+        state.hospitalProviders,
+        state.setSearchProvider,
+        state.loadingProviders,
+      ],
+      shallow
+    );
   const handleAddDependents = useCallback(() => {
     const newDependent = {
       firstName: "",
@@ -52,12 +74,19 @@ const DependentInformation = () => {
         The beneficiary is considered a minor if under 21, and a parent or
         guardian must act as the signatory.
       </p>
-      {fields.map((_, index) => {
+      {fields.map((field, index) => {
         const firstNameField: MNFormInputProps = {
           label: "First Name",
           name: `dependents.${index}.firstName`,
           type: "text",
           placeholder: "Enter First Name",
+          maxlength: DEFAULT_MAX,
+          rules: {
+            required: "This field is required.",
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN("first name"),
+          },
+          showRequiredMarker: true,
         };
 
         const lastNameField: MNFormInputProps = {
@@ -65,6 +94,14 @@ const DependentInformation = () => {
           name: `dependents.${index}.lastName`,
           type: "text",
           placeholder: "Enter Last Name",
+          maxlength: DEFAULT_MAX,
+          rules: {
+            required: "This field is required.",
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN("last name"),
+          },
+
+          showRequiredMarker: true,
         };
 
         const middleNameField: MNFormInputProps = {
@@ -72,6 +109,11 @@ const DependentInformation = () => {
           name: `dependents.${index}.middleName`,
           type: "text",
           placeholder: "Enter Middle Name",
+          maxlength: DEFAULT_MAX,
+          rules: {
+            ...DEFAULT_MIN_MAX,
+            ...DEFAULT_PATTERN("middle name"),
+          },
         };
 
         const extensionNameField: MNFormInputProps = {
@@ -79,82 +121,115 @@ const DependentInformation = () => {
           name: `dependents.${index}.extensionName`,
           type: "text",
           placeholder: "Jr., Sr., I, II, III, etc. ",
+          maxlength: 3,
+          rules: {
+            maxLength: {
+              value: 3,
+              message: getMaxLengthValidationMsg(3),
+            },
+            minLength: {
+              value: 1,
+              message: getMinLengthValidationMsg(1),
+            },
+            ...SUFFIX_EXTN_PATTERN("Extension / Suffix"),
+          },
         };
+
+        const watchDependentSecondPackage = watch(
+          `dependents.${index}.secondPackage`
+        );
+
+        const filteredFirstProviders = watchDependentSecondPackage
+          ? filter(
+              hospitalProviders,
+              (item: Provider) =>
+                item.provider_code !== watchDependentSecondPackage.value
+            )
+          : hospitalProviders;
 
         const firstPackageField: MNFormSearchAutoCompleteProps = {
           label: "1st Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.firstPackage`,
-          placeholder: "Provider Name",
-          selectOptions: Object.entries(PACKAGE_PROVIDER).map(
-            ([key, value]) => {
-              return {
-                value: value.name,
-                key: key,
-                label: value.name,
-              };
-            }
-          ),
+          placeholder: "Search Provider Name or Location",
+          hideArrows: true,
+          queryLoading: loadingProviders,
+          selectOptions: (filteredFirstProviders || []).map((item) => {
+            return {
+              value: item.provider_code,
+              key: item.provider_code,
+              label: item.provider_name,
+            };
+          }),
           rules: {
-            required: "Please provider Name",
+            required: "This field is required.",
           },
           showRequiredMarker: true,
-          onSearch: async (query) => {
-            // Simulate an API call
-            return new Promise((resolve) =>
-              setTimeout(() => {
-                const results = Object.entries(PACKAGE_PROVIDER)
-                  .map(([key, value]) => {
-                    return {
-                      value: value.name,
-                      key: key,
-                      label: value.name,
-                    };
-                  })
-                  .filter((item) =>
-                    item.label.toLowerCase().includes(query.toLowerCase())
-                  );
-                resolve(results);
-              }, 500)
-            );
+          onSearch: async (query: string) => {
+            setSearchProvider(query);
+            // todo: recheck implementation - for enhancements
+            return new Promise((resolve) => {
+              const results = (filteredFirstProviders || [])
+                .map((item) => {
+                  return {
+                    value: item.provider_code,
+                    key: item.provider_code,
+                    label: item.provider_name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            });
           },
         };
+
+        const watchDependentFirstPackage = watch(
+          `dependents.${index}.firstPackage`
+        );
+
+        const filteredSecondProviders = watchDependentFirstPackage
+          ? filter(
+              hospitalProviders,
+              (item: Provider) =>
+                item.provider_code !== watchDependentFirstPackage.value
+            )
+          : hospitalProviders;
 
         const secondPackageField: MNFormSearchAutoCompleteProps = {
           label: "2nd Choice of Konsulta Package Provider (KPP)",
           name: `dependents.${index}.secondPackage`,
-          placeholder: "Provider Name",
-          selectOptions: Object.entries(PACKAGE_PROVIDER).map(
-            ([key, value]) => {
-              return {
-                value: value.name,
-                key: key,
-                label: value.name,
-              };
-            }
-          ),
-          onSearch: async (query) => {
-            // Simulate an API call
-            return new Promise((resolve) =>
-              setTimeout(() => {
-                const results = Object.entries(PACKAGE_PROVIDER)
-                  .map(([key, value]) => {
-                    return {
-                      value: value.name,
-                      key: key,
-                      label: value.name,
-                    };
-                  })
-                  .filter((item) =>
-                    item.label.toLowerCase().includes(query.toLowerCase())
-                  );
-                resolve(results);
-              }, 500)
-            );
+          placeholder: "Search Provider Name or Location",
+          hideArrows: true,
+          selectOptions: (filteredSecondProviders || []).map((item) => {
+            return {
+              value: item.provider_code,
+              key: item.provider_code,
+              label: item.provider_name,
+            };
+          }),
+          onSearch: async (query: string) => {
+            setSearchProvider(query);
+            // todo: recheck implementation - for enhancements
+            return new Promise((resolve) => {
+              const results = (filteredSecondProviders || [])
+                .map((item) => {
+                  return {
+                    value: item.provider_code,
+                    key: item.provider_code,
+                    label: item.provider_name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            });
           },
         };
 
         return (
-          <div className="fields-container" key={index}>
+          <div className="fields-container" key={field.id}>
             <div className="field-header">
               <IonLabel className="field-title">Dependent {index + 1}</IonLabel>
               <div>

@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import "./Footer.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -27,7 +27,6 @@ interface iNewsletterForm {
 }
 
 const Footer = () => {
-  const navigate = useNavigate();
   const breakpoint = useBreakpoint();
   const location = useLocation();
   const [successMsg, setSuccessMsg] = useState("");
@@ -61,16 +60,14 @@ const Footer = () => {
 
   const onSubmit: SubmitHandler<iNewsletterForm> = async (data) => {
     const unsubscribeToken = generateRandomToken() + generateRandomToken();
-    console.log("data -- ", data, unsubscribeToken);
 
     setFormLoading(true);
 
     try {
-      const response = await subscribe({
+      await subscribe({
         emailAddress: data.emailAddress,
         unsubscribeToken,
       });
-      console.log("Email sent successfully:", response.data);
       setFormLoading(false);
       setSuccessMsg("Successfully subscribed");
       setTimeout(() => {
@@ -107,7 +104,7 @@ const Footer = () => {
         </div>
         <div className="social-links">
           <a
-            href="https://www.facebook.com/profile.php?id=61561869016744&mibextid=LQQJ4d"
+            href="https://www.facebook.com/mediflexphilippines/"
             className="social-btn"
             title="Facebook"
             target="_blank"
@@ -157,19 +154,25 @@ const Footer = () => {
         <div className="links-container">
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.index)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.index;
+            }}
           >
             Home
           </span>
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.ourStory)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.ourStory;
+            }}
           >
             Our Story
           </span>
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.contactUs)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.contactUs;
+            }}
           >
             Contact Us
           </span>
@@ -180,23 +183,27 @@ const Footer = () => {
         <div className="links-container">
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.healthContent)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.healthContent;
+            }}
           >
             Health Content
           </span>
           <span
-            className="footer-link"
-            onClick={() => {
-              navigate(ROUTES_URL.landing.termsAndConditions);
-            }}
+            className="footer-link disabled"
+            // todo: enable once content ready
+            // onClick={() => {
+            //   window.location.href = ROUTES_URL.landing.termsAndConditions;
+            // }}
           >
             Terms and Conditions
           </span>
           <span
-            className="footer-link"
-            onClick={() => {
-              navigate(ROUTES_URL.landing.privacyPolicy);
-            }}
+            className="footer-link disabled"
+            // todo: enable once content ready
+            // onClick={() => {
+            //   window.location.href = ROUTES_URL.landing.privacyPolicy;
+            // }}
           >
             Privacy Policy
           </span>
@@ -207,19 +214,25 @@ const Footer = () => {
         <div className="links-container">
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.merchant)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.merchant;
+            }}
           >
             Be a Merchant
           </span>
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.customer)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.customer;
+            }}
           >
             Be a Customer
           </span>
           <span
             className="footer-link"
-            onClick={() => navigate(ROUTES_URL.landing.beneficiaries)}
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.beneficiaries;
+            }}
           >
             Beneficiaries
           </span>

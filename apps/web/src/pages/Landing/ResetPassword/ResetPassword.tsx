@@ -14,6 +14,8 @@ import ConfirmDialog from "./ConfirmDialog/ConfirmDialog";
 import MNResetPasswordForm, {
   ResetPasswordFormTypes,
 } from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
+import { shallow } from "zustand/shallow";
+import { SiteLogo } from "../../../assets";
 
 interface iResetPassword {
   type: ResetPasswordFormTypes;
@@ -22,17 +24,22 @@ interface iResetPassword {
 const ResetPassword: FC<iResetPassword> = ({ type }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { renderPage, emailAddress, setEmailAddress } = useResetPwdStore();
+  const [renderPage, emailAddress, changeToken, isValidRequest] =
+    useResetPwdStore(
+      (store) => [
+        store.renderPage,
+        store.emailAddress,
+        store.changeToken,
+        store.isValidRequest,
+      ],
+      shallow
+    );
   const swiper = useRef<SwiperRef>(null);
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
       swiper.current.swiper.slideTo(renderPage);
     }
   }, [renderPage, swiper]);
-
-  useEffect(() => {
-    setEmailAddress("gastrojointcustomer@gmail.com");
-  }, []);
 
   return (
     <MNPageNavAnimation>
@@ -53,14 +60,21 @@ const ResetPassword: FC<iResetPassword> = ({ type }) => {
               <VerifyCode />
             </SwiperSlide>
 
-            <SwiperSlide>
-              <div className="reset-card-container">
-                <MNResetPasswordForm type={type} />
-              </div>
-            </SwiperSlide>
+            <SwiperSlide>{!isValidRequest && <VerifyFailed />}</SwiperSlide>
 
             <SwiperSlide>
-              <VerifyFailed />
+              {isValidRequest && (
+                <div className="reset-card-container">
+                  {type === "reset" && (
+                    <SiteLogo className={`mn-public-form-logo ${breakpoint}`} />
+                  )}
+                  <MNResetPasswordForm
+                    type={type}
+                    changeToken={changeToken ?? ""}
+                    emailAddress={emailAddress}
+                  />
+                </div>
+              )}
             </SwiperSlide>
 
             <SwiperSlide>

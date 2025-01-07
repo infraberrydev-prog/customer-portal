@@ -10,10 +10,10 @@ import {
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNButton } from "components/MNButton/MNButton";
-import { emailValidation } from "utils/lib/common";
+import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { useLoginStore } from "../useLoginStore";
 import { RENDER_PAGE } from "../config";
-import { includes, isEmpty } from "lodash";
+import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { loginUser } from "../../../../services/auth";
@@ -21,19 +21,32 @@ import { getApiErrorMsg } from "../../../../utils/global";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
+import { useRememberMeStore } from "../useRememberMeStore";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "../../../../utils/lib/validations";
+import { alertCircleOutline } from "ionicons/icons";
 
 interface iLogInForm {
   emailAddress: string;
   password: string;
+  rememberMe: boolean;
 }
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
   const { setRenderPage, setEmailAddress, setPassword } = useLoginStore();
+  const { rememberMe, setRememberMe, cleanUpRememberMe } = useRememberMeStore();
 
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
     reValidateMode: "onChange",
+    defaultValues: {
+      rememberMe: !isEmpty(rememberMe),
+      emailAddress: !isEmpty(rememberMe) ? rememberMe.email : "",
+      password: !isEmpty(rememberMe) ? rememberMe.password : "",
+    },
   });
   const { handleSubmit, watch } = useFormMethods;
 
@@ -44,9 +57,28 @@ const LoginForm = () => {
     name: "emailAddress",
     type: "email",
     placeholder: "email@domain.com",
+    maxlength: DEFAULT_MAX,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      const charCode = event.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+    },
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
+      validate: emailValidateChars,
     },
   };
 
@@ -54,9 +86,10 @@ const LoginForm = () => {
     label: "Password",
     name: "password",
     type: "password",
-    placeholder: "********",
+    placeholder: "Enter Password",
+    showPasswordHelper: true,
     rules: {
-      required: "This is required.",
+      required: "This field is required.",
     },
   };
   const rememberMeField: MNFormCheckboxProps = {
@@ -75,36 +108,37 @@ const LoginForm = () => {
   }, [emailWatch, passwordWatch]);
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
-    console.log("login -- ", data);
+    // set remember me
+    if (data.rememberMe) {
+      setRememberMe({
+        email: data.emailAddress,
+        password: data.password,
+      });
+    } else {
+      cleanUpRememberMe();
+    }
+
     setEmailAddress(data.emailAddress);
     setPassword(data.password);
     setFormLoading(true);
     // TODO: API integration - hardcoded to simulate member non member
-    const isMember = includes(data.emailAddress, "member");
-    const memberType = includes(data.emailAddress, "dependent"); // hardcore to set member type
-
-    if (isMember || memberType) {
-      setRenderPage(RENDER_PAGE.otp);
-      setFormLoading(false);
-    } else {
-      try {
-        const response = await loginUser({
-          email: data.emailAddress,
-          password: data.password,
-        });
-        console.log("response ---- ", response);
-        if (response && response.success) {
-          setRenderPage(RENDER_PAGE.otp);
-        }
-        setFormLoading(false);
-      } catch (error) {
-        console.log("error -- ", error);
-        const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-        showToast("error", {
-          message: errorResp,
-        });
-        setFormLoading(false);
+    try {
+      const response = await loginUser({
+        email: data.emailAddress,
+        password: data.password,
+      });
+      if (response && response.success) {
+        setRenderPage(RENDER_PAGE.otp);
       }
+      setFormLoading(false);
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        icon: alertCircleOutline,
+        message: errorResp,
+      });
+      setFormLoading(false);
     }
   };
 
@@ -137,7 +171,7 @@ const LoginForm = () => {
               onClick={handleSubmit(onSubmit)}
               isFormComponent
             >
-              Log In as Customer
+              Log in as Customer
             </MNButton>
             <div className="mn-policies-container text-center dark">
               Don't have an account?{" "}
@@ -147,7 +181,7 @@ const LoginForm = () => {
                   goTo(ROUTES_URL.signUp);
                 }}
               >
-                Sign up
+                Sign Up
               </span>
             </div>
           </FormProvider>
