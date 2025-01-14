@@ -21,6 +21,7 @@ import {
 } from "../../forms/MNFormInput/MNFormInput";
 import { subscribe } from "../../../services/newsletter";
 import ROUTES_URL from "../../../routes/constants/routes";
+import dayjs from "dayjs";
 
 interface iNewsletterForm {
   emailAddress: string;
@@ -100,7 +101,7 @@ const Footer = () => {
           <FooterLogo />
         </div>
         <div className="copy-right-text">
-          MediFlex @ 2024. All rights reserved.
+          {` MediFlex © ${dayjs(new Date()).year()}. All rights reserved.`}
         </div>
         <div className="social-links">
           <a

@@ -1,15 +1,18 @@
 import {
-  AccountsIcon,
-  HealthConfigIcon,
-  HeartIcon,
-  HomeIcon,
-  ProductsIcon,
-  WalletIcon,
+  // AccountsIcon,
+  // HealthConfigIcon,
+  // HeartIcon,
+  // HomeIcon,
+  // ProductsIcon,
+  // WalletIcon,
   TablerStethoscope,
 } from "../../assets";
 import ROUTES_URL from "../../routes/constants/routes";
 
+// !NOTE: all commented items are ask to remove due to no Business application yet
+// https://medilinknetwork.atlassian.net/browse/PHILG-1347
 // TODO: change or transfer this in permission config
+
 export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.home.index,
   ROUTES_URL.konsultaProfile.index,
@@ -33,57 +36,57 @@ export const HR_ALLOWED_URLS = [
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
-  {
-    url: ROUTES_URL.home.index,
-    text: "Home",
-    icon: <HomeIcon />,
-    hidden: true,
-    disabled: true,
-  },
+  // {
+  //   url: ROUTES_URL.home.index,
+  //   text: "Home",
+  //   icon: <HomeIcon />,
+  //   hidden: true,
+  //   disabled: true,
+  // },
   {
     url: ROUTES_URL.konsultaProfile.index,
     text: "Konsulta Profile",
     icon: <TablerStethoscope />,
   },
-  {
-    url: ROUTES_URL.healthCredits.index,
-    text: "Health Credits",
-    icon: <WalletIcon />,
-    disabled: true,
-  },
-  {
-    url: ROUTES_URL.healthGoals.index,
-    text: "Health Goals",
-    icon: <HeartIcon />,
-    disabled: true,
-  },
-  {
-    url: ROUTES_URL.products.index,
-    text: "Products",
-    icon: <ProductsIcon />,
-    disabled: true,
-  },
+  // {
+  //   url: ROUTES_URL.healthCredits.index,
+  //   text: "Health Credits",
+  //   icon: <WalletIcon />,
+  //   disabled: true,
+  // },
+  // {
+  //   url: ROUTES_URL.healthGoals.index,
+  //   text: "Health Goals",
+  //   icon: <HeartIcon />,
+  //   disabled: true,
+  // },
+  // {
+  //   url: ROUTES_URL.products.index,
+  //   text: "Products",
+  //   icon: <ProductsIcon />,
+  //   disabled: true,
+  // },
 ];
 
 export const HR_NAV_ITEMS = [
-  {
-    url: ROUTES_URL.home.index,
-    text: "Home",
-    icon: <HomeIcon />,
-    hidden: true,
-    disabled: true,
-  },
-  { url: ROUTES_URL.accounts.index, text: "Accounts", icon: <AccountsIcon /> },
-  {
-    url: ROUTES_URL.healthCredits.index,
-    text: "Health Credits",
-    icon: <WalletIcon />,
-    disabled: true,
-  },
-  {
-    url: ROUTES_URL.healthConfig.index,
-    text: "Health Configuration",
-    icon: <HealthConfigIcon />,
-    disabled: true,
-  },
+  // {
+  //   url: ROUTES_URL.home.index,
+  //   text: "Home",
+  //   icon: <HomeIcon />,
+  //   hidden: true,
+  //   disabled: true,
+  // },
+  // { url: ROUTES_URL.accounts.index, text: "Accounts", icon: <AccountsIcon /> },
+  // {
+  //   url: ROUTES_URL.healthCredits.index,
+  //   text: "Health Credits",
+  //   icon: <WalletIcon />,
+  //   disabled: true,
+  // },
+  // {
+  //   url: ROUTES_URL.healthConfig.index,
+  //   text: "Health Configuration",
+  //   icon: <HealthConfigIcon />,
+  //   disabled: true,
+  // },
 ];

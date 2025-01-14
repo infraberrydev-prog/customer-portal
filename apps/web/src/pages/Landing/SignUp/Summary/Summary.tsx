@@ -161,7 +161,7 @@ const Summary = () => {
                 Declaration
               </IonLabel>
               <div className="field-desc">
-                By completing and submitting this
+                By completing and submitting this{" "}
                 <strong>PhilHealth Konsulta Registration Form</strong>, I hereby
                 certify that I did not avail of FPE in other KPP. Moreover, I
                 grant my free and voluntary consent to the collection,
