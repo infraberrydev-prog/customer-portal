@@ -1,13 +1,7 @@
-import { FC, useState, useMemo } from "react";
+import { FC, useState } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
-import {
-  IonSelect,
-  IonSelectOption,
-  IonLabel,
-  IonPopover,
-  // IonContent,
-} from "@ionic/react";
+import { IonSelect, IonSelectOption, IonLabel } from "@ionic/react";
 import { SortUpDownArrowIcon, FillterIcon } from "assets/index";
 import "./MNDataTableFilter.scss";
 import {
@@ -19,7 +13,6 @@ import {
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import dayjs from "dayjs";
-import { isEmpty } from "lodash";
 
 export interface iSelectOptionsProps {
   label: string;
@@ -48,30 +41,22 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, watch, resetField } = useFormMethods;
+  const { handleSubmit, resetField } = useFormMethods;
   const [sort, setSort] = useState("");
+  const [openFilter, setOpenFilter] = useState(false);
 
   const dateFromField: MNFormDateInputProps = {
     label: "Date From",
     name: "dateFrom",
     title: "Date From",
     presentation: "date",
-    rules: {
-      required: "This is required.",
-    },
   };
   const dateToField: MNFormDateInputProps = {
     label: "Date To",
     name: "dateTo",
     title: "Date To",
     presentation: "date",
-    rules: {
-      required: "This is required.",
-    },
   };
-
-  const dateTo = watch("dateTo");
-  const dateFrom = watch("dateFrom");
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     console.log("data -- ", data);
@@ -80,6 +65,8 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     if (onFilterSubmitted) {
       onFilterSubmitted(data);
     }
+
+    setOpenFilter(false);
   };
 
   const resetFields = () => {
@@ -91,11 +78,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       defaultValue: "",
     });
   };
-
-  const hasEmptyFields = useMemo(() => {
-    const fieldsEmpty = isEmpty(dateTo) || isEmpty(dateFrom);
-    return fieldsEmpty;
-  }, [dateToField, dateFromField]);
 
   return (
     <div className={`kpp-sort-filter-container ${className}`}>
@@ -130,57 +112,48 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
         </IonSelect>
       </div>
       <div className="kpp-filter-cntr">
-        <div id="filter-trigger">
+        <div
+          onClick={() => setOpenFilter(!openFilter)}
+          className="kpp-filter-cta"
+        >
           <FillterIcon /> Filter
         </div>
-        <IonPopover
-          trigger="filter-trigger"
-          size="auto"
-          showBackdrop={false}
-          className="table-filter-container"
-        >
-          <div className="ion-padding kpp-filter-content-fields">
+      </div>
+      {openFilter && (
+        <div className="ion-padding kpp-filter-content-fields">
+          <FormProvider {...useFormMethods}>
             <div className="filter-content-header">Filter by</div>
-            <FormProvider {...useFormMethods}>
-              <div className="user-form-ctnr">
-                <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-                  <MNFormDateInput
-                    className="user-info-inputs"
-                    {...dateFromField}
-                    isFormComponent
-                  />
-                </div>
-                <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-                  <MNFormDateInput
-                    className="user-info-inputs"
-                    {...dateToField}
-                    isFormComponent
-                  />
-                </div>
-                <div className="mn-flex gap-16 column">
-                  <div className="filter-content-header">Availment Type</div>
-                  <div className="filter-checkbox-list">
-                    {availmentTypes.map((chkbox, i) => (
-                      <MNFormCheckbox key={i} {...chkbox} />
-                    ))}
-                  </div>
+            <div className="kpp-list-ctn">
+              <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+                <MNFormDateInput
+                  className="user-info-inputs"
+                  {...dateFromField}
+                />
+              </div>
+              <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+                <MNFormDateInput
+                  className="user-info-inputs"
+                  {...dateToField}
+                />
+              </div>
+              <div className="mn-flex gap-16 column">
+                <div className="filter-content-header">Availment Type</div>
+                <div className="filter-checkbox-list">
+                  {availmentTypes.map((chkbox, i) => (
+                    <MNFormCheckbox key={i} {...chkbox} />
+                  ))}
                 </div>
               </div>
-            </FormProvider>
-            <div className="consent-action-btns">
-              <MNButton
-                fill="outline"
-                color="primary"
-                disabled={hasEmptyFields}
-                onClick={resetFields}
-              >
-                Reset
-              </MNButton>
-              <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
             </div>
+          </FormProvider>
+          <div className="consent-action-btns">
+            <MNButton fill="outline" color="primary" onClick={resetFields}>
+              Reset
+            </MNButton>
+            <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
           </div>
-        </IonPopover>
-      </div>
+        </div>
+      )}
     </div>
   );
 };

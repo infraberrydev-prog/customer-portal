@@ -19,6 +19,7 @@ import MNDataTableFilter, {
   iSelectOptionsProps,
 } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import { useEncountersStore } from "./store";
 
 const sortOptions = [
   {
@@ -63,6 +64,7 @@ const availmentType = [
 ] as MNFormCheckboxProps[];
 
 const EncountersTable = () => {
+	const { setSelectedFilters, selectedFilters } = useEncountersStore();
   const breakpoint = useBreakpoint();
   const {
     dataTable,
@@ -140,6 +142,10 @@ const EncountersTable = () => {
       />
     );
   };
+
+  useEffect(() => {
+    console.info(selectedFilters)
+  }, [selectedFilters])
   return (
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -172,6 +178,7 @@ const EncountersTable = () => {
               availmentTypes={availmentType}
               onFilterSubmitted={(data) => {
                 console.info(data);
+                setSelectedFilters(data)
               }}
             />
           </div>
