@@ -36,8 +36,9 @@
     cursor: pointer;
   }
 }
-
-
+.sort-select-popover {
+  --width: 350px !important;
+}
 .kpp-sort-select-option {
   ion-radio {
     display: flex;
@@ -72,18 +73,18 @@
 
   .filter-content-header {
     width: 100%;
-    border-bottom: 1px solid #E3E4E5;
+    border-bottom: 1px solid #e3e4e5;
     padding-bottom: 15px;
-    color: #60656D;
+    color: #60656d;
     font-weight: 700;
     font-size: 16px;
   }
 }
 
 ion-popover.table-filter-container {
-
-    &::part(content) {
-      min-width: 382px;
-    }
-  
+  --heigth: 576px !important;
+  overflow-x: auto;
+  &::part(content) {
+    min-width: 382px;
+  }
 }

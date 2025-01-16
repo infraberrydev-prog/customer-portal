@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC, useState, useMemo } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import {
@@ -6,7 +6,7 @@ import {
   IonSelectOption,
   IonLabel,
   IonPopover,
-  IonContent,
+  // IonContent,
 } from "@ionic/react";
 import { SortUpDownArrowIcon, FillterIcon } from "assets/index";
 import "./MNDataTableFilter.scss";
@@ -19,6 +19,7 @@ import {
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import dayjs from "dayjs";
+import { isEmpty } from "lodash";
 
 export interface iSelectOptionsProps {
   label: string;
@@ -47,7 +48,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit } = useFormMethods;
+  const { handleSubmit, watch, resetField } = useFormMethods;
   const [sort, setSort] = useState("");
 
   const dateFromField: MNFormDateInputProps = {
@@ -69,6 +70,9 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     },
   };
 
+  const dateTo = watch("dateTo");
+  const dateFrom = watch("dateFrom");
+
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     console.log("data -- ", data);
     const dateFrom = dayjs(data.dateFrom).toString();
@@ -77,6 +81,21 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       onFilterSubmitted(data);
     }
   };
+
+  const resetFields = () => {
+    console.info("reset");
+    resetField("dateTo", {
+      defaultValue: "",
+    });
+    resetField("dateFrom", {
+      defaultValue: "",
+    });
+  };
+
+  const hasEmptyFields = useMemo(() => {
+    const fieldsEmpty = isEmpty(dateTo) || isEmpty(dateFrom);
+    return fieldsEmpty;
+  }, [dateToField, dateFromField]);
 
   return (
     <div className={`kpp-sort-filter-container ${className}`}>
@@ -110,8 +129,8 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           ))}
         </IonSelect>
       </div>
-      <div className="kpp-filter-cntr" id="filter-trigger">
-        <div>
+      <div className="kpp-filter-cntr">
+        <div id="filter-trigger">
           <FillterIcon /> Filter
         </div>
         <IonPopover
@@ -120,7 +139,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           showBackdrop={false}
           className="table-filter-container"
         >
-          <IonContent class="ion-padding kpp-filter-content-fields">
+          <div className="ion-padding kpp-filter-content-fields">
             <div className="filter-content-header">Filter by</div>
             <FormProvider {...useFormMethods}>
               <div className="user-form-ctnr">
@@ -152,14 +171,14 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
               <MNButton
                 fill="outline"
                 color="primary"
-                disabled
-                onClick={handleSubmit(onSubmit)}
+                disabled={hasEmptyFields}
+                onClick={resetFields}
               >
                 Reset
               </MNButton>
               <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
             </div>
-          </IonContent>
+          </div>
         </IonPopover>
       </div>
     </div>
