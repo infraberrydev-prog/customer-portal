@@ -64,7 +64,8 @@ const availmentType = [
 ] as MNFormCheckboxProps[];
 
 const EncountersTable = () => {
-	const { setSelectedFilters, selectedFilters } = useEncountersStore();
+  const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
+    useEncountersStore();
   const breakpoint = useBreakpoint();
   const {
     dataTable,
@@ -144,8 +145,8 @@ const EncountersTable = () => {
   };
 
   useEffect(() => {
-    console.info(selectedFilters)
-  }, [selectedFilters])
+    console.info(selectedFilters, selectedSort);
+  }, [selectedFilters, selectedSort]);
   return (
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -175,10 +176,12 @@ const EncountersTable = () => {
             </div>
             <MNDataTableFilter
               sortOptions={sortOptions}
-              availmentTypes={availmentType}
+              chkBoxList={availmentType}
               onFilterSubmitted={(data) => {
-                console.info(data);
-                setSelectedFilters(data)
+                setSelectedFilters(data);
+              }}
+              selectedSort={(data) => {
+                setSelectedSort(data);
               }}
             />
           </div>

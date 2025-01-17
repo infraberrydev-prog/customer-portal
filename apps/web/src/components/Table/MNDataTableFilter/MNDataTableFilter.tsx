@@ -1,4 +1,4 @@
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { IonSelect, IonSelectOption, IonLabel } from "@ionic/react";
@@ -22,19 +22,22 @@ export interface iSelectOptionsProps {
 export interface iFilterForm {
   dateFrom: string;
   dateTo: string;
+  [key: string]: string;
 }
 
 interface iMNDataTableFilter {
   onFilterSubmitted: (data: iFilterForm) => void;
+  selectedSort: (value: string) => void;
   sortOptions: iSelectOptionsProps[];
-  availmentTypes: MNFormCheckboxProps[];
+  chkBoxList: MNFormCheckboxProps[];
   className?: string | "";
 }
 
 const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
+  selectedSort,
   sortOptions,
-  availmentTypes,
+  chkBoxList,
   className,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
@@ -62,8 +65,23 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     console.log("data -- ", data);
     const dateFrom = dayjs(data.dateFrom).toString();
     console.log("dateFrom ---- ", dateFrom);
-    if (onFilterSubmitted) {
-      onFilterSubmitted(data);
+
+    if (data && onFilterSubmitted) {
+      const checkboxList: string[] = [];
+      Object.entries(data).forEach(([key, value]) => {
+        if (key !== "dateFrom" && key !== "dateTo" && value) {
+          checkboxList.push(key);
+        }
+      });
+      const payload = {
+        dateFrom: data.dateFrom || "",
+        dateTo: data.dataTo || "",
+        list: checkboxList.join(","),
+      };
+
+      if (onFilterSubmitted) {
+        onFilterSubmitted(payload);
+      }
     }
 
     setOpenFilter(false);
@@ -77,7 +95,18 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     resetField("dateFrom", {
       defaultValue: "",
     });
+    chkBoxList.map((item) => {
+      resetField(item.name, {
+        defaultValue: undefined,
+      });
+    });
   };
+
+  useEffect(() => {
+    if (sort) {
+      selectedSort(sort);
+    }
+  }, [sort]);
 
   return (
     <div className={`kpp-sort-filter-container ${className}`}>
@@ -139,7 +168,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
               <div className="mn-flex gap-16 column">
                 <div className="filter-content-header">Availment Type</div>
                 <div className="filter-checkbox-list">
-                  {availmentTypes.map((chkbox, i) => (
+                  {chkBoxList.map((chkbox, i) => (
                     <MNFormCheckbox key={i} {...chkbox} />
                   ))}
                 </div>
