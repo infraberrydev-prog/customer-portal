@@ -76,7 +76,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       });
       const payload = {
         dateFrom: data.dateFrom || "",
-        dateTo: data.dataTo || "",
+        dateTo: data.dateTo || "",
         list: checkboxList.join(","),
       };
 
