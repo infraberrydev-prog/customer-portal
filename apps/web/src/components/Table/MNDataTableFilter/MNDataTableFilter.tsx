@@ -1,4 +1,4 @@
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useState, useRef } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { IonSelect, IonSelectOption, IonLabel } from "@ionic/react";
@@ -47,6 +47,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   const { handleSubmit, resetField } = useFormMethods;
   const [sort, setSort] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
+  const filterRef = useRef<HTMLDivElement>(null);
 
   const dateFromField: MNFormDateInputProps = {
     label: "Date From",
@@ -108,6 +109,23 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     }
   }, [sort]);
 
+  // Handle clicks outside of the filter dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        filterRef.current &&
+        !filterRef.current.contains(event.target as Node)
+      ) {
+        setOpenFilter(false); // Close the filter dropdown
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   return (
     <div className={`kpp-sort-filter-container ${className}`}>
       <div className="kpp-sort-cntr">
@@ -149,7 +167,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
         </div>
       </div>
       {openFilter && (
-        <div className="ion-padding kpp-filter-content-fields">
+        <div className="ion-padding kpp-filter-content-fields" ref={filterRef}>
           <FormProvider {...useFormMethods}>
             <div className="filter-content-header">Filter by</div>
             <div className="kpp-list-ctn">
