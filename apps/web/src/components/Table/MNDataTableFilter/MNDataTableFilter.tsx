@@ -125,12 +125,13 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-
+  console.log(openFilter);
   return (
-    <div className={`kpp-sort-filter-container ${className}`}>
-      <div className="kpp-sort-cntr">
+    <div className={`mn-dt-sort-filter-container ${className}`}>
+      <div className="mn-dt-sort-cntr">
         <IonSelect
-          className="kpp-sort-selection"
+          mode="md"
+          className="mn-dt-sort-selection"
           fill="outline"
           interface="popover"
           interfaceOptions={{
@@ -143,14 +144,14 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
             setSort(value);
           }}
         >
-          <IonLabel className="kpp-sort-selection-label" slot="start">
-            <SortUpDownArrowIcon className="kpp-sort-arrow" />
+          <IonLabel className="mn-dt-sort-selection-label" slot="start">
+            <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
             Sort
           </IonLabel>
           {sortOptions.map((option) => (
             <IonSelectOption
               key={option.label}
-              className="kpp-sort-select-option"
+              className="mn-dt-sort-select-option"
               value={option.value}
             >
               {option.label}
@@ -158,49 +159,51 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           ))}
         </IonSelect>
       </div>
-      <div className="kpp-filter-cntr">
+      <div className="mn-dt-filter-cntr">
         <div
           onClick={() => setOpenFilter(!openFilter)}
-          className="kpp-filter-cta"
+          className="mn-dt-filter-cta"
         >
           <FillterIcon /> Filter
         </div>
-      </div>
-      {openFilter && (
-        <div className="ion-padding kpp-filter-content-fields" ref={filterRef}>
-          <FormProvider {...useFormMethods}>
-            <div className="filter-content-header">Filter by</div>
-            <div className="kpp-list-ctn">
-              <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-                <MNFormDateInput
-                  className="user-info-inputs"
-                  {...dateFromField}
-                />
-              </div>
-              <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-                <MNFormDateInput
-                  className="user-info-inputs"
-                  {...dateToField}
-                />
-              </div>
-              <div className="mn-flex gap-16 column">
-                <div className="filter-content-header">Availment Type</div>
-                <div className="filter-checkbox-list">
-                  {chkBoxList.map((chkbox, i) => (
-                    <MNFormCheckbox key={i} {...chkbox} />
-                  ))}
+        {openFilter && (
+          <div className="ion-padding mn-dt-filter-content-fields">
+            <div className="mn-filter-contents" ref={filterRef}>
+              <FormProvider {...useFormMethods}>
+                <div className="filter-content-header">Filter by</div>
+                <div className="mn-dt-list-ctn">
+                  <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+                    <MNFormDateInput
+                      className="user-info-inputs"
+                      {...dateFromField}
+                    />
+                  </div>
+                  <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+                    <MNFormDateInput
+                      className="user-info-inputs"
+                      {...dateToField}
+                    />
+                  </div>
+                  <div className="mn-flex gap-16 column">
+                    <div className="filter-content-header">Availment Type</div>
+                    <div className="filter-checkbox-list">
+                      {chkBoxList.map((chkbox, i) => (
+                        <MNFormCheckbox key={i} {...chkbox} />
+                      ))}
+                    </div>
+                  </div>
                 </div>
+              </FormProvider>
+              <div className="consent-action-btns">
+                <MNButton fill="outline" color="primary" onClick={resetFields}>
+                  Reset
+                </MNButton>
+                <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
               </div>
             </div>
-          </FormProvider>
-          <div className="consent-action-btns">
-            <MNButton fill="outline" color="primary" onClick={resetFields}>
-              Reset
-            </MNButton>
-            <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 };
