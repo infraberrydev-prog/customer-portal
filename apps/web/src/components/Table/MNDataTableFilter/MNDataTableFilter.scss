@@ -1,0 +1,118 @@
+.mn-dt-sort-filter-container {
+  border-radius: 10px;
+  border: 1px solid #c3c5c7;
+  display: flex;
+  color: #60656d;
+  width: 200px;
+  .mn-dt-sort-cntr {
+    width: 100px;
+    border-right: 1px solid #c3c5c7;
+    .mn-dt-sort-selection {
+      --border-width: 0;
+      min-height: 46px;
+      .mn-dt-sort-selection-label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin: 0;
+
+        .mn-dt-sort-arrow {
+          path {
+            fill: #60656d;
+          }
+        }
+      }
+      &::part(icon),
+      &::part(container) {
+        display: none !important;
+      }
+    }
+  }
+  .mn-dt-filter-cntr {
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+    .mn-dt-filter-cta {
+      cursor: pointer;
+    }
+  }
+}
+.sort-select-popover {
+  --width: 350px !important;
+}
+.mn-dt-sort-select-option {
+  ion-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #60656d;
+    font-weight: 700;
+    font-size: 16px;
+
+    &::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      padding: 1px;
+      border-radius: 10px;
+      border-color: #d6d7d8;
+      border-style: solid;
+      border-width: 1px;
+    }
+
+    &.radio-checked {
+      &::before {
+        background-color: var(--ion-color-primary);
+      }
+    }
+  }
+}
+
+.mn-dt-filter-content-fields {
+  z-index: 999;
+  top: 0px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 620px;
+  .mn-filter-contents {
+    width: 350px;
+    padding: 16px;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0px 0px 8px 0px #00000029;
+  }
+  .mn-dt-list-ctn {
+    margin-top: 10px;
+    overflow-y: scroll;
+  }
+
+  .item-native {
+    &::part(native) {
+      padding-left: 0;
+      margin-bottom: 10px;
+    }
+  }
+
+  .filter-content-header {
+    width: 100%;
+    border-bottom: 1px solid #e3e4e5;
+    padding-bottom: 15px;
+    color: #60656d;
+    font-weight: 700;
+    font-size: 16px;
+  }
+}
+
+ion-popover.table-filter-container {
+  --heigth: 576px !important;
+  overflow-x: auto;
+  &::part(content) {
+    min-width: 382px;
+  }
+}

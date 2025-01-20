@@ -39,5 +39,24 @@
     .mn-search-table-container {
       padding: 0 15px;
     }
+
+    .konsulta-encounter-table {
+      flex-direction: column;
+      .kpp-sort-filter-container {
+        margin-left: 15px;
+        margin-right: 15px;
+        max-width: 202px;
+      }
+    }
+    .kpp-filter-content-fields {
+      margin-left: auto;
+    }
   }
+}
+
+.konsulta-encounter-table {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 10px;
 }
