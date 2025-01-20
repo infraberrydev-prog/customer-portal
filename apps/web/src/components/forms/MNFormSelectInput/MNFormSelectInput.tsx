@@ -117,7 +117,9 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               } ${className !== undefined ? className : ""}`}
               placeholder={placeholder}
               interface="popover"
-              interfaceOptions={{}}
+              interfaceOptions={{
+                cssClass: "mn-select-popover",
+              }}
               value={inputVal}
               onIonChange={({ detail: { value } }) => {
                 const selectedOption = find(

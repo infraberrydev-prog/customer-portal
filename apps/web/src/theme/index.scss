@@ -281,6 +281,9 @@ ion-content::part(scroll) {
   .mn-content-title {
     font-size: 32px;
   }
+  .mn-dt-sort-filter-container {
+    margin: 0px 16px;
+  }
 }
 @media (min-width: $laptop) {
   .mn-content-title {

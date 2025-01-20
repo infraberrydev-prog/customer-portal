@@ -15,8 +15,57 @@ import {
   MemberEncountersMobileColumns,
   MemberEncountersColumns,
 } from "./Columns";
+import MNDataTableFilter, {
+  iSelectOptionsProps,
+} from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import { useEncountersStore } from "./store";
+
+const sortOptions = [
+  {
+    label: "Newest to oldest",
+    value: "Newest to oldest",
+  },
+  {
+    label: "Oldest to newest",
+    value: "Oldest to newest",
+  },
+  {
+    label: "Highest amount to lowest amount",
+    value: "Highest amount to lowest amount",
+  },
+  {
+    label: "Lowest amount to highest amount",
+    value: "Lowest amount to highest amount",
+  },
+] as iSelectOptionsProps[];
+
+const availmentType = [
+  {
+    label: `All`,
+    name: "all",
+    className: "ion-no-padding ion-no-margin",
+  },
+  {
+    label: `Health Screening`,
+    name: "healthScreening",
+    className: "ion-no-padding ion-no-margin",
+  },
+  {
+    label: `Prescription`,
+    name: "prescription",
+    className: "ion-no-padding ion-no-margin",
+  },
+  {
+    label: `Consultation`,
+    name: "consultation",
+    className: "ion-no-padding ion-no-margin",
+  },
+] as MNFormCheckboxProps[];
 
 const EncountersTable = () => {
+  const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
+    useEncountersStore();
   const breakpoint = useBreakpoint();
   const {
     dataTable,
@@ -94,6 +143,10 @@ const EncountersTable = () => {
       />
     );
   };
+
+  useEffect(() => {
+    console.info(selectedFilters, selectedSort);
+  }, [selectedFilters, selectedSort]);
   return (
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -110,14 +163,28 @@ const EncountersTable = () => {
           </div>
 
           {/* SHOW MORE */}
-          <IonSearchbar
-            placeholder="Search Encounter ID"
-            className="mn-search-input"
-            onIonChange={({ detail: { value } }) =>
-              handleSetSearchValue(value ?? "")
-            }
-            value={searchValue}
-          />
+          <div className="konsulta-encounter-table">
+            <div className="search-encounter-cntr">
+              <IonSearchbar
+                placeholder="Search Encounter ID"
+                className="mn-search-input"
+                onIonChange={({ detail: { value } }) =>
+                  handleSetSearchValue(value ?? "")
+                }
+                value={searchValue}
+              />
+            </div>
+            <MNDataTableFilter
+              sortOptions={sortOptions}
+              chkBoxList={availmentType}
+              onFilterSubmitted={(data) => {
+                setSelectedFilters(data);
+              }}
+              selectedSort={(data) => {
+                setSelectedSort(data);
+              }}
+            />
+          </div>
 
           <RenderTableView />
 
