@@ -3,13 +3,17 @@
   display: inline-block;
   z-index: 9999;
   &.hr {
+    background-color: #F6F7F7;
+    border-radius: 8px;
+    border: 1px solid #D6D7D8;
+
     .mn-header-name {
-      color: white;
+      color: #383F49;
     }
     .mn-header-avatar {
-      background-color: #e6efea;
+      background-color: #fff;
       .mn-avatar-name {
-        color: var(--ion-color-hr);
+        color: #13ADEA;
       }
     }
     .mn-header-user-role {
