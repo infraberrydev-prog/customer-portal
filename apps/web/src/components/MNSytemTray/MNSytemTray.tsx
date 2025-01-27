@@ -11,7 +11,7 @@ import React, {
   useState,
 } from "react";
 import { chevronDown } from "ionicons/icons";
-import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
+// import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
 import { useAuthStore } from "../../stores/global/auth";
 import { useBreakpoint } from "../../utils/global";
 import { shallow } from "zustand/shallow";
@@ -132,7 +132,8 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
           )}
           <IonIcon
             src={chevronDown}
-            color={pageView === PAGE_VIEW_CONFIG.employee ? "medium" : "light"}
+            // color={pageView === PAGE_VIEW_CONFIG.employee ? "medium" : "light"}
+            color="medium"
           />
         </div>
       </IonButton>

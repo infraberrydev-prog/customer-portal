@@ -6,6 +6,8 @@ import {
   // ProductsIcon,
   // WalletIcon,
   TablerStethoscope,
+  AccountsIcon,
+  FileCodeIcon,
 } from "../../assets";
 import ROUTES_URL from "../../routes/constants/routes";
 
@@ -27,6 +29,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
 export const HR_ALLOWED_URLS = [
   ROUTES_URL.home.index,
   ROUTES_URL.accounts.index,
+  ROUTES_URL.memberManagement.index,
   ROUTES_URL.accounts.accountDetails, // static for now
   ROUTES_URL.healthCredits.index,
   ROUTES_URL.healthCredits.disburse,
@@ -69,6 +72,16 @@ export const EMPLOYEE_NAV_ITEMS = [
 ];
 
 export const HR_NAV_ITEMS = [
+  {
+    url: ROUTES_URL.memberManagement.index,
+    text: "Member Management",
+    icon: <AccountsIcon />,
+  },
+  {
+    url: ROUTES_URL.auditTrail.index,
+    text: "Audit Trail",
+    icon: <FileCodeIcon />,
+  },
   // {
   //   url: ROUTES_URL.home.index,
   //   text: "Home",

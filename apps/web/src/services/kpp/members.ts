@@ -12,6 +12,44 @@ interface iMemberDependentProps {
   params: iParams;
 }
 
+// static data for HR
+const konsulta = {
+  "beneficiary_id": 57,
+  "philhealth_id": "09-191919191-9",
+  "membership_type": "MEMBER",
+  "registration_type": "NEW",
+  "member_previous_provider": "",
+  "member_previous_provider_name": "",
+  "member_previous_provider_location_name": "",
+  "member_first_choice_provider": "311636",
+  "member_first_choice_provider_name": "FORTMED MEDICAL CLINICS - MAKATI, INC.",
+  "member_first_choice_provider_location_name": "Marikina City",
+  "member_second_choice_provider": "",
+  "member_second_choice_provider_name": "",
+  "member_second_choice_provider_location_name": "",
+  "dependent": [
+      {
+          "dependent_id": 33,
+          "first_name": "tutoy",
+          "middle_name": "",
+          "lastname": "lue",
+          "suffix": "",
+          "dependent_type": "MINOR",
+          "status": "PENDING",
+          "dateRegistered": "2025-01-15T06:28:46.708Z",
+          "dependent_previous_provider": "",
+          "dependent_previous_provider_name": "",
+          "dependent_previous_provider_location_name": "",
+          "dependent_first_choice_provider": "311636",
+          "dependent_first_choice_provider_name": "FORTMED MEDICAL CLINICS - MAKATI, INC.",
+          "dependent_first_choice_provider_location_name": "Marikina City",
+          "dependent_second_choice_provider": "",
+          "dependent_second_choice_provider_name": "",
+          "dependent_second_choice_provider_location_name": ""
+      }
+  ],
+  "lastDateUpdated": "2025-01-15T06:28:46.702Z"
+}
 export const getMemberDependents = async ({
   params,
 }: iMemberDependentProps) => {
@@ -32,6 +70,16 @@ export const getMemberKppProfile = async ({ email }: { email: string }) => {
   const data = {
     email,
   };
+    // simulate hr account
+    if (email.toLowerCase().includes("hr")) {
+      const response = {
+        "konsulta": {...konsulta, email: email}
+      }
+  
+      return {
+        konsulta: response.konsulta as ViewKppInformation,
+      };
+    }
   const url = `${USER_API_URL}/users/get-konsulta-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
