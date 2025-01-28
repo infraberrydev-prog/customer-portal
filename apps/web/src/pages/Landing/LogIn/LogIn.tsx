@@ -54,6 +54,7 @@ const LogIn = () => {
   }, [authUser]);
 
   const handleSubmit = async (otpCode: string) => {
+    setIsVerifyError(false);
     try {
       const response = await validateOTPLogin({
         email: emailAddress,
