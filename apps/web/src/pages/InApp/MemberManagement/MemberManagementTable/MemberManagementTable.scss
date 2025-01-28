@@ -1,0 +1,96 @@
+.hr-member-management-table {
+  width: 100%;
+  // height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  row-gap: 24px;
+  padding: 24px;
+  min-height: 620px;
+  align-items: center;
+
+  .mm-title-desc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-self: flex-start;
+    .mm-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 40px;
+      color: #21272a;
+    }
+  }
+
+  .mm-no-data {
+    height: auto;
+
+    .mn-no-data-available-content {
+      padding-bottom: 0;
+    }
+  }
+
+  &.mobile,
+  &.tablet {
+    padding: 0px 0px 24px;
+    height: auto;
+    .mm-title-desc {
+      padding: 15px 15px 0;
+    }
+
+    .mn-search-table-container {
+      padding: 0 15px;
+    }
+
+    .member-management-table {
+      flex-direction: column;
+
+      .search-filter-cntr {
+        flex-direction: column;
+      }
+
+      .add-member-cta {
+        flex-direction: column;
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+    }
+  }
+}
+
+.member-management-table {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+
+  .search-filter-cntr {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+
+  .search-member-management-cntr {
+    .mm-search-input {
+      .searchbar-input-container {
+        min-width: 315px;
+      }
+    }
+  }
+
+  .add-member-cta {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    .mn-button {
+      margin: 0px;
+    }
+    .add-member-icon {
+      margin-right: 5px;
+
+      path {
+        fill: #fff;
+      }
+    }
+  }
+}
