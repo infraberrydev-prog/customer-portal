@@ -66,6 +66,14 @@ export const getMemberEncounters = async ({
   return response.data;
 };
 
+export const getMemberManagement = async ({
+  params,
+}: iMemberDependentProps) => {
+  console.info(params);
+  const response = await axios.get(`${API_URL}dummyMemberEncounters.json`);
+  return response.data;
+};
+
 export const getMemberKppProfile = async ({ email }: { email: string }) => {
   const data = {
     email,

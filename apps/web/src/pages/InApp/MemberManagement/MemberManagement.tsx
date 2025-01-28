@@ -7,6 +7,8 @@ import { useEffect } from "react";
 import ROUTES_URL from "routes/constants/routes";
 import { useHeaderStore } from "stores/global/header";
 
+import MemberManagementTable from "./MemberManagementTable/MemberManagementTable";
+
 
 const BREADCRUMBS_ITEMS = [
   { url: ROUTES_URL.memberManagement.index, text: "Member Management" },
@@ -25,6 +27,7 @@ const MemberManagement = () => {
       <div className={`in-app-main-screen ${breakpoint}`}>
         <div className="member-management-contents">
           <MNBreadcrumbs />
+          <MemberManagementTable />
         </div>
       </div>
     </MNPageNavAnimation>
