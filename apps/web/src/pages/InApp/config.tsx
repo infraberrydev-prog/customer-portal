@@ -30,6 +30,7 @@ export const HR_ALLOWED_URLS = [
   ROUTES_URL.home.index,
   ROUTES_URL.accounts.index,
   ROUTES_URL.memberManagement.index,
+  ROUTES_URL.auditTrail.index,
   ROUTES_URL.accounts.accountDetails, // static for now
   ROUTES_URL.healthCredits.index,
   ROUTES_URL.healthCredits.disburse,
