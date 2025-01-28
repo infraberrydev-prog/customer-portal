@@ -15,6 +15,7 @@ import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
 // import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
 import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
 import MemberManagement from "pages/InApp/MemberManagement/MemberManagement";
+import AuditTrail from "pages/InApp/AuditTrail/AuditTrail";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 
 const PrivateRoutes = () => {
@@ -54,7 +55,7 @@ const PrivateRoutes = () => {
           children: [
             {
               path: ROUTES_URL.auditTrail.index,
-              element: <MemberManagement />,
+              element: <AuditTrail />,
             },
           ],
         },

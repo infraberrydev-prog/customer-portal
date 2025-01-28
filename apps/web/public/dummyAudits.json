@@ -1,0 +1,45 @@
+{
+  "audits": [
+    {
+      "id": 1,
+      "firstname": "Matt",
+      "lastname": "Murillo",
+      "email": "mmurillo@fxmfg.com",
+      "module": "Audit Trail",
+      "action": "View Module",
+      "info": "email: mmurillo@fxmfg.com",
+      "ip": "192.168l.213.212",
+      "date": "18-JAN-2025 18:45:11 UTC"
+    },
+    {
+      "id": 2,
+      "firstname": "Matt",
+      "lastname": "Murillo",
+      "email": "mmurillo@fxmfg.com",
+      "module": "Member Management",
+      "action": "View Module",
+      "info": "email: mmurillo@fxmfg.com",
+      "ip": "192.168l.213.212",
+      "date": "18-JAN-2025 18:45:11 UTC"
+    },
+    {
+      "id": 2,
+      "firstname": "Matt",
+      "lastname": "Murillo",
+      "email": "mmurillo@fxmfg.com",
+      "module": "Company Profile",
+      "action": "View Module",
+      "info": "email: mmurillo@fxmfg.com",
+      "ip": "192.168l.213.212",
+      "date": "18-JAN-2025 18:45:11 UTC"
+    }
+  ],
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "pageSize": 10,
+      "pageCount": 1,
+      "total": 3
+    }
+  }
+}
