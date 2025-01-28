@@ -13,6 +13,36 @@ const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
 
+// static data for HR
+const user = {
+  "userId": 92,
+  "code": "LPkLTjoIsE",
+  "email": "",
+  "firstName": "John",
+  "middleName": "",
+  "lastName": "Doe",
+  "suffix": "",
+  "gender": "M",
+  "phoneNumber": "9171717171",
+  "birthDate": "2007-01-01T00:00:00.000Z",
+  "address": "Makati",
+  "cityMunicipalCode": "CMC32",
+  "cityMunicipalName": "Alfonso",
+  "provinceCode": "PC24",
+  "provinceName": "Cavite",
+  "postalCode": "",
+  "is_kpp_member": true,
+  "dateRegistered": "2025-01-15T06:28:46.651Z",
+  "role": [
+    {
+      "roleId": 2,
+      "roleName": "HR Admin"
+    }
+  ],
+  "lastDateUpdated": "2025-01-15T06:29:37.856Z",
+  "first_time_login": false
+}
+
 export const loginUser = async ({
   email,
   password,
@@ -25,6 +55,10 @@ export const loginUser = async ({
     password,
     productCode: APP_PRODUCT_CODE,
   };
+  // simulate hr account
+  if (email.toLowerCase().includes("hr")) {
+    return { "success": true, "message": "Email sent!" }
+  }
   const url = `${USER_API_URL}/auth/login`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
@@ -83,6 +117,25 @@ export const validateOTPLogin = async ({
     email,
     otp,
   };
+
+  // simulate hr account
+  if (email.toLowerCase().includes("hr")) {
+    const response = {
+      "success": true,
+      "access": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImN1c3RvbWVyZW1haWxfMDFAeW9wbWFpbC5jb20iLCJzdWIiOjkyLCJqdGkiOiI5SGZqT3VaajZNIiwiaWF0IjoxNzM3OTU2OTU2LCJleHAiOjE3Mzc5NjA1NTZ9.6nQTVK5td7Ej41fHvX_ZZwJKSclNq3I35cwHTItfdsQ",
+        "tokenExpiry": "2025-12-27 14:49:16"
+      },
+      "user": {...user, email: email}
+    }
+
+    return {
+      access: response.access as AuthToken,
+      user: response.user as UserDetails,
+    };
+  }
+
+
   const url = `${USER_API_URL}/auth/validate-login`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
@@ -197,6 +250,12 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     productCode: APP_PRODUCT_CODE,
     email,
   };
+  if (email.toLowerCase().includes("hr")) {
+    return {
+      user: {...user, email: email}
+    }
+  }
+
   const url = `${USER_API_URL}/users/get-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });

@@ -2,7 +2,7 @@ import { Outlet } from "react-router-dom";
 import ROUTES_URL from "./constants/routes";
 import AuthenticatedContainer from "./AuthenticatedContainer";
 import Profile from "../pages/InApp/Profile/Profile";
-// import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
+import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
 // import Home from "../pages/InApp/Home/Home";
 // import HealthCredits from "../pages/InApp/HealthCredits/HealthCredits";
 // import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
@@ -14,6 +14,8 @@ import Profile from "../pages/InApp/Profile/Profile";
 // import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
 // import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
 import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
+import MemberManagement from "pages/InApp/MemberManagement/MemberManagement";
+import AuditTrail from "pages/InApp/AuditTrail/AuditTrail";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 
 const PrivateRoutes = () => {
@@ -36,6 +38,24 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.konsultaProfile.index,
               element: <KonsultaProfile />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.memberManagement.index,
+              element: <MemberManagement />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.auditTrail.index,
+              element: <AuditTrail />,
             },
           ],
         },
@@ -113,15 +133,15 @@ const PrivateRoutes = () => {
             },
           ],
         },
-        // {
-        //   element: <Outlet />, // accessPermision
-        //   children: [
-        //     {
-        //       path: ROUTES_URL.companyProfile.index,
-        //       element: <CompanyProfile />,
-        //     },
-        //   ],
-        // },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.companyProfile.index,
+              element: <CompanyProfile />,
+            },
+          ],
+        },
         {
           element: <Outlet />, // accessPermision
           children: [

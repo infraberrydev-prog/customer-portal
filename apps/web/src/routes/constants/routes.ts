@@ -19,6 +19,12 @@ const ROUTES_URL = {
   konsultaProfile: {
     index: "/konsulta-profile",
   },
+  memberManagement: {
+    index: "/member-management",
+  },
+  auditTrail: {
+    index: "/audit-trail",
+  },
   healthCredits: {
     index: "/health-credits",
     disburse: "/health-credits/disburse",

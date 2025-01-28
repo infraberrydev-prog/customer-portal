@@ -83,7 +83,7 @@ const DependentsTable = () => {
         <MNNoDataAvailable
           icon={<HealthGoalNoDataIcon />}
           text="No dependents added."
-          description="Once you add a dependent, their personal information and selected KPP will be displayed here."
+          description="Once added, dependents and their personal information will be displayed here."
         />
       )}
     </div>

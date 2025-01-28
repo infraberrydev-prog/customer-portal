@@ -34,14 +34,6 @@ const MNHeader = ({
     return compact(
       pageView === "employee"
         ? [
-            isHrRole && {
-              icon: <IonIcon src={sync} />,
-              text: "Switch to Company View",
-              hidden: true,
-              handleOnClick: () => {
-                setPageView(PAGE_VIEW_CONFIG.hr);
-              },
-            },
             {
               icon: <IonIcon src={personOutline} />,
               text: "Profile",
@@ -49,13 +41,21 @@ const MNHeader = ({
                 goTo(ROUTES_URL.profile.index, location.pathname);
               },
             },
+            isHrRole && {
+              icon: <IonIcon src={sync} />,
+              text: "Switch to Company View",
+              // hidden: true,
+              handleOnClick: () => {
+                setPageView(PAGE_VIEW_CONFIG.hr);
+              },
+            },
           ]
         : [
             {
-              icon: <IonIcon src={sync} />,
-              text: "Switch to Employee View",
+              icon: <IonIcon src={personOutline} />,
+              text: "Profile",
               handleOnClick: () => {
-                setPageView(PAGE_VIEW_CONFIG.employee);
+                goTo(ROUTES_URL.profile.index, location.pathname);
               },
             },
             {
@@ -63,6 +63,13 @@ const MNHeader = ({
               text: "Company Profile",
               handleOnClick: () => {
                 goTo(ROUTES_URL.companyProfile.index, location.pathname);
+              },
+            },
+            {
+              icon: <IonIcon src={sync} />,
+              text: "Switch to Member View",
+              handleOnClick: () => {
+                setPageView(PAGE_VIEW_CONFIG.employee);
               },
             },
           ]

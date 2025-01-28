@@ -27,6 +27,9 @@ import SettingNoDataIcon from "./setting-no-data-icon.svg?react";
 import NoSearchResult from "./no-search-result.svg?react";
 import DisburseCoinNumber from "./disburse-coin-number.svg?react";
 import FillterIcon from "./filter.svg?react";
+import FileCodeIcon from "./file-code.svg?react";
+import GroupUserIcon from "./group-user-icon.svg?react";
+import AddUserIcon from "./add-user-icon.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -87,4 +90,7 @@ export {
   CareSpanLogo,
   TaguigLogo,
   FillterIcon,
+  FileCodeIcon,
+  GroupUserIcon,
+  AddUserIcon,
 };
