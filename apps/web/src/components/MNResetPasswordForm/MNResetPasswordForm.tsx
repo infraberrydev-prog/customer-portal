@@ -57,14 +57,14 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
     {
       condition: 1,
       valid: false,
-      label: "A lowercase character",
-      pattern: /(?=.*[a-z])/,
+      label: "An uppercase character",
+      pattern: /(?=.*[A-Z])/,
     },
     {
       condition: 2,
       valid: false,
-      label: "An uppercase character",
-      pattern: /(?=.*[A-Z])/,
+      label: "A lowercase character",
+      pattern: /(?=.*[a-z])/,
     },
     {
       condition: 3,
