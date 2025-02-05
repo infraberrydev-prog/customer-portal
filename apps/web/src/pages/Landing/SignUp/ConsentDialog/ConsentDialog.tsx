@@ -117,8 +117,8 @@ const ConsentDialog = () => {
       }
       showToast("success", {
         message: authUser
-          ? "Successfully registered. You can now view your Konsulta profile in MediFlex."
-          : "Successfully registered. Check your email to access your new MediFlex account.",
+          ? "Successfully registered. You can now view your Konsulta profile in Mediflex."
+          : "Successfully registered. Check your email to access your new Mediflex account.",
         hideIcon: true,
       });
       setSuccessSignUp(true);
@@ -141,7 +141,7 @@ const ConsentDialog = () => {
         <IonLabel className="consent-title">Confirm Information</IonLabel>
         <IonLabel className="consent-text">
           By submitting, you confirm that the information provided is accurate
-          and agree to sign up for MediFlex.
+          and agree to sign up for Mediflex.
         </IonLabel>
       </div>
 
