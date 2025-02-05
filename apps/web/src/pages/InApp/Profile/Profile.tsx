@@ -35,7 +35,7 @@ const Profile = () => {
           {!isEmpty(userKppProfile) && (
             <IonLabel className="profile-kpp-note">
               Note: Updating your personal details will only affect your{" "}
-              <b>MediFlex</b> profile. To update your Konsulta information, log
+              <b>Mediflex</b> profile. To update your Konsulta information, log
               in to{" "}
               <span
                 className="profile-kpp-redirect"

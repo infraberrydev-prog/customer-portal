@@ -17,7 +17,7 @@ const AccountDetailsWidget = () => {
     {
       type: "card",
       value: "**** **** **** 7312",
-      label: "MediFlex Number",
+      label: "Mediflex Number",
       hasBgColor: true,
     },
   ] as IMNWalletWidget[];

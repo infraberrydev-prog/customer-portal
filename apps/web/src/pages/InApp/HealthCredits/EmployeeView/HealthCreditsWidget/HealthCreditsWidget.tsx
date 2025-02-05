@@ -16,7 +16,7 @@ const HealthCreditsWidget = () => {
     {
       type: "card",
       value: "0502 6189 3219 7312",
-      label: "MediFlex Number",
+      label: "Mediflex Number",
       enableToggleHiddenValue: true,
       hasBgColor: true,
     },

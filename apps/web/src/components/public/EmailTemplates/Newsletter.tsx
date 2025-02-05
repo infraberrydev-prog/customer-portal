@@ -79,7 +79,6 @@ const pgFeaturesImg =
 const socialsLogoImg =
   "https://firebasestorage.googleapis.com/v0/b/poc-philgood.appspot.com/o/Social%20icons.png?alt=media&token=8e781794-69b8-4ca6-be98-84c721df48f0";
 
- 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 interface iNewsletter {
@@ -92,7 +91,7 @@ const Newsletter = ({ unsubscribeToken }: iNewsletter) => {
         <Img src={bannerSrc} style={banner} />
         <Row style={bodyCta}>
           <Row>
-            <Heading as="h2">Welcome to MediFlex newsletter!</Heading>
+            <Heading as="h2">Welcome to Mediflex newsletter!</Heading>
             <Text>
               Thank you for subscribing to our newsletter. We're thrilled to
               have you on board! Get ready to receive the latest updates on
@@ -109,7 +108,7 @@ const Newsletter = ({ unsubscribeToken }: iNewsletter) => {
             </Text>
 
             <Text>Warm regards,</Text>
-            <Text style={{ fontWeight: "700" }}>MediFlex Team</Text>
+            <Text style={{ fontWeight: "700" }}>Mediflex Team</Text>
 
             <Text>
               If you don't want to receive this type of email, you may

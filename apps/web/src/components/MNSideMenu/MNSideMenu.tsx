@@ -57,7 +57,7 @@ const MNSideMenu = () => {
           })}
         </div>
         <div className="mni-tag">
-          <div>Powered By MediLink</div>
+          <div>Powered By Medilink</div>
           <div className="side-footer-bullet" />
           <div>{`Version ${pjson.version}`}</div>
         </div>
