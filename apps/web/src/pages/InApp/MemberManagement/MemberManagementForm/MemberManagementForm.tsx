@@ -17,8 +17,8 @@ import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 
 export const UPLOAD_RESULT = {
   total: 10,
-  errors: 0,
-  success: 10,
+  errors: 2,
+  success: 8,
 };
 
 const MemberManagementForm = () => {
@@ -36,8 +36,8 @@ const MemberManagementForm = () => {
     uploadingOnprogress,
   } = useMemberManagementStore();
   const { goTo } = useNavigateAnimation();
-  const { showDialog } = useMNDialogStore();
-  const { isBlocked } = useNavigationBlocker(uploadingOnprogress);
+  const { showDialog, hideDialog } = useMNDialogStore();
+  const { isBlocked, reset } = useNavigationBlocker(uploadingOnprogress);
 
   const handleFileSelected = (file: File | null) => {
     console.log("Selected file:", file);
@@ -70,7 +70,14 @@ const MemberManagementForm = () => {
   useEffect(() => {
     if (isBlocked) {
       showDialog({
-        dialogComponent: <OnprogressDialog />,
+        dialogComponent: (
+          <OnprogressDialog
+            onConfirm={() => {
+              hideDialog();
+              reset && reset();
+            }}
+          />
+        ),
         hideCloseBtn: true,
       });
     }

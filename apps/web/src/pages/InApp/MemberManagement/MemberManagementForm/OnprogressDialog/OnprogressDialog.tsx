@@ -1,10 +1,12 @@
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNDialogStore } from "components/MNDialog/store";
 import "./OnprogressDialog.scss";
 
-const OnprogressDialog = () => {
-  const { hideDialog } = useMNDialogStore();
+interface OnprogressProps {
+  onConfirm: () => void;
+}
+
+const OnprogressDialog: React.FC<OnprogressProps> = ({ onConfirm }) => {
   const breakpoint = useBreakpoint();
 
   return (
@@ -18,7 +20,7 @@ const OnprogressDialog = () => {
       </div>
 
       <div className="consent-action-btns">
-        <MNButton className="mn-onprogress-btn" onClick={hideDialog}>
+        <MNButton className="mn-onprogress-btn" onClick={onConfirm}>
           Okay
         </MNButton>
       </div>
