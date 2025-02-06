@@ -165,6 +165,34 @@ const EncountersTable = () => {
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
     >
+      <>
+        <div className="konsulta-encounter-table">
+          <div className="search-encounter-cntr">
+            <IonSearchbar
+              placeholder="Search Encounter ID"
+              className="mn-search-input"
+              onIonChange={({ detail: { value } }) =>
+                handleSetSearchValue(value ?? "")
+              }
+              onIonClear={() => {
+                handleSetSearchValue("");
+                handleSetTableData(dummyData);
+              }}
+              value={searchValue}
+            />
+          </div>
+          <MNDataTableFilter
+            sortOptions={sortOptions}
+            chkBoxList={availmentType}
+            onFilterSubmitted={(data) => {
+              setSelectedFilters(data);
+            }}
+            selectedSort={(data) => {
+              setSelectedSort(data);
+            }}
+          />
+        </div>
+      </>
       {dataTable.length ? (
         <>
           <div className="transaction-title-desc">
@@ -177,28 +205,6 @@ const EncountersTable = () => {
           </div>
 
           {/* SHOW MORE */}
-          <div className="konsulta-encounter-table">
-            <div className="search-encounter-cntr">
-              <IonSearchbar
-                placeholder="Search Encounter ID"
-                className="mn-search-input"
-                onIonChange={({ detail: { value } }) =>
-                  handleSetSearchValue(value ?? "")
-                }
-                value={searchValue}
-              />
-            </div>
-            <MNDataTableFilter
-              sortOptions={sortOptions}
-              chkBoxList={availmentType}
-              onFilterSubmitted={(data) => {
-                setSelectedFilters(data);
-              }}
-              selectedSort={(data) => {
-                setSelectedSort(data);
-              }}
-            />
-          </div>
 
           <RenderTableView />
 
