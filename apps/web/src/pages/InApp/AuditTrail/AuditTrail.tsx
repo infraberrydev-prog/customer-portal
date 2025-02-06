@@ -9,9 +9,8 @@ import { useHeaderStore } from "stores/global/header";
 
 import AuditTrailTable from "./AuditTrailTable/AuditTrailTable";
 
-
 const BREADCRUMBS_ITEMS = [
-  { url: ROUTES_URL.memberManagement.index, text: "Audit Trail" },
+  { url: ROUTES_URL.auditTrail.index, text: "Audit Trail" },
 ];
 
 const AuditTrail = () => {
