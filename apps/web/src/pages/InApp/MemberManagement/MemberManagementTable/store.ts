@@ -5,9 +5,21 @@ import { iFilterForm } from "../../../../components/Table/MNDataTableFilter/MNDa
 export interface State {
 	selectedFilters: null | iFilterForm;
 	setSelectedFilters: (selectedFilters: iFilterForm | null) => void;
-	
+
 	selectedSort: null | string;
 	setSelectedSort: (selectedSort: string | null) => void;
+
+	fileSelected: File | null;
+	onFileSelected: (fileSelected: File | null) => void;
+
+	fileError: boolean;
+	onFileError: (fileError: boolean) => void;
+
+	isSubmitted: boolean;
+	setIsSubmitted: (isSubmitted: boolean) => void;
+
+	uploadingOnprogress: boolean;
+	setUploadingOnprogress: (uploadingOnprogress: boolean) => void;
 }
 
 export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
@@ -16,5 +28,17 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
 
 	selectedSort: null,
 	setSelectedSort: (selectedSort) => set({ selectedSort }),
-	
+
+	fileSelected: null,
+	onFileSelected: (fileSelected) => set({ fileSelected }),
+
+	fileError: false,
+	onFileError: (fileError) => set({ fileError }),
+
+	isSubmitted: false,
+	setIsSubmitted: (isSubmitted) => set({ isSubmitted }),
+
+	uploadingOnprogress: false,
+	setUploadingOnprogress: (uploadingOnprogress) => set({ uploadingOnprogress }),
+
 }));

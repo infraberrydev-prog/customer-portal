@@ -24,6 +24,9 @@ import { useMemberManagementStore } from "./store";
 import { AddUserIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 
+import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
+import { useMNDialogStore } from "components/MNDialog/store";
+
 const sortOptions = [
   {
     label: "Newest to oldest",
@@ -74,10 +77,10 @@ const MemberManagementTable = () => {
     dataTable,
     handleSetTableData,
     page,
-    handleLoadMoreData,
     handleSetSearchValue,
     searchValue,
   } = useMNTableUtil();
+  const { showDialog } = useMNDialogStore();
 
   const { data: dummyData } = useQuery({
     queryKey: ["GET_HEALTH_CREDITS"],
@@ -151,7 +154,10 @@ const MemberManagementTable = () => {
           iconSlot="start"
           className="mm-button-add-member"
           handleOnClick={() => {
-            handleLoadMoreData(dummyData);
+            showDialog({
+              dialogComponent: <ShareInfoConsentDialog />,
+              hideCloseBtn: true,
+            });
           }}
         />
       </>
@@ -194,7 +200,14 @@ const MemberManagementTable = () => {
           />
         </div>
         <div className="add-member-cta">
-          <MNButton>
+          <MNButton
+            onClick={() =>
+              showDialog({
+                dialogComponent: <ShareInfoConsentDialog />,
+                hideCloseBtn: true,
+              })
+            }
+          >
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>

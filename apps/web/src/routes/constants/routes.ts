@@ -21,6 +21,7 @@ const ROUTES_URL = {
   },
   memberManagement: {
     index: "/member-management",
+    addMember: "/member-management/add",
   },
   auditTrail: {
     index: "/audit-trail",
