@@ -8,15 +8,17 @@ import { useMemberManagementStore } from "../MemberManagementTable/store";
 
 import MemberFileUpload from "./MemberFileUpload/MemberFileUpload";
 import { useEffect, useState } from "react";
-import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import OnprogressDialog from "./OnprogressDialog/OnprogressDialog";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 
 export const UPLOAD_RESULT = {
   total: 10,
-  errors: 2,
-  success: 8,
+  errors: 0,
+  success: 10,
 };
 
 const MemberManagementForm = () => {
@@ -31,8 +33,11 @@ const MemberManagementForm = () => {
     setUploadingOnprogress,
     uploadCompleted,
     resetUploadStore,
+    uploadingOnprogress,
   } = useMemberManagementStore();
   const { goTo } = useNavigateAnimation();
+  const { showDialog } = useMNDialogStore();
+  const { isBlocked } = useNavigationBlocker(uploadingOnprogress);
 
   const handleFileSelected = (file: File | null) => {
     console.log("Selected file:", file);
@@ -63,9 +68,14 @@ const MemberManagementForm = () => {
   }, [fileError]);
 
   useEffect(() => {
-    console.info("selectedFile", isEmpty(selectedFile));
-    console.info("fileExeededError", fileExeededError);
-  }, [selectedFile, fileExeededError]);
+    if (isBlocked) {
+      showDialog({
+        dialogComponent: <OnprogressDialog />,
+        hideCloseBtn: true,
+      });
+    }
+  }, [isBlocked]);
+
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
