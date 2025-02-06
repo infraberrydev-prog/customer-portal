@@ -7,9 +7,12 @@ import {
   SortingState,
   ColumnDef,
   Row,
+  OnChangeFn,
+  RowSelectionState,
 } from "@tanstack/react-table";
 import "./MNDataTable.scss"; // Import custom SCSS for styling
 import {
+  IonCheckbox,
   IonContent,
   IonIcon,
   IonInfiniteScroll,
@@ -31,6 +34,9 @@ interface iMNDataTableProps<T> {
   data: T[];
   enableInfiniteScroll?: boolean;
   handleOnScrollLoadMore?: () => void;
+  enableRowSelection?: boolean;
+  rowSelection?: Record<string, boolean>;
+  setRowSelection?: OnChangeFn<RowSelectionState>;
 }
 
 const MNDataTable = <T,>({
@@ -38,6 +44,9 @@ const MNDataTable = <T,>({
   data,
   enableInfiniteScroll,
   handleOnScrollLoadMore,
+  enableRowSelection,
+  rowSelection,
+  setRowSelection,
 }: iMNDataTableProps<T>) => {
   const [sorting, setSorting] = useState<SortingState>([]);
 
@@ -46,17 +55,35 @@ const MNDataTable = <T,>({
     columns,
     state: {
       sorting,
+      rowSelection,
     },
     onSortingChange: setSorting,
+    onRowSelectionChange: setRowSelection,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
+    enableRowSelection: enableRowSelection,
   });
+
   const renderTable = () => {
     return (
       <table className="mn-custom-table">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
+              {enableRowSelection && (
+                <th className="mn-header-cell">
+                  <IonCheckbox
+                    className={`mn-table-checkbox`}
+                    mode="md"
+                    checked={
+                      table && rowSelection && table.getIsAllRowsSelected()
+                    }
+                    onIonChange={table.getToggleAllRowsSelectedHandler()}
+                    role="mn-checkbox"
+                    labelPlacement="end"
+                  />
+                </th>
+              )}
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
@@ -95,15 +122,31 @@ const MNDataTable = <T,>({
           ))}
         </thead>
         <tbody>
-          {table.getRowModel().rows.map((row) => (
-            <tr key={row.id} className="mn-table-row">
-              {row.getVisibleCells().map((cell) => (
-                <td className="mn-table-cell" key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </td>
-              ))}
-            </tr>
-          ))}
+          {table.getRowModel().rows.map((row) => {
+            return (
+              <tr key={row.id} className="mn-table-row">
+                {enableRowSelection && (
+                  <td className="mn-table-cell">
+                    <IonCheckbox
+                      className={`mn-table-checkbox`}
+                      mode="md"
+                      checked={table && rowSelection && row.getIsSelected()}
+                      onIonChange={
+                        table && rowSelection && row.getToggleSelectedHandler()
+                      }
+                      role="mn-checkbox"
+                      labelPlacement="end"
+                    />
+                  </td>
+                )}
+                {row.getVisibleCells().map((cell) => (
+                  <td className="mn-table-cell" key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     );

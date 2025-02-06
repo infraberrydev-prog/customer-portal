@@ -20,6 +20,7 @@ import MNDataTableFilter, {
 } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { useEncountersStore } from "./store";
+import { isEmpty } from "lodash";
 
 const sortOptions = [
   {
@@ -74,10 +75,14 @@ const EncountersTable = () => {
     handleLoadMoreData,
     handleSetSearchValue,
     searchValue,
+
+    rowSelection,
+    setRowSelection,
+    getSelectedRows,
   } = useMNTableUtil();
 
   const { data: dummyData } = useQuery({
-    queryKey: ["GET_HEALTH_CREDITS"],
+    queryKey: ["GET_MEMBER_ENCOUNTERS"],
     queryFn: async () => {
       const fetchData = await getMemberEncounters({ params: filter });
       if (fetchData) {
@@ -90,36 +95,45 @@ const EncountersTable = () => {
   });
 
   const filter = useMemo(() => {
-    console.info(searchValue);
-    // static only just to execute search function (remove this whole condition for API integration)
-    if (searchValue) {
+    // console.info(searchValue);
+    // // static only just to execute search function (remove this whole condition for API integration)
+    if (!isEmpty(searchValue)) {
       // temporary no data
       handleSetTableData([]);
     } else if (dummyData) {
       // set it into empty array to hide Encounters table for withou carespan
-      handleSetTableData([]);
-      // handleSetTableData(dummyData as []);
+      // handleSetTableData([]);
+      handleSetTableData(dummyData as []);
     }
-
     return {
       searchValue,
     };
-  }, [searchValue]);
+  }, [searchValue, dummyData]);
 
   useEffect(() => {
     console.info("recall");
     // set it into empty array to hide Encounters table for withou carespan
     if (dummyData) {
-      // handleSetTableData(dummyData as []);
-      handleSetTableData([]);
+      handleSetTableData(dummyData as []);
+      // handleSetTableData([]);
     }
   }, [dummyData]);
 
   console.log("dataTable, page --- ", dataTable, page, dummyData);
 
+  useEffect(() => {
+    console.log("Selected Rows:", getSelectedRows());
+  }, [rowSelection]);
+
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (
-      <MNDataTable columns={MemberEncountersColumns} data={[]} />
+      <MNDataTable
+        columns={MemberEncountersColumns}
+        data={dummyData}
+        rowSelection={rowSelection}
+        setRowSelection={setRowSelection}
+        enableRowSelection={true}
+      />
     ) : (
       <MNMobileDataTable
         columns={MemberEncountersMobileColumns}
@@ -151,6 +165,34 @@ const EncountersTable = () => {
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
     >
+      <>
+        <div className="konsulta-encounter-table">
+          <div className="search-encounter-cntr">
+            <IonSearchbar
+              placeholder="Search Encounter ID"
+              className="mn-search-input"
+              onIonChange={({ detail: { value } }) =>
+                handleSetSearchValue(value ?? "")
+              }
+              onIonClear={() => {
+                handleSetSearchValue("");
+                handleSetTableData(dummyData);
+              }}
+              value={searchValue}
+            />
+          </div>
+          <MNDataTableFilter
+            sortOptions={sortOptions}
+            chkBoxList={availmentType}
+            onFilterSubmitted={(data) => {
+              setSelectedFilters(data);
+            }}
+            selectedSort={(data) => {
+              setSelectedSort(data);
+            }}
+          />
+        </div>
+      </>
       {dataTable.length ? (
         <>
           <div className="transaction-title-desc">
@@ -163,28 +205,6 @@ const EncountersTable = () => {
           </div>
 
           {/* SHOW MORE */}
-          <div className="konsulta-encounter-table">
-            <div className="search-encounter-cntr">
-              <IonSearchbar
-                placeholder="Search Encounter ID"
-                className="mn-search-input"
-                onIonChange={({ detail: { value } }) =>
-                  handleSetSearchValue(value ?? "")
-                }
-                value={searchValue}
-              />
-            </div>
-            <MNDataTableFilter
-              sortOptions={sortOptions}
-              chkBoxList={availmentType}
-              onFilterSubmitted={(data) => {
-                setSelectedFilters(data);
-              }}
-              selectedSort={(data) => {
-                setSelectedSort(data);
-              }}
-            />
-          </div>
 
           <RenderTableView />
 

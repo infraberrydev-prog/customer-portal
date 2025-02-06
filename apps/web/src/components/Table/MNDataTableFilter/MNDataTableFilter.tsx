@@ -14,6 +14,24 @@ import {
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import dayjs from "dayjs";
 
+const DEFAULT_SORT_OPTIONS = [
+  {
+    label: "Newest to oldest",
+    value: "Newest to oldest",
+  },
+  {
+    label: "Oldest to newest",
+    value: "Oldest to newest",
+  },
+  {
+    label: "Highest amount to lowest amount",
+    value: "Highest amount to lowest amount",
+  },
+  {
+    label: "Lowest amount to highest amount",
+    value: "Lowest amount to highest amount",
+  },
+] as iSelectOptionsProps[];
 export interface iSelectOptionsProps {
   label: string;
   value: string;
@@ -28,15 +46,15 @@ export interface iFilterForm {
 interface iMNDataTableFilter {
   onFilterSubmitted: (data: iFilterForm) => void;
   selectedSort: (value: string) => void;
-  sortOptions: iSelectOptionsProps[];
   chkBoxList: MNFormCheckboxProps[];
+  sortOptions?: iSelectOptionsProps[];
   className?: string | "";
 }
 
 const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
   selectedSort,
-  sortOptions,
+  sortOptions = DEFAULT_SORT_OPTIONS,
   chkBoxList,
   className,
 }) => {
@@ -48,7 +66,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   const [sort, setSort] = useState("");
   const [openFilter, setOpenFilter] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
-
   const dateFromField: MNFormDateInputProps = {
     label: "Date From",
     name: "dateFrom",

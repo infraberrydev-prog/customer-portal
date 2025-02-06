@@ -207,7 +207,7 @@ const Summary = () => {
               }}
               disabled={!isFormValid}
             >
-              {authUser ? "Back to MediFlex" : "Login to MediFlex"}
+              {authUser ? "Back to Mediflex" : "Login to Mediflex"}
             </MNButton>
             {!authUser && (
               <MNButton
