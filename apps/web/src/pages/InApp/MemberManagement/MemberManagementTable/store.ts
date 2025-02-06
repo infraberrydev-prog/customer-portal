@@ -20,6 +20,11 @@ export interface State {
 
 	uploadingOnprogress: boolean;
 	setUploadingOnprogress: (uploadingOnprogress: boolean) => void;
+
+	uploadCompleted: boolean;
+	setUploadCompleted: (uploadCompleted: boolean) => void;
+
+	resetUploadStore: () => void;
 }
 
 export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
@@ -41,4 +46,15 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
 	uploadingOnprogress: false,
 	setUploadingOnprogress: (uploadingOnprogress) => set({ uploadingOnprogress }),
 
+	uploadCompleted: false,
+	setUploadCompleted: (uploadCompleted) => set({ uploadCompleted }),
+
+	resetUploadStore: () =>
+		set({
+			fileSelected: null,
+			fileError: false,
+			isSubmitted: false,
+			uploadingOnprogress: false,
+			uploadCompleted: false,
+		}),
 }));

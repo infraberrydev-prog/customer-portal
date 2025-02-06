@@ -18,6 +18,7 @@ import LinkedInIcon from "./socials/linkedin.svg?react";
 import LockIcon from "./lock-icon.svg?react";
 import LinkIcon from "./link-icon.svg?react";
 import SuccessGreenCircleCheck from "./success-green-circle-check.svg?react";
+import SuccessOutlinedGray from "./success-outlined-gray.svg?react";
 import HealthGoalNoDataIcon from "./health-goal-no-data.svg?react";
 import ProductsNoDataIcon from "./product-no-data-icon.svg?react";
 import TransactionNoDataIcon from "./transaction-no-data-icon.svg?react";
@@ -74,6 +75,7 @@ export {
   LockIcon,
   LinkIcon,
   SuccessGreenCircleCheck,
+  SuccessOutlinedGray,
   HealthGoalNoDataIcon,
   ProductsNoDataIcon,
   TransactionNoDataIcon,

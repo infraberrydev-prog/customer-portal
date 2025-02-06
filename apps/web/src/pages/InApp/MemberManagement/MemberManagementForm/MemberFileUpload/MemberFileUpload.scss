@@ -105,6 +105,38 @@
             margin-right: 5px;
             margin-left: 5px;
           }
+
+          .file-status {
+            color: #60656d;
+            font-size: 16px;
+            font-weight: 400;
+
+            &-success {
+              font-weight: 400;
+              font-size: 16px;
+              color: #005826;
+              display: flex;
+              align-items: center;
+              gap: 5px;
+              svg {
+                width: 35px;
+                height: 32px;
+              }
+            }
+
+            &-error {
+              font-weight: 400;
+              font-size: 16px;
+              color: #60656d;
+              display: flex;
+              align-items: center;
+              gap: 5px;
+              svg {
+                width: 24px;
+                height: 24px;
+              }
+            }
+          }
         }
       }
     }
@@ -134,8 +166,62 @@
   .progress-percentage {
     font-size: 14px;
     font-weight: 400;
-    color: #60656D;
+    color: #60656d;
     width: 40px;
     text-align: right;
+  }
+}
+
+.upload-result {
+  .upload-result-row {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+
+    .upload-result-cols {
+      width: 192px;
+      .result-count-value {
+        font-size: 44px;
+        font-weight: 700;
+        color: #a3a7ab;
+        display: flex;
+        justify-content: center;
+
+        &.has-invalid-value {
+          color: #b70000;
+        }
+        &.has-valid-value {
+          color: #005826;
+        }
+      }
+
+      .result-valid-desc {
+        display: flex;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        color: #666668;
+      }
+    }
+  }
+
+  .result-message {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px 160px;
+    font-weight: 400;
+    font-size: 16px;
+    display: flex;
+    gap: 10px;
+    .msg-note {
+      font-weight: 700;
+      color: #1f2328;
+    }
+
+    .msg-link {
+      color: #13adea;
+      font-weight: 700;
+      cursor: pointer;
+    }
   }
 }

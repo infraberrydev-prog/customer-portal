@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./MemberFileUpload.scss";
 import { useBreakpoint } from "utils/global";
-import { FileIcon } from "assets/index";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { FileIcon, SuccessStarsIcon, SuccessOutlinedGray } from "assets/index";
 import { trashOutline } from "ionicons/icons";
 import { IonIcon, IonProgressBar } from "@ionic/react";
 
@@ -9,6 +10,8 @@ import FileRemovalConfirmation from "../FileRemovalConfirmation/FileRemovalConfi
 import { useMNDialogStore } from "components/MNDialog/store";
 
 import { useMemberManagementStore } from "../../MemberManagementTable/store";
+import ROUTES_URL from "routes/constants/routes";
+import { UPLOAD_RESULT } from "../MemberManagementForm";
 
 const MemberFileUpload: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -18,12 +21,17 @@ const MemberFileUpload: React.FC = () => {
   const [hasExceededSize, setHasExceededSize] = useState(false);
   const [progressValue, setProgressValue] = useState<number>(0);
   const { showDialog, hideDialog } = useMNDialogStore();
+  const { goTo } = useNavigateAnimation();
   const {
     onFileSelected,
     onFileError,
     isSubmitted,
     setIsSubmitted,
     uploadingOnprogress,
+    setUploadCompleted,
+    uploadCompleted,
+    setUploadingOnprogress,
+    resetUploadStore,
   } = useMemberManagementStore();
 
   // Handle drag events to update styling
@@ -87,8 +95,7 @@ const MemberFileUpload: React.FC = () => {
 
   const removeSelectedFile = () => {
     setHasSelected(null);
-    onFileSelected(null);
-    onFileError(false);
+    resetUploadStore();
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -134,10 +141,31 @@ const MemberFileUpload: React.FC = () => {
       if (progressValue >= 1) {
         clearInterval(interval);
         setIsSubmitted(false);
+        setUploadCompleted(true);
+        setUploadingOnprogress(false);
       }
       return () => clearInterval(interval);
     }
   }, [isSubmitted, progressValue]);
+
+  const FileUploadStatus = () => {
+    if (uploadingOnprogress) {
+      return <span className="file-status">Uploading..</span>;
+    } else if (uploadCompleted && UPLOAD_RESULT.errors) {
+      return (
+        <span className="file-status-error">
+          <SuccessOutlinedGray />
+          Upload complete but with errors.
+        </span>
+      );
+    } else if (uploadCompleted) {
+      return (
+        <span className="file-status-success">
+          <SuccessStarsIcon /> Upload success!
+        </span>
+      );
+    }
+  };
 
   return (
     <div
@@ -182,24 +210,28 @@ const MemberFileUpload: React.FC = () => {
               </div>
 
               <div className="file-cta">
-                <IonIcon
-                  src={trashOutline}
-                  color="danger"
-                  className="file-cta-btn"
-                  onClick={() => {
-                    showDialog({
-                      dialogComponent: (
-                        <FileRemovalConfirmation
-                          onConfirm={removeSelectedFile}
-                        />
-                      ),
-                    });
-                  }}
-                />
+                <FileUploadStatus />
+
+                {!uploadingOnprogress && !uploadCompleted && (
+                  <IonIcon
+                    src={trashOutline}
+                    color="danger"
+                    className="file-cta-btn"
+                    onClick={() => {
+                      showDialog({
+                        dialogComponent: (
+                          <FileRemovalConfirmation
+                            onConfirm={removeSelectedFile}
+                          />
+                        ),
+                      });
+                    }}
+                  />
+                )}
               </div>
             </div>
 
-            {(isSubmitted || uploadingOnprogress) && (
+            {(isSubmitted || uploadingOnprogress || uploadCompleted) && (
               <div className="uploading-progress">
                 <IonProgressBar
                   value={progressValue}
@@ -213,6 +245,66 @@ const MemberFileUpload: React.FC = () => {
           </div>
           {hasExceededSize && (
             <div className="file-error">File exceeds 25MB</div>
+          )}
+
+          {uploadCompleted && (
+            <div className="upload-result">
+              <div className="upload-result-row">
+                <div className="upload-result-cols">
+                  <div className="result-count-value has-valid-value">
+                    {UPLOAD_RESULT.success} / {UPLOAD_RESULT.total}
+                  </div>
+                  <div className="result-valid-desc">Valid Rows</div>
+                </div>
+                <div className="upload-result-cols">
+                  <div
+                    className={`result-count-value ${
+                      UPLOAD_RESULT.errors ? "has-invalid-value" : ""
+                    }`}
+                  >
+                    {UPLOAD_RESULT.errors} / {UPLOAD_RESULT.total}
+                  </div>
+                  <div className="result-valid-desc">Invalid Rows</div>
+                </div>
+              </div>
+
+              <div className="result-message">
+                {UPLOAD_RESULT.errors ? (
+                  <>
+                    <div className="msg-note">Note:</div>
+                    <div>
+                      Only valid rows will be processed for upload. For any rows
+                      with errors, you can{" "}
+                      <span
+                        className="msg-link"
+                        onClick={() => {
+                          goTo(ROUTES_URL.memberManagement.index);
+                        }}
+                      >
+                        download the error report
+                      </span>{" "}
+                      to review the issues and reupload a corrected version.
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="msg-note">Note:</div>
+                    <div>
+                      Only valid rows will be processed for upload. Click here
+                      to{" "}
+                      <span
+                        className="msg-link"
+                        onClick={() => {
+                          goTo(ROUTES_URL.memberManagement.index);
+                        }}
+                      >
+                        view the detailed results.
+                      </span>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
           )}
         </div>
       )}

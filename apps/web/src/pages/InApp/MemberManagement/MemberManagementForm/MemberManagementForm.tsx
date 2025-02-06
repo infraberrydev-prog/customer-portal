@@ -9,13 +9,30 @@ import { useMemberManagementStore } from "../MemberManagementTable/store";
 import MemberFileUpload from "./MemberFileUpload/MemberFileUpload";
 import { useEffect, useState } from "react";
 import { isEmpty } from "lodash";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+
+export const UPLOAD_RESULT = {
+  total: 10,
+  errors: 2,
+  success: 8,
+};
 
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
   const [selectedFile, setSelectedFile] = useState<File | null>();
   const [fileExeededError, setFileExeededError] = useState<boolean>(false);
-  const { fileSelected, fileError, setIsSubmitted, isSubmitted, setUploadingOnprogress, uploadingOnprogress } =
-    useMemberManagementStore();
+  const {
+    fileSelected,
+    fileError,
+    setIsSubmitted,
+    isSubmitted,
+    setUploadingOnprogress,
+    uploadCompleted,
+    resetUploadStore,
+  } = useMemberManagementStore();
+  const { goTo } = useNavigateAnimation();
 
   const handleFileSelected = (file: File | null) => {
     console.log("Selected file:", file);
@@ -89,14 +106,22 @@ const MemberManagementForm = () => {
               <MNButton
                 className="add-member-save-btn"
                 onClick={() => {
-                  setIsSubmitted(true);
-                  setUploadingOnprogress(true);
+                  if (uploadCompleted) {
+                    showToast("success", {
+                      message: `Successfully added ${UPLOAD_RESULT.total} members!`,
+                    });
+                    resetUploadStore();
+                    goTo(ROUTES_URL.memberManagement.index);
+                  } else {
+                    setIsSubmitted(true);
+                    setUploadingOnprogress(true);
+                  }
                 }}
                 disabled={
                   !selectedFile?.name || fileExeededError || isSubmitted
                 }
               >
-                {uploadingOnprogress ? "Done" : "Upload"}
+                {uploadCompleted ? "Done" : "Upload"}
               </MNButton>
             </div>
           </div>
