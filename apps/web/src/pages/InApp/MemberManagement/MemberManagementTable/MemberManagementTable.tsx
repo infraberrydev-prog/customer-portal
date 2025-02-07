@@ -27,47 +27,9 @@ import { MNButton } from "components/MNButton/MNButton";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 
-const sortOptions = [
-  {
-    label: "Newest to oldest",
-    value: "Newest to oldest",
-  },
-  {
-    label: "Oldest to newest",
-    value: "Oldest to newest",
-  },
-  {
-    label: "Highest amount to lowest amount",
-    value: "Highest amount to lowest amount",
-  },
-  {
-    label: "Lowest amount to highest amount",
-    value: "Lowest amount to highest amount",
-  },
-] as iSelectOptionsProps[];
+const sortOptions = [] as iSelectOptionsProps[];
 
-const mmType = [
-  {
-    label: `All`,
-    name: "all",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Health Screening`,
-    name: "healthScreening",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Prescription`,
-    name: "prescription",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Consultation`,
-    name: "consultation",
-    className: "ion-no-padding ion-no-margin",
-  },
-] as MNFormCheckboxProps[];
+const mmType = [] as MNFormCheckboxProps[];
 
 const MemberManagementTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
