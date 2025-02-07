@@ -2,7 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import "./MemberFileUpload.scss";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { FileIcon, SuccessStarsIcon, SuccessOutlinedGray } from "assets/index";
+import {
+  FileIcon,
+  SuccessStarsIcon,
+  SuccessOutlinedGray,
+  XLSIcon,
+} from "assets/index";
 import { trashOutline } from "ionicons/icons";
 import { IonIcon, IonProgressBar } from "@ionic/react";
 
@@ -12,7 +17,6 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberManagementStore } from "../../MemberManagementTable/store";
 import ROUTES_URL from "routes/constants/routes";
 import { UPLOAD_RESULT } from "../MemberManagementForm";
-
 
 const MemberFileUpload: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -179,15 +183,16 @@ const MemberFileUpload: React.FC = () => {
       onDrop={handleDrop}
     >
       {!hasSelected?.name ? (
-        <>
+        <div className="drag-drop-file-content">
           <p className="drag-drop-file-text">
-            Drag and drop your <code>.xlsx</code> file here or
+            <XLSIcon />
+            Drop your file here, or
           </p>
 
           <p className="browse-file" onClick={handleBrowseClick}>
             click here to browse.
           </p>
-        </>
+        </div>
       ) : (
         <div className="selected-file-container">
           <div
@@ -219,13 +224,18 @@ const MemberFileUpload: React.FC = () => {
                     color="danger"
                     className="file-cta-btn"
                     onClick={() => {
-                      showDialog({
-                        dialogComponent: (
-                          <FileRemovalConfirmation
-                            onConfirm={removeSelectedFile}
-                          />
-                        ),
-                      });
+                      if (!hasExceededSize) {
+                        showDialog({
+                          dialogComponent: (
+                            <FileRemovalConfirmation
+                              onConfirm={removeSelectedFile}
+                            />
+                          ),
+                        });
+                      } else {
+                        // just remove if there is an error encounter
+                        removeSelectedFile();
+                      }
                     }}
                   />
                 )}

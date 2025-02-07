@@ -19,23 +19,33 @@
     flex-direction: column;
     align-items: center;
 
-    .drag-drop-file-text {
-      display: none;
+    .drag-drop-file-content {
+      .drag-drop-file-text {
+        display: none;
+      }
     }
   }
+  .drag-drop-file-content {
+    display: flex;
+    align-items: center;
+    gap: 5px;
 
-  .drag-drop-file-text {
-    font-size: 16px;
-    font-weight: 400;
-    color: #60656d;
-  }
+    .drag-drop-file-text {
+      font-size: 16px;
+      font-weight: 400;
+      color: #60656d;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-  .browse-file {
-    font-size: 16px;
-    background-color: transparent;
-    color: var(--ion-color-primary, #0054e9);
-    cursor: pointer;
-    font-weight: 700;
+    .browse-file {
+      font-size: 16px;
+      background-color: transparent;
+      color: var(--ion-color-primary, #0054e9);
+      cursor: pointer;
+      font-weight: 700;
+    }
   }
 
   .selected-file-container {
