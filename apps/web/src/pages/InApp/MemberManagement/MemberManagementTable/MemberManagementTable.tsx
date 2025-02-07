@@ -20,7 +20,7 @@ import MNDataTableFilter, {
   iSelectOptionsProps,
 } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
-import { useMemberManagementStore } from "./store";
+import { useMemberManagementStore } from "../store";
 import { AddUserIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 

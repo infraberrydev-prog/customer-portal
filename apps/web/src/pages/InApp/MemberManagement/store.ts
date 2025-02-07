@@ -1,5 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iFilterForm } from "../../../../components/Table/MNDataTableFilter/MNDataTableFilter";
+import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 interface iMemberProps {
 	status: string;
