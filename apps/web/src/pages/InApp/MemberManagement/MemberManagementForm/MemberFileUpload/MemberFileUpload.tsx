@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./MemberFileUpload.scss";
 import { useBreakpoint } from "utils/global";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import {
   FileIcon,
   SuccessStarsIcon,
@@ -15,7 +14,6 @@ import FileRemovalConfirmation from "../FileRemovalConfirmation/FileRemovalConfi
 import { useMNDialogStore } from "components/MNDialog/store";
 
 import { useMemberManagementStore } from "../../MemberManagementTable/store";
-import ROUTES_URL from "routes/constants/routes";
 import { UPLOAD_RESULT } from "../MemberManagementForm";
 
 const MemberFileUpload: React.FC = () => {
@@ -26,7 +24,6 @@ const MemberFileUpload: React.FC = () => {
   const [hasExceededSize, setHasExceededSize] = useState(false);
   const [progressValue, setProgressValue] = useState<number>(0);
   const { showDialog, hideDialog } = useMNDialogStore();
-  const { goTo } = useNavigateAnimation();
   const {
     onFileSelected,
     onFileError,
@@ -286,12 +283,7 @@ const MemberFileUpload: React.FC = () => {
                     <div>
                       Only valid rows will be processed for upload. For any rows
                       with errors, you can{" "}
-                      <span
-                        className="msg-link"
-                        onClick={() => {
-                          goTo(ROUTES_URL.memberManagement.index);
-                        }}
-                      >
+                      <span className="msg-link" onClick={() => {}}>
                         download the error report
                       </span>{" "}
                       to review the issues and reupload a corrected version.
@@ -303,12 +295,7 @@ const MemberFileUpload: React.FC = () => {
                     <div>
                       Only valid rows will be processed for upload. Click here
                       to{" "}
-                      <span
-                        className="msg-link"
-                        onClick={() => {
-                          goTo(ROUTES_URL.memberManagement.index);
-                        }}
-                      >
+                      <span className="msg-link" onClick={() => {}}>
                         view the detailed results.
                       </span>
                     </div>
