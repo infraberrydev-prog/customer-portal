@@ -124,7 +124,12 @@ const MNDataTable = <T,>({
         <tbody>
           {table.getRowModel().rows.map((row) => {
             return (
-              <tr key={row.id} className="mn-table-row">
+              <tr
+                key={row.id}
+                className={`mn-table-row ${
+                  table && rowSelection && row.getIsSelected() && "selected"
+                }`}
+              >
                 {enableRowSelection && (
                   <td className="mn-table-cell">
                     <IonCheckbox

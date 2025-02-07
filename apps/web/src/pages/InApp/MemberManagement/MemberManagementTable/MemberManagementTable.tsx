@@ -38,6 +38,8 @@ const MemberManagementTable = () => {
   } = useMNTableUtil();
   const { showDialog } = useMNDialogStore();
 
+  console.log("selectedFilters ---- ", selectedFilters);
+
   const { data: dummyData } = useQuery({
     queryKey: ["GET_HEALTH_CREDITS"],
     queryFn: async () => {
@@ -147,6 +149,7 @@ const MemberManagementTable = () => {
           <MNDataTableFilter
             categoryChkBoxList={MEMBER_FILTER}
             onFilterSubmitted={(data) => {
+              console.log("SUBMIT -- -data --- ", data);
               setSelectedFilters(data);
             }}
             selectedSort={(data) => {

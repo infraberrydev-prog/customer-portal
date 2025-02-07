@@ -60,6 +60,9 @@
     &:nth-child(odd) {
       background-color: #ffffff;
     }
+    &.selected {
+      background-color: #e6effa;
+    }
   }
 }
 
