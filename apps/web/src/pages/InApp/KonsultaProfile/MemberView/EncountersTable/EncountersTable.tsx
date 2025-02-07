@@ -192,7 +192,7 @@ const EncountersTable = () => {
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
-            selectedSort={(data) => {
+            handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
           />

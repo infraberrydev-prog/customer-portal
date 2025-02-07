@@ -19,19 +19,19 @@ import {
 const DEFAULT_SORT_OPTIONS = [
   {
     label: "Newest to oldest",
-    value: "Newest to oldest",
+    value: "new-old",
   },
   {
     label: "Oldest to newest",
-    value: "Oldest to newest",
+    value: "old-new",
   },
   {
     label: "Highest amount to lowest amount",
-    value: "Highest amount to lowest amount",
+    value: "high-low",
   },
   {
     label: "Lowest amount to highest amount",
-    value: "Lowest amount to highest amount",
+    value: "low-high",
   },
 ] as iSelectOptionsProps[];
 export interface iSelectOptionsProps {
@@ -51,7 +51,7 @@ export interface iCategoryType {
 }
 interface iMNDataTableFilter {
   onFilterSubmitted: (data: iFilterForm | null) => void;
-  selectedSort: (value: string) => void;
+  handleSelectedSort: (value: string) => void;
   categoryChkBoxList?: iCategoryType[];
   sortOptions?: iSelectOptionsProps[];
   className?: string | "";
@@ -59,7 +59,7 @@ interface iMNDataTableFilter {
 
 const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
-  selectedSort,
+  handleSelectedSort,
   sortOptions = DEFAULT_SORT_OPTIONS,
   categoryChkBoxList,
   className,
@@ -69,7 +69,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     reValidateMode: "onChange",
   });
   const { handleSubmit, resetField, getValues } = useFormMethods;
-  const [sort, setSort] = useState("");
+  const [sort, setSort] = useState<string | null>(null);
   const [openFilter, setOpenFilter] = useState(false);
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
@@ -79,6 +79,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     title: "Date From",
     presentation: "date",
   };
+
   const dateToField: MNFormDateInputProps = {
     label: "Date To",
     name: "dateTo",
@@ -130,7 +131,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
 
   useEffect(() => {
     if (sort) {
-      selectedSort(sort);
+      handleSelectedSort(sort);
     }
   }, [sort]);
 
@@ -206,7 +207,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           justify="start"
           value={sort}
           onIonChange={({ detail: { value } }) => {
-            console.log("calling internal change --", value);
             setSort(value);
           }}
         >
@@ -217,15 +217,20 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
             </div>
             Sort
           </IonLabel>
-          {sortOptions.map((option) => (
-            <IonSelectOption
-              key={option.label}
-              className="mn-dt-sort-select-option"
-              value={option.value}
-            >
-              {option.label}
-            </IonSelectOption>
-          ))}
+          <>
+            {sortOptions.map((option) => (
+              <IonSelectOption
+                key={option.value}
+                className="mn-dt-sort-select-option"
+                value={option.value}
+              >
+                {option.label}
+              </IonSelectOption>
+            ))}
+          </>
+          <IonSelectOption key={null} className="sort-clear" value={null}>
+            Clear
+          </IonSelectOption>
         </IonSelect>
       </div>
       <div className="mn-dt-filter-cntr">

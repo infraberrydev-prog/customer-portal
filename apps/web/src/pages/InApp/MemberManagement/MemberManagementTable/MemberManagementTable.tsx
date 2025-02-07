@@ -149,10 +149,9 @@ const MemberManagementTable = () => {
           <MNDataTableFilter
             categoryChkBoxList={MEMBER_FILTER}
             onFilterSubmitted={(data) => {
-              console.log("SUBMIT -- -data --- ", data);
               setSelectedFilters(data);
             }}
-            selectedSort={(data) => {
+            handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
           />
