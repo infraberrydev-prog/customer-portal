@@ -1,6 +1,10 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFilterForm } from "../../../../components/Table/MNDataTableFilter/MNDataTableFilter";
 
+interface iMemberProps {
+	status: string;
+	memberType: "lgu" | "employee"
+}
 
 export interface State {
 	selectedFilters: null | iFilterForm;
@@ -23,6 +27,9 @@ export interface State {
 
 	uploadCompleted: boolean;
 	setUploadCompleted: (uploadCompleted: boolean) => void;
+
+	memberDetails: null | iMemberProps;
+	setMemberDetails: (memberDetails: null | iMemberProps) => void;
 
 	resetUploadStore: () => void;
 }
@@ -48,6 +55,9 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
 
 	uploadCompleted: false,
 	setUploadCompleted: (uploadCompleted) => set({ uploadCompleted }),
+
+	memberDetails: null,
+	setMemberDetails: (memberDetails) => set({ memberDetails }),
 
 	resetUploadStore: () =>
 		set({

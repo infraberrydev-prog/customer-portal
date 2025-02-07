@@ -9,9 +9,9 @@
   background-color: white;
   max-height: 80px;
   transition: background-color 300ms ease-in-out;
-  // &.hr {
-  //   background-color: #705d97;
-  // }
+  &.hr {
+    background-color: #E0F7FA;
+  }
   .mn-private-contents {
     display: flex;
     align-items: center;
