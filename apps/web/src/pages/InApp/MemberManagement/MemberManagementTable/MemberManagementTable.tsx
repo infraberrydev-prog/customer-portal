@@ -16,10 +16,7 @@ import {
   MemberManagementMobileColumns,
   MemberManagementColumns,
 } from "./Columns";
-import MNDataTableFilter, {
-  iSelectOptionsProps,
-} from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMemberManagementStore } from "../store";
 import { AddUserIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
@@ -27,9 +24,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 
-const sortOptions = [] as iSelectOptionsProps[];
-
-const mmType = [] as MNFormCheckboxProps[];
+import { SORT_OPTIONS, MEMBER_TYPE } from "../config";
 
 const MemberManagementTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -151,8 +146,8 @@ const MemberManagementTable = () => {
             />
           </div>
           <MNDataTableFilter
-            sortOptions={sortOptions}
-            chkBoxList={mmType}
+            sortOptions={SORT_OPTIONS}
+            chkBoxList={MEMBER_TYPE}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
