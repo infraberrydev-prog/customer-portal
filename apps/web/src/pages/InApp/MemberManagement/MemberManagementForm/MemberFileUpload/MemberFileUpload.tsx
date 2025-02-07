@@ -13,7 +13,7 @@ import { IonIcon, IonProgressBar } from "@ionic/react";
 import FileRemovalConfirmation from "../FileRemovalConfirmation/FileRemovalConfirmation";
 import { useMNDialogStore } from "components/MNDialog/store";
 
-import { useMemberManagementStore } from "../../MemberManagementTable/store";
+import { useMemberManagementStore } from "../../store";
 import { UPLOAD_RESULT } from "../MemberManagementForm";
 
 const MemberFileUpload: React.FC = () => {

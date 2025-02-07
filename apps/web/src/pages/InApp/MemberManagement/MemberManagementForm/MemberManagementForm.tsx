@@ -4,7 +4,7 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useMemberManagementStore } from "../MemberManagementTable/store";
+import { useMemberManagementStore } from "../store";
 
 import MemberFileUpload from "./MemberFileUpload/MemberFileUpload";
 import { useEffect, useState } from "react";
