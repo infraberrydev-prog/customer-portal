@@ -56,8 +56,7 @@ const AuthenticatedContainer = () => {
       (url: string) =>
         url === location.pathname ||
         (url.includes(":id") &&
-          url.replace(":id", id ? id.toString() : "undefined") ===
-            location.pathname)
+          url.replace(":id", id ? id.toString() : "") === location.pathname)
     );
     console.log("isLocationExists ---- ", isLocationExists, userAllowedUrls);
     if (
