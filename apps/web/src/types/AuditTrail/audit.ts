@@ -21,3 +21,10 @@ export interface iAuditTrailViewTable {
   date: string;
   auditDetailsId?: number;
 }
+
+export interface iAuditTrailDetailsTable {
+  id: number;
+  formField: string;
+  oldValue: string | null;
+  newValue: string | null;
+}
