@@ -19,6 +19,7 @@ import AuditTrail from "pages/InApp/AuditTrail/AuditTrail";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementForm/MemberManagementForm";
 import MemberManagementView from "pages/InApp/MemberManagement/MemberManagementView/MemberManagementView";
+import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
 
 const PrivateRoutes = () => {
   return [
@@ -76,6 +77,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.auditTrail.index,
               element: <AuditTrail />,
+            },
+            {
+              path: ROUTES_URL.auditTrail.details,
+              element: <ViewDetails />,
             },
           ],
         },

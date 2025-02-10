@@ -95,6 +95,11 @@ ion-content::part(scroll) {
   font-weight: 600;
 }
 
+.mn-redirect-link {
+  cursor: pointer;
+  color: var(--ion-color-primary);
+}
+
 .mn-flex {
   display: flex;
   &.item-center {
