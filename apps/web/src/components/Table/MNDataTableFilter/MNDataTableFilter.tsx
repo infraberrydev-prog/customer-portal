@@ -173,7 +173,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
                   <div className="filter-content-header">
                     {catItem.categoryFilterLabel}
                   </div>
-                  <div className="filter-checkbox-list">
+                  <div className="filter-checkbox-list" key={elemId}>
                     {catItem.categoriesCheck?.map((chkbox, x) => (
                       <MNFormCheckbox key={x} {...chkbox} />
                     ))}
