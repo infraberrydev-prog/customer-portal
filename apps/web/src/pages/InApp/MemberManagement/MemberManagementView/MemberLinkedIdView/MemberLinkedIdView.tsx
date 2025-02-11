@@ -67,12 +67,12 @@ const MemberLinkedIdView = () => {
         <div className="mm-view-details-content-row">
           <div className="mm-view-details-content cols-2">
             <p className="mm-view-label">ID Number</p>
-            <p className="mm-view-text">
+            <div className="mm-view-text">
               <div className="mm-photos">
                 <IonImg className="mm-view-img" src={philHealthIdFront} />
                 <IonImg className="mm-view-img" src={philHealthIdBack} />
               </div>
-            </p>
+            </div>
           </div>
         </div>
       </div>
