@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   useReactTable,
   getCoreRowModel,
@@ -7,7 +7,6 @@ import {
   SortingState,
   ColumnDef,
   Row,
-  OnChangeFn,
   RowSelectionState,
 } from "@tanstack/react-table";
 import "./MNDataTable.scss"; // Import custom SCSS for styling
@@ -35,8 +34,9 @@ interface iMNDataTableProps<T> {
   enableInfiniteScroll?: boolean;
   handleOnScrollLoadMore?: () => void;
   enableRowSelection?: boolean;
-  rowSelection?: Record<string, boolean>;
-  setRowSelection?: OnChangeFn<RowSelectionState>;
+  handleSelectedRow?: (selectedRow: []) => void;
+  // rowSelection?: Record<string, boolean>;
+  // setRowSelection?: OnChangeFn<RowSelectionState>;
 }
 
 const MNDataTable = <T,>({
@@ -45,10 +45,10 @@ const MNDataTable = <T,>({
   enableInfiniteScroll,
   handleOnScrollLoadMore,
   enableRowSelection,
-  rowSelection,
-  setRowSelection,
+  handleSelectedRow,
 }: iMNDataTableProps<T>) => {
   const [sorting, setSorting] = useState<SortingState>([]);
+  const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
 
   const table = useReactTable({
     data,
@@ -64,7 +64,12 @@ const MNDataTable = <T,>({
     enableRowSelection: enableRowSelection,
   });
 
-  console.log(rowSelection);
+  useEffect(() => {
+    if (handleSelectedRow && enableRowSelection) {
+      handleSelectedRow(data.filter((_, index) => rowSelection[index]) as []);
+    }
+  }, [rowSelection, handleSelectedRow, data, enableRowSelection]);
+
   const renderTable = () => {
     return (
       <>
