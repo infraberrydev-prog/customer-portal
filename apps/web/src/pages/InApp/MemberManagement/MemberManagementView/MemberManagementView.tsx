@@ -11,7 +11,7 @@ import MemberInformationView from "./MemberInformationView/MemberInformationView
 import MemberEmploymentInfoView from "./MemberEmploymentInfoView/MemberEmploymentInfoView";
 import MemberEmpAddressView from "./MemberEmpAddressView/MemberEmpAddressView";
 import MemberLinkedIdView from "./MemberLinkedIdView/MemberLinkedIdView";
-import { useMemberManagementStore } from "../MemberManagementTable/store";
+import { useMemberManagementStore } from "../store";
 import { useEffect } from "react";
 
 const MemberManagementView = () => {
