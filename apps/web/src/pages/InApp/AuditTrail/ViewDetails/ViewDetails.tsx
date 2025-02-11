@@ -11,6 +11,7 @@ const ViewDetails = () => {
   const breakpoint = useBreakpoint();
 
   // todo: API integration and data design - define the interface here once API is ready
+  // todo: once API is ready, create a logic to map the API response with keyLabel and keyValue to retain looping
   const DUMMY_DETAILS = [
     { keyLabel: "Actor", keyValue: "Matt Murillo" },
     { keyLabel: "Email Address", keyValue: "mmmurillo@fxmfg.com" },
