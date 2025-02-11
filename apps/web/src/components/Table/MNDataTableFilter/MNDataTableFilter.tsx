@@ -46,7 +46,8 @@ export interface iFilterForm {
 interface iMNDataTableFilter {
   onFilterSubmitted: (data: iFilterForm) => void;
   selectedSort: (value: string) => void;
-  chkBoxList: MNFormCheckboxProps[];
+  chkBoxLabel?: string;
+  chkBoxList?: MNFormCheckboxProps[];
   sortOptions?: iSelectOptionsProps[];
   className?: string | "";
 }
@@ -55,6 +56,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
   selectedSort,
   sortOptions = DEFAULT_SORT_OPTIONS,
+  chkBoxLabel,
   chkBoxList,
   className,
 }) => {
@@ -113,7 +115,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     resetField("dateFrom", {
       defaultValue: "",
     });
-    chkBoxList.map((item) => {
+    chkBoxList?.map((item) => {
       resetField(item.name, {
         defaultValue: undefined,
       });
@@ -202,9 +204,11 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
                     />
                   </div>
                   <div className="mn-flex gap-16 column">
-                    <div className="filter-content-header">Availment Type</div>
+                    {chkBoxLabel && (
+                      <div className="filter-content-header">{chkBoxLabel}</div>
+                    )}
                     <div className="filter-checkbox-list">
-                      {chkBoxList.map((chkbox, i) => (
+                      {chkBoxList?.map((chkbox, i) => (
                         <MNFormCheckbox key={i} {...chkbox} />
                       ))}
                     </div>

@@ -24,8 +24,6 @@ import { MNButton } from "components/MNButton/MNButton";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 
-import { SORT_OPTIONS, MEMBER_TYPE } from "../config";
-
 const MemberManagementTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
     useMemberManagementStore();
@@ -146,8 +144,6 @@ const MemberManagementTable = () => {
             />
           </div>
           <MNDataTableFilter
-            sortOptions={SORT_OPTIONS}
-            chkBoxList={MEMBER_TYPE}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
