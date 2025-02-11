@@ -18,7 +18,7 @@ import {
 import MNDataTableFilter, {
   iSelectOptionsProps,
 } from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useEncountersStore } from "./store";
 import { isEmpty } from "lodash";
 
@@ -43,26 +43,31 @@ const sortOptions = [
 
 const availmentType = [
   {
-    label: `All`,
-    name: "all",
-    className: "ion-no-padding ion-no-margin",
+    categoryFilterLabel: "Availment Type",
+    categoriesCheck: [
+      {
+        label: `All`,
+        name: "all",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Health Screening`,
+        name: "healthScreening",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Prescription`,
+        name: "prescription",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Consultation`,
+        name: "consultation",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
   },
-  {
-    label: `Health Screening`,
-    name: "healthScreening",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Prescription`,
-    name: "prescription",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Consultation`,
-    name: "consultation",
-    className: "ion-no-padding ion-no-margin",
-  },
-] as MNFormCheckboxProps[];
+] as iCategoryType[];
 
 const EncountersTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -183,7 +188,7 @@ const EncountersTable = () => {
           </div>
           <MNDataTableFilter
             sortOptions={sortOptions}
-            chkBoxList={availmentType}
+            categoryChkBoxList={availmentType}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}

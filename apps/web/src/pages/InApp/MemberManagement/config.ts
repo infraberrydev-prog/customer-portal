@@ -1,24 +1,41 @@
-import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox"
+
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 export const MEMBER_FILTER = [
   {
-    label: `All`,
-    name: "all",
-    className: "ion-no-padding ion-no-margin",
+    categoryFilterLabel: "Gender",
+    categoriesCheck: [
+      {
+        label: `Male`,
+        name: "male",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Female`,
+        name: "female",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ]
   },
   {
-    label: `Mediflex ID`,
-    name: "mediflex_id",
-    className: "ion-no-padding ion-no-margin",
+    categoryFilterLabel: "Status",
+    categoriesCheck: [
+      {
+        label: `Active`,
+        name: "active",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Inactive`,
+        name: "inactive",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Enrolled`,
+        name: "enrolled",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ]
   },
-  {
-    label: `Status`,
-    name: "status",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Gender`,
-    name: "gender",
-    className: "ion-no-padding ion-no-margin",
-  }
-] as MNFormCheckboxProps[];
+
+] as iCategoryType[];

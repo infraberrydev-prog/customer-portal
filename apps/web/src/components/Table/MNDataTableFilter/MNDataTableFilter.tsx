@@ -1,4 +1,4 @@
-import { FC, useEffect, useState, useRef } from "react";
+import { FC, useEffect, useState, useRef, Fragment } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { IonSelect, IonSelectOption, IonLabel } from "@ionic/react";
@@ -43,11 +43,14 @@ export interface iFilterForm {
   [key: string]: string;
 }
 
+export interface iCategoryType {
+  categoryFilterLabel: string;
+  categoriesCheck: MNFormCheckboxProps[];
+}
 interface iMNDataTableFilter {
   onFilterSubmitted: (data: iFilterForm) => void;
   selectedSort: (value: string) => void;
-  chkBoxLabel?: string;
-  chkBoxList?: MNFormCheckboxProps[];
+  categoryChkBoxList?: iCategoryType[];
   sortOptions?: iSelectOptionsProps[];
   className?: string | "";
 }
@@ -56,8 +59,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
   selectedSort,
   sortOptions = DEFAULT_SORT_OPTIONS,
-  chkBoxLabel,
-  chkBoxList,
+  categoryChkBoxList,
   className,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
@@ -115,10 +117,12 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     resetField("dateFrom", {
       defaultValue: "",
     });
-    chkBoxList?.map((item) => {
-      resetField(item.name, {
-        defaultValue: undefined,
-      });
+    categoryChkBoxList?.map((item) => {
+      item.categoriesCheck?.map((chkbox) =>
+        resetField(chkbox.name, {
+          defaultValue: undefined,
+        })
+      );
     });
   };
 
@@ -144,7 +148,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-  console.log(openFilter);
+  
   return (
     <div className={`mn-dt-sort-filter-container ${className}`}>
       <div className="mn-dt-sort-cntr">
@@ -204,14 +208,18 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
                     />
                   </div>
                   <div className="mn-flex gap-16 column">
-                    {chkBoxLabel && (
-                      <div className="filter-content-header">{chkBoxLabel}</div>
-                    )}
-                    <div className="filter-checkbox-list">
-                      {chkBoxList?.map((chkbox, i) => (
-                        <MNFormCheckbox key={i} {...chkbox} />
-                      ))}
-                    </div>
+                    {categoryChkBoxList?.map((catItem, i) => (
+                      <Fragment key={i}>
+                        <div className="filter-content-header">
+                          {catItem.categoryFilterLabel}
+                        </div>
+                        <div className="filter-checkbox-list">
+                          {catItem.categoriesCheck?.map((chkbox, x) => (
+                            <MNFormCheckbox key={x} {...chkbox} />
+                          ))}
+                        </div>
+                      </Fragment>
+                    ))}
                   </div>
                 </div>
               </FormProvider>
