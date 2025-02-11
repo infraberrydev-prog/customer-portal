@@ -45,6 +45,7 @@ import SummaryIcon from "./summary.svg?react";
 import SuccessStarsIcon from "./success-stars.svg?react";
 import DownloadIcon from "./download.svg?react";
 import FileIcon from "./file.svg?react";
+import UserIcon from "./user-icon.svg?react";
 
 import KppLogo from "./kpp/kpp-logo.svg?react";
 import CareSpanLogo from "./kpp/carespan-logo.svg?react";
@@ -99,4 +100,5 @@ export {
   GroupUserIcon,
   AddUserIcon,
   XLSIcon,
+  UserIcon,
 };

@@ -22,6 +22,7 @@ const ROUTES_URL = {
   memberManagement: {
     index: "/member-management",
     addMember: "/member-management/add",
+    viewMember: "/member-management/view/id", // id is static for now
   },
   auditTrail: {
     index: "/audit-trail",

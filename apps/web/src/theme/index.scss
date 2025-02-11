@@ -265,6 +265,11 @@ ion-content::part(scroll) {
     background-color: #fae6e6;
     color: #b70000;
   }
+
+  &.inactive {
+    background-color: #EFEFF0;
+    color: #A3A7AB;
+  }
 }
 
 @media (max-width: $tablet) {
