@@ -1,5 +1,6 @@
 import axios from "axios";
 import {
+  iAuditTrailDetailsTable,
   iAuditTrailViewTable,
   ResponseAudits,
 } from "../types/AuditTrail/audit";
@@ -26,4 +27,12 @@ export const getAuditTrailData = async ({ params }: iAuditTrailParam) => {
   }) as iAuditTrailViewTable[];
 
   return { audits, meta: response.data.meta };
+};
+
+export const getAuditsDetailActions = async () => {
+  const response = await axios.get(`${API_URL}/dummyAuditsDetailActions.json`);
+
+  const respData = response.data as iAuditTrailDetailsTable[];
+
+  return respData;
 };
