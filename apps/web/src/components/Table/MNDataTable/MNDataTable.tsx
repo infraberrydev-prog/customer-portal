@@ -9,7 +9,7 @@ import {
   Row,
   RowSelectionState,
 } from "@tanstack/react-table";
-import "./MNDataTable.scss"; // Import custom SCSS for styling
+import "./MNDataTable.scss";
 import {
   IonCheckbox,
   IonContent,
@@ -35,8 +35,6 @@ interface iMNDataTableProps<T> {
   handleOnScrollLoadMore?: () => void;
   enableRowSelection?: boolean;
   handleSelectedRow?: (selectedRow: []) => void;
-  // rowSelection?: Record<string, boolean>;
-  // setRowSelection?: OnChangeFn<RowSelectionState>;
 }
 
 const MNDataTable = <T,>({

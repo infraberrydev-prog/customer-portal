@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import "./EncountersTable.scss";
 import { useMNTableUtil } from "../../../../../components/Table/useMNTableUtil";
 import { useQuery } from "@tanstack/react-query";
@@ -57,7 +57,7 @@ const EncountersTable = () => {
     searchValue,
 
     selectedRows,
-    setSelectedRows,
+    handleRowSelection,
   } = useMNTableUtil();
 
   const { data: dummyData } = useQuery({
@@ -114,10 +114,6 @@ const EncountersTable = () => {
   useEffect(() => {
     console.info(selectedFilters, selectedSort);
   }, [selectedFilters, selectedSort]);
-
-  const handleRowSelection = useCallback((selectedRows: []) => {
-    setSelectedRows(selectedRows);
-  }, []);
 
   return (
     <div

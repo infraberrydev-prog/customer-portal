@@ -1,5 +1,5 @@
 import { cloneDeep } from "lodash";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 
 export const DEFAULT_TABLE_ITEMS = 5;
 
@@ -49,6 +49,9 @@ export const useMNTableUtil = () => {
       setPage(nextPage);
     }
   };
+  const handleRowSelection = useCallback((selected: []) => {
+    setSelectedRows(selected);
+  }, []);
 
   return {
     searchValue,
@@ -67,6 +70,6 @@ export const useMNTableUtil = () => {
     handleLoadMoreData,
 
     selectedRows,
-    setSelectedRows,
+    handleRowSelection,
   };
 };
