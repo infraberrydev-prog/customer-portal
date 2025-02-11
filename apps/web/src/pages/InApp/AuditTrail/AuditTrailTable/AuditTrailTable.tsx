@@ -13,7 +13,7 @@ import { GroupUserIcon, NoSearchResult } from "assets/index";
 import { getAuditTrailData } from "services/audit";
 import { AuditTrailMobileColumns, AuditTrailColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useAuditTrailStore } from "./store";
 import { DownloadIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
@@ -23,21 +23,26 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 
 const moduleCheckItems = [
   {
-    label: `Member Management`,
-    name: "member",
-    className: "ion-no-padding ion-no-margin",
+    categoryFilterLabel: "Module",
+    categoriesCheck: [
+      {
+        label: `Member Management`,
+        name: "member",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Audit Trail`,
+        name: "audit",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `User Sessions`,
+        name: "user-session",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
   },
-  {
-    label: `Audit Trail`,
-    name: "audit",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `User Sessions`,
-    name: "user-session",
-    className: "ion-no-padding ion-no-margin",
-  },
-] as MNFormCheckboxProps[];
+] as iCategoryType[];
 
 const AuditTrailTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -151,7 +156,7 @@ const AuditTrailTable = () => {
             />
           </div>
           <MNDataTableFilter
-            chkBoxList={moduleCheckItems}
+            categoryChkBoxList={moduleCheckItems}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
