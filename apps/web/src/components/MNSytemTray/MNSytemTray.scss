@@ -2,22 +2,32 @@
   position: relative;
   display: inline-block;
   z-index: 9999;
+  transition: background-color 300ms ease-in-out;
   &.hr {
-    background-color: #BDEEF4;
+    background-color: #bdeef4;
     border-radius: 8px;
-    border: 1px solid #D6D7D8;
+    border: 1px solid #d6d7d8;
 
     .mn-header-name {
-      color: #383F49;
-    }
-    .mn-header-avatar {
-      background-color: #fff;
-      .mn-avatar-name {
-        color: #13ADEA;
-      }
+      color: #383f49;
     }
     .mn-header-user-role {
       color: var(--ion-color-hr);
+    }
+  }
+  &.employee {
+    border-radius: 8px;
+    border: 1px solid #d6d7d8;
+    background-color: #f6f7f7;
+
+    .mn-header-user-role {
+      color: #858688;
+    }
+  }
+  .mn-header-avatar {
+    background-color: #fff;
+    .mn-avatar-name {
+      color: #13adea;
     }
   }
 }
