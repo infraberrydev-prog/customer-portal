@@ -6,40 +6,15 @@ import MNDataTable from "../../../../../components/Table/MNDataTable/MNDataTable
 import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
 import { add } from "ionicons/icons";
 import MNTableFooterButton from "../../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
-import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { TransactionNoDataIcon, NoSearchResult } from "assets/index";
 import { getMemberEncounters } from "../../../../../services/kpp/members";
-import {
-  MemberEncountersMobileColumns,
-  MemberEncountersColumns,
-} from "./Columns";
-import MNDataTableFilter, {
-  iSelectOptionsProps,
-} from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { MemberEncountersColumns } from "./Columns";
+import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useEncountersStore } from "./store";
 import { isEmpty } from "lodash";
-
-const sortOptions = [
-  {
-    label: "Newest to oldest",
-    value: "Newest to oldest",
-  },
-  {
-    label: "Oldest to newest",
-    value: "Oldest to newest",
-  },
-  {
-    label: "Highest amount to lowest amount",
-    value: "Highest amount to lowest amount",
-  },
-  {
-    label: "Lowest amount to highest amount",
-    value: "Lowest amount to highest amount",
-  },
-] as iSelectOptionsProps[];
 
 const availmentType = [
   {
@@ -81,9 +56,8 @@ const EncountersTable = () => {
     handleSetSearchValue,
     searchValue,
 
-    rowSelection,
-    setRowSelection,
-    getSelectedRows,
+    selectedRows,
+    handleRowSelection,
   } = useMNTableUtil();
 
   const { data: dummyData } = useQuery({
@@ -115,37 +89,11 @@ const EncountersTable = () => {
     };
   }, [searchValue, dummyData]);
 
-  useEffect(() => {
-    console.info("recall");
-    // set it into empty array to hide Encounters table for withou carespan
-    if (dummyData) {
-      handleSetTableData(dummyData as []);
-      // handleSetTableData([]);
-    }
-  }, [dummyData]);
-
   console.log("dataTable, page --- ", dataTable, page, dummyData);
 
   useEffect(() => {
-    console.log("Selected Rows:", getSelectedRows());
-  }, [rowSelection]);
-
-  const RenderTableView = () => {
-    return breakpoint === "laptop" ? (
-      <MNDataTable
-        columns={MemberEncountersColumns}
-        data={dummyData}
-        rowSelection={rowSelection}
-        setRowSelection={setRowSelection}
-        enableRowSelection={true}
-      />
-    ) : (
-      <MNMobileDataTable
-        columns={MemberEncountersMobileColumns}
-        data={dataTable}
-      />
-    );
-  };
+    console.log("Selected Rows:", selectedRows);
+  }, [selectedRows]);
 
   const RenderNoDataView = () => {
     return searchValue ? (
@@ -166,6 +114,7 @@ const EncountersTable = () => {
   useEffect(() => {
     console.info(selectedFilters, selectedSort);
   }, [selectedFilters, selectedSort]);
+
   return (
     <div
       className={`hr-hc-transaction-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -187,12 +136,11 @@ const EncountersTable = () => {
             />
           </div>
           <MNDataTableFilter
-            sortOptions={sortOptions}
             categoryChkBoxList={availmentType}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
-            selectedSort={(data) => {
+            handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
           />
@@ -209,9 +157,12 @@ const EncountersTable = () => {
             </IonLabel>
           </div>
 
-          {/* SHOW MORE */}
-
-          <RenderTableView />
+          <MNDataTable
+            columns={MemberEncountersColumns}
+            data={dummyData}
+            enableRowSelection={true}
+            handleSelectedRow={handleRowSelection}
+          />
 
           <MNTableFooterButton
             btnLabel="Show More"

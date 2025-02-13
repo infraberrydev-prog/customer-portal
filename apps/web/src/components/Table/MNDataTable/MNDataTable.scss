@@ -1,3 +1,9 @@
+.mn-table-cntr-label {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 32px;
+}
 .mn-table-container {
   height: 100%;
   max-height: 392px;
@@ -60,7 +66,16 @@
     &:nth-child(odd) {
       background-color: #ffffff;
     }
+    &.selected {
+      background-color: #e6effa;
+    }
   }
+}
+.mn-row-counter {
+  color: #666668;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 4px;
 }
 
 .mn-link-style {
