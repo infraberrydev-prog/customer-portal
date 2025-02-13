@@ -17,13 +17,14 @@
       "lastname": "Murillo",
       "email": "mmurillo@fxmfg.com",
       "module": "Member Management",
-      "action": "View Module",
-      "info": "email: mmurillo@fxmfg.com",
+      "auditDetailsId": 1,
+      "action": "Update Information",
+      "info": "View Details",
       "ip": "192.168l.213.212",
       "date": "18-JAN-2025 18:45:11 UTC"
     },
     {
-      "id": 2,
+      "id": 3,
       "firstname": "Matt",
       "lastname": "Murillo",
       "email": "mmurillo@fxmfg.com",
