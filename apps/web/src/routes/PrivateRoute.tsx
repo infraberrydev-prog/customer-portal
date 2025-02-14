@@ -17,6 +17,9 @@ import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
 import MemberManagement from "pages/InApp/MemberManagement/MemberManagement";
 import AuditTrail from "pages/InApp/AuditTrail/AuditTrail";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
+import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementForm/MemberManagementForm";
+import MemberManagementView from "pages/InApp/MemberManagement/MemberManagementView/MemberManagementView";
+import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
 
 const PrivateRoutes = () => {
   return [
@@ -54,8 +57,30 @@ const PrivateRoutes = () => {
           element: <Outlet />, // accessPermision
           children: [
             {
+              path: ROUTES_URL.memberManagement.addMember,
+              element: <MemberManagementForm />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.memberManagement.viewMember,
+              element: <MemberManagementView />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
               path: ROUTES_URL.auditTrail.index,
               element: <AuditTrail />,
+            },
+            {
+              path: ROUTES_URL.auditTrail.details,
+              element: <ViewDetails />,
             },
           ],
         },

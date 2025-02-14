@@ -16,6 +16,7 @@ import { useAuthStore } from "../../stores/global/auth";
 import { useBreakpoint } from "../../utils/global";
 import { shallow } from "zustand/shallow";
 import { isEmpty } from "lodash";
+import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
 
 interface iMNSytemTray {
   dropdownItems: {
@@ -41,7 +42,9 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const userRole = useMemo(() => {
-    return authUser?.userDetails?.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+    return pageView === PAGE_VIEW_CONFIG.hr
+      ? "HR Admin"
+      : authUser?.userDetails?.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
   }, [pageView]);
   const userName =
     authUser && authUser.userDetails

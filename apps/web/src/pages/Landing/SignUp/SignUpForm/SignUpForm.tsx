@@ -70,7 +70,7 @@ const SignUpForm = () => {
         value: "yes",
       },
       {
-        label: `No, thanks. I only want to sign up as a MediFlex customer.`,
+        label: `No, thanks. I only want to sign up as a Mediflex customer.`,
         key: "mediflexSignUp",
         value: "no",
       },
@@ -152,7 +152,7 @@ const SignUpForm = () => {
           Next
         </MNButton>
         <div className="mn-policies-container text-center dark">
-          Already a MediFlex member?{" "}
+          Already a Mediflex member?{" "}
           <span
             className="highlight-text"
             onClick={() => {

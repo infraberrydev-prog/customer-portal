@@ -1,3 +1,9 @@
+.mn-table-cntr-label {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  padding-bottom: 32px;
+}
 .mn-table-container {
   height: 100%;
   max-height: 392px;
@@ -22,7 +28,7 @@
     height: 52px;
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 99;
     max-width: 100px;
   }
   .mn-header-label {
@@ -40,6 +46,19 @@
     text-align: center;
     height: 68px;
   }
+  .mn-table-checkbox {
+    padding: 12px 8px 12px 0px;
+    --background: white;
+    --border-color: #d6d7d8;
+    --border-width: 1px;
+    --background-checked: var(--ion-color-dark);
+    --border-color-checked: var(--ion-color-primary);
+    --checkbox-background-checked: #e6effa;
+    --checkmark-color: var(--ion-color-primary);
+    &::part(container) {
+      padding: 2px;
+    }
+  }
   .mn-table-row {
     &:nth-child(even) {
       background-color: #f9f9f9;
@@ -47,7 +66,16 @@
     &:nth-child(odd) {
       background-color: #ffffff;
     }
+    &.selected {
+      background-color: #e6effa;
+    }
   }
+}
+.mn-row-counter {
+  color: #666668;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 4px;
 }
 
 .mn-link-style {

@@ -16,55 +16,14 @@ import {
   MemberManagementMobileColumns,
   MemberManagementColumns,
 } from "./Columns";
-import MNDataTableFilter, {
-  iSelectOptionsProps,
-} from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
-import { useMemberManagementStore } from "./store";
+import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { useMemberManagementStore } from "../store";
 import { AddUserIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 
-const sortOptions = [
-  {
-    label: "Newest to oldest",
-    value: "Newest to oldest",
-  },
-  {
-    label: "Oldest to newest",
-    value: "Oldest to newest",
-  },
-  {
-    label: "Highest amount to lowest amount",
-    value: "Highest amount to lowest amount",
-  },
-  {
-    label: "Lowest amount to highest amount",
-    value: "Lowest amount to highest amount",
-  },
-] as iSelectOptionsProps[];
-
-const mmType = [
-  {
-    label: `All`,
-    name: "all",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Health Screening`,
-    name: "healthScreening",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Prescription`,
-    name: "prescription",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Consultation`,
-    name: "consultation",
-    className: "ion-no-padding ion-no-margin",
-  },
-] as MNFormCheckboxProps[];
+import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { MEMBER_FILTER } from "../config";
 
 const MemberManagementTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -74,10 +33,12 @@ const MemberManagementTable = () => {
     dataTable,
     handleSetTableData,
     page,
-    handleLoadMoreData,
     handleSetSearchValue,
     searchValue,
   } = useMNTableUtil();
+  const { showDialog } = useMNDialogStore();
+
+  console.log("selectedFilters ---- ", selectedFilters);
 
   const { data: dummyData } = useQuery({
     queryKey: ["GET_HEALTH_CREDITS"],
@@ -151,7 +112,10 @@ const MemberManagementTable = () => {
           iconSlot="start"
           className="mm-button-add-member"
           handleOnClick={() => {
-            handleLoadMoreData(dummyData);
+            showDialog({
+              dialogComponent: <ShareInfoConsentDialog />,
+              hideCloseBtn: true,
+            });
           }}
         />
       </>
@@ -183,18 +147,24 @@ const MemberManagementTable = () => {
             />
           </div>
           <MNDataTableFilter
-            sortOptions={sortOptions}
-            chkBoxList={mmType}
+            categoryChkBoxList={MEMBER_FILTER}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
-            selectedSort={(data) => {
+            handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
           />
         </div>
         <div className="add-member-cta">
-          <MNButton>
+          <MNButton
+            onClick={() =>
+              showDialog({
+                dialogComponent: <ShareInfoConsentDialog />,
+                hideCloseBtn: true,
+              })
+            }
+          >
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>

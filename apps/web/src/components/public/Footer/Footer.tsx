@@ -101,7 +101,7 @@ const Footer = () => {
           <FooterLogo />
         </div>
         <div className="copy-right-text">
-          {` MediFlex © ${dayjs(new Date()).year()}. All rights reserved.`}
+          {`Mediflex © ${dayjs(new Date()).year()}. All rights reserved.`}
         </div>
         <div className="social-links">
           <a

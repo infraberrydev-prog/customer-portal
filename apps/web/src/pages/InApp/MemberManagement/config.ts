@@ -1,0 +1,41 @@
+
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
+
+export const MEMBER_FILTER = [
+  {
+    categoryFilterLabel: "Gender",
+    categoriesCheck: [
+      {
+        label: `Male`,
+        name: "male",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Female`,
+        name: "female",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ]
+  },
+  {
+    categoryFilterLabel: "Status",
+    categoriesCheck: [
+      {
+        label: `Active`,
+        name: "active",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Inactive`,
+        name: "inactive",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Enrolled`,
+        name: "enrolled",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ]
+  },
+
+] as iCategoryType[];

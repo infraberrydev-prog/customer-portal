@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation, useParams } from "react-router-dom";
 
 import InApp from "../pages/InApp";
 import { useAuthStore } from "../stores/global/auth";
@@ -15,6 +15,7 @@ import WarningLogOut from "./WarningLogOut";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
+  const { id } = useParams();
   const [authUser, pageView, userAllowedUrls, authToken] = useAuthStore(
     (store) => [
       store.authUser,
@@ -52,7 +53,10 @@ const AuthenticatedContainer = () => {
     // TODO: transfer and recheck implementation once PERMISSION / RBAC ready
     const isLocationExists = find(
       userAllowedUrls,
-      (url: string) => url === location.pathname
+      (url: string) =>
+        url === location.pathname ||
+        (url.includes(":id") &&
+          url.replace(":id", id ? id.toString() : "") === location.pathname)
     );
     console.log("isLocationExists ---- ", isLocationExists, userAllowedUrls);
     if (
@@ -67,7 +71,6 @@ const AuthenticatedContainer = () => {
       } else {
         goTo(ROUTES_URL.memberManagement.index);
       }
-      
     }
   }, [location, pageView, sideMenuItems]);
 

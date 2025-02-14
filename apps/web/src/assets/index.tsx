@@ -18,11 +18,13 @@ import LinkedInIcon from "./socials/linkedin.svg?react";
 import LockIcon from "./lock-icon.svg?react";
 import LinkIcon from "./link-icon.svg?react";
 import SuccessGreenCircleCheck from "./success-green-circle-check.svg?react";
+import SuccessOutlinedGray from "./success-outlined-gray.svg?react";
 import HealthGoalNoDataIcon from "./health-goal-no-data.svg?react";
 import ProductsNoDataIcon from "./product-no-data-icon.svg?react";
 import TransactionNoDataIcon from "./transaction-no-data-icon.svg?react";
 import SortUpDownArrowIcon from "./sort-updown-arrow.svg?react";
 import InfoBlueCircleIcon from "./info-blue-icon.svg?react";
+import InfoYellowCircleIcon from "./info-yellow-icon.svg?react";
 import SettingNoDataIcon from "./setting-no-data-icon.svg?react";
 import NoSearchResult from "./no-search-result.svg?react";
 import DisburseCoinNumber from "./disburse-coin-number.svg?react";
@@ -30,6 +32,7 @@ import FillterIcon from "./filter.svg?react";
 import FileCodeIcon from "./file-code.svg?react";
 import GroupUserIcon from "./group-user-icon.svg?react";
 import AddUserIcon from "./add-user-icon.svg?react";
+import XLSIcon from "./xls-icon.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -42,6 +45,7 @@ import SummaryIcon from "./summary.svg?react";
 import SuccessStarsIcon from "./success-stars.svg?react";
 import DownloadIcon from "./download.svg?react";
 import FileIcon from "./file.svg?react";
+import UserIcon from "./user-icon.svg?react";
 
 import KppLogo from "./kpp/kpp-logo.svg?react";
 import CareSpanLogo from "./kpp/carespan-logo.svg?react";
@@ -73,11 +77,13 @@ export {
   LockIcon,
   LinkIcon,
   SuccessGreenCircleCheck,
+  SuccessOutlinedGray,
   HealthGoalNoDataIcon,
   ProductsNoDataIcon,
   TransactionNoDataIcon,
   SortUpDownArrowIcon,
   InfoBlueCircleIcon,
+  InfoYellowCircleIcon,
   SettingNoDataIcon,
   NoSearchResult,
   DisburseCoinNumber,
@@ -93,4 +99,6 @@ export {
   FileCodeIcon,
   GroupUserIcon,
   AddUserIcon,
+  XLSIcon,
+  UserIcon,
 };

@@ -12,10 +12,8 @@ import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
 import { getAuditTrailData } from "services/audit";
 import { AuditTrailMobileColumns, AuditTrailColumns } from "./Columns";
-import MNDataTableFilter, {
-  iSelectOptionsProps,
-} from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useAuditTrailStore } from "./store";
 import { DownloadIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
@@ -23,47 +21,28 @@ import { MNButton } from "components/MNButton/MNButton";
 import MNPagination from "components/MNPagination/MNPagination";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 
-const sortOptions = [
+const moduleCheckItems = [
   {
-    label: "Newest to oldest",
-    value: "Newest to oldest",
+    categoryFilterLabel: "Module",
+    categoriesCheck: [
+      {
+        label: `Member Management`,
+        name: "member",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Audit Trail`,
+        name: "audit",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `User Sessions`,
+        name: "user-session",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
   },
-  {
-    label: "Oldest to newest",
-    value: "Oldest to newest",
-  },
-  {
-    label: "Highest amount to lowest amount",
-    value: "Highest amount to lowest amount",
-  },
-  {
-    label: "Lowest amount to highest amount",
-    value: "Lowest amount to highest amount",
-  },
-] as iSelectOptionsProps[];
-
-const mmType = [
-  {
-    label: `All`,
-    name: "all",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Health Screening`,
-    name: "healthScreening",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Prescription`,
-    name: "prescription",
-    className: "ion-no-padding ion-no-margin",
-  },
-  {
-    label: `Consultation`,
-    name: "consultation",
-    className: "ion-no-padding ion-no-margin",
-  },
-] as MNFormCheckboxProps[];
+] as iCategoryType[];
 
 const AuditTrailTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -154,6 +133,7 @@ const AuditTrailTable = () => {
   useEffect(() => {
     console.info(selectedFilters, selectedSort);
   }, [selectedFilters, selectedSort]);
+
   return (
     <div
       className={`hr-audit-trail-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -176,12 +156,11 @@ const AuditTrailTable = () => {
             />
           </div>
           <MNDataTableFilter
-            sortOptions={sortOptions}
-            chkBoxList={mmType}
+            categoryChkBoxList={moduleCheckItems}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
             }}
-            selectedSort={(data) => {
+            handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
           />

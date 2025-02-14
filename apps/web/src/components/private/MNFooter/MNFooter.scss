@@ -16,15 +16,21 @@
     }
   }
 }
-
-.mn-footer-link {
-  cursor: pointer;
-  text-decoration: none;
+.mn-footer-link-container {
   color: #858688;
   font-size: 12px;
-  font-weight: 600;
   line-height: 20px;
-  text-align: center;
+  display: flex;
+  gap: 5px;
+  span {
+    white-space: nowrap;
+  }
+  .mn-footer-link {
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+  }
 }
 
 .mn-private-footer {

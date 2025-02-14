@@ -1,0 +1,23 @@
+.file-removal-dialog {
+  padding: 24px;
+  width: 400px;
+  text-align: center;
+}
+.file-removal-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  margin-bottom: 16px;
+}
+.mn-file-removal-btn {
+  --background-hover-opacity: 0;
+  --background: #b70000;
+}
+
+.file-removal-dialog {
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}

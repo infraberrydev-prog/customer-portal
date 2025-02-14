@@ -21,9 +21,12 @@ const ROUTES_URL = {
   },
   memberManagement: {
     index: "/member-management",
+    addMember: "/member-management/add",
+    viewMember: "/member-management/view/id", // id is static for now
   },
   auditTrail: {
     index: "/audit-trail",
+    details: "/audit-trail/details/:id", // note: should use the params :id, not id
   },
   healthCredits: {
     index: "/health-credits",
@@ -55,7 +58,7 @@ const ROUTES_URL = {
     index: "/authentication",
   },
   member: {
-    index: "/sign-up/member/kpp"
+    index: "/sign-up/member/kpp",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

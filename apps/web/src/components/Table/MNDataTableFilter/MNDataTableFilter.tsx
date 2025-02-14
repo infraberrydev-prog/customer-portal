@@ -1,4 +1,7 @@
-import { FC, useEffect, useState, useRef } from "react";
+import { FC, useEffect, useState, useRef, useMemo, Fragment } from "react";
+import pickBy from "lodash/pickBy";
+import identity from "lodash/identity";
+import isEmpty from "lodash/isEmpty";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { IonSelect, IonSelectOption, IonLabel } from "@ionic/react";
@@ -12,8 +15,25 @@ import {
   MNFormCheckbox,
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
-import dayjs from "dayjs";
 
+const DEFAULT_SORT_OPTIONS = [
+  {
+    label: "Newest to oldest",
+    value: "new-old",
+  },
+  {
+    label: "Oldest to newest",
+    value: "old-new",
+  },
+  {
+    label: "Highest amount to lowest amount",
+    value: "high-low",
+  },
+  {
+    label: "Lowest amount to highest amount",
+    value: "low-high",
+  },
+] as iSelectOptionsProps[];
 export interface iSelectOptionsProps {
   label: string;
   value: string;
@@ -25,36 +45,41 @@ export interface iFilterForm {
   [key: string]: string;
 }
 
+export interface iCategoryType {
+  categoryFilterLabel: string;
+  categoriesCheck: MNFormCheckboxProps[];
+}
 interface iMNDataTableFilter {
-  onFilterSubmitted: (data: iFilterForm) => void;
-  selectedSort: (value: string) => void;
-  sortOptions: iSelectOptionsProps[];
-  chkBoxList: MNFormCheckboxProps[];
+  onFilterSubmitted: (data: iFilterForm | null) => void;
+  handleSelectedSort: (value: string) => void;
+  categoryChkBoxList?: iCategoryType[];
+  sortOptions?: iSelectOptionsProps[];
   className?: string | "";
 }
 
 const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
-  selectedSort,
-  sortOptions,
-  chkBoxList,
+  handleSelectedSort,
+  sortOptions = DEFAULT_SORT_OPTIONS,
+  categoryChkBoxList,
   className,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, resetField } = useFormMethods;
-  const [sort, setSort] = useState("");
+  const { handleSubmit, resetField, getValues } = useFormMethods;
+  const [sort, setSort] = useState<string | null>(null);
   const [openFilter, setOpenFilter] = useState(false);
+  const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
-
   const dateFromField: MNFormDateInputProps = {
     label: "Date From",
     name: "dateFrom",
     title: "Date From",
     presentation: "date",
   };
+
   const dateToField: MNFormDateInputProps = {
     label: "Date To",
     name: "dateTo",
@@ -63,25 +88,23 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   };
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
-    console.log("data -- ", data);
-    const dateFrom = dayjs(data.dateFrom).toString();
-    console.log("dateFrom ---- ", dateFrom);
+    const filterData = data && !isEmpty(data) && pickBy(data, identity);
 
-    if (data && onFilterSubmitted) {
+    if (filterData && onFilterSubmitted) {
       const checkboxList: string[] = [];
-      Object.entries(data).forEach(([key, value]) => {
+      Object.entries(filterData).forEach(([key, value]) => {
         if (key !== "dateFrom" && key !== "dateTo" && value) {
           checkboxList.push(key);
         }
       });
       const payload = {
-        dateFrom: data.dateFrom || "",
-        dateTo: data.dateTo || "",
+        dateFrom: filterData.dateFrom || "",
+        dateTo: filterData.dateTo || "",
         list: checkboxList.join(","),
       };
 
       if (onFilterSubmitted) {
-        onFilterSubmitted(payload);
+        onFilterSubmitted(!isEmpty(filterData) ? payload : null);
       }
     }
 
@@ -96,16 +119,19 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     resetField("dateFrom", {
       defaultValue: "",
     });
-    chkBoxList.map((item) => {
-      resetField(item.name, {
-        defaultValue: undefined,
-      });
+    categoryChkBoxList?.map((item) => {
+      item.categoriesCheck?.map((chkbox) =>
+        resetField(chkbox.name, {
+          defaultValue: undefined,
+        })
+      );
     });
+    setElemId(`force_${Math.random()}`);
   };
 
   useEffect(() => {
     if (sort) {
-      selectedSort(sort);
+      handleSelectedSort(sort);
     }
   }, [sort]);
 
@@ -125,7 +151,48 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-  console.log(openFilter);
+  const filterValues = getValues() && pickBy(getValues(), identity);
+  const renderForm = useMemo(() => {
+    return (
+      <div className="mn-filter-contents" ref={filterRef}>
+        <FormProvider {...useFormMethods}>
+          <div className="filter-content-header">Filter by</div>
+          <div className="mn-dt-list-ctn">
+            <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+              <MNFormDateInput
+                className="user-info-inputs"
+                {...dateFromField}
+              />
+            </div>
+            <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+              <MNFormDateInput className="user-info-inputs" {...dateToField} />
+            </div>
+            <div className="mn-flex gap-16 column">
+              {categoryChkBoxList?.map((catItem, i) => (
+                <Fragment key={i}>
+                  <div className="filter-content-header">
+                    {catItem.categoryFilterLabel}
+                  </div>
+                  <div className="filter-checkbox-list" key={elemId}>
+                    {catItem.categoriesCheck?.map((chkbox, x) => (
+                      <MNFormCheckbox key={x} {...chkbox} />
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+          </div>
+        </FormProvider>
+        <div className="consent-action-btns">
+          <MNButton fill="outline" color="primary" onClick={resetFields}>
+            Reset
+          </MNButton>
+          <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
+        </div>
+      </div>
+    );
+  }, [filterValues, openFilter, elemId]);
+
   return (
     <div className={`mn-dt-sort-filter-container ${className}`}>
       <div className="mn-dt-sort-cntr">
@@ -140,23 +207,30 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           justify="start"
           value={sort}
           onIonChange={({ detail: { value } }) => {
-            console.log("calling internal change --", value);
             setSort(value);
           }}
         >
           <IonLabel className="mn-dt-sort-selection-label" slot="start">
-            <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
+            <div className="mn-sort-label-marker">
+              <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
+              {sort && !isEmpty(sort) && <div className="mn-sort-marker" />}
+            </div>
             Sort
           </IonLabel>
-          {sortOptions.map((option) => (
-            <IonSelectOption
-              key={option.label}
-              className="mn-dt-sort-select-option"
-              value={option.value}
-            >
-              {option.label}
-            </IonSelectOption>
-          ))}
+          <>
+            {sortOptions.map((option) => (
+              <IonSelectOption
+                key={option.value}
+                className="mn-dt-sort-select-option"
+                value={option.value}
+              >
+                {option.label}
+              </IonSelectOption>
+            ))}
+          </>
+          <IonSelectOption key={null} className="sort-clear" value={null}>
+            Clear
+          </IonSelectOption>
         </IonSelect>
       </div>
       <div className="mn-dt-filter-cntr">
@@ -164,43 +238,15 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           onClick={() => setOpenFilter(!openFilter)}
           className="mn-dt-filter-cta"
         >
-          <FillterIcon /> Filter
+          <FillterIcon />
+          <div className="mn-filter-label-marker">
+            <div>Filter</div>
+            {!isEmpty(filterValues) && <div className="mn-filter-marker" />}
+          </div>
         </div>
         {openFilter && (
           <div className="ion-padding mn-dt-filter-content-fields">
-            <div className="mn-filter-contents" ref={filterRef}>
-              <FormProvider {...useFormMethods}>
-                <div className="filter-content-header">Filter by</div>
-                <div className="mn-dt-list-ctn">
-                  <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-                    <MNFormDateInput
-                      className="user-info-inputs"
-                      {...dateFromField}
-                    />
-                  </div>
-                  <div className="mn-flex item-center gap-16 user-inputs-ctnr">
-                    <MNFormDateInput
-                      className="user-info-inputs"
-                      {...dateToField}
-                    />
-                  </div>
-                  <div className="mn-flex gap-16 column">
-                    <div className="filter-content-header">Availment Type</div>
-                    <div className="filter-checkbox-list">
-                      {chkBoxList.map((chkbox, i) => (
-                        <MNFormCheckbox key={i} {...chkbox} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </FormProvider>
-              <div className="consent-action-btns">
-                <MNButton fill="outline" color="primary" onClick={resetFields}>
-                  Reset
-                </MNButton>
-                <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
-              </div>
-            </div>
+            {renderForm}
           </div>
         )}
       </div>
