@@ -40,6 +40,7 @@ export const HR_ALLOWED_URLS = [
   ROUTES_URL.healthConfig.index,
   ROUTES_URL.healthConfig.setup,
   ROUTES_URL.companyProfile.index,
+  ROUTES_URL.profile.index,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [

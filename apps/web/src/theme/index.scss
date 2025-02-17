@@ -119,6 +119,9 @@ ion-content::part(scroll) {
   &.column {
     flex-direction: column;
   }
+  &.row {
+    flex-direction: row;
+  }
   &.gap-8 {
     gap: 8px;
   }
@@ -281,8 +284,8 @@ ion-content::part(scroll) {
   }
 
   &.inactive {
-    background-color: #EFEFF0;
-    color: #A3A7AB;
+    background-color: #efeff0;
+    color: #a3a7ab;
   }
 }
 
@@ -316,6 +319,12 @@ ion-content::part(scroll) {
   border-style: solid;
   border-color: #d6d7d8;
   background-color: #ffffff;
+  &.card-padding-24 {
+    padding: 24px;
+  }
+  &.card-padding-16 {
+    padding: 16px;
+  }
 }
 .Toastify__toast {
   border-radius: 4px;
