@@ -6,8 +6,10 @@ import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { KeyValuePair } from "../KeyPair/KeyValuePair";
+import { useBreakpoint } from "../../../../../utils/global";
 
 const IdWidget = () => {
+  const breakpoint = useBreakpoint();
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
@@ -15,14 +17,14 @@ const IdWidget = () => {
 
         {/* National ID Section */}
         <div className="mn-card card-padding-16 mn-flex column gap-16">
-          <div className="id-logo-verified-container">
-            <div className="profile-details-subtitle">
-              Philippine Statistics Authority
-            </div>
-            <IonImg className="mm-view-img" src={philSysPng} />
-            <div className="id-verified-cntnr">
-              Verified
-              <IonImg className="verified-icon" src={verifiedPng} />
+          <div className={`id-logo-verified-container ${breakpoint}`}>
+            <div className="id-type-label">Philippine Statistics Authority</div>
+            <div className="mn-flex gap-8">
+              <IonImg className="mm-view-img" src={philSysPng} />
+              <div className="id-verified-cntnr">
+                Verified
+                <IonImg className="verified-icon" src={verifiedPng} />
+              </div>
             </div>
           </div>
           <div className="mn-flex wrap gap-8">
@@ -33,12 +35,14 @@ const IdWidget = () => {
 
         {/* PhilHealth ID Section */}
         <div className="mn-card card-padding-16 mn-flex column gap-16">
-          <div className="id-logo-verified-container">
-            <div className="profile-details-subtitle">PhilHealth ID</div>
-            <IonImg className="mm-view-img" src={philHealthLogo} />
-            <div className="id-verified-cntnr">
-              Verified
-              <IonImg className="verified-icon" src={verifiedPng} />
+          <div className={`id-logo-verified-container ${breakpoint}`}>
+            <div className="id-type-label">PhilHealth ID</div>
+            <div className="mn-flex gap-8">
+              <IonImg className="mm-view-img" src={philHealthLogo} />
+              <div className="id-verified-cntnr">
+                Verified
+                <IonImg className="verified-icon" src={verifiedPng} />
+              </div>
             </div>
           </div>
           <div className="mn-flex wrap gap-8">

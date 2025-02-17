@@ -5,13 +5,19 @@
   justify-content: center;
   padding: 32px 0;
   border-radius: 12px;
-
   .profile-photo-content {
     display: flex;
     align-items: center;
     max-width: 465px;
     gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
 
+    .profile-id-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
     .id-photo {
       width: 120px;
       height: 120px;
@@ -24,6 +30,8 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       .mn-status-container {
         text-transform: capitalize;
       }

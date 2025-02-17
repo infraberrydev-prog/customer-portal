@@ -11,6 +11,10 @@
     font-size: 32px;
     line-height: 40px;
   }
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+  }
 }
 .profile-details-container {
   margin-top: 20px;
@@ -43,8 +47,5 @@
         width: 66px;
       }
     }
-  }
-
-  .card-header-title {
   }
 }
