@@ -1,4 +1,4 @@
-import { IonLabel, IonImg } from "@ionic/react";
+import { IonLabel } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./EmployeeView.scss";
 import HomeBanner from "./HomeBanner/HomeBanner";
@@ -9,10 +9,8 @@ import { useBreakpoint } from "../../../../utils/global";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
-import mediflexCard from "assets/banners/mediflexCard.png";
-import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
-import QRCode from "assets/genericPNG/MediflexQR.png";
 import ReactMarkdown from "react-markdown";
+import MemberCard from "./MemberCard/MemberCard";
 
 const HOME_OPTIONS = [
   {
@@ -49,15 +47,7 @@ const EmployeeView = () => {
           </IonLabel>
         </div>
         <div className="card-container">
-          <div className="mediflex-card-content">
-            <IonImg className="mdeflex-img-bg" src={mediflexCard} />
-            <IonImg className="mdeflex-img-company" src={fxLogo} />
-            <IonLabel className="member-name">Juan S. Dela Cruz</IonLabel>
-            <IonLabel className="member-id">**** **** **** 0098</IonLabel>
-            <div className="qr-container">
-              <IonImg className="mdeflex-img-qr" src={QRCode} />
-            </div>
-          </div>
+          <MemberCard />
           <div className="employee-options mn-card secondary mn-bd-color">
             {HOME_OPTIONS.map((option, index) => (
               <div className="employee-option" key={index}>

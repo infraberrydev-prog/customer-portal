@@ -1,0 +1,41 @@
+.mediflex-card-content {
+  position: relative;
+  width: 405px;
+  height: 224px;
+  max-width: 377px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  .member-name {
+    color: #21272a;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .member-id {
+    color: #666668;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .mdeflex-img-bg {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    left: 0;
+  }
+
+  .mdeflex-img-company {
+    width: 147px;
+  }
+
+  .qr-container {
+    display: flex;
+    justify-content: end;
+    .mdeflex-img-qr {
+      width: 46px;
+    }
+  }
+}
