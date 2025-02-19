@@ -2,7 +2,7 @@ import {
   // AccountsIcon,
   // HealthConfigIcon,
   // HeartIcon,
-  // HomeIcon,
+  HomeIcon,
   // ProductsIcon,
   // WalletIcon,
   TablerStethoscope,
@@ -44,13 +44,11 @@ export const HR_ALLOWED_URLS = [
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
-  // {
-  //   url: ROUTES_URL.home.index,
-  //   text: "Home",
-  //   icon: <HomeIcon />,
-  //   hidden: true,
-  //   disabled: true,
-  // },
+  {
+    url: ROUTES_URL.home.index,
+    text: "Home",
+    icon: <HomeIcon />,
+  },
   {
     url: ROUTES_URL.konsultaProfile.index,
     text: "Konsulta Profile",

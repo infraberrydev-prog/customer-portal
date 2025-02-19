@@ -4,6 +4,12 @@
   justify-content: space-between;
   column-gap: 10px;
   width: 100%;
+
+  &.mobile,
+  &.tablet {
+    flex-direction: column;
+    row-gap: 20px;
+  }
   .home-banner-img {
     height: 100%;
     object-fit: cover;
