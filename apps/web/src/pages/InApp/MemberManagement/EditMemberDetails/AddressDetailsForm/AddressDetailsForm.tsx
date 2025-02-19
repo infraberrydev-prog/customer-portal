@@ -1,5 +1,5 @@
 import { FormProvider, useForm } from "react-hook-form";
-import "./MemberEmpAddressEdit.scss";
+import "./AddressDetailsForm.scss";
 import {
   MNFormInput,
   MNFormInputProps,
@@ -33,7 +33,7 @@ interface iEmployeeAddressForm {
   permanentZipCode: string;
 }
 
-const MemberEmpAddressEdit = () => {
+const AddressDetailsForm = () => {
   const useFormMethods = useForm<iEmployeeAddressForm>({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -347,4 +347,4 @@ const MemberEmpAddressEdit = () => {
   );
 };
 
-export default MemberEmpAddressEdit;
+export default AddressDetailsForm;

@@ -1,5 +1,5 @@
 import { FormProvider, useForm } from "react-hook-form";
-import "./MemberEmploymentInfoEdit.scss";
+import "./EmploymentInfoForm.scss";
 import {
   MNFormInput,
   MNFormInputProps,
@@ -19,7 +19,7 @@ interface iEmployeeInfoForm {
   grossMonthlySalary: string;
 }
 
-const MemberEmploymentInfoView = () => {
+const EmploymentInfoForm = () => {
   const useFormMethods = useForm<iEmployeeInfoForm>({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -153,4 +153,4 @@ const MemberEmploymentInfoView = () => {
   );
 };
 
-export default MemberEmploymentInfoView;
+export default EmploymentInfoForm;

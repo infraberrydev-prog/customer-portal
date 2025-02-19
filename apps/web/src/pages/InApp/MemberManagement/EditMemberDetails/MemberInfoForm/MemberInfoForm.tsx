@@ -1,6 +1,6 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import photoId from "assets/genericPNG/generic-photo-id.png";
-import "./MemberInformationEdit.scss";
+import "./MemberInfoForm.scss";
 import { useMemberManagementStore } from "../../store";
 import { UserIcon } from "assets/index";
 import {
@@ -45,7 +45,7 @@ interface iMemberForm {
   dateOfBirth: number;
 }
 
-const MemberInformationEdit = () => {
+const MemberInfoForm = () => {
   const { memberDetails } = useMemberManagementStore();
 
   const useFormMethods = useForm<iMemberForm>({
@@ -447,4 +447,4 @@ const MemberInformationEdit = () => {
   );
 };
 
-export default MemberInformationEdit;
+export default MemberInfoForm;
