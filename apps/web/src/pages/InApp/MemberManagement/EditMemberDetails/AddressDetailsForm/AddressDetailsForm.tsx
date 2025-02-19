@@ -1,4 +1,4 @@
-import { FormProvider, useForm } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import "./AddressDetailsForm.scss";
 import {
   MNFormInput,
@@ -20,7 +20,7 @@ import { Province } from "types/User/location";
 import { shallow } from "zustand/shallow";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
 
-interface iEmployeeAddressForm {
+export type iEmployeeAddressForm = {
   currentStreetAddress: string;
   currentProvince: string;
   currentMunicipality: string;
@@ -31,15 +31,10 @@ interface iEmployeeAddressForm {
   permanentMunicipality: string;
   permanentBarangay: string;
   permanentZipCode: string;
-}
+};
 
 const AddressDetailsForm = () => {
-  const useFormMethods = useForm<iEmployeeAddressForm>({
-    mode: "onChange",
-    reValidateMode: "onChange",
-  });
-
-  const { watch, resetField } = useFormMethods;
+  const { watch, resetField } = useFormContext<iEmployeeAddressForm>();
 
   const currentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -281,69 +276,67 @@ const AddressDetailsForm = () => {
   };
 
   return (
-    <FormProvider {...useFormMethods}>
-      <div className="mm-view-details">
-        <div className="mm-view-detals-header">
-          <div className="member-view-subtitle">Current Address</div>
-        </div>
+    <div className="mm-view-details">
+      <div className="mm-view-detals-header">
+        <div className="member-view-subtitle">Current Address</div>
+      </div>
 
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <MNFormInput
-              className="mi-middle-name-inputs"
-              {...currentStreetAddressField}
-            />
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormSearchAutoComplete {...currentProvinceField} />
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormSelectInput {...currentMunicipalityField} />
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormInput
-              className="mi-middle-name-inputs"
-              {...currentBarangayField}
-            />
-          </div>
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput
+            className="mi-middle-name-inputs"
+            {...currentStreetAddressField}
+          />
         </div>
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <MNFormInput {...currentZipCodeField} onKeyDown={handleKeyDown} />
-          </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormSearchAutoComplete {...currentProvinceField} />
         </div>
-
-        <div className="mm-view-detals-header">
-          <div className="member-view-subtitle">Permanent Address</div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormSelectInput {...currentMunicipalityField} />
         </div>
-
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <MNFormInput
-              className="mi-middle-name-inputs"
-              {...permanentStreetAddressField}
-            />
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormSearchAutoComplete {...permanentProvinceField} />
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormSelectInput {...permanentMunicipalityField} />
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormInput
-              className="mi-middle-name-inputs"
-              {...permanentBarangayField}
-            />
-          </div>
-        </div>
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <MNFormInput {...permanentZipCodeField} onKeyDown={handleKeyDown} />
-          </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput
+            className="mi-middle-name-inputs"
+            {...currentBarangayField}
+          />
         </div>
       </div>
-    </FormProvider>
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput {...currentZipCodeField} onKeyDown={handleKeyDown} />
+        </div>
+      </div>
+
+      <div className="mm-view-detals-header">
+        <div className="member-view-subtitle">Permanent Address</div>
+      </div>
+
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput
+            className="mi-middle-name-inputs"
+            {...permanentStreetAddressField}
+          />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormSearchAutoComplete {...permanentProvinceField} />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormSelectInput {...permanentMunicipalityField} />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput
+            className="mi-middle-name-inputs"
+            {...permanentBarangayField}
+          />
+        </div>
+      </div>
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput {...permanentZipCodeField} onKeyDown={handleKeyDown} />
+        </div>
+      </div>
+    </div>
   );
 };
 

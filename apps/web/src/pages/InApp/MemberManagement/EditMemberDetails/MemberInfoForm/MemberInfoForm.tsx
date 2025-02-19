@@ -7,7 +7,7 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { FormProvider, useForm } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
@@ -31,28 +31,22 @@ import { find, isEmpty } from "lodash";
 import { iStaticOptions } from "types/Global/constants";
 import { Province } from "types/User/location";
 
-interface iMemberForm {
+export type iMemberInfoForm = {
   firstName: string;
   lastName: string;
   middleName?: string;
   extensionName?: string;
-  gender: iSelectOptions;
-  streetAddress: string;
-  placeOfBirthMunicipality: iSelectOptions | null;
-  placeOfBirthProvince: iSearchSelectOptions;
-  emailAddress: string;
-  contactNumber: string;
-  dateOfBirth: number;
-}
+  gender: iSelectOptions | string;
+  placeOfBirthMunicipality: iSelectOptions | string;
+  placeOfBirthProvince: iSearchSelectOptions | string;
+  personalEmailAddress: string;
+  personalMobileNumber: string;
+  dateOfBirth: string;
+};
 
 const MemberInfoForm = () => {
   const { memberDetails } = useMemberManagementStore();
-
-  const useFormMethods = useForm<iMemberForm>({
-    mode: "onChange",
-    reValidateMode: "onChange",
-  });
-  const { watch, resetField } = useFormMethods;
+  const { watch, resetField } = useFormContext<iMemberInfoForm>();
 
   const firstNameField: MNFormInputProps = {
     label: "First Name",
@@ -94,7 +88,7 @@ const MemberInfoForm = () => {
 
   const personalEmailField: MNFormInputProps = {
     label: "Personal Email Address",
-    name: "personalEmail",
+    name: "personalEmailAddress",
     type: "text",
     showRequiredMarker: true,
     placeholder: "email@domain.ph",
@@ -105,7 +99,7 @@ const MemberInfoForm = () => {
 
   const personalMobileNumberField: MNFormInputProps = {
     label: "Personal Mobile Number",
-    name: "personalEmail",
+    name: "personalMobileNumber",
     type: "text",
     showRequiredMarker: true,
     placeholder: "+63 XXX XXX XXXX",
@@ -346,103 +340,95 @@ const MemberInfoForm = () => {
         <div className="member-view-subtitle">Member Information</div>
       </div>
 
-      <FormProvider {...useFormMethods}>
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormInput
-                className="mi-first-name-inputs"
-                {...firstNameField}
-              />
-            </div>
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormInput
-                className="mi-middle-name-inputs"
-                {...middleNameField}
-              />
-            </div>
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormInput className="mi-last-name-inputs" {...lastNameField} />
-            </div>
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormInput
-                className="mi-extension-name-inputs"
-                {...extensionNameField}
-              />
-            </div>
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput className="mi-first-name-inputs" {...firstNameField} />
           </div>
         </div>
-
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormInput
-                className="mi-personal-email-inputs"
-                {...personalEmailField}
-              />
-            </div>
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormInput
-                className="mi-personal-mobile-inputs"
-                {...personalMobileNumberField}
-              />
-            </div>
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormSelectInput
-                className="mi-gender-inputs"
-                {...genderField}
-              />
-            </div>
-          </div>
-          <div className="mm-view-details-content cols-4">
-            <div className="mn-flex">
-              <MNFormDateInput {...dateOfBirthField} isFormComponent />
-            </div>
-          </div>
-        </div>
-
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
             <MNFormInput
-              className="mi-mothers-name-inputs"
-              {...mothersNameField}
+              className="mi-middle-name-inputs"
+              {...middleNameField}
             />
           </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormSelectInput
-              className="mi-civil-status-inputs"
-              {...civilStatusField}
-            />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput className="mi-last-name-inputs" {...lastNameField} />
           </div>
-          <div className="mm-view-details-content cols-4">
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
             <MNFormInput
-              className="mi-nationality-inputs"
-              {...nationalityField}
+              className="mi-extension-name-inputs"
+              {...extensionNameField}
             />
           </div>
-          <div className="mm-view-details-content cols-4" />
         </div>
-        <div className="mm-view-details-content-row">
-          <div className="mm-view-details-content cols-4">
-            <MNFormSearchAutoComplete {...placeOfBirthProvinceField} />
+      </div>
+
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-personal-email-inputs"
+              {...personalEmailField}
+            />
           </div>
-          <div className="mm-view-details-content cols-4">
-            <MNFormSelectInput {...placeOfBirthMunicipalityField} />
-          </div>
-          <div className="mm-view-details-content cols-4" />
-          <div className="mm-view-details-content cols-4" />
         </div>
-      </FormProvider>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-personal-mobile-inputs"
+              {...personalMobileNumberField}
+            />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormSelectInput className="mi-gender-inputs" {...genderField} />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormDateInput {...dateOfBirthField} isFormComponent />
+          </div>
+        </div>
+      </div>
+
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput
+            className="mi-mothers-name-inputs"
+            {...mothersNameField}
+          />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormSelectInput
+            className="mi-civil-status-inputs"
+            {...civilStatusField}
+          />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormInput
+            className="mi-nationality-inputs"
+            {...nationalityField}
+          />
+        </div>
+        <div className="mm-view-details-content cols-4" />
+      </div>
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <MNFormSearchAutoComplete {...placeOfBirthProvinceField} />
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <MNFormSelectInput {...placeOfBirthMunicipalityField} />
+        </div>
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
+      </div>
     </div>
   );
 };

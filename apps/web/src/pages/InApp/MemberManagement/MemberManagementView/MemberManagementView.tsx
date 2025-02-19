@@ -13,6 +13,51 @@ import MemberLinkedIdView from "./MemberLinkedIdView/MemberLinkedIdView";
 import { useMemberManagementStore } from "../store";
 import { useEffect } from "react";
 import EditMemberDetails from "../EditMemberDetails/EditMemberDetails";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import { iMemberInfoForm } from "../EditMemberDetails/MemberInfoForm/MemberInfoForm";
+import { iEmployeeInfoForm } from "../EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
+import { iEmployeeAddressForm } from "../EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+
+interface EditDetailsForm
+  extends iMemberInfoForm,
+    iEmployeeInfoForm,
+    iEmployeeAddressForm {}
+
+const memberInfoDetails = {
+  firstName: "",
+  lastName: "",
+  middleName: "",
+  extensionName: "",
+  gender: "",
+  placeOfBirthMunicipality: "",
+  placeOfBirthProvince: "",
+  personalEmailAddress: "",
+  personalMobileNumber: "",
+  dateOfBirth: "",
+} as iMemberInfoForm;
+
+const employeeInfoDetails = {
+  employeeNumber: "",
+  position: "",
+  hireDate: "",
+  workEmailAddress: "",
+  workContactNumber: "",
+  tinNumber: "",
+  grossMonthlySalary: "1200",
+} as iEmployeeInfoForm;
+
+const addressInfoDetails = {
+  currentStreetAddress: "",
+  currentProvince: "",
+  currentMunicipality: "",
+  currentBarangay: "",
+  currentZipCode: "",
+  permanentStreetAddress: "",
+  permanentProvince: "",
+  permanentMunicipality: "",
+  permanentBarangay: "",
+  permanentZipCode: "",
+} as iEmployeeAddressForm;
 
 const MemberManagementView = () => {
   const breakpoint = useBreakpoint();
@@ -22,9 +67,23 @@ const MemberManagementView = () => {
     setMemberDetails({ status: "active", memberType: "employee" });
   }, []);
 
-  const handleSave = () => {
+  const useFormMethods = useForm<EditDetailsForm>({
+    mode: "onChange",
+    reValidateMode: "onChange",
+    defaultValues: {
+      ...memberInfoDetails,
+      ...employeeInfoDetails,
+      ...addressInfoDetails,
+    },
+  });
+
+  const { handleSubmit } = useFormMethods;
+
+  const onSubmit: SubmitHandler<EditDetailsForm> = (data) => {
+    console.log("data -- ", data);
     setIsEditMember(false);
   };
+
   return (
     <MNPageNavAnimation>
       <div className={`member-view-page ${breakpoint}`}>
@@ -40,14 +99,16 @@ const MemberManagementView = () => {
               <IonIcon slot="start" icon={createOutline} aria-hidden="true" />
               Edit Member Profile
             </MNButton>
-            <MNButton onClick={handleSave} disabled={!isEditMember}>
+            <MNButton onClick={handleSubmit(onSubmit)} disabled={!isEditMember}>
               Save Changes
             </MNButton>
           </div>
         </div>
         {isEditMember ? (
           <div className="member-view-container">
-            <EditMemberDetails />
+            <FormProvider {...useFormMethods}>
+              <EditMemberDetails />
+            </FormProvider>
           </div>
         ) : (
           <div className="member-view-container">
