@@ -20,7 +20,6 @@ import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementForm/MemberManagementForm";
 import MemberManagementView from "pages/InApp/MemberManagement/MemberManagementView/MemberManagementView";
 import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
-import EditMemberDetails from "pages/InApp/MemberManagement/EditMemberDetails/EditMemberDetails";
 
 const PrivateRoutes = () => {
   return [
@@ -60,15 +59,6 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.memberManagement.addMember,
               element: <MemberManagementForm />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.memberManagement.editMember,
-              element: <EditMemberDetails />,
             },
           ],
         },
