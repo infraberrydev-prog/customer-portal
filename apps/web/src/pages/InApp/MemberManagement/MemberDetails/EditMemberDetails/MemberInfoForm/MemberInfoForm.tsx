@@ -1,7 +1,7 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import photoId from "assets/genericPNG/generic-photo-id.png";
 import "./MemberInfoForm.scss";
-import { useMemberManagementStore } from "../../store";
+import { useMemberManagementStore } from "../../../store";
 import { UserIcon } from "assets/index";
 import {
   MNFormInput,

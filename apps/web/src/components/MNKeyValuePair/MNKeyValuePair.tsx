@@ -1,7 +1,7 @@
 import { IonLabel } from "@ionic/react";
-import "./KeyValuePair.scss";
+import "./MNKeyValuePair.scss";
 
-export const KeyValuePair = ({
+export const MNKeyValuePair = ({
   keyText,
   value,
   className,
@@ -11,7 +11,7 @@ export const KeyValuePair = ({
   className?: string;
 }) => {
   return (
-    <div className={`key-pair-container ${className}`}>
+    <div className={`mn-key-pair-container ${className}`}>
       <IonLabel className="mn-key-text mn-ellipsis">{keyText}</IonLabel>
       <IonLabel className="mn-key-value mn-ellipsis" title={value}>{value}</IonLabel>
     </div>

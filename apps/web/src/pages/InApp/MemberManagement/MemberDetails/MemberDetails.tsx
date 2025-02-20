@@ -6,17 +6,17 @@ import { MNButton } from "components/MNButton/MNButton";
 import { IonIcon } from "@ionic/react";
 import { createOutline } from "ionicons/icons";
 
-import MemberInformationView from "./PersonalInfoCard/PersonalInfoCard";
-import MemberEmploymentInfoView from "./EmploymentInfoCard/EmploymentInfoCard";
-import MemberEmpAddressView from "./AddressInfoCard/MemberEmpAddressView";
-import MemberLinkedIdView from "./LinkedIdCard/LinkedIdCard";
+import PersonalInfoCard from "./ViewMemberDetails/PersonalInfoCard/PersonalInfoCard";
+import EmploymentInfoCard from "./ViewMemberDetails/EmploymentInfoCard/EmploymentInfoCard";
+import AddressInfoCard from "./ViewMemberDetails/AddressInfoCard/AddressInfoCard";
+import LinkedIdCard from "./ViewMemberDetails/LinkedIdCard/LinkedIdCard";
 import { useMemberManagementStore } from "../store";
 import { useEffect } from "react";
-import EditMemberDetails from "../EditMemberDetails/EditMemberDetails";
+import EditMemberDetails from "./EditMemberDetails/EditMemberDetails";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { iMemberInfoForm } from "../EditMemberDetails/MemberInfoForm/MemberInfoForm";
-import { iEmployeeInfoForm } from "../EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
-import { iEmployeeAddressForm } from "../EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+import { iMemberInfoForm } from "./EditMemberDetails/MemberInfoForm/MemberInfoForm";
+import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
+import { iEmployeeAddressForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 
 interface EditDetailsForm
   extends iMemberInfoForm,
@@ -112,12 +112,10 @@ const MemberDetails = () => {
           </div>
         ) : (
           <div className="member-view-container">
-            <MemberInformationView />
-            {memberDetails?.memberType === "employee" && (
-              <MemberEmploymentInfoView />
-            )}
-            <MemberEmpAddressView />
-            {memberDetails?.status === "active" && <MemberLinkedIdView />}
+            <PersonalInfoCard />
+            {memberDetails?.memberType === "employee" && <EmploymentInfoCard />}
+            <AddressInfoCard />
+            {memberDetails?.status === "active" && <LinkedIdCard />}
           </div>
         )}
       </div>

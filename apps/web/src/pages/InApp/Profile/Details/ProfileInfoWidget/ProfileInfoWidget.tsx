@@ -1,9 +1,9 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import photoId from "assets/genericPNG/generic-photo-id.png";
 import { UserIcon } from "assets/index";
-import { KeyValuePair } from "../KeyPair/KeyValuePair";
 import "./ProfileInfoWidget.scss";
 import { startCase } from "lodash";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 
 const ProfileInfoWidget = () => {
   const accountStatus = "active"; // TODO: integration with API and Store
@@ -40,40 +40,40 @@ const ProfileInfoWidget = () => {
         {/* Member Information Section */}
         <div className="profile-details-subtitle">Member Information</div>
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair keyText="First Name" value="George" />
-          <KeyValuePair keyText="Middle Name" value="N/A" />
-          <KeyValuePair keyText="Last Name" value="Gatchalian" />
-          <KeyValuePair keyText="Extension / Suffix" value="N/A" />
+          <MNKeyValuePair keyText="First Name" value="George" />
+          <MNKeyValuePair keyText="Middle Name" value="N/A" />
+          <MNKeyValuePair keyText="Last Name" value="Gatchalian" />
+          <MNKeyValuePair keyText="Extension / Suffix" value="N/A" />
         </div>
 
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Personal Email Address"
             value="ggatchalian@fxmfg.com"
           />
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Personal Contact Number"
             value="+639299940123"
           />
-          <KeyValuePair keyText="Gender" value="Male" />
-          <KeyValuePair keyText="Date of Birth" value="16-JUN-1985" />
+          <MNKeyValuePair keyText="Gender" value="Male" />
+          <MNKeyValuePair keyText="Date of Birth" value="16-JUN-1985" />
         </div>
 
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Mother's Maiden Name"
             value="Cecilia Fernandez Santos"
           />
-          <KeyValuePair keyText="Civil Status" value="Single" />
-          <KeyValuePair keyText="Nationality" value="Filipino" />
+          <MNKeyValuePair keyText="Civil Status" value="Single" />
+          <MNKeyValuePair keyText="Nationality" value="Filipino" />
         </div>
 
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Place of Birth - Province"
             value="Metro Manila"
           />
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Place of Birth - Municipality / City"
             value="Quezon City"
           />

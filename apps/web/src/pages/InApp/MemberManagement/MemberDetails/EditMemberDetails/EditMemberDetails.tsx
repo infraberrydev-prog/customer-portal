@@ -1,5 +1,5 @@
 import "./EditMemberDetails.scss";
-import { useMemberManagementStore } from "../store";
+import { useMemberManagementStore } from "../../store";
 import MemberInfoForm from "./MemberInfoForm/MemberInfoForm";
 import EmploymentInfoForm from "./EmploymentInfoForm/EmploymentInfoForm";
 import AddressDetailsForm from "./AddressDetailsForm/AddressDetailsForm";

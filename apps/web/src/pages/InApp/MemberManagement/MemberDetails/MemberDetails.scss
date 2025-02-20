@@ -67,6 +67,9 @@
 }
 .member-view-container {
   margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   .member-view-title {
     font-size: 24px;
     line-height: 40px;
@@ -111,7 +114,6 @@
     background-color: #fff;
     border-radius: 12px;
     padding: 24px;
-    margin-bottom: 20px;
     .mm-view-details-content-row {
       display: flex;
 
@@ -235,7 +237,7 @@
         .id-photo {
           width: 120px;
           height: 120px;
-          border: 2px solid #E4E0D8;
+          border: 2px solid #e4e0d8;
           border-radius: 100px;
           overflow: hidden;
         }
@@ -256,7 +258,7 @@
         }
 
         .id-num-label {
-          color: #60656D;
+          color: #60656d;
           font-weight: 400;
           font-size: 14px;
           text-align: center;

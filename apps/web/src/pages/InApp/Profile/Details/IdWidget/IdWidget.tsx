@@ -6,8 +6,8 @@ import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { KeyValuePair } from "../KeyPair/KeyValuePair";
 import { useBreakpoint } from "../../../../../utils/global";
+import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
@@ -29,8 +29,8 @@ const IdWidget = () => {
             </div>
           </div>
           <div className="mn-flex wrap gap-8">
-            <KeyValuePair keyText="ID Number" value="2024-00847833" />
-            <KeyValuePair keyText="Date Verified" value="12-NOV-2024" />
+            <MNKeyValuePair keyText="ID Number" value="2024-00847833" />
+            <MNKeyValuePair keyText="Date Verified" value="12-NOV-2024" />
           </div>
         </div>
 
@@ -47,8 +47,8 @@ const IdWidget = () => {
             </div>
           </div>
           <div className="mn-flex wrap gap-8">
-            <KeyValuePair keyText="ID Number" value="03-025527945-5" />
-            <KeyValuePair keyText="Date Verified" value="12-NOV-2024" />
+            <MNKeyValuePair keyText="ID Number" value="03-025527945-5" />
+            <MNKeyValuePair keyText="Date Verified" value="12-NOV-2024" />
           </div>
 
           {/* PhilHealth ID Photos */}

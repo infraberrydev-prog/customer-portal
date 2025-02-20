@@ -1,4 +1,4 @@
-import { KeyValuePair } from "../KeyPair/KeyValuePair";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 
 const AddressWidget = () => {
   return (
@@ -6,31 +6,37 @@ const AddressWidget = () => {
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Current Address</div>
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Street Address"
             value="39 Northgate, Filinvest City"
           />
-          <KeyValuePair keyText="Province" value="Metro Manila" />
-          <KeyValuePair keyText="Municipality / City" value="Muntinlupa City" />
-          <KeyValuePair keyText="Barangay" value="Alabang" />
+          <MNKeyValuePair keyText="Province" value="Metro Manila" />
+          <MNKeyValuePair
+            keyText="Municipality / City"
+            value="Muntinlupa City"
+          />
+          <MNKeyValuePair keyText="Barangay" value="Alabang" />
         </div>
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair keyText="ZIP Code" value="1781" />
+          <MNKeyValuePair keyText="ZIP Code" value="1781" />
         </div>
 
         <div className="profile-details-subtitle">Permanent Address</div>
 
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair
+          <MNKeyValuePair
             keyText="Street Address"
             value="39 Northgate, Filinvest City"
           />
-          <KeyValuePair keyText="Province" value="Metro Manila" />
-          <KeyValuePair keyText="Municipality / City" value="Muntinlupa City" />
-          <KeyValuePair keyText="Barangay" value="Alabang" />
+          <MNKeyValuePair keyText="Province" value="Metro Manila" />
+          <MNKeyValuePair
+            keyText="Municipality / City"
+            value="Muntinlupa City"
+          />
+          <MNKeyValuePair keyText="Barangay" value="Alabang" />
         </div>
         <div className="mn-flex wrap gap-8">
-          <KeyValuePair keyText="ZIP Code" value="1781" />
+          <MNKeyValuePair keyText="ZIP Code" value="1781" />
         </div>
       </div>
 
