@@ -31,7 +31,7 @@ const WarningDialog = () => {
         setTimeout(() => {
           setFormLoading(false);
           handleRefetchUserData();
-          goTo(ROUTES_URL.konsultaProfile.index);
+          goTo(ROUTES_URL.home.index);
           hideDialog();
           resetSignUp();
         }, 1000);
