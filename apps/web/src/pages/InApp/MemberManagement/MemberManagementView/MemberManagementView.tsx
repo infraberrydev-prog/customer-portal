@@ -43,7 +43,7 @@ const employeeInfoDetails = {
   workEmailAddress: "",
   workContactNumber: "",
   tinNumber: "",
-  grossMonthlySalary: "1200",
+  grossMonthlySalary: "",
 } as iEmployeeInfoForm;
 
 const addressInfoDetails = {
