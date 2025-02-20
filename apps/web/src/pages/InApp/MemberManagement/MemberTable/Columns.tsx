@@ -21,11 +21,21 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     accessorKey: "name",
     header: "Name",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iCompanyMember>) => (
-      <div>
-        <IonLabel>{row.original.name}</IonLabel>
-      </div>
-    ),
+    cell: ({ row }: CustomRow<iCompanyMember>) => {
+      const { goTo } = useNavigateAnimation();
+      return (
+        <div>
+          <IonLabel
+            className="mn-redirect-link"
+            onClick={() => {
+              goTo(ROUTES_URL.memberManagement.viewMember);
+            }}
+          >
+            {row.original.name}
+          </IonLabel>
+        </div>
+      );
+    },
   },
   {
     accessorKey: "gender",

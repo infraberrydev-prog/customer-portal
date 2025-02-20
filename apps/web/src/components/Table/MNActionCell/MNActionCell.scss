@@ -28,3 +28,22 @@
     }
   }
 }
+
+.mn-custom-table {
+  tbody {
+    tr:nth-last-child(-n + 2) {
+      // Targets both last and second to last rows
+      td:last-child {
+        // Target the last cell in those rows
+        .mn-action-cell-dropdown {
+          position: relative;
+
+          .mn-action-cell-dropdown-menu {
+            bottom: 100%; // Reverse the position to appear above
+            top: auto; // Reset the top value
+          }
+        }
+      }
+    }
+  }
+}
