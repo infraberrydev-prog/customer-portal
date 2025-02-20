@@ -3,10 +3,21 @@ import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
 import QRCode from "assets/genericPNG/MediflexQR.png";
+import { useMNDialogStore } from "components/MNDialog/store";
+import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 
 const MemberCard = () => {
+  const { showDialog } = useMNDialogStore();
   return (
-    <div className="mediflex-card-content">
+    <div
+      className="mediflex-card-content"
+      onClick={() => {
+        showDialog({
+          dialogComponent: <ViewMemberCardDetails />,
+          hideCloseBtn: true,
+        });
+      }}
+    >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
       <IonImg className="mdeflex-img-company" src={fxLogo} />
       <IonLabel className="member-name">Juan S. Dela Cruz</IonLabel>

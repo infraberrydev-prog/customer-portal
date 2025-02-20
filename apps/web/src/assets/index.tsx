@@ -33,6 +33,8 @@ import FileCodeIcon from "./file-code.svg?react";
 import GroupUserIcon from "./group-user-icon.svg?react";
 import AddUserIcon from "./add-user-icon.svg?react";
 import XLSIcon from "./xls-icon.svg?react";
+import VerifiedIcon from "./verified-icon.svg?react";
+import MediflexSmallLogo from "./mediflex-small-logo.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -101,4 +103,6 @@ export {
   AddUserIcon,
   XLSIcon,
   UserIcon,
+  VerifiedIcon,
+  MediflexSmallLogo,
 };
