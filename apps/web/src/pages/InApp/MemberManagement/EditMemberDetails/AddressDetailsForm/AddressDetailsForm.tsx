@@ -283,28 +283,41 @@ const AddressDetailsForm = () => {
 
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-middle-name-inputs"
-            {...currentStreetAddressField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-middle-name-inputs"
+              {...currentStreetAddressField}
+            />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormSearchAutoComplete {...currentProvinceField} />
+          <div className="mn-flex">
+            <MNFormSearchAutoComplete {...currentProvinceField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormSelectInput {...currentMunicipalityField} />
+          <div className="mn-flex">
+            <MNFormSelectInput {...currentMunicipalityField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-middle-name-inputs"
-            {...currentBarangayField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-middle-name-inputs"
+              {...currentBarangayField}
+            />
+          </div>
         </div>
       </div>
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput {...currentZipCodeField} onKeyDown={handleKeyDown} />
+          <div className="mn-flex">
+            <MNFormInput {...currentZipCodeField} onKeyDown={handleKeyDown} />
+          </div>
         </div>
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
       </div>
 
       <div className="mm-view-detals-header">
@@ -313,28 +326,41 @@ const AddressDetailsForm = () => {
 
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-middle-name-inputs"
-            {...permanentStreetAddressField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-middle-name-inputs"
+              {...permanentStreetAddressField}
+            />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormSearchAutoComplete {...permanentProvinceField} />
+          <div className="mn-flex">
+            <MNFormSearchAutoComplete {...permanentProvinceField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormSelectInput {...permanentMunicipalityField} />
+          <div className="mn-flex">
+            <MNFormSelectInput {...permanentMunicipalityField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-middle-name-inputs"
-            {...permanentBarangayField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-middle-name-inputs"
+              {...permanentBarangayField}
+            />
+          </div>
         </div>
       </div>
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput {...permanentZipCodeField} onKeyDown={handleKeyDown} />
+          <div className="mn-flex">
+            <MNFormInput {...permanentZipCodeField} onKeyDown={handleKeyDown} />
+          </div>
         </div>
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
       </div>
     </div>
   );

@@ -117,28 +117,38 @@ const EmploymentInfoForm = () => {
           </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormDateInput {...hireDateField} isFormComponent />
+          <div className="mn-flex">
+            <MNFormDateInput {...hireDateField} isFormComponent />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4" />
       </div>
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput className="mi-work-email-inputs" {...workEmailField} />
+          <div className="mn-flex">
+            <MNFormInput className="mi-work-email-inputs" {...workEmailField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-work-contact-number-inputs"
-            {...workContactNumberField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-work-contact-number-inputs"
+              {...workContactNumberField}
+            />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormInput className="mi-tin-number-inputs" {...tinNumberField} />
+          <div className="mn-flex">
+            <MNFormInput className="mi-tin-number-inputs" {...tinNumberField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-gross-monthly-salary-inputs"
-            {...grossMonthlySalaryField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-gross-monthly-salary-inputs"
+              {...grossMonthlySalaryField}
+            />
+          </div>
         </div>
       </div>
     </div>

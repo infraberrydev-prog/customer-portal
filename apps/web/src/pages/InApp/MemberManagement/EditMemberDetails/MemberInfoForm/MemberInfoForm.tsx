@@ -404,31 +404,41 @@ const MemberInfoForm = () => {
 
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-mothers-name-inputs"
-            {...mothersNameField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-mothers-name-inputs"
+              {...mothersNameField}
+            />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormSelectInput
-            className="mi-civil-status-inputs"
-            {...civilStatusField}
-          />
+          <div className="mn-flex">
+            <MNFormSelectInput
+              className="mi-civil-status-inputs"
+              {...civilStatusField}
+            />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-nationality-inputs"
-            {...nationalityField}
-          />
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-nationality-inputs"
+              {...nationalityField}
+            />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4" />
       </div>
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormSearchAutoComplete {...placeOfBirthProvinceField} />
+          <div className="mn-flex">
+            <MNFormSearchAutoComplete {...placeOfBirthProvinceField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4">
-          <MNFormSelectInput {...placeOfBirthMunicipalityField} />
+          <div className="mn-flex">
+            <MNFormSelectInput {...placeOfBirthMunicipalityField} />
+          </div>
         </div>
         <div className="mm-view-details-content cols-4" />
         <div className="mm-view-details-content cols-4" />
