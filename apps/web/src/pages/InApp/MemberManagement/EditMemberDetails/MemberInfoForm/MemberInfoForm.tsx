@@ -114,13 +114,17 @@ const MemberInfoForm = () => {
       name: string;
     };
   } = {
-    monthly: {
+    male: {
       id: "male",
       name: "Male",
     },
-    yearly: {
+    female: {
       id: "female",
       name: "Female",
+    },
+    others: {
+      id: "others",
+      name: "Others",
     },
   };
 
