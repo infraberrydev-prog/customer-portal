@@ -86,7 +86,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
       isEmpty(stateValue) &&
       rules &&
       rules?.required &&
-      !dropdownOpen
+      dropdownOpen
     ) {
       setError(name, {
         type: "required",
