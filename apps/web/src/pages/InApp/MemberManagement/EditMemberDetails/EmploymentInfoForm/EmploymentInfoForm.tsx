@@ -7,6 +7,9 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
+import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
+import { emailValidateChars, emailValidation } from "utils/lib/common";
+import { validateUserEmailExists } from "services/auth";
 
 export interface iEmployeeInfoForm {
   employeeNumber: string;
@@ -55,22 +58,60 @@ const EmploymentInfoForm = () => {
   const workEmailField: MNFormInputProps = {
     label: "Work Email Address",
     name: "workEmailAddress",
-    type: "text",
+    type: "email",
+    placeholder: "email@domain.com",
     showRequiredMarker: true,
-    placeholder: "Work Email Address",
+    maxlength: DEFAULT_MAX,
+    onKeyDown: (event: React.KeyboardEvent) => {
+      const charCode = event.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (event.key === " ") {
+        event.preventDefault();
+      }
+    },
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      pattern: emailValidation(),
+      validate: async (value: string) => {
+        if (emailValidateChars(value) === true) {
+          try {
+            const respEmailValidate = await validateUserEmailExists({
+              email: value,
+            });
+            if (respEmailValidate.isExists) {
+              return "Email address is already taken";
+            }
+          } catch (error) {
+            // silent error - api returns not found
+            console.log(error);
+          }
+        } else {
+          return emailValidateChars(value);
+        }
+      },
     },
   };
 
   const workContactNumberField: MNFormInputProps = {
     label: "Work Contact Number",
     name: "workContactNumber",
-    type: "text",
     showOptionalMarker: true,
-    placeholder: "+63 XXX XXX XXXX",
     rules: {
-      required: "This field is required.",
+      required: "This field is required",
+      minLength: {
+        value: 10,
+        message: "Invalid mobile number",
+      },
     },
   };
 
@@ -94,6 +135,14 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
     },
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const charCode = event.key;
+    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
+    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
+      event.preventDefault();
+    }
   };
 
   return (
@@ -133,6 +182,9 @@ const EmploymentInfoForm = () => {
           <div className="mn-flex">
             <MNFormInput
               className="mi-work-contact-number-inputs"
+              maxlength={10}
+              onKeyDown={handleKeyDown}
+              type="tel"
               {...workContactNumberField}
             />
           </div>
