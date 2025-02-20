@@ -21,9 +21,9 @@ import { useLocationStore } from "../../../../stores/global/location";
 import { shallow } from "zustand/shallow";
 import { useEffect, useMemo } from "react";
 import useLocationProvider from "../../../../providers/useLocationProvider";
-import { find, isEmpty } from "lodash";
-import { Province } from "../../../../types/User/location";
-import { iStaticOptions } from "../../../../types/Global/constants";
+import { isEmpty } from "lodash";
+// import { Province } from "../../../../types/User/location";
+// import { iStaticOptions } from "../../../../types/Global/constants";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
@@ -31,6 +31,7 @@ import {
 } from "../../../../utils/lib/validations";
 import { validateUserEmailExists } from "../../../../services/auth";
 
+// TODO: MAJOR LOCATION API - integration alignment
 const ContactInformation = () => {
   const { watch, resetField } = useFormContext<iSignUpForm>();
 
@@ -65,44 +66,47 @@ const ContactInformation = () => {
       rules: {
         required: "This field is required.",
       },
-      selectOptions: (provinces || []).map((value) => {
-        return {
-          value: value.provinceCode,
-          key: value.provinceCode,
-          label: value.provinceName,
-        };
-      }),
+      // selectOptions: (provinces || []).map((value) => {
+      //   return {
+      //     value: value.provinceCode,
+      //     key: value.provinceCode,
+      //     label: value.provinceName,
+      //   };
+      // }),
+      selectOptions: [],
       onSearch: async (query: string) => {
+        console.log(query);
         // Simulate an API call
-        return new Promise((resolve) =>
-          setTimeout(() => {
-            const results = (provinces || [])
-              .map((value) => {
-                return {
-                  value: value.provinceCode,
-                  key: value.provinceCode,
-                  label: value.provinceName,
-                };
-              })
-              .filter((item) =>
-                item.label.toLowerCase().includes(query.toLowerCase())
-              );
-            resolve(results);
-          }, 500)
-        );
+        return [];
+        // return new Promise((resolve) =>
+        //   setTimeout(() => {
+        //     const results = (provinces || [])
+        //       .map((value) => {
+        //         return {
+        //           value: value.provinceCode,
+        //           key: value.provinceCode,
+        //           label: value.provinceName,
+        //         };
+        //       })
+        //       .filter((item) =>
+        //         item.label.toLowerCase().includes(query.toLowerCase())
+        //       );
+        //     resolve(results);
+        //   }, 500)
+        // );
       },
     };
   }, [provinces]);
 
   const selectedFilteredProvince = useMemo(() => {
-    if (typeof watchProvinceField === "object") {
-      const selectedProvince = watchProvinceField as iStaticOptions;
-      return find(provinces, (value: Province) => {
-        return value.provinceCode === selectedProvince.value;
-      });
-    } else {
-      return null;
-    }
+    // if (typeof watchProvinceField === "object") {
+    //   const selectedProvince = watchProvinceField as iStaticOptions;
+    //   return find(provinces, (value: Province) => {
+    //     return value.provinceCode === selectedProvince.value;
+    //   });
+    // } else {
+    //   return null;
+    // }
   }, [watchProvinceField]);
 
   useEffect(() => {
@@ -117,15 +121,16 @@ const ContactInformation = () => {
       placeholder: "Municipality / City",
       showRequiredMarker: true,
       disabled: isEmpty(selectedFilteredProvince),
-      selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
-        (value) => {
-          return {
-            value: value.cityMunicipalCode,
-            key: value.cityMunicipalCode,
-            label: value.cityMunicipalName,
-          };
-        }
-      ),
+      // selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
+      //   (value) => {
+      //     return {
+      //       value: value.cityMunicipalCode,
+      //       key: value.cityMunicipalCode,
+      //       label: value.cityMunicipalName,
+      //     };
+      //   }
+      // ),
+      selectOptions: [],
       rules: {
         required: "This field is required.",
       },

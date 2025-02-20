@@ -3,7 +3,7 @@ import { doPost, getRequestHeaders } from "../api/api";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
-export const getProvincesWithCities = async ({
+export const getProvinces = async ({
   searchValue,
 }: {
   searchValue?: string;
@@ -15,7 +15,7 @@ export const getProvincesWithCities = async ({
     sortBy: "provinceCode",
     orderBy: "asc",
   };
-  const url = `${USER_API_URL}/location/get-provinces`;
+  const url = `${USER_API_URL}/location/get-psgc-provinces`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
