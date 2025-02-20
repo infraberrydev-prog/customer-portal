@@ -106,6 +106,7 @@ const EmploymentInfoForm = () => {
     label: "Work Contact Number",
     name: "workContactNumber",
     showOptionalMarker: true,
+    type: "tel",
     rules: {
       required: "This field is required",
       minLength: {
@@ -135,14 +136,6 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
     },
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    const charCode = event.key;
-    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
-    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
-      event.preventDefault();
-    }
   };
 
   return (
@@ -182,9 +175,6 @@ const EmploymentInfoForm = () => {
           <div className="mn-flex">
             <MNFormInput
               className="mi-work-contact-number-inputs"
-              maxlength={10}
-              onKeyDown={handleKeyDown}
-              type="tel"
               {...workContactNumberField}
             />
           </div>

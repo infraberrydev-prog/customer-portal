@@ -93,6 +93,14 @@ export const MNFormInput = (props: MNFormInputProps) => {
     options: mask,
   });
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const charCode = event.key;
+    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
+    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
+      event.preventDefault();
+    }
+  };
+
   return (
     <Controller
       control={control}
@@ -118,6 +126,15 @@ export const MNFormInput = (props: MNFormInputProps) => {
             )}
             <IonInput
               autocomplete="new-password"
+              placeholder={
+                type === "tel"
+                  ? " XXX XXX XXXX"
+                  : props.placeholder
+                  ? props.placeholder
+                  : ""
+              }
+              {...(type === "tel" && { maxlength: 10 })}
+              {...(type === "tel" && { onKeyDown: handleKeyDown })}
               {...remainingProps}
               onIonBlur={() => {
                 if (isEmpty(value) && rules && rules?.required) {
