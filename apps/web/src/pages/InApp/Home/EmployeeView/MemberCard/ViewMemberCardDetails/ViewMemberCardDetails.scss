@@ -3,6 +3,11 @@
   max-height: 800px;
   overflow-y: scroll;
 
+  &.mobile,
+  &.tablet {
+    max-height: 700px;
+  }
+
   .vmc-details-cntr {
     position: relative;
     width: 358px;

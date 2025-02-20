@@ -8,11 +8,15 @@ import { MNButton } from "components/MNButton/MNButton";
 import { MediflexSmallLogo } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
+import { useBreakpoint } from "utils/global";
+import { useMNDialogStore } from "components/MNDialog/store";
 
 const ViewMemberCardDetails = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
   const cardNumber = "1234 5678 9012 0098";
+  const breakpoint = useBreakpoint();
+  const { hideDialog } = useMNDialogStore();
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -23,9 +27,11 @@ const ViewMemberCardDetails = () => {
     return text.replace(/\d{4} \d{4} \d{4}/, "**** **** ****");
   };
   return (
-    <div className="vmc-details-main-bg">
+    <div className={`vmc-details-main-bg ${breakpoint}`}>
       <div className="vmc-details-cntr">
-        <div className={`vmc-bg-pattern ${!showFrontView && 'bg-position-bottom'}`} />
+        <div
+          className={`vmc-bg-pattern ${!showFrontView && "bg-position-bottom"}`}
+        />
         <div className="vmc-details-header">
           <IonImg className="vmc-img-company" src={fxLogo} />
           {showFrontView && (
@@ -59,9 +65,9 @@ const ViewMemberCardDetails = () => {
       </div>
       <div className="vmc-member-card-cta">
         <MNButton onClick={() => setShowFrontView(!showFrontView)}>{`Show ${
-          showFrontView ? "Front" : "Back"
+          !showFrontView ? "Front" : "Back"
         } ID`}</MNButton>
-        <MNButton fill="outline" className={`vmc-member-card-cta-close `}>
+        <MNButton onClick={hideDialog} fill="outline" className={`vmc-member-card-cta-close `}>
           Close ID
         </MNButton>
       </div>
