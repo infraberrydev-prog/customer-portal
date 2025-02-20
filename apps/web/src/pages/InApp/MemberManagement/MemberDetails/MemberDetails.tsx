@@ -90,15 +90,25 @@ const MemberDetails = () => {
         <div className="member-view-header">
           <MNBackButton label="Back to Member Management" />
           <div className="member-view-cta">
-            <MNButton
-              onClick={() => {
-                setIsEditMember(true);
-              }}
-              disabled={isEditMember}
-            >
-              <IonIcon slot="start" icon={createOutline} aria-hidden="true" />
-              Edit Member Profile
-            </MNButton>
+            {isEditMember ? (
+              <MNButton
+                color={"danger"}
+                onClick={() => {
+                  setIsEditMember(false);
+                }}
+              >
+                Cancel
+              </MNButton>
+            ) : (
+              <MNButton
+                onClick={() => {
+                  setIsEditMember(true);
+                }}
+              >
+                <IonIcon slot="start" icon={createOutline} aria-hidden="true" />
+                Edit Member Profile
+              </MNButton>
+            )}
             <MNButton onClick={handleSubmit(onSubmit)} disabled={!isEditMember}>
               Save Changes
             </MNButton>
