@@ -20,18 +20,18 @@ import { Province } from "types/User/location";
 import { shallow } from "zustand/shallow";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
 
-export type iEmployeeAddressForm = {
+export interface iEmployeeAddressForm {
   currentStreetAddress: string;
   currentProvince: string;
   currentMunicipality: string;
   currentBarangay: string;
-  currentZipCode: string;
+  currentZipCode?: string;
   permanentStreetAddress: string;
   permanentProvince: string;
   permanentMunicipality: string;
   permanentBarangay: string;
-  permanentZipCode: string;
-};
+  permanentZipCode?: string;
+}
 
 const AddressDetailsForm = () => {
   const { watch, resetField } = useFormContext<iEmployeeAddressForm>();

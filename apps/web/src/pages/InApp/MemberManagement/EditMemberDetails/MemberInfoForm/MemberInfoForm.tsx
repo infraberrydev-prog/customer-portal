@@ -31,7 +31,7 @@ import { find, isEmpty } from "lodash";
 import { iStaticOptions } from "types/Global/constants";
 import { Province } from "types/User/location";
 
-export type iMemberInfoForm = {
+export interface iMemberInfoForm {
   firstName: string;
   lastName: string;
   middleName?: string;
@@ -42,7 +42,7 @@ export type iMemberInfoForm = {
   personalEmailAddress: string;
   personalMobileNumber: string;
   dateOfBirth: string;
-};
+}
 
 const MemberInfoForm = () => {
   const { memberDetails } = useMemberManagementStore();

@@ -8,15 +8,15 @@ import {
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 
-export type iEmployeeInfoForm = {
+export interface iEmployeeInfoForm {
   employeeNumber: string;
   position: string;
   hireDate: string;
   workEmailAddress: string;
-  workContactNumber: string;
+  workContactNumber?: string;
   tinNumber: string;
   grossMonthlySalary: string;
-};
+}
 
 const EmploymentInfoForm = () => {
   const employeeNumberField: MNFormInputProps = {
@@ -67,7 +67,7 @@ const EmploymentInfoForm = () => {
     label: "Work Contact Number",
     name: "workContactNumber",
     type: "text",
-    showRequiredMarker: true,
+    showOptionalMarker: true,
     placeholder: "+63 XXX XXX XXXX",
     rules: {
       required: "This field is required.",
