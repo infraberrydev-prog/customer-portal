@@ -3,7 +3,7 @@ import { IonButton, IonIcon } from "@ionic/react";
 import { Row } from "@tanstack/react-table";
 import { ellipsisVertical } from "ionicons/icons";
 import { FC, MouseEvent, useEffect, useRef, useState } from "react";
-import { usePageStore } from "../../../../../stores/global/page";
+import { usePageStore } from "stores/global/page";
 
 interface iActionCellItem {
   label: string;

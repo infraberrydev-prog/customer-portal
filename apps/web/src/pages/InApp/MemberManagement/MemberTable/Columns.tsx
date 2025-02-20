@@ -3,10 +3,10 @@ import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
-import { GENDER_MAP } from "../../../../types/Global/constants";
-import MNActionCell from "./MNActionCell/MNActionCell";
-import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "../../../../routes/constants/routes";
+import { GENDER_MAP } from "types/Global/constants";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 
 export interface iCompanyMember {
   mediflexId: number;
