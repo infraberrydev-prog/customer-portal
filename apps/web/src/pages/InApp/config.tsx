@@ -27,7 +27,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.member.index,
 ];
 export const HR_ALLOWED_URLS = [
-  ROUTES_URL.home.index,
+  // ROUTES_URL.home.index,
   ROUTES_URL.accounts.index,
   ROUTES_URL.memberManagement.index,
   ROUTES_URL.memberManagement.addMember,
