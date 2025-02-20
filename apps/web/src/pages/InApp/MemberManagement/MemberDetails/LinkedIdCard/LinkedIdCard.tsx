@@ -1,4 +1,4 @@
-import "./MemberLinkedIdView.scss";
+import "./LinkedIdCard.scss";
 import { IonImg } from "@ionic/react";
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
@@ -6,7 +6,7 @@ import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { VerifiedIcon } from "assets/index";
 
-const MemberLinkedIdView = () => {
+const LinkedIdCard = () => {
   return (
     <div className="mm-view-details">
       <div className="mm-view-detals-header">
@@ -81,4 +81,4 @@ const MemberLinkedIdView = () => {
   );
 };
 
-export default MemberLinkedIdView;
+export default LinkedIdCard;

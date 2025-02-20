@@ -1,4 +1,4 @@
-import "./MemberManagementView.scss";
+import "./MemberDetails.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import { useBreakpoint } from "utils/global";
 import MNBackButton from "components/MNBackButton/MNBackButton";
@@ -6,10 +6,10 @@ import { MNButton } from "components/MNButton/MNButton";
 import { IonIcon } from "@ionic/react";
 import { createOutline } from "ionicons/icons";
 
-import MemberInformationView from "./MemberInformationView/MemberInformationView";
-import MemberEmploymentInfoView from "./MemberEmploymentInfoView/MemberEmploymentInfoView";
-import MemberEmpAddressView from "./MemberEmpAddressView/MemberEmpAddressView";
-import MemberLinkedIdView from "./MemberLinkedIdView/MemberLinkedIdView";
+import MemberInformationView from "./PersonalInfoCard/PersonalInfoCard";
+import MemberEmploymentInfoView from "./EmploymentInfoCard/EmploymentInfoCard";
+import MemberEmpAddressView from "./AddressInfoCard/MemberEmpAddressView";
+import MemberLinkedIdView from "./LinkedIdCard/LinkedIdCard";
 import { useMemberManagementStore } from "../store";
 import { useEffect } from "react";
 import EditMemberDetails from "../EditMemberDetails/EditMemberDetails";
@@ -59,7 +59,7 @@ const addressInfoDetails = {
   permanentZipCode: "",
 } as iEmployeeAddressForm;
 
-const MemberManagementView = () => {
+const MemberDetails = () => {
   const breakpoint = useBreakpoint();
   const { setMemberDetails, memberDetails, setIsEditMember, isEditMember } =
     useMemberManagementStore();
@@ -125,4 +125,4 @@ const MemberManagementView = () => {
   );
 };
 
-export default MemberManagementView;
+export default MemberDetails;

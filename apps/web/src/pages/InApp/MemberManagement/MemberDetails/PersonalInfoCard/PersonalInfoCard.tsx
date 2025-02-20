@@ -1,10 +1,10 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import photoId from "assets/genericPNG/generic-photo-id.png";
-import "./MemberInformationView.scss";
+import "./PersonalInfoCard.scss";
 import { useMemberManagementStore } from "../../store";
 import { UserIcon } from "assets/index";
 
-const MemberInformationView = () => {
+const PersonalInfoCard = () => {
   const { memberDetails } = useMemberManagementStore();
   return (
     <div className="mm-view-details">
@@ -28,7 +28,9 @@ const MemberInformationView = () => {
               </span>
             </div>
             <div className="id-num-label">Mediflex ID:</div>
-            <div className="id-num-value">{memberDetails?.status === "active" ? "0088-8812-7778-0098" : "_"}</div>
+            <div className="id-num-value">
+              {memberDetails?.status === "active" ? "0088-8812-7778-0098" : "_"}
+            </div>
           </div>
         </div>
       </div>
@@ -104,4 +106,4 @@ const MemberInformationView = () => {
   );
 };
 
-export default MemberInformationView;
+export default PersonalInfoCard;

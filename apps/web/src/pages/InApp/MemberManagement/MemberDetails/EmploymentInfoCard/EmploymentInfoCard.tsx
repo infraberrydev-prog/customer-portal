@@ -1,6 +1,6 @@
-import "./MemberEmploymentInfoView.scss";
+import "./EmploymentInfoCard.scss";
 
-const MemberEmploymentInfoView = () => {
+const EmploymentInfoCard = () => {
   return (
     <div className="mm-view-details">
       <div className="mm-view-detals-header">
@@ -43,4 +43,4 @@ const MemberEmploymentInfoView = () => {
   );
 };
 
-export default MemberEmploymentInfoView;
+export default EmploymentInfoCard;

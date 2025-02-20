@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from "react";
-import "./MemberManagementTable.scss";
+import "./MemberTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
 
 import { useQuery } from "@tanstack/react-query";
@@ -25,7 +25,7 @@ import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDi
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER } from "../config";
 
-const MemberManagementTable = () => {
+const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
     useMemberManagementStore();
   const breakpoint = useBreakpoint();
@@ -179,4 +179,4 @@ const MemberManagementTable = () => {
   );
 };
 
-export default MemberManagementTable;
+export default MemberTable;
