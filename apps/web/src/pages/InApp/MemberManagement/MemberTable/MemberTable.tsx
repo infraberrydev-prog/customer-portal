@@ -7,15 +7,11 @@ import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
 import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
 import { trashOutline } from "ionicons/icons";
 import MNTableFooterButton from "../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
-import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
-import { getMemberManagement } from "../../../../services/kpp/members";
-import {
-  MemberManagementMobileColumns,
-  MemberManagementColumns,
-} from "./Columns";
+import { getCompanyMembers } from "../../../../services/kpp/members";
+import { MemberManagementColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMemberManagementStore } from "../store";
 import { AddUserIcon } from "assets/index";
@@ -35,15 +31,18 @@ const MemberTable = () => {
     page,
     handleSetSearchValue,
     searchValue,
+
+    selectedRows,
+    handleRowSelection,
   } = useMNTableUtil();
   const { showDialog } = useMNDialogStore();
 
   console.log("selectedFilters ---- ", selectedFilters);
 
   const { data: dummyData } = useQuery({
-    queryKey: ["GET_HEALTH_CREDITS"],
+    queryKey: ["GET_COMPANY_MEMBERS"],
     queryFn: async () => {
-      const fetchData = await getMemberManagement({ params: filter });
+      const fetchData = await getCompanyMembers({ params: filter });
       if (fetchData) {
         return fetchData;
       } else {
@@ -60,9 +59,7 @@ const MemberTable = () => {
       // temporary no data
       handleSetTableData([]);
     } else if (dummyData) {
-      // set it into empty array to hide Encounters table for withou carespan
-      handleSetTableData([]);
-      // handleSetTableData(dummyData as []);
+      handleSetTableData(dummyData as []);
     }
 
     return {
@@ -74,23 +71,12 @@ const MemberTable = () => {
     console.info("recall");
     // set it into empty array to hide Encounters table for withou carespan
     if (dummyData) {
-      // handleSetTableData(dummyData as []);
-      handleSetTableData([]);
+      handleSetTableData(dummyData as []);
     }
   }, [dummyData]);
 
   console.log("dataTable, page --- ", dataTable, page, dummyData);
-
-  const RenderTableView = () => {
-    return breakpoint === "laptop" ? (
-      <MNDataTable columns={MemberManagementColumns} data={[]} />
-    ) : (
-      <MNMobileDataTable
-        columns={MemberManagementMobileColumns}
-        data={dataTable}
-      />
-    );
-  };
+  console.log(selectedRows);
 
   const RenderNoDataView = () => {
     return searchValue ? (
@@ -174,7 +160,16 @@ const MemberTable = () => {
           </MNButton>
         </div>
       </div>
-      {dataTable.length ? <RenderTableView /> : <RenderNoDataView />}
+      {dataTable.length ? (
+        <MNDataTable
+          columns={MemberManagementColumns}
+          data={dummyData}
+          enableRowSelection={true}
+          handleSelectedRow={handleRowSelection}
+        />
+      ) : (
+        <RenderNoDataView />
+      )}
     </div>
   );
 };

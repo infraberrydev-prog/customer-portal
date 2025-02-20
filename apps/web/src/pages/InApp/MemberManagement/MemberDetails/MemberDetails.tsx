@@ -17,6 +17,8 @@ import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { iMemberInfoForm } from "./EditMemberDetails/MemberInfoForm/MemberInfoForm";
 import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
 import { iEmployeeAddressForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+import { useSearchParams } from "react-router-dom";
+import ROUTES_URL from "../../../../routes/constants/routes";
 
 interface EditDetailsForm
   extends iMemberInfoForm,
@@ -61,6 +63,9 @@ const addressInfoDetails = {
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const redirectMode = searchParams.get("redirectMode") === "edit";
+
   const { setMemberDetails, memberDetails, setIsEditMember, isEditMember } =
     useMemberManagementStore();
   useEffect(() => {
@@ -84,17 +89,28 @@ const MemberDetails = () => {
     setIsEditMember(false);
   };
 
+  useEffect(() => {
+    if (redirectMode) {
+      setIsEditMember(true);
+    }
+  }, [redirectMode]);
+
   return (
     <MNPageNavAnimation>
       <div className={`member-view-page ${breakpoint}`}>
         <div className="member-view-header">
-          <MNBackButton label="Back to Member Management" />
+          <MNBackButton
+            label="Back to Member Management"
+            backUrl={ROUTES_URL.memberManagement.index}
+          />
           <div className="member-view-cta">
             {isEditMember ? (
               <MNButton
                 color={"danger"}
                 onClick={() => {
                   setIsEditMember(false);
+                  searchParams.delete("redirectMode");
+                  setSearchParams(searchParams);
                 }}
               >
                 Cancel

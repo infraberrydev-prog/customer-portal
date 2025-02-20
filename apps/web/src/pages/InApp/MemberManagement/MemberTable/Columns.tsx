@@ -2,120 +2,103 @@ import { IonLabel } from "@ionic/react";
 import {
   CustomColumnDef,
   CustomRow,
-} from "../../../../components/Table/MNDataTable/MNDataTable";
-import { MobileCustomColumnDef } from "components/Table/MNMobileDataTable/MNMobileDataTable";
+} from "components/Table/MNDataTable/MNDataTable";
+import { GENDER_MAP } from "../../../../types/Global/constants";
+import MNActionCell from "./MNActionCell/MNActionCell";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "../../../../routes/constants/routes";
 
-export interface iMemberManagement {
-  id: number;
-  kppProvider: string;
-  location: string;
-  availmentType: string;
-  availmentDate: string;
-  availmentCost: number;
+export interface iCompanyMember {
+  mediflexId: number;
+  name: string;
+  gender: string;
+  status: string;
+  birthDate: string;
 }
 
-export const MemberManagementColumns: CustomColumnDef<iMemberManagement>[] = [
+export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
   {
-    accessorKey: "id",
-    header: "Encounter ID",
+    accessorKey: "name",
+    header: "Name",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iMemberManagement>) => (
+    cell: ({ row }: CustomRow<iCompanyMember>) => (
       <div>
-        <IonLabel>{row.original.id}</IonLabel>
+        <IonLabel>{row.original.name}</IonLabel>
       </div>
     ),
   },
   {
-    accessorKey: "kppProvider",
-    header: "Konsulta Package Provider",
+    accessorKey: "gender",
+    header: "Gender",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iMemberManagement>) => (
+    cell: ({ row }: CustomRow<iCompanyMember>) => (
       <div>
-        <IonLabel>{row.original.kppProvider || "N/A"}</IonLabel>
+        <IonLabel>{GENDER_MAP[row.original.gender] || "N/A"}</IonLabel>
       </div>
     ),
   },
   {
-    accessorKey: "location",
-    header: "Location",
+    accessorKey: "birthDate",
+    header: "Date of Birth",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iMemberManagement>) => {
+    cell: ({ row }: CustomRow<iCompanyMember>) => {
       return (
         <div>
-          <IonLabel>{row.original.location || "N/A"}</IonLabel>
+          <IonLabel>{row.original.birthDate || "N/A"}</IonLabel>
         </div>
       );
     },
   },
   {
-    accessorKey: "availmentType",
-    header: "Availment Type",
+    accessorKey: "mediflexId",
+    header: "Mediflex ID",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iMemberManagement>) => (
+    cell: ({ row }: CustomRow<iCompanyMember>) => (
       <div>
-        <IonLabel>{row.original.availmentType || "N/A"}</IonLabel>
+        <IonLabel>{row.original.mediflexId || "N/A"}</IonLabel>
       </div>
     ),
   },
   {
-    accessorKey: "availmentCost",
-    header: "Availment cost",
+    accessorKey: "status",
+    header: "Status",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iMemberManagement>) => (
+    cell: ({ row }: CustomRow<iCompanyMember>) => (
       <div>
-        <IonLabel>{row.original.availmentCost}</IonLabel>
+        <IonLabel
+          className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
+        >
+          {row.original.status}
+        </IonLabel>
       </div>
     ),
   },
   {
-    accessorKey: "availmentDate",
-    header: "Availment Date",
+    accessorKey: "actions",
+    header: "Actions",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iMemberManagement>) => (
-      <div>
-        <IonLabel>{row.original.availmentDate}</IonLabel>
-      </div>
-    ),
+    cell: ({ row }: CustomRow<iCompanyMember>) => {
+      const { goTo } = useNavigateAnimation();
+      return (
+        <MNActionCell
+          btnActionItems={[
+            {
+              label: "Edit",
+              onClickFn: () => {
+                goTo(
+                  `${ROUTES_URL.memberManagement.viewMember}?redirectMode=edit`
+                );
+              },
+            },
+            {
+              label: "Delete",
+              onClickFn: () => {
+                console.log("DELETE -- this --- ", row);
+              },
+            },
+          ]}
+        />
+      );
+    },
   },
 ];
-
-export const MemberManagementMobileColumns: MobileCustomColumnDef<iMemberManagement>[] =
-  [
-    {
-      Header: () => <div>Encounter ID</div>,
-      key: "id",
-      hideLabel: true,
-      Cell: ({ row }) => <div>{row.id}</div>,
-    },
-    {
-      Header: () => <div>Konsulta Package Provider</div>,
-      key: "kppProvider",
-      Cell: ({ row }) => <div>{row.kppProvider}</div>,
-    },
-    {
-      Header: () => <div>Location</div>,
-      key: "location",
-      Cell: ({ row }) => {
-        return (
-          <div>
-            <IonLabel>{row.location || "N/A"}</IonLabel>
-          </div>
-        );
-      },
-    },
-    {
-      Header: () => <div>Availment Type</div>,
-      key: "availmentType",
-      Cell: ({ row }) => row.availmentType && <div>{row.availmentType}</div>,
-    },
-    {
-      Header: () => <div>Availment Cost</div>,
-      key: "availmentCost",
-      Cell: ({ row }) => <div>{row.availmentCost}</div>,
-    },
-    {
-      Header: () => <div>Availment Date</div>,
-      key: "availmentDate",
-      Cell: ({ row }) => <div>{row.availmentDate}</div>,
-    },
-  ];

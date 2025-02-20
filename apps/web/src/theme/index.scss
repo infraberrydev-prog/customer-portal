@@ -272,7 +272,7 @@ ion-content::part(scroll) {
 .mn-status-container {
   border-radius: 15px;
   padding: 5px 15px;
-
+  text-transform: capitalize;
   &.active {
     background-color: #e6efea;
     color: #005826;

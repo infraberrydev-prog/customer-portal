@@ -1,0 +1,94 @@
+import "./MNActionCell.scss";
+import { IonButton, IonIcon } from "@ionic/react";
+import { Row } from "@tanstack/react-table";
+import { ellipsisVertical } from "ionicons/icons";
+import { FC, MouseEvent, useEffect, useRef, useState } from "react";
+import { usePageStore } from "../../../../../stores/global/page";
+
+interface iActionCellItem {
+  label: string;
+  onClickFn: (data?: Row<object>) => void;
+}
+
+interface iMNActionCell {
+  btnActionItems: iActionCellItem[];
+}
+
+const MNActionCell: FC<iMNActionCell> = ({ btnActionItems }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const { contentRef } = usePageStore();
+  const dropdownRef = useRef(null);
+
+  const toggleDropdown = () => {
+    setIsOpen(!isOpen);
+  };
+
+  const handleClickOutside = (event: MouseEvent<Document>) => {
+    if (
+      dropdownRef.current &&
+      !(dropdownRef.current as HTMLDivElement).contains(event.target as Node)
+    ) {
+      setIsOpen(false);
+    }
+  };
+
+  const handleScroll = () => {
+    setIsOpen(false);
+  };
+
+  useEffect(() => {
+    if (contentRef && contentRef.current) {
+      contentRef.current.addEventListener(
+        "mousedown",
+        handleClickOutside as unknown as EventListener
+      );
+      contentRef.current.addEventListener(
+        "touchstart",
+        handleClickOutside as unknown as EventListener
+      );
+      contentRef.current.addEventListener("scroll", handleScroll);
+    }
+
+    return () => {
+      if (contentRef && contentRef.current) {
+        contentRef.current.removeEventListener(
+          "mousedown",
+          handleClickOutside as unknown as EventListener
+        );
+        contentRef.current.removeEventListener(
+          "touchstart",
+          handleClickOutside as unknown as EventListener
+        );
+        contentRef.current.removeEventListener("scroll", handleScroll);
+      }
+    };
+  }, [contentRef]);
+
+  return (
+    <div className="mn-action-cell-dropdown" ref={dropdownRef}>
+      <IonButton fill="clear" color="medium" onClick={toggleDropdown}>
+        <IonIcon src={ellipsisVertical} />
+      </IonButton>
+      {isOpen && (
+        <div className="mn-action-cell-dropdown-menu">
+          {btnActionItems.map((dropdownItem, index) => {
+            return (
+              <div
+                className="mn-action-cell-dropdown-item"
+                key={index}
+                onClick={() => {
+                  dropdownItem.onClickFn();
+                  setIsOpen(false);
+                }}
+              >
+                {dropdownItem.label}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MNActionCell;
