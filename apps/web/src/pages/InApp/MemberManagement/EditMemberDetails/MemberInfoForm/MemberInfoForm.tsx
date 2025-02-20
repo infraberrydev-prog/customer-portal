@@ -32,7 +32,11 @@ import useLocationProvider from "src/providers/useLocationProvider";
 import { useLocationStore } from "stores/global/location";
 import { shallow } from "zustand/shallow";
 import { find, isEmpty } from "lodash";
-import { iStaticOptions } from "types/Global/constants";
+import {
+  CIVIL_STATUS_CONFIG,
+  GENDER_CONFIG,
+  iStaticOptions,
+} from "types/Global/constants";
 import { Province } from "types/User/location";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { validateUserEmailExists } from "services/auth";
@@ -152,26 +156,6 @@ const MemberInfoForm = () => {
     },
   };
 
-  const GENDER_CONFIG: {
-    [id: string]: {
-      id: string;
-      name: string;
-    };
-  } = {
-    male: {
-      id: "male",
-      name: "Male",
-    },
-    female: {
-      id: "female",
-      name: "Female",
-    },
-    others: {
-      id: "others",
-      name: "Others",
-    },
-  };
-
   const genderField: MNFormSelectInputProps = {
     label: "Gender",
     name: "gender",
@@ -214,34 +198,6 @@ const MemberInfoForm = () => {
     placeholder: "Mother's Maiden Name",
     rules: {
       required: "This field is required.",
-    },
-  };
-
-  const CIVIL_STATUS_CONFIG: {
-    [id: string]: {
-      id: string;
-      name: string;
-    };
-  } = {
-    single: {
-      id: "single",
-      name: "Single",
-    },
-    married: {
-      id: "married",
-      name: "Married",
-    },
-    widowed: {
-      id: "widowed",
-      name: "Widowed",
-    },
-    seperated: {
-      id: "seperated",
-      name: "Seperated",
-    },
-    divorced: {
-      id: "divorced",
-      name: "Divorced",
     },
   };
 
