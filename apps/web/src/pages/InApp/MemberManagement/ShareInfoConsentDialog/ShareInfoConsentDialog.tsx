@@ -87,7 +87,7 @@ const ShareInfoConsentDialog = () => {
           disabled={isDisabledConfirm}
           onClick={handleSubmit(onSubmit)}
         >
-          Confirm
+          Agree
         </MNButton>
       </div>
     </div>
