@@ -94,7 +94,7 @@ const MemberManagementForm = () => {
           <div className="add-member-form">
             <IonLabel className="add-member-form-title">Add Members</IonLabel>
             <IonLabel className="add-member-description-page">
-              Prepare a .csv file of your member master list.{" "}
+              Prepare a .xlsx file of your member master list.{" "}
               <a href="#">Download Template</a>
             </IonLabel>
             <div className="add-member-instruction">
@@ -103,9 +103,7 @@ const MemberManagementForm = () => {
               </IonLabel>
               <div className="instruction-list">
                 <ul>
-                  <li>
-                    Date format must be <b>(DD-MMM-YYYY)</b>
-                  </li>
+                  <li>Each batch upload is limited to 1,000 rows</li>
                   <li>File should not exceed 25MB</li>
                   <li>
                     Ensure that there are no missing items for the required
