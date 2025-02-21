@@ -1,16 +1,13 @@
+.card-details-container {
+  overflow: auto;
+  height: 100%;
+  max-height: 95vh;
+}
 .vmc-details-main-bg {
   background: transparent;
-  max-height: 800px;
-  overflow-y: scroll;
-
-  &.mobile,
-  &.tablet {
-    max-height: 700px;
-  }
 
   .vmc-details-cntr {
     position: relative;
-    width: 358px;
     background: rgb(229, 232, 237);
     background: linear-gradient(
       180deg,
@@ -162,7 +159,7 @@
     }
   }
 }
-ion-modal:has(.vmc-details-main-bg) {
+ion-modal:has(.card-details-container) {
   --background: trasparent;
   --box-shadow: none;
 }

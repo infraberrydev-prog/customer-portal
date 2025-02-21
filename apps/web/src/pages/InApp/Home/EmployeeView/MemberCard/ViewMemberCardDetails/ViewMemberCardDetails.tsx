@@ -27,49 +27,59 @@ const ViewMemberCardDetails = () => {
     return text.replace(/\d{4} \d{4} \d{4}/, "**** **** ****");
   };
   return (
-    <div className={`vmc-details-main-bg ${breakpoint}`}>
-      <div className="vmc-details-cntr">
-        <div
-          className={`vmc-bg-pattern ${!showFrontView && "bg-position-bottom"}`}
-        />
-        <div className="vmc-details-header">
-          <IonImg className="vmc-img-company" src={fxLogo} />
-          {showFrontView && (
-            <>
-              <div className="photo-cntr">
-                <IonImg className="vmc-img-photo" src={photoId} />
-              </div>
-              <IonLabel className="vmc-member-name">Juan S. Dela Cruz</IonLabel>
-              <IonLabel className="vmc-member-id">
-                <span>{isVisible ? cardNumber : maskNumber(cardNumber)}</span>
+    <div className={`card-details-container ${breakpoint}`}>
+      <div className={`vmc-details-main-bg `}>
+        <div className="vmc-details-cntr">
+          <div
+            className={`vmc-bg-pattern ${
+              !showFrontView && "bg-position-bottom"
+            }`}
+          />
+          <div className="vmc-details-header">
+            <IonImg className="vmc-img-company" src={fxLogo} />
+            {showFrontView && (
+              <>
+                <div className="photo-cntr">
+                  <IonImg className="vmc-img-photo" src={photoId} />
+                </div>
+                <IonLabel className="vmc-member-name">
+                  Juan S. Dela Cruz
+                </IonLabel>
+                <IonLabel className="vmc-member-id">
+                  <span>{isVisible ? cardNumber : maskNumber(cardNumber)}</span>
 
-                <IonIcon
-                  className="vmc-member-eye-icon"
-                  onClick={toggleVisibility}
-                  icon={isVisible ? eyeOutline : eyeOffOutline}
-                />
-              </IonLabel>
-              <IonLabel className="vmc-member-id-label">Mediflex ID</IonLabel>
-            </>
-          )}
+                  <IonIcon
+                    className="vmc-member-eye-icon"
+                    onClick={toggleVisibility}
+                    icon={isVisible ? eyeOutline : eyeOffOutline}
+                  />
+                </IonLabel>
+                <IonLabel className="vmc-member-id-label">Mediflex ID</IonLabel>
+              </>
+            )}
+          </div>
+
+          {showFrontView ? <CardFrontView /> : <CardBackView />}
+
+          <div className="vmc-details-footer">
+            <MediflexSmallLogo className="verified-icon" />
+            <IonLabel className="vmc-member-id-label">
+              <span className="vmc-label">Date Issued</span>30-DEC-2024
+            </IonLabel>
+          </div>
         </div>
-
-        {showFrontView ? <CardFrontView /> : <CardBackView />}
-
-        <div className="vmc-details-footer">
-          <MediflexSmallLogo className="verified-icon" />
-          <IonLabel className="vmc-member-id-label">
-            <span className="vmc-label">Date Issued</span>30-DEC-2024
-          </IonLabel>
+        <div className="vmc-member-card-cta">
+          <MNButton onClick={() => setShowFrontView(!showFrontView)}>{`Show ${
+            !showFrontView ? "Front" : "Back"
+          } ID`}</MNButton>
+          <MNButton
+            onClick={hideDialog}
+            fill="outline"
+            className={`vmc-member-card-cta-close `}
+          >
+            Close ID
+          </MNButton>
         </div>
-      </div>
-      <div className="vmc-member-card-cta">
-        <MNButton onClick={() => setShowFrontView(!showFrontView)}>{`Show ${
-          !showFrontView ? "Front" : "Back"
-        } ID`}</MNButton>
-        <MNButton onClick={hideDialog} fill="outline" className={`vmc-member-card-cta-close `}>
-          Close ID
-        </MNButton>
       </div>
     </div>
   );
