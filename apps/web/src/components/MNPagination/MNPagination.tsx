@@ -8,17 +8,21 @@ import { useBreakpoint } from "utils/global";
 interface MNPaginationProps {
   currentPage: number;
   totalPages: number;
+  totalRows: number;
   onNextPage: () => void;
   onPrevPage: () => void;
   onPageClick: (pageNum: number) => void;
+  displayPerPage?: number;
 }
 
 const MNPagination: React.FC<MNPaginationProps> = ({
   currentPage,
   totalPages,
+  totalRows,
   onNextPage,
   onPrevPage,
   onPageClick,
+  displayPerPage = 5,
 }) => {
   const getPageNumbers = (
     currentPage: number,
@@ -71,50 +75,59 @@ const MNPagination: React.FC<MNPaginationProps> = ({
 
   const breakpoint = useBreakpoint();
   return (
-    <IonToolbar className={`mn-pagination-toolbar ${breakpoint}`}>
-      <IonButtons slot="start">
-        <IonButton
-          className="mn-pagination-btn prev ion-no-padding ion-no-margin"
-          onClick={onPrevPage}
-          disabled={currentPage === 1}
-        >
-          <IonIcon src={arrowBack} />
-        </IonButton>
-      </IonButtons>
-      <IonButtons>
-        {getPageNumbers(currentPage, totalPages, 5).map((pageNum, index) => {
-          return pageNum === null ? (
+    <div className="mn-pagination">
+      <div className="mn-pagination-showing">
+        Showing: 1-{totalRows} of {totalRows}
+      </div>
+      <div>
+        <IonToolbar className={`mn-pagination-toolbar ${breakpoint}`}>
+          <IonButtons slot="start">
             <IonButton
-              className="mn-pagination-btn num dark ion-no-padding ion-no-margin"
-              key={`ellipsis-${index}`}
-              disabled={true}
+              className="mn-pagination-btn prev ion-no-padding ion-no-margin"
+              onClick={onPrevPage}
+              disabled={currentPage === 1}
             >
-              ...
+              <IonIcon src={arrowBack} />
             </IonButton>
-          ) : (
+          </IonButtons>
+          <IonButtons>
+            {getPageNumbers(currentPage, totalPages, displayPerPage).map(
+              (pageNum, index) => {
+                return pageNum === null ? (
+                  <IonButton
+                    className="mn-pagination-btn num dark ion-no-padding ion-no-margin"
+                    key={`ellipsis-${index}`}
+                    disabled={true}
+                  >
+                    ...
+                  </IonButton>
+                ) : (
+                  <IonButton
+                    key={pageNum}
+                    className="mn-pagination-btn num ion-no-padding ion-no-margin"
+                    onClick={() => {
+                      onPageClick(pageNum);
+                    }}
+                    fill={currentPage === pageNum ? "solid" : "clear"}
+                  >
+                    {pageNum}
+                  </IonButton>
+                );
+              }
+            )}
+          </IonButtons>
+          <IonButtons slot="end">
             <IonButton
-              key={pageNum}
-              className="mn-pagination-btn num ion-no-padding ion-no-margin"
-              onClick={() => {
-                onPageClick(pageNum);
-              }}
-              fill={currentPage === pageNum ? "solid" : "clear"}
+              className="mn-pagination-btn next ion-no-padding ion-no-margin"
+              onClick={onNextPage}
+              disabled={currentPage === totalPages}
             >
-              {pageNum}
+              <IonIcon src={arrowForward} />
             </IonButton>
-          );
-        })}
-      </IonButtons>
-      <IonButtons slot="end">
-        <IonButton
-          className="mn-pagination-btn next ion-no-padding ion-no-margin"
-          onClick={onNextPage}
-          disabled={currentPage === totalPages}
-        >
-          <IonIcon src={arrowForward} />
-        </IonButton>
-      </IonButtons>
-    </IonToolbar>
+          </IonButtons>
+        </IonToolbar>
+      </div>
+    </div>
   );
 };
 

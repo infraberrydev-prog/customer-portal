@@ -20,6 +20,8 @@ import { MNButton } from "components/MNButton/MNButton";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER } from "../config";
+import MNPagination from "../../../../components/MNPagination/MNPagination";
+import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -28,13 +30,24 @@ const MemberTable = () => {
   const {
     dataTable,
     handleSetTableData,
-    page,
     handleSetSearchValue,
     searchValue,
 
     selectedRows,
     handleRowSelection,
   } = useMNTableUtil();
+
+  const {
+    page,
+    handleSetTotalPages,
+    totalPages,
+    totalRows,
+    handleSetTotalRows,
+    handPageClick,
+    handleNextPage,
+    handlePrevPage,
+  } = useMNPagination();
+
   const { showDialog } = useMNDialogStore();
 
   console.log("selectedFilters ---- ", selectedFilters);
@@ -44,7 +57,9 @@ const MemberTable = () => {
     queryFn: async () => {
       const fetchData = await getCompanyMembers({ params: filter });
       if (fetchData) {
-        return fetchData;
+        handleSetTotalPages(fetchData.meta.totalPages);
+        handleSetTotalRows(fetchData.meta.totalNumber);
+        return fetchData.data;
       } else {
         return null;
       }
@@ -111,6 +126,8 @@ const MemberTable = () => {
   useEffect(() => {
     console.info(selectedFilters, selectedSort);
   }, [selectedFilters, selectedSort]);
+
+  console.log("dummyData -- ", dummyData);
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -161,12 +178,22 @@ const MemberTable = () => {
         </div>
       </div>
       {dataTable.length ? (
-        <MNDataTable
-          columns={MemberManagementColumns}
-          data={dummyData}
-          enableRowSelection={true}
-          handleSelectedRow={handleRowSelection}
-        />
+        <>
+          <MNDataTable
+            columns={MemberManagementColumns}
+            data={dummyData ? dummyData : []}
+            enableRowSelection={true}
+            handleSelectedRow={handleRowSelection}
+          />
+          <MNPagination
+            totalRows={totalRows}
+            currentPage={page ?? 1}
+            totalPages={totalPages ? totalPages : 1}
+            onNextPage={handleNextPage}
+            onPrevPage={handlePrevPage}
+            onPageClick={handPageClick}
+          />
+        </>
       ) : (
         <RenderNoDataView />
       )}

@@ -1,6 +1,8 @@
 import axios from "axios";
 import { doPost, getRequestHeaders } from "../../api/api";
 import { ViewKppInformation } from "../../types/User/users";
+import { ResponseMetaData } from "../../types/Global/global";
+import { iCompanyMember } from "../../pages/InApp/MemberManagement/MemberTable/Columns";
 
 const API_URL = import.meta.env.VITE_APP_URL;
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -70,7 +72,11 @@ export const getMemberEncounters = async ({
 export const getCompanyMembers = async ({ params }: iMemberDependentProps) => {
   console.info(params);
   const response = await axios.get(`${API_URL}dummyCompanyMembers.json`);
-  return response.data;
+  const data = { ...response.data } as {
+    data: iCompanyMember[];
+    meta: ResponseMetaData;
+  }; // TODO: refactor types here move it to types folder for members - company
+  return data;
 };
 
 export const getMemberKppProfile = async ({ email }: { email: string }) => {

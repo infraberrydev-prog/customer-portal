@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import "./AuditTrailTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
 
@@ -47,7 +47,6 @@ const moduleCheckItems = [
 const AuditTrailTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
     useAuditTrailStore();
-  const [totalCount, setTotalCount] = useState<number>(0);
 
   const breakpoint = useBreakpoint();
   const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
@@ -57,18 +56,20 @@ const AuditTrailTable = () => {
     page,
     handleSetTotalPages,
     totalPages,
+    totalRows,
+    handleSetTotalRows,
     handPageClick,
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
 
   const { data: dummyData } = useQuery({
-    queryKey: ["GET_AUDIT_TRAI", page],
+    queryKey: ["GET_AUDIT_TRAIL", page],
     queryFn: async () => {
       const fetchData = await getAuditTrailData({ params: filter });
       if (fetchData) {
-        handleSetTotalPages(fetchData.meta.pagination.pageCount);
-        setTotalCount(fetchData.meta.pagination.total);
+        handleSetTotalPages(fetchData.meta.pageCount);
+        handleSetTotalRows(fetchData.meta.totalNumber);
         return fetchData.audits;
       } else {
         return null;
@@ -175,21 +176,14 @@ const AuditTrailTable = () => {
       {dataTable.length ? (
         <>
           <RenderTableView />
-          <div className="audit-pagination">
-            <div className="pagination-showing">
-              Showing: 1-{dataTable.length} of {totalCount}
-            </div>
-            <div>
-              <MNPagination
-                currentPage={page ?? 1}
-                totalPages={totalPages ? totalPages : 1}
-                onNextPage={handleNextPage}
-                onPrevPage={handlePrevPage}
-                onPageClick={handPageClick}
-              />
-            </div>
-            <div></div>
-          </div>
+          <MNPagination
+            totalRows={totalRows}
+            currentPage={page ?? 1}
+            totalPages={totalPages ? totalPages : 1}
+            onNextPage={handleNextPage}
+            onPrevPage={handlePrevPage}
+            onPageClick={handPageClick}
+          />
         </>
       ) : (
         <RenderNoDataView />

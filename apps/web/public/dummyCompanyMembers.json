@@ -1,37 +1,45 @@
-[
-  {
-    "mediflexId": 10011,
-    "name": "John Doe 1",
-    "gender": "M",
-    "status": "active",
-    "birthDate": "19-NOV-1996"
-  },
-  {
-    "mediflexId": 10012,
-    "name": "John Doe 2",
-    "gender": "M",
-    "status": "active",
-    "birthDate": "19-NOV-1996"
-  },
-  {
-    "mediflexId": 10013,
-    "name": "John Doe 3",
-    "gender": "M",
-    "status": "active",
-    "birthDate": "19-NOV-1996"
-  },
-  {
-    "mediflexId": 10014,
-    "name": "John Doe 4",
-    "gender": "F",
-    "status": "active",
-    "birthDate": "19-NOV-1996"
-  },
-  {
-    "mediflexId": 10015,
-    "name": "John Doe 5",
-    "gender": "F",
-    "status": "active",
-    "birthDate": "19-NOV-1996"
+{
+  "data": [
+    {
+      "mediflexId": 10011,
+      "name": "John Doe 1",
+      "gender": "M",
+      "status": "active",
+      "birthDate": "19-NOV-1996"
+    },
+    {
+      "mediflexId": 10012,
+      "name": "John Doe 2",
+      "gender": "M",
+      "status": "active",
+      "birthDate": "19-NOV-1996"
+    },
+    {
+      "mediflexId": 10013,
+      "name": "John Doe 3",
+      "gender": "M",
+      "status": "active",
+      "birthDate": "19-NOV-1996"
+    },
+    {
+      "mediflexId": 10014,
+      "name": "John Doe 4",
+      "gender": "F",
+      "status": "active",
+      "birthDate": "19-NOV-1996"
+    },
+    {
+      "mediflexId": 10015,
+      "name": "John Doe 5",
+      "gender": "F",
+      "status": "active",
+      "birthDate": "19-NOV-1996"
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "displayPage": 5,
+    "pageCount": 1,
+    "totalNumber": 5
   }
-]
+}
