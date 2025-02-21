@@ -55,6 +55,7 @@ interface iMNDataTableFilter {
   categoryChkBoxList?: iCategoryType[];
   sortOptions?: iSelectOptionsProps[];
   className?: string | "";
+  hideClearSelectOption?: boolean;
 }
 
 const MNDataTableFilter: FC<iMNDataTableFilter> = ({
@@ -63,6 +64,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   sortOptions = DEFAULT_SORT_OPTIONS,
   categoryChkBoxList,
   className,
+  hideClearSelectOption,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
     mode: "onChange",
@@ -228,9 +230,11 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
               </IonSelectOption>
             ))}
           </>
-          <IonSelectOption key={null} className="sort-clear" value={null}>
-            Clear
-          </IonSelectOption>
+          {!hideClearSelectOption && (
+            <IonSelectOption key={null} className="sort-clear" value={null}>
+              Clear
+            </IonSelectOption>
+          )}
         </IonSelect>
       </div>
       <div className="mn-dt-filter-cntr">

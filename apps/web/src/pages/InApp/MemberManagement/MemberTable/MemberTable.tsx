@@ -19,7 +19,7 @@ import { MNButton } from "components/MNButton/MNButton";
 
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { MEMBER_FILTER } from "../config";
+import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
 
@@ -150,6 +150,8 @@ const MemberTable = () => {
             />
           </div>
           <MNDataTableFilter
+            sortOptions={MEMBER_SORT_OPTIONS}
+            hideClearSelectOption
             categoryChkBoxList={MEMBER_FILTER}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);

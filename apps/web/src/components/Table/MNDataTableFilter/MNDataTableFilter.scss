@@ -76,8 +76,10 @@
     }
   }
 }
-.sort-select-popover {
-  --width: 350px !important;
+
+.sort-select-popover::part(content) {
+  border-radius: 16px;
+  --width: fit-content !important;
 }
 .mn-dt-sort-select-option {
   ion-radio {
