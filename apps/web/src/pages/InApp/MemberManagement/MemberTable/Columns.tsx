@@ -28,7 +28,12 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
           <IonLabel
             className="mn-redirect-link"
             onClick={() => {
-              goTo(ROUTES_URL.memberManagement.viewMember);
+              goTo(
+                ROUTES_URL.memberManagement.viewMember.replace(
+                  ":id",
+                  row.original.mediflexId.toString()
+                )
+              );
             }}
           >
             {row.original.name}
@@ -96,7 +101,10 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
               label: "Edit",
               onClickFn: () => {
                 goTo(
-                  `${ROUTES_URL.memberManagement.viewMember}?redirectMode=edit`
+                  `${ROUTES_URL.memberManagement.viewMember.replace(
+                    ":id",
+                    row.original.mediflexId.toString()
+                  )}?redirectMode=edit`
                 );
               },
             },

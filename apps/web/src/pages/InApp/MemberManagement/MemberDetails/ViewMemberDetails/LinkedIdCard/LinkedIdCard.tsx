@@ -1,6 +1,6 @@
 import "./LinkedIdCard.scss";
 import { IonImg } from "@ionic/react";
-import verifiedPng from "assets/genericPNG/verified-icon.png";
+import { VerifiedIcon } from "assets/index";
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
@@ -23,7 +23,7 @@ const LinkedIdCard = () => {
               <IonImg className="mm-view-img" src={philSysPng} />
               <div className="id-verified-cntnr">
                 Verified
-                <IonImg className="verified-icon" src={verifiedPng} />
+                <VerifiedIcon className="verified-icon" />
               </div>
             </div>
           </div>
@@ -41,7 +41,7 @@ const LinkedIdCard = () => {
               <IonImg className="mm-view-img" src={philHealthLogo} />
               <div className="id-verified-cntnr">
                 Verified
-                <IonImg className="verified-icon" src={verifiedPng} />
+                <VerifiedIcon className="verified-icon" />
               </div>
             </div>
           </div>

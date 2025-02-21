@@ -1,8 +1,7 @@
-import { IonLabel, IonImg } from "@ionic/react";
+import { IonImg } from "@ionic/react";
 import photoId from "assets/genericPNG/generic-photo-id.png";
 import { UserIcon } from "assets/index";
 import "./ProfileInfoWidget.scss";
-import { startCase } from "lodash";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 
 const ProfileInfoWidget = () => {
@@ -22,12 +21,7 @@ const ProfileInfoWidget = () => {
 
             <div className="profile-id-content">
               <div className="id-name">
-                <span className="id-name-label">Juan S. Dela Cruz</span>{" "}
-                <span>
-                  <IonLabel className={`mn-status-container ${accountStatus}`}>
-                    {startCase(accountStatus)}
-                  </IonLabel>
-                </span>
+                <span className="id-name-label">Juan S. Dela Cruz</span>
               </div>
               <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
