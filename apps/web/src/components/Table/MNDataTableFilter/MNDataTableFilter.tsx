@@ -70,7 +70,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  const { handleSubmit, resetField, getValues } = useFormMethods;
+  const { handleSubmit, resetField, getValues, watch } = useFormMethods;
   const [sort, setSort] = useState<string | null>(null);
   const [openFilter, setOpenFilter] = useState(false);
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
@@ -90,6 +90,8 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     dateFormat: "DD-MMM-YYYY",
     presentation: "date",
   };
+
+  const checkedValues = Object.keys(watch()).filter((key) => watch()[key]);
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -187,11 +189,16 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
             </div>
           </div>
         </FormProvider>
-        <div className="consent-action-btns">
+        <div className="filter-action-btns">
           <MNButton fill="outline" color="primary" onClick={resetFields}>
             Reset
           </MNButton>
-          <MNButton onClick={handleSubmit(onSubmit)}>Apply</MNButton>
+          <MNButton
+            disabled={checkedValues.length ? false : true}
+            onClick={handleSubmit(onSubmit)}
+          >
+            Apply
+          </MNButton>
         </div>
       </div>
     );

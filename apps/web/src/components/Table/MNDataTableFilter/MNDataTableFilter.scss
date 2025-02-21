@@ -174,3 +174,11 @@ ion-popover.table-filter-container {
     display: none;
   }
 }
+
+.filter-action-btns {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  margin-top: 16px;
+}
