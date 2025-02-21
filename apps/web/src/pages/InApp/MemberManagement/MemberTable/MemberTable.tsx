@@ -141,7 +141,7 @@ const MemberTable = () => {
         <div className="search-filter-cntr">
           <div className="search-member-management-cntr">
             <IonSearchbar
-              placeholder="Search member ID or name"
+              placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
               onIonChange={({ detail: { value } }) =>
                 handleSetSearchValue(value ?? "")
