@@ -79,6 +79,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     label: "Date From",
     name: "dateFrom",
     title: "Date From",
+    dateFormat: "DD-MMM-YYYY",
     presentation: "date",
   };
 
@@ -86,6 +87,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     label: "Date To",
     name: "dateTo",
     title: "Date To",
+    dateFormat: "DD-MMM-YYYY",
     presentation: "date",
   };
 
@@ -160,13 +162,13 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
         <FormProvider {...useFormMethods}>
           <div className="filter-content-header">Filter by</div>
           <div className="mn-dt-list-ctn">
-            <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+            <div className="mn-flex item-center gap-16 mn-inputs-ctnr">
               <MNFormDateInput
                 className="user-info-inputs"
                 {...dateFromField}
               />
             </div>
-            <div className="mn-flex item-center gap-16 user-inputs-ctnr">
+            <div className="mn-flex item-center gap-16 mn-inputs-ctnr">
               <MNFormDateInput className="user-info-inputs" {...dateToField} />
             </div>
             <div className="mn-flex gap-16 column">

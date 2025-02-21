@@ -74,6 +74,14 @@
     display: flex;
     justify-content: flex-start;
     gap: 10px;
+
+    .audit-filter-cntr {
+      .mn-inputs-ctnr {
+        .mn-form-input {
+          text-transform: uppercase;
+        }
+      }
+    }
   }
 
   .search-audit-trail-cntr {

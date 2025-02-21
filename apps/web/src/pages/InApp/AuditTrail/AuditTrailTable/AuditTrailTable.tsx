@@ -157,6 +157,7 @@ const AuditTrailTable = () => {
             />
           </div>
           <MNDataTableFilter
+            className="audit-filter-cntr"
             categoryChkBoxList={moduleCheckItems}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);

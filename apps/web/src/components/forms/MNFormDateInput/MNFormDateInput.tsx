@@ -19,6 +19,7 @@ export interface MNFormDateInputProps
   extends Partial<OverriddentIonDatetimeProps> {
   name: string;
   presentation: "date-time" | "date";
+  dateFormat?: string;
   className?: string;
   rules?: RegisterOptions;
   label?: string;
@@ -37,6 +38,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
     rules,
     label,
     presentation,
+    dateFormat = "MM/DD/YYYY",
     disabled,
     min,
     max,
@@ -125,7 +127,7 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               id={name}
               type="text"
               mode="md"
-              placeholder="MM/DD/YYYY"
+              placeholder={dateFormat}
               className={`mn-form-input ion-no-margin ${
                 hasErrors && "ion-invalid"
               } ${true && "ion-touched"} ${
@@ -137,8 +139,8 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
                   ? dateValue
                   : dayjs(dateValue).format(
                       presentation === "date-time"
-                        ? "MM/DD/YYYY hh:mmA"
-                        : "MM/DD/YYYY"
+                        ? `${dateFormat} hh:mmA`
+                        : dateFormat
                     )
               }
               fill="outline"

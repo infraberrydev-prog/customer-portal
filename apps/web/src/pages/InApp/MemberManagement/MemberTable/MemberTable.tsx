@@ -150,6 +150,7 @@ const MemberTable = () => {
             />
           </div>
           <MNDataTableFilter
+            className="member-filter-cntr"
             sortOptions={MEMBER_SORT_OPTIONS}
             hideClearSelectOption
             categoryChkBoxList={MEMBER_FILTER}
