@@ -10,11 +10,15 @@ import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { TransactionNoDataIcon, NoSearchResult } from "assets/index";
 import { getMemberEncounters } from "../../../../../services/kpp/members";
-import { MemberEncountersColumns } from "./Columns";
+import {
+  MemberEncountersColumns,
+  MemberEncountersMobileColumns,
+} from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useEncountersStore } from "./store";
 import { isEmpty } from "lodash";
+import MNMobileDataTable from "../../../../../components/Table/MNMobileDataTable/MNMobileDataTable";
 
 const availmentType = [
   {
@@ -72,6 +76,8 @@ const EncountersTable = () => {
     },
     retry: 1,
   });
+
+  const isMobile = breakpoint === "mobile";
 
   const filter = useMemo(() => {
     // console.info(searchValue);
@@ -157,12 +163,19 @@ const EncountersTable = () => {
             </IonLabel>
           </div>
 
-          <MNDataTable
-            columns={MemberEncountersColumns}
-            data={dummyData}
-            enableRowSelection={true}
-            handleSelectedRow={handleRowSelection}
-          />
+          {isMobile ? (
+            <MNMobileDataTable
+              columns={MemberEncountersMobileColumns}
+              data={dummyData}
+            />
+          ) : (
+            <MNDataTable
+              columns={MemberEncountersColumns}
+              data={dummyData}
+              enableRowSelection={true}
+              handleSelectedRow={handleRowSelection}
+            />
+          )}
 
           <MNTableFooterButton
             btnLabel="Show More"
