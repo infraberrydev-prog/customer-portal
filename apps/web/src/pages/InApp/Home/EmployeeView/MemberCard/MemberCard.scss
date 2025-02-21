@@ -1,13 +1,15 @@
 .mediflex-card-content {
   position: relative;
-  width: 405px;
-  height: 224px;
-  max-width: 377px;
-  padding: 30px;
+  width: 100%;
+  max-width: 405px;
+  height: 100%;
+  min-height: 225px;
+  padding: 24px 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
+  overflow: hidden;
 
   .member-name {
     color: #21272a;
@@ -26,6 +28,8 @@
     z-index: -1;
     top: 0;
     left: 0;
+    height: 100%;
+    width: 100%;
   }
 
   .mdeflex-img-company {
@@ -38,5 +42,9 @@
     .mdeflex-img-qr {
       width: 46px;
     }
+  }
+  &.mobile,
+  &.tablet {
+    padding: 36px 24px;
   }
 }

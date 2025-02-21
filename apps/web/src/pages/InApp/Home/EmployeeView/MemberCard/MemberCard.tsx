@@ -5,12 +5,14 @@ import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
 import QRCode from "assets/genericPNG/MediflexQR.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
+import { useBreakpoint } from "../../../../../utils/global";
 
 const MemberCard = () => {
   const { showDialog } = useMNDialogStore();
+  const breakpoint = useBreakpoint();
   return (
     <div
-      className="mediflex-card-content"
+      className={`mediflex-card-content ${breakpoint}`}
       onClick={() => {
         showDialog({
           dialogComponent: <ViewMemberCardDetails />,
