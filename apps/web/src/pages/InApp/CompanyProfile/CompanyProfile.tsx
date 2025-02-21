@@ -286,6 +286,10 @@ const CompanyProfile = () => {
                 </div>
               </div>
             </div>
+            <p className="company-details-footer-text">
+              For any concerns regarding your uploaded document, kindly contact
+              us <b>mediflex_contactus@medilink.ph</b>
+            </p>
           </div>
         </div>
       </div>
