@@ -21,6 +21,8 @@ import { MNButton } from "components/MNButton/MNButton";
 import MNPagination from "components/MNPagination/MNPagination";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 
+import { AUDIT_SORT_OPTIONS } from "../config";
+
 const moduleCheckItems = [
   {
     categoryFilterLabel: "Module",
@@ -157,6 +159,8 @@ const AuditTrailTable = () => {
             />
           </div>
           <MNDataTableFilter
+            hideClearSelectOption
+            sortOptions={AUDIT_SORT_OPTIONS}
             className="audit-filter-cntr"
             categoryChkBoxList={moduleCheckItems}
             onFilterSubmitted={(data) => {
