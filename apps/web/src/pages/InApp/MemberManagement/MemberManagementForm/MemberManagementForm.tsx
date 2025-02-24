@@ -125,7 +125,7 @@ const MemberManagementForm = () => {
                 onClick={() => {
                   if (uploadCompleted) {
                     showToast("success", {
-                      message: `Successfully added ${UPLOAD_RESULT.total} members!`,
+                      message: `Successfully added ${UPLOAD_RESULT.total} member/s!`,
                     });
                     resetUploadStore();
                     goTo(ROUTES_URL.memberManagement.index);
