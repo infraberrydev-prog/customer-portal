@@ -7,7 +7,7 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { useFormContext } from "react-hook-form";
+// import { useFormContext } from "react-hook-form";
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
@@ -27,17 +27,11 @@ import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
   iSearchSelectOptions,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
-import { useEffect, useMemo } from "react";
-import useLocationProvider from "src/providers/useLocationProvider";
-import { useLocationStore } from "stores/global/location";
-import { shallow } from "zustand/shallow";
-import { find, isEmpty } from "lodash";
-import {
-  CIVIL_STATUS_CONFIG,
-  GENDER_CONFIG,
-  iStaticOptions,
-} from "types/Global/constants";
-import { Province } from "types/User/location";
+import { useMemo } from "react";
+// import useLocationProvider from "src/providers/useLocationProvider";
+// import { useLocationStore } from "stores/global/location";
+
+import { CIVIL_STATUS_CONFIG, GENDER_CONFIG } from "types/Global/constants";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { validateUserEmailExists } from "services/auth";
 
@@ -56,7 +50,7 @@ export interface iMemberInfoForm {
 
 const MemberInfoForm = () => {
   const { memberDetails } = useMemberManagementStore();
-  const { watch, resetField } = useFormContext<iMemberInfoForm>();
+  // const { watch } = useFormContext<iMemberInfoForm>();
 
   const firstNameField: MNFormInputProps = {
     label: "First Name",
@@ -230,11 +224,8 @@ const MemberInfoForm = () => {
       required: "This field is required.",
     },
   };
-
-  const watchProvinceField = watch("placeOfBirthProvince");
-
-  useLocationProvider();
-  const [provinces] = useLocationStore((store) => [store.provinces], shallow);
+  // useLocationProvider();
+  // const [provinces] = useLocationStore((store) => [store.provinces], shallow);
 
   const placeOfBirthProvinceField: MNFormSearchAutoCompleteProps =
     useMemo(() => {
@@ -247,48 +238,51 @@ const MemberInfoForm = () => {
         rules: {
           required: "This field is required.",
         },
-        selectOptions: (provinces || []).map((value) => {
-          return {
-            value: value.provinceCode,
-            key: value.provinceCode,
-            label: value.provinceName,
-          };
-        }),
+        selectOptions: [],
+        // selectOptions: (provinces || []).map((value) => {
+        //   return {
+        //     value: value.provinceCode,
+        //     key: value.provinceCode,
+        //     label: value.provinceName,
+        //   };
+        // }),
         onSearch: async (query: string) => {
-          return new Promise((resolve) =>
-            setTimeout(() => {
-              const results = (provinces || [])
-                .map((value) => {
-                  return {
-                    value: value.provinceCode,
-                    key: value.provinceCode,
-                    label: value.provinceName,
-                  };
-                })
-                .filter((item) =>
-                  item.label.toLowerCase().includes(query.toLowerCase())
-                );
-              resolve(results);
-            }, 500)
-          );
+          console.log(query);
+          return [];
+          // return new Promise((resolve) =>
+          //   setTimeout(() => {
+          //     const results = (provinces || [])
+          //       .map((value) => {
+          //         return {
+          //           value: value.provinceCode,
+          //           key: value.provinceCode,
+          //           label: value.provinceName,
+          //         };
+          //       })
+          //       .filter((item) =>
+          //         item.label.toLowerCase().includes(query.toLowerCase())
+          //       );
+          //     resolve(results);
+          //   }, 500)
+          // );
         },
       };
-    }, [provinces]);
+    }, []);
 
-  const selectedFilteredProvince = useMemo(() => {
-    if (typeof watchProvinceField === "object") {
-      const selectedProvince = watchProvinceField as iStaticOptions;
-      return find(provinces, (value: Province) => {
-        return value.provinceCode === selectedProvince.value;
-      });
-    } else {
-      return null;
-    }
-  }, [watchProvinceField]);
+  // const selectedFilteredProvince = useMemo(() => {
+  //   if (typeof watchProvinceField === "object") {
+  //     const selectedProvince = watchProvinceField as iStaticOptions;
+  //     return find(provinces, (value: Province) => {
+  //       return value.provinceCode === selectedProvince.value;
+  //     });
+  //   } else {
+  //     return null;
+  //   }
+  // }, [watchProvinceField]);
 
-  useEffect(() => {
-    resetField("placeOfBirthMunicipality");
-  }, [selectedFilteredProvince]);
+  // useEffect(() => {
+  //   resetField("placeOfBirthMunicipality");
+  // }, [selectedFilteredProvince]);
 
   const placeOfBirthMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -297,21 +291,22 @@ const MemberInfoForm = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isEmpty(selectedFilteredProvince),
-      selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
-        (value) => {
-          return {
-            value: value.cityMunicipalCode,
-            key: value.cityMunicipalCode,
-            label: value.cityMunicipalName,
-          };
-        }
-      ),
+      selectOptions: [],
+      // disabled: isEmpty(selectedFilteredProvince),
+      // selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
+      //   (value) => {
+      //     return {
+      //       value: value.cityMunicipalCode,
+      //       key: value.cityMunicipalCode,
+      //       label: value.cityMunicipalName,
+      //     };
+      //   }
+      // ),
       rules: {
         required: "This field is required.",
       },
     };
-  }, [selectedFilteredProvince]);
+  }, []);
 
   return (
     <div className="mm-view-details">

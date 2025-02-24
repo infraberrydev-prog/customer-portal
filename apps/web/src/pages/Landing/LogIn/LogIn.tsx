@@ -19,18 +19,21 @@ import { useAuthStore } from "stores/global/auth";
 // import { includes } from "lodash";
 import { validateOTPLogin } from "../../../services/auth";
 import { AxiosError } from "axios";
-import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
+// import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   // const { goTo } = useNavigateAnimation();
   const { renderPage, setRenderPage, emailAddress } = useLoginStore();
-  const { handleFetchUser } = useInitAuthUser();
+  // const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   // const isFirstTimeLogin = true; // todo api integration here
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+  const [authUser, setAuthToken, setAuthUser] = useAuthStore(
+    (store) => [store.authUser, store.setAuthToken, store.setAuthUser],
+    shallow
+  );
   const { goTo } = useNavigateAnimation();
 
   const [isVerifyError, setIsVerifyError] = useState(false);
@@ -60,11 +63,18 @@ const LogIn = () => {
         email: emailAddress,
         otp: otpCode,
       });
-      if (response && response.access && response.user) {
-        handleFetchUser({
-          email: response.user.email,
-          token: response.access,
-        });
+      if (response && response.access && response.member) {
+        // todo: NEW GET PROFILE API INTEGRATION
+        // handleFetchUser({
+        //   email: response.member.personalEmail
+        //     ? response.member.personalEmail
+        //     : response.member.workEmail,
+        //   token: response.access,
+        // });
+        // TODO: REVISIT one get-profile new API is okay
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        setAuthUser({ userDetails: response.member as any });
+        setAuthToken({ ...response.access });
       }
     } catch (error) {
       console.log("error -- ", error);

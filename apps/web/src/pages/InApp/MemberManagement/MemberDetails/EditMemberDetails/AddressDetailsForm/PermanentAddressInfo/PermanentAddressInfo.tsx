@@ -1,0 +1,244 @@
+import { useFormContext } from "react-hook-form";
+import {
+  MNFormInput,
+  MNFormInputProps,
+} from "components/forms/MNFormInput/MNFormInput";
+import { iEmployeeAddressForm } from "../AddressDetailsForm";
+import "../AddressDetailsForm.scss";
+import { useQuery } from "@tanstack/react-query";
+import {
+  getBarangays,
+  getCityMunicipals,
+  getProvinces,
+} from "services/location";
+import { useEffect, useMemo, useState } from "react";
+import { Province } from "types/User/location";
+import MNFormSearchAutoComplete, {
+  MNFormSearchAutoCompleteProps,
+} from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import {
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import { isEmpty } from "lodash";
+import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
+
+const PermanentAddressInfo = () => {
+  const { watch, resetField } = useFormContext<iEmployeeAddressForm>();
+
+  const permanentStreetAddressField: MNFormInputProps = {
+    label: "Street Address",
+    name: "permanentStreetAddress",
+    type: "text",
+    showRequiredMarker: true,
+    placeholder: "Enter Street Address",
+    rules: {
+      required: "This field is required.",
+    },
+  };
+
+  const watchProvinceField = watch("permanentProvince");
+  const watchPermanentCity = watch("permanentMunicipality");
+
+  const [provinces, setProvinces] = useState<null | Province[]>();
+
+  useQuery({
+    queryKey: ["GET_ALL_PROVINCES"],
+    queryFn: async () => {
+      const resp = await getProvinces({});
+      if (resp) {
+        setProvinces(resp.data);
+      }
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+  });
+
+  const { data: respCityMunicipal, isFetching: isFetchingCityMunicipals } =
+    useQuery({
+      queryKey: ["GET_CITY_MUNICIPALS", watchProvinceField],
+      queryFn: async () => {
+        if (watchProvinceField === null) return;
+        const resp = await getCityMunicipals({
+          searchValue:
+            typeof watchProvinceField === "object"
+              ? (watchProvinceField.value as string)
+              : (watchProvinceField as string),
+        });
+        return resp.data;
+      },
+      refetchOnWindowFocus: false,
+    });
+
+  const { data: respBarangay, isFetching: isFetchingPermanentBarangay } =
+    useQuery({
+      queryKey: ["GET_BARANGAYS", watchPermanentCity],
+      queryFn: async () => {
+        if (watchPermanentCity === null) return;
+        const resp = await getBarangays({
+          searchValue:
+            typeof watchPermanentCity === "object"
+              ? (watchPermanentCity.value as string)
+              : (watchPermanentCity as string),
+        });
+        return resp.data;
+      },
+      refetchOnWindowFocus: false,
+    });
+
+  const permanentProvinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Province",
+      name: "permanentProvince",
+      placeholder: "Province",
+      showRequiredMarker: true,
+      hideArrows: true,
+      rules: {
+        required: "This field is required.",
+      },
+      selectOptions: (provinces || []).map((value) => {
+        return {
+          value: value.code,
+          key: value.code,
+          label: value.name,
+        };
+      }),
+      onSearch: async (query: string) => {
+        return new Promise((resolve) =>
+          setTimeout(() => {
+            const results = (provinces || [])
+              .map((value) => {
+                return {
+                  value: value.code,
+                  key: value.code,
+                  label: value.name,
+                };
+              })
+              .filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+            resolve(results);
+          }, 500)
+        );
+      },
+    };
+  }, []);
+
+  useEffect(() => {
+    resetField("permanentMunicipality");
+  }, [respCityMunicipal]);
+
+  const permanentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
+    return {
+      label: "Municipality / City",
+      name: "permanentMunicipality",
+      type: "text",
+      placeholder: "Municipality / City",
+      showRequiredMarker: true,
+      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      selectOptions: (respCityMunicipal || []).map((value) => {
+        return {
+          value: value.code,
+          key: value.code,
+          label: value.name,
+        };
+      }),
+      rules: {
+        required: "This field is required.",
+      },
+    };
+  }, [respCityMunicipal]);
+
+  const permanentBarangayField: MNFormSelectInputProps = useMemo(() => {
+    return {
+      label: "Barangay",
+      name: "permanentBarangay",
+      type: "text",
+      placeholder: "Barangay",
+      showRequiredMarker: true,
+      disabled: isEmpty(respBarangay) || isFetchingPermanentBarangay,
+      selectOptions: (respBarangay || []).map((value) => {
+        return {
+          value: value.code,
+          key: value.code,
+          label: value.name,
+        };
+      }),
+      rules: {
+        required: "This field is required.",
+      },
+    };
+  }, [respBarangay]);
+
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const charCode = event.key;
+    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
+    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
+      event.preventDefault();
+    }
+  };
+
+  const permanentZipCodeField: MNFormInputProps = {
+    label: "ZIP Code",
+    name: "permanentZipCode",
+    type: "text",
+    placeholder: "Enter Zip code",
+    showOptionalMarker: true,
+    maxlength: 4,
+    rules: {
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid ZIP code",
+      },
+    },
+  };
+
+  return (
+    <>
+      <div className="mm-view-detals-header">
+        <div className="member-view-subtitle">Permanent Address</div>
+      </div>
+
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-middle-name-inputs"
+              {...permanentStreetAddressField}
+            />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormSearchAutoComplete {...permanentProvinceField} />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormSelectInput {...permanentMunicipalityField} />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput
+              className="mi-middle-name-inputs"
+              {...permanentBarangayField}
+            />
+          </div>
+        </div>
+      </div>
+      <div className="mm-view-details-content-row">
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
+            <MNFormInput {...permanentZipCodeField} onKeyDown={handleKeyDown} />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
+        <div className="mm-view-details-content cols-4" />
+      </div>
+    </>
+  );
+};
+
+export default PermanentAddressInfo;

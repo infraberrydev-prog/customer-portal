@@ -18,9 +18,21 @@ export interface UserDetails {
   postalCode: string;
   is_kpp_member: boolean;
   role: UserRole[];
+  roles: UserRole[]; // TODO: BAND-AID revisit this once API get-profile ready
   first_time_login: boolean;
   dateRegistered: string;
   lastDateUpdated: string;
+}
+
+export interface MemberDetails {
+  externalId: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  personalEmail: null | string;
+  workEmail: string;
+  roles: UserRole[];
 }
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";

@@ -17,28 +17,50 @@ import MNFormSearchAutoComplete, {
 } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { iSignUpForm } from "./SignUpForm";
 import { useFormContext } from "react-hook-form";
-import { useLocationStore } from "../../../../stores/global/location";
-import { shallow } from "zustand/shallow";
-import { useEffect, useMemo } from "react";
-import useLocationProvider from "../../../../providers/useLocationProvider";
+import { useEffect, useMemo, useState } from "react";
 import { isEmpty } from "lodash";
-// import { Province } from "../../../../types/User/location";
-// import { iStaticOptions } from "../../../../types/Global/constants";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_NUMBER_ONLY,
 } from "../../../../utils/lib/validations";
 import { validateUserEmailExists } from "../../../../services/auth";
+import { getCityMunicipals, getProvinces } from "../../../../services/location";
+import { useQuery } from "@tanstack/react-query";
+import { Province } from "../../../../types/User/location";
 
 // TODO: MAJOR LOCATION API - integration alignment
 const ContactInformation = () => {
   const { watch, resetField } = useFormContext<iSignUpForm>();
 
-  useLocationProvider();
-  const [provinces] = useLocationStore((store) => [store.provinces], shallow);
+  const [provinces, setProvinces] = useState<null | Province[]>();
+
+  useQuery({
+    queryKey: ["GET_ALL_PROVINCES"],
+    queryFn: async () => {
+      const resp = await getProvinces({});
+      if (resp) {
+        setProvinces(resp.data);
+      }
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+  });
 
   const watchProvinceField = watch("province");
+
+  const { data: respCityMunicipal, isFetching: isFetchingCityMunicipals } =
+    useQuery({
+      queryKey: ["GET_CITY_MUNICIPALS", watchProvinceField],
+      queryFn: async () => {
+        if (watchProvinceField === null) return;
+        const resp = await getCityMunicipals({
+          searchValue: watchProvinceField.value as string,
+        });
+        return resp.data;
+      },
+      refetchOnWindowFocus: false,
+    });
 
   const streetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -66,52 +88,39 @@ const ContactInformation = () => {
       rules: {
         required: "This field is required.",
       },
-      // selectOptions: (provinces || []).map((value) => {
-      //   return {
-      //     value: value.provinceCode,
-      //     key: value.provinceCode,
-      //     label: value.provinceName,
-      //   };
-      // }),
-      selectOptions: [],
+      selectOptions: (provinces || []).map((value) => {
+        return {
+          value: value.code,
+          key: value.code,
+          label: value.name,
+        };
+      }),
       onSearch: async (query: string) => {
         console.log(query);
         // Simulate an API call
-        return [];
-        // return new Promise((resolve) =>
-        //   setTimeout(() => {
-        //     const results = (provinces || [])
-        //       .map((value) => {
-        //         return {
-        //           value: value.provinceCode,
-        //           key: value.provinceCode,
-        //           label: value.provinceName,
-        //         };
-        //       })
-        //       .filter((item) =>
-        //         item.label.toLowerCase().includes(query.toLowerCase())
-        //       );
-        //     resolve(results);
-        //   }, 500)
-        // );
+        return new Promise((resolve) =>
+          setTimeout(() => {
+            const results = (provinces || [])
+              .map((value) => {
+                return {
+                  value: value.code,
+                  key: value.code,
+                  label: value.name,
+                };
+              })
+              .filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+            resolve(results);
+          }, 500)
+        );
       },
     };
   }, [provinces]);
 
-  const selectedFilteredProvince = useMemo(() => {
-    // if (typeof watchProvinceField === "object") {
-    //   const selectedProvince = watchProvinceField as iStaticOptions;
-    //   return find(provinces, (value: Province) => {
-    //     return value.provinceCode === selectedProvince.value;
-    //   });
-    // } else {
-    //   return null;
-    // }
-  }, [watchProvinceField]);
-
   useEffect(() => {
     resetField("municipalityCity");
-  }, [selectedFilteredProvince]);
+  }, [respCityMunicipal]);
 
   const municipalityCityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -120,22 +129,19 @@ const ContactInformation = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isEmpty(selectedFilteredProvince),
-      // selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
-      //   (value) => {
-      //     return {
-      //       value: value.cityMunicipalCode,
-      //       key: value.cityMunicipalCode,
-      //       label: value.cityMunicipalName,
-      //     };
-      //   }
-      // ),
-      selectOptions: [],
+      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      selectOptions: (respCityMunicipal || []).map((value) => {
+        return {
+          value: value.code,
+          key: value.code,
+          label: value.name,
+        };
+      }),
       rules: {
         required: "This field is required.",
       },
     };
-  }, [selectedFilteredProvince]);
+  }, [respCityMunicipal]);
 
   const zipCodeField: MNFormInputProps = {
     label: "ZIP Code",

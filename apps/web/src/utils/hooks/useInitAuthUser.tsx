@@ -67,7 +67,7 @@ export const useInitAuthUser = () => {
   useEffect(() => {
     if (!fetchingUserProfile && !fetchingKppProfile) {
       if (respUserDetails) {
-        setAuthUser({ userDetails: respUserDetails.user });
+        setAuthUser({ userDetails: respUserDetails.member });
       }
 
       if (respKonsultaProfile) {
