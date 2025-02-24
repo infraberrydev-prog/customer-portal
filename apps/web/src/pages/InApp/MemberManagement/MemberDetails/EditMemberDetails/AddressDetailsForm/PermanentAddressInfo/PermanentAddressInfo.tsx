@@ -40,7 +40,7 @@ const PermanentAddressInfo = () => {
   const watchPermanentCity = watch("permanentMunicipality");
 
   const { data: respProvinces } = useQuery({
-    queryKey: ["GET_ALL_PROVINCES"],
+    queryKey: ["GET_PERMANENT_ALL_PROVINCES"],
     queryFn: async () => {
       const resp = await getProvinces({});
       return resp;
@@ -50,7 +50,7 @@ const PermanentAddressInfo = () => {
 
   const { data: respCityMunicipal, isFetching: isFetchingCityMunicipals } =
     useQuery({
-      queryKey: ["GET_CITY_MUNICIPALS", watchProvinceField],
+      queryKey: ["GET_PERMANENT_CITY_MUNICIPALS", watchProvinceField],
       queryFn: async () => {
         if (
           isEmpty(watchProvinceField) ||
@@ -71,7 +71,7 @@ const PermanentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingPermanentBarangay } =
     useQuery({
-      queryKey: ["GET_BARANGAYS", watchPermanentCity],
+      queryKey: ["GET_PERMANENT_BARANGAYS", watchPermanentCity],
       queryFn: async () => {
         if (
           isEmpty(watchPermanentCity) ||
@@ -126,7 +126,7 @@ const PermanentAddressInfo = () => {
         );
       },
     };
-  }, []);
+  }, [respProvinces]);
 
   useEffect(() => {
     resetField("permanentMunicipality");

@@ -40,7 +40,7 @@ const CurrentAddressInfo = () => {
   const watchCurrentCity = watch("currentMunicipality");
 
   const { data: respProvinces } = useQuery({
-    queryKey: ["GET_ALL_PROVINCES"],
+    queryKey: ["GET_CURRENT_ALL_PROVINCES"],
     queryFn: async () => {
       const resp = await getProvinces({});
       return resp;
@@ -50,7 +50,7 @@ const CurrentAddressInfo = () => {
 
   const { data: respCityMunicipal, isFetching: isFetchingCityMunicipals } =
     useQuery({
-      queryKey: ["GET_CITY_MUNICIPALS", watchProvinceField],
+      queryKey: ["GET_CURRENT_CITY_MUNICIPALS", watchProvinceField],
       queryFn: async () => {
         if (
           isEmpty(watchProvinceField) ||
@@ -71,7 +71,7 @@ const CurrentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingCurrentBarangay } =
     useQuery({
-      queryKey: ["GET_BARANGAYS", watchCurrentCity],
+      queryKey: ["GET_CURRENT_BARANGAYS", watchCurrentCity],
       queryFn: async () => {
         if (isEmpty(watchCurrentCity) || typeof watchCurrentCity !== "object") {
           return null;
