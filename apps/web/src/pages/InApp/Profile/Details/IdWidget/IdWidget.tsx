@@ -4,10 +4,10 @@ import { IonImg } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
-import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
-import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { useBreakpoint } from "../../../../../utils/global";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
+import { PROFILE_VERIFIED_ID } from "../../config";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
@@ -56,8 +56,14 @@ const IdWidget = () => {
             <div className="mn-flex column gap-8">
               <div className="profile-details-subtitle">ID Photos</div>
               <div className="mn-flex gap-8">
-                <IonImg className="mm-view-img" src={philHealthIdFront} />
-                <IonImg className="mm-view-img" src={philHealthIdBack} />
+                {PROFILE_VERIFIED_ID.map((item, i) => (
+                  <MNThumbnailPhotoPreview
+                    key={i}
+                    image={item.image}
+                    title={item.title}
+                    className="profile-image-thumbnails"
+                  />
+                ))}
               </div>
             </div>
           </div>

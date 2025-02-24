@@ -1,0 +1,17 @@
+.mn-image-thumbnail-container {
+  .mn-thumbnail-img {
+    width: 50px;
+    cursor: pointer;
+  }
+}
+
+.mn-image-thumbnail-preview {
+  .mn-thumbnail-preview-cta-close {
+    margin-top: 15px;
+  }
+}
+
+ion-modal:has(.mn-image-thumbnail-preview) {
+  --background: trasparent;
+  --box-shadow: none;
+}
