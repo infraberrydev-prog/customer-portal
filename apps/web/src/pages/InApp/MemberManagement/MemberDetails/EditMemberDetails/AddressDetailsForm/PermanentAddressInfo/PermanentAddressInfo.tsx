@@ -11,8 +11,7 @@ import {
   getCityMunicipals,
   getProvinces,
 } from "services/location";
-import { useEffect, useMemo, useState } from "react";
-import { Province } from "types/User/location";
+import { useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -40,15 +39,10 @@ const PermanentAddressInfo = () => {
   const watchProvinceField = watch("permanentProvince");
   const watchPermanentCity = watch("permanentMunicipality");
 
-  const [provinces, setProvinces] = useState<null | Province[]>();
-
-  useQuery({
+  const { data: respProvinces } = useQuery({
     queryKey: ["GET_ALL_PROVINCES"],
     queryFn: async () => {
       const resp = await getProvinces({});
-      if (resp) {
-        setProvinces(resp.data);
-      }
       return resp;
     },
     refetchOnWindowFocus: false,
@@ -58,7 +52,12 @@ const PermanentAddressInfo = () => {
     useQuery({
       queryKey: ["GET_CITY_MUNICIPALS", watchProvinceField],
       queryFn: async () => {
-        if (watchProvinceField === null) return;
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         const resp = await getCityMunicipals({
           searchValue:
             typeof watchProvinceField === "object"
@@ -74,7 +73,12 @@ const PermanentAddressInfo = () => {
     useQuery({
       queryKey: ["GET_BARANGAYS", watchPermanentCity],
       queryFn: async () => {
-        if (watchPermanentCity === null) return;
+        if (
+          isEmpty(watchPermanentCity) ||
+          typeof watchPermanentCity !== "object"
+        ) {
+          return null;
+        }
         const resp = await getBarangays({
           searchValue:
             typeof watchPermanentCity === "object"
@@ -96,7 +100,7 @@ const PermanentAddressInfo = () => {
       rules: {
         required: "This field is required.",
       },
-      selectOptions: (provinces || []).map((value) => {
+      selectOptions: (respProvinces?.data || []).map((value) => {
         return {
           value: value.code,
           key: value.code,
@@ -106,7 +110,7 @@ const PermanentAddressInfo = () => {
       onSearch: async (query: string) => {
         return new Promise((resolve) =>
           setTimeout(() => {
-            const results = (provinces || [])
+            const results = (respProvinces?.data || [])
               .map((value) => {
                 return {
                   value: value.code,
@@ -147,7 +151,7 @@ const PermanentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respCityMunicipal]);
+  }, [respCityMunicipal, isFetchingCityMunicipals]);
 
   const permanentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -168,7 +172,7 @@ const PermanentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay]);
+  }, [respBarangay, isFetchingPermanentBarangay]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
@@ -220,7 +224,7 @@ const PermanentAddressInfo = () => {
         </div>
         <div className="mm-view-details-content cols-4">
           <div className="mn-flex">
-            <MNFormInput
+            <MNFormSelectInput
               className="mi-middle-name-inputs"
               {...permanentBarangayField}
             />

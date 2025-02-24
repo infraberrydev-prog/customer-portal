@@ -11,8 +11,7 @@ import {
   getCityMunicipals,
   getProvinces,
 } from "services/location";
-import { useEffect, useMemo, useState } from "react";
-import { Province } from "types/User/location";
+import { useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -40,15 +39,10 @@ const CurrentAddressInfo = () => {
   const watchProvinceField = watch("currentProvince");
   const watchCurrentCity = watch("currentMunicipality");
 
-  const [provinces, setProvinces] = useState<null | Province[]>();
-
-  useQuery({
+  const { data: respProvinces } = useQuery({
     queryKey: ["GET_ALL_PROVINCES"],
     queryFn: async () => {
       const resp = await getProvinces({});
-      if (resp) {
-        setProvinces(resp.data);
-      }
       return resp;
     },
     refetchOnWindowFocus: false,
@@ -58,7 +52,12 @@ const CurrentAddressInfo = () => {
     useQuery({
       queryKey: ["GET_CITY_MUNICIPALS", watchProvinceField],
       queryFn: async () => {
-        if (watchProvinceField === null) return;
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         const resp = await getCityMunicipals({
           searchValue:
             typeof watchProvinceField === "object"
@@ -74,7 +73,9 @@ const CurrentAddressInfo = () => {
     useQuery({
       queryKey: ["GET_BARANGAYS", watchCurrentCity],
       queryFn: async () => {
-        if (watchCurrentCity === null) return;
+        if (isEmpty(watchCurrentCity) || typeof watchCurrentCity !== "object") {
+          return null;
+        }
         const resp = await getBarangays({
           searchValue:
             typeof watchCurrentCity === "object"
@@ -96,7 +97,7 @@ const CurrentAddressInfo = () => {
       rules: {
         required: "This field is required.",
       },
-      selectOptions: (provinces || []).map((value) => {
+      selectOptions: (respProvinces?.data || []).map((value) => {
         return {
           value: value.code,
           key: value.code,
@@ -106,7 +107,7 @@ const CurrentAddressInfo = () => {
       onSearch: async (query: string) => {
         return new Promise((resolve) =>
           setTimeout(() => {
-            const results = (provinces || [])
+            const results = (respProvinces?.data || [])
               .map((value) => {
                 return {
                   value: value.code,
@@ -122,11 +123,13 @@ const CurrentAddressInfo = () => {
         );
       },
     };
-  }, []);
+  }, [respProvinces]);
 
   useEffect(() => {
     resetField("currentMunicipality");
   }, [respCityMunicipal]);
+
+  console.log("respCityMunicipal ---- ", respCityMunicipal);
 
   const currentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -147,7 +150,7 @@ const CurrentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respCityMunicipal]);
+  }, [respCityMunicipal, isFetchingCityMunicipals]);
 
   const currentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -168,7 +171,7 @@ const CurrentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay]);
+  }, [respBarangay, isFetchingCurrentBarangay]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
@@ -220,7 +223,7 @@ const CurrentAddressInfo = () => {
         </div>
         <div className="mm-view-details-content cols-4">
           <div className="mn-flex">
-            <MNFormInput
+            <MNFormSelectInput
               className="mi-middle-name-inputs"
               {...currentBarangayField}
             />
