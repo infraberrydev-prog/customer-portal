@@ -60,7 +60,7 @@ const MNHeader = ({
             },
             {
               icon: <IonIcon src={businessOutline} />,
-              text: "Company Profile",
+              text: "Organization Profile",
               handleOnClick: () => {
                 goTo(ROUTES_URL.companyProfile.index, location.pathname);
               },

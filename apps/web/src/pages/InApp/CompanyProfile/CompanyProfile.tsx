@@ -8,7 +8,7 @@ import { useBreakpoint } from "utils/global";
 import { FileIcon } from "assets/index";
 
 const BREADCRUMBS_ITEMS = [
-  { url: ROUTES_URL.profile.index, text: "Company Profile" },
+  { url: ROUTES_URL.profile.index, text: "Organization Profile" },
 ];
 const CompanyProfile = () => {
   const { setBreadcrumbsItems } = useHeaderStore();
@@ -61,7 +61,7 @@ const CompanyProfile = () => {
 
           <div className="company-details">
             <div className="company-detals-header">
-              <div className="company-profile-subtitle">Company Details</div>
+              <div className="company-profile-subtitle">Organization Details</div>
             </div>
 
             <div className="company-details-content-row">
@@ -80,7 +80,7 @@ const CompanyProfile = () => {
             </div>
 
             <div className="company-detals-header">
-              <div className="company-profile-subtitle">Company Address</div>
+              <div className="company-profile-subtitle">Organization Address</div>
             </div>
 
             <div className="company-details-content-row">
