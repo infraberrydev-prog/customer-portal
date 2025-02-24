@@ -46,7 +46,7 @@ const CompanyProfile = () => {
                 <p className="company-text">Manufacturing</p>
               </div>
             </div>
-            <div className="company-details-content">
+            {/* <div className="company-details-content">
               <p className="company-label">Description</p>
               <p className="company-text">
                 For over 30 years, FX Manufacturing has been a trusted leader in
@@ -56,7 +56,7 @@ const CompanyProfile = () => {
                 excellence, we’ve built a reputation for delivering reliable
                 solutions that empower industries worldwide.
               </p>
-            </div>
+            </div> */}
           </div>
 
           <div className="company-details">
@@ -207,9 +207,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -229,9 +229,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -254,9 +254,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -276,9 +276,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
