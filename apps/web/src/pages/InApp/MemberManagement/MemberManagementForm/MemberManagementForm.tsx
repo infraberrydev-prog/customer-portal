@@ -120,13 +120,6 @@ const MemberManagementForm = () => {
                 className="add-member-save-btn"
                 onClick={() => {
                   if (uploadCompleted) {
-<<<<<<< HEAD
-                    showToast("success", {
-                      message: `Successfully added ${UPLOAD_RESULT.total} member/s!`,
-                    });
-                    resetUploadStore();
-=======
->>>>>>> dd8539a (PHILG-1586 | Member Management | FIX the success message snack bar did not appear upon clicking the 'Back to Member Management' button after successful upload)
                     goTo(ROUTES_URL.memberManagement.index);
                   } else {
                     setIsSubmitted(true);
