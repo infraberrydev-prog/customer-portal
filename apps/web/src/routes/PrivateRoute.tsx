@@ -20,6 +20,7 @@ import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementForm/MemberManagementForm";
 import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
 import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDetails";
+import MemberLinkedIds from "pages/InApp/MemberLinkedIds/MemberLinkedIds";
 
 const PrivateRoutes = () => {
   return [
@@ -149,6 +150,15 @@ const PrivateRoutes = () => {
         //     },
         //   ],
         // },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.yourLinkedIds.index,
+              element: <MemberLinkedIds />,
+            },
+          ],
+        },
         {
           element: <Outlet />, // accessPermision
           children: [
