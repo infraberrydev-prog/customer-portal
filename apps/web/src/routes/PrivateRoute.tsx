@@ -154,7 +154,7 @@ const PrivateRoutes = () => {
           element: <Outlet />, // accessPermision
           children: [
             {
-              path: ROUTES_URL.yourLinkedIds.index,
+              path: ROUTES_URL.memberLinkedIds.index,
               element: <MemberLinkedIds />,
             },
           ],

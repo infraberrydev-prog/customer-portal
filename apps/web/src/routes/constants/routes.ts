@@ -43,8 +43,8 @@ const ROUTES_URL = {
   profile: {
     index: "/profile",
   },
-  yourLinkedIds: {
-    index: "/your-linked-ids",
+  memberLinkedIds: {
+    index: "/member-linked-ids",
   },
   healthConfig: {
     index: "/health-configuration",

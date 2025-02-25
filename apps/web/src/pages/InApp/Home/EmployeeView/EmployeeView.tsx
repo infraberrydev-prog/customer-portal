@@ -21,7 +21,7 @@ const HOME_OPTIONS = [
   {
     title: "View Your \n\n Linked IDs",
     // message: "Explore our range of products and services",
-    url: ROUTES_URL.yourLinkedIds.index,
+    url: ROUTES_URL.memberLinkedIds.index,
   },
   {
     title: "View Your \n\n Profile Information",
