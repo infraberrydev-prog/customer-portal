@@ -1,0 +1,165 @@
+.card-details-container {
+  overflow: auto;
+  height: 100%;
+  max-height: 95vh;
+}
+.vmc-details-main-bg {
+  background: transparent;
+
+  .vmc-details-cntr {
+    position: relative;
+    background: rgb(229, 232, 237);
+    background: linear-gradient(
+      180deg,
+      rgba(229, 232, 237, 1) 0%,
+      rgba(242, 244, 248, 1) 20%
+    );
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    padding: 15px;
+
+    .vmc-bg-pattern {
+      z-index: 0;
+      left: 0;
+      top: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.5;
+      background-repeat: no-repeat;
+      background-image: url("/src/assets/company-id-bg-pattern.png");
+
+      &.bg-position-bottom {
+        background-position: bottom;
+      }
+    }
+
+    .vmc-details-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+
+      .photo-cntr {
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        .vmc-img-photo {
+          width: 120px;
+          height: 120px;
+          // border: 2px solid #E4E0D8;
+          box-shadow: 0px 10px 10px #d9d9d9;
+          border-radius: 60px;
+          overflow: hidden;
+        }
+      }
+      .vmc-member-name {
+        z-index: 1;
+        color: #21272a;
+        font-weight: 700;
+        font-size: 20px;
+      }
+      .vmc-img-company {
+        z-index: 1;
+        width: 212px;
+      }
+
+      .vmc-member-id {
+        z-index: 1;
+        color: #666668;
+        font-size: 16px;
+        font-weight: 600;
+
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .vmc-member-eye-icon {
+          cursor: pointer;
+        }
+      }
+
+      .vmc-member-id-label {
+        color: #acadb0;
+        font-weight: 400;
+        font-size: 12px;
+      }
+    }
+
+    .verification-cntr {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      .e-signature-cntr {
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        margin-bottom: 10px;
+
+        align-items: center;
+        .e-sign-photo {
+          width: 45px;
+          margin-top: 10px;
+          margin-bottom: -15px;
+        }
+        .e-sign-label {
+          color: #666668;
+          font-weight: 400;
+          font-size: 12px;
+        }
+      }
+
+      .verify-images {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        .verified-card {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          .verified-card-view-img {
+            width: 55px;
+          }
+          .verified-card-view-qr {
+            width: 46px;
+          }
+
+          .verified-icon {
+            width: 12px;
+          }
+        }
+      }
+    }
+
+    .vmc-details-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+
+      .vmc-member-id-label {
+        font-weight: 400;
+        font-size: 10px;
+
+        .vmc-label {
+          color: #a3a7ab;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+  .vmc-member-card-cta {
+    margin-top: 20px;
+    padding: 2px;
+
+    .vmc-member-card-cta-close {
+      --background: #f6f7f7;
+      color: var(--ion-color-primary);
+    }
+  }
+}
+ion-modal:has(.card-details-container) {
+  --background: trasparent;
+  --box-shadow: none;
+}

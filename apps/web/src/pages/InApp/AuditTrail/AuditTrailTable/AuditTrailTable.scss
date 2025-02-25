@@ -74,6 +74,14 @@
     display: flex;
     justify-content: flex-start;
     gap: 10px;
+
+    .audit-filter-cntr {
+      .mn-inputs-ctnr {
+        .mn-form-input {
+          text-transform: uppercase;
+        }
+      }
+    }
   }
 
   .search-audit-trail-cntr {
@@ -112,18 +120,6 @@
     width: 45%;
   }
 }
-
-  .audit-pagination {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    .pagination-showing {
-      color: #666668;
-      font-weight: 700;
-      font-size: 16px;
-      width: 45%;
-    }
-  }
 .text-left {
   text-align: left;
   padding-left: 15px;

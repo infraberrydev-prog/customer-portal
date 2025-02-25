@@ -2,69 +2,76 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 interface iMemberProps {
-	status: string;
-	memberType: "lgu" | "employee"
+  status: string;
+  memberType: "lgu" | "employee";
 }
 
 export interface State {
-	selectedFilters: null | iFilterForm;
-	setSelectedFilters: (selectedFilters: iFilterForm | null) => void;
+  isEditMember: boolean;
+  setIsEditMember: (isEditMember: boolean) => void;
 
-	selectedSort: null | string;
-	setSelectedSort: (selectedSort: string | null) => void;
+  selectedFilters: null | iFilterForm;
+  setSelectedFilters: (selectedFilters: iFilterForm | null) => void;
 
-	fileSelected: File | null;
-	onFileSelected: (fileSelected: File | null) => void;
+  selectedSort: null | string;
+  setSelectedSort: (selectedSort: string | null) => void;
 
-	fileError: boolean;
-	onFileError: (fileError: boolean) => void;
+  fileSelected: File | null;
+  onFileSelected: (fileSelected: File | null) => void;
 
-	isSubmitted: boolean;
-	setIsSubmitted: (isSubmitted: boolean) => void;
+  fileError: boolean;
+  onFileError: (fileError: boolean) => void;
 
-	uploadingOnprogress: boolean;
-	setUploadingOnprogress: (uploadingOnprogress: boolean) => void;
+  isSubmitted: boolean;
+  setIsSubmitted: (isSubmitted: boolean) => void;
 
-	uploadCompleted: boolean;
-	setUploadCompleted: (uploadCompleted: boolean) => void;
+  uploadingOnprogress: boolean;
+  setUploadingOnprogress: (uploadingOnprogress: boolean) => void;
 
-	memberDetails: null | iMemberProps;
-	setMemberDetails: (memberDetails: null | iMemberProps) => void;
+  uploadCompleted: boolean;
+  setUploadCompleted: (uploadCompleted: boolean) => void;
 
-	resetUploadStore: () => void;
+  memberDetails: null | iMemberProps;
+  setMemberDetails: (memberDetails: null | iMemberProps) => void;
+
+  resetUploadStore: () => void;
 }
 
 export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
-	selectedFilters: null,
-	setSelectedFilters: (selectedFilters) => set({ selectedFilters }),
+  isEditMember: false,
+  setIsEditMember: (isEditMember) => set({ isEditMember }),
 
-	selectedSort: null,
-	setSelectedSort: (selectedSort) => set({ selectedSort }),
+  selectedFilters: null,
+  setSelectedFilters: (selectedFilters) => set({ selectedFilters }),
 
-	fileSelected: null,
-	onFileSelected: (fileSelected) => set({ fileSelected }),
+  selectedSort: null,
+  setSelectedSort: (selectedSort) => set({ selectedSort }),
 
-	fileError: false,
-	onFileError: (fileError) => set({ fileError }),
+  fileSelected: null,
+  onFileSelected: (fileSelected) => set({ fileSelected }),
 
-	isSubmitted: false,
-	setIsSubmitted: (isSubmitted) => set({ isSubmitted }),
+  fileError: false,
+  onFileError: (fileError) => set({ fileError }),
 
-	uploadingOnprogress: false,
-	setUploadingOnprogress: (uploadingOnprogress) => set({ uploadingOnprogress }),
+  isSubmitted: false,
+  setIsSubmitted: (isSubmitted) => set({ isSubmitted }),
 
-	uploadCompleted: false,
-	setUploadCompleted: (uploadCompleted) => set({ uploadCompleted }),
+  uploadingOnprogress: false,
+  setUploadingOnprogress: (uploadingOnprogress) => set({ uploadingOnprogress }),
 
-	memberDetails: null,
-	setMemberDetails: (memberDetails) => set({ memberDetails }),
+  uploadCompleted: false,
+  setUploadCompleted: (uploadCompleted) => set({ uploadCompleted }),
 
-	resetUploadStore: () =>
-		set({
-			fileSelected: null,
-			fileError: false,
-			isSubmitted: false,
-			uploadingOnprogress: false,
-			uploadCompleted: false,
-		}),
+  memberDetails: null,
+  setMemberDetails: (memberDetails) => set({ memberDetails }),
+
+  resetUploadStore: () =>
+    set({
+      fileSelected: null,
+      fileError: false,
+      isSubmitted: false,
+      uploadingOnprogress: false,
+      uploadCompleted: false,
+      isEditMember: false,
+    }),
 }));

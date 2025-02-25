@@ -3,7 +3,7 @@ import ROUTES_URL from "./constants/routes";
 import AuthenticatedContainer from "./AuthenticatedContainer";
 import Profile from "../pages/InApp/Profile/Profile";
 import CompanyProfile from "pages/InApp/CompanyProfile/CompanyProfile";
-// import Home from "../pages/InApp/Home/Home";
+import Home from "../pages/InApp/Home/Home";
 // import HealthCredits from "../pages/InApp/HealthCredits/HealthCredits";
 // import HealthGoals from "../pages/InApp/HealthGoals/HealthGoals";
 // import HealthGoalForm from "pages/InApp/HealthGoals/HealthGoalForm/HealthGoalForm";
@@ -18,23 +18,23 @@ import MemberManagement from "pages/InApp/MemberManagement/MemberManagement";
 import AuditTrail from "pages/InApp/AuditTrail/AuditTrail";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementForm/MemberManagementForm";
-import MemberManagementView from "pages/InApp/MemberManagement/MemberManagementView/MemberManagementView";
 import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
+import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDetails";
 
 const PrivateRoutes = () => {
   return [
     {
       element: <AuthenticatedContainer />,
       children: [
-        // {
-        //   element: <Outlet />, // accessPermision
-        //   children: [
-        //     {
-        //       path: ROUTES_URL.home.index,
-        //       element: <Home />,
-        //     },
-        //   ],
-        // },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.home.index,
+              element: <Home />,
+            },
+          ],
+        },
         {
           element: <Outlet />, // accessPermision
           children: [
@@ -67,7 +67,7 @@ const PrivateRoutes = () => {
           children: [
             {
               path: ROUTES_URL.memberManagement.viewMember,
-              element: <MemberManagementView />,
+              element: <MemberDetails />,
             },
           ],
         },

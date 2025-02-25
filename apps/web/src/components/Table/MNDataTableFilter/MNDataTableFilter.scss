@@ -76,8 +76,10 @@
     }
   }
 }
-.sort-select-popover {
-  --width: 350px !important;
+
+.sort-select-popover::part(content) {
+  border-radius: 16px;
+  --width: fit-content !important;
 }
 .mn-dt-sort-select-option {
   ion-radio {
@@ -135,6 +137,12 @@
     }
   }
 
+  .mn-inputs-ctnr {
+    .mn-input-cta {
+      margin-bottom: 10px;
+    }
+  }
+
   .filter-content-header {
     width: 100%;
     border-bottom: 1px solid #e3e4e5;
@@ -165,4 +173,12 @@ ion-popover.table-filter-container {
   ion-radio::part(container) {
     display: none;
   }
+}
+
+.filter-action-btns {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  margin-top: 16px;
 }

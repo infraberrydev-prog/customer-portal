@@ -2,7 +2,7 @@ import {
   // AccountsIcon,
   // HealthConfigIcon,
   // HeartIcon,
-  // HomeIcon,
+  HomeIcon,
   // ProductsIcon,
   // WalletIcon,
   TablerStethoscope,
@@ -27,7 +27,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.member.index,
 ];
 export const HR_ALLOWED_URLS = [
-  ROUTES_URL.home.index,
+  // ROUTES_URL.home.index,
   ROUTES_URL.accounts.index,
   ROUTES_URL.memberManagement.index,
   ROUTES_URL.memberManagement.addMember,
@@ -40,19 +40,18 @@ export const HR_ALLOWED_URLS = [
   ROUTES_URL.healthConfig.index,
   ROUTES_URL.healthConfig.setup,
   ROUTES_URL.companyProfile.index,
+  ROUTES_URL.profile.index,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
-  // {
-  //   url: ROUTES_URL.home.index,
-  //   text: "Home",
-  //   icon: <HomeIcon />,
-  //   hidden: true,
-  //   disabled: true,
-  // },
+  {
+    url: ROUTES_URL.home.index,
+    text: "Home",
+    icon: <HomeIcon />,
+  },
   {
     url: ROUTES_URL.konsultaProfile.index,
-    text: "Konsulta Profile",
+    text: "PhilHealth Konsulta",
     icon: <TablerStethoscope />,
   },
   // {

@@ -1,5 +1,6 @@
 
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { iSelectOptionsProps } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 export const MEMBER_FILTER = [
   {
@@ -39,3 +40,15 @@ export const MEMBER_FILTER = [
   },
 
 ] as iCategoryType[];
+
+export const MEMBER_SORT_OPTIONS = [
+  {
+    label: "Sort by A to Z",
+    value: "new-old",
+  },
+  {
+    label: "Sort by Z to A",
+    value: "old-new",
+  },
+
+] as iSelectOptionsProps[];

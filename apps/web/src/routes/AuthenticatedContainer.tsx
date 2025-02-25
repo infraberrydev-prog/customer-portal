@@ -65,9 +65,8 @@ const AuthenticatedContainer = () => {
       location.pathname !== ROUTES_URL.notAllowed // todo: recheck implementation for 403 this when Permission API is ready
     ) {
       // goTo(ROUTES_URL.home.index); //temporary disabled the home page
-
       if (pageView === "employee") {
-        goTo(ROUTES_URL.konsultaProfile.index);
+        goTo(ROUTES_URL.home.index);
       } else {
         goTo(ROUTES_URL.memberManagement.index);
       }

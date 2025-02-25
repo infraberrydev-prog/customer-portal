@@ -196,6 +196,7 @@ const ContactInformation = () => {
   const contactNumberField: MNFormInputProps = {
     name: "contactNumber",
     label: "Contact Number",
+    type: "tel",
     rules: {
       required: "This field is required",
       minLength: {
@@ -227,12 +228,7 @@ const ContactInformation = () => {
       </div>
       <div className="field-row">
         <MNFormInput {...emailField} />
-        <MNFormInput
-          maxlength={10}
-          onKeyDown={handleKeyDown}
-          type="tel"
-          {...contactNumberField}
-        />
+        <MNFormInput {...contactNumberField} />
       </div>
     </div>
   );

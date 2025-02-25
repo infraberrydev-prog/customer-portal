@@ -201,7 +201,7 @@ const Summary = () => {
                   handleRefetchUserData();
                 }
                 goTo(
-                  authUser ? ROUTES_URL.konsultaProfile.index : ROUTES_URL.logIn
+                  authUser ? ROUTES_URL.home.index : ROUTES_URL.logIn
                 );
                 resetSignUp();
               }}

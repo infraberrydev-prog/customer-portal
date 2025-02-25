@@ -38,7 +38,7 @@ const ConsentDialog = () => {
 
   const onSubmit: SubmitHandler<iConsentForm> = (data) => {
     console.log("consent -- ", data);
-    goTo(ROUTES_URL.konsultaProfile.index); // make kunsulta profile as default
+    goTo(ROUTES_URL.home.index); // make kunsulta profile as default
     hideDialog();
   };
 

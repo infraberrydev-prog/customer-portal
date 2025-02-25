@@ -1,6 +1,7 @@
 import { DependentStatus, DependentType } from "../User/users";
 import { PageView } from "./global";
 
+// we chose mapped object because the display texts might change
 export const PAGE_VIEW_CONFIG = {
   hr: "hr",
   employee: "employee",
@@ -8,7 +9,23 @@ export const PAGE_VIEW_CONFIG = {
 
 export type GenderType = "M" | "F" | "O";
 
-// we chose mapped object because the display texts might change
+export type CivilStatusType =
+  | "single"
+  | "married"
+  | "widowed"
+  | "seperated"
+  | "divorced";
+
+export const CIVIL_STATUS_MAP: {
+  [id: string]: string;
+} = {
+  single: "Single",
+  married: "Married",
+  widowed: "Widowed",
+  seperated: "Seperated",
+  divorced: "Divorced",
+};
+
 export const GENDER_MAP: {
   [id: string]: string;
 } = {
@@ -133,5 +150,33 @@ export const DEPENDENT_STATUS_CONFIG: {
   VERIFIED: {
     id: "VERIFIED",
     name: "Verified",
+  },
+};
+
+export const CIVIL_STATUS_CONFIG: {
+  [id: string]: {
+    id: string;
+    name: string;
+  };
+} = {
+  single: {
+    id: "single",
+    name: "Single",
+  },
+  married: {
+    id: "married",
+    name: "Married",
+  },
+  widowed: {
+    id: "widowed",
+    name: "Widowed",
+  },
+  seperated: {
+    id: "seperated",
+    name: "Seperated",
+  },
+  divorced: {
+    id: "divorced",
+    name: "Divorced",
   },
 };

@@ -223,6 +223,7 @@ const MemberFileUpload: React.FC = () => {
                     onClick={() => {
                       if (!hasExceededSize) {
                         showDialog({
+                          hideCloseBtn: true,
                           dialogComponent: (
                             <FileRemovalConfirmation
                               onConfirm={removeSelectedFile}

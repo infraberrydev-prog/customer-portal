@@ -8,7 +8,7 @@ import { useBreakpoint } from "utils/global";
 import { FileIcon } from "assets/index";
 
 const BREADCRUMBS_ITEMS = [
-  { url: ROUTES_URL.profile.index, text: "Company Profile" },
+  { url: ROUTES_URL.profile.index, text: "Organization Profile" },
 ];
 const CompanyProfile = () => {
   const { setBreadcrumbsItems } = useHeaderStore();
@@ -46,7 +46,7 @@ const CompanyProfile = () => {
                 <p className="company-text">Manufacturing</p>
               </div>
             </div>
-            <div className="company-details-content">
+            {/* <div className="company-details-content">
               <p className="company-label">Description</p>
               <p className="company-text">
                 For over 30 years, FX Manufacturing has been a trusted leader in
@@ -56,12 +56,12 @@ const CompanyProfile = () => {
                 excellence, we’ve built a reputation for delivering reliable
                 solutions that empower industries worldwide.
               </p>
-            </div>
+            </div> */}
           </div>
 
           <div className="company-details">
             <div className="company-detals-header">
-              <div className="company-profile-subtitle">Company Details</div>
+              <div className="company-profile-subtitle">Organization Details</div>
             </div>
 
             <div className="company-details-content-row">
@@ -80,7 +80,7 @@ const CompanyProfile = () => {
             </div>
 
             <div className="company-detals-header">
-              <div className="company-profile-subtitle">Company Address</div>
+              <div className="company-profile-subtitle">Organization Address</div>
             </div>
 
             <div className="company-details-content-row">
@@ -207,9 +207,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -229,9 +229,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -254,9 +254,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -276,9 +276,9 @@ const CompanyProfile = () => {
                     </div>
                   </div>
                   <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
+                    {/* <button className="file-cta-btn" onClick={() => {}}>
                       View
-                    </button>
+                    </button> */}
                     <button className="file-cta-btn" onClick={() => {}}>
                       Download
                     </button>
@@ -286,6 +286,10 @@ const CompanyProfile = () => {
                 </div>
               </div>
             </div>
+            <p className="company-details-footer-text">
+              For any concerns regarding your uploaded document, kindly contact
+              us <b>mediflex_contactus@medilink.ph</b>
+            </p>
           </div>
         </div>
       </div>

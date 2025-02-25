@@ -36,11 +36,9 @@
     }
   ],
   "meta": {
-    "pagination": {
-      "page": 1,
-      "pageSize": 10,
-      "pageCount": 1,
-      "total": 3
-    }
+    "page": 1,
+    "displayPage": 5,
+    "pageCount": 1,
+    "totalNumber": 3
   }
 }

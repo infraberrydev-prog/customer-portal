@@ -1,0 +1,34 @@
+.id-logo-verified-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  .id-type-label {
+    font-size: 12px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .id-verified-cntnr {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ion-color-primary);
+  }
+
+  &.mobile,
+  &.tablet {
+    justify-content: space-between;
+    .id-type-label {
+      font-size: 11px;
+    }
+    .id-verified-cntnr {
+      font-size: 11px;
+    }
+  }
+}
+
+.profile-image-thumbnails {
+  .mn-thumbnail-img {
+    border: 2px solid #DCDEE2;
+    border-radius: 2px;
+  }
+}

@@ -10,7 +10,6 @@ import MemberFileUpload from "./MemberFileUpload/MemberFileUpload";
 import { useEffect, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
 import OnprogressDialog from "./OnprogressDialog/OnprogressDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
@@ -32,7 +31,6 @@ const MemberManagementForm = () => {
     isSubmitted,
     setUploadingOnprogress,
     uploadCompleted,
-    resetUploadStore,
     uploadingOnprogress,
   } = useMemberManagementStore();
   const { goTo } = useNavigateAnimation();
@@ -94,7 +92,7 @@ const MemberManagementForm = () => {
           <div className="add-member-form">
             <IonLabel className="add-member-form-title">Add Members</IonLabel>
             <IonLabel className="add-member-description-page">
-              Prepare a .csv file of your member master list.{" "}
+              Prepare a .xlsx file of your member master list.{" "}
               <a href="#">Download Template</a>
             </IonLabel>
             <div className="add-member-instruction">
@@ -103,9 +101,7 @@ const MemberManagementForm = () => {
               </IonLabel>
               <div className="instruction-list">
                 <ul>
-                  <li>
-                    Date format must be <b>(DD-MMM-YYYY)</b>
-                  </li>
+                  <li>Each batch upload is limited to 1,000 rows</li>
                   <li>File should not exceed 25MB</li>
                   <li>
                     Ensure that there are no missing items for the required
@@ -124,10 +120,6 @@ const MemberManagementForm = () => {
                 className="add-member-save-btn"
                 onClick={() => {
                   if (uploadCompleted) {
-                    showToast("success", {
-                      message: `Successfully added ${UPLOAD_RESULT.total} members!`,
-                    });
-                    resetUploadStore();
                     goTo(ROUTES_URL.memberManagement.index);
                   } else {
                     setIsSubmitted(true);

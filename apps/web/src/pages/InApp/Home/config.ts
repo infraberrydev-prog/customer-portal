@@ -1,0 +1,1 @@
+export const PHILHEALTH_URL = "https://www.philhealth.gov.ph/konsulta/"

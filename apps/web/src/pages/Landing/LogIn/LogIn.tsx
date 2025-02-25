@@ -49,7 +49,7 @@ const LogIn = () => {
 
   useEffect(() => {
     if (authUser) {
-      goTo(ROUTES_URL.konsultaProfile.index);
+      goTo(ROUTES_URL.home.index);
     }
   }, [authUser]);
 

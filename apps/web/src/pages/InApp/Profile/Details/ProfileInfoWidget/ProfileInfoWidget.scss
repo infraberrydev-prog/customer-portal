@@ -1,0 +1,60 @@
+.profile-headline {
+  background-color: #f2f4f8;
+  border: none;
+  display: flex;
+  justify-content: center;
+  padding: 32px 0;
+  border-radius: 12px;
+  .profile-photo-content {
+    display: flex;
+    align-items: center;
+    max-width: 465px;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    .profile-id-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .id-photo {
+      width: 120px;
+      height: 120px;
+      border: 2px solid #e4e0d8;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .id-name {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      .mn-status-container {
+        text-transform: capitalize;
+      }
+    }
+
+    .id-name-label {
+      color: #21272a;
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    .id-num-label {
+      color: #60656d;
+      font-weight: 400;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .id-num-value {
+      color: #666668;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+}
