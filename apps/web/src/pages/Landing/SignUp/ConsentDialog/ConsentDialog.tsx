@@ -110,7 +110,7 @@ const ConsentDialog = () => {
       //   }
       // } else if (authUser && kppData) {
       //   await signUpKppUser({
-      //     email: authUser.userDetails.email,
+      //     email: authUser.profile.personal.email,
       //     kppInformation: kppData,
       //   });
       //   handleRefetchUserData();

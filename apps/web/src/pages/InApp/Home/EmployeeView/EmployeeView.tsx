@@ -40,7 +40,7 @@ const EmployeeView = () => {
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
-            authUser && startCase(authUser.userDetails.firstName)
+            authUser && startCase(authUser.profile.personal.firstName)
           }!`}</IonLabel>
           <IonLabel className="welcome-msg">
             How can we help you today?

@@ -1,65 +1,79 @@
-import { GenderType } from "../Global/constants";
-// {
-//   "memberProfile": {
-//     "memberExternalId": "OuY7Xk71kP",
-//     "accountName": "FX Manufacturing",
-//     "mediflexId": null,
-//     "memberStatus": "E",
-//     "firstName": "Andrei",
-//     "middleName": "",
-//     "lastName": "Ortiz",
-//     "suffix": "",
-//     "personalEmail": null,
-//     "personalContactNumber": null,
-//     "gender": "M",
-//     "dateOfBirth": "01-Jan-2000",
-//     "motherFirstName": null,
-//     "motherMiddleName": null,
-//     "motherLastName": null,
-//     "civilStatus": "S",
-//     "nationality": "Filipino",
-//     "placeOfBirthCountry": "Philippines",
-//     "placeOfBirthProvince": "012800000",
-//     "placeOfBirthCityMun": "012816000",
-//     "memberBiometrics": [],
-//     "memberRole": [
-//       {
-//         "roleId": 1
-//       },
-//       {
-//         "roleId": 5
-//       }
-//     ],
-//     "employeeId": "123",
-//     "position": "Master",
-//     "dateHired": "01-Jan-2000",
-//     "workEmailAddress": "jan_ortiz@medilink.ph",
-//     "workMobileNumber": "",
-//     "tinNumber": "12332112332144",
-//     "memberAddress": [
-//       {
-//         "type": "C",
-//         "street_address": "street address",
-//         "province": "012800000",
-//         "city_municipality": "012816000",
-//         "barangay": "012816025",
-//         "zip_code": "6833"
-//       }
-//     ],
-//     "emergencyContactName": "Test Contacts",
-//     "emergencyContactAddress": "Test Addresses",
-//     "emergencyContactNumber": "09876543211",
-//     "linkedIds": [],
-//     "memberProducts": [
-//       {
-//         "productCode": "MDFLX-CP"
-//       },
-//       {
-//         "productCode": "MDFY"
-//       }
-//     ]
-//   }
-// }
+import {
+  CivilStatusType,
+  GenderType,
+  MemberStatusType,
+} from "../Global/constants";
+import { iViewLocation } from "./location";
+
+export interface iMemberDetails {
+  profile: iMemberProfile;
+  biometricts: iMemberBiometricts;
+  roles: UserRole[];
+  employment: iMemberEmployment;
+  addresses: iMemberAddresses;
+  emergencyContact: iMemberEmergencyContact;
+  linkedIds: iMemberLinkedIs[];
+}
+
+export interface iMemberProfile {
+  id: string;
+  accountName: string;
+  status: MemberStatusType;
+  statusDescription: string;
+  personal: iMemberPersonalInfo;
+}
+
+export interface iMemberPersonalInfo {
+  firstName: string;
+  middleName?: string;
+  lastName: string;
+  suffix?: string;
+  email: null | string;
+  contactNumber: null | string;
+  gender: GenderType;
+  dateOfBirth: string;
+  civilStatus: {
+    code: CivilStatusType;
+    description: string;
+  };
+  nationality: string;
+  placeOfBirth: {
+    country: string;
+    province: iViewLocation;
+    cityMunicipality: iViewLocation;
+  };
+}
+export interface iMemberBiometricts {
+  faceUrl: null | string;
+  signatureUrl: null | string;
+}
+export interface iMemberEmployment {
+  employeeId: string;
+  position: string;
+  dateHired: string;
+  workEmail: string;
+  workMobile: string;
+  tin: string;
+}
+export interface iMemberAddresses {
+  current: iAddress;
+  permanent: iAddress;
+}
+export interface iMemberEmergencyContact {
+  name: string;
+  address: string;
+  phone: string;
+}
+export interface iMemberLinkedIs {}
+
+export interface iAddress {
+  street: string;
+  province: iViewLocation;
+  cityMunicipality: iViewLocation;
+  barangay: iViewLocation;
+  zipCode: string;
+}
+
 export interface UserDetails {
   code: string;
   email: string;
@@ -98,9 +112,7 @@ export interface MemberDetails {
 export type KppMemberType = "MEMBER" | "DEPENDENT";
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
-export interface AuthUser {
-  userDetails: ViewUserProfile;
-}
+export interface AuthUser extends iMemberDetails {}
 
 export interface AuthToken {
   token: string;
@@ -108,8 +120,8 @@ export interface AuthToken {
 }
 
 export interface UserRole {
-  roleId: number;
-  roleName: string;
+  id: number;
+  name: string;
 }
 
 export interface ValidateUserPassword

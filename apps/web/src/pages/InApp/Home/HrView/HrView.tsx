@@ -27,7 +27,7 @@ const HrView = () => {
       <div className="hr-welcome-header">
         <div className="hr-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
-            authUser && startCase(authUser.userDetails.firstName)
+            authUser && startCase(authUser.profile.personal.firstName)
           }!`}</IonLabel>
           <IonLabel className="welcome-msg">
             How can we help you today?

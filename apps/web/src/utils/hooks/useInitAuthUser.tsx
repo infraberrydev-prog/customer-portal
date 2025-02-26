@@ -31,7 +31,9 @@ export const useInitAuthUser = () => {
       const emailParams = userEmail
         ? userEmail
         : authUser && authToken
-        ? authUser?.userDetails.email
+        ? authUser?.profile.personal.email
+          ? authUser?.profile.personal.email
+          : authUser?.employment.workEmail
         : "";
       if (isEmpty(emailParams)) return null;
 
@@ -53,7 +55,9 @@ export const useInitAuthUser = () => {
       const emailParams = userEmail
         ? userEmail
         : authUser && authToken
-        ? authUser?.userDetails.email
+        ? authUser?.profile.personal.email
+          ? authUser?.profile.personal.email
+          : authUser?.employment.workEmail
         : "";
       if (isEmpty(emailParams)) return null;
 
@@ -67,7 +71,7 @@ export const useInitAuthUser = () => {
   useEffect(() => {
     if (!fetchingUserProfile && !fetchingKppProfile) {
       if (respUserDetails) {
-        setAuthUser({ userDetails: respUserDetails.member });
+        setAuthUser({ ...respUserDetails.data });
       }
 
       if (respKonsultaProfile) {

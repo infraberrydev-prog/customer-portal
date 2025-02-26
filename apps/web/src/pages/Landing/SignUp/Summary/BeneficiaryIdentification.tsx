@@ -8,9 +8,11 @@ import { isEmpty } from "lodash";
 import {
   KPP_MEMBER_TYPE_CONFIG,
   KPP_REGISTRATION_TYPE_CONFIG,
+  KppMemberType,
   MEMBER_TYPE_MAP,
   REGISTRATION_TYPE_MAP,
 } from "../../../../types/Global/constants";
+import { KppRegistrationType } from "../../../../types/User/users";
 
 const BeneficiaryIdentification = () => {
   const [kppFormValues, isSuccess] = useSignUpStore(
@@ -34,7 +36,9 @@ const BeneficiaryIdentification = () => {
         <div className="field-row">
           <TextValuePair
             text="Membership Type"
-            value={MEMBER_TYPE_MAP[kppFormValues?.memberType ?? ""] ?? ""}
+            value={
+              MEMBER_TYPE_MAP[kppFormValues?.memberType as KppMemberType] ?? ""
+            }
           />
         </div>
         <div className="field-row">
@@ -42,7 +46,9 @@ const BeneficiaryIdentification = () => {
             text="Registration Type"
             className="genericLong"
             value={
-              REGISTRATION_TYPE_MAP[kppFormValues?.registrationType ?? ""] ?? ""
+              REGISTRATION_TYPE_MAP[
+                kppFormValues?.registrationType as KppRegistrationType
+              ] ?? ""
             }
           />
         </div>

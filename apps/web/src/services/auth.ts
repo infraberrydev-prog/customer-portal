@@ -1,4 +1,5 @@
 import { doPost, getRequestHeaders } from "../api/api";
+import { iApiResponse } from "../types/Global/global";
 import {
   AuthToken,
   SignUpMediflex,
@@ -9,6 +10,7 @@ import {
   UpdateUserMediflex,
   MemberDetails,
   KPPInformation,
+  iMemberDetails,
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -199,11 +201,13 @@ export const getUserProfile = async ({ email }: { email: string }) => {
   console.log("email --- get member profile --- ", email);
   const url = `${USER_API_URL}/users/get-member-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
-  const response = await doPost({ url, headers, data });
-
-  return {
-    member: response.data.member as ViewUserProfile,
-  };
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iMemberDetails>;
+  return apiData;
 };
 
 export const updateUserProfile = async (userData: UpdateUserMediflex) => {

@@ -66,7 +66,9 @@ const MemberQRDetails = () => {
             keyText="Date of Birth"
             value={
               (authUser
-                ? dayjs(authUser?.userDetails.birthDate).format("MM-DD-YYYY")
+                ? dayjs(authUser?.profile.personal.dateOfBirth).format(
+                    "MM-DD-YYYY"
+                  )
                 : "") as string
             }
           />
@@ -75,7 +77,7 @@ const MemberQRDetails = () => {
             keyText="Gender"
             value={
               (authUser
-                ? GENDER_MAP[authUser?.userDetails.gender]
+                ? GENDER_MAP[authUser?.profile.personal.gender]
                 : "") as string
             }
           />
