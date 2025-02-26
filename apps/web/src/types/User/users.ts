@@ -1,5 +1,65 @@
 import { GenderType } from "../Global/constants";
-
+// {
+//   "memberProfile": {
+//     "memberExternalId": "OuY7Xk71kP",
+//     "accountName": "FX Manufacturing",
+//     "mediflexId": null,
+//     "memberStatus": "E",
+//     "firstName": "Andrei",
+//     "middleName": "",
+//     "lastName": "Ortiz",
+//     "suffix": "",
+//     "personalEmail": null,
+//     "personalContactNumber": null,
+//     "gender": "M",
+//     "dateOfBirth": "01-Jan-2000",
+//     "motherFirstName": null,
+//     "motherMiddleName": null,
+//     "motherLastName": null,
+//     "civilStatus": "S",
+//     "nationality": "Filipino",
+//     "placeOfBirthCountry": "Philippines",
+//     "placeOfBirthProvince": "012800000",
+//     "placeOfBirthCityMun": "012816000",
+//     "memberBiometrics": [],
+//     "memberRole": [
+//       {
+//         "roleId": 1
+//       },
+//       {
+//         "roleId": 5
+//       }
+//     ],
+//     "employeeId": "123",
+//     "position": "Master",
+//     "dateHired": "01-Jan-2000",
+//     "workEmailAddress": "jan_ortiz@medilink.ph",
+//     "workMobileNumber": "",
+//     "tinNumber": "12332112332144",
+//     "memberAddress": [
+//       {
+//         "type": "C",
+//         "street_address": "street address",
+//         "province": "012800000",
+//         "city_municipality": "012816000",
+//         "barangay": "012816025",
+//         "zip_code": "6833"
+//       }
+//     ],
+//     "emergencyContactName": "Test Contacts",
+//     "emergencyContactAddress": "Test Addresses",
+//     "emergencyContactNumber": "09876543211",
+//     "linkedIds": [],
+//     "memberProducts": [
+//       {
+//         "productCode": "MDFLX-CP"
+//       },
+//       {
+//         "productCode": "MDFY"
+//       }
+//     ]
+//   }
+// }
 export interface UserDetails {
   code: string;
   email: string;

@@ -196,8 +196,8 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     productCode: APP_PRODUCT_CODE,
     email,
   };
-
-  const url = `${USER_API_URL}/users/get-profile`;
+  console.log("email --- get member profile --- ", email);
+  const url = `${USER_API_URL}/users/get-member-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
