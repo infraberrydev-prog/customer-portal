@@ -64,6 +64,10 @@ const ProfileInfoWidget = () => {
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
+            keyText="Place of Birth - Country"
+            value="Philippines"
+          />
+          <MNKeyValuePair
             keyText="Place of Birth - Province"
             value="Metro Manila"
           />
