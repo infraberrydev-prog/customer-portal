@@ -13,7 +13,7 @@ const MemberDetails = () => {
   return (
     <div className={`kpp-member-details-cntr ${breakpoint}`}>
       <div className="kpp-details-contents">
-        <IonLabel className="kpp-member-details-name">{`Hi, ${authUser?.userDetails.firstName}!`}</IonLabel>
+        <IonLabel className="kpp-member-details-name">{`Hi, ${authUser?.profile.personal.firstName}!`}</IonLabel>
         <IonLabel className="kpp-member-details-text">
           How can we help you today?
         </IonLabel>

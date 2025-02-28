@@ -4,10 +4,10 @@ import { KeyValuePair } from "../../KeyValuePair/KeyValuePair";
 import { useBreakpoint } from "../../../../../utils/global";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
-import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 
 const MemberContactInfo = () => {
+  // TODO: REVISIT - Need Data and types alignment from API BE new response - temp - use the authUser
   const breakpoint = useBreakpoint();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   return (
@@ -20,8 +20,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="Street Address"
           value={
-            authUser && !isEmpty(authUser.userDetails.address)
-              ? authUser.userDetails.address
+            authUser && !isEmpty(authUser.addresses)
+              ? authUser.addresses.current.streetAddress
               : "N/A"
           }
         />
@@ -29,8 +29,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="Province"
           value={
-            authUser && !isEmpty(authUser.userDetails.provinceName)
-              ? authUser.userDetails.provinceName
+            authUser && !isEmpty(authUser.addresses)
+              ? authUser.addresses.current.province.description
               : "N/A"
           }
         />
@@ -38,8 +38,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="Municipality / City"
           value={
-            authUser && !isEmpty(authUser.userDetails.cityMunicipalName)
-              ? authUser.userDetails.cityMunicipalName
+            authUser && !isEmpty(authUser.addresses)
+              ? authUser.addresses.current.cityMunicipality.description
               : "N/A"
           }
         />
@@ -47,8 +47,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="ZIP Code"
           value={
-            authUser && !isEmpty(authUser.userDetails.postalCode)
-              ? authUser.userDetails.postalCode
+            authUser && !isEmpty(authUser.addresses)
+              ? authUser.addresses.current.zipCode
               : "N/A"
           }
         />
@@ -57,20 +57,27 @@ const MemberContactInfo = () => {
         <KeyValuePair
           className="contact-item"
           keyText="Email Address"
-          value={authUser ? authUser.userDetails.email : "N/A"}
+          value={
+            authUser && authUser.profile.personal.email
+              ? authUser.profile.personal.email
+              : "N/A"
+          }
         />
         <KeyValuePair
           className="contact-item"
           keyText="Contact Number"
-          value={authUser ? `+63${authUser.userDetails.phoneNumber}` : "N/A"}
+          value={
+            authUser ? `+63${authUser.profile.personal.contactNumber}` : "N/A"
+          }
         />
         <KeyValuePair
           className="contact-item"
           keyText="Date of Registration"
           value={
-            authUser
-              ? dayjs(authUser.userDetails.dateRegistered).format("DD-MM-YYYY")
-              : "N/A"
+            // authUser
+            //   ? dayjs(authUser.dateRegistered).format("DD-MM-YYYY")
+            //   : "N/A"
+            "N/A"
           }
         />
       </div>

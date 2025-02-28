@@ -3,7 +3,7 @@ import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
-import { GENDER_MAP } from "types/Global/constants";
+import { GENDER_MAP, GenderType } from "types/Global/constants";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
@@ -48,7 +48,9 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     enableSorting: true,
     cell: ({ row }: CustomRow<iCompanyMember>) => (
       <div>
-        <IonLabel>{GENDER_MAP[row.original.gender] || "N/A"}</IonLabel>
+        <IonLabel>
+          {GENDER_MAP[row.original.gender as GenderType] || "N/A"}
+        </IonLabel>
       </div>
     ),
   },

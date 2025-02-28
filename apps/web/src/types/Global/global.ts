@@ -3,6 +3,13 @@ export interface BreadcrumbsItem {
   url: string;
 }
 
+export interface iApiResponse<T = unknown> {
+  status: string;
+  message: string;
+  data: T;
+  meta?: ResponseMetaData;
+}
+
 export interface iParams {
   searchValue?: string;
   pageNumber?: number;

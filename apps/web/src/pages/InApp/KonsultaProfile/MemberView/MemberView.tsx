@@ -20,8 +20,8 @@ export interface Transactions {
 
 const MemberView = () => {
   const breakpoint = useBreakpoint();
-  const [authUser, userKppProfile] = useAuthStore(
-    (store) => [store.authUser, store.userKppProfile],
+  const [userKppProfile] = useAuthStore(
+    (store) => [store.userKppProfile],
     shallow
   );
 
@@ -29,8 +29,7 @@ const MemberView = () => {
     <div className={`user-view ${breakpoint}`}>
       <MemberDetails />
       <MemberContactInfo />
-      {authUser?.userDetails?.is_kpp_member &&
-        userKppProfile &&
+      {userKppProfile &&
         userKppProfile.membership_type !==
           KPP_MEMBER_TYPE_CONFIG.DEPENDENT.id && ( // todo: integrate correct RBAC here
           <DependentsTable />

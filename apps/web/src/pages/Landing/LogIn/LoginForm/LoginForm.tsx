@@ -36,7 +36,7 @@ interface iLogInForm {
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setRenderPage, setEmailAddress, setPassword } = useLoginStore();
+  const { setRenderPage, setEmailAddress } = useLoginStore();
   const { rememberMe, setRememberMe, cleanUpRememberMe } = useRememberMeStore();
 
   const useFormMethods = useForm<iLogInForm>({
@@ -82,16 +82,6 @@ const LoginForm = () => {
     },
   };
 
-  const passwordField: MNFormInputProps = {
-    label: "Password",
-    name: "password",
-    type: "password",
-    placeholder: "Enter Password",
-    showPasswordHelper: true,
-    rules: {
-      required: "This field is required.",
-    },
-  };
   const rememberMeField: MNFormCheckboxProps = {
     label: `Remember me`,
     name: "rememberMe",
@@ -99,13 +89,12 @@ const LoginForm = () => {
   };
 
   const emailWatch = watch("emailAddress");
-  const passwordWatch = watch("password");
 
   const hasEmptyFields = useMemo(() => {
-    const fieldsEmpty = isEmpty(emailWatch) || isEmpty(passwordWatch);
+    const fieldsEmpty = isEmpty(emailWatch);
 
     return fieldsEmpty;
-  }, [emailWatch, passwordWatch]);
+  }, [emailWatch]);
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
     // set remember me
@@ -119,13 +108,11 @@ const LoginForm = () => {
     }
 
     setEmailAddress(data.emailAddress);
-    setPassword(data.password);
     setFormLoading(true);
     // TODO: API integration - hardcoded to simulate member non member
     try {
       const response = await loginUser({
         email: data.emailAddress,
-        password: data.password,
       });
       if (response && response.success) {
         setRenderPage(RENDER_PAGE.otp);
@@ -153,7 +140,6 @@ const LoginForm = () => {
         <div className="form-fields">
           <FormProvider {...useFormMethods}>
             <MNFormInput {...emailField} />
-            <MNFormInput {...passwordField} />
             <div className="remember-forgot-cta">
               <MNFormCheckbox {...rememberMeField} />
               <button
@@ -173,17 +159,6 @@ const LoginForm = () => {
             >
               Log in as Customer
             </MNButton>
-            <div className="mn-policies-container text-center dark">
-              Don't have an account?{" "}
-              <span
-                className="highlight-text"
-                onClick={() => {
-                  goTo(ROUTES_URL.signUp);
-                }}
-              >
-                Sign Up
-              </span>
-            </div>
           </FormProvider>
           {/* TODO: comment out this once TnC and PP content is okay and ready */}
           {/* <div className="mn-policies-container text-center dark">
