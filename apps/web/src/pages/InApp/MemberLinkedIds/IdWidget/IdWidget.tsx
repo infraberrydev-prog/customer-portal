@@ -24,8 +24,33 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   memberLinkedIds,
 }) => {
   const breakpoint = useBreakpoint();
-  const { showDialog, setCustomDialogDismiss } = useMNDialogStore();
+  const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
+
+  const handleClickAddID = () => {
+    if (!memberLinkedIds) {
+      showDialog({
+        dialogComponent: (
+          <ShareInfoConsentDialog
+            onClickAgreeRoute={() => {
+              idWidgetType === "verified"
+                ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
+                : idWidgetType === "other"
+                ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
+                : goTo(ROUTES_URL.memberLinkedIds.index);
+            }}
+          />
+        ),
+        hideCloseBtn: true,
+      });
+    } else {
+      idWidgetType === "verified"
+        ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
+        : idWidgetType === "other"
+        ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
+        : goTo(ROUTES_URL.memberLinkedIds.index);
+    }
+  };
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
@@ -43,13 +68,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               className="add-ids-btn"
               fill="outline"
               color="primary"
-              onClick={() => {
-                showDialog({
-                  dialogComponent: <ShareInfoConsentDialog />,
-                  hideCloseBtn: true,
-                });
-                // TODO: Add link to verify/link an ID
-              }}
+              onClick={handleClickAddID}
               children={
                 <>
                   <IonIcon src={addOutline} />
@@ -131,16 +150,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               className="no-ids-btn"
               fill="outline"
               color="primary"
-              onClick={() => {
-                showDialog({
-                  dialogComponent: <ShareInfoConsentDialog />,
-                  hideCloseBtn: true,
-                });
-                setCustomDialogDismiss(() => {
-                  goTo(ROUTES_URL.memberLinkedIds.index);
-                });
-                // TODO: Add link to verify/link an ID
-              }}
+              onClick={handleClickAddID}
               children={
                 <>
                   <IonIcon src={addOutline} />
