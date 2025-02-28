@@ -21,10 +21,6 @@ export const loginUser = async ({ email }: { email: string }) => {
     email,
     productCode: APP_PRODUCT_CODE,
   };
-  // simulate hr account
-  if (email.toLowerCase().includes("hr")) {
-    return { success: true, message: "Email sent!" };
-  }
   const url = `${USER_API_URL}/auth/login`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
