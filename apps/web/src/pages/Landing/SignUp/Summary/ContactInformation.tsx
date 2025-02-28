@@ -24,7 +24,7 @@ const ContactInformation = () => {
             text="Street Address"
             value={
               authUser
-                ? authUser.addresses.current.street
+                ? authUser.addresses.current.streetAddress
                 : signUpFormValues?.streetAddress ?? ""
             }
           />

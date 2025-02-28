@@ -67,7 +67,7 @@ export interface iMemberEmergencyContact {
 export interface iMemberLinkedIs {}
 
 export interface iAddress {
-  street: string;
+  streetAddress: string;
   province: iViewLocation;
   cityMunicipality: iViewLocation;
   barangay: iViewLocation;

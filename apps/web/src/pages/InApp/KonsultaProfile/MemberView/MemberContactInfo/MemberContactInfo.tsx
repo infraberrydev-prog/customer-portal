@@ -21,7 +21,7 @@ const MemberContactInfo = () => {
           keyText="Street Address"
           value={
             authUser && !isEmpty(authUser.addresses)
-              ? authUser.addresses.current.street
+              ? authUser.addresses.current.streetAddress
               : "N/A"
           }
         />
