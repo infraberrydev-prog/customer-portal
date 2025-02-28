@@ -14,7 +14,8 @@ import OnprogressDialog from "./OnprogressDialog/OnprogressDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { MEMBER_UPLOAD_TEMPLATE } from "../config";
-import { awsUploadFileToS3 } from "services/memberManagement";
+import { awsUploadFileToS3 } from "utils/lib/common";
+
 
 export const UPLOAD_RESULT = {
   total: 10,
@@ -123,13 +124,15 @@ const MemberManagementForm = () => {
             <div className="add-member-actions">
               <MNButton
                 className="add-member-save-btn"
-                onClick={() => {
+                onClick={async() => {
                   if (uploadCompleted) {
                     goTo(ROUTES_URL.memberManagement.index);
                   } else if (selectedFile?.name) {
                     setIsSubmitted(true);
                     setUploadingOnprogress(true);
-                    awsUploadFileToS3({ file: selectedFile });
+                    const response = await awsUploadFileToS3({ file: selectedFile, prefix: "company_name" });
+
+                    console.info(response)
                   }
                 }}
                 disabled={
