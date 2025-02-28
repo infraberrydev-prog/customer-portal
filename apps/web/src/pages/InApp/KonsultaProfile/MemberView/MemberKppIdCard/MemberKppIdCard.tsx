@@ -21,8 +21,8 @@ const MemberKppIdCard = () => {
   );
 
   const userName =
-    authUser && authUser.userDetails
-      ? `${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`
+    authUser && authUser.profile.personal
+      ? `${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`
       : "-";
 
   return (
@@ -38,12 +38,10 @@ const MemberKppIdCard = () => {
           <IonLabel className="id-name mn-ellipsis">{userName}</IonLabel>
           <div className="mn-flex gap-8 item-center">
             <IonLabel className="id-number">
-              {userKppProfile && authUser && authUser?.userDetails.is_kpp_member
-                ? userKppProfile.philhealth_id
-                : "N/A"}
+              {userKppProfile ? userKppProfile.philhealth_id : "N/A"}
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              {authUser && authUser?.userDetails.is_kpp_member && userKppProfile
+              {userKppProfile
                 ? userKppProfile.membership_type &&
                   KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type] &&
                   KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type].name

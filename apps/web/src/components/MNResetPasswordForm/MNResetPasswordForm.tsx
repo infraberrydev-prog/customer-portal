@@ -12,13 +12,13 @@ import { isEmpty, every, isUndefined } from "lodash";
 // import { RENDER_PAGE } from "../../pages/Landing/ResetPassword/config";
 // import { useResetPwdStore } from "../../pages/Landing/ResetPassword/useResetPwdStore";
 import { getApiErrorMsg, useBreakpoint } from "../../utils/global";
-import ConfirmDialog from "pages/Landing/ResetPassword/ConfirmDialog/ConfirmDialog";
-import { useMNDialogStore } from "components/MNDialog/store";
+// import ConfirmDialog from "pages/Landing/ResetPassword/ConfirmDialog/ConfirmDialog";
+// import { useMNDialogStore } from "components/MNDialog/store";
 import { useFormsStore } from "../../stores/global/forms";
-import {
-  updateUserPassword,
-  updateUserCurrentPassword,
-} from "../../services/auth";
+// import {
+// updateUserPassword,
+// updateUserCurrentPassword,
+// } from "../../services/auth";
 import { showToast } from "../MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 
@@ -49,7 +49,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
   changeToken,
 }) => {
   // const { setRenderPage } = useResetPwdStore();
-  const { showDialog } = useMNDialogStore();
+  // const { showDialog } = useMNDialogStore();
   const isResetPassword = type === "reset";
   const breakpoint = useBreakpoint();
 
@@ -159,32 +159,33 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
   const { setFormLoading, formLoading } = useFormsStore();
 
   const onSubmit: SubmitHandler<iResetPwdForm> = async (data) => {
+    console.log(data);
     setFormLoading(true);
-
+    // TODO: no change password. ORY sso now.
     try {
       if (type == "change") {
-        const response = await updateUserCurrentPassword({
-          email: emailAddress,
-          newPassword: data.newPassword,
-          currentPassword: data.currentPassword,
-        });
-        if (response && response.success) {
-          showDialog({
-            dialogComponent: <ConfirmDialog />,
-            hideCloseBtn: true,
-          });
-        }
+        // const response = await updateUserCurrentPassword({
+        //   email: emailAddress,
+        //   newPassword: data.newPassword,
+        //   currentPassword: data.currentPassword,
+        // });
+        // if (response && response.success) {
+        //   showDialog({
+        //     dialogComponent: <ConfirmDialog />,
+        //     hideCloseBtn: true,
+        //   });
+        // }
       } else if (changeToken) {
-        const response = await updateUserPassword({
-          changeToken,
-          password: data.newPassword,
-        });
-        if (response && response.success) {
-          showDialog({
-            dialogComponent: <ConfirmDialog />,
-            hideCloseBtn: true,
-          });
-        }
+        // const response = await updateUserPassword({
+        //   changeToken,
+        //   password: data.newPassword,
+        // });
+        // if (response && response.success) {
+        //   showDialog({
+        //     dialogComponent: <ConfirmDialog />,
+        //     hideCloseBtn: true,
+        //   });
+        // }
       } else {
         showToast("error", {
           message: "Please Try again, or change the password request.",

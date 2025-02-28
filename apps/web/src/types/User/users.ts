@@ -1,4 +1,78 @@
-import { GenderType } from "../Global/constants";
+import {
+  CivilStatusType,
+  GenderType,
+  MemberStatusType,
+} from "../Global/constants";
+import { iViewLocation } from "./location";
+
+export interface iMemberDetails {
+  profile: iMemberProfile;
+  biometricts: iMemberBiometricts;
+  roles: UserRole[];
+  employment: iMemberEmployment;
+  addresses: iMemberAddresses;
+  emergencyContact: iMemberEmergencyContact;
+  linkedIds: iMemberLinkedIs[];
+}
+
+export interface iMemberProfile {
+  id: string;
+  accountName: string;
+  status: MemberStatusType;
+  statusDescription: string;
+  personal: iMemberPersonalInfo;
+}
+
+export interface iMemberPersonalInfo {
+  firstName: string;
+  middleName?: string;
+  lastName: string;
+  suffix?: string;
+  email: null | string;
+  contactNumber: null | string;
+  gender: GenderType;
+  dateOfBirth: string;
+  civilStatus: {
+    code: CivilStatusType;
+    description: string;
+  };
+  nationality: string;
+  placeOfBirth: {
+    country: string;
+    province: iViewLocation;
+    cityMunicipality: iViewLocation;
+  };
+}
+export interface iMemberBiometricts {
+  faceUrl: null | string;
+  signatureUrl: null | string;
+}
+export interface iMemberEmployment {
+  employeeId: string;
+  position: string;
+  dateHired: string;
+  workEmail: string;
+  workMobile: string;
+  tin: string;
+}
+export interface iMemberAddresses {
+  current: iAddress;
+  permanent: iAddress;
+}
+export interface iMemberEmergencyContact {
+  name: string;
+  address: string;
+  phone: string;
+}
+export interface iMemberLinkedIs {}
+
+export interface iAddress {
+  streetAddress: string;
+  province: iViewLocation;
+  cityMunicipality: iViewLocation;
+  barangay: iViewLocation;
+  zipCode: string;
+}
 
 export interface UserDetails {
   code: string;
@@ -18,17 +92,27 @@ export interface UserDetails {
   postalCode: string;
   is_kpp_member: boolean;
   role: UserRole[];
+  roles: UserRole[]; // TODO: BAND-AID revisit this once API get-profile ready
   first_time_login: boolean;
   dateRegistered: string;
   lastDateUpdated: string;
 }
 
+export interface MemberDetails {
+  externalId: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  personalEmail: null | string;
+  workEmail: string;
+  roles: UserRole[];
+}
+
 export type KppMemberType = "MEMBER" | "DEPENDENT";
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
-export interface AuthUser {
-  userDetails: ViewUserProfile;
-}
+export interface AuthUser extends iMemberDetails {}
 
 export interface AuthToken {
   token: string;
@@ -36,8 +120,8 @@ export interface AuthToken {
 }
 
 export interface UserRole {
-  roleId: number;
-  roleName: string;
+  id: number;
+  name: string;
 }
 
 export interface ValidateUserPassword

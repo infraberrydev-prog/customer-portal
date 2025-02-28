@@ -44,11 +44,11 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   const userRole = useMemo(() => {
     return pageView === PAGE_VIEW_CONFIG.hr
       ? "HR Admin"
-      : authUser?.userDetails?.role[0].roleName; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+      : authUser?.roles[0].name; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
   }, [pageView]);
   const userName =
-    authUser && authUser.userDetails
-      ? `${authUser?.userDetails?.firstName} ${authUser?.userDetails?.lastName}`
+    authUser && authUser.profile.personal
+      ? `${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`
       : "";
 
   const location = useLocation();

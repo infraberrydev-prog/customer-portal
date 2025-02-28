@@ -60,9 +60,13 @@ const LogIn = () => {
         email: emailAddress,
         otp: otpCode,
       });
-      if (response && response.access && response.user) {
+      if (response && response.access && response.member) {
         handleFetchUser({
-          email: response.user.email,
+          email: response.member.workEmail
+            ? response.member.workEmail
+            : response.member.personalEmail
+            ? response.member.personalEmail
+            : "",
           token: response.access,
         });
       }

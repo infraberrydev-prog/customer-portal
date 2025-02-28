@@ -5,7 +5,7 @@ import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import QRCode from "react-qr-code";
 import dayjs from "dayjs";
-import { GENDER_MAP } from "../../../../types/Global/constants";
+import { GENDER_MAP, GenderType } from "../../../../types/Global/constants";
 import { useAuthStore } from "../../../../stores/global/auth";
 
 const QRInformation = () => {
@@ -45,8 +45,8 @@ const QRInformation = () => {
           </div>
           <div className="field-info">
             <IonLabel className="field-title-qr-name">{`${
-              authUser && authUser.userDetails
-                ? `${authUser.userDetails.lastName}, ${authUser.userDetails.firstName}`
+              authUser && authUser.profile.personal
+                ? `${authUser.profile.personal.lastName}, ${authUser.profile.personal.firstName}`
                 : `${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`
             }`}</IonLabel>
             <div className="field-row top-details">
@@ -54,14 +54,14 @@ const QRInformation = () => {
                 text="Gender"
                 className="col1"
                 value={
-                  authUser && authUser.userDetails
-                    ? GENDER_MAP[authUser.userDetails.gender ?? ""]
+                  authUser && authUser.profile.personal
+                    ? GENDER_MAP[authUser.profile.personal.gender ?? ""]
                     : GENDER_MAP[
                         signUpFormValues &&
                         signUpFormValues.gender &&
                         typeof signUpFormValues.gender === "object"
-                          ? (signUpFormValues?.gender.value as string)
-                          : ""
+                          ? (signUpFormValues?.gender.value as GenderType)
+                          : "O" // todo: default O, revisit this
                       ] ?? ""
                 }
               />
@@ -69,8 +69,8 @@ const QRInformation = () => {
                 text="Date of Birth"
                 className="col2"
                 value={
-                  authUser && authUser.userDetails
-                    ? dayjs(authUser.userDetails.birthDate)
+                  authUser && authUser.profile.personal
+                    ? dayjs(authUser.profile.personal.dateOfBirth)
                         .format("MM-DD-YYYY")
                         .toString()
                     : dayjs(signUpFormValues?.dateOfBirth)
