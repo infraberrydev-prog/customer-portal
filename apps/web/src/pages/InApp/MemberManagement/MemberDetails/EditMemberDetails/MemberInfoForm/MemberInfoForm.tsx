@@ -1,4 +1,6 @@
 import { IonLabel, IonImg } from "@ionic/react";
+import { useQuery } from "@tanstack/react-query";
+import isEmpty from "lodash/isEmpty";
 import photoId from "assets/genericPNG/generic-photo-id.png";
 import "./MemberInfoForm.scss";
 import { useMemberManagementStore } from "../../../store";
@@ -7,7 +9,6 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-// import { useFormContext } from "react-hook-form";
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
@@ -27,13 +28,16 @@ import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
   iSearchSelectOptions,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
-import { useMemo } from "react";
-// import useLocationProvider from "src/providers/useLocationProvider";
-// import { useLocationStore } from "stores/global/location";
+import { useEffect, useMemo } from "react";
 
 import { CIVIL_STATUS_CONFIG, GENDER_CONFIG } from "types/Global/constants";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { validateUserEmailExists } from "services/auth";
+import { useFormContext } from "react-hook-form";
+import {
+  getCityMunicipals,
+  getProvinces,
+} from "../../../../../../services/location";
 
 export interface iMemberInfoForm {
   firstName: string;
@@ -50,7 +54,39 @@ export interface iMemberInfoForm {
 
 const MemberInfoForm = () => {
   const { memberDetails } = useMemberManagementStore();
-  // const { watch } = useFormContext<iMemberInfoForm>();
+  const { watch, resetField } = useFormContext<iMemberInfoForm>();
+
+  const watchProvinceField = watch("placeOfBirthProvince");
+
+  const { data: respProvinces } = useQuery({
+    queryKey: ["GET_CURRENT_ALL_PROVINCES"],
+    queryFn: async () => {
+      const resp = await getProvinces({});
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+  });
+
+  const { data: respCityMunicipal, isFetching: isFetchingCityMunicipals } =
+    useQuery({
+      queryKey: ["GET_CURRENT_CITY_MUNICIPALS", watchProvinceField],
+      queryFn: async () => {
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
+        const resp = await getCityMunicipals({
+          searchValue:
+            typeof watchProvinceField === "object"
+              ? (watchProvinceField.value as string)
+              : (watchProvinceField as string),
+        });
+        return resp.data;
+      },
+      refetchOnWindowFocus: false,
+    });
 
   const firstNameField: MNFormInputProps = {
     label: "First Name",
@@ -224,8 +260,6 @@ const MemberInfoForm = () => {
       required: "This field is required.",
     },
   };
-  // useLocationProvider();
-  // const [provinces] = useLocationStore((store) => [store.provinces], shallow);
 
   const placeOfBirthProvinceField: MNFormSearchAutoCompleteProps =
     useMemo(() => {
@@ -238,51 +272,37 @@ const MemberInfoForm = () => {
         rules: {
           required: "This field is required.",
         },
-        selectOptions: [],
-        // selectOptions: (provinces || []).map((value) => {
-        //   return {
-        //     value: value.provinceCode,
-        //     key: value.provinceCode,
-        //     label: value.provinceName,
-        //   };
-        // }),
+        selectOptions: (respProvinces?.data || []).map((value) => {
+          return {
+            value: value.code,
+            key: value.code,
+            label: value.name,
+          };
+        }),
         onSearch: async (query: string) => {
-          console.log(query);
-          return [];
-          // return new Promise((resolve) =>
-          //   setTimeout(() => {
-          //     const results = (provinces || [])
-          //       .map((value) => {
-          //         return {
-          //           value: value.provinceCode,
-          //           key: value.provinceCode,
-          //           label: value.provinceName,
-          //         };
-          //       })
-          //       .filter((item) =>
-          //         item.label.toLowerCase().includes(query.toLowerCase())
-          //       );
-          //     resolve(results);
-          //   }, 500)
-          // );
+          return new Promise((resolve) =>
+            setTimeout(() => {
+              const results = (respProvinces?.data || [])
+                .map((value) => {
+                  return {
+                    value: value.code,
+                    key: value.code,
+                    label: value.name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            }, 500)
+          );
         },
       };
-    }, []);
+    }, [respProvinces]);
 
-  // const selectedFilteredProvince = useMemo(() => {
-  //   if (typeof watchProvinceField === "object") {
-  //     const selectedProvince = watchProvinceField as iStaticOptions;
-  //     return find(provinces, (value: Province) => {
-  //       return value.provinceCode === selectedProvince.value;
-  //     });
-  //   } else {
-  //     return null;
-  //   }
-  // }, [watchProvinceField]);
-
-  // useEffect(() => {
-  //   resetField("placeOfBirthMunicipality");
-  // }, [selectedFilteredProvince]);
+  useEffect(() => {
+    resetField("placeOfBirthMunicipality");
+  }, [respCityMunicipal]);
 
   const placeOfBirthMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -291,22 +311,19 @@ const MemberInfoForm = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      selectOptions: [],
-      // disabled: isEmpty(selectedFilteredProvince),
-      // selectOptions: (selectedFilteredProvince?.cityMunicipal || []).map(
-      //   (value) => {
-      //     return {
-      //       value: value.cityMunicipalCode,
-      //       key: value.cityMunicipalCode,
-      //       label: value.cityMunicipalName,
-      //     };
-      //   }
-      // ),
+      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      selectOptions: (respCityMunicipal || []).map((value) => {
+        return {
+          value: value.code,
+          key: value.code,
+          label: value.name,
+        };
+      }),
       rules: {
         required: "This field is required.",
       },
     };
-  }, []);
+  }, [respCityMunicipal, isFetchingCityMunicipals]);
 
   return (
     <div className="mm-view-details">
