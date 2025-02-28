@@ -24,6 +24,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.healthGoals.viewHealthGoal, // static for now
   ROUTES_URL.products.index,
   ROUTES_URL.memberLinkedIds.index,
+  ROUTES_URL.memberLinkedIds.linkAnId,
   ROUTES_URL.profile.index,
   ROUTES_URL.member.index,
 ];

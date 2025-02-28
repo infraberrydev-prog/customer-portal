@@ -9,6 +9,8 @@ import { MNButton } from "components/MNButton/MNButton";
 import { addOutline } from "ionicons/icons";
 import ShareInfoConsentDialog from "pages/InApp/MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 interface IdWidgetProps {
   title?: string;
@@ -22,7 +24,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   memberLinkedIds,
 }) => {
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
+  const { showDialog, setCustomDialogDismiss } = useMNDialogStore();
+  const { goTo } = useNavigateAnimation();
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
@@ -132,6 +135,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                 showDialog({
                   dialogComponent: <ShareInfoConsentDialog />,
                   hideCloseBtn: true,
+                });
+                setCustomDialogDismiss(() => {
+                  goTo(ROUTES_URL.memberLinkedIds.index);
                 });
                 // TODO: Add link to verify/link an ID
               }}
