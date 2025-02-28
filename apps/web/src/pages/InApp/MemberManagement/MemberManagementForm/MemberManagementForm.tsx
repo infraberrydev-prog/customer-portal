@@ -13,6 +13,8 @@ import ROUTES_URL from "routes/constants/routes";
 import OnprogressDialog from "./OnprogressDialog/OnprogressDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
+import { MEMBER_UPLOAD_TEMPLATE } from "../config";
+import { awsUploadFileToS3 } from "services/memberManagement";
 
 export const UPLOAD_RESULT = {
   total: 10,
@@ -36,6 +38,9 @@ const MemberManagementForm = () => {
   const { goTo } = useNavigateAnimation();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { isBlocked, reset } = useNavigationBlocker(uploadingOnprogress);
+
+  const userType = "company";
+  const templateUrl = MEMBER_UPLOAD_TEMPLATE[userType];
 
   const handleFileSelected = (file: File | null) => {
     console.log("Selected file:", file);
@@ -93,7 +98,7 @@ const MemberManagementForm = () => {
             <IonLabel className="add-member-form-title">Add Members</IonLabel>
             <IonLabel className="add-member-description-page">
               Prepare a .xlsx file of your member master list.{" "}
-              <a href="#">Download Template</a>
+              <a href={templateUrl}>Download Template</a>
             </IonLabel>
             <div className="add-member-instruction">
               <IonLabel class="add-member-instuction-title">
@@ -121,9 +126,10 @@ const MemberManagementForm = () => {
                 onClick={() => {
                   if (uploadCompleted) {
                     goTo(ROUTES_URL.memberManagement.index);
-                  } else {
+                  } else if (selectedFile?.name) {
                     setIsSubmitted(true);
                     setUploadingOnprogress(true);
+                    awsUploadFileToS3({ file: selectedFile });
                   }
                 }}
                 disabled={

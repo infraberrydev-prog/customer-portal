@@ -11,6 +11,8 @@
     "prepare": "cd ../.. && husky apps/web/.husky"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.758.0",
+    "@aws-sdk/s3-request-presigner": "^3.758.0",
     "@ionic/react": "8.0.0",
     "@maskito/angular": "^3.2.0",
     "@maskito/core": "^3.2.0",
