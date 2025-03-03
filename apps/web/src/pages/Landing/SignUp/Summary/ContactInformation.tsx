@@ -24,7 +24,7 @@ const ContactInformation = () => {
             text="Street Address"
             value={
               authUser
-                ? authUser.userDetails.address
+                ? authUser.addresses.current.streetAddress
                 : signUpFormValues?.streetAddress ?? ""
             }
           />
@@ -32,7 +32,7 @@ const ContactInformation = () => {
             text="Province"
             value={
               authUser
-                ? authUser.userDetails.provinceName
+                ? authUser.addresses.current.province.description
                 : signUpFormValues &&
                   typeof signUpFormValues.province === "object"
                 ? (signUpFormValues?.province as iSearchSelectOptions).label
@@ -43,7 +43,7 @@ const ContactInformation = () => {
             text="Municipality / City"
             value={
               authUser
-                ? authUser.userDetails.cityMunicipalName
+                ? authUser.addresses.current.cityMunicipality.description
                 : signUpFormValues &&
                   typeof signUpFormValues.municipalityCity === "object"
                 ? (signUpFormValues?.municipalityCity as iSelectOptions).label
@@ -54,7 +54,7 @@ const ContactInformation = () => {
             text="ZIP Code"
             value={
               authUser
-                ? authUser.userDetails.postalCode
+                ? authUser.addresses.current.zipCode
                 : signUpFormValues?.zipCode ?? ""
             }
           />
@@ -64,7 +64,9 @@ const ContactInformation = () => {
             text="Email Address"
             value={
               authUser
-                ? authUser.userDetails.email
+                ? authUser.profile.personal.email
+                  ? authUser.profile.personal.email
+                  : authUser.employment.workEmail
                 : signUpFormValues?.emailAddress ?? ""
             }
             className="longContact"
@@ -73,7 +75,7 @@ const ContactInformation = () => {
             text="Contact Number"
             value={
               authUser
-                ? `+63${authUser.userDetails.phoneNumber}`
+                ? `+63${authUser.profile.personal.contactNumber}`
                 : signUpFormValues?.contactNumber
                 ? `+63${signUpFormValues?.contactNumber}`
                 : ""

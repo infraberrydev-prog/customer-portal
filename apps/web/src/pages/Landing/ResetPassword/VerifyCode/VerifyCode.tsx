@@ -3,25 +3,23 @@ import { useParams } from "react-router-dom";
 import { RENDER_PAGE } from "../config";
 import { useResetPwdStore } from "../useResetPwdStore";
 import { useEffect } from "react";
-import { validateChangePasswordRequest } from "../../../../services/auth";
 import { getApiErrorMsg } from "../../../../utils/global";
 import { AxiosError } from "axios";
 
 const VerifyCode = () => {
   const { token } = useParams();
-  const { setRenderPage, setEmailAddress, setChangeToken, setIsValidRequest } =
-    useResetPwdStore();
+  const { setRenderPage, setIsValidRequest } = useResetPwdStore();
   const handleValidateToken = async () => {
     try {
-      const response = await validateChangePasswordRequest({
-        changeToken: token ?? "",
-      });
-      if (response && response.success) {
-        setIsValidRequest(true);
-        setEmailAddress(response.email);
-        setChangeToken(token ?? "");
-        setRenderPage(RENDER_PAGE.resetPassword);
-      }
+      // const response = await validateChangePasswordRequest({
+      //   changeToken: token ?? "",
+      // });
+      // if (response && response.success) {
+      //   setIsValidRequest(true);
+      //   setEmailAddress(response.email);
+      //   setChangeToken(token ?? "");
+      //   setRenderPage(RENDER_PAGE.resetPassword);
+      // }
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("errorResp -- ", errorResp);

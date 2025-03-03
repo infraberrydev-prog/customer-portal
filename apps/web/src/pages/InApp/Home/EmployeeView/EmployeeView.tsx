@@ -21,7 +21,7 @@ const HOME_OPTIONS = [
   {
     title: "View Your \n\n Linked IDs",
     // message: "Explore our range of products and services",
-    url: ROUTES_URL.products.index,
+    url: ROUTES_URL.memberLinkedIds.index,
   },
   {
     title: "View Your \n\n Profile Information",
@@ -40,7 +40,7 @@ const EmployeeView = () => {
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
-            authUser && startCase(authUser.userDetails.firstName)
+            authUser && startCase(authUser.profile.personal.firstName)
           }!`}</IonLabel>
           <IonLabel className="welcome-msg">
             How can we help you today?

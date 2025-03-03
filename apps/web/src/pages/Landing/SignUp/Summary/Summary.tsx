@@ -200,9 +200,7 @@ const Summary = () => {
                 if (authUser) {
                   handleRefetchUserData();
                 }
-                goTo(
-                  authUser ? ROUTES_URL.home.index : ROUTES_URL.logIn
-                );
+                goTo(authUser ? ROUTES_URL.home.index : ROUTES_URL.logIn);
                 resetSignUp();
               }}
               disabled={!isFormValid}

@@ -5,7 +5,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
-import { GENDER_MAP } from "../../../../types/Global/constants";
+import { GENDER_MAP, GenderType } from "../../../../types/Global/constants";
 
 const PersonalInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -13,6 +13,7 @@ const PersonalInformation = () => {
     shallow
   );
   const { authUser } = useAuthStore(); // this is for from member registration (need authenticated)
+
   return (
     <>
       <div className="fields-container">
@@ -22,7 +23,7 @@ const PersonalInformation = () => {
             text="First Name"
             value={
               authUser
-                ? authUser.userDetails.firstName
+                ? authUser.profile.personal.firstName
                 : signUpFormValues?.firstName ?? ""
             }
           />
@@ -30,7 +31,7 @@ const PersonalInformation = () => {
             text="Middle Name"
             value={
               authUser
-                ? authUser.userDetails.middleName
+                ? authUser.profile.personal.middleName ?? ""
                 : signUpFormValues?.middleName ?? ""
             }
           />
@@ -38,7 +39,7 @@ const PersonalInformation = () => {
             text="Last Name"
             value={
               authUser
-                ? authUser.userDetails.lastName
+                ? authUser.profile.personal.lastName
                 : signUpFormValues?.lastName ?? ""
             }
           />
@@ -46,7 +47,7 @@ const PersonalInformation = () => {
             text="Suffix"
             value={
               authUser
-                ? authUser.userDetails.suffix
+                ? authUser.profile.personal.suffix ?? ""
                 : signUpFormValues?.extensionName ?? ""
             }
           />
@@ -58,12 +59,12 @@ const PersonalInformation = () => {
               value={
                 GENDER_MAP[
                   authUser
-                    ? authUser.userDetails.gender
+                    ? (authUser.profile.personal.gender as GenderType)
                     : signUpFormValues &&
                       signUpFormValues.gender &&
                       typeof signUpFormValues.gender === "object"
-                    ? (signUpFormValues?.gender.value as string)
-                    : ""
+                    ? (signUpFormValues?.gender.value as GenderType)
+                    : "O" // todo: default O, revisit this
                 ]
               }
             />
@@ -71,7 +72,7 @@ const PersonalInformation = () => {
               text="Birth Date"
               value={dayjs(
                 authUser
-                  ? authUser.userDetails.birthDate
+                  ? authUser.profile.personal.dateOfBirth
                   : signUpFormValues?.dateOfBirth ?? ""
               )
                 .format("MM-DD-YYYY")

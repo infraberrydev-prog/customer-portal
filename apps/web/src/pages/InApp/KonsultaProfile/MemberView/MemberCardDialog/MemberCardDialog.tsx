@@ -64,9 +64,9 @@ const MemberCardDialog = () => {
 
         <div className="id-member-digital-details">
           <div className="id-details">
-            <IonLabel className="id-name">{`${authUser?.userDetails.firstName} ${authUser?.userDetails.lastName}`}</IonLabel>
+            <IonLabel className="id-name">{`${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`}</IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
-              {authUser && authUser.userDetails.is_kpp_member && userKppProfile
+              {userKppProfile
                 ? userKppProfile.membership_type &&
                   KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type] &&
                   KPP_MEMBER_TYPE_CONFIG[userKppProfile.membership_type].name

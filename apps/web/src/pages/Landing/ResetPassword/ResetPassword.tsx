@@ -4,7 +4,7 @@ import "swiper/css";
 import { FC, useEffect, useRef } from "react";
 
 import { useBreakpoint } from "utils/global";
-import VerifyCode from "./VerifyCode/VerifyCode";
+// import VerifyCode from "./VerifyCode/VerifyCode";
 import VerifyFailed from "./VerifyFailed/VerifyFailed";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
@@ -56,9 +56,7 @@ const ResetPassword: FC<iResetPassword> = ({ type }) => {
             slidesPerView={1}
             initialSlide={renderPage}
           >
-            <SwiperSlide>
-              <VerifyCode />
-            </SwiperSlide>
+            <SwiperSlide>{/* <VerifyCode /> */}</SwiperSlide>
 
             <SwiperSlide>{!isValidRequest && <VerifyFailed />}</SwiperSlide>
 

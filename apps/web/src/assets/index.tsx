@@ -7,6 +7,7 @@ import HomeIcon from "./home.svg?react";
 import EditIcon from "./edit.svg?react";
 import SuccessGreenIcon from "./success-green.svg?react";
 import NoResultsIcon from "./no-results.svg?react";
+import NoIDsIcon from "./no-ids-icon.svg?react";
 import InfoDialogIcon from "./info-icon.svg?react";
 import SuccessDialogIcon from "./success-dialog.svg?react";
 import EmailIcon from "./email.svg?react";
@@ -64,6 +65,7 @@ export {
   EditIcon,
   SuccessGreenIcon,
   NoResultsIcon,
+  NoIDsIcon,
   InfoDialogIcon,
   SuccessDialogIcon,
   HeartIcon,

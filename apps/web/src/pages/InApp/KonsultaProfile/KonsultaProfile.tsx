@@ -12,10 +12,10 @@ import { MNButton } from "../../../components/MNButton/MNButton";
 
 const KonsultaProfile = () => {
   const breakpoint = useBreakpoint();
-  const { authUser } = useAuthStore();
+  const { authUser, userKppProfile } = useAuthStore();
 
   const renderPageView = useMemo(() => {
-    const isKPPMember = authUser && authUser.userDetails.is_kpp_member;
+    const isKPPMember = authUser && userKppProfile;
     return isKPPMember ? ( // TODO:
       // TODO: API integration - hardcoded to simulate member non member
       <MemberView />

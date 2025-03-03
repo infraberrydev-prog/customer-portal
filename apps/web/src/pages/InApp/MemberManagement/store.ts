@@ -1,9 +1,21 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
+export interface iMemberLinkedID {
+  id: number;
+  idType: string;
+  idLogoURL: string;
+  idIsVerified: boolean;
+  idNumber: string;
+  idDateVerified: string;
+  idImagesURL?: string[];
+}
+
 interface iMemberProps {
   status: string;
   memberType: "lgu" | "employee";
+  memberLinkedIds?: iMemberLinkedID[];
+  memberOtherLinkedIds?: iMemberLinkedID[];
 }
 
 export interface State {

@@ -25,7 +25,7 @@ const DependentsTable = () => {
     queryFn: async () => {
       if (!authUser) return;
       const fetchData = await getMemberKppProfile({
-        email: authUser?.userDetails.email,
+        email: authUser?.profile.personal.email ?? "",
       });
       if (fetchData) {
         return fetchData;
