@@ -88,3 +88,26 @@
     width: 100%;
   }
 }
+
+.radio-group {
+  width: 100%;
+  .mn-radio-label-container {
+    border: 1px solid #c3c5c7;
+    border-radius: 10px !important;
+    .mn-radio-selection-container {
+      flex: 0 50%;
+      padding-left: 10px;
+      border-right: 1px solid #c3c5c7;
+
+      .mn-radio-label {
+        font-weight: 400;
+        font-size: 14px;
+        color: #1f2328;
+        line-height: 24px;
+      }
+      &:last-of-type {
+        border-right: none;
+      }
+    }
+  }
+}

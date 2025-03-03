@@ -63,6 +63,40 @@ export const GENDER_CONFIG: Record<
   },
 };
 
+export type NationalIDType = "personalInfo" | "nationalIdQr";
+
+export const VERIFY_NATIONAL_ID_TYPE_CONFIG: {
+  [id: string]: {
+    id: NationalIDType;
+    name: string;
+  };
+} = {
+  personalInfo: {
+    id: "personalInfo",
+    name: "Personal Info",
+  },
+  nationalIdQr: {
+    id: "nationalIdQr",
+    name: "National ID QR",
+  },
+};
+
+export const VERIFY_IDS_CONFIG: {
+  [id: string]: {
+    id: string;
+    name: string;
+  };
+} = {
+  nationalId: {
+    id: "nationalId",
+    name: "National ID",
+  },
+  philhealthId: {
+    id: "philhealthId",
+    name: "PhilHealth ID",
+  },
+};
+
 export const VALID_IDS_CONFIG: {
   [id: string]: {
     id: string;
