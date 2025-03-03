@@ -24,6 +24,12 @@ import {
   MNFormRadioBox,
   MNFormRadioBoxProps,
 } from "components/forms/MNFormRadioBox/MNFormRadioBox";
+import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
+import {
+  MNFormDateInput,
+  MNFormDateInputProps,
+} from "components/forms/MNFormDateInput/MNFormDateInput";
+import dayjs from "dayjs";
 
 const MemberVerifyAnId = () => {
   const breakpoint = useBreakpoint();
@@ -32,6 +38,13 @@ const MemberVerifyAnId = () => {
   const useFormMethods = useForm({
     mode: "onChange",
     reValidateMode: "onChange",
+    defaultValues: {
+      selectId: {
+        id: "",
+        value: "",
+      },
+      verifyNationalIdBy: VERIFY_NATIONAL_ID_TYPE_CONFIG.peronsalInfo?.id,
+    },
   });
 
   const { watch } = useFormMethods;
@@ -89,8 +102,11 @@ const MemberVerifyAnId = () => {
     label: "Middle Name",
     name: "middleName",
     type: "text",
-    showOptionalMarker: true,
+    showRequiredMarker: true,
     placeholder: "Enter Middle Name",
+    rules: {
+      required: "This field is required.",
+    },
   };
 
   const lastNameField: MNFormInputProps = {
@@ -104,12 +120,20 @@ const MemberVerifyAnId = () => {
     },
   };
 
-  const extensionNameField: MNFormInputProps = {
-    label: "Extension / Suffix",
-    name: "extensionName",
-    type: "text",
-    showOptionalMarker: true,
-    placeholder: "Jr., Sr., I, II, III, etc.",
+  const max21yrsOldDate = dayjs()
+    .subtract(18, "year")
+    .format(DEFAULT_DATE_FORMAT);
+
+  const dateOfBirthField: MNFormDateInputProps = {
+    label: "Date of Birth",
+    name: "dateOfBirth",
+    title: "Date of Birth",
+    presentation: "date",
+    max: max21yrsOldDate,
+    rules: {
+      required: "This field is required.",
+    },
+    showRequiredMarker: true,
   };
 
   const nationalIdNumberField: MNFormInputProps = {
@@ -154,8 +178,8 @@ const MemberVerifyAnId = () => {
                   <div className="mn-flex">
                     <MNFormRadioBox {...verifyNationalIdBy} />
                   </div>
-                  <div className="mm-view-details-content-row">
-                    <div className="mm-view-details-content cols-8">
+                  <div className="mm-view-details-content-row field-row">
+                    <div className="mm-view-details-content field">
                       <div className="mn-flex">
                         <MNFormInput
                           className="mi-first-name-inputs"
@@ -163,15 +187,7 @@ const MemberVerifyAnId = () => {
                         />
                       </div>
                     </div>
-                    <div className="mm-view-details-content cols-8">
-                      <div className="mn-flex">
-                        <MNFormInput
-                          className="mi-middle-name-inputs"
-                          {...middleNameField}
-                        />
-                      </div>
-                    </div>
-                    <div className="mm-view-details-content cols-4">
+                    <div className="mm-view-details-content field">
                       <div className="mn-flex">
                         <MNFormInput
                           className="mi-last-name-inputs"
@@ -179,11 +195,21 @@ const MemberVerifyAnId = () => {
                         />
                       </div>
                     </div>
-                    <div className="mm-view-details-content cols-4">
+                  </div>
+                  <div className="mm-view-details-content-row field-row">
+                    <div className="mm-view-details-content field">
                       <div className="mn-flex">
                         <MNFormInput
-                          className="mi-extension-name-inputs"
-                          {...extensionNameField}
+                          className="mi-middle-name-inputs"
+                          {...middleNameField}
+                        />
+                      </div>
+                    </div>
+                    <div className="mm-view-details-content field">
+                      <div className="mn-flex">
+                        <MNFormDateInput
+                          {...dateOfBirthField}
+                          isFormComponent
                         />
                       </div>
                     </div>
