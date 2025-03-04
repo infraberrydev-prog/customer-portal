@@ -17,6 +17,7 @@ export interface iMemberDetails {
 
 export interface iMemberProfile {
   id: string;
+  accountId: string;
   accountName: string;
   status: MemberStatusType;
   statusDescription: string;
@@ -54,6 +55,7 @@ export interface iMemberEmployment {
   workEmail: string;
   workMobile: string;
   tin: string;
+  grossMonthlySalary: string;
 }
 export interface iMemberAddresses {
   current: iAddress;
