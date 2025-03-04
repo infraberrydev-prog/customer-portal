@@ -15,13 +15,11 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { MEMBER_UPLOAD_TEMPLATE } from "../config";
 import { awsUploadFileToS3 } from "utils/lib/common";
-
-
-export const UPLOAD_RESULT = {
-  total: 10,
-  errors: 2,
-  success: 8,
-};
+import {
+  memberBatchUpload,
+  memberBatchUploadResult,
+} from "services/memberManagement";
+import { useAuthStore } from "stores/global/auth";
 
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
@@ -35,7 +33,11 @@ const MemberManagementForm = () => {
     setUploadingOnprogress,
     uploadCompleted,
     uploadingOnprogress,
+    setProgressValue,
+    progressValue,
+    setMemberResult,
   } = useMemberManagementStore();
+  const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { isBlocked, reset } = useNavigationBlocker(uploadingOnprogress);
@@ -124,15 +126,47 @@ const MemberManagementForm = () => {
             <div className="add-member-actions">
               <MNButton
                 className="add-member-save-btn"
-                onClick={async() => {
+                onClick={async () => {
                   if (uploadCompleted) {
                     goTo(ROUTES_URL.memberManagement.index);
-                  } else if (selectedFile?.name) {
+                  } else if (selectedFile?.name && authUser?.profile?.id) {
                     setIsSubmitted(true);
                     setUploadingOnprogress(true);
-                    const response = await awsUploadFileToS3({ file: selectedFile, prefix: "company_name" });
 
-                    console.info(response)
+                    // upload file and get url and filename from S3
+                    const response = await awsUploadFileToS3({
+                      file: selectedFile,
+                      prefix: "company_name",
+                    });
+
+                    // console.info(response);
+                    // progress bar make it work first
+                    setProgressValue(progressValue + 0.33);
+                    // pass the url, filename and accountid to able to save on db
+                    const uploadResult = await memberBatchUpload({
+                      accountId: 1, //authUser?.profile?.id,
+                      fileUrl: response?.fileUrl ?? "",
+                      filename: response?.filename ?? "",
+                    });
+
+                    // console.info(uploadResult);
+                    // progress bar make it work first
+                    setProgressValue(progressValue + 0.33);
+
+                    if (uploadResult?.data?.batchId) {
+                      // get result of batch upload
+                      const result = await memberBatchUploadResult({
+                        batch_id: uploadResult?.data?.batchId,
+                      });
+
+                      // console.info(result);
+
+                      setMemberResult(result?.metadata)
+                    }
+
+                    // progress bar make it work first
+                    // since there are 3 apis
+                    setProgressValue(1);
                   }
                 }}
                 disabled={

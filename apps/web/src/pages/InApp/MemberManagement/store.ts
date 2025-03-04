@@ -1,5 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { iMemberResultBatchUpload } from "types/User/memberManagement";
 
 export interface iMemberLinkedID {
   id: number;
@@ -46,6 +47,12 @@ export interface State {
   memberDetails: null | iMemberProps;
   setMemberDetails: (memberDetails: null | iMemberProps) => void;
 
+  memberResult: null | iMemberResultBatchUpload;
+  setMemberResult: (uploadCompleted: iMemberResultBatchUpload) => void;
+
+  progressValue: number;
+  setProgressValue: (progressValue: number) => void;
+
   resetUploadStore: () => void;
 }
 
@@ -77,6 +84,12 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
   memberDetails: null,
   setMemberDetails: (memberDetails) => set({ memberDetails }),
 
+  memberResult: null,
+  setMemberResult: (memberResult) => set({ memberResult }),
+
+  progressValue: 0,
+  setProgressValue: (progressValue) => set({ progressValue }),
+
   resetUploadStore: () =>
     set({
       fileSelected: null,
@@ -85,5 +98,7 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
       uploadingOnprogress: false,
       uploadCompleted: false,
       isEditMember: false,
+      memberResult: null,
+      progressValue: 0,
     }),
 }));
