@@ -10,7 +10,6 @@ import MemberTable from "./MemberTable/MemberTable";
 
 import { useMemberManagementStore } from "./store";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { UPLOAD_RESULT } from "./MemberManagementForm/MemberManagementForm";
 
 const BREADCRUMBS_ITEMS = [
   { url: ROUTES_URL.memberManagement.index, text: "Member Management" },
@@ -19,7 +18,7 @@ const BREADCRUMBS_ITEMS = [
 const MemberManagement = () => {
   const breakpoint = useBreakpoint();
   const { setBreadcrumbsItems } = useHeaderStore();
-  const { resetUploadStore, uploadCompleted } = useMemberManagementStore();
+  const { resetUploadStore, uploadCompleted, memberResult } = useMemberManagementStore();
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
@@ -29,7 +28,7 @@ const MemberManagement = () => {
     
     if (uploadCompleted) {
       showToast("success", {
-        message: `Successfully added ${UPLOAD_RESULT.total} members!`,
+        message: `Successfully added ${memberResult?.totalRecords} members!`,
       });
       resetUploadStore();
     }
