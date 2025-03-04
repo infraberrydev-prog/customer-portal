@@ -175,7 +175,7 @@ const MemberVerifyAnId = () => {
           <IonLabel>Verify an ID</IonLabel>
         </div>
         <FormProvider {...useFormMethods}>
-          <div className="link-id-details-container">
+          <div className={`link-id-details-container ${breakpoint}`}>
             <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
               <div className="mn-flex">
                 <MNFormSelectInput

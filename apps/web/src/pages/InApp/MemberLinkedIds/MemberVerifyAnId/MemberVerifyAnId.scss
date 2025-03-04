@@ -58,6 +58,13 @@
   }
 }
 
+.link-id-details-container.mobile {
+  .field-row {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
 .mn-label {
   margin-bottom: 8px;
   font-weight: 400;
