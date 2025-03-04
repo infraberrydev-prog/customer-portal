@@ -63,7 +63,101 @@ export const GENDER_CONFIG: Record<
   },
 };
 
-// Member Type Map
+export type NationalIDType = "personalInfo" | "nationalIdQr";
+
+export const VERIFY_NATIONAL_ID_TYPE_CONFIG: {
+  [id: string]: {
+    id: NationalIDType;
+    name: string;
+  };
+} = {
+  personalInfo: {
+    id: "personalInfo",
+    name: "Personal Info",
+  },
+  nationalIdQr: {
+    id: "nationalIdQr",
+    name: "National ID QR",
+  },
+};
+
+export const VERIFY_IDS_CONFIG: {
+  [id: string]: {
+    id: string;
+    name: string;
+  };
+} = {
+  nationalId: {
+    id: "nationalId",
+    name: "National ID",
+  },
+  philhealthId: {
+    id: "philhealthId",
+    name: "PhilHealth ID",
+  },
+};
+
+export const VALID_IDS_CONFIG: {
+  [id: string]: {
+    id: string;
+    name: string;
+  };
+} = {
+  driversLicense: {
+    id: "driversLicense",
+    name: "Driver's License",
+  },
+  gsisCard: {
+    id: "gsisCard",
+    name: "GSIS e-Card",
+  },
+  integratedBarOfThePhilippines: {
+    id: "integratedBarOfThePhilippines",
+    name: "Integrated Bar of the Philippines",
+  },
+  ncda: {
+    id: "ncda",
+    name: "NCDA",
+  },
+  passport: {
+    id: "passport",
+    name: "Passport",
+  },
+  postalId: {
+    id: "postalId",
+    name: "Postal ID",
+  },
+  prcId: {
+    id: "prcId",
+    name: "PRC ID",
+  },
+  schoolId: {
+    id: "schoolId",
+    name: "School ID",
+  },
+  seniorCitizenId: {
+    id: "seniorCitizenId",
+    name: "Senior Citizen ID",
+  },
+  sssCard: {
+    id: "sssCard",
+    name: "SSS Card",
+  },
+  umidId: {
+    id: "umidId",
+    name: "UMID ID",
+  },
+  votersId: {
+    id: "votersId",
+    name: "Voter's ID",
+  },
+  hmoId: {
+    id: "hmoId",
+    name: "HMO ID",
+  },
+};
+
+// we chose mapped object because the display texts might change
 export const MEMBER_TYPE_MAP: Record<KppMemberType, string> = {
   MEMBER: "Member",
   DEPENDENT: "Dependent",

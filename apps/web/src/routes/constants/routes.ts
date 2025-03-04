@@ -45,6 +45,8 @@ const ROUTES_URL = {
   },
   memberLinkedIds: {
     index: "/member-linked-ids",
+    linkAnId: "/member-linked-ids/add",
+    verifyAnId: "/member-linked-ids/verify",
   },
   healthConfig: {
     index: "/health-configuration",

@@ -17,7 +17,11 @@ interface iConsentForm {
   chkPolicy: boolean;
 }
 
-const ShareInfoConsentDialog = () => {
+const ShareInfoConsentDialog = ({
+  onClickAgreeRoute,
+}: {
+  onClickAgreeRoute?: () => void;
+}) => {
   const { hideDialog } = useMNDialogStore();
   // const { setAuthUser } = useAuthStore();
 
@@ -37,7 +41,9 @@ const ShareInfoConsentDialog = () => {
 
   const onSubmit: SubmitHandler<iConsentForm> = (data) => {
     console.log("consent -- ", data);
-    goTo(ROUTES_URL.memberManagement.addMember); // make kunsulta profile as default
+    onClickAgreeRoute
+      ? onClickAgreeRoute()
+      : goTo(ROUTES_URL.memberManagement.addMember); // make kunsulta profile as default;
     hideDialog();
   };
 
