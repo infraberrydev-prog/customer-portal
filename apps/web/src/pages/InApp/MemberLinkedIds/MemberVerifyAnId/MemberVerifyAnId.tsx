@@ -50,6 +50,7 @@ const MemberVerifyAnId = () => {
 
   const { watch, setValue } = useFormMethods;
   const selectedId = watch("selectId");
+  const verifyNationalIdByValue = watch("verifyNationalIdBy");
 
   useEffect(() => {
     if (selectedId.value === "nationalId") {
@@ -188,48 +189,54 @@ const MemberVerifyAnId = () => {
                   <div className="mn-flex">
                     <MNFormRadioBox {...verifyNationalIdBy} />
                   </div>
-                  <div className="mm-view-details-content-row field-row">
-                    <div className="mm-view-details-content field">
+                  {verifyNationalIdByValue === "nationalIdQr" ? (
+                    <>QR Scanner Here</>
+                  ) : (
+                    <>
+                      <div className="mm-view-details-content-row field-row">
+                        <div className="mm-view-details-content field">
+                          <div className="mn-flex">
+                            <MNFormInput
+                              className="mi-first-name-inputs"
+                              {...firstNameField}
+                            />
+                          </div>
+                        </div>
+                        <div className="mm-view-details-content field">
+                          <div className="mn-flex">
+                            <MNFormInput
+                              className="mi-last-name-inputs"
+                              {...lastNameField}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="mm-view-details-content-row field-row">
+                        <div className="mm-view-details-content field">
+                          <div className="mn-flex">
+                            <MNFormInput
+                              className="mi-middle-name-inputs"
+                              {...middleNameField}
+                            />
+                          </div>
+                        </div>
+                        <div className="mm-view-details-content field">
+                          <div className="mn-flex">
+                            <MNFormDateInput
+                              {...dateOfBirthField}
+                              isFormComponent
+                            />
+                          </div>
+                        </div>
+                      </div>
                       <div className="mn-flex">
                         <MNFormInput
-                          className="mi-first-name-inputs"
-                          {...firstNameField}
+                          className="mi-id-number-input"
+                          {...nationalIdNumberField}
                         />
                       </div>
-                    </div>
-                    <div className="mm-view-details-content field">
-                      <div className="mn-flex">
-                        <MNFormInput
-                          className="mi-last-name-inputs"
-                          {...lastNameField}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mm-view-details-content-row field-row">
-                    <div className="mm-view-details-content field">
-                      <div className="mn-flex">
-                        <MNFormInput
-                          className="mi-middle-name-inputs"
-                          {...middleNameField}
-                        />
-                      </div>
-                    </div>
-                    <div className="mm-view-details-content field">
-                      <div className="mn-flex">
-                        <MNFormDateInput
-                          {...dateOfBirthField}
-                          isFormComponent
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mn-flex">
-                    <MNFormInput
-                      className="mi-id-number-input"
-                      {...nationalIdNumberField}
-                    />
-                  </div>
+                    </>
+                  )}
                 </>
               ) : (
                 <>
