@@ -11,13 +11,12 @@ import {
   VERIFY_IDS_CONFIG,
   VERIFY_NATIONAL_ID_TYPE_CONFIG,
 } from "types/Global/constants";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
-import MemberIdFileUpload from "../MemberIdFileUpload/MemberIdFileUpload";
 import { MNButton } from "components/MNButton/MNButton";
 import MemberLinkIdSuccessDialog from "../MemberLinkIdSuccessDialog/MemberLinkIdSuccessDialog";
 import {
@@ -31,12 +30,26 @@ import {
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import dayjs from "dayjs";
 import { useEffect } from "react";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import MNFormFileInput, {
+  MNFormFileInputProps,
+} from "components/forms/MNFormFileInput/MNFormFileInput";
+
+interface iVerifyAnIdForm {
+  selectId: {
+    id: string;
+    value: string;
+  };
+  verifyNationalIdBy: string;
+  idPhotoFront: File;
+  idPhotoBack?: File;
+}
 
 const MemberVerifyAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
 
-  const useFormMethods = useForm({
+  const useFormMethods = useForm<iVerifyAnIdForm>({
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
@@ -48,9 +61,24 @@ const MemberVerifyAnId = () => {
     },
   });
 
-  const { watch, setValue } = useFormMethods;
+  const { watch, setValue, handleSubmit } = useFormMethods;
   const selectedId = watch("selectId");
   const verifyNationalIdByValue = watch("verifyNationalIdBy");
+
+  const onSubmit: SubmitHandler<iVerifyAnIdForm> = async (data) => {
+    try {
+      console.log("API call here", data);
+      showDialog({
+        dialogComponent: <MemberLinkIdSuccessDialog />,
+        hideCloseBtn: true,
+      });
+    } catch (error) {
+      console.log("error -- ", error);
+      showToast("error", {
+        message: "Error response from backend",
+      });
+    }
+  };
 
   useEffect(() => {
     if (selectedId.value === "nationalId") {
@@ -60,6 +88,41 @@ const MemberVerifyAnId = () => {
       );
     }
   }, [selectedId]);
+
+  const idPhotoFrontField: MNFormFileInputProps = {
+    name: "idPhotoFront",
+    label: "ID Photo (Front)",
+    maxSize: 5,
+    acceptedFileTypes: [".jpg", ".jpeg", ".png"],
+    showRequiredMarker: true,
+    rules: {
+      required: "ID Photo Front is required",
+    },
+    onFileSelected: (file) => {
+      console.log("File selected:", file);
+    },
+    onFileError: (hasError) => {
+      if (hasError) {
+        console.log("File selection error occurred!");
+      }
+    },
+  };
+
+  const idPhotoBackField: MNFormFileInputProps = {
+    name: "idPhotoBack",
+    label: "ID Photo (Back)",
+    maxSize: 5,
+    acceptedFileTypes: [".jpg", ".jpeg", ".png"],
+    showOptionalMarker: true,
+    onFileSelected: (file) => {
+      console.log("File selected:", file);
+    },
+    onFileError: (hasError) => {
+      if (hasError) {
+        console.log("File selection error occurred!");
+      }
+    },
+  };
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -247,18 +310,10 @@ const MemberVerifyAnId = () => {
                     />
                   </div>
                   <div>
-                    <IonLabel className={`mn-label ${breakpoint}`}>
-                      ID Photo (Front)
-                      <span className="required">*</span>
-                    </IonLabel>
-                    <MemberIdFileUpload />
+                    <MNFormFileInput {...idPhotoFrontField} />
                   </div>
                   <div>
-                    <IonLabel className={`mn-label ${breakpoint}`}>
-                      ID Photo (Back)
-                      <span className="optional">(Optional)</span>
-                    </IonLabel>
-                    <MemberIdFileUpload />
+                    <MNFormFileInput {...idPhotoBackField} />
                   </div>
                 </>
               )}
@@ -266,12 +321,7 @@ const MemberVerifyAnId = () => {
               <MNButton
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
-                onClick={() => {
-                  showDialog({
-                    dialogComponent: <MemberLinkIdSuccessDialog />,
-                    hideCloseBtn: true,
-                  });
-                }}
+                onClick={handleSubmit(onSubmit)}
                 children={<>Confirm</>}
               />
             </div>

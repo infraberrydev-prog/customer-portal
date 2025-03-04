@@ -9,26 +9,40 @@ import {
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { VALID_IDS_CONFIG } from "types/Global/constants";
-import { FormProvider, useForm } from "react-hook-form";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ListOfValidIdsDialog from "../ListOfValidIdsDialog/ListOfValidIdsDialog";
-import MemberIdFileUpload from "../MemberIdFileUpload/MemberIdFileUpload";
 import { MNButton } from "components/MNButton/MNButton";
 import MemberLinkIdSuccessDialog from "../MemberLinkIdSuccessDialog/MemberLinkIdSuccessDialog";
+import MNFormFileInput, {
+  MNFormFileInputProps,
+} from "components/forms/MNFormFileInput/MNFormFileInput";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+
+interface iLinkAnIdForm {
+  selectId: {
+    id: string;
+    value: string;
+  };
+  idNumber: string;
+  idPhotoFront: File;
+  idPhotoBack?: File;
+}
 
 const MemberLinkAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
 
-  const useFormMethods = useForm({
+  const useFormMethods = useForm<iLinkAnIdForm>({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  // const { handleSubmit, watch } = useFormMethods;
+
+  const { handleSubmit } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -59,6 +73,56 @@ const MemberLinkAnId = () => {
     rules: {
       required: "Please enter ID Number",
     },
+  };
+
+  const idPhotoFrontField: MNFormFileInputProps = {
+    name: "idPhotoFront",
+    label: "ID Photo (Front)",
+    maxSize: 5,
+    acceptedFileTypes: [".jpg", ".jpeg", ".png"],
+    showRequiredMarker: true,
+    rules: {
+      required: "ID Photo Front is required",
+    },
+    onFileSelected: (file) => {
+      console.log("File selected:", file);
+    },
+    onFileError: (hasError) => {
+      if (hasError) {
+        console.log("File selection error occurred!");
+      }
+    },
+  };
+
+  const idPhotoBackField: MNFormFileInputProps = {
+    name: "idPhotoBack",
+    label: "ID Photo (Back)",
+    maxSize: 5,
+    acceptedFileTypes: [".jpg", ".jpeg", ".png"],
+    showOptionalMarker: true,
+    onFileSelected: (file) => {
+      console.log("File selected:", file);
+    },
+    onFileError: (hasError) => {
+      if (hasError) {
+        console.log("File selection error occurred!");
+      }
+    },
+  };
+
+  const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
+    try {
+      console.log("API call here", data);
+      showDialog({
+        dialogComponent: <MemberLinkIdSuccessDialog />,
+        hideCloseBtn: true,
+      });
+    } catch (error) {
+      console.log("error -- ", error);
+      showToast("error", {
+        message: "Error response from backend",
+      });
+    }
   };
 
   return (
@@ -94,28 +158,15 @@ const MemberLinkAnId = () => {
                 />
               </div>
               <div>
-                <IonLabel className={`mn-label ${breakpoint}`}>
-                  ID Photo (Front)
-                  <span className="required">*</span>
-                </IonLabel>
-                <MemberIdFileUpload />
+                <MNFormFileInput {...idPhotoFrontField} />
               </div>
               <div>
-                <IonLabel className={`mn-label ${breakpoint}`}>
-                  ID Photo (Back)
-                  <span className="optional">(Optional)</span>
-                </IonLabel>
-                <MemberIdFileUpload />
+                <MNFormFileInput {...idPhotoBackField} />
               </div>
               <MNButton
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
-                onClick={() => {
-                  showDialog({
-                    dialogComponent: <MemberLinkIdSuccessDialog />,
-                    hideCloseBtn: true,
-                  });
-                }}
+                onClick={handleSubmit(onSubmit)}
                 children={<>Confirm</>}
               />
             </div>
