@@ -30,6 +30,7 @@ import {
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import dayjs from "dayjs";
+import { useEffect } from "react";
 
 const MemberVerifyAnId = () => {
   const breakpoint = useBreakpoint();
@@ -43,12 +44,21 @@ const MemberVerifyAnId = () => {
         id: "",
         value: "",
       },
-      verifyNationalIdBy: VERIFY_NATIONAL_ID_TYPE_CONFIG.peronsalInfo?.id,
+      verifyNationalIdBy: "",
     },
   });
 
-  const { watch } = useFormMethods;
+  const { watch, setValue } = useFormMethods;
   const selectedId = watch("selectId");
+
+  useEffect(() => {
+    if (selectedId.value === "nationalId") {
+      setValue(
+        "verifyNationalIdBy",
+        VERIFY_NATIONAL_ID_TYPE_CONFIG.personalInfo?.id
+      );
+    }
+  }, [selectedId]);
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
