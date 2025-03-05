@@ -85,8 +85,8 @@ export const validateOTPLogin = async ({
   const response = await doPost({ url, headers, data });
 
   return {
-    access: response.data.access as AuthToken,
-    member: response.data.member as MemberDetails,
+    access: response.data.data.access as AuthToken,
+    member: response.data.data.member as MemberDetails,
   };
 };
 

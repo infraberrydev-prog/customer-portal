@@ -4,12 +4,13 @@ export interface BreadcrumbsItem {
 }
 
 export interface iApiResponse<T = unknown> {
-  status: string;
-  message: string;
+  status: {
+    success: boolean;
+    message: string;
+  };
   data: T;
   meta?: ResponseMetaData;
 }
-
 export interface iParams {
   searchValue?: string;
   pageNumber?: number;
