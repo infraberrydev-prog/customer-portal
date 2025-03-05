@@ -10,7 +10,7 @@ import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTa
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
-import { getAuditTrailData } from "services/audit";
+import { getAuditTrailData, downloadAuditTrail } from "services/audit";
 import { AuditTrailMobileColumns, AuditTrailColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
@@ -80,6 +80,11 @@ const AuditTrailTable = () => {
     retry: 1,
   });
 
+  const downloadAuditTrailData = async () => {
+    const resp = await downloadAuditTrail({ params: filter });
+    console.info(resp)
+  };
+
   const filter = useMemo(() => {
     console.info(searchValue);
     // static only just to execute search function (remove this whole condition for API integration)
@@ -94,7 +99,12 @@ const AuditTrailTable = () => {
 
     return {
       searchValue,
-      page,
+      pageNumber: page,
+      displayPerPage: 100,
+      sortBy: "name",
+      orderBy: "asc",
+      dateFrom: "2025-02-11",
+      dateTo: "2025-02-27",
     };
   }, [searchValue]);
 
@@ -172,7 +182,7 @@ const AuditTrailTable = () => {
           />
         </div>
         <div className="add-audit-cta">
-          <MNButton>
+          <MNButton onClick={downloadAuditTrailData}>
             <DownloadIcon className="add-audit-icon" />
             Download Data
           </MNButton>

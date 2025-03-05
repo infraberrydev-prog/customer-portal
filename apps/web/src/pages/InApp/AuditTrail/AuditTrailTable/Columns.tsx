@@ -77,7 +77,7 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     enableSorting: true,
     cell: ({ row }: CustomRow<iAuditTrailViewTable>) => (
       <div>
-        <IonLabel>{row.original.ip}</IonLabel>
+        <IonLabel>{row.original.ip_address}</IonLabel>
       </div>
     ),
   },
@@ -87,7 +87,7 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     enableSorting: true,
     cell: ({ row }: CustomRow<iAuditTrailViewTable>) => (
       <div>
-        <IonLabel>{row.original.date}</IonLabel>
+        <IonLabel>{row.original.timestamp}</IonLabel>
       </div>
     ),
   },
@@ -130,11 +130,11 @@ export const AuditTrailMobileColumns: MobileCustomColumnDef<iAuditTrailViewTable
     {
       Header: () => <div>Ip Address</div>,
       key: "ip",
-      Cell: ({ row }) => <div>{row.ip}</div>,
+      Cell: ({ row }) => <div>{row.ip_address}</div>,
     },
     {
       Header: () => <div>Date and Time</div>,
       key: "date",
-      Cell: ({ row }) => <div>{row.date}</div>,
+      Cell: ({ row }) => <div>{row.timestamp}</div>,
     },
   ];
