@@ -46,8 +46,8 @@ export interface iMemberPersonalInfo {
   motherLastName: string | null;
 }
 export interface iMemberBiometricts {
-  faceUrl: null | string;
-  signatureUrl: null | string;
+  faceBiometricsUrl: null | string;
+  eSignatureUrl: null | string;
 }
 export interface iMemberEmployment {
   employeeId: string;
@@ -65,7 +65,7 @@ export interface iMemberAddresses {
 export interface iMemberEmergencyContact {
   name: string;
   address: string;
-  phone: string;
+  contactNumber: string;
 }
 
 export interface iMemberLinkedId {
@@ -190,7 +190,7 @@ export interface UpdateUserMediflex {
 }
 
 export interface KPPInformation {
-  philhealth_id: string;
+  philHealthId: string;
   membership_type: KppMemberType;
   registration_type: KppRegistrationType;
   previous_provider?: string;

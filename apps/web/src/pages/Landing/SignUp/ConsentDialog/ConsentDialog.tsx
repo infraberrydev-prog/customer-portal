@@ -47,7 +47,7 @@ const ConsentDialog = () => {
     try {
       const kppData = kppFormValues
         ? ({
-            philhealth_id: kppFormValues.philHealthId,
+            philHealthId: kppFormValues.philHealthId,
             membership_type: kppFormValues.memberType,
             registration_type: kppFormValues.registrationType,
             ...(kppFormValues.previousPackage && {

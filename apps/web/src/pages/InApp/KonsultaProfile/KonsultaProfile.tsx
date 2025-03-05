@@ -20,34 +20,36 @@ const KonsultaProfile = () => {
       // TODO: API integration - hardcoded to simulate member non member
       <MemberView />
     ) : (
-      <NonMemberView />
+      <>
+        <div className="gc-banner-cntr">
+          <KPPBanner />
+          <MNButton
+            fill="outline"
+            className="learn-konsulta-btn"
+            onClick={() => {
+              window.open(
+                "https://www.philhealth.gov.ph/konsulta/",
+                "_blank"
+              );
+            }}
+            children={
+              <>
+                Learn more about Konsulta &nbsp;
+                <IonIcon src={chevronForward} />
+              </>
+            }
+          />
+        </div>
+        <NonMemberView />
+      </>
     );
   }, [authUser]);
+  
 
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
         <div className={`konsulta-contents ${breakpoint}`}>
-          <div className="gc-banner-cntr">
-            <KPPBanner />
-            <MNButton
-              fill="outline"
-              className="learn-konsulta-btn"
-              onClick={() => {
-                window.open(
-                  "https://www.philhealth.gov.ph/konsulta/",
-                  "_blank"
-                );
-              }}
-              children={
-                <>
-                  Learn more about Konsulta &nbsp;
-                  <IonIcon src={chevronForward} />
-                </>
-              }
-            />
-          </div>
-
           {renderPageView}
         </div>
       </div>

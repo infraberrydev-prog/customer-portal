@@ -61,8 +61,24 @@ const Summary = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow); // this is for from member registration (need authenticated)
+/*
+  const [ authUser, userKppProfile, setUserKppProfile ] = useAuthStore(
+    (store) => 
+      [store.authUser,
+       store.userKppProfile,
+       store.setUserKppProfile
+      ], 
+    shallow); // this is for from member registration (need authenticated)
+  //const isKPPMember = authUser && userKppProfile;
+  */
+  const [ authUser, userKppProfile ] = useAuthStore(
+    (store) => 
+      [store.authUser,
+       store.userKppProfile,
+       store.setUserKppProfile
+      ], 
+    shallow); // this is for from member registration (need authenticated)
+  console.log("summary profile: ", userKppProfile);
 
   const { handleRefetchUserData } = useInitAuthUser();
 
@@ -103,6 +119,7 @@ const Summary = () => {
   const isFormValid = !!watchAgree;
 
   const onSubmit: SubmitHandler<iSummaryForm> = () => {
+
     showDialog({ dialogComponent: <ConsentDialog />, hideCloseBtn: true });
   };
 
@@ -198,6 +215,7 @@ const Summary = () => {
             <MNButton
               onClick={() => {
                 if (authUser) {
+                  {/*setUserKppProfile(kppFormValues);*/} {/* To fix: check API call*/}
                   handleRefetchUserData();
                 }
                 goTo(authUser ? ROUTES_URL.home.index : ROUTES_URL.logIn);

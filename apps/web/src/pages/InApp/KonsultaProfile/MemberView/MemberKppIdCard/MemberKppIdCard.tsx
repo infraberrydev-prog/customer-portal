@@ -2,7 +2,7 @@ import { IonChip, IonLabel } from "@ionic/react";
 import "./MemberKppIdCard.scss";
 import { MNButton } from "../../../../../components/MNButton/MNButton";
 import {
-  CareSpanLogo,
+  CareTechLogo,
   HeaderLogo,
   KppLogo,
   TaguigLogo,
@@ -25,12 +25,14 @@ const MemberKppIdCard = () => {
       ? `${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`
       : "-";
 
+  console.log("user kpp profile card: ", userKppProfile);
+
   return (
     <div className="kpp-member-id">
       <div className="id-card-logos">
         <KppLogo />
         <HeaderLogo className="id-mediflex-logo" />
-        <CareSpanLogo />
+        <CareTechLogo />
       </div>
 
       <div className="id-member-details">
@@ -38,7 +40,7 @@ const MemberKppIdCard = () => {
           <IonLabel className="id-name mn-ellipsis">{userName}</IonLabel>
           <div className="mn-flex gap-8 item-center">
             <IonLabel className="id-number">
-              {userKppProfile ? userKppProfile.philhealth_id : "N/A"}
+              {userKppProfile ? userKppProfile.philHealthId : "N/A"}
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {userKppProfile

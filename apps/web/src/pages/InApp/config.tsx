@@ -57,6 +57,7 @@ export const EMPLOYEE_NAV_ITEMS = [
     url: ROUTES_URL.konsultaProfile.index,
     text: "PhilHealth Konsulta",
     icon: <TablerStethoscope />,
+    hidden: false, // to change when API calls are completed
   },
   // {
   //   url: ROUTES_URL.healthCredits.index,

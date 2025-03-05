@@ -17,7 +17,7 @@ interface iMemberDependentProps {
 // static data for HR
 const konsulta = {
   beneficiary_id: 57,
-  philhealth_id: "09-191919191-9",
+  philHealthId: "09-191919191-9",
   membership_type: "MEMBER",
   registration_type: "NEW",
   member_previous_provider: "",

@@ -1,7 +1,7 @@
 import "./MemberView.scss";
 import { useBreakpoint } from "../../../../utils/global";
 import MemberDetails from "./MemberDetails/MemberDetails";
-import MemberContactInfo from "./MemberContactInfo/MemberContactInfo";
+//import MemberContactInfo from "./MemberContactInfo/MemberContactInfo";
 import DependentsTable from "./DependentsTable/DependentsTable";
 import EncountersTable from "./EncountersTable/EncountersTable";
 import { useAuthStore } from "stores/global/auth";
@@ -28,7 +28,6 @@ const MemberView = () => {
   return (
     <div className={`user-view ${breakpoint}`}>
       <MemberDetails />
-      <MemberContactInfo />
       {userKppProfile &&
         userKppProfile.membership_type !==
           KPP_MEMBER_TYPE_CONFIG.DEPENDENT.id && ( // todo: integrate correct RBAC here
