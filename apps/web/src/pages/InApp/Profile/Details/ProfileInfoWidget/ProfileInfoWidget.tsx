@@ -1,11 +1,12 @@
 import { IonImg } from "@ionic/react";
-import photoId from "assets/genericPNG/generic-photo-id.png";
 import { UserIcon } from "assets/index";
 import "./ProfileInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { useAuthStore } from "stores/global/auth";
 
 const ProfileInfoWidget = () => {
-  const accountStatus = "active"; // TODO: integration with API and Store
+  const { authUser } = useAuthStore();
+  const isStatusActive = authUser?.profile?.status === "A";
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
@@ -13,19 +14,21 @@ const ProfileInfoWidget = () => {
       <div className="mn-flex column gap-16">
         <div className="profile-headline">
           <div className="profile-photo-content">
-            {accountStatus ? (
-              <IonImg src={photoId} class="id-photo" />
+            {isStatusActive && authUser?.biometricts?.faceUrl ? (
+              <IonImg src={authUser?.biometricts?.faceUrl} class="id-photo" />
             ) : (
               <UserIcon />
             )}
 
             <div className="profile-id-content">
               <div className="id-name">
-                <span className="id-name-label">Juan S. Dela Cruz</span>
+                <span className="id-name-label">
+                  {authUser?.profile?.accountName}
+                </span>
               </div>
               <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
-                {accountStatus === "active" ? "0088-8812-7778-0098" : "-"}
+                {isStatusActive ? authUser?.profile?.mediflexId : "-"}
               </div>
             </div>
           </div>
@@ -34,46 +37,80 @@ const ProfileInfoWidget = () => {
         {/* Member Information Section */}
         <div className="profile-details-subtitle">Member Information</div>
         <div className="mn-flex wrap gap-8">
-          <MNKeyValuePair keyText="First Name" value="George" />
-          <MNKeyValuePair keyText="Middle Name" value="N/A" />
-          <MNKeyValuePair keyText="Last Name" value="Gatchalian" />
-          <MNKeyValuePair keyText="Extension / Suffix" value="N/A" />
+          <MNKeyValuePair
+            keyText="First Name"
+            value={authUser?.profile?.personal?.firstName || "N/A"}
+          />
+          <MNKeyValuePair
+            keyText="Middle Name"
+            value={authUser?.profile?.personal?.middleName || "N/A"}
+          />
+          <MNKeyValuePair
+            keyText="Last Name"
+            value={authUser?.profile?.personal?.lastName || "N/A"}
+          />
+          <MNKeyValuePair
+            keyText="Extension / Suffix"
+            value={authUser?.profile?.personal?.suffix || "N/A"}
+          />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Personal Email Address"
-            value="ggatchalian@fxmfg.com"
+            value={authUser?.profile?.personal?.email || "N/A"}
           />
           <MNKeyValuePair
             keyText="Personal Contact Number"
-            value="+639299940123"
+            value={authUser?.profile?.personal?.contactNumber || "N/A"}
           />
           <MNKeyValuePair keyText="Gender" value="Male" />
-          <MNKeyValuePair keyText="Date of Birth" value="16-JUN-1985" />
+          <MNKeyValuePair
+            keyText="Date of Birth"
+            value={authUser?.profile?.personal?.dateOfBirth || "N/A"}
+          />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
-            value="Cecilia Fernandez Santos"
+            value={
+              `${authUser?.profile?.personal?.motherFirstName || ""} ${
+                authUser?.profile?.personal?.motherMiddleName || ""
+              } ${authUser?.profile?.personal?.motherLastName || ""}`.trim() ||
+              "N/A"
+            }
           />
-          <MNKeyValuePair keyText="Civil Status" value="Single" />
-          <MNKeyValuePair keyText="Nationality" value="Filipino" />
+          <MNKeyValuePair
+            keyText="Civil Status"
+            value={
+              authUser?.profile?.personal?.civilStatus?.description || "N/A"
+            }
+          />
+          <MNKeyValuePair
+            keyText="Nationality"
+            value={authUser?.profile?.personal?.nationality || "N/A"}
+          />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
-            value="Philippines"
+            value={authUser?.profile?.personal?.placeOfBirth?.country || "N/A"}
           />
           <MNKeyValuePair
             keyText="Place of Birth - Province"
-            value="Metro Manila"
+            value={
+              authUser?.profile?.personal?.placeOfBirth?.province
+                ?.description || "N/A"
+            }
           />
           <MNKeyValuePair
             keyText="Place of Birth - Municipality / City"
-            value="Quezon City"
+            value={
+              authUser?.profile?.personal?.placeOfBirth?.cityMunicipality
+                ?.description || "N/A"
+            }
           />
         </div>
       </div>

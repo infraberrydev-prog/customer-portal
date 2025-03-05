@@ -22,6 +22,7 @@ export interface iMemberProfile {
   status: MemberStatusType;
   statusDescription: string;
   personal: iMemberPersonalInfo;
+  mediflexId: string;
 }
 
 export interface iMemberPersonalInfo {
@@ -43,6 +44,9 @@ export interface iMemberPersonalInfo {
     province: iViewLocation;
     cityMunicipality: iViewLocation;
   };
+  motherFirstName: string | null;
+  motherMiddleName: string | null;
+  motherLastName: string | null;
 }
 export interface iMemberBiometricts {
   faceUrl: null | string;
