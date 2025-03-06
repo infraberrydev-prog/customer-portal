@@ -24,7 +24,7 @@ const MemberDetails = () => {
                   className="kpp-member-details-redirect"
                   onClick={() => {
                     window.open(
-                      "https://memberinquiry.philhealth.gov.ph/member/",
+                      "https://www.philhealth.gov.ph/konsulta/",
                       "newTab"
                     );
                   }}
