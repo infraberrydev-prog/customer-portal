@@ -5,6 +5,7 @@ import { Navigate } from "react-router-dom";
 import LogIn from "../pages/Landing/LogIn/LogIn";
 import ForgotPassword from "pages/Landing/ForgotPassword/ForgotPassword";
 import ResetPassword from "pages/Landing/ResetPassword/ResetPassword";
+import LoginCredentials from "pages/Landing/LoginCredentials/LoginCredentials";
 import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
 
@@ -24,6 +25,10 @@ const PublicRoutes = () => {
         {
           element: <ResetPassword type="reset" />,
           path: ROUTES_URL.resetPassword,
+        },
+        {
+          element: <LoginCredentials />,
+          path: ROUTES_URL.loginCredentials,
         },
         {
           element: <ResetPassword type="setup" />,
