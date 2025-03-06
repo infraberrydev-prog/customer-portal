@@ -30,6 +30,11 @@
     }
   }
 
+  .download-report-link {
+    text-decoration: none;
+    text-align: left;
+  }
+
   &.mobile,
   &.tablet {
     padding: 0px 0px 24px;

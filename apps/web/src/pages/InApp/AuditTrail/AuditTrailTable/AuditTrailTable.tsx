@@ -6,12 +6,11 @@ import { useQuery } from "@tanstack/react-query";
 import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
 import { IonLabel, IonSearchbar } from "@ionic/react";
 
-import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
 import { getAuditTrailData, downloadAuditTrail } from "services/audit";
-import { AuditTrailMobileColumns, AuditTrailColumns } from "./Columns";
+import { AuditTrailColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useAuditTrailStore } from "./store";
@@ -65,7 +64,7 @@ const AuditTrailTable = () => {
     handlePrevPage,
   } = useMNPagination();
 
-  const { data: dummyData } = useQuery({
+  const { data: auditTrailData } = useQuery({
     queryKey: ["GET_AUDIT_TRAIL", page],
     queryFn: async () => {
       const fetchData = await getAuditTrailData({ params: filter });
@@ -82,7 +81,7 @@ const AuditTrailTable = () => {
 
   const downloadAuditTrailData = async () => {
     const resp = await downloadAuditTrail({ params: filter });
-    console.info(resp)
+    console.info(resp);
   };
 
   const filter = useMemo(() => {
@@ -91,16 +90,16 @@ const AuditTrailTable = () => {
     if (searchValue) {
       // temporary no data
       handleSetTableData([]);
-    } else if (dummyData) {
+    } else if (auditTrailData) {
       // set it into empty array to hide Encounters table for withou carespan
-      handleSetTableData(dummyData as []);
-      // handleSetTableData(dummyData?.audits as []);
+      handleSetTableData(auditTrailData as []);
+      // handleSetTableData(auditTrailData?.audits as []);
     }
 
     return {
       searchValue,
       pageNumber: page,
-      displayPerPage: 100,
+      displayPerPage: 10,
       sortBy: "name",
       orderBy: "asc",
       dateFrom: "2025-02-11",
@@ -111,21 +110,13 @@ const AuditTrailTable = () => {
   useEffect(() => {
     console.info("recall");
     // set it into empty array to hide Encounters table for withou carespan
-    if (dummyData) {
-      // handleSetTableData(dummyData as []);
-      handleSetTableData(dummyData as []);
+    if (auditTrailData) {
+      // handleSetTableData(auditTrailData as []);
+      handleSetTableData(auditTrailData as []);
     }
-  }, [dummyData]);
+  }, [auditTrailData]);
 
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
-
-  const RenderTableView = () => {
-    return breakpoint === "laptop" ? (
-      <MNDataTable columns={AuditTrailColumns} data={dataTable} />
-    ) : (
-      <MNMobileDataTable columns={AuditTrailMobileColumns} data={dataTable} />
-    );
-  };
+  console.log("dataTable, page --- ", dataTable, page, auditTrailData);
 
   const RenderNoDataView = () => {
     return searchValue ? (
@@ -190,7 +181,7 @@ const AuditTrailTable = () => {
       </div>
       {dataTable.length ? (
         <>
-          <RenderTableView />
+          <MNDataTable columns={AuditTrailColumns} data={auditTrailData ? auditTrailData : []} />
           <MNPagination
             totalRows={totalRows}
             currentPage={page ?? 1}

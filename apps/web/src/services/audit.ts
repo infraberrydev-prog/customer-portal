@@ -2,7 +2,6 @@ import axios from "axios";
 import {
   iAuditTrailDetailsTable,
   iAuditTrailViewTable,
-  ResponseAudits,
 } from "../types/AuditTrail/audit";
 import { doPost, getRequestHeaders } from "src/api/api";
 
@@ -22,21 +21,16 @@ export const getAuditTrailData = async ({ params }: iAuditTrailParam) => {
   const data = {
     ...params
   }
-  const url = `${USER_API_URL}/users/get-audit-logs`;
+  // const url = `${USER_API_URL}/users/get-audit-logs`;
+  const url = `${API_URL}/dummyAudits.json`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  const respData = response.data?.data as ResponseAudits[];
-  console.info(">>>", respData)
-  const audits = respData.map((data) => {
-    return {
-      ...data,
-      user: `<b>${data.name}</b><br>${data.email}`,
-      info: ""
-    };
-  }) as iAuditTrailViewTable[];
+  const respData = response.data?.data as iAuditTrailViewTable[];
+  console.info(">>> || ", respData)
 
-  return { audits, meta: response.data.meta };
+
+  return { audits: respData, meta: response.data.meta };
 };
 
 export const getAuditsDetailActions = async () => {

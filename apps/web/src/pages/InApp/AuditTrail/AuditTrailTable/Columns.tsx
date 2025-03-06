@@ -3,7 +3,6 @@ import {
   CustomColumnDef,
   CustomRow,
 } from "../../../../components/Table/MNDataTable/MNDataTable";
-import { MobileCustomColumnDef } from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { iAuditTrailViewTable } from "../../../../types/AuditTrail/audit";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
@@ -14,10 +13,13 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     header: "User",
     enableSorting: true,
     cell: ({ row }: CustomRow<iAuditTrailViewTable>) => (
-      <div
-        className="text-left"
-        dangerouslySetInnerHTML={{ __html: row.original.user }}
-      />
+      <div className="text-left">
+        <IonLabel>
+          <b>{row.original.name}</b>
+          <br />
+          {row.original.email}
+        </IonLabel>
+      </div>
     ),
   },
   {
@@ -48,27 +50,63 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     enableSorting: true,
     cell: ({ row }: CustomRow<iAuditTrailViewTable>) => {
       const { goTo } = useNavigateAnimation();
-      return (
-        <div>
-          <IonLabel
-            className={`${row.original.auditDetailsId && "mn-redirect-link"}`}
-            {...(row.original.auditDetailsId && {
-              onClick: () => {
-                if (row.original.auditDetailsId) {
-                  const detailsURL = ROUTES_URL.auditTrail.details.replace(
-                    ":id",
-                    row.original.auditDetailsId.toString()
-                  );
-                  console.log("DETAILS URL --- ", detailsURL);
-                  goTo(detailsURL);
-                }
-              },
-            })}
-          >
-            {row.original.info}
-          </IonLabel>
-        </div>
-      );
+      if (row.original.module === "Member Management") {
+        if (
+          row.original.action === "Add Members" ||
+          row.original.action === "Delete Members"
+        ) {
+          return (
+            <div className="text-left">
+              <a
+                href={row.original.download_link}
+                className="download-report-link"
+              >
+                Download Report
+              </a>
+            </div>
+          );
+        } else if (row.original.action === "Update Member") {
+          return (
+            <div className="text-left">
+              <IonLabel
+                className={`${
+                  row.original.auditDetailsId && "mn-redirect-link"
+                }`}
+                {...(row.original.auditDetailsId && {
+                  onClick: () => {
+                    if (row.original.auditDetailsId) {
+                      const detailsURL = ROUTES_URL.auditTrail.details.replace(
+                        ":id",
+                        row.original.auditDetailsId.toString()
+                      );
+                      console.log("DETAILS URL --- ", detailsURL);
+                      goTo(detailsURL);
+                    }
+                  },
+                })}
+              >
+                View Details
+              </IonLabel>
+            </div>
+          );
+        }
+      } else if (row.original.module === "Audit Trail") {
+        // Filtered Data or All Data
+        return <div className="text-left">Filtered Data</div>;
+      } else if (row.original.module === "User Session") {
+        return (
+          <div className="text-left">
+            <IonLabel>
+              <b>Email: </b> {row.original.email}
+            </IonLabel>
+            <br />
+            <IonLabel>
+              <b>Mobile: </b> {row.original.mobile}
+            </IonLabel>
+          </div>
+        );
+      }
+      
     },
   },
   {
@@ -92,49 +130,3 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     ),
   },
 ];
-
-export const AuditTrailMobileColumns: MobileCustomColumnDef<iAuditTrailViewTable>[] =
-  [
-    {
-      Header: () => <div>User</div>,
-      key: "user",
-      Cell: ({ row }) => (
-        <div
-          className="text-right"
-          dangerouslySetInnerHTML={{ __html: row.user }}
-        ></div>
-      ),
-    },
-    {
-      Header: () => <div>Module</div>,
-      key: "module",
-      Cell: ({ row }) => {
-        return (
-          <div>
-            <IonLabel>{row.module || "N/A"}</IonLabel>
-          </div>
-        );
-      },
-    },
-    {
-      Header: () => <div>Action</div>,
-      key: "action",
-      Cell: ({ row }) => {
-        return (
-          <div>
-            <IonLabel>{row.action || "N/A"}</IonLabel>
-          </div>
-        );
-      },
-    },
-    {
-      Header: () => <div>Ip Address</div>,
-      key: "ip",
-      Cell: ({ row }) => <div>{row.ip_address}</div>,
-    },
-    {
-      Header: () => <div>Date and Time</div>,
-      key: "date",
-      Cell: ({ row }) => <div>{row.timestamp}</div>,
-    },
-  ];
