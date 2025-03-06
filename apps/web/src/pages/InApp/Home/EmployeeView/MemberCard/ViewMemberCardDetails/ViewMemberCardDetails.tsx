@@ -1,11 +1,12 @@
 import { useState } from "react";
+import QRCode from "react-qr-code";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import { eyeOffOutline, eyeOutline } from "ionicons/icons";
 import "./ViewMemberCardDetails.scss";
 import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
 import photoId from "assets/genericPNG/generic-photo-id.png";
 import { MNButton } from "components/MNButton/MNButton";
-import { MediflexSmallLogo } from "assets/index";
+import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
 import { useBreakpoint } from "utils/global";
@@ -38,24 +39,42 @@ const ViewMemberCardDetails = () => {
           <div className="vmc-details-header">
             <IonImg className="vmc-img-company" src={fxLogo} />
             {showFrontView && (
-              <>
+              <div className="vmc-card-info-content">
                 <div className="photo-cntr">
                   <IonImg className="vmc-img-photo" src={photoId} />
+                  <MediflexWatermark className="vmc-watermark" />
                 </div>
-                <IonLabel className="vmc-member-name">
-                  Juan S. Dela Cruz
-                </IonLabel>
-                <IonLabel className="vmc-member-id">
-                  <span>{isVisible ? cardNumber : maskNumber(cardNumber)}</span>
+                <div className="vmc-card-info">
+                  <div className="vmc-qr-card">
+                    <QRCode
+                      value={"https://memberinquiry.philhealth.gov.ph/member/"}
+                      className="summary-qr-code"
+                      size={90}
+                      style={{ height: "auto", maxWidth: "100%" }}
+                      viewBox={`0 0 90 90`}
+                    />
+                  </div>
+                  <div className="vmc-personal-card-info">
+                    <IonLabel className="vmc-member-name">
+                      Juan S. Dela Cruz
+                    </IonLabel>
+                    <IonLabel className="vmc-member-id">
+                      <span>
+                        {isVisible ? cardNumber : maskNumber(cardNumber)}
+                      </span>
 
-                  <IonIcon
-                    className="vmc-member-eye-icon"
-                    onClick={toggleVisibility}
-                    icon={isVisible ? eyeOutline : eyeOffOutline}
-                  />
-                </IonLabel>
-                <IonLabel className="vmc-member-id-label">Mediflex ID</IonLabel>
-              </>
+                      <IonIcon
+                        className="vmc-member-eye-icon"
+                        onClick={toggleVisibility}
+                        icon={isVisible ? eyeOutline : eyeOffOutline}
+                      />
+                    </IonLabel>
+                    <IonLabel className="vmc-member-id-label">
+                      Mediflex ID
+                    </IonLabel>
+                  </div>
+                </div>
+              </div>
             )}
           </div>
 
