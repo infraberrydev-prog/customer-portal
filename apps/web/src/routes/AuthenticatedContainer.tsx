@@ -73,7 +73,12 @@ const AuthenticatedContainer = () => {
     }
   }, [location, pageView, sideMenuItems]);
 
-  if (location.pathname === ROUTES_URL.member.index) {
+  if (
+    location.pathname === ROUTES_URL.member.index ||
+    location.pathname ===
+      (ROUTES_URL.member.certificate.includes(":id") &&
+        ROUTES_URL.member.certificate.replace(":id", id ? id.toString() : ""))
+  ) {
     return (
       <Landing>
         <Outlet />
