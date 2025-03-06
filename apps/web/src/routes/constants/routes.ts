@@ -70,6 +70,7 @@ const ROUTES_URL = {
   logIn: "/login",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password/:token",
+  loginCredentials: "/login-credentials",
   setPassword: "/set-password/:token",
   logInOtp: "/login/otp",
   notFound: "/404",
