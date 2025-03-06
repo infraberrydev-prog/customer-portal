@@ -12,7 +12,7 @@ export interface iMemberDetails {
   employment: iMemberEmployment;
   addresses: iMemberAddresses;
   emergencyContact: iMemberEmergencyContact;
-  linkedIds: iMemberLinkedIs[];
+  linkedIds: iMemberLinkedId[];
 }
 
 export interface iMemberProfile {
@@ -70,7 +70,17 @@ export interface iMemberEmergencyContact {
   address: string;
   phone: string;
 }
-export interface iMemberLinkedIs {}
+
+export interface iMemberLinkedId {
+  type: string;
+  description: string;
+  idNo: string;
+  frontIdUrl: string | null;
+  backIdUrl: string | null;
+  dateVerified: string | null;
+  dateCreated: string;
+  isVerified: boolean;
+}
 
 export interface iAddress {
   streetAddress: string;
