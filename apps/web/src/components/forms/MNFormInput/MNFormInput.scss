@@ -17,6 +17,33 @@
     color: var(--ion-color-success);
   }
 }
+.mn-label-check-cntr {
+  position: relative;
+}
+
+.mn-no-input-chck {
+  position: absolute;
+  top: 4px;
+  right: 0px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  .mn-no-checkbox {
+    &::part(container) {
+      height: 12px;
+      width: 12px;
+      --border-color: var(--ion-color-dark);
+      --border-width: 1px;
+      --background-checked: var(--ion-color-dark);
+      --border-color-checked: var(--ion-color-primary);
+      --checkbox-background-checked: #e6effa;
+      --checkmark-color: var(--ion-color-primary);
+    }
+  }
+  .mn-no-check-label {
+    font-size: 10px;
+  }
+}
 .mn-input-label {
   margin-bottom: 8px;
   font-weight: 400;

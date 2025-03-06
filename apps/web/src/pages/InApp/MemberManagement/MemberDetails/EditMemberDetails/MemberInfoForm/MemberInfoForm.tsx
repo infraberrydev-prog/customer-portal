@@ -109,6 +109,8 @@ const MemberInfoForm = () => {
     type: "text",
     showOptionalMarker: true,
     placeholder: "Enter Middle Name",
+    noInputChck: true,
+    noInputChckDescription: "No middle name",
   };
 
   const lastNameField: MNFormInputProps = {
