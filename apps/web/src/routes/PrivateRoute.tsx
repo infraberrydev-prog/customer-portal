@@ -220,7 +220,7 @@ const PrivateRoutes = () => {
     {
       element: <MemberKppSignUp />,
       path: ROUTES_URL.member.index,
-    },
+    }
   ];
 };
 export default PrivateRoutes;

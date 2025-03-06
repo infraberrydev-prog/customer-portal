@@ -7,6 +7,7 @@ import ForgotPassword from "pages/Landing/ForgotPassword/ForgotPassword";
 import ResetPassword from "pages/Landing/ResetPassword/ResetPassword";
 import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
+import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
 
 const PublicRoutes = () => {
   return [
@@ -28,6 +29,10 @@ const PublicRoutes = () => {
         {
           element: <ResetPassword type="setup" />,
           path: ROUTES_URL.setPassword,
+        },
+        {
+          element: <MemberCertificate />,
+          path: ROUTES_URL.member.certificate,
         },
       ],
     },
