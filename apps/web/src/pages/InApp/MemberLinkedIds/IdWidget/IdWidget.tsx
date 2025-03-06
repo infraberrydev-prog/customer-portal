@@ -9,6 +9,8 @@ import { MNButton } from "components/MNButton/MNButton";
 import { addOutline } from "ionicons/icons";
 import ShareInfoConsentDialog from "pages/InApp/MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 interface IdWidgetProps {
   title?: string;
@@ -23,6 +25,32 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
+  const { goTo } = useNavigateAnimation();
+
+  const handleClickAddID = () => {
+    if (!memberLinkedIds) {
+      showDialog({
+        dialogComponent: (
+          <ShareInfoConsentDialog
+            onClickAgreeRoute={() => {
+              idWidgetType === "verified"
+                ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
+                : idWidgetType === "other"
+                ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
+                : goTo(ROUTES_URL.memberLinkedIds.index);
+            }}
+          />
+        ),
+        hideCloseBtn: true,
+      });
+    } else {
+      idWidgetType === "verified"
+        ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
+        : idWidgetType === "other"
+        ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
+        : goTo(ROUTES_URL.memberLinkedIds.index);
+    }
+  };
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
@@ -40,13 +68,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               className="add-ids-btn"
               fill="outline"
               color="primary"
-              onClick={() => {
-                showDialog({
-                  dialogComponent: <ShareInfoConsentDialog />,
-                  hideCloseBtn: true,
-                });
-                // TODO: Add link to verify/link an ID
-              }}
+              onClick={handleClickAddID}
               children={
                 <>
                   <IonIcon src={addOutline} />
@@ -128,13 +150,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               className="no-ids-btn"
               fill="outline"
               color="primary"
-              onClick={() => {
-                showDialog({
-                  dialogComponent: <ShareInfoConsentDialog />,
-                  hideCloseBtn: true,
-                });
-                // TODO: Add link to verify/link an ID
-              }}
+              onClick={handleClickAddID}
               children={
                 <>
                   <IonIcon src={addOutline} />

@@ -21,6 +21,8 @@ import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementF
 import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
 import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDetails";
 import MemberLinkedIds from "pages/InApp/MemberLinkedIds/MemberLinkedIds";
+import MemberLinkAnId from "pages/InApp/MemberLinkedIds/MemberLinkAnId/MemberLinkAnId";
+import MemberVerifyAnId from "pages/InApp/MemberLinkedIds/MemberVerifyAnId/MemberVerifyAnId";
 
 const PrivateRoutes = () => {
   return [
@@ -156,6 +158,24 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.memberLinkedIds.index,
               element: <MemberLinkedIds />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.memberLinkedIds.linkAnId,
+              element: <MemberLinkAnId />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.memberLinkedIds.verifyAnId,
+              element: <MemberVerifyAnId />,
             },
           ],
         },

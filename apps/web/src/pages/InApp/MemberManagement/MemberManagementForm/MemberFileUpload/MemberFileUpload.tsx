@@ -14,7 +14,6 @@ import FileRemovalConfirmation from "../FileRemovalConfirmation/FileRemovalConfi
 import { useMNDialogStore } from "components/MNDialog/store";
 
 import { useMemberManagementStore } from "../../store";
-import { UPLOAD_RESULT } from "../MemberManagementForm";
 
 const MemberFileUpload: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -22,7 +21,7 @@ const MemberFileUpload: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [hasSelected, setHasSelected] = useState<File | null>(null);
   const [hasExceededSize, setHasExceededSize] = useState(false);
-  const [progressValue, setProgressValue] = useState<number>(0);
+  // const [progressValue, setProgressValue] = useState<number>(0);
   const { showDialog, hideDialog } = useMNDialogStore();
   const {
     onFileSelected,
@@ -34,6 +33,8 @@ const MemberFileUpload: React.FC = () => {
     uploadCompleted,
     setUploadingOnprogress,
     resetUploadStore,
+    memberResult,
+    progressValue,
   } = useMemberManagementStore();
 
   // Handle drag events to update styling
@@ -135,25 +136,17 @@ const MemberFileUpload: React.FC = () => {
 
   // progress bar
   useEffect(() => {
-    if (isSubmitted) {
-      const interval = setTimeout(() => {
-        setProgressValue((prevProgress) => prevProgress + 0.01);
-      }, 50);
-
-      if (progressValue >= 1) {
-        clearInterval(interval);
-        setIsSubmitted(false);
-        setUploadCompleted(true);
-        setUploadingOnprogress(false);
-      }
-      return () => clearInterval(interval);
+    if (isSubmitted && progressValue >= 1) {
+      setIsSubmitted(false);
+      setUploadCompleted(true);
+      setUploadingOnprogress(false);
     }
   }, [isSubmitted, progressValue]);
 
   const FileUploadStatus = () => {
     if (uploadingOnprogress) {
       return <span className="file-status">Uploading..</span>;
-    } else if (uploadCompleted && UPLOAD_RESULT.errors) {
+    } else if (uploadCompleted && memberResult?.invalidRecords) {
       return (
         <span className="file-status-error">
           <SuccessOutlinedGray />
@@ -261,24 +254,25 @@ const MemberFileUpload: React.FC = () => {
               <div className="upload-result-row">
                 <div className="upload-result-cols">
                   <div className="result-count-value has-valid-value">
-                    {UPLOAD_RESULT.success} / {UPLOAD_RESULT.total}
+                    {memberResult?.validRecords} / {memberResult?.totalRecords}
                   </div>
                   <div className="result-valid-desc">Valid Rows</div>
                 </div>
                 <div className="upload-result-cols">
                   <div
                     className={`result-count-value ${
-                      UPLOAD_RESULT.errors ? "has-invalid-value" : ""
+                      memberResult?.invalidRecords ? "has-invalid-value" : ""
                     }`}
                   >
-                    {UPLOAD_RESULT.errors} / {UPLOAD_RESULT.total}
+                    {memberResult?.invalidRecords} /{" "}
+                    {memberResult?.totalRecords}
                   </div>
                   <div className="result-valid-desc">Invalid Rows</div>
                 </div>
               </div>
 
               <div className="result-message">
-                {UPLOAD_RESULT.errors ? (
+                {memberResult?.invalidRecords ? (
                   <>
                     <div className="msg-note">Note:</div>
                     <div>
