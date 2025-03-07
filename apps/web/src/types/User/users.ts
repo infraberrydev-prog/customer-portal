@@ -3,7 +3,7 @@ import {
   GenderType,
   MemberStatusType,
 } from "../Global/constants";
-import { iViewLocation } from "./location";
+import { iGenericLookUpObj } from "../Global/global";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
@@ -23,14 +23,11 @@ export interface iMemberProfile {
   statusDescription: string;
   personal: iMemberPersonalInfo;
   mediflexId: string;
-  nationality: {
-    code: string;
-    description: string;
-  };
+  nationality: iGenericLookUpObj;
   placeOfBirth: {
-    country: iViewLocation;
-    province: iViewLocation;
-    cityMunicipality: iViewLocation;
+    country: string;
+    province: iGenericLookUpObj;
+    cityMunicipality: iGenericLookUpObj;
   };
 }
 
@@ -41,15 +38,9 @@ export interface iMemberPersonalInfo {
   suffix?: string;
   email: null | string;
   contactNumber: null | string;
-  gender: {
-    code: GenderType;
-    description: string;
-  };
+  gender: iGenericLookUpObj<GenderType>;
   dateOfBirth: string;
-  civilStatus: {
-    code: CivilStatusType;
-    description: string;
-  };
+  civilStatus: iGenericLookUpObj<CivilStatusType>;
   motherFirstName: string | null;
   motherMiddleName: string | null;
   motherLastName: string | null;
@@ -90,9 +81,9 @@ export interface iMemberLinkedId {
 
 export interface iAddress {
   streetAddress: string;
-  province: iViewLocation;
-  cityMunicipality: iViewLocation;
-  barangay: iViewLocation;
+  province: iGenericLookUpObj;
+  cityMunicipality: iGenericLookUpObj;
+  barangay: iGenericLookUpObj;
   zipCode: string;
 }
 

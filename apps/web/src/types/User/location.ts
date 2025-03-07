@@ -41,8 +41,3 @@ export interface iResponseCityMunicipals {
   data: CityMunicipal[];
   meta: ResponseMetaData;
 }
-
-export interface iViewLocation {
-  code: string;
-  description: string;
-}
