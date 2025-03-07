@@ -11,6 +11,8 @@ export type GenderType = "M" | "F" | "O";
 
 export type CivilStatusType = "S" | "M" | "W" | "A" | "D";
 
+export type NationalityType = "F" | "N";
+
 export type MemberStatusType = "VP" | "E" | "A" | "D";
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";
@@ -276,6 +278,24 @@ export const CIVIL_STATUS_CONFIG: Record<
     id: "D",
     name: "Divorced",
   },
+};
+
+// nationality  Config
+export const NATIONALITY_CONFIG: Record<
+  NationalityType,
+  {
+    id: NationalityType;
+    name: string;
+  }
+> = {
+  F: {
+    id: "F",
+    name: "Filipino",
+  },
+  N: {
+    id: "N",
+    name: "Non Filipino",
+  }
 };
 
 // iStaticOptions Interface
