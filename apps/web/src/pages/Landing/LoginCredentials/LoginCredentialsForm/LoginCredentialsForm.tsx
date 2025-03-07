@@ -16,12 +16,13 @@ import { useBreakpoint } from "utils/global";
 import { GENDER_CONFIG } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import {
+  DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_PATTERN,
   getMaxLengthValidationMsg,
   getMinLengthValidationMsg,
   SUFFIX_EXTN_PATTERN,
-} from "../../../../utils/lib/validations";
+} from "utils/lib/validations";
 
 export interface iLogInCredentialsForm {
   firstName: string;
@@ -108,6 +109,7 @@ const LoginCredentialsForm = () => {
     type: "text",
     placeholder: "Enter Middle Name",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     noInputChck: true,
     noInputChckDescription: "No middle name",
     rules: {
