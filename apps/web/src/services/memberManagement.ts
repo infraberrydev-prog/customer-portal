@@ -1,6 +1,6 @@
 // import { iResponseProvinces } from "../types/User/location";
 import { doPost, getRequestHeaders } from "../api/api";
-import { iMemberBatchUploadProps, iMemberResultBatchUploadProps } from "types/User/memberManagement";
+import { iMemberBatchUploadProps, iMemberResultBatchUploadProps, iMemberQRDetailsProps } from "types/User/memberManagement";
 
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -41,5 +41,21 @@ export const memberBatchUploadResult = async ({
   const response = await doPost({ url, headers, data });
 
   return response.data as iMemberResultBatchUploadProps;
+};
+
+export const getMemberQRDetails = async ({
+  memberId
+}: {
+  memberId: string;
+}) => {
+  const data = {
+    memberId
+  };
+
+  const url = `${USER_API_URL}/users/get-qr-details`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as iMemberQRDetailsProps;
 };
 

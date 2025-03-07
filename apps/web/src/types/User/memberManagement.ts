@@ -17,10 +17,26 @@ interface iDataResponse {
   statusCode?: number;
 }
 
+interface iMemberQRDetails {
+  memberId: string,
+  name: string,
+  gender: string,
+  dateOfBirth: string,
+  updatedEmailAddress: boolean,
+  updatedMobileNumber: boolean,
+  hasFaceBio: boolean,
+  hasEsignature: boolean
+}
+
 export interface iMemberBatchUploadProps extends iDataResponse {
   data: iMemberBatchUpload
 }
 
 export interface iMemberResultBatchUploadProps extends iDataResponse {
   metadata: iMemberResultBatchUpload
+}
+
+export interface iMemberQRDetailsProps {
+  status: iDataResponse,
+  data: iMemberQRDetails
 }

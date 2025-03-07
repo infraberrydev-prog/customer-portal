@@ -7,11 +7,13 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
 import ROUTES_URL from "routes/constants/routes";
+import { useAuthStore } from "stores/global/auth";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const MemberCard = () => {
   const { showDialog } = useMNDialogStore();
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   return (
     <div
@@ -30,10 +32,9 @@ const MemberCard = () => {
       <div className="qr-container">
         <div className="mdeflex-img-qr">
           <QRCode
-            value={`${APP_URL}${ROUTES_URL.member.certificate.replace(
-              /^\//,
-              ""
-            )}`}
+            value={`${APP_URL}${ROUTES_URL.member.certificate
+              .replace(/^\//, "")
+              .replace(":id", authUser?.profile?.id || "")}`}
             size={50}
             style={{ height: "auto", maxWidth: "100%" }}
             viewBox={`0 0 50 50`}

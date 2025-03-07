@@ -12,10 +12,12 @@ import CardBackView from "./CardBackView/CardBackView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
+import { useAuthStore } from "stores/global/auth";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const ViewMemberCardDetails = () => {
+  const { authUser } = useAuthStore();
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
   const cardNumber = "1234 5678 9012 0098";
@@ -50,7 +52,9 @@ const ViewMemberCardDetails = () => {
                 <div className="vmc-card-info">
                   <div className="vmc-qr-card">
                     <QRCode
-                      value={`${APP_URL}${ROUTES_URL.member.certificate.replace(/^\//, '')}`}
+                      value={`${APP_URL}${ROUTES_URL.member.certificate
+                        .replace(/^\//, "")
+                        .replace(":id", authUser?.profile?.id || "")}`}
                       className="summary-qr-code"
                       size={90}
                       style={{ height: "auto", maxWidth: "100%" }}
