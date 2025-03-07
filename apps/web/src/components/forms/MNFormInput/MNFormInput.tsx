@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import isEmpty from "lodash/isEmpty";
 import {
   IonButton,
@@ -28,6 +28,8 @@ type OverriddentIonInputProps = Omit<
   React.ComponentProps<typeof IonInput>,
   "className" | "onIonChange" | "value"
 >;
+
+export const DEFAULT_NO_VALUE = "N/A";
 
 // see https://ionicframework.com/docs/api/input for the IonInput props
 export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
@@ -87,6 +89,8 @@ export const MNFormInput = (props: MNFormInputProps) => {
     control,
     formState: { errors },
     setError,
+    clearErrors,
+    setValue,
   } = useFormContext();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -111,6 +115,15 @@ export const MNFormInput = (props: MNFormInputProps) => {
       event.preventDefault();
     }
   };
+
+  useEffect(() => {
+    if (noInputValue && noInputChck) {
+      clearErrors(name);
+      setValue(name, DEFAULT_NO_VALUE);
+    } else if (!noInputValue && noInputChck) {
+      setValue(name, "");
+    }
+  }, [noInputValue, noInputChck]);
 
   return (
     <Controller
@@ -232,7 +245,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
           </div>
         );
       }}
-      rules={rules}
+      {...(!noInputValue && { rules })}
     />
   );
 };

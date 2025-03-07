@@ -23,6 +23,7 @@ import {
   DEFAULT_DATE_FORMAT,
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
 } from "utils/lib/validations";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
@@ -111,6 +112,11 @@ const MemberInfoForm = () => {
     placeholder: "Enter Middle Name",
     noInputChck: true,
     noInputChckDescription: "No middle name",
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("middle name"),
+    },
   };
 
   const lastNameField: MNFormInputProps = {

@@ -1,13 +1,13 @@
-import "./LoginCredentials.scss"
+import "./LoginCredentials.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import { useBreakpoint } from "utils/global";
 import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import { SiteLogo } from "assets/index";
-//import ForgotPasswordForm from "../ForgotPassword/ForgotPasswordForm/ForgotPasswordForm";
 
 const LoginCredentials = () => {
   const breakpoint = useBreakpoint();
 
+  // TODO: refactor this - use swiper, follow the login of Login, if submit should slide to OTP screen
   return (
     <MNPageNavAnimation>
       <div className={`login-credentials-page-content ${breakpoint}`}>
