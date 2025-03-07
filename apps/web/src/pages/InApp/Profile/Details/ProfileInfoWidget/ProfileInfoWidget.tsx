@@ -72,7 +72,10 @@ const ProfileInfoWidget = () => {
             keyText="Personal Contact Number"
             value={authUser?.profile?.personal?.contactNumber || "N/A"}
           />
-          <MNKeyValuePair keyText="Gender" value="Male" />
+          <MNKeyValuePair
+            keyText="Gender"
+            value={authUser?.profile?.personal?.gender?.description || "N/A"}
+          />
           <MNKeyValuePair
             keyText="Date of Birth"
             value={authUser?.profile?.personal?.dateOfBirth || "N/A"}

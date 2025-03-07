@@ -41,7 +41,10 @@ export interface iMemberPersonalInfo {
   suffix?: string;
   email: null | string;
   contactNumber: null | string;
-  gender: GenderType;
+  gender: {
+    code: GenderType;
+    description: string;
+  };
   dateOfBirth: string;
   civilStatus: {
     code: CivilStatusType;
