@@ -6,13 +6,13 @@ import {
 import { iViewLocation } from "./location";
 
 export interface iMemberDetails {
-  profile: iMemberProfile;
+  address: iMemberAddresses;
   biometricts: iMemberBiometricts;
-  roles: UserRole[];
-  employment: iMemberEmployment;
-  addresses: iMemberAddresses;
   emergencyContact: iMemberEmergencyContact;
-  linkedIds: iMemberLinkedIs[];
+  employmentInformation: iMemberEmployment;
+  linkedIds: iMemberLinkedId[];
+  profile: iMemberProfile;
+  roles: UserRole[];
 }
 
 export interface iMemberProfile {
@@ -22,6 +22,16 @@ export interface iMemberProfile {
   status: MemberStatusType;
   statusDescription: string;
   personal: iMemberPersonalInfo;
+  mediflexId: string;
+  nationality: {
+    code: string;
+    description: string;
+  };
+  placeOfBirth: {
+    country: string;
+    province: iViewLocation;
+    cityMunicipality: iViewLocation;
+  };
 }
 
 export interface iMemberPersonalInfo {
@@ -31,18 +41,18 @@ export interface iMemberPersonalInfo {
   suffix?: string;
   email: null | string;
   contactNumber: null | string;
-  gender: GenderType;
+  gender: {
+    code: GenderType;
+    description: string;
+  };
   dateOfBirth: string;
   civilStatus: {
     code: CivilStatusType;
     description: string;
   };
-  nationality: string;
-  placeOfBirth: {
-    country: string;
-    province: iViewLocation;
-    cityMunicipality: iViewLocation;
-  };
+  motherFirstName: string | null;
+  motherMiddleName: string | null;
+  motherLastName: string | null;
 }
 export interface iMemberBiometricts {
   faceUrl: null | string;
@@ -52,21 +62,31 @@ export interface iMemberEmployment {
   employeeId: string;
   position: string;
   dateHired: string;
-  workEmail: string;
-  workMobile: string;
-  tin: string;
+  workEmailAddress: string;
+  workMobileNumber: string;
+  tinNumber: string;
   grossMonthlySalary: string;
 }
 export interface iMemberAddresses {
-  current: iAddress;
-  permanent: iAddress;
+  currentAddress: iAddress;
+  permanentAddress: iAddress;
 }
 export interface iMemberEmergencyContact {
   name: string;
   address: string;
   phone: string;
 }
-export interface iMemberLinkedIs {}
+
+export interface iMemberLinkedId {
+  type: string;
+  description: string;
+  idNo: string;
+  frontIdUrl: string | null;
+  backIdUrl: string | null;
+  dateVerified: string | null;
+  dateCreated: string;
+  isVerified: boolean;
+}
 
 export interface iAddress {
   streetAddress: string;
