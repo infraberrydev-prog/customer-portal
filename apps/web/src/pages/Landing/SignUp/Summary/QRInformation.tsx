@@ -55,7 +55,7 @@ const QRInformation = () => {
                 className="col1"
                 value={
                   authUser && authUser.profile.personal
-                    ? GENDER_MAP[authUser.profile.personal.gender ?? ""]
+                    ? GENDER_MAP[authUser.profile.personal.gender.code ?? ""]
                     : GENDER_MAP[
                         signUpFormValues &&
                         signUpFormValues.gender &&

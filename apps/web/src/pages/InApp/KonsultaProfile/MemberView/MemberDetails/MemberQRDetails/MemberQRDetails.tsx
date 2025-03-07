@@ -77,7 +77,7 @@ const MemberQRDetails = () => {
             keyText="Gender"
             value={
               (authUser
-                ? GENDER_MAP[authUser?.profile.personal.gender]
+                ? GENDER_MAP[authUser?.profile.personal?.gender?.code]
                 : "") as string
             }
           />
