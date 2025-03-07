@@ -41,6 +41,7 @@ import { validateUserEmailExists } from "services/auth";
 import { useFormContext } from "react-hook-form";
 import {
   getCityMunicipals,
+  getCountries,
   getProvinces,
 } from "../../../../../../services/location";
 
@@ -50,8 +51,9 @@ export interface iMemberInfoForm {
   middleName?: string;
   extensionName?: string;
   gender: iSelectOptions | string;
-  placeOfBirthMunicipality: iSelectOptions | string;
+  placeOfBirthCountry: iSearchSelectOptions | string;
   placeOfBirthProvince: iSearchSelectOptions | string;
+  placeOfBirthMunicipality: iSelectOptions | string;
   personalEmailAddress: string;
   personalMobileNumber: string;
   dateOfBirth: string;
@@ -60,8 +62,17 @@ export interface iMemberInfoForm {
 const MemberInfoForm = () => {
   const { memberDetails } = useMemberManagementStore();
   const { watch, resetField } = useFormContext<iMemberInfoForm>();
-
+  const watchCountryField = watch("placeOfBirthCountry");
   const watchProvinceField = watch("placeOfBirthProvince");
+
+  const { data: respCountries } = useQuery({
+    queryKey: ["GET_COUNTRIES"],
+    queryFn: async () => {
+      const resp = await getCountries({});
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+  });
 
   const { data: respProvinces } = useQuery({
     queryKey: ["GET_CURRENT_ALL_PROVINCES"],
@@ -281,6 +292,45 @@ const MemberInfoForm = () => {
     },
   };
 
+  const placeOfBirthCountryField: MNFormSearchAutoCompleteProps =
+    useMemo(() => {
+      return {
+        label: "Place of Birth - Country",
+        name: "placeOfBirthCountry",
+        placeholder: "Country",
+        showRequiredMarker: true,
+        hideArrows: true,
+        rules: {
+          required: "This field is required.",
+        },
+        selectOptions: (respCountries?.data || []).map((value) => {
+          return {
+            value: value.code,
+            key: value.code,
+            label: value.name,
+          };
+        }),
+        onSearch: async (query: string) => {
+          return new Promise((resolve) =>
+            setTimeout(() => {
+              const results = (respCountries?.data || [])
+                .map((value) => {
+                  return {
+                    value: value.code,
+                    key: value.code,
+                    label: value.name,
+                  };
+                })
+                .filter((item) =>
+                  item.label.toLowerCase().includes(query.toLowerCase())
+                );
+              resolve(results);
+            }, 500)
+          );
+        },
+      };
+    }, [respCountries]);
+
   const placeOfBirthProvinceField: MNFormSearchAutoCompleteProps =
     useMemo(() => {
       return {
@@ -292,6 +342,7 @@ const MemberInfoForm = () => {
         rules: {
           required: "This field is required.",
         },
+        disabled: isEmpty(watchCountryField),
         selectOptions: (respProvinces?.data || []).map((value) => {
           return {
             value: value.code,
@@ -318,11 +369,15 @@ const MemberInfoForm = () => {
           );
         },
       };
-    }, [respProvinces]);
+    }, [respProvinces, watchCountryField]);
 
   useEffect(() => {
     resetField("placeOfBirthMunicipality");
   }, [respCityMunicipal]);
+
+  useEffect(() => {
+    resetField("placeOfBirthProvince");
+  }, [watchCountryField]);
 
   const placeOfBirthMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -465,6 +520,11 @@ const MemberInfoForm = () => {
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
           <div className="mn-flex">
+            <MNFormSearchAutoComplete {...placeOfBirthCountryField} />
+          </div>
+        </div>
+        <div className="mm-view-details-content cols-4">
+          <div className="mn-flex">
             <MNFormSearchAutoComplete {...placeOfBirthProvinceField} />
           </div>
         </div>
@@ -473,7 +533,6 @@ const MemberInfoForm = () => {
             <MNFormSelectInput {...placeOfBirthMunicipalityField} />
           </div>
         </div>
-        <div className="mm-view-details-content cols-4" />
         <div className="mm-view-details-content cols-4" />
       </div>
     </div>
