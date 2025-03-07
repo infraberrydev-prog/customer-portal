@@ -23,7 +23,6 @@ import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDeta
 import MemberLinkedIds from "pages/InApp/MemberLinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/MemberLinkedIds/MemberLinkAnId/MemberLinkAnId";
 import MemberVerifyAnId from "pages/InApp/MemberLinkedIds/MemberVerifyAnId/MemberVerifyAnId";
-import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
 
 const PrivateRoutes = () => {
   return [
@@ -204,15 +203,6 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.member.index,
               element: <MemberKppSignUp />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.member.certificate,
-              element: <MemberCertificate />,
             },
           ],
         },
