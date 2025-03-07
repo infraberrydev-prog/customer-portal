@@ -1,11 +1,14 @@
 import { IonLabel, IonImg } from "@ionic/react";
+import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
-import QRCode from "assets/genericPNG/MediflexQR.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
+import ROUTES_URL from "routes/constants/routes";
+
+const APP_URL = import.meta.env.VITE_APP_URL;
 
 const MemberCard = () => {
   const { showDialog } = useMNDialogStore();
@@ -25,7 +28,17 @@ const MemberCard = () => {
       <IonLabel className="member-name">Juan S. Dela Cruz</IonLabel>
       <IonLabel className="member-id">**** **** **** 0098</IonLabel>
       <div className="qr-container">
-        <IonImg className="mdeflex-img-qr" src={QRCode} />
+        <div className="mdeflex-img-qr">
+          <QRCode
+            value={`${APP_URL}${ROUTES_URL.member.certificate.replace(
+              /^\//,
+              ""
+            )}`}
+            size={50}
+            style={{ height: "auto", maxWidth: "100%" }}
+            viewBox={`0 0 50 50`}
+          />
+        </div>
       </div>
     </div>
   );

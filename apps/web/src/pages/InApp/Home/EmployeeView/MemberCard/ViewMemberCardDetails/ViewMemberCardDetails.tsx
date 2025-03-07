@@ -11,6 +11,9 @@ import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
+import ROUTES_URL from "routes/constants/routes";
+
+const APP_URL = import.meta.env.VITE_APP_URL;
 
 const ViewMemberCardDetails = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -47,7 +50,7 @@ const ViewMemberCardDetails = () => {
                 <div className="vmc-card-info">
                   <div className="vmc-qr-card">
                     <QRCode
-                      value={"https://memberinquiry.philhealth.gov.ph/member/"}
+                      value={`${APP_URL}${ROUTES_URL.member.certificate.replace(/^\//, '')}`}
                       className="summary-qr-code"
                       size={90}
                       style={{ height: "auto", maxWidth: "100%" }}
