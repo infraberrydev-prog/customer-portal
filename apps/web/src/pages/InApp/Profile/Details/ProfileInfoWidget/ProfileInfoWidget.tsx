@@ -97,27 +97,26 @@ const ProfileInfoWidget = () => {
           />
           <MNKeyValuePair
             keyText="Nationality"
-            value={authUser?.profile?.personal?.nationality || "N/A"}
+            value={authUser?.profile?.nationality?.description || "N/A"}
           />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
-            value={authUser?.profile?.personal?.placeOfBirth?.country || "N/A"}
+            value={authUser?.profile?.placeOfBirth?.country || "N/A"}
           />
           <MNKeyValuePair
             keyText="Place of Birth - Province"
             value={
-              authUser?.profile?.personal?.placeOfBirth?.province
-                ?.description || "N/A"
+              authUser?.profile?.placeOfBirth?.province?.description || "N/A"
             }
           />
           <MNKeyValuePair
             keyText="Place of Birth - Municipality / City"
             value={
-              authUser?.profile?.personal?.placeOfBirth?.cityMunicipality
-                ?.description || "N/A"
+              authUser?.profile?.placeOfBirth?.cityMunicipality?.description ||
+              "N/A"
             }
           />
         </div>

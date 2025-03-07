@@ -6,13 +6,13 @@ import {
 import { iViewLocation } from "./location";
 
 export interface iMemberDetails {
-  profile: iMemberProfile;
+  address: iMemberAddresses;
   biometricts: iMemberBiometricts;
-  roles: UserRole[];
-  employment: iMemberEmployment;
-  addresses: iMemberAddresses;
   emergencyContact: iMemberEmergencyContact;
+  employmentInformation: iMemberEmployment;
   linkedIds: iMemberLinkedId[];
+  profile: iMemberProfile;
+  roles: UserRole[];
 }
 
 export interface iMemberProfile {
@@ -23,6 +23,15 @@ export interface iMemberProfile {
   statusDescription: string;
   personal: iMemberPersonalInfo;
   mediflexId: string;
+  nationality: {
+    code: string;
+    description: string;
+  };
+  placeOfBirth: {
+    country: string;
+    province: iViewLocation;
+    cityMunicipality: iViewLocation;
+  };
 }
 
 export interface iMemberPersonalInfo {
@@ -38,12 +47,6 @@ export interface iMemberPersonalInfo {
     code: CivilStatusType;
     description: string;
   };
-  nationality: string;
-  placeOfBirth: {
-    country: string;
-    province: iViewLocation;
-    cityMunicipality: iViewLocation;
-  };
   motherFirstName: string | null;
   motherMiddleName: string | null;
   motherLastName: string | null;
@@ -56,14 +59,14 @@ export interface iMemberEmployment {
   employeeId: string;
   position: string;
   dateHired: string;
-  workEmail: string;
-  workMobile: string;
-  tin: string;
+  workEmailAddress: string;
+  workMobileNumber: string;
+  tinNumber: string;
   grossMonthlySalary: string;
 }
 export interface iMemberAddresses {
-  current: iAddress;
-  permanent: iAddress;
+  currentAddress: iAddress;
+  permanentAddress: iAddress;
 }
 export interface iMemberEmergencyContact {
   name: string;

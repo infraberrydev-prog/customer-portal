@@ -33,7 +33,7 @@ export const useInitAuthUser = () => {
         : authUser && authToken
         ? authUser?.profile.personal.email
           ? authUser?.profile.personal.email
-          : authUser?.employment.workEmail
+          : authUser?.employmentInformation.workEmailAddress
         : "";
       if (isEmpty(emailParams)) return null;
 
@@ -57,7 +57,7 @@ export const useInitAuthUser = () => {
         : authUser && authToken
         ? authUser?.profile.personal.email
           ? authUser?.profile.personal.email
-          : authUser?.employment.workEmail
+          : authUser?.employmentInformation.workEmailAddress
         : "";
       if (isEmpty(emailParams)) return null;
 
