@@ -101,11 +101,11 @@ const Summary = () => {
   useEffect(
     () =>
       setAgreeConnsentLabel(
-        kppFormValues?.philHealthId
+        kppFormValues?.philhealth_id
           ? "(REQUIRED) I confirm that I agree to the"
           : "I agree to the"
       ),
-    [kppFormValues?.philHealthId]
+    [kppFormValues?.philhealth_id]
   );
 
   const agreeConsentField: MNFormCheckboxProps = {
@@ -133,7 +133,7 @@ const Summary = () => {
             <SuccessStarsIcon />
             <IonLabel className="su-title">Successfully registered!</IonLabel>
             <IonLabel className="su-description">
-              {kppFormValues?.philHealthId
+              {kppFormValues?.philhealth_id
                 ? "Present the QR below to verify your registration."
                 : "A verification email will be sent to confirm your registration."}
             </IonLabel>
@@ -157,7 +157,7 @@ const Summary = () => {
         </div>
       )}
 
-      {isSuccess && kppFormValues?.philHealthId ? (
+      {isSuccess && kppFormValues?.philhealth_id ? (
         <QRInformation />
       ) : !isSuccess ? (
         <PersonalInformation />
@@ -167,11 +167,11 @@ const Summary = () => {
 
       <ContactInformation />
 
-      {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
+      {kppFormValues?.philhealth_id && <BeneficiaryIdentification />}
 
       {!isSuccess && (
         <div className="fields-container box">
-          {kppFormValues?.philHealthId && (
+          {kppFormValues?.philhealth_id && (
             <div className="consent-content">
               <IonLabel className="field-title">
                 Certification and Consent for Data Processing and FPE
@@ -198,7 +198,7 @@ const Summary = () => {
         </div>
       )}
       {/* here is the buttons to download and print pdf hide it for the meantime */}
-      {isSuccess && kppFormValues?.philHealthId && false && (
+      {isSuccess && kppFormValues?.philhealth_id && false && (
         <div className="other-action-btn">
           <MNButton fill="outline" color="primary" onClick={() => {}}>
             <DownloadIcon /> Download
@@ -246,7 +246,7 @@ const Summary = () => {
               onClick={() => {
                 const renderPage = authUser ? RENDER_KPP_PAGE : RENDER_PAGE;
                 setRenderPage(
-                  kppFormValues?.philHealthId
+                  kppFormValues?.philhealth_id
                     ? renderPage.kppForm
                     : RENDER_PAGE.signUp
                 );

@@ -17,7 +17,7 @@ interface iMemberDependentProps {
 // static data for HR
 const konsulta = {
   beneficiary_id: 57,
-  philHealthId: "09-191919191-9",
+  philhealth_id: "09-191919191-9",
   membership_type: "MEMBER",
   registration_type: "NEW",
   member_previous_provider: "",
@@ -94,6 +94,7 @@ export const getMemberKppProfile = async ({ email }: { email: string }) => {
     };
   }
   const url = `${USER_API_URL}/users/get-konsulta-profile`;
+
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
   return {

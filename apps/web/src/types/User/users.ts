@@ -190,7 +190,7 @@ export interface UpdateUserMediflex {
 }
 
 export interface KPPInformation {
-  philHealthId: string;
+  philhealth_id: string;
   membership_type: KppMemberType;
   registration_type: KppRegistrationType;
   previous_provider?: string;

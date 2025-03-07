@@ -28,7 +28,7 @@ const BeneficiaryIdentification = () => {
           <div className="field-row">
             <TextValuePair
               text="PhilHealth Identification Number"
-              value={kppFormValues?.philHealthId ?? ""}
+              value={kppFormValues?.philhealth_id ?? ""}
             />
           </div>
         )}

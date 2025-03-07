@@ -43,7 +43,7 @@ export interface iDependent {
 }
 
 export interface iKPPForm {
-  philHealthId: string;
+  philhealth_id: string;
   memberType: string;
   registrationType: string;
   previousPackage?: iSearchSelectOptions;

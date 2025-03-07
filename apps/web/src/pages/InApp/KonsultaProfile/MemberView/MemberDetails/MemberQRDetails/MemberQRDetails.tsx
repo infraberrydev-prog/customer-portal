@@ -40,7 +40,7 @@ const MemberQRDetails = () => {
               className="qr-details-item"
               keyText="PhilHealth Number"
               value={
-                (userKppProfile ? userKppProfile?.philHealthId : "") as string
+                (userKppProfile ? userKppProfile?.philhealth_id : "") as string
               }
             />
             <KeyValuePair

@@ -78,8 +78,8 @@ const MemberCardDialog = () => {
                   PhilHealth Number
                 </IonLabel>
                 <IonLabel className="id-number">
-                  {userKppProfile && userKppProfile.philHealthId
-                    ? userKppProfile.philHealthId
+                  {userKppProfile && userKppProfile.philhealth_id
+                    ? userKppProfile.philhealth_id
                     : "N/A"}
                 </IonLabel>
               </div>
