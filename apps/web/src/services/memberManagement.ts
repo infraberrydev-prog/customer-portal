@@ -12,7 +12,7 @@ export const memberBatchUpload = async ({
 }: {
   filename: string;
   fileUrl: string;
-  accountId: number;
+  accountId: string;
 }) => {
   const data = {
     file_url: fileUrl,
