@@ -38,5 +38,5 @@ export interface iMemberResultBatchUploadProps extends iDataResponse {
 
 export interface iMemberQRDetailsProps {
   status: iDataResponse,
-  data: iMemberQRDetails
+  memberDetails: iMemberQRDetails
 }

@@ -6,7 +6,6 @@ import { SiteLogo, VerifiedGreenIcon } from "assets";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { getMemberQRDetails } from "services/memberManagement";
-import { useEffect } from "react";
 
 const MemberCertificate = () => {
   const breakpoint = useBreakpoint();
@@ -29,10 +28,6 @@ const MemberCertificate = () => {
     retry: 1,
   });
 
-  useEffect(() => {
-    console.info(">>>>@@", memberData);
-  }, [memberData]);
-
   return (
     <MNPageNavAnimation>
       <div className={`member-certificate-cntr ${breakpoint}`}>
@@ -45,17 +40,17 @@ const MemberCertificate = () => {
                 <div className="mc-row">
                   <KeyValuePair
                     keyText="Full Name"
-                    value={memberData?.data?.name || ""}
+                    value={memberData?.memberDetails?.name || ""}
                   />
                 </div>
                 <div className="mc-row">
                   <KeyValuePair
                     keyText="Gender"
-                    value={memberData?.data?.gender || ""}
+                    value={memberData?.memberDetails?.gender || ""}
                   />
                   <KeyValuePair
                     keyText="Date of Birth"
-                    value={memberData?.data?.dateOfBirth || ""}
+                    value={memberData?.memberDetails?.dateOfBirth || ""}
                   />
                 </div>
               </div>
@@ -70,7 +65,7 @@ const MemberCertificate = () => {
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Updated Email Address</div>
                   <div>
-                    {memberData?.data?.updatedEmailAddress && (
+                    {memberData?.memberDetails?.updatedEmailAddress && (
                       <VerifiedGreenIcon />
                     )}
                   </div>
@@ -78,7 +73,7 @@ const MemberCertificate = () => {
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Updated Mobile Number</div>
                   <div>
-                    {memberData?.data?.updatedMobileNumber && (
+                    {memberData?.memberDetails?.updatedMobileNumber && (
                       <VerifiedGreenIcon />
                     )}
                   </div>
@@ -86,13 +81,17 @@ const MemberCertificate = () => {
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Facial Recognition</div>
                   <div>
-                    {memberData?.data?.hasFaceBio && <VerifiedGreenIcon />}
+                    {memberData?.memberDetails?.hasFaceBio && (
+                      <VerifiedGreenIcon />
+                    )}
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">E-signature</div>
                   <div>
-                    {memberData?.data?.hasEsignature && <VerifiedGreenIcon />}
+                    {memberData?.memberDetails?.hasEsignature && (
+                      <VerifiedGreenIcon />
+                    )}
                   </div>
                 </div>
               </div>

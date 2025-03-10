@@ -56,6 +56,7 @@ export const getMemberQRDetails = async ({
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  return response.data as iMemberQRDetailsProps;
+  const details = response?.data;
+  return details?.data as iMemberQRDetailsProps;
 };
 
