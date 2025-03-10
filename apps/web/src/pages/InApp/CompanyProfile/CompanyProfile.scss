@@ -161,5 +161,21 @@
       font-weight: 400;
       font-size: 14px;
     }
+    .company-details-footer-text.center {
+      text-align: center;
+    }
+  }
+}
+
+.no-uploaded-documents-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  .label {
+    color: #A3A7AB;
+    font-size: 20px;
+    font-weight: 500;
+    margin-top: 15px;
   }
 }

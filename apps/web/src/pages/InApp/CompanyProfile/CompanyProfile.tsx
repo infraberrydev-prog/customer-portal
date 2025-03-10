@@ -9,6 +9,8 @@ import { FileIcon } from "assets/index";
 import { getAccountProfile } from "services/accounts";
 import { useAuthStore } from "stores/global/auth";
 import { iAccountProfile } from "types/User/account";
+import { IonLabel } from "@ionic/react";
+import { NoUploadedDocumentsIcon } from "assets/index";
 
 const BREADCRUMBS_ITEMS = [
   { url: ROUTES_URL.profile.index, text: "Organization Profile" },
@@ -268,97 +270,58 @@ const CompanyProfile = () => {
             <div className="company-detals-header">
               <div className="company-profile-subtitle">Uploaded Documents</div>
             </div>
-            <div className="company-details-content-row">
-              <div className="company-details-content cols-2 file-container">
-                <p className="company-label">Customer Contract</p>
-                <div className="file-content">
-                  <div className="file-content-desc">
-                    <div className="file-icon">
-                      <FileIcon />
+            {organizationProfile?.uploadedDocuments &&
+            organizationProfile?.uploadedDocuments?.length > 0 ? (
+              <div className="company-details-content-row">
+                {organizationProfile?.uploadedDocuments?.map(
+                  (uploadedDocument, index) => (
+                    <div
+                      key={index}
+                      className="company-details-content cols-2 file-container"
+                    >
+                      <p className="company-label">
+                        {uploadedDocument.description}
+                      </p>
+                      <div className="file-content">
+                        <div className="file-content-desc">
+                          <div className="file-icon">
+                            <FileIcon />
+                          </div>
+                          <div className="file-title">
+                            <span className="filename">
+                              {uploadedDocument.name}.pdf
+                            </span>
+                            <span className="filesize">5.0MB</span>
+                          </div>
+                        </div>
+                        <div className="file-cta">
+                          <button
+                            className="file-cta-btn"
+                            onClick={() =>
+                              window.open(uploadedDocument.url, "_blank")
+                            }
+                          >
+                            Download
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <div className="file-title">
-                      <span className="filename">mediflex_contract.pdf</span>
-                      <span className="filesize">800KB</span>
-                    </div>
-                  </div>
-                  <div className="file-cta">
-                    <button className="file-cta-btn" onClick={() => {}}>
-                      Download
-                    </button>
-                  </div>
-                </div>
+                  )
+                )}
               </div>
-              <div className="company-details-content cols-2 file-container">
-                <p className="company-label">SEC or DTI Registration</p>
-                <div className="file-content">
-                  <div className="file-content-desc">
-                    <div className="file-icon">
-                      <FileIcon />
-                    </div>
-                    <div className="file-title">
-                      <span className="filename">BIR 2303.doc</span>
-                      <span className="filesize">5.0MB</span>
-                    </div>
-                  </div>
-                  <div className="file-cta">
-                    {/* <button className="file-cta-btn" onClick={() => {}}>
-                      View
-                    </button> */}
-                    <button className="file-cta-btn" onClick={() => {}}>
-                      Download
-                    </button>
-                  </div>
-                </div>
+            ) : (
+              <div className="no-uploaded-documents-container">
+                <NoUploadedDocumentsIcon className="icon" />
+                <IonLabel className="label">
+                  No uploaded documents found.
+                </IonLabel>
               </div>
-            </div>
-
-            <div className="company-details-content-row">
-              <div className="company-details-content cols-2 file-container">
-                <p className="company-label">BIR 2303</p>
-                <div className="file-content">
-                  <div className="file-content-desc">
-                    <div className="file-icon">
-                      <FileIcon />
-                    </div>
-                    <div className="file-title">
-                      <span className="filename">sec_registration2024.doc</span>
-                      <span className="filesize">5.0MB</span>
-                    </div>
-                  </div>
-                  <div className="file-cta">
-                    {/* <button className="file-cta-btn" onClick={() => {}}>
-                      View
-                    </button> */}
-                    <button className="file-cta-btn" onClick={() => {}}>
-                      Download
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className="company-details-content cols-2 file-container">
-                <p className="company-label">Business Permit</p>
-                <div className="file-content">
-                  <div className="file-content-desc">
-                    <div className="file-icon">
-                      <FileIcon />
-                    </div>
-                    <div className="file-title">
-                      <span className="filename">business_permit.doc</span>
-                      <span className="filesize">5.0MB</span>
-                    </div>
-                  </div>
-                  <div className="file-cta">
-                    {/* <button className="file-cta-btn" onClick={() => {}}>
-                      View
-                    </button> */}
-                    <button className="file-cta-btn" onClick={() => {}}>
-                      Download
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <p className="company-details-footer-text">
+            )}
+            <p
+              className={`company-details-footer-text ${
+                organizationProfile?.uploadedDocuments?.length === 0 && "center"
+              }`}
+            >
               For any concerns regarding your uploaded document, kindly contact
               us <b>mediflex_contactus@medilink.ph</b>
             </p>

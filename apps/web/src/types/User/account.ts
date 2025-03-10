@@ -9,7 +9,7 @@ export interface iAccountProfile {
   address: Address;
   primaryContact: Contact;
   secondaryContact: Contact;
-  uploadedDocuments: string[];
+  uploadedDocuments: UploadedDocument[];
 }
 
 export interface AccountDetails {
@@ -37,4 +37,11 @@ export interface Contact {
   email: string;
   contactNumber: string;
   designation: string;
+}
+
+export interface UploadedDocument {
+  type: string;
+  description: string;
+  name: string;
+  url: string;
 }
