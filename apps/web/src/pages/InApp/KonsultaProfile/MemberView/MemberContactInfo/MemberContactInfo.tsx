@@ -20,8 +20,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="Street Address"
           value={
-            authUser && !isEmpty(authUser.addresses)
-              ? authUser.addresses.current.streetAddress
+            authUser && !isEmpty(authUser.address)
+              ? authUser.address.currentAddress.streetAddress
               : "N/A"
           }
         />
@@ -29,8 +29,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="Province"
           value={
-            authUser && !isEmpty(authUser.addresses)
-              ? authUser.addresses.current.province.description
+            authUser && !isEmpty(authUser.address)
+              ? authUser.address.currentAddress.province.description
               : "N/A"
           }
         />
@@ -38,8 +38,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="Municipality / City"
           value={
-            authUser && !isEmpty(authUser.addresses)
-              ? authUser.addresses.current.cityMunicipality.description
+            authUser && !isEmpty(authUser.address)
+              ? authUser.address.currentAddress.cityMunicipality.description
               : "N/A"
           }
         />
@@ -47,8 +47,8 @@ const MemberContactInfo = () => {
           className="contact-item"
           keyText="ZIP Code"
           value={
-            authUser && !isEmpty(authUser.addresses)
-              ? authUser.addresses.current.zipCode
+            authUser && !isEmpty(authUser.address)
+              ? authUser.address.currentAddress.zipCode
               : "N/A"
           }
         />

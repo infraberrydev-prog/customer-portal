@@ -59,7 +59,7 @@ const PersonalInformation = () => {
               value={
                 GENDER_MAP[
                   authUser
-                    ? (authUser.profile.personal.gender as GenderType)
+                    ? (authUser.profile.personal.gender.code as GenderType)
                     : signUpFormValues &&
                       signUpFormValues.gender &&
                       typeof signUpFormValues.gender === "object"

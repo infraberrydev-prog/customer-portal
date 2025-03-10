@@ -24,7 +24,7 @@ const ContactInformation = () => {
             text="Street Address"
             value={
               authUser
-                ? authUser.addresses.current.streetAddress
+                ? authUser.address.currentAddress.streetAddress
                 : signUpFormValues?.streetAddress ?? ""
             }
           />
@@ -32,7 +32,7 @@ const ContactInformation = () => {
             text="Province"
             value={
               authUser
-                ? authUser.addresses.current.province.description
+                ? authUser.address.currentAddress.province.description
                 : signUpFormValues &&
                   typeof signUpFormValues.province === "object"
                 ? (signUpFormValues?.province as iSearchSelectOptions).label
@@ -43,7 +43,7 @@ const ContactInformation = () => {
             text="Municipality / City"
             value={
               authUser
-                ? authUser.addresses.current.cityMunicipality.description
+                ? authUser.address.currentAddress.cityMunicipality.description
                 : signUpFormValues &&
                   typeof signUpFormValues.municipalityCity === "object"
                 ? (signUpFormValues?.municipalityCity as iSelectOptions).label
@@ -54,7 +54,7 @@ const ContactInformation = () => {
             text="ZIP Code"
             value={
               authUser
-                ? authUser.addresses.current.zipCode
+                ? authUser.address.currentAddress.zipCode
                 : signUpFormValues?.zipCode ?? ""
             }
           />
@@ -66,7 +66,7 @@ const ContactInformation = () => {
               authUser
                 ? authUser.profile.personal.email
                   ? authUser.profile.personal.email
-                  : authUser.employment.workEmail
+                  : authUser.employmentInformation.workEmailAddress
                 : signUpFormValues?.emailAddress ?? ""
             }
             className="longContact"
