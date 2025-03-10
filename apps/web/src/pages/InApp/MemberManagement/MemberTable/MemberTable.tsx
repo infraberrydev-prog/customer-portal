@@ -10,7 +10,6 @@ import MNTableFooterButton from "../../../../components/Table/MNTableFooterButto
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
-import { getCompanyMembers } from "../../../../services/kpp/members";
 import { MemberManagementColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMemberManagementStore } from "../store";
@@ -22,6 +21,8 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
+import { getMemberManagement } from "services/memberManagement";
+// import { useAuthStore } from "stores/global/auth";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -47,19 +48,20 @@ const MemberTable = () => {
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
+  // const { authUser } = useAuthStore();
 
   const { showDialog } = useMNDialogStore();
 
   console.log("selectedFilters ---- ", selectedFilters);
 
-  const { data: dummyData } = useQuery({
-    queryKey: ["GET_COMPANY_MEMBERS"],
+  const { data: memberList } = useQuery({
+    queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
     queryFn: async () => {
-      const fetchData = await getCompanyMembers({ params: filter });
+      const fetchData = await getMemberManagement({ ...filter });
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
-        return fetchData.data;
+        return fetchData.data?.members;
       } else {
         return null;
       }
@@ -73,24 +75,30 @@ const MemberTable = () => {
     if (searchValue) {
       // temporary no data
       handleSetTableData([]);
-    } else if (dummyData) {
-      handleSetTableData(dummyData as []);
+    } else if (memberList) {
+      handleSetTableData(memberList as []);
     }
 
     return {
+      accountId: 1, //authUser?.profile.accountId, static for the meantime as per allain
       searchValue,
+      pageNumber: page,
+      displayPerPage: 10,
+      sortBy: "name",
+      orderBy: "asc",
     };
   }, [searchValue]);
 
   useEffect(() => {
     console.info("recall");
+    console.info("@@@@@@", memberList)
     // set it into empty array to hide Encounters table for withou carespan
-    if (dummyData) {
-      handleSetTableData(dummyData as []);
+    if (memberList) {
+      handleSetTableData(memberList as []);
     }
-  }, [dummyData]);
+  }, [memberList]);
 
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
+  console.log("dataTable, page --- ", dataTable, page, memberList);
   console.log(selectedRows);
 
   const RenderNoDataView = () => {
@@ -127,7 +135,7 @@ const MemberTable = () => {
     console.info(selectedFilters, selectedSort);
   }, [selectedFilters, selectedSort]);
 
-  console.log("dummyData -- ", dummyData);
+  console.log("memberList -- ", memberList);
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -184,7 +192,7 @@ const MemberTable = () => {
         <>
           <MNDataTable
             columns={MemberManagementColumns}
-            data={dummyData ? dummyData : []}
+            data={memberList ? memberList : []}
             enableRowSelection={true}
             handleSelectedRow={handleRowSelection}
           />

@@ -18,14 +18,45 @@ interface iDataResponse {
 }
 
 interface iMemberQRDetails {
-  memberId: string,
-  name: string,
-  gender: string,
-  dateOfBirth: string,
-  updatedEmailAddress: boolean,
-  updatedMobileNumber: boolean,
-  hasFaceBio: boolean,
-  hasEsignature: boolean
+  memberId: string;
+  name: string;
+  gender: string;
+  dateOfBirth: string;
+  updatedEmailAddress: boolean;
+  updatedMobileNumber: boolean;
+  hasFaceBio: boolean;
+  hasEsignature: boolean;
+}
+
+export interface iMemberManagementProps {
+  accountId: number;
+  searchValue: string;
+  pageNumber: number;
+  displayPerPage: number;
+  sortBy: string;
+  orderBy: string;
+}
+
+export interface iMemberManagementList {
+  memberExternalId: string;
+  name: string;
+  gender: string;
+  dateOfBirth: string;
+  mediflexId: string;
+  status: string;
+}
+
+interface iMemberManagementMeta {
+  page: number;
+  totalNumber: number;
+  totalPages: number;
+  displayPage: number;
+}
+
+export interface iMemberManagementResponse {
+  status: iDataResponse;
+  data: {members: iMemberManagementList[]};
+  meta: iMemberManagementMeta;
 }
 
 export interface iMemberBatchUploadProps extends iDataResponse {

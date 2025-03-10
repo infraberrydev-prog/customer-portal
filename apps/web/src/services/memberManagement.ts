@@ -4,6 +4,8 @@ import {
   iMemberBatchUploadProps,
   iMemberResultBatchUploadProps,
   iMemberQRDetailsProps,
+  iMemberManagementProps,
+  iMemberManagementResponse,
 } from "types/User/memberManagement";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -87,4 +89,28 @@ export const verifyMemberPin = async ({
   });
   const apiData = response.data as iVerifyMemberPinResponse;
   return apiData;
+};
+export const getMemberManagement = async ({
+  accountId,
+  searchValue,
+  pageNumber,
+  displayPerPage,
+  sortBy,
+  orderBy,
+}: iMemberManagementProps) => {
+  const data = {
+    accountId,
+    searchValue,
+    pageNumber,
+    displayPerPage,
+    sortBy,
+    orderBy,
+  };
+
+  const url = `${USER_API_URL}/users/get-member-list`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  const details = response?.data;
+  return details as iMemberManagementResponse;
 };

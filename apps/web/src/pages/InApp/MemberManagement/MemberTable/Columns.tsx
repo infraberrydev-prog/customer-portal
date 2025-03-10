@@ -3,25 +3,18 @@ import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
-import { GENDER_MAP, GenderType } from "types/Global/constants";
+// import { GENDER_MAP, GenderType } from "types/Global/constants";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
+import { iMemberManagementList } from "types/User/memberManagement";
 
-export interface iCompanyMember {
-  mediflexId: number;
-  name: string;
-  gender: string;
-  status: string;
-  birthDate: string;
-}
-
-export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
+export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] = [
   {
     accessorKey: "name",
     header: "Name",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iCompanyMember>) => {
+    cell: ({ row }: CustomRow<iMemberManagementList>) => {
       const { goTo } = useNavigateAnimation();
       return (
         <div>
@@ -46,10 +39,11 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     accessorKey: "gender",
     header: "Gender",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iCompanyMember>) => (
+    cell: ({ row }: CustomRow<iMemberManagementList>) => (
       <div>
         <IonLabel>
-          {GENDER_MAP[row.original.gender as GenderType] || "N/A"}
+          {/* {GENDER_MAP[row.original.gender as GenderType] || "N/A"} */}
+          {row.original.gender || "N/A"}
         </IonLabel>
       </div>
     ),
@@ -58,10 +52,10 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     accessorKey: "birthDate",
     header: "Date of Birth",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iCompanyMember>) => {
+    cell: ({ row }: CustomRow<iMemberManagementList>) => {
       return (
         <div>
-          <IonLabel>{row.original.birthDate || "N/A"}</IonLabel>
+          <IonLabel>{row.original.dateOfBirth || "N/A"}</IonLabel>
         </div>
       );
     },
@@ -70,7 +64,7 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     accessorKey: "mediflexId",
     header: "Mediflex ID",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iCompanyMember>) => (
+    cell: ({ row }: CustomRow<iMemberManagementList>) => (
       <div>
         <IonLabel>{row.original.mediflexId || "N/A"}</IonLabel>
       </div>
@@ -80,7 +74,7 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     accessorKey: "status",
     header: "Status",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iCompanyMember>) => (
+    cell: ({ row }: CustomRow<iMemberManagementList>) => (
       <div>
         <IonLabel
           className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
@@ -94,7 +88,7 @@ export const MemberManagementColumns: CustomColumnDef<iCompanyMember>[] = [
     accessorKey: "actions",
     header: "Actions",
     enableSorting: true,
-    cell: ({ row }: CustomRow<iCompanyMember>) => {
+    cell: ({ row }: CustomRow<iMemberManagementList>) => {
       const { goTo } = useNavigateAnimation();
       return (
         <MNActionCell
