@@ -7,7 +7,6 @@ import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "../components/MNSideMenu/store";
 import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
-import Landing from "../pages/Landing";
 import { shallow } from "zustand/shallow";
 import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
 import { useMNDialogStore } from "../components/MNDialog/store";
@@ -73,13 +72,6 @@ const AuthenticatedContainer = () => {
     }
   }, [location, pageView, sideMenuItems]);
 
-  if (location.pathname === ROUTES_URL.member.index) {
-    return (
-      <Landing>
-        <Outlet />
-      </Landing>
-    );
-  }
 
   return authUser && !isEmpty(authUser) ? (
     <InApp>

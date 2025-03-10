@@ -28,6 +28,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.memberLinkedIds.verifyAnId,
   ROUTES_URL.profile.index,
   ROUTES_URL.member.index,
+  ROUTES_URL.member.certificate,
 ];
 export const HR_ALLOWED_URLS = [
   // ROUTES_URL.home.index,
