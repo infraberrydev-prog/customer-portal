@@ -4,7 +4,7 @@ import { useHeaderStore } from "../../../stores/global/header";
 import ROUTES_URL from "../../../routes/constants/routes";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import MNBreadcrumbs from "components/forms/MNBreadcrumbs/MNBreadcrumbs";
-import { useBreakpoint } from "utils/global";
+import { formatContactNumber, useBreakpoint } from "utils/global";
 import { FileIcon } from "assets/index";
 import { getAccountProfile } from "services/accounts";
 import { useAuthStore } from "stores/global/auth";
@@ -96,7 +96,9 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
-                  {organizationProfile?.accountDetails?.contactNumber || "N/A"}
+                  {formatContactNumber(
+                    organizationProfile?.accountDetails?.contactNumber
+                  )}
                 </p>
               </div>
 
@@ -200,7 +202,9 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.contactNumber || "N/A"}
+                  {formatContactNumber(
+                    organizationProfile?.primaryContact?.contactNumber
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
@@ -253,8 +257,9 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.contactNumber ||
-                    "N/A"}
+                  {formatContactNumber(
+                    organizationProfile?.secondaryContact?.contactNumber
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
