@@ -6,6 +6,7 @@ import ProgramsIcon from "./programs.svg?react";
 import HomeIcon from "./home.svg?react";
 import EditIcon from "./edit.svg?react";
 import SuccessGreenIcon from "./success-green.svg?react";
+import NoUploadedDocumentsIcon from "./no-uploaded-documents.svg?react";
 import NoResultsIcon from "./no-results.svg?react";
 import NoIDsIcon from "./no-ids-icon.svg?react";
 import InfoDialogIcon from "./info-icon.svg?react";
@@ -36,6 +37,8 @@ import AddUserIcon from "./add-user-icon.svg?react";
 import XLSIcon from "./xls-icon.svg?react";
 import VerifiedIcon from "./verified-icon.svg?react";
 import MediflexSmallLogo from "./mediflex-small-logo.svg?react";
+import MediflexWatermark from "./medilfex-watermark.svg?react";
+import VerifiedGreenIcon from "./verified-icon-green.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -64,6 +67,7 @@ export {
   HomeIcon,
   EditIcon,
   SuccessGreenIcon,
+  NoUploadedDocumentsIcon,
   NoResultsIcon,
   NoIDsIcon,
   InfoDialogIcon,
@@ -107,4 +111,6 @@ export {
   UserIcon,
   VerifiedIcon,
   MediflexSmallLogo,
+  MediflexWatermark,
+  VerifiedGreenIcon,
 };

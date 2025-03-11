@@ -4,7 +4,7 @@ import eSignature from "assets/genericPNG/e-sig.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
-import QRCode from "assets/genericPNG/MediflexQR.png";
+// import QRCode from "assets/genericPNG/MediflexQR.png";
 import { VerifiedIcon } from "assets/index";
 
 const CardFrontView = () => {
@@ -71,10 +71,10 @@ const CardFrontView = () => {
             <IonImg className="verified-card-view-img" src={philHealthLogo} />
             <VerifiedIcon className="verified-icon" />
           </div>
-
+            {/* 
           <div className="verified-card">
             <IonImg className="verified-card-view-qr" src={QRCode} />
-          </div>
+          </div> */}
         </div>
       </div>
     </div>

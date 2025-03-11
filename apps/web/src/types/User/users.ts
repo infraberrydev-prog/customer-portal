@@ -28,7 +28,7 @@ export interface iMemberProfile {
     description: string;
   };
   placeOfBirth: {
-    country: string;
+    country: iViewLocation;
     province: iViewLocation;
     cityMunicipality: iViewLocation;
   };

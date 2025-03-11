@@ -1,0 +1,158 @@
+.member-certificate-cntr {
+  background-color: #f2f3f4;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  &.mobile,
+  &.tablet {
+    height: calc(100vh + 240px);
+    padding: 88px 16px 0px 16px;
+    .member-cert-content {
+      row-gap: 24px;
+      .member-cert-logo {
+        height: 32px;
+        width: 244px;
+      }
+      .member-cert-content-cntr {
+        .member-cert-card {
+          flex-direction: column;
+          gap: 16px;
+          .mc-row {
+            flex-direction: column;
+            gap: 16px;
+          }
+        }
+        .member-cert-table {
+          .member-details-verify-row {
+            align-items: center;
+            justify-content: center;
+            &.head {
+              flex-direction: column;
+            }
+
+            .member-card-label {
+              text-align: center;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.member-cert-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  width: 100%;
+  height: calc(100vh - 80px);
+  
+  .member-cert-content-cntr {
+    background-color: #f2f4f8;
+    padding: 24px;
+    box-shadow: 0px 0px 10px #0000001f;
+    border-radius: 16px;
+    max-width: 800px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+
+    .member-cert-logo {
+      width: 325px;
+      height: 47px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      text-align: center;
+
+      &.small-size {
+        width: 86.25px;
+        height: 17.3px;
+        margin: 0;
+      }
+    }
+
+    .member-cert-contents {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d6d7d8;
+      border-radius: 12px;
+      padding: 24px;
+      background-color: #fff;
+      width: 100%;
+    }
+
+    .member-cert-card {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      gap: 24px;
+      display: flex;
+      margin-bottom: 4px;
+      justify-content: space-between;
+
+      .mc-row {
+        display: flex;
+        width: 50%;
+        justify-content: space-between;
+
+        .mn-key-text {
+          margin-bottom: 10px;
+        }
+
+        .mn-key-value {
+          color: #21272a;
+          font-size: 20px;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .member-cert-table {
+      width: 100%;
+      .member-details-verify-row {
+        display: flex;
+        height: 68px;
+        color: #666668;
+
+        &.head {
+          height: 52px;
+          background-color: #EFEFF0 !important;
+          font-weight: 700;
+        }
+        div {
+          width: 50%;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        &:nth-child(odd) {
+          background-color: #F6F7F7; 
+        }
+      }
+    }
+
+    .member-cert-footer {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      align-items: center;
+      .mc-footer-contact {
+        color: #ACADB0;
+        font-weight: 500;
+        font-size: 12px;
+        width: 205px;
+      }
+    }
+  }
+}

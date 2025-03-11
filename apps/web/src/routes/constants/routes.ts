@@ -64,6 +64,7 @@ const ROUTES_URL = {
   },
   member: {
     index: "/sign-up/member/kpp",
+    certificate: "/member-certificate/:id",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

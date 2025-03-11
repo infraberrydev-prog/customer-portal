@@ -3,10 +3,10 @@ import { IonImg } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
-import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
-import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useBreakpoint } from "../../../../../../utils/global";
+import { PROFILE_VERIFIED_ID } from "pages/InApp/Profile/config";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 
 const LinkedIdCard = () => {
   const breakpoint = useBreakpoint();
@@ -53,10 +53,16 @@ const LinkedIdCard = () => {
           {/* PhilHealth ID Photos */}
           <div className="mn-flex wrap gap-8">
             <div className="mn-flex column gap-8">
-              <div className="profile-details-subtitle">ID Photos</div>
+              <div className="id-type-label">ID Photos</div>
               <div className="mn-flex gap-8">
-                <IonImg className="mm-view-img" src={philHealthIdFront} />
-                <IonImg className="mm-view-img" src={philHealthIdBack} />
+              {PROFILE_VERIFIED_ID.map((item, i) => (
+                  <MNThumbnailPhotoPreview
+                    key={i}
+                    image={item.image}
+                    title={item.title}
+                    className="profile-image-thumbnails"
+                  />
+                ))}
               </div>
             </div>
           </div>
