@@ -40,7 +40,7 @@ const MemberKppIdCard = () => {
           <IonLabel className="id-name mn-ellipsis">{userName}</IonLabel>
           <div className="mn-flex gap-8 item-center">
             <IonLabel className="id-number">
-              {userKppProfile ? userKppProfile.philHealthId : "N/A"}
+              {userKppProfile ? userKppProfile.philhealth_id : "N/A"}
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {userKppProfile

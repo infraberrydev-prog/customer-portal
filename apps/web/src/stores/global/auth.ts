@@ -25,6 +25,9 @@ export interface State {
   userAllowedUrls: string[];
   setUserAllowedUrls: (userAllowedUrls: string[]) => void;
 
+  externalId: null | string;
+  setExternalId: (externalId: null | string) => void;
+
   isKppMember: boolean;
   setIsKppMember: (isKppMember: boolean) => void;
 
@@ -58,6 +61,9 @@ export const useAuthStore = createWithEqualityFn<
           pageView: PAGE_VIEW_CONFIG.employee,
           userAllowedUrls: [],
         }),
+
+      externalId: null,
+      setExternalId: (externalId: null | string) => set({ externalId }),
 
       userAllowedUrls: [],
       setUserAllowedUrls: (userAllowedUrls: string[]) =>

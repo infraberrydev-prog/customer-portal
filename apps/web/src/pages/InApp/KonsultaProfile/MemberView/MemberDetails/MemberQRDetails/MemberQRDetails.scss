@@ -3,6 +3,7 @@
   gap: 24px;
   flex-direction: column;
   margin: 24px 0px 24px 23px;
+  width: 100%;
   .member-qr-details-header {
     color: #21272A;
     font-weight: 800;
@@ -28,18 +29,24 @@
       display: flex;
       flex-direction: column;
       gap: 24px;
+      width: 90%;
       .qr-details-item {
-        width: 247px;
+        //width: 247px;
+        width: 100%;
         text-overflow: ellipsis;
-        text-wrap: nowrap;
+        text-wrap: no-wrap;
         overflow: hidden;
-        white-space: nowrap;
-        &.half {
-          width: 123px;
-        }
-        &.provider {
-          width: 340px;
-        }
+        white-space: no-wrap;
+        margin: 0 20px 0 0;
+        //&.number {
+        //  max-width: 150px;
+        //}
+        //&.half {
+        //  max-width: 130px;
+        //}
+        //&.provider {
+        //  max-width: 350px;
+       // }
       }
     }
   }

@@ -37,7 +37,7 @@ const MemberQRDetails = () => {
         <div className="qr-details-items">
           <div className="mn-flex">
             <KeyValuePair
-              className="qr-details-item"
+              className="qr-details-item  number"
               keyText="PhilHealth Number"
               value={
                 (userKppProfile ? userKppProfile?.philhealth_id : "") as string
@@ -47,7 +47,9 @@ const MemberQRDetails = () => {
               className="qr-details-item provider"
               keyText="Konsulta Package Provider"
               value={
-                (userKppProfile ? userKppProfile?.member_first_choice_provider_location_name : "") as string
+                (userKppProfile ?
+                  `${userKppProfile.member_first_choice_provider_name} - ${userKppProfile.member_first_choice_provider_location_name}`
+                  : "") as string
               }
               // TODO: as MVP temp - display dash
               // (userKppProfile

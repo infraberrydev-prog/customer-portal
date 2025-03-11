@@ -41,8 +41,8 @@ const PrivateRoutes = () => {
             },
           ],
         },
-        ...(isKppMember ? [
-        {
+        ...(isKppMember ? 
+        [{
           element: <Outlet />, // accessPermision
           children: [
             {
@@ -50,8 +50,7 @@ const PrivateRoutes = () => {
               element: <KonsultaProfile />,
             },
           ],
-        },
-        ] : []),
+        },] : []),
         {
           element: <Outlet />, // accessPermision
           children: [

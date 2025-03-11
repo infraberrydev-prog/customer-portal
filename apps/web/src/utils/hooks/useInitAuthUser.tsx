@@ -2,20 +2,22 @@ import { useEffect, useState } from "react";
 import { AuthToken } from "../../types/User/users";
 import { useQuery } from "@tanstack/react-query";
 import { getUserProfile } from "../../services/auth";
+import { getMemberKppProfile } from "../../services/kpp/members";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 //import { isEmpty } from "lodash";
-import { getMemberKppProfile } from "../../services/kpp/members";
 
 export const useInitAuthUser = () => {
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [userId, setUserId] = useState<null | string>(null);
-  const [authToken, setAuthToken, setAuthUser, setIsKppMember] =
+  const [authToken, setAuthToken, setAuthUser, externalId, setExternalId, setUserKppProfile, setIsKppMember] =
     useAuthStore(
       (store) => [
         store.authToken,
         store.setAuthToken,
         store.setAuthUser,
+        store.externalId,
+        store.setExternalId,
+        store.setUserKppProfile,
         store.setIsKppMember,
       ],
       shallow
@@ -36,65 +38,39 @@ export const useInitAuthUser = () => {
     refetchOnWindowFocus: false,
     retry: false,
   });
-  console.log("userId:", userId);
-  console.log("authToken:", authToken);
-
-  useEffect(() => {
-    if (respUserDetails?.data?.profile?.id) {
-      setUserId(respUserDetails.data.profile.id);
-    }
-  }, [respUserDetails]);
 
   const {
     data: respKonsultaProfile,
     isFetching: fetchingKppProfile,
     refetch: refetchKPPProfile,
-    isError: errorKppProfile,
+  //  isError: errorKppProfile,
   } = useQuery({
-    queryKey: ["GET_MEMBER_KPP_PROFILE", userId, authToken],
+    queryKey: ["GET_MEMBER_KPP_PROFILE", externalId],
     queryFn: async () => {
-      if (!userId) return null;
-      try {
-        const resp = await getMemberKppProfile({ memberExternalID: userId });
-        if (resp) {
-          setIsKppMember(true);
-        } else {
-          setIsKppMember(false);
-        }
-        return resp;
-      } catch (err) {
-        console.error("API Error fetching: ", err);
-        throw err;
-      }
-      
+      if (!externalId) return null;
+      const resp = await getMemberKppProfile({ memberExternalID: externalId });
+      return resp;
     },
-    enabled: !!userId && !!authToken,
+    enabled: !!externalId && !!authToken,
     refetchOnWindowFocus: false,
     retry: false,
   });
-
-  useEffect(() => {
-    console.log("Fetching KPP profile with:", { userId, authToken });
-    if (userId && authToken) {
-      refetchKPPProfile();
-    }
-  }, [userId, authToken]);
 
   useEffect(() => {
     if (!fetchingUserProfile && !fetchingKppProfile) {
       if (respUserDetails) {
         setAuthUser({ ...respUserDetails.data });
       }
-    }
-    if (errorKppProfile) {
-      console.error("Error retrieving Konsulta Profile: ", errorKppProfile);
+      if (respKonsultaProfile) {
+        setIsKppMember(true);
+        setUserKppProfile({ ...respKonsultaProfile.konsulta });
+      }
     }
   }, [
     respUserDetails,
     respKonsultaProfile,
     fetchingUserProfile,
-    fetchingKppProfile,
-    errorKppProfile
+    fetchingKppProfile
   ]);
 
   const handleFetchUser = ({
@@ -107,7 +83,7 @@ export const useInitAuthUser = () => {
     token?: AuthToken;
   }) => {
     setUserEmail(email);
-    setUserId(id);
+    setExternalId(id);
     setAuthToken(token ? token : null);
 
     if (id && token) {

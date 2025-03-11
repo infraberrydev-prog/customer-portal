@@ -3,8 +3,6 @@ import { doPost, getRequestHeaders } from "../../api/api";
 import { ViewKppInformation } from "../../types/User/users";
 import { ResponseMetaData } from "../../types/Global/global";
 import { iCompanyMember } from "../../pages/InApp/MemberManagement/MemberTable/Columns";
-import { useAuthStore } from "stores/global/auth";
-import { shallow } from "zustand/shallow";
 
 const API_URL = import.meta.env.VITE_APP_URL;
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -82,7 +80,6 @@ export const getCompanyMembers = async ({ params }: iMemberDependentProps) => {
 };
 
 export const getMemberKppProfile = async ({ memberExternalID }: { memberExternalID: string }) => {
-  const [setUserKppProfile] = useAuthStore((store) => [store.setUserKppProfile], shallow);
   const data = {
     memberExternalID,
   };
@@ -100,12 +97,6 @@ export const getMemberKppProfile = async ({ memberExternalID }: { memberExternal
   const url = `${USER_API_URL}/users/get-konsulta-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
-  if (response?.data?.success) {
-    setUserKppProfile(response.data.konsulta);
-  } else {
-    setUserKppProfile(null);
-  }
-  console.log("member.ts resp: ", response.data.konsulta);
 
   return {
     konsulta: response.data.konsulta as ViewKppInformation,

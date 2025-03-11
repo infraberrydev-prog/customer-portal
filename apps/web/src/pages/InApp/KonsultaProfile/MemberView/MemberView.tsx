@@ -20,10 +20,7 @@ export interface Transactions {
 
 const MemberView = () => {
   const breakpoint = useBreakpoint();
-  const [userKppProfile] = useAuthStore(
-    (store) => [store.userKppProfile],
-    shallow
-  );
+  const [userKppProfile] = useAuthStore((store) => [store.userKppProfile], shallow);
 
   return (
     <div className={`user-view ${breakpoint}`}>
