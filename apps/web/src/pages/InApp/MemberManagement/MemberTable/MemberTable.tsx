@@ -22,7 +22,7 @@ import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
 import { getMemberManagement } from "services/memberManagement";
-// import { useAuthStore } from "stores/global/auth";
+import { useAuthStore } from "stores/global/auth";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -48,7 +48,7 @@ const MemberTable = () => {
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
-  // const { authUser } = useAuthStore();
+  const { authUser } = useAuthStore();
 
   const { showDialog } = useMNDialogStore();
 
@@ -80,7 +80,7 @@ const MemberTable = () => {
     }
 
     return {
-      accountId: 1, //authUser?.profile.accountId, static for the meantime as per allain
+      accountId: authUser?.profile.accountId,
       searchValue,
       pageNumber: page,
       displayPerPage: 10,

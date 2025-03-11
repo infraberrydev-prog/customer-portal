@@ -4,6 +4,10 @@ interface iMemberBatchUpload {
   processEndAt: string;
 }
 
+interface iDownloadMemberBatchUpload {
+  downloadUrls: string;
+}
+
 export interface iMemberResultBatchUpload {
   totalRecords: number;
   validRecords: number;
@@ -29,7 +33,7 @@ interface iMemberQRDetails {
 }
 
 export interface iMemberManagementProps {
-  accountId: number;
+  accountId: string | undefined;
   searchValue: string;
   pageNumber: number;
   displayPerPage: number;
@@ -61,6 +65,10 @@ export interface iMemberManagementResponse {
 
 export interface iMemberBatchUploadProps extends iDataResponse {
   data: iMemberBatchUpload
+}
+
+export interface iDownloadMemberBatchUploadProps extends iDataResponse {
+  data: iDownloadMemberBatchUpload
 }
 
 export interface iMemberResultBatchUploadProps extends iDataResponse {

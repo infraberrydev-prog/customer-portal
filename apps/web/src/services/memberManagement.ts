@@ -6,6 +6,7 @@ import {
   iMemberQRDetailsProps,
   iMemberManagementProps,
   iMemberManagementResponse,
+  iDownloadMemberBatchUploadProps,
 } from "types/User/memberManagement";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -45,6 +46,22 @@ export const memberBatchUploadResult = async ({
   const response = await doPost({ url, headers, data });
 
   return response.data as iMemberResultBatchUploadProps;
+};
+
+export const exportMemberBatchUploadResult = async ({
+  batch_id,
+}: {
+  batch_id: string;
+}) => {
+  const data = {
+    batchId: batch_id,
+  };
+
+  const url = `${USER_API_URL}/users/export-batch-upload-report`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as iDownloadMemberBatchUploadProps;
 };
 
 export const getMemberQRDetails = async ({

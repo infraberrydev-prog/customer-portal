@@ -25,6 +25,7 @@ const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
   const [selectedFile, setSelectedFile] = useState<File | null>();
   const [fileExeededError, setFileExeededError] = useState<boolean>(false);
+  const [batchId, setBatchId] = useState<string>("");
   const {
     fileSelected,
     fileError,
@@ -122,7 +123,7 @@ const MemberManagementForm = () => {
             <IonLabel className="add-member-upload-title">
               Upload file here:
             </IonLabel>
-            <MemberFileUpload />
+            <MemberFileUpload batch_id={batchId} />
             <div className="add-member-actions">
               <MNButton
                 className="add-member-save-btn"
@@ -154,6 +155,8 @@ const MemberManagementForm = () => {
                     setProgressValue(progressValue + 0.33);
 
                     if (uploadResult?.data?.batchId) {
+                      setBatchId(uploadResult?.data?.batchId);
+
                       // get result of batch upload
                       const result = await memberBatchUploadResult({
                         batch_id: uploadResult?.data?.batchId,
@@ -161,7 +164,7 @@ const MemberManagementForm = () => {
 
                       // console.info(result);
 
-                      setMemberResult(result?.metadata)
+                      setMemberResult(result?.metadata);
                     }
 
                     // progress bar make it work first

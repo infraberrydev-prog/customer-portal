@@ -24,7 +24,7 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
               goTo(
                 ROUTES_URL.memberManagement.viewMember.replace(
                   ":id",
-                  row.original.mediflexId.toString()
+                  row.original.memberExternalId.toString()
                 )
               );
             }}
