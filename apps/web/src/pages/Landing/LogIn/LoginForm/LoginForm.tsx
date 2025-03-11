@@ -151,6 +151,17 @@ const LoginForm = () => {
                 Forgot Password?
               </button>
             </div>
+            <div className="mn-policies-container text-center dark">
+              Can't log in?{" "}
+              <span
+                className="highlight-text"
+                onClick={() => {
+                  goTo(ROUTES_URL.loginCredentials);
+                }}
+              >
+                Get help
+              </span>
+            </div>
             <MNButton
               className="contact-btn-submit"
               disabled={hasEmptyFields}

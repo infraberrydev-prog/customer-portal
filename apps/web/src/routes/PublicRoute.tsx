@@ -5,8 +5,10 @@ import { Navigate } from "react-router-dom";
 import LogIn from "../pages/Landing/LogIn/LogIn";
 import ForgotPassword from "pages/Landing/ForgotPassword/ForgotPassword";
 import ResetPassword from "pages/Landing/ResetPassword/ResetPassword";
+import LoginCredentials from "pages/Landing/LoginCredentials/LoginCredentials";
 import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
+import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
 
 const PublicRoutes = () => {
   return [
@@ -26,8 +28,15 @@ const PublicRoutes = () => {
           path: ROUTES_URL.resetPassword,
         },
         {
+          element: <LoginCredentials />,
+          path: ROUTES_URL.loginCredentials,
+        },
+        {
           element: <ResetPassword type="setup" />,
           path: ROUTES_URL.setPassword,
+        },             {
+          path: ROUTES_URL.member.certificate,
+          element: <MemberCertificate />,
         },
       ],
     },

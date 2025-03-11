@@ -30,7 +30,11 @@ import MNFormSearchAutoComplete, {
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useEffect, useMemo } from "react";
 
-import { CIVIL_STATUS_CONFIG, GENDER_CONFIG } from "types/Global/constants";
+import {
+  CIVIL_STATUS_CONFIG,
+  NATIONALITY_CONFIG,
+  GENDER_CONFIG,
+} from "types/Global/constants";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { validateUserEmailExists } from "services/auth";
 import { useFormContext } from "react-hook-form";
@@ -250,14 +254,21 @@ const MemberInfoForm = () => {
     },
   };
 
-  const nationalityField: MNFormInputProps = {
+  const nationalityField: MNFormSelectInputProps = {
     label: "Nationality Field",
     name: "nationalityField",
     type: "text",
-    showRequiredMarker: true,
     placeholder: "Nationality Field",
+    showRequiredMarker: true,
+    selectOptions: Object.entries(NATIONALITY_CONFIG).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
     rules: {
-      required: "This field is required.",
+      required: "his field is required.",
     },
   };
 
@@ -434,7 +445,7 @@ const MemberInfoForm = () => {
         </div>
         <div className="mm-view-details-content cols-4">
           <div className="mn-flex">
-            <MNFormInput
+            <MNFormSelectInput
               className="mi-nationality-inputs"
               {...nationalityField}
             />
