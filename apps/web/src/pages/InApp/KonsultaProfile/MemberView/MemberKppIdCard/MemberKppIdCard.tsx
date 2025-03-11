@@ -19,7 +19,7 @@ const MemberKppIdCard = () => {
     (store) => [store.authUser, store.userKppProfile],
     shallow
   );
-
+  console.log("userkppprofile: ", userKppProfile);
   const userName =
     authUser && authUser.profile.personal
       ? `${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`
@@ -40,7 +40,7 @@ const MemberKppIdCard = () => {
           <IonLabel className="id-name mn-ellipsis">{userName}</IonLabel>
           <div className="mn-flex gap-8 item-center">
             <IonLabel className="id-number">
-              {userKppProfile ? userKppProfile.philhealth_id : "N/A"}
+              {userKppProfile ? userKppProfile.philHealthId : "N/A"}
             </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {userKppProfile

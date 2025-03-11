@@ -17,6 +17,7 @@ import dayjs from "dayjs";
 import { useAuthStore } from "../../../../stores/global/auth";
 //import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
+import { signUpKppUser } from "../../../../services/auth";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -47,7 +48,7 @@ const ConsentDialog = () => {
     try {
       const kppData = kppFormValues
         ? ({
-            philhealth_id: kppFormValues.philhealth_id,
+            philhealth_id: kppFormValues.philHealthId,
             membership_type: kppFormValues.memberType,
             registration_type: kppFormValues.registrationType,
             ...(kppFormValues.previousPackage && {
@@ -74,6 +75,26 @@ const ConsentDialog = () => {
               }),
           } as KPPInformation)
         : null;
+
+      if (authUser && kppData) {
+        console.log("Signing up KPP user with:", kppData);
+
+        await signUpKppUser({
+          email: authUser.profile.personal.email || "",
+          memberExternalID: authUser.profile.id,
+          kppInformation: kppData,
+        });
+        showToast("success", {
+          message:
+            "Successfully registered for KPP. Your profile has been updated.",
+          hideIcon: true,
+        });
+        // Optionally, refresh user data
+        // handleRefetchUserData(); // Uncomment if needed
+      } else {
+        console.error("Missing authUser or kppData:", { authUser, kppData });
+        showToast("error", { message: "Invalid sign-up data." });
+      }
 
       const userSignUp =
         signUpFormValues && !isEmpty(signUpFormValues)

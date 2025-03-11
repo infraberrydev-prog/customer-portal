@@ -222,6 +222,7 @@ export interface ViewKppInformation
     | "dependent"
   > {
   beneficiary_id: number;
+  philHealthId: string;
   member_previous_provider?: string;
   member_previous_provider_name?: string;
   member_first_choice_provider: string;

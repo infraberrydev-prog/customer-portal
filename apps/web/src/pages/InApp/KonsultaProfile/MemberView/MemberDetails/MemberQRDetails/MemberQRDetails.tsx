@@ -46,7 +46,9 @@ const MemberQRDetails = () => {
             <KeyValuePair
               className="qr-details-item provider"
               keyText="Konsulta Package Provider"
-              value={"Hi-Precision Diagnostics - Taguig"}
+              value={
+                (userKppProfile ? userKppProfile?.member_first_choice_provider_location_name : "") as string
+              }
               // TODO: as MVP temp - display dash
               // (userKppProfile
               //   ? userKppProfile?.member_first_choice_provider_name
@@ -57,7 +59,7 @@ const MemberQRDetails = () => {
               keyText="Date of Registration"
               value={
                 (authUser
-                  ? dayjs(authUser?.profile.personal.dateOfBirth).format(
+                  ? dayjs(userKppProfile?.lastDateUpdated).format(
                       "MM-DD-YYYY"
                     )
                   : "") as string

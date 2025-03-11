@@ -25,6 +25,9 @@ export interface State {
   userAllowedUrls: string[];
   setUserAllowedUrls: (userAllowedUrls: string[]) => void;
 
+  isKppMember: boolean;
+  setIsKppMember: (isKppMember: boolean) => void;
+
   cleanUpAuth: () => void;
 }
 
@@ -59,6 +62,9 @@ export const useAuthStore = createWithEqualityFn<
       userAllowedUrls: [],
       setUserAllowedUrls: (userAllowedUrls: string[]) =>
         set({ userAllowedUrls }),
+
+      isKppMember: false,
+      setIsKppMember: (isKppMember: boolean) => set({ isKppMember }),
     }),
     {
       name: "authUser", // name of the item in the storage (must be unique)

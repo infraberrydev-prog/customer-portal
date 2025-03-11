@@ -23,8 +23,11 @@ import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDeta
 import MemberLinkedIds from "pages/InApp/MemberLinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/MemberLinkedIds/MemberLinkAnId/MemberLinkAnId";
 import MemberVerifyAnId from "pages/InApp/MemberLinkedIds/MemberVerifyAnId/MemberVerifyAnId";
+import { useAuthStore } from "stores/global/auth";
 
 const PrivateRoutes = () => {
+  const { isKppMember } = useAuthStore();
+
   return [
     {
       element: <AuthenticatedContainer />,
@@ -38,6 +41,7 @@ const PrivateRoutes = () => {
             },
           ],
         },
+        ...(isKppMember ? [
         {
           element: <Outlet />, // accessPermision
           children: [
@@ -47,6 +51,7 @@ const PrivateRoutes = () => {
             },
           ],
         },
+        ] : []),
         {
           element: <Outlet />, // accessPermision
           children: [

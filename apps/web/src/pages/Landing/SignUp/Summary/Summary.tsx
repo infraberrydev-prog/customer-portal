@@ -61,7 +61,7 @@ const Summary = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-/*
+  /*
   const [ authUser, userKppProfile, setUserKppProfile ] = useAuthStore(
     (store) => 
       [store.authUser,
@@ -71,13 +71,10 @@ const Summary = () => {
     shallow); // this is for from member registration (need authenticated)
   //const isKPPMember = authUser && userKppProfile;
   */
-  const [ authUser, userKppProfile ] = useAuthStore(
-    (store) => 
-      [store.authUser,
-       store.userKppProfile,
-       store.setUserKppProfile
-      ], 
-    shallow); // this is for from member registration (need authenticated)
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile, store.setUserKppProfile],
+    shallow
+  ); // this is for from member registration (need authenticated)
   console.log("summary profile: ", userKppProfile);
 
   const { handleRefetchUserData } = useInitAuthUser();
@@ -97,15 +94,15 @@ const Summary = () => {
   const { handleSubmit, watch } = useFormMethods;
   const breakpoint = useBreakpoint();
   const [agreeConsentLabel, setAgreeConnsentLabel] = useState<string>("");
-
+  //console.log("kppform values: ", kppFormValues);
   useEffect(
     () =>
       setAgreeConnsentLabel(
-        kppFormValues?.philhealth_id
+        kppFormValues?.philHealthId
           ? "(REQUIRED) I confirm that I agree to the"
           : "I agree to the"
       ),
-    [kppFormValues?.philhealth_id]
+    [kppFormValues?.philHealthId]
   );
 
   const agreeConsentField: MNFormCheckboxProps = {
@@ -119,7 +116,6 @@ const Summary = () => {
   const isFormValid = !!watchAgree;
 
   const onSubmit: SubmitHandler<iSummaryForm> = () => {
-
     showDialog({ dialogComponent: <ConsentDialog />, hideCloseBtn: true });
   };
 
@@ -133,7 +129,7 @@ const Summary = () => {
             <SuccessStarsIcon />
             <IonLabel className="su-title">Successfully registered!</IonLabel>
             <IonLabel className="su-description">
-              {kppFormValues?.philhealth_id
+              {kppFormValues?.philHealthId
                 ? "Present the QR below to verify your registration."
                 : "A verification email will be sent to confirm your registration."}
             </IonLabel>
@@ -157,7 +153,7 @@ const Summary = () => {
         </div>
       )}
 
-      {isSuccess && kppFormValues?.philhealth_id ? (
+      {isSuccess && kppFormValues?.philHealthId ? (
         <QRInformation />
       ) : !isSuccess ? (
         <PersonalInformation />
@@ -167,11 +163,11 @@ const Summary = () => {
 
       <ContactInformation />
 
-      {kppFormValues?.philhealth_id && <BeneficiaryIdentification />}
+      {kppFormValues?.philHealthId && <BeneficiaryIdentification />}
 
       {!isSuccess && (
         <div className="fields-container box">
-          {kppFormValues?.philhealth_id && (
+          {kppFormValues?.philHealthId && (
             <div className="consent-content">
               <IonLabel className="field-title">
                 Certification and Consent for Data Processing and FPE
@@ -198,7 +194,7 @@ const Summary = () => {
         </div>
       )}
       {/* here is the buttons to download and print pdf hide it for the meantime */}
-      {isSuccess && kppFormValues?.philhealth_id && false && (
+      {isSuccess && kppFormValues?.philHealthId && false && (
         <div className="other-action-btn">
           <MNButton fill="outline" color="primary" onClick={() => {}}>
             <DownloadIcon /> Download
@@ -215,7 +211,6 @@ const Summary = () => {
             <MNButton
               onClick={() => {
                 if (authUser) {
-                  {/*setUserKppProfile(kppFormValues);*/} {/* To fix: check API call*/}
                   handleRefetchUserData();
                 }
                 goTo(authUser ? ROUTES_URL.home.index : ROUTES_URL.logIn);
@@ -246,7 +241,7 @@ const Summary = () => {
               onClick={() => {
                 const renderPage = authUser ? RENDER_KPP_PAGE : RENDER_PAGE;
                 setRenderPage(
-                  kppFormValues?.philhealth_id
+                  kppFormValues?.philHealthId
                     ? renderPage.kppForm
                     : RENDER_PAGE.signUp
                 );
