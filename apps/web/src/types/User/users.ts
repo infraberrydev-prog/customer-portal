@@ -25,7 +25,7 @@ export interface iMemberProfile {
   mediflexId: string;
   nationality: iGenericLookUpObj;
   placeOfBirth: {
-    country: string;
+    country: iGenericLookUpObj;
     province: iGenericLookUpObj;
     cityMunicipality: iGenericLookUpObj;
   };

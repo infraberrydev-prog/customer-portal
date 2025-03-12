@@ -3,10 +3,12 @@ import { UserIcon } from "assets/index";
 import "./ProfileInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
+import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
-  const isStatusActive = authUser?.profile?.status === "A";
+  const isStatusActive =
+    authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
@@ -14,8 +16,11 @@ const ProfileInfoWidget = () => {
       <div className="mn-flex column gap-16">
         <div className="profile-headline">
           <div className="profile-photo-content">
-            {isStatusActive && authUser?.biometricts?.faceUrl ? (
-              <IonImg src={authUser?.biometricts?.faceUrl} class="id-photo" />
+            {isStatusActive && authUser?.biometricts?.faceBiometricsUrl ? (
+              <IonImg
+                src={authUser?.biometricts?.faceBiometricsUrl}
+                class="id-photo"
+              />
             ) : (
               <UserIcon />
             )}

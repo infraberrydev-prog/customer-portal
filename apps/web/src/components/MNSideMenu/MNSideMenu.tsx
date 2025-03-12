@@ -9,14 +9,6 @@ import { useNavigateAnimation } from "../../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "./store";
 import * as pjson from "../../../package.json";
 
-export interface iSideMenuItem {
-  url: string;
-  text: string;
-  icon: React.ReactNode;
-  hidden?: boolean;
-  disabled?: boolean;
-}
-
 const MNSideMenu = () => {
   const { sideMenuItems } = useMNSideMenuStore();
   const breakpoint = useBreakpoint();

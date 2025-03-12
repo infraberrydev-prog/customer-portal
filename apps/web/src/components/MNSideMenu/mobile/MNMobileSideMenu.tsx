@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 
 import "./MNMobileSideMenu.scss";
 import { HeaderLogo } from "../../../assets";
@@ -8,13 +8,6 @@ import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation"
 import { useMNSideMenuStore } from "../store";
 import { menuController } from "@ionic/core/components";
 import * as pjson from "../../../../package.json";
-
-export interface iSideMenuItem {
-  url: string;
-  text: string;
-  icon: React.ReactNode;
-  hidden?: boolean;
-}
 
 const MNMobileSideMenu = () => {
   const { sideMenuItems } = useMNSideMenuStore();
