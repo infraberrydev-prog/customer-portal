@@ -7,7 +7,7 @@ import { iGenericLookUpObj } from "../Global/global";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
-  biometricts: iMemberBiometricts;
+  biometrics: iMemberbiometrics;
   emergencyContact: iMemberEmergencyContact;
   employmentInformation: iMemberEmployment;
   linkedIds: iMemberLinkedId[];
@@ -45,7 +45,7 @@ export interface iMemberPersonalInfo {
   motherMiddleName: string | null;
   motherLastName: string | null;
 }
-export interface iMemberBiometricts {
+export interface iMemberbiometrics {
   faceBiometricsUrl: null | string;
   eSignatureUrl: null | string;
 }
