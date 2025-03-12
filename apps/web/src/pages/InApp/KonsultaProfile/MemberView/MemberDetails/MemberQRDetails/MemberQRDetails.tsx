@@ -10,9 +10,7 @@ import { IonLabel } from "@ionic/react";
 const MemberQRDetails = () => {
   const breakpoint = useBreakpoint();
   const [authUser, userKppProfile] = useAuthStore(
-    (store) => [
-      store.authUser, 
-      store.userKppProfile],
+    (store) => [store.authUser, store.userKppProfile],
     shallow
   );
   console.log("user kpp profile: ", userKppProfile);
@@ -49,8 +47,8 @@ const MemberQRDetails = () => {
               className="qr-details-item provider"
               keyText="Konsulta Package Provider"
               value={
-                (userKppProfile ?
-                  `${userKppProfile.member_first_choice_provider_name} - ${userKppProfile.member_first_choice_provider_location_name}`
+                (userKppProfile
+                  ? `${userKppProfile.member_first_choice_provider_name} - ${userKppProfile.member_first_choice_provider_location_name}`
                   : "") as string
               }
             />
@@ -59,9 +57,7 @@ const MemberQRDetails = () => {
               keyText="Date of Registration"
               value={
                 (authUser
-                  ? dayjs(userKppProfile?.lastDateUpdated).format(
-                      "MM-DD-YYYY"
-                    )
+                  ? dayjs(userKppProfile?.dateRegistered).format("MM-DD-YYYY")
                   : "") as string
               }
             />

@@ -233,6 +233,7 @@ export interface ViewKppInformation
   member_previous_provider_location_name?: string;
   member_first_choice_provider_location_name: string;
   member_second_choice_provider_location_name: string;
+  dateRegistered: string;
   lastDateUpdated: string;
 }
 
