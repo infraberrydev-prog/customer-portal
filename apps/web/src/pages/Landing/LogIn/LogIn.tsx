@@ -21,6 +21,7 @@ import { validateOTPLogin } from "../../../services/auth";
 import { AxiosError } from "axios";
 import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
+import { useLoginCredentialsStore } from "../LoginCredentials/useLoginCredentialsStore";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -34,6 +35,8 @@ const LogIn = () => {
   const { goTo } = useNavigateAnimation();
 
   const [isVerifyError, setIsVerifyError] = useState(false);
+  const loginCredentialsData = useLoginCredentialsStore();
+  console.log("login credentials: ", loginCredentialsData);
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {

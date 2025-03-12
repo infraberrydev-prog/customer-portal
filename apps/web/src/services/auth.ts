@@ -11,6 +11,7 @@ import {
   MemberDetails,
   KPPInformation,
   iMemberDetails,
+  //iLogInCredentials
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -155,6 +156,18 @@ export const sendForgotPassword = async ({ email }: { email: string }) => {
 
 //   return response.data as ValidateUserPassword;
 // };
+
+export const validateLoginCredentials = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+    productCode: APP_PRODUCT_CODE,
+  };
+  const url = `${USER_API_URL}/auth/forgot-password`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data;
+};
 
 export const signUpUser = async (userSignUp: SignUpMediflex) => {
   const data = {

@@ -31,6 +31,7 @@ const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
   const { loginCredentialsData, setLoginCredentialsData } = useLoginCredentialsStore();
   const breakpoint = useBreakpoint();
+  console.log("Login Credentials Store: ", loginCredentialsData);
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
     mode: "onChange",
@@ -189,7 +190,7 @@ const LoginCredentialsForm = () => {
         <div className="form-fields">
           <FormProvider {...useFormMethods}>
             <div className="form-fields-checkbox">
-              <MNFormCheckbox {...noMiddleNameField} /> {/*TO DO: refactor MNInput for display of MNCheckbox based on boolean value*/}
+              <MNFormCheckbox {...noMiddleNameField} />
             </div>
             <div className="form-fields-title"> Member Details </div>
             <div className="form-fields-content">
@@ -226,8 +227,8 @@ const LoginCredentialsForm = () => {
               <MNButton
                 className="contact-btn-submit"
                 disabled={hasEmptyFields}
-                onClick={() => {
-                  handleSubmit(onSubmit)
+                onClick={ handleSubmit((data) => {
+                  onSubmit(data)
                   goTo(ROUTES_URL.logIn)
                   // TO DO: add integration for OTP based on email gotten from credentials given
                   /*<MNOtpScreen
@@ -235,7 +236,7 @@ const LoginCredentialsForm = () => {
                     handleSubmitOTP={handleSubmit}
                     isVerifyError={isVerifyError}
                   />*/
-                }}
+                })}
                 isFormComponent
               >
                 Submit
