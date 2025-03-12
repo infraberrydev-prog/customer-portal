@@ -11,8 +11,9 @@ import {
   MemberDetails,
   KPPInformation,
   iMemberDetails,
-  //iLogInCredentials
 } from "../types/User/users";
+import { iLogInCredentialsForm } from "pages/Landing/LoginCredentials/LoginCredentialsForm/LoginCredentialsForm";
+import { mapLoginCredentialsDataToApiFormat } from "pages/Landing/LoginCredentials/useLoginCredentialsStore";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
@@ -157,12 +158,9 @@ export const sendForgotPassword = async ({ email }: { email: string }) => {
 //   return response.data as ValidateUserPassword;
 // };
 
-export const validateLoginCredentials = async ({ email }: { email: string }) => {
-  const data = {
-    email,
-    productCode: APP_PRODUCT_CODE,
-  };
-  const url = `${USER_API_URL}/auth/forgot-password`;
+export const validateLoginCredentials = async ( loginData: iLogInCredentialsForm ) => {
+  const data = mapLoginCredentialsDataToApiFormat(loginData);
+  const url = `${USER_API_URL}/auth/identify-user`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 

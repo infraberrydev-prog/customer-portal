@@ -4,7 +4,7 @@ import { iSelectOptions } from "components/forms/MNFormSelectInput/MNFormSelectI
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
+import { useLoginCredentialsStore /*, mapLoginCredentialsDataToApiFormat*/ } from "../useLoginCredentialsStore";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormSelectInputProps, MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
@@ -14,6 +14,7 @@ import { useBreakpoint } from "utils/global";
 import { GENDER_CONFIG } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 //import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
+//import { validateLoginCredentials } from "services/auth";
 
 export interface iLogInCredentialsForm {
   firstName: string;
@@ -31,7 +32,6 @@ const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
   const { loginCredentialsData, setLoginCredentialsData } = useLoginCredentialsStore();
   const breakpoint = useBreakpoint();
-  console.log("Login Credentials Store: ", loginCredentialsData);
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
     mode: "onChange",
