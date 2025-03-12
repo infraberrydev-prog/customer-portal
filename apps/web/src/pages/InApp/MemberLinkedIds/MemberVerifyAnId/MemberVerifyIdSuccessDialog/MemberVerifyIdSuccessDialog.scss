@@ -1,0 +1,33 @@
+.health-config-confirmation-dialog {
+  padding: 24px;
+  width: 400px;
+
+  .health-config-icon {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+}
+.health-config-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.mn-health-config-btn {
+  --background-hover-opacity: 0;
+}
+
+.health-config-desc {
+  text-align: center;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.health-config-confirmation-dialog {
+  &.mobile, &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}

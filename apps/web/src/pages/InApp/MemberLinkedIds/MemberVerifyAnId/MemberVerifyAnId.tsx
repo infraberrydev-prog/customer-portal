@@ -18,7 +18,6 @@ import {
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
-import MemberLinkIdSuccessDialog from "../MemberLinkIdSuccessDialog/MemberLinkIdSuccessDialog";
 import {
   MNFormRadioBox,
   MNFormRadioBoxProps,
@@ -39,13 +38,17 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
+import { verifyMemberPin } from "services/memberManagement";
+import { useAuthStore } from "stores/global/auth";
+import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVerifyIdSuccessDialog";
 
 interface iVerifyAnIdForm {
   selectId: {
     id: string;
     value: string;
   };
-  verifyNationalIdBy: string;
+  idNumber: string;
+  verifyNationalIdBy?: string;
   idPhotoFront: File;
   idPhotoBack?: File;
 }
@@ -53,6 +56,7 @@ interface iVerifyAnIdForm {
 const MemberVerifyAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
+  const { authUser } = useAuthStore();
 
   const useFormMethods = useForm<iVerifyAnIdForm>({
     mode: "onChange",
@@ -62,6 +66,7 @@ const MemberVerifyAnId = () => {
         id: "",
         value: "",
       },
+      idNumber: "",
       verifyNationalIdBy: "",
     },
   });
@@ -72,11 +77,23 @@ const MemberVerifyAnId = () => {
 
   const onSubmit: SubmitHandler<iVerifyAnIdForm> = async (data) => {
     try {
-      console.log("API call here", data);
-      showDialog({
-        dialogComponent: <MemberLinkIdSuccessDialog />,
-        hideCloseBtn: true,
-      });
+      if (data.selectId.value === "philhealthId") {
+        const response = await verifyMemberPin({
+          externalId: String(authUser?.profile?.id),
+          philhealthId: data?.idNumber,
+        });
+        if (response.isValid && response.message === "Matched") {
+          showDialog({
+            dialogComponent: (
+              <MemberVerifyIdSuccessDialog
+                idTitle={VERIFY_IDS_CONFIG[data.selectId.value].name}
+                idNumber={data.idNumber}
+              />
+            ),
+            hideCloseBtn: true,
+          });
+        }
+      }
     } catch (error) {
       console.log("error -- ", error);
       showToast("error", {
