@@ -20,6 +20,9 @@ import {
   memberBatchUploadResult,
 } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { getApiErrorMsg } from "utils/global";
 
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
@@ -134,42 +137,52 @@ const MemberManagementForm = () => {
                     setIsSubmitted(true);
                     setUploadingOnprogress(true);
 
-                    // upload file and get url and filename from S3
-                    const response = await awsUploadFileToS3({
-                      file: selectedFile,
-                      prefix: "company_name",
-                    });
-
-                    // console.info(response);
-                    // progress bar make it work first
-                    setProgressValue(progressValue + 0.33);
-                    // pass the url, filename and accountid to able to save on db
-                    const uploadResult = await memberBatchUpload({
-                      accountId: authUser?.profile?.accountId, //authUser?.profile?.id,
-                      fileUrl: response?.fileUrl ?? "",
-                      filename: response?.filename ?? "",
-                    });
-
-                    // console.info(uploadResult);
-                    // progress bar make it work first
-                    setProgressValue(progressValue + 0.33);
-
-                    if (uploadResult?.data?.batchId) {
-                      setBatchId(uploadResult?.data?.batchId);
-
-                      // get result of batch upload
-                      const result = await memberBatchUploadResult({
-                        batch_id: uploadResult?.data?.batchId,
+                    try {
+                      // upload file and get url and filename from S3
+                      const response = await awsUploadFileToS3({
+                        file: selectedFile,
+                        prefix: "company_name",
                       });
 
-                      // console.info(result);
+                      // console.info(response);
+                      // progress bar make it work first
+                      setProgressValue(progressValue + 0.33);
+                      // pass the url, filename and accountid to able to save on db
+                      const uploadResult = await memberBatchUpload({
+                        accountId: authUser?.profile?.accountId, //authUser?.profile?.id,
+                        fileUrl: response?.fileUrl ?? "",
+                        filename: response?.filename ?? "",
+                      });
 
-                      setMemberResult(result?.metadata);
+                      // console.info(uploadResult);
+                      // progress bar make it work first
+                      setProgressValue(progressValue + 0.33);
+
+                      if (uploadResult?.data?.batchId) {
+                        setBatchId(uploadResult?.data?.batchId);
+
+                        // get result of batch upload
+                        const result = await memberBatchUploadResult({
+                          batch_id: uploadResult?.data?.batchId,
+                        });
+
+                        // console.info(result);
+
+                        setMemberResult(result?.metadata);
+                      }
+
+                      // progress bar make it work first
+                      // since there are 3 apis
+                      setProgressValue(1);
+                    } catch (error) {
+                      console.log("error -- ", error);
+                      const errorResp = getApiErrorMsg(
+                        error as unknown as AxiosError
+                      );
+                      showToast("error", {
+                        message: errorResp,
+                      });
                     }
-
-                    // progress bar make it work first
-                    // since there are 3 apis
-                    setProgressValue(1);
                   }
                 }}
                 disabled={

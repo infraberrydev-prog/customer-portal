@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import "./MemberTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
+import dayjs from "dayjs";
 
 import { useQuery } from "@tanstack/react-query";
 import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
@@ -54,7 +55,7 @@ const MemberTable = () => {
 
   console.log("selectedFilters ---- ", selectedFilters);
 
-  const { data: memberList } = useQuery({
+  const { data: memberList, refetch } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
     queryFn: async () => {
       const fetchData = await getMemberManagement({ ...filter });
@@ -85,13 +86,22 @@ const MemberTable = () => {
       pageNumber: page,
       displayPerPage: 10,
       sortBy: "name",
-      orderBy: "asc",
+      orderBy: selectedSort || "asc",
+      dateFrom: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateFrom).format("YYYY-MM-DD")
+        : undefined,
+      dateTo: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateTo).format("YYYY-MM-DD")
+        : undefined,
     };
-  }, [searchValue]);
+  }, [searchValue, selectedFilters, page, selectedSort]);
+
+  useEffect(() => {
+    refetch();
+  }, [filter]);
 
   useEffect(() => {
     console.info("recall");
-    console.info("@@@@@@", memberList)
     // set it into empty array to hide Encounters table for withou carespan
     if (memberList) {
       handleSetTableData(memberList as []);
@@ -168,6 +178,7 @@ const MemberTable = () => {
             handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
+            onResetFilter={() => setSelectedFilters(null)}
           />
         </div>
         <div className="add-member-cta">
