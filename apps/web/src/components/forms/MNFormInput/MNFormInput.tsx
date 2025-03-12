@@ -1,6 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import isEmpty from "lodash/isEmpty";
-import { IonButton, IonIcon, IonInput, IonLabel } from "@ionic/react";
+import {
+  IonButton,
+  IonCheckbox,
+  IonIcon,
+  IonInput,
+  IonLabel,
+} from "@ionic/react";
 import {
   alertCircleOutline,
   eyeOffOutline,
@@ -23,6 +29,8 @@ type OverriddentIonInputProps = Omit<
   "className" | "onIonChange" | "value"
 >;
 
+export const DEFAULT_NO_VALUE = "N/A";
+
 // see https://ionicframework.com/docs/api/input for the IonInput props
 export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   name: string;
@@ -38,6 +46,8 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   showOptionalMarker?: boolean;
   mask?: MaskitoOptions;
   customOnChange?: (value: string | null | undefined) => void;
+  noInputChck?: boolean;
+  noInputChckDescription?: string;
 }
 
 /**
@@ -70,6 +80,8 @@ export const MNFormInput = (props: MNFormInputProps) => {
     successMsg,
     showOptionalMarker,
     mask,
+    noInputChck,
+    noInputChckDescription,
     ...remainingProps
   } = props;
 
@@ -77,9 +89,12 @@ export const MNFormInput = (props: MNFormInputProps) => {
     control,
     formState: { errors },
     setError,
+    clearErrors,
+    setValue,
   } = useFormContext();
 
   const [showPassword, setShowPassword] = useState(false);
+  const [noInputValue, setNoInputValue] = useState(false);
 
   const hasErrors = !!get(errors, name);
 
@@ -101,6 +116,15 @@ export const MNFormInput = (props: MNFormInputProps) => {
     }
   };
 
+  useEffect(() => {
+    if (noInputValue && noInputChck) {
+      clearErrors(name);
+      setValue(name, DEFAULT_NO_VALUE);
+    } else if (!noInputValue && noInputChck) {
+      setValue(name, "");
+    }
+  }, [noInputValue, noInputChck]);
+
   return (
     <Controller
       control={control}
@@ -108,22 +132,39 @@ export const MNFormInput = (props: MNFormInputProps) => {
       render={({ field: { value, onChange } }) => {
         return (
           <div className="mn-input-cta ion-invalid">
-            {!isEmpty(label) && (
-              <IonLabel
-                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
-              >
-                {label}
-                {rules !== undefined &&
-                rules.required !== undefined &&
-                showRequiredMarker ? (
-                  <span className="required">*</span>
-                ) : showOptionalMarker ? (
-                  <span className="optional">(optional)</span>
-                ) : (
-                  <></>
-                )}
-              </IonLabel>
-            )}
+            <div className="mn-label-check-cntr">
+              {!isEmpty(label) && (
+                <IonLabel
+                  className={`mn-input-label ${
+                    isSmallDevice && "isSmallDevice"
+                  }`}
+                >
+                  {label}
+                  {rules !== undefined &&
+                  rules.required !== undefined &&
+                  showRequiredMarker ? (
+                    <span className="required">*</span>
+                  ) : showOptionalMarker ? (
+                    <span className="optional">(optional)</span>
+                  ) : (
+                    <></>
+                  )}
+                </IonLabel>
+              )}
+              {noInputChck && (
+                <div className="mn-no-input-chck">
+                  <IonCheckbox
+                    className="mn-no-checkbox"
+                    checked={noInputValue}
+                    onIonChange={() => setNoInputValue((prev) => !prev)}
+                  />
+                  <IonLabel className="mn-no-check-label">
+                    {noInputChckDescription ? noInputChckDescription : ""}
+                  </IonLabel>
+                </div>
+              )}
+            </div>
+
             <IonInput
               autocomplete="new-password"
               placeholder={
@@ -155,6 +196,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                 type === "tel" && "mn-tel-contact-number"
               }`} // !workaround istouched in react-hook-form not working??
               value={value || ""}
+              disabled={noInputValue}
               onIonInput={({ detail: { value } }) => {
                 onChange(value);
                 if (customOnChange !== undefined) {
@@ -203,7 +245,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
           </div>
         );
       }}
-      rules={rules}
+      {...(!noInputValue && { rules })}
     />
   );
 };

@@ -3,11 +3,11 @@ import {
   GenderType,
   MemberStatusType,
 } from "../Global/constants";
-import { iViewLocation } from "./location";
+import { iGenericLookUpObj } from "../Global/global";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
-  biometricts: iMemberBiometricts;
+  biometrics: iMemberbiometrics;
   emergencyContact: iMemberEmergencyContact;
   employmentInformation: iMemberEmployment;
   linkedIds: iMemberLinkedId[];
@@ -23,14 +23,11 @@ export interface iMemberProfile {
   statusDescription: string;
   personal: iMemberPersonalInfo;
   mediflexId: string;
-  nationality: {
-    code: string;
-    description: string;
-  };
+  nationality: iGenericLookUpObj;
   placeOfBirth: {
-    country: iViewLocation;
-    province: iViewLocation;
-    cityMunicipality: iViewLocation;
+    country: iGenericLookUpObj;
+    province: iGenericLookUpObj;
+    cityMunicipality: iGenericLookUpObj;
   };
 }
 
@@ -41,22 +38,16 @@ export interface iMemberPersonalInfo {
   suffix?: string;
   email: null | string;
   contactNumber: null | string;
-  gender: {
-    code: GenderType;
-    description: string;
-  };
+  gender: iGenericLookUpObj<GenderType>;
   dateOfBirth: string;
-  civilStatus: {
-    code: CivilStatusType;
-    description: string;
-  };
+  civilStatus: iGenericLookUpObj<CivilStatusType>;
   motherFirstName: string | null;
   motherMiddleName: string | null;
   motherLastName: string | null;
 }
-export interface iMemberBiometricts {
-  faceUrl: null | string;
-  signatureUrl: null | string;
+export interface iMemberbiometrics {
+  faceBiometricsUrl: null | string;
+  eSignatureUrl: null | string;
 }
 export interface iMemberEmployment {
   employeeId: string;
@@ -74,7 +65,7 @@ export interface iMemberAddresses {
 export interface iMemberEmergencyContact {
   name: string;
   address: string;
-  phone: string;
+  contactNumber: string;
 }
 
 export interface iMemberLinkedId {
@@ -90,9 +81,9 @@ export interface iMemberLinkedId {
 
 export interface iAddress {
   streetAddress: string;
-  province: iViewLocation;
-  cityMunicipality: iViewLocation;
-  barangay: iViewLocation;
+  province: iGenericLookUpObj;
+  cityMunicipality: iGenericLookUpObj;
+  barangay: iGenericLookUpObj;
   zipCode: string;
 }
 
@@ -240,6 +231,7 @@ export interface ViewKppInformation
     | "dependent"
   > {
   beneficiary_id: number;
+  philHealthId: string;
   member_previous_provider?: string;
   member_previous_provider_name?: string;
   member_first_choice_provider: string;
@@ -250,6 +242,7 @@ export interface ViewKppInformation
   member_previous_provider_location_name?: string;
   member_first_choice_provider_location_name: string;
   member_second_choice_provider_location_name: string;
+  dateRegistered: string;
   lastDateUpdated: string;
 }
 

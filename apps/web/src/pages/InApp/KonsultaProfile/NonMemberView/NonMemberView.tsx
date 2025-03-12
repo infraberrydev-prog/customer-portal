@@ -5,11 +5,11 @@ import PHicon from "assets/genericPNG/phil-health-Icon.png";
 import ROUTES_URL from "routes/constants/routes";
 import { chevronForward } from "ionicons/icons";
 import { MNButton } from "../../../../components/MNButton/MNButton";
-import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+//import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 
 const NonMemberView = () => {
   const breakpoint = useBreakpoint();
-  const { goTo } = useNavigateAnimation();
+  //const { goTo } = useNavigateAnimation();
 
   return (
     <div className={`guest-home ${breakpoint}`}>
@@ -35,7 +35,12 @@ const NonMemberView = () => {
           </div>
           <div className="gc-actions">
             <MNButton
-              onClick={() => goTo(ROUTES_URL.member.index)}
+              onClick={() => {
+                window.open(
+                  ROUTES_URL.member.index, 
+                  "_blank"
+                );
+              }}
               children={
                 <>
                   Be a Konsulta Member&nbsp;

@@ -61,11 +61,23 @@ const Summary = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow); // this is for from member registration (need authenticated)
+  /*
+  const [ authUser, userKppProfile, setUserKppProfile ] = useAuthStore(
+    (store) => 
+      [store.authUser,
+       store.userKppProfile,
+       store.setUserKppProfile
+      ], 
+    shallow); // this is for from member registration (need authenticated)
+  //const isKPPMember = authUser && userKppProfile;
+  */
+  const [authUser, userKppProfile] = useAuthStore(
+    (store) => [store.authUser, store.userKppProfile, store.setUserKppProfile],
+    shallow
+  ); // this is for from member registration (need authenticated)
+  console.log("summary profile: ", userKppProfile);
 
   const { handleRefetchUserData } = useInitAuthUser();
-
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
@@ -81,7 +93,7 @@ const Summary = () => {
   const { handleSubmit, watch } = useFormMethods;
   const breakpoint = useBreakpoint();
   const [agreeConsentLabel, setAgreeConnsentLabel] = useState<string>("");
-
+  //console.log("kppform values: ", kppFormValues);
   useEffect(
     () =>
       setAgreeConnsentLabel(

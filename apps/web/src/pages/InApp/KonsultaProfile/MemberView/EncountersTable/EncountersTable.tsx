@@ -59,7 +59,6 @@ const EncountersTable = () => {
     handleLoadMoreData,
     handleSetSearchValue,
     searchValue,
-
     selectedRows,
     handleRowSelection,
   } = useMNTableUtil();

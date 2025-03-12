@@ -185,13 +185,16 @@ export const signUpUser = async (userSignUp: SignUpMediflex) => {
 
 export const signUpKppUser = async ({
   email,
+  memberExternalID,
   kppInformation,
 }: {
   email: string;
+  memberExternalID: string;
   kppInformation: KPPInformation;
 }) => {
   const data = {
     email,
+    memberExternalID,
     data: kppInformation,
   };
   const url = `${USER_API_URL}/users/signup/kpp`;
@@ -215,6 +218,7 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     data,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
+  console.log("api data: ", apiData);
   return apiData;
 };
 

@@ -16,7 +16,9 @@ import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
 const MemberCardDialog = () => {
   const { setIsOpen } = useMNDialogStore();
   const [authUser, userKppProfile] = useAuthStore(
-    (store) => [store.authUser, store.userKppProfile],
+    (store) => [
+      store.authUser, 
+      store.userKppProfile],
     shallow
   );
 

@@ -10,7 +10,24 @@ export interface iApiResponse<T = unknown> {
   };
   data: T;
   meta?: ResponseMetaData;
+  error?: string;
+  message?: string;
+  statusCode?: string;
 }
+
+export interface iSideMenuItem {
+  url: string;
+  text: string;
+  icon: React.ReactNode;
+  hidden?: boolean;
+  disabled?: boolean;
+}
+
+export interface iGenericLookUpObj<T = unknown> {
+  code: T;
+  description: string;
+}
+
 export interface iParams {
   searchValue?: string;
   pageNumber?: number;
@@ -27,4 +44,16 @@ export interface ResponseMetaData {
   totalNumber: number;
   totalPages: number;
   displayPage: number;
+}
+
+export interface MNDeviceInfo {
+  platform: string; // OS Name (Windows, macOS, iOS, Android)
+  osVersion: string; // OS Version (10, 11, 12, etc.)
+  browser: string; // Browser Name (Chrome, Safari, Firefox)
+  browserVersion: string; // Browser Version (117.0.5938.132)
+  deviceType: string;
+  deviceModel: string;
+  deviceVendor: string;
+  cpu: string; // CPU Architecture (arm64, x86)
+  userAgent: string; // Full User-Agent String
 }

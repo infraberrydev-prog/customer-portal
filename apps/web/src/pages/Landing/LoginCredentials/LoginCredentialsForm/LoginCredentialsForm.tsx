@@ -1,24 +1,33 @@
-import "./LoginCredentialsForm.scss"
+import "./LoginCredentialsForm.scss";
 import { useMemo } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
 import { iSelectOptions } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
-import { MNFormSelectInputProps, MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import {
+  MNFormSelectInputProps,
+  MNFormSelectInput,
+} from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
-import { MNFormCheckbox, MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { GENDER_CONFIG } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
+} from "utils/lib/validations";
 import { validateLoginCredentials } from "services/auth";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 
 export interface iLogInCredentialsForm {
   first_name: string;
   middle_name: string;
-  no_middle_name?: boolean;
   last_name: string;
   extension_name?: string;
   gender: iSelectOptions;
@@ -46,17 +55,17 @@ const LoginCredentialsForm = () => {
     },
   });
   const { handleSubmit, watch } = useFormMethods;
-  const formWatch = watch([
-    "first_name",
-    "middle_name",
-    "last_name",
-    "gender",
-    "birth_year",
-    "mother_maiden_first_name",
-    "mother_maiden_last_name",
-  ]) || [];
+  const formWatch = 
+    watch([
+      "first_name",
+      "middle_name",
+      "last_name",
+      "gender",
+      "birth_year",
+      "mother_maiden_first_name",
+      "mother_maiden_last_name",
+    ]) || [];
 
-  const noMiddleNameCheck = watch("no_middle_name");
   const hasEmptyFields = useMemo(() => {
     return formWatch.some((field, index) => {
       const fieldNames = [
@@ -69,10 +78,15 @@ const LoginCredentialsForm = () => {
         "mother_maiden_last_name",
       ];
       const fieldName = fieldNames[index];
-      if (fieldName === "middle_name" && noMiddleNameCheck) { return false; }
+      if (fieldName === "middle_name") {
+        return false;
+      }
+      if (typeof field === "object" && field !== null) {
+        return !field.value;
+      }
       return !field || field === "";
     });
-  }, [formWatch, noMiddleNameCheck]);
+  }, [formWatch]);
 
   const onSubmit: SubmitHandler<iLogInCredentialsForm> = async (data) => {
     const loginCredentialsData = {
@@ -89,6 +103,7 @@ const LoginCredentialsForm = () => {
       setEmailAddress(response.email);
       setMaskedEmailAddress(response.masked_email);
       setRenderPage(1);
+      goTo(ROUTES_URL.logIn);
     } else {
       setEmailAddress("");
       setMaskedEmailAddress("");
@@ -111,16 +126,16 @@ const LoginCredentialsForm = () => {
     type: "text",
     placeholder: "Enter Middle Name",
     showRequiredMarker: true,
-    disabled: noMiddleNameCheck,
+    maxlength: DEFAULT_MAX,
+    noInputChck: true,
+    noInputChckDescription: "No middle name",
     rules: {
-      required: noMiddleNameCheck ? false : "This field is required.",
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("middle name"),
     },
   };
-  const noMiddleNameField: MNFormCheckboxProps = {
-    label: `No Middle Name`,
-    name: "no_middle_name",
-    className: "ion-no-padding ion-no-margin",
-  };
+
   const lastNameField: MNFormInputProps = {
     label: "Last Name",
     name: "last_name",
@@ -137,7 +152,19 @@ const LoginCredentialsForm = () => {
     type: "text",
     showOptionalMarker: true,
     placeholder: "Jr., Sr., I, II, III, etc.",
+    rules: {
+      maxLength: {
+        value: 3,
+        message: getMaxLengthValidationMsg(3),
+      },
+      minLength: {
+        value: 1,
+        message: getMinLengthValidationMsg(1),
+      },
+      ...SUFFIX_EXTN_PATTERN("Extension / Suffix"),
+    },
   };
+
   const genderField: MNFormSelectInputProps = {
     label: "Gender",
     name: "gender",
@@ -186,70 +213,68 @@ const LoginCredentialsForm = () => {
   };
 
   return (
-    <div className={`login-credentials-form-contents ${breakpoint}`}>
-      <div className="login-form-credentials-card mn-card secondary mn-border-color">
-        <div className="form-title-desc dark">
-          <div className="form-title">{`Can't Login?`}</div>
-          <div className="su-note-box">
-            <IonLabel className="su-note">
-              Enter your credentials to identify your existing account and receive an OTP at your registered email address.
-            </IonLabel>
+    <div
+      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color`}
+    >
+      <div className="form-title-desc dark">
+        <div className="form-title">{`Can't Login?`}</div>
+        <div className="su-note-box">
+          <IonLabel className="su-note">
+            Enter your credentials to identify your existing account and receive
+            an OTP at your registered email address.
+          </IonLabel>
+        </div>
+      </div>
+
+      <div className="cant-login-form-fields">
+        <FormProvider {...useFormMethods}>
+          <div className="cant-login-form-fields-title"> Member Details </div>
+          <div className="cant-login-form-fields-content">
+            <div className="cant-login-form-fields-content column">
+              <MNFormInput {...firstNameField} />
+              <MNFormInput {...lastNameField} />
+              <MNFormSelectInput {...genderField} />
+            </div>
+            <div className="cant-login-form-fields-content column">
+              <MNFormInput {...middleNameField} />
+              <MNFormInput {...extensionNameField} />
+              <MNFormInput {...birthYearField} />
+            </div>
           </div>
-        </div>
 
-        <div className="form-fields">
-          <FormProvider {...useFormMethods}>
-            <div className="form-fields-checkbox">
-              <MNFormCheckbox {...noMiddleNameField} />
+          <div className="cant-login-form-fields-title">
+            {" "}
+            Mother's Maiden Name{" "}
+          </div>
+          <div className="cant-login-form-fields-content">
+            <div className="cant-login-form-fields-content column">
+              <MNFormInput {...mothersFirstNameField} />
+              <MNFormInput {...mothersLastNameField} />
             </div>
-            <div className="form-fields-title"> Member Details </div>
-            <div className="form-fields-content">
-              <div className="form-fields-content column">
-                <MNFormInput {...firstNameField} />
-                <MNFormInput {...lastNameField} />
-                <MNFormSelectInput {...genderField} />
-              </div>
-              <div className="form-fields-content column">
-                <MNFormInput {...middleNameField} />
-                <MNFormInput {...extensionNameField} />
-                <MNFormInput {...birthYearField} />
-              </div>
-            </div>
-            
-            <div className="form-fields-title"> Mother's Maiden Name </div>
-            <div className="form-fields-content">
-              <div className="form-fields-content column">
-                <MNFormInput {...mothersFirstNameField} />
-                <MNFormInput {...mothersLastNameField} />
-              </div>
-            </div>
+          </div>
 
-            <div className="submit-btn">
-              <MNButton
-                className="login-credentials-btn-back"
-                color={"fill"}
-                onClick={() => goTo(ROUTES_URL.logIn)}
-                isFormComponent
-              >
-                Cancel
-              </MNButton>
-              <MNButton
-                className="contact-btn-submit"
-                disabled={hasEmptyFields}
-                onClick={ handleSubmit((data) => {
-                  onSubmit(data)
-                  goTo(ROUTES_URL.logIn)
-                })}
-                isFormComponent
-              >
-                Submit
-              </MNButton>
-            </div>
-          </FormProvider>
-        </div>
+          <div className="submit-btn">
+            <MNButton
+              className="login-credentials-btn-back"
+              color={"fill"}
+              onClick={() => goTo(ROUTES_URL.logIn)}
+              isFormComponent
+            >
+              Cancel
+            </MNButton>
+            <MNButton
+              className="contact-btn-submit"
+              disabled={hasEmptyFields}
+              onClick={handleSubmit(onSubmit)}
+              isFormComponent
+            >
+              Submit
+            </MNButton>
+          </div>
+         </FormProvider>
       </div>
     </div>
   );
-}
+};
 
-export default LoginCredentialsForm
+export default LoginCredentialsForm;

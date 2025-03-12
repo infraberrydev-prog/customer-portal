@@ -52,6 +52,14 @@
       margin-left: auto;
     }
   }
+  
+  &.tablet {
+    .konsulta-encounter-table {
+      .search-encounter-cntr {
+        margin-left: 15px;
+      }
+    }
+  }
 }
 
 .konsulta-encounter-table {

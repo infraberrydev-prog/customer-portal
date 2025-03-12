@@ -1,40 +1,98 @@
 .member-qr-details {
   display: flex;
   gap: 24px;
+  flex-direction: column;
   margin: 24px 0px 24px 23px;
-  .qr-code-cntr {
-    min-width: 112px;
+  width: 100%;
+  .member-qr-details-header {
+    color: #21272A;
+    font-weight: 800;
   }
-  .qr-details-items {
+  .member-qr-details-content {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
-    .qr-details-item {
-      width: 247px;
-      text-overflow: ellipsis;
-      text-wrap: nowrap;
-      overflow: hidden;
-      white-space: nowrap;
-      &.half {
-        width: 123px;
-      }
-      &.provider {
-        width: 340px;
+    flex-direction: row;
+    column-gap: 10px;
+    .kpp-member-details-note {
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      color: #60656d;
+    }
+    .kpp-member-details-redirect {
+      cursor: pointer;
+      color: var(--ion-color-primary);
+    }
+    .qr-code-cntr {
+      min-width: 112px;
+    }
+    .qr-details-items {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      width: 90%;
+      .qr-details-item {
+        //width: 247px;
+        width: 100%;
+        text-overflow: ellipsis;
+        text-wrap: no-wrap;
+        overflow: hidden;
+        white-space: no-wrap;
+        margin: 0 20px 0 0;
+        //&.number {
+        //  max-width: 150px;
+        //}
+        //&.half {
+        //  max-width: 130px;
+        //}
+        //&.provider {
+        //  max-width: 350px;
+       // }
       }
     }
   }
+}
 
-  &.tablet,
-  &.mobile {
-    .qr-details-items {
-      gap: 8px;
-    }
-    .qr-details-items {
-      .qr-details-item {
-        &.provider {
-          width: 275px;
+
+.mobile {
+  .member-qr-details {
+    max-width: 250px;
+    .member-qr-details-content {
+      flex-direction: column;
+      .qr-details-items {
+        margin-top: 10px;
+        .mn-flex {
+          flex-direction: column;
+          margin-bottom: 20px;
+        }
+        .qr-details-item {
+          &.provider {
+            width: 300px;
+          }
         }
       }
     }
   }
+}
+
+.tablet {
+  .member-qr-details {
+    max-width: 500px;
+    .member-qr-details-content {
+      .qr-details-items {
+        .mn-flex {
+          flex-direction: column;
+          margin-bottom: 10px;
+        }
+        .qr-details-item {
+          &.provider {
+            width: 500px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.kpp-member-qr-card.mn-card.secondary.mn-bd-color {
+  border: none;
 }

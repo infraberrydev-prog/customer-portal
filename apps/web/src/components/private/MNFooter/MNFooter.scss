@@ -39,12 +39,17 @@
     flex-direction: column;
     padding: 0px 16px;
     width: 100%;
+    .mn-footer-link-container {
+      font-size: 10px;
+    }
     .footer-container {
       row-gap: 4px;
       justify-content: space-between;
       .mn-private-footer-links {
+        margin: 0 20px;
         width: 100%;
         justify-content: space-between;
+        font-size: 14px;
       }
     }
   }
