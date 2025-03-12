@@ -29,17 +29,17 @@ const moduleCheckItems = [
     categoriesCheck: [
       {
         label: `Member Management`,
-        name: "member",
+        name: "Member Management",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Audit Trail`,
-        name: "audit",
+        name: "Audit Trail",
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `User Sessions`,
-        name: "user-session",
+        label: `User Session`,
+        name: "User Session",
         className: "ion-no-padding ion-no-margin",
       },
     ],
@@ -103,6 +103,7 @@ const AuditTrailTable = () => {
     console.info(searchValue);
     return {
       searchValue,
+      module: selectedFilters?.list?.split(",") || [],
       pageNumber: page,
       displayPerPage: 10,
       sortBy: "name",

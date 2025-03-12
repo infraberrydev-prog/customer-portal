@@ -53,8 +53,8 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
       const { goTo } = useNavigateAnimation();
       if (row.original.module === "Member Management") {
         if (
-          row.original.action === "Add Member" ||
-          row.original.action === "Delete Member"
+          row.original.action === "Add Members" ||
+          row.original.action === "Delete Members"
         ) {
           return (
             <div className="text-left">
