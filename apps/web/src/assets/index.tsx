@@ -56,6 +56,7 @@ import UserIcon from "./user-icon.svg?react";
 import KppLogo from "./kpp/kpp-logo.svg?react";
 import CareSpanLogo from "./kpp/carespan-logo.svg?react";
 import TaguigLogo from "./locationLogos/taguig.svg?react";
+import CareTechLogo from "./kpp/caretech-logo.svg?react";
 
 export {
   SiteLogo,
@@ -113,4 +114,5 @@ export {
   MediflexSmallLogo,
   MediflexWatermark,
   VerifiedGreenIcon,
+  CareTechLogo,
 };

@@ -15,6 +15,14 @@ export interface iApiResponse<T = unknown> {
   statusCode?: string;
 }
 
+export interface iSideMenuItem {
+  url: string;
+  text: string;
+  icon: React.ReactNode;
+  hidden?: boolean;
+  disabled?: boolean;
+}
+
 export interface iGenericLookUpObj<T = unknown> {
   code: T;
   description: string;

@@ -68,6 +68,7 @@ const LogIn = () => {
             : response.member.personalEmail
             ? response.member.personalEmail
             : "",
+          id: response.member.externalId,
           token: response.access,
         });
       }

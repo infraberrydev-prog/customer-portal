@@ -26,6 +26,30 @@ export const MEMBER_STATUS_MAP: Record<MemberStatusType, string> = {
   A: "Active",
   D: "Deactivated",
 };
+export const MEMBER_STATUS_CONFIG: Record<
+  MemberStatusType,
+  {
+    id: MemberStatusType;
+    name: string;
+  }
+> = {
+  A: {
+    id: "A",
+    name: "Deactivated",
+  },
+  E: {
+    id: "E",
+    name: "Enrolled",
+  },
+  D: {
+    id: "D",
+    name: "Deactivated",
+  },
+  VP: {
+    id: "A",
+    name: "Verified Person",
+  },
+};
 
 // Civil Status Map
 export const CIVIL_STATUS_MAP: Record<CivilStatusType, string> = {
@@ -295,7 +319,7 @@ export const NATIONALITY_CONFIG: Record<
   N: {
     id: "N",
     name: "Non Filipino",
-  }
+  },
 };
 
 // iStaticOptions Interface

@@ -7,7 +7,7 @@ import { iGenericLookUpObj } from "../Global/global";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
-  biometricts: iMemberBiometricts;
+  biometrics: iMemberbiometrics;
   emergencyContact: iMemberEmergencyContact;
   employmentInformation: iMemberEmployment;
   linkedIds: iMemberLinkedId[];
@@ -25,7 +25,7 @@ export interface iMemberProfile {
   mediflexId: string;
   nationality: iGenericLookUpObj;
   placeOfBirth: {
-    country: string;
+    country: iGenericLookUpObj;
     province: iGenericLookUpObj;
     cityMunicipality: iGenericLookUpObj;
   };
@@ -45,9 +45,9 @@ export interface iMemberPersonalInfo {
   motherMiddleName: string | null;
   motherLastName: string | null;
 }
-export interface iMemberBiometricts {
-  faceUrl: null | string;
-  signatureUrl: null | string;
+export interface iMemberbiometrics {
+  faceBiometricsUrl: null | string;
+  eSignatureUrl: null | string;
 }
 export interface iMemberEmployment {
   employeeId: string;
@@ -65,7 +65,7 @@ export interface iMemberAddresses {
 export interface iMemberEmergencyContact {
   name: string;
   address: string;
-  phone: string;
+  contactNumber: string;
 }
 
 export interface iMemberLinkedId {
@@ -222,6 +222,7 @@ export interface ViewKppInformation
     | "dependent"
   > {
   beneficiary_id: number;
+  philHealthId: string;
   member_previous_provider?: string;
   member_previous_provider_name?: string;
   member_first_choice_provider: string;
@@ -232,6 +233,7 @@ export interface ViewKppInformation
   member_previous_provider_location_name?: string;
   member_first_choice_provider_location_name: string;
   member_second_choice_provider_location_name: string;
+  dateRegistered: string;
   lastDateUpdated: string;
 }
 

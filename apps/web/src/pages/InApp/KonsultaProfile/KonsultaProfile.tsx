@@ -1,55 +1,55 @@
-import { useMemo } from "react";
-import { IonIcon } from "@ionic/react";
-import { chevronForward } from "ionicons/icons";
+//import { IonIcon } from "@ionic/react";
+//import { chevronForward } from "ionicons/icons";
 import "./KonsultaProfile.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import NonMemberView from "./NonMemberView/NonMemberView";
+//import NonMemberView from "./NonMemberView/NonMemberView";
 import MemberView from "./MemberView/MemberView";
-import { useAuthStore } from "../../../stores/global/auth";
+//import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
-import KPPBanner from "./KPPBanner/KPPBanner";
-import { MNButton } from "../../../components/MNButton/MNButton";
+//import KPPBanner from "./KPPBanner/KPPBanner";
+//import { MNButton } from "../../../components/MNButton/MNButton";
 
 const KonsultaProfile = () => {
   const breakpoint = useBreakpoint();
-  const { authUser, userKppProfile } = useAuthStore();
 
+/*const { authUser, userKppProfile } = useAuthStore();
   const renderPageView = useMemo(() => {
     const isKPPMember = authUser && userKppProfile;
-    return isKPPMember ? ( // TODO:
+    console.log("userKppProfile: ", userKppProfile);
+    console.log("isKPPMember: ", isKPPMember);
+    return isKppMember ? ( // TODO:
       // TODO: API integration - hardcoded to simulate member non member
       <MemberView />
     ) : (
-      <NonMemberView />
+      <>
+        <div className="gc-banner-cntr">
+          <KPPBanner />
+          <MNButton
+            fill="outline"
+            className="learn-konsulta-btn"
+            onClick={() => {
+              window.open(
+                "https://www.philhealth.gov.ph/konsulta/",
+                "_blank"
+              );
+            }}
+            children={
+              <>
+                Learn more about Konsulta &nbsp;
+                <IonIcon src={chevronForward} />
+              </>
+            }
+          />
+        </div>
+        <NonMemberView />
+      </>
     );
-  }, [authUser]);
+  }, [authUser]);*/
 
   return (
     <MNPageNavAnimation>
-      <div className={`in-app-main-screen ${breakpoint}`}>
-        <div className={`konsulta-contents ${breakpoint}`}>
-          <div className="gc-banner-cntr">
-            <KPPBanner />
-            <MNButton
-              fill="outline"
-              className="learn-konsulta-btn"
-              onClick={() => {
-                window.open(
-                  "https://www.philhealth.gov.ph/konsulta/",
-                  "_blank"
-                );
-              }}
-              children={
-                <>
-                  Learn more about Konsulta &nbsp;
-                  <IonIcon src={chevronForward} />
-                </>
-              }
-            />
-          </div>
-
-          {renderPageView}
-        </div>
+      <div className={`konsulta-contents ${breakpoint}`}>
+        <MemberView />
       </div>
     </MNPageNavAnimation>
   );
