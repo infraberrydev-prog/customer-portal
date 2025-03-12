@@ -79,21 +79,14 @@ export const getCompanyMembers = async ({ params }: iMemberDependentProps) => {
   return data;
 };
 
-export const getMemberKppProfile = async ({ memberExternalID }: { memberExternalID: string }) => {
+export const getMemberKppProfile = async ({
+  memberExternalID,
+}: {
+  memberExternalID: string;
+}) => {
   const data = {
     memberExternalID,
   };
-  // simulate hr account
-  /*
-  if (email.toLowerCase().includes("hr")) {
-    const response = {
-      konsulta: { ...konsulta, email: email },
-    };
-
-    return {
-      konsulta: response.konsulta as ViewKppInformation,
-    };
-  } */
   const url = `${USER_API_URL}/users/get-konsulta-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });

@@ -9,16 +9,13 @@ import { shallow } from "zustand/shallow";
 
 export const useInitAuthUser = () => {
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authToken, setAuthToken, setAuthUser, externalId, setExternalId, setUserKppProfile, setIsKppMember] =
+  const [authToken, setAuthToken, setAuthUser, setUserKppProfile] =
     useAuthStore(
       (store) => [
         store.authToken,
         store.setAuthToken,
         store.setAuthUser,
-        store.externalId,
-        store.setExternalId,
         store.setUserKppProfile,
-        store.setIsKppMember,
       ],
       shallow
     );
@@ -43,15 +40,17 @@ export const useInitAuthUser = () => {
     data: respKonsultaProfile,
     isFetching: fetchingKppProfile,
     refetch: refetchKPPProfile,
-  //  isError: errorKppProfile,
+    //  isError: errorKppProfile,
   } = useQuery({
-    queryKey: ["GET_MEMBER_KPP_PROFILE", externalId],
+    queryKey: ["GET_MEMBER_KPP_PROFILE", respUserDetails],
     queryFn: async () => {
-      if (!externalId) return null;
-      const resp = await getMemberKppProfile({ memberExternalID: externalId });
+      if (!respUserDetails) return null;
+      const resp = await getMemberKppProfile({
+        memberExternalID: respUserDetails.data.profile.id,
+      });
       return resp;
     },
-    enabled: !!externalId && !!authToken,
+    enabled: !!authToken,
     refetchOnWindowFocus: false,
     retry: false,
   });
@@ -62,7 +61,6 @@ export const useInitAuthUser = () => {
         setAuthUser({ ...respUserDetails.data });
       }
       if (respKonsultaProfile) {
-        setIsKppMember(true);
         setUserKppProfile({ ...respKonsultaProfile.konsulta });
       }
     }
@@ -70,7 +68,7 @@ export const useInitAuthUser = () => {
     respUserDetails,
     respKonsultaProfile,
     fetchingUserProfile,
-    fetchingKppProfile
+    fetchingKppProfile,
   ]);
 
   const handleFetchUser = ({
@@ -83,7 +81,6 @@ export const useInitAuthUser = () => {
     token?: AuthToken;
   }) => {
     setUserEmail(email);
-    setExternalId(id);
     setAuthToken(token ? token : null);
 
     if (id && token) {

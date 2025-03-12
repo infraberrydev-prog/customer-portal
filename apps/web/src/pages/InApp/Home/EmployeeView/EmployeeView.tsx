@@ -32,12 +32,12 @@ const HOME_OPTIONS = [
 ];
 
 const EmployeeView = () => {
-  const { authUser, isKppMember } = useAuthStore();
+  const { authUser, userKppProfile } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const kppSignUp = useMemo(() => {
-    if (!isKppMember) return <NonMemberView />;
-  }, [isKppMember]);
+    if (!userKppProfile) return <NonMemberView />;
+  }, [userKppProfile]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
