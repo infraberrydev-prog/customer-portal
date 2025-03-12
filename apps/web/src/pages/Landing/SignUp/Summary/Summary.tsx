@@ -78,7 +78,6 @@ const Summary = () => {
   console.log("summary profile: ", userKppProfile);
 
   const { handleRefetchUserData } = useInitAuthUser();
-
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 

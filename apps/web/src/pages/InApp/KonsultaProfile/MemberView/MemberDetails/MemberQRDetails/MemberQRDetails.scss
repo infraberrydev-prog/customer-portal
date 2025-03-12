@@ -50,16 +50,43 @@
       }
     }
   }
+}
 
-  &.tablet,
-  &.mobile {
-    .qr-details-items {
-      gap: 4px;
+
+.mobile {
+  .member-qr-details {
+    max-width: 250px;
+    .member-qr-details-content {
+      flex-direction: column;
+      .qr-details-items {
+        margin-top: 10px;
+        .mn-flex {
+          flex-direction: column;
+          margin-bottom: 20px;
+        }
+        .qr-details-item {
+          &.provider {
+            width: 300px;
+          }
+        }
+      }
     }
-    .qr-details-items {
-      .qr-details-item {
-        &.provider {
-          width: 275px;
+  }
+}
+
+.tablet {
+  .member-qr-details {
+    max-width: 500px;
+    .member-qr-details-content {
+      .qr-details-items {
+        .mn-flex {
+          flex-direction: column;
+          margin-bottom: 10px;
+        }
+        .qr-details-item {
+          &.provider {
+            width: 500px;
+          }
         }
       }
     }

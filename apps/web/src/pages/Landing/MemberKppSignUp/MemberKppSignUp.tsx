@@ -19,7 +19,6 @@ const MemberKppSignUp = () => {
   const breakpoint = useBreakpoint();
 
   const { contentRef } = usePageStore();
-
   // const isFirstTimeLogin = true; // todo api integration here
 
   useEffect(() => {

@@ -62,9 +62,9 @@ const DependentsTable = () => {
         <>
           <div className="dependents-title-desc">
             <IonLabel className="dependents-title">Dependents</IonLabel>
-            <IonLabel className="dependents-desc">
+            {/*<IonLabel className="dependents-desc">
               View your list of dependents below.
-            </IonLabel>
+            </IonLabel>*/}
           </div>
 
           {/* SHOW MORE */}

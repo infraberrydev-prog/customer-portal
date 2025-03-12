@@ -10,7 +10,9 @@ import { IonLabel } from "@ionic/react";
 const MemberQRDetails = () => {
   const breakpoint = useBreakpoint();
   const [authUser, userKppProfile] = useAuthStore(
-    (store) => [store.authUser, store.userKppProfile],
+    (store) => [
+      store.authUser, 
+      store.userKppProfile],
     shallow
   );
   console.log("user kpp profile: ", userKppProfile);
@@ -37,7 +39,7 @@ const MemberQRDetails = () => {
         <div className="qr-details-items">
           <div className="mn-flex">
             <KeyValuePair
-              className="qr-details-item  number"
+              className="qr-details-item number"
               keyText="PhilHealth Number"
               value={
                 (userKppProfile ? userKppProfile?.philhealth_id : "") as string
@@ -51,10 +53,6 @@ const MemberQRDetails = () => {
                   `${userKppProfile.member_first_choice_provider_name} - ${userKppProfile.member_first_choice_provider_location_name}`
                   : "") as string
               }
-              // TODO: as MVP temp - display dash
-              // (userKppProfile
-              //   ? userKppProfile?.member_first_choice_provider_name
-              //   : "") as string
             />
             <KeyValuePair
               className="qr-details-item half"

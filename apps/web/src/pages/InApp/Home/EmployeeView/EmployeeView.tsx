@@ -11,6 +11,7 @@ import { useBreakpoint } from "../../../../utils/global";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
 import ReactMarkdown from "react-markdown";
 import MemberCard from "./MemberCard/MemberCard";
+import { useMemo } from "react";
 
 const HOME_OPTIONS = [
   {
@@ -31,9 +32,12 @@ const HOME_OPTIONS = [
 ];
 
 const EmployeeView = () => {
-  const { authUser } = useAuthStore();
+  const { authUser, isKppMember } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
+  const kppSignUp = useMemo(() => {
+    if (!isKppMember) return <NonMemberView />;
+  }, [isKppMember]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -68,8 +72,10 @@ const EmployeeView = () => {
             ))}
           </div>
         </div>
-        <HomeBanner />
-        <NonMemberView />
+        <div className="home-banner">
+          <HomeBanner />
+          {kppSignUp}
+        </div>
 
         {/* <HealthGoalsWidget />
         <PartnersWidget /> */}

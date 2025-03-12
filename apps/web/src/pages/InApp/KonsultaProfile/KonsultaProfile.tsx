@@ -48,10 +48,8 @@ const KonsultaProfile = () => {
 
   return (
     <MNPageNavAnimation>
-      <div className={`in-app-main-screen ${breakpoint}`}>
-        <div className={`konsulta-contents ${breakpoint}`}>
-          <MemberView />
-        </div>
+      <div className={`konsulta-contents ${breakpoint}`}>
+        <MemberView />
       </div>
     </MNPageNavAnimation>
   );
