@@ -72,7 +72,7 @@ const EmployeeView = () => {
             ))}
           </div>
         </div>
-        <div className="home-banner">
+        <div className="mn-flex column gap-16">
           <HomeBanner />
           {kppSignUp}
         </div>
