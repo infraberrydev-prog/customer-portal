@@ -97,15 +97,12 @@ export interface iAddress {
 }
 
 export interface iLogInCredentials {
-  firstName: string;
-  middleName: string;
-  noMiddleName?: boolean;
-  lastName: string;
-  extensionName?: string;
+  first_name: string;
+  last_name: string;
   gender: string;
-  yearOfBirth: number;
-  mothersMaidenFirstName: string;
-  mothersMaidenLastName: string;
+  birth_year: number;
+  mother_maiden_first_name: string;
+  mother_maiden_last_name: string;
 }
 
 export interface UserDetails {

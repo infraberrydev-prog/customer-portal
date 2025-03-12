@@ -21,22 +21,18 @@ import { validateOTPLogin } from "../../../services/auth";
 import { AxiosError } from "axios";
 import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
-import { useLoginCredentialsStore } from "../LoginCredentials/useLoginCredentialsStore";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   // const { goTo } = useNavigateAnimation();
-  const { renderPage, setRenderPage, emailAddress } = useLoginStore();
+  const { renderPage, setRenderPage, emailAddress, maskedEmailAddress, setEmailAddressDisplay } = useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const { goTo } = useNavigateAnimation();
-
   const [isVerifyError, setIsVerifyError] = useState(false);
-  const loginCredentialsData = useLoginCredentialsStore();
-  console.log("login credentials: ", loginCredentialsData);
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -55,6 +51,10 @@ const LogIn = () => {
       goTo(ROUTES_URL.home.index);
     }
   }, [authUser]);
+
+  useEffect(() => {
+    setEmailAddressDisplay(maskedEmailAddress || emailAddress);
+  }, [maskedEmailAddress, emailAddress, setEmailAddressDisplay]);
 
   const handleSubmit = async (otpCode: string) => {
     setIsVerifyError(false);

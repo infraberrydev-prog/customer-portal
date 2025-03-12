@@ -6,6 +6,7 @@ import "./MNOtpScreen.scss";
 import MNOtpFields from "./MNOtpFields/MNOtpFields";
 import { FC, memo } from "react";
 import { useBreakpoint } from "../../utils/global";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 
 interface iMNOtpScreen {
   handleSubmitOTP: (otpCode: string) => void;
@@ -14,6 +15,7 @@ interface iMNOtpScreen {
   handleClickBack?: () => void;
   isVerifyError?: boolean;
 }
+
 const MNOtpScreen: FC<iMNOtpScreen> = ({
   handleSubmitOTP,
   emailAddress,
@@ -22,6 +24,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
   isVerifyError,
 }) => {
   const breakpoint = useBreakpoint();
+  const { emailAddressDisplay } = useLoginStore();
 
   return (
     <div className={`otp-screen ${breakpoint}`}>
@@ -33,7 +36,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
             <IonLabel className="subtext">
               Verify your account by entering the code we sent to
             </IonLabel>
-            <IonLabel className="email">{emailAddress ?? "-"}</IonLabel>
+            <IonLabel className="email">{emailAddressDisplay ?? "-"}</IonLabel>
           </div>
         </div>
         <MNOtpFields
