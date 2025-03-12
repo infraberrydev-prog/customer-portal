@@ -21,8 +21,8 @@ export const getAuditTrailData = async ({ params }: iAuditTrailParam) => {
   const data = {
     ...params
   }
-  // const url = `${USER_API_URL}/users/get-audit-logs`;
-  const url = `${API_URL}/dummyAudits.json`;
+  const url = `${USER_API_URL}/users/get-audit-logs`;
+  // const url = `${API_URL}/dummyAudits.json`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
@@ -49,7 +49,20 @@ export const downloadAuditTrail = async ({ params }: iAuditTrailParam) => {
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  const respData = response.data as { downloadUrl: string; };
+  const respData = response.data;
 
-  return respData;
+  return respData?.data as { downloadUrls: string; };
+};
+
+export const downloadAuditTrailDetails = async ({ auditLogId }: { auditLogId: number }) => {
+  const data = {
+    auditLogId
+  };
+  const url = `${USER_API_URL}/users/export-audit-log-by-id`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  const respData = response.data;
+
+  return respData?.data as { downloadUrls: string; };
 };

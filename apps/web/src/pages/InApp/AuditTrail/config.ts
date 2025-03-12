@@ -3,11 +3,11 @@ import { iSelectOptionsProps } from "components/Table/MNDataTableFilter/MNDataTa
 export const AUDIT_SORT_OPTIONS = [
   {
     label: "Newest to oldest",
-    value: "new-old",
+    value: "desc",
   },
   {
     label: "Oldest to newest",
-    value: "old-new",
+    value: "asc",
   },
 
 ] as iSelectOptionsProps[];

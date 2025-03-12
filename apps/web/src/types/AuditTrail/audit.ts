@@ -1,5 +1,5 @@
 export interface iAuditTrailViewTable {
-  auditDetailsId: number;
+  id: number;
   name: string;
   email: string;
   module: string;

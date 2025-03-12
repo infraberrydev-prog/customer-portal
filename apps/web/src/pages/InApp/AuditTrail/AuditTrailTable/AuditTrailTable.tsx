@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import "./AuditTrailTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
+import dayjs from "dayjs";
 
 import { useQuery } from "@tanstack/react-query";
 import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
@@ -64,12 +65,13 @@ const AuditTrailTable = () => {
     handlePrevPage,
   } = useMNPagination();
 
-  const { data: auditTrailData } = useQuery({
+  const { data: auditTrailData, refetch } = useQuery({
     queryKey: ["GET_AUDIT_TRAIL", page],
     queryFn: async () => {
+      console.info("@@@@@@", filter);
       const fetchData = await getAuditTrailData({ params: filter });
       if (fetchData) {
-        handleSetTotalPages(fetchData.meta.pageCount);
+        handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
         return fetchData.audits;
       } else {
@@ -81,11 +83,14 @@ const AuditTrailTable = () => {
 
   const downloadAuditTrailData = async () => {
     const resp = await downloadAuditTrail({ params: filter });
-    console.info(resp);
+    console.info(resp?.downloadUrls);
+    if (resp?.downloadUrls) {
+      window.open(resp?.downloadUrls, "_blank");
+    }
   };
 
   const filter = useMemo(() => {
-    console.info(searchValue);
+    // console.info(searchValue);
     // static only just to execute search function (remove this whole condition for API integration)
     if (searchValue) {
       // temporary no data
@@ -95,17 +100,25 @@ const AuditTrailTable = () => {
       handleSetTableData(auditTrailData as []);
       // handleSetTableData(auditTrailData?.audits as []);
     }
-
+    console.info(searchValue);
     return {
       searchValue,
       pageNumber: page,
       displayPerPage: 10,
       sortBy: "name",
-      orderBy: "asc",
-      dateFrom: "2025-02-11",
-      dateTo: "2025-02-27",
+      orderBy: selectedSort || "asc",
+      dateFrom: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateFrom).format("YYYY-MM-DD")
+        : undefined,
+      dateTo: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateTo).format("YYYY-MM-DD")
+        : undefined,
     };
-  }, [searchValue]);
+  }, [searchValue, selectedFilters, page, selectedSort]);
+
+  useEffect(() => {
+    refetch();
+  }, [filter]);
 
   useEffect(() => {
     console.info("recall");
@@ -115,8 +128,6 @@ const AuditTrailTable = () => {
       handleSetTableData(auditTrailData as []);
     }
   }, [auditTrailData]);
-
-  console.log("dataTable, page --- ", dataTable, page, auditTrailData);
 
   const RenderNoDataView = () => {
     return searchValue ? (
@@ -170,6 +181,7 @@ const AuditTrailTable = () => {
             handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
+            onResetFilter={() => setSelectedFilters(null)}
           />
         </div>
         <div className="add-audit-cta">
@@ -181,7 +193,10 @@ const AuditTrailTable = () => {
       </div>
       {dataTable.length ? (
         <>
-          <MNDataTable columns={AuditTrailColumns} data={auditTrailData ? auditTrailData : []} />
+          <MNDataTable
+            columns={AuditTrailColumns}
+            data={auditTrailData ? auditTrailData : []}
+          />
           <MNPagination
             totalRows={totalRows}
             currentPage={page ?? 1}
@@ -189,6 +204,7 @@ const AuditTrailTable = () => {
             onNextPage={handleNextPage}
             onPrevPage={handlePrevPage}
             onPageClick={handPageClick}
+            displayPerPage={10}
           />
         </>
       ) : (

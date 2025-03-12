@@ -6,6 +6,7 @@ import {
 import { iAuditTrailViewTable } from "../../../../types/AuditTrail/audit";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import dayjs from "dayjs";
 
 export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
   {
@@ -52,8 +53,8 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
       const { goTo } = useNavigateAnimation();
       if (row.original.module === "Member Management") {
         if (
-          row.original.action === "Add Members" ||
-          row.original.action === "Delete Members"
+          row.original.action === "Add Member" ||
+          row.original.action === "Delete Member"
         ) {
           return (
             <div className="text-left">
@@ -70,14 +71,14 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
             <div className="text-left">
               <IonLabel
                 className={`${
-                  row.original.auditDetailsId && "mn-redirect-link"
+                  row.original.id && "mn-redirect-link"
                 }`}
-                {...(row.original.auditDetailsId && {
+                {...(row.original.id && {
                   onClick: () => {
-                    if (row.original.auditDetailsId) {
+                    if (row.original.id) {
                       const detailsURL = ROUTES_URL.auditTrail.details.replace(
                         ":id",
-                        row.original.auditDetailsId.toString()
+                        row.original.id.toString()
                       );
                       console.log("DETAILS URL --- ", detailsURL);
                       goTo(detailsURL);
@@ -125,7 +126,7 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     enableSorting: true,
     cell: ({ row }: CustomRow<iAuditTrailViewTable>) => (
       <div>
-        <IonLabel>{row.original.timestamp}</IonLabel>
+        <IonLabel>{dayjs(row.original.timestamp).format("YYYY-MM-DD HH:mm:ss UTC") }</IonLabel>
       </div>
     ),
   },

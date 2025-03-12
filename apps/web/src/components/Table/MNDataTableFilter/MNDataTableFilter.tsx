@@ -52,6 +52,7 @@ export interface iCategoryType {
 interface iMNDataTableFilter {
   onFilterSubmitted: (data: iFilterForm | null) => void;
   handleSelectedSort: (value: string) => void;
+  onResetFilter?: () => void;
   categoryChkBoxList?: iCategoryType[];
   sortOptions?: iSelectOptionsProps[];
   className?: string | "";
@@ -61,6 +62,7 @@ interface iMNDataTableFilter {
 const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   onFilterSubmitted,
   handleSelectedSort,
+  onResetFilter,
   sortOptions = DEFAULT_SORT_OPTIONS,
   categoryChkBoxList,
   className,
@@ -133,6 +135,8 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       );
     });
     setElemId(`force_${Math.random()}`);
+
+    if (onResetFilter) onResetFilter();
   };
 
   useEffect(() => {
