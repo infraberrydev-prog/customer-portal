@@ -280,3 +280,14 @@
   font-weight: 600;
   font-size: 14px;
 }
+
+.member-cancel-button::part(native) {
+  background-color: #FAE6E6;
+  color: #6F0000;
+}
+
+.member-save-button::part(native) {
+  background-color: #FFFFFF;
+  color: #00ADEE;
+  border: 1px solid #00ADEE;
+}

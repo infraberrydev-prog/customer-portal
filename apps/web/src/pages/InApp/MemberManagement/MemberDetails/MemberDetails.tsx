@@ -106,7 +106,7 @@ const MemberDetails = () => {
           <div className="member-view-cta">
             {isEditMember ? (
               <MNButton
-                color={"danger"}
+                className="member-cancel-button"
                 onClick={() => {
                   setIsEditMember(false);
                   searchParams.delete("redirectMode");
@@ -125,7 +125,11 @@ const MemberDetails = () => {
                 Edit Member Profile
               </MNButton>
             )}
-            <MNButton onClick={handleSubmit(onSubmit)} disabled={!isEditMember}>
+            <MNButton
+              className="member-save-button"
+              onClick={handleSubmit(onSubmit)}
+              disabled={!isEditMember}
+            >
               Save Changes
             </MNButton>
           </div>
