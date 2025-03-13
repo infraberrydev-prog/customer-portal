@@ -107,12 +107,15 @@ export const VERIFY_NATIONAL_ID_TYPE_CONFIG: {
   },
 };
 
-export const VERIFY_IDS_CONFIG: {
-  [id: string]: {
+export type verifyIdsType = "nationalId" | "philhealthId";
+
+export const VERIFY_IDS_CONFIG: Record<
+  verifyIdsType,
+  {
     id: string;
     name: string;
-  };
-} = {
+  }
+> = {
   nationalId: {
     id: "nationalId",
     name: "National ID",
@@ -123,12 +126,28 @@ export const VERIFY_IDS_CONFIG: {
   },
 };
 
-export const VALID_IDS_CONFIG: {
-  [id: string]: {
+export type validIdsType =
+  | "driversLicense"
+  | "gsisCard"
+  | "integratedBarOfThePhilippines"
+  | "ncda"
+  | "passport"
+  | "postalId"
+  | "prcId"
+  | "schoolId"
+  | "seniorCitizenId"
+  | "sssCard"
+  | "umidId"
+  | "votersId"
+  | "hmoId";
+
+export const VALID_IDS_CONFIG: Record<
+  validIdsType,
+  {
     id: string;
     name: string;
-  };
-} = {
+  }
+> = {
   driversLicense: {
     id: "driversLicense",
     name: "Driver's License",

@@ -10,6 +10,7 @@ import {
 import {
   VERIFY_IDS_CONFIG,
   VERIFY_NATIONAL_ID_TYPE_CONFIG,
+  verifyIdsType,
 } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
@@ -45,7 +46,7 @@ import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVer
 interface iVerifyAnIdForm {
   selectId: {
     id: string;
-    value: string;
+    value: verifyIdsType | string;
   };
   idNumber: string;
   verifyNationalIdBy?: string;
@@ -77,7 +78,7 @@ const MemberVerifyAnId = () => {
 
   const onSubmit: SubmitHandler<iVerifyAnIdForm> = async (data) => {
     try {
-      if (data.selectId.value === "philhealthId") {
+      if (data.selectId.value === VERIFY_IDS_CONFIG.philhealthId.id) {
         const response = await verifyMemberPin({
           externalId: String(authUser?.profile?.id),
           philhealthId: data?.idNumber,
@@ -86,7 +87,9 @@ const MemberVerifyAnId = () => {
           showDialog({
             dialogComponent: (
               <MemberVerifyIdSuccessDialog
-                idTitle={VERIFY_IDS_CONFIG[data.selectId.value].name}
+                idTitle={
+                  VERIFY_IDS_CONFIG[data.selectId.value as verifyIdsType].name
+                }
                 idNumber={data.idNumber}
               />
             ),
