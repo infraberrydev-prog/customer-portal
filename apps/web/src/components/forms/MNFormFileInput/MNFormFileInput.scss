@@ -28,6 +28,9 @@
       .drag-drop-file-text {
         display: none;
       }
+      .browse-file:first-letter {
+        text-transform: uppercase;
+      }
     }
   }
   .drag-drop-file-content {
