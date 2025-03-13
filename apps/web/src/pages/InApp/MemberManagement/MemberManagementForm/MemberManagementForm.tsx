@@ -116,7 +116,7 @@ const MemberManagementForm = () => {
         setProgressValue(progressValue + 0.33);
         // pass the url, filename and accountid to able to save on db
         const uploadResult = await memberBatchUpload({
-          accountId: authUser?.profile?.accountId, //authUser?.profile?.id,
+          accountId: authUser?.employmentInformation?.account.id, //authUser?.profile?.id,
           fileUrl: response?.fileUrl ?? "",
           filename: response?.filename ?? "",
         });

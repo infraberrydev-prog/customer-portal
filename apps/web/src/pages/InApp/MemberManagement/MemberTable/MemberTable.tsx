@@ -77,7 +77,7 @@ const MemberTable = () => {
     const list = generateFilterResult();
     console.log("list --- ", list);
     return {
-      accountId: authUser?.profile.accountId,
+      accountId: authUser?.employmentInformation.account.id,
       searchValue,
       pageNumber: page,
       displayPerPage: 10,

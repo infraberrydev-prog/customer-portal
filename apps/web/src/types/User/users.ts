@@ -17,10 +17,9 @@ export interface iMemberDetails {
 
 export interface iMemberProfile {
   id: string;
-  accountId: string;
-  accountName: string;
   status: MemberStatusType;
   statusDescription: string;
+  cardInformation: iCardInformation;
   personal: iMemberPersonalInfo;
   mediflexId: string;
   nationality: iGenericLookUpObj;
@@ -29,6 +28,11 @@ export interface iMemberProfile {
     province: iGenericLookUpObj;
     cityMunicipality: iGenericLookUpObj;
   };
+}
+
+export interface iCardInformation {
+  type: string; // todo: create const type here for cards, not the Linked card but the SYSTEM GENERATED CARDS
+  cardNumber: string;
 }
 
 export interface iMemberPersonalInfo {
@@ -57,6 +61,18 @@ export interface iMemberEmployment {
   workMobileNumber: string;
   tinNumber: string;
   grossMonthlySalary: string;
+  account: iAccountInformation;
+}
+
+export interface iAccountInformation {
+  authorizeESignUrl: null | string;
+  authorizeSignatory: null | string;
+  authorizeSignatoryPosition: null | string;
+  id: string;
+  logoUrl: null | string;
+  name: string;
+  orgContactNumber: string;
+  orgAddress: iAddress;
 }
 export interface iMemberAddresses {
   currentAddress: iAddress;
