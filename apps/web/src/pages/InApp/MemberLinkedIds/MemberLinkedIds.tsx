@@ -9,6 +9,7 @@ import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
+import ROUTES_URL from "../../../routes/constants/routes";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
@@ -43,7 +44,7 @@ const MemberLinkedIds = () => {
   return (
     <MNPageNavAnimation>
       <div className={`profile-details-page ${breakpoint}`}>
-        <MNBackButton label="Back" />
+        <MNBackButton label="Back" backUrl={ROUTES_URL.home.index} />
         <div className="profile-details-header">Your Linked IDs</div>
         <div className="profile-details-container">
           <IdWidget
