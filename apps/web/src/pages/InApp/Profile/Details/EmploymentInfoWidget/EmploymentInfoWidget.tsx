@@ -1,6 +1,5 @@
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
-import { formatCurrency } from "../../../../../utils/lib/common";
 
 const EmploymentInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -37,12 +36,6 @@ const EmploymentInfoWidget = () => {
           <MNKeyValuePair
             keyText="TIN"
             value={authUser?.employmentInformation?.tinNumber}
-          />
-          <MNKeyValuePair
-            keyText="Gross Monthly Salary"
-            value={formatCurrency(
-              authUser?.employmentInformation?.grossMonthlySalary ?? "0"
-            )}
           />
         </div>
       </div>
