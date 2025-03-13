@@ -114,6 +114,10 @@ export const getMemberManagement = async ({
   displayPerPage,
   sortBy,
   orderBy,
+  dateFrom,
+  dateTo,
+  gender,
+  status,
 }: iMemberManagementProps) => {
   const data = {
     accountId,
@@ -122,6 +126,10 @@ export const getMemberManagement = async ({
     displayPerPage,
     sortBy,
     orderBy,
+    dateFrom,
+    dateTo,
+    gender,
+    status,
   };
 
   const url = `${USER_API_URL}/users/get-member-list`;

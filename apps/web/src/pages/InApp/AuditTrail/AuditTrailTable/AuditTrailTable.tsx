@@ -65,10 +65,13 @@ const AuditTrailTable = () => {
     handlePrevPage,
   } = useMNPagination();
 
-  const { data: auditTrailData, refetch } = useQuery({
+  const {
+    data: auditTrailData,
+    refetch,
+    isError,
+  } = useQuery({
     queryKey: ["GET_AUDIT_TRAIL", page],
     queryFn: async () => {
-      
       const fetchData = await getAuditTrailData({ params: filter });
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
@@ -90,17 +93,6 @@ const AuditTrailTable = () => {
   };
 
   const filter = useMemo(() => {
-    // console.info(searchValue);
-    // static only just to execute search function (remove this whole condition for API integration)
-    if (searchValue) {
-      // temporary no data
-      handleSetTableData([]);
-    } else if (auditTrailData) {
-      // set it into empty array to hide Encounters table for withou carespan
-      handleSetTableData(auditTrailData as []);
-      // handleSetTableData(auditTrailData?.audits as []);
-    }
-    console.info(searchValue);
     return {
       searchValue,
       module: selectedFilters?.list?.split(",") || [],
@@ -125,10 +117,9 @@ const AuditTrailTable = () => {
     console.info("recall");
     // set it into empty array to hide Encounters table for withou carespan
     if (auditTrailData) {
-      // handleSetTableData(auditTrailData as []);
-      handleSetTableData(auditTrailData as []);
+      handleSetTableData(isError ? [] : (auditTrailData as []));
     }
-  }, [auditTrailData]);
+  }, [auditTrailData, isError]);
 
   const RenderNoDataView = () => {
     return searchValue ? (

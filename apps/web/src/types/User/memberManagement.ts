@@ -39,6 +39,10 @@ export interface iMemberManagementProps {
   displayPerPage: number;
   sortBy: string;
   orderBy: string;
+  dateFrom: string | undefined;
+  dateTo: string | undefined;
+  gender: string[];
+  status: string[];
 }
 
 export interface iMemberManagementList {

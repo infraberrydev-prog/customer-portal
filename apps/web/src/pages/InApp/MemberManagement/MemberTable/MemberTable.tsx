@@ -55,10 +55,15 @@ const MemberTable = () => {
 
   console.log("selectedFilters ---- ", selectedFilters);
 
-  const { data: memberList, refetch } = useQuery({
-    queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
+  const {
+    data: memberList,
+    refetch,
+    isError,
+  } = useQuery({
+    queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page],
     queryFn: async () => {
       const fetchData = await getMemberManagement({ ...filter });
+      console.info("fetchData::", fetchData);
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -70,16 +75,25 @@ const MemberTable = () => {
     retry: 1,
   });
 
-  const filter = useMemo(() => {
-    console.info(searchValue);
-    // static only just to execute search function (remove this whole condition for API integration)
-    if (searchValue) {
-      // temporary no data
-      handleSetTableData([]);
-    } else if (memberList) {
-      handleSetTableData(memberList as []);
-    }
+  const generateFilterResult = () => {
+    const result: { [key: string]: string[] } = {};
 
+    const selected = selectedFilters?.list.split(",");
+    MEMBER_FILTER.forEach((category) => {
+      const values: string[] = [];
+      category.categoriesCheck.forEach((option) => {
+        if (selected?.includes(option.name)) {
+          values.push(option.label);
+        }
+      });
+      const key: string = category.categoryFilterLabel;
+      result[key] = values;
+    });
+    return result;
+  };
+
+  const filter = useMemo(() => {
+    const list = generateFilterResult();
     return {
       accountId: authUser?.profile.accountId,
       searchValue,
@@ -93,10 +107,13 @@ const MemberTable = () => {
       dateTo: selectedFilters?.dateFrom
         ? dayjs(selectedFilters?.dateTo).format("YYYY-MM-DD")
         : undefined,
+      gender: list?.Gender,
+      status: list?.Status,
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
   useEffect(() => {
+    console.info("refetch", filter);
     refetch();
   }, [filter]);
 
@@ -104,9 +121,9 @@ const MemberTable = () => {
     console.info("recall");
     // set it into empty array to hide Encounters table for withou carespan
     if (memberList) {
-      handleSetTableData(memberList as []);
+      handleSetTableData(isError ? [] : (memberList as []));
     }
-  }, [memberList]);
+  }, [memberList, isError]);
 
   console.log("dataTable, page --- ", dataTable, page, memberList);
   console.log(selectedRows);

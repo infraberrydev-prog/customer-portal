@@ -8,12 +8,12 @@ export const MEMBER_FILTER = [
     categoriesCheck: [
       {
         label: `Male`,
-        name: "M",
+        name: "Male",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Female`,
-        name: "F",
+        name: "Female",
         className: "ion-no-padding ion-no-margin",
       },
     ]
@@ -23,17 +23,17 @@ export const MEMBER_FILTER = [
     categoriesCheck: [
       {
         label: `Active`,
-        name: "active",
+        name: "Active",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Inactive`,
-        name: "inactive",
+        name: "Inactive",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Enrolled`,
-        name: "enrolled",
+        name: "Enrolled",
         className: "ion-no-padding ion-no-margin",
       },
     ]
