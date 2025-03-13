@@ -12,15 +12,17 @@ import CardBackView from "./CardBackView/CardBackView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
-import { useAuthStore } from "stores/global/auth";
+//import { useAuthStore } from "stores/global/auth";
+import { useMemberData } from "../config";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const ViewMemberCardDetails = () => {
-  const { authUser } = useAuthStore();
+  //const { authUser } = useAuthStore();
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
   //const cardNumber = "1234 5678 9012 0098";
+  const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
 
@@ -28,19 +30,11 @@ const ViewMemberCardDetails = () => {
     setIsVisible(!isVisible);
   };
 
-  console.log("authUser: ", authUser);
-  const memberData = {
-    faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
-    firstName: authUser?.profile.personal.firstName,
-    middleName: authUser?.profile.personal.middleName,
-    lastName: authUser?.profile.personal.lastName,
-    cardNumber: authUser?.profile.cardInformation.cardNumber || "",
-  }
-
   // Function to mask all but the last 4 digits
   const maskNumber = (text: string) => {
     return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
   };
+  
   return (
     <div className={`card-details-container ${breakpoint}`}>
       <div className={`vmc-details-main-bg `}>
@@ -63,7 +57,7 @@ const ViewMemberCardDetails = () => {
                     <QRCode
                       value={`${APP_URL}${ROUTES_URL.member.certificate
                         .replace(/^\//, "")
-                        .replace(":id", authUser?.profile?.id || "")}`}
+                        .replace(":id", memberData.id)}`}
                       className="summary-qr-code"
                       size={90}
                       style={{ height: "auto", maxWidth: "100%" }}

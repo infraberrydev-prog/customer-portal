@@ -6,23 +6,13 @@ import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 // import QRCode from "assets/genericPNG/MediflexQR.png";
 import { VerifiedIcon } from "assets/index";
-import { useAuthStore } from "stores/global/auth";
+//import { useAuthStore } from "stores/global/auth";
+import { useMemberData } from "../../config";
 
 const CardFrontView = () => {
-  const { authUser } = useAuthStore();
-  const memberData = {
-    gender: authUser?.profile.personal.gender.description || "",
-    dateOfBirth: authUser?.profile.personal.dateOfBirth || "",
-    streetAddress: authUser?.address.currentAddress.streetAddress || "",
-    barangay: authUser?.address.currentAddress.barangay.description || "",
-    cityMunicipality: authUser?.address.currentAddress.cityMunicipality.description || "",
-    province: authUser?.address.currentAddress.province.description || "",
-    zipCode: authUser?.address.currentAddress.zipCode || "",
-    emailAddress: authUser?.profile.personal.email || "",
-    mobileNumber: authUser?.profile.personal.contactNumber || "",
-    eSign: authUser?.biometrics.eSignatureUrl || "",
-  }
-
+  //const { authUser } = useAuthStore();
+  const memberData = useMemberData();
+  
   return (
     <div className="vmc-details-body">
       <IonLabel className="vmc-details-title">Personal Information</IonLabel>

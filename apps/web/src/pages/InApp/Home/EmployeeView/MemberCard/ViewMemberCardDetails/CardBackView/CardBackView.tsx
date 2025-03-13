@@ -2,28 +2,12 @@ import { IonImg, IonLabel } from "@ionic/react";
 import "./CardBackView.scss";
 //import eSignature from "assets/genericPNG/e-sign-back.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
-import { useAuthStore } from "stores/global/auth";
+//import { useAuthStore } from "stores/global/auth";
+import { useMemberData } from "../../config";
 
 const CardBackView = () => {
-  const { authUser } = useAuthStore();
-  const memberData = {
-    employeeNumber: authUser?.employmentInformation.employeeId || "",
-    employeePosition: authUser?.employmentInformation.position || "",
-    dateHired: authUser?.employmentInformation.dateHired || "",
-    orgContactNumber: authUser?.employmentInformation.account.orgContactNumber || "",
-    orgAddress: [
-      authUser?.employmentInformation.account.orgAddress.streetAddress || "",
-      authUser?.employmentInformation.account.orgAddress.barangay.description || "",
-      authUser?.employmentInformation.account.orgAddress.cityMunicipality.description || "",
-      authUser?.employmentInformation.account.orgAddress.province.description || "",
-      authUser?.employmentInformation.account.orgAddress.zipCode || "",
-    ].join(", "),
-    authorizedESig: authUser?.employmentInformation.account.authorizeESignUrl || "",
-    authorizedSignatory: authUser?.employmentInformation.account.authorizeSignatory || "",
-    emergencyName: authUser?.emergencyContact.name || "",
-    emergencyAddress: authUser?.emergencyContact.address || "",
-    emergencyMobileNumber: authUser?.emergencyContact.contactNumber || "",
-  }
+  //const { authUser } = useAuthStore();
+  const memberData = useMemberData();
 
   return (
     <>

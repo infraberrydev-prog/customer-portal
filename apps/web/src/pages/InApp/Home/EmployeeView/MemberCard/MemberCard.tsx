@@ -7,22 +7,17 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
 import ROUTES_URL from "routes/constants/routes";
-import { useAuthStore } from "stores/global/auth";
+//import { useAuthStore } from "stores/global/auth";
+import { useMemberData } from "./config";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const MemberCard = () => {
   const { showDialog } = useMNDialogStore();
-  const { authUser } = useAuthStore();
+  //const { authUser } = useAuthStore();
+  const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-  const memberData = {
-    firstName: authUser?.profile.personal.firstName,
-    middleName: authUser?.profile.personal.middleName,
-    lastName: authUser?.profile.personal.lastName,
-    faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
-    cardNumber: authUser?.profile.cardInformation.cardNumber || "",
-  }
-
+  
   const maskNumber = (text: string) => {
     return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
   };
@@ -50,7 +45,7 @@ const MemberCard = () => {
           <QRCode
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
-              .replace(":id", authUser?.profile?.id || "")}`}
+              .replace(":id", memberData.id || "")}`}
             size={50}
             style={{ height: "auto", maxWidth: "100%" }}
             viewBox={`0 0 50 50`}
