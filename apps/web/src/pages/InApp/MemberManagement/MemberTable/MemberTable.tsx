@@ -95,7 +95,11 @@ const MemberTable = () => {
 
   console.log("filter ---- ", filter);
 
-  const { isError, error } = useQuery({
+  const {
+    isError,
+    error,
+    isFetching: fetchingMemberList,
+  } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
       const fetchData = await getMemberManagement({ ...filter });
@@ -119,35 +123,55 @@ const MemberTable = () => {
     },
   });
 
-  const RenderNoDataView = useMemo(() => {
-    return dataTable && isEmpty(dataTable) && !isEmpty(searchValue) ? (
+  const renderTableView = useMemo(() => {
+    return dataTable && !isEmpty(dataTable) ? (
+      <>
+        <MNDataTable
+          columns={MemberManagementColumns}
+          data={dataTable ? dataTable : []}
+          enableRowSelection={true}
+          handleSelectedRow={handleRowSelection}
+          isLoading={fetchingMemberList}
+        />
+        <MNPagination
+          totalRows={totalRows}
+          currentPage={page ?? 1}
+          totalPages={totalPages ? totalPages : 1}
+          onNextPage={handleNextPage}
+          onPrevPage={handlePrevPage}
+          onPageClick={handPageClick}
+        />
+      </>
+    ) : isEmpty(dataTable) && !isEmpty(searchValue) ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
         description="Please adjust your search criteria and try again."
       />
     ) : (
-      <>
-        <MNNoDataAvailable
-          icon={<GroupUserIcon />}
-          text="No member data available."
-          className="mm-no-data"
-        />
-        <MNTableFooterButton
-          btnLabel="Add Members"
-          icon={<AddUserIcon />}
-          iconSlot="start"
-          className="mm-button-add-member"
-          handleOnClick={() => {
-            showDialog({
-              dialogComponent: <ShareInfoConsentDialog />,
-              hideCloseBtn: true,
-            });
-          }}
-        />
-      </>
+      !fetchingMemberList && (
+        <>
+          <MNNoDataAvailable
+            icon={<GroupUserIcon />}
+            text="No member data available."
+            className="mm-no-data"
+          />
+          <MNTableFooterButton
+            btnLabel="Add Members"
+            icon={<AddUserIcon />}
+            iconSlot="start"
+            className="mm-button-add-member"
+            handleOnClick={() => {
+              showDialog({
+                dialogComponent: <ShareInfoConsentDialog />,
+                hideCloseBtn: true,
+              });
+            }}
+          />
+        </>
+      )
     );
-  }, [dataTable, searchValue]);
+  }, [dataTable, searchValue, fetchingMemberList]);
 
   console.log("dataTable -- ", dataTable);
 
@@ -204,26 +228,8 @@ const MemberTable = () => {
           </MNButton>
         </div>
       </div>
-      {dataTable && !isEmpty(dataTable) ? (
-        <>
-          <MNDataTable
-            columns={MemberManagementColumns}
-            data={dataTable ? dataTable : []}
-            enableRowSelection={true}
-            handleSelectedRow={handleRowSelection}
-          />
-          <MNPagination
-            totalRows={totalRows}
-            currentPage={page ?? 1}
-            totalPages={totalPages ? totalPages : 1}
-            onNextPage={handleNextPage}
-            onPrevPage={handlePrevPage}
-            onPageClick={handPageClick}
-          />
-        </>
-      ) : (
-        RenderNoDataView
-      )}
+
+      {renderTableView}
     </div>
   );
 };
