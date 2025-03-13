@@ -100,6 +100,7 @@ const MemberTable = () => {
     isError,
     error,
     isFetching: fetchingMemberList,
+    isLoading: loadingMemberList,
   } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
@@ -127,6 +128,8 @@ const MemberTable = () => {
   const hasFilterItems =
     !isEmpty(searchValue) || selectedFilters || selectedSort;
 
+  const loadingTable = fetchingMemberList || loadingMemberList;
+
   const renderTableView = useMemo(() => {
     return dataTable && !isEmpty(dataTable) ? (
       <>
@@ -135,7 +138,7 @@ const MemberTable = () => {
           data={dataTable ? dataTable : []}
           enableRowSelection={true}
           handleSelectedRow={handleRowSelection}
-          isLoading={fetchingMemberList}
+          isLoading={loadingTable}
         />
         <MNPagination
           totalRows={totalRows}
@@ -146,14 +149,14 @@ const MemberTable = () => {
           onPageClick={handPageClick}
         />
       </>
-    ) : isEmpty(dataTable) && hasFilterItems ? (
+    ) : isEmpty(dataTable) && hasFilterItems && !loadingTable ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
         description="Please adjust your search criteria and try again."
       />
     ) : (
-      !fetchingMemberList && (
+      !loadingTable && (
         <>
           <MNNoDataAvailable
             icon={<GroupUserIcon />}
@@ -175,9 +178,9 @@ const MemberTable = () => {
         </>
       )
     );
-  }, [dataTable, hasFilterItems, fetchingMemberList]);
+  }, [dataTable, hasFilterItems, loadingTable]);
 
-  console.log("dataTable -- ", dataTable);
+  console.log("dataTable -- ", dataTable, loadingTable);
 
   return (
     <div
