@@ -87,6 +87,15 @@ export interface iAddress {
   zipCode: string;
 }
 
+export interface iLogInCredentials {
+  first_name: string;
+  last_name: string;
+  gender: string;
+  birth_year: number;
+  mother_maiden_first_name: string;
+  mother_maiden_last_name: string;
+}
+
 export interface UserDetails {
   code: string;
   email: string;

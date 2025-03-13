@@ -1,14 +1,22 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iLogInCredentialsForm } from "./LoginCredentialsForm/LoginCredentialsForm";
+import { RENDER_PAGE } from "../LogIn/config";
 
 export interface State {
-  loginCredentialsData: iLogInCredentialsForm | null;
-  setLoginCredentialsData: (data: iLogInCredentialsForm) => void;
+  renderPage: number;
+  setRenderPage: (renderPage: number) => void;
+
+  emailAddress: string;
+  emailAddressDisplay: string,
+  setEmailAddress: (emailAddress: string) => void;
+  setEmailAddressDisplay: (emailAddressDisplay: string) => void;
 }
 
-export const useLoginCredentialsStore = createWithEqualityFn<State>(
-  (set) => ({
-    loginCredentialsData: null,
-    setLoginCredentialsData: (data: iLogInCredentialsForm) => set({ loginCredentialsData: data })
-  })
-);
+export const useLoginCredentialsStore = createWithEqualityFn<State>((set) => ({
+  renderPage: RENDER_PAGE.login,
+  setRenderPage: (renderPage: number) => set({ renderPage }),
+
+  emailAddress: "",
+  emailAddressDisplay: "",
+  setEmailAddress: (emailAddress: string) => set({ emailAddress }),
+  setEmailAddressDisplay: (emailAddressDisplay: string) => set({ emailAddressDisplay }),
+}));

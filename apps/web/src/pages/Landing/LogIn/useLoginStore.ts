@@ -6,8 +6,10 @@ export interface State {
   setRenderPage: (renderPage: number) => void;
 
   emailAddress: string;
+  emailAddressDisplay: string,
   password: string;
   setEmailAddress: (emailAddress: string) => void;
+  setEmailAddressDisplay: (emailAddressDisplay: string) => void;
   setPassword: (password: string) => void;
 }
 
@@ -16,7 +18,9 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
   setRenderPage: (renderPage: number) => set({ renderPage }),
 
   emailAddress: "",
+  emailAddressDisplay: "",
   password: "",
   setEmailAddress: (emailAddress: string) => set({ emailAddress }),
+  setEmailAddressDisplay: (emailAddressDisplay: string) => set({ emailAddressDisplay }),
   setPassword: (password: string) => set({ password }),
 }));

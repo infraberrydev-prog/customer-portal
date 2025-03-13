@@ -36,7 +36,7 @@ interface iLogInForm {
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setRenderPage, setEmailAddress } = useLoginStore();
+  const { setRenderPage, setEmailAddress, setEmailAddressDisplay } = useLoginStore();
   const { rememberMe, setRememberMe, cleanUpRememberMe } = useRememberMeStore();
 
   const useFormMethods = useForm<iLogInForm>({
@@ -108,6 +108,7 @@ const LoginForm = () => {
     }
 
     setEmailAddress(data.emailAddress);
+    setEmailAddressDisplay(data.emailAddress);
     setFormLoading(true);
     // TODO: API integration - hardcoded to simulate member non member
     try {

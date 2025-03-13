@@ -1,10 +1,9 @@
 import "./LoginCredentialsForm.scss";
 import { useMemo } from "react";
-import { iSelectOptions } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
+import { iSelectOptions } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import {
   MNFormSelectInputProps,
@@ -23,62 +22,65 @@ import {
   getMinLengthValidationMsg,
   SUFFIX_EXTN_PATTERN,
 } from "utils/lib/validations";
+import { validateLoginCredentials } from "services/auth";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
 
 export interface iLogInCredentialsForm {
-  firstName: string;
-  middleName: string;
-  lastName: string;
-  extensionName?: string;
-  gender: iSelectOptions | string;
-  yearOfBirth: number;
-  mothersMaidenFirstName: string;
-  mothersMaidenLastName: string;
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  extension_name?: string;
+  gender: iSelectOptions;
+  birth_year: number;
+  mother_maiden_first_name: string;
+  mother_maiden_last_name: string;
 }
 
 const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setLoginCredentialsData } = useLoginCredentialsStore();
+  const { setEmailAddressDisplay } = useLoginStore(); 
+  const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
   const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
-      firstName: "",
-      middleName: "",
-      lastName: "",
-      gender: "",
-      yearOfBirth: undefined,
-      mothersMaidenFirstName: "",
-      mothersMaidenLastName: "",
+      first_name: "",
+      middle_name: "",
+      last_name: "",
+      gender: undefined,
+      birth_year: undefined,
+      mother_maiden_first_name: "",
+      mother_maiden_last_name: "",
     },
   });
   const { handleSubmit, watch } = useFormMethods;
-  const formWatch =
+  const formWatch = 
     watch([
-      "firstName",
-      "middleName",
-      "lastName",
+      "first_name",
+      "middle_name",
+      "last_name",
       "gender",
-      "yearOfBirth",
-      "mothersMaidenFirstName",
-      "mothersMaidenLastName",
+      "birth_year",
+      "mother_maiden_first_name",
+      "mother_maiden_last_name",
     ]) || [];
 
   const hasEmptyFields = useMemo(() => {
     return formWatch.some((field, index) => {
       const fieldNames = [
-        "firstName",
-        "middleName",
-        "lastName",
+        "first_name",
+        "middle_name",
+        "last_name",
         "gender",
-        "yearOfBirth",
-        "mothersMaidenFirstName",
-        "mothersMaidenLastName",
+        "birth_year",
+        "mother_maiden_first_name",
+        "mother_maiden_last_name",
       ];
-
       const fieldName = fieldNames[index];
-      if (fieldName === "middleName") {
+      if (fieldName === "middle_name") {
         return false;
       }
       if (typeof field === "object" && field !== null) {
@@ -89,13 +91,29 @@ const LoginCredentialsForm = () => {
   }, [formWatch]);
 
   const onSubmit: SubmitHandler<iLogInCredentialsForm> = async (data) => {
-    setLoginCredentialsData(data);
-    console.log("data: ", data);
+    const loginCredentialsData = {
+      first_name: data.first_name,
+      last_name: data.last_name,
+      gender: String(data.gender.value),
+      birth_year: data.birth_year,
+      mother_maiden_first_name: data.mother_maiden_first_name,
+      mother_maiden_last_name: data.mother_maiden_last_name,
+    };
+    const response = await validateLoginCredentials({ loginData: loginCredentialsData });
+    //console.log("can't login response: ", response);
+    if (response) {
+      setEmailAddress(response.email);
+      setEmailAddressDisplay(response.masked_email);
+      setRenderPage(1);
+    } else {
+      setEmailAddress("");
+      setEmailAddressDisplay("");
+    }
   };
 
   const firstNameField: MNFormInputProps = {
     label: "First Name",
-    name: "firstName",
+    name: "first_name",
     type: "text",
     placeholder: "Enter First Name",
     showRequiredMarker: true,
@@ -105,7 +123,7 @@ const LoginCredentialsForm = () => {
   };
   const middleNameField: MNFormInputProps = {
     label: "Middle Name",
-    name: "middleName",
+    name: "middle_name",
     type: "text",
     placeholder: "Enter Middle Name",
     showRequiredMarker: true,
@@ -121,7 +139,7 @@ const LoginCredentialsForm = () => {
 
   const lastNameField: MNFormInputProps = {
     label: "Last Name",
-    name: "lastName",
+    name: "last_name",
     type: "text",
     placeholder: "Enter Last Name",
     showRequiredMarker: true,
@@ -131,7 +149,7 @@ const LoginCredentialsForm = () => {
   };
   const extensionNameField: MNFormInputProps = {
     label: "Extension / Suffix",
-    name: "extensionName",
+    name: "extension_name",
     type: "text",
     showOptionalMarker: true,
     placeholder: "Jr., Sr., I, II, III, etc.",
@@ -166,7 +184,7 @@ const LoginCredentialsForm = () => {
   };
   const birthYearField: MNFormInputProps = {
     label: "Year of Birth",
-    name: "yearOfBirth",
+    name: "birth_year",
     type: "number",
     placeholder: "Enter Year of Birth",
     showRequiredMarker: true,
@@ -176,7 +194,7 @@ const LoginCredentialsForm = () => {
   };
   const mothersFirstNameField: MNFormInputProps = {
     label: "Mother's Maiden First Name",
-    name: "mothersMaidenFirstName",
+    name: "mother_maiden_first_name",
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Mother's Maiden First Name",
@@ -186,7 +204,7 @@ const LoginCredentialsForm = () => {
   };
   const mothersLastNameField: MNFormInputProps = {
     label: "Mother's Maiden Last Name",
-    name: "mothersMaidenLastName",
+    name: "mother_maiden_last_name",
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Mother's Maiden Last Name",
@@ -213,14 +231,16 @@ const LoginCredentialsForm = () => {
         <FormProvider {...useFormMethods}>
           <div className="cant-login-form-fields-title"> Member Details </div>
           <div className="cant-login-form-fields-content">
-            <div className="cant-login-form-fields-content column">
+            <div className="mn-flex gap-16 row">
               <MNFormInput {...firstNameField} />
-              <MNFormInput {...lastNameField} />
-              <MNFormSelectInput {...genderField} />
-            </div>
-            <div className="cant-login-form-fields-content column">
               <MNFormInput {...middleNameField} />
+            </div>
+            <div className="mn-flex gap-16 row">
+              <MNFormInput {...lastNameField} />
               <MNFormInput {...extensionNameField} />
+            </div>
+            <div className="mn-flex gap-16 row">
+              <MNFormSelectInput {...genderField} />
               <MNFormInput {...birthYearField} />
             </div>
           </div>
@@ -240,7 +260,6 @@ const LoginCredentialsForm = () => {
             <MNButton
               className="login-credentials-btn-back"
               color={"fill"}
-              //disabled={hasEmptyFields}
               onClick={() => goTo(ROUTES_URL.logIn)}
               isFormComponent
             >
@@ -249,13 +268,13 @@ const LoginCredentialsForm = () => {
             <MNButton
               className="contact-btn-submit"
               disabled={hasEmptyFields}
-              onClick={handleSubmit(onSubmit)} // TODO: follow the pattern of Login, if submit slide to OTP screen.
+              onClick={handleSubmit(onSubmit)}
               isFormComponent
             >
               Submit
             </MNButton>
           </div>
-        </FormProvider>
+         </FormProvider>
       </div>
     </div>
   );
