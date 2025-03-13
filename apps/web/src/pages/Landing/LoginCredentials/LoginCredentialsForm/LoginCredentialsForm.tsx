@@ -97,13 +97,13 @@ const LoginCredentialsForm = () => {
       mother_maiden_first_name: data.mother_maiden_first_name,
       mother_maiden_last_name: data.mother_maiden_last_name,
     };
+    console.log("data: ", loginCredentialsData);
     const response = await validateLoginCredentials({ loginData: loginCredentialsData });
-    //console.log("response: ", response);
+    console.log("can't login response: ", response);
     if (response) {
       setEmailAddress(response.email);
       setMaskedEmailAddress(response.masked_email);
       setRenderPage(1);
-      goTo(ROUTES_URL.logIn);
     } else {
       setEmailAddress("");
       setMaskedEmailAddress("");
@@ -265,7 +265,10 @@ const LoginCredentialsForm = () => {
             <MNButton
               className="contact-btn-submit"
               disabled={hasEmptyFields}
-              onClick={handleSubmit(onSubmit)}
+              onClick={handleSubmit((data) => {
+                goTo(ROUTES_URL.logIn);
+                onSubmit(data);
+              })}
               isFormComponent
             >
               Submit

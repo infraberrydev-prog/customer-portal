@@ -16,8 +16,6 @@ import Header from "../../components/public/Header/Header";
 import { MNDialog } from "../../components/MNDialog/MNDialog";
 import ROUTES_URL from "../../routes/constants/routes";
 
-import { useSignUpStore } from "./SignUp/useSignUpStore";
-
 const Footer = lazy(() => import("../../components/public/Footer/Footer"));
 
 interface iLanding {
@@ -36,10 +34,6 @@ const Landing: FC<iLanding> = ({ children }) => {
   useMNGoogleAnalyticsTracker();
   const path = `/${ROUTES_URL.setPassword?.split("/")[1]}`;
   const isSetNewPassword = location?.pathname.includes(path);
-
-  const { kppFormValues } = useSignUpStore();
-
-  console.log("KPP profile: ", kppFormValues);
 
   useEffect(() => {
     // window.scrollTo({ top: 0, behavior: "smooth" });
