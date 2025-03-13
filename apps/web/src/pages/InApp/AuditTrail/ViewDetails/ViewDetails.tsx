@@ -13,6 +13,9 @@ import { downloadAuditTrailDetails } from "services/audit";
 import { getAuditsDetailActions } from "services/audit";
 import { useEffect } from "react";
 import { useAuditTrailStore } from "../store";
+import { getApiErrorMsg } from "../../../../utils/global";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
 
 const ViewDetails = () => {
   const breakpoint = useBreakpoint();
@@ -23,21 +26,29 @@ const ViewDetails = () => {
   const { data: auditDetails } = useQuery({
     queryKey: ["GET_AUDITS_ACTIONS"],
     queryFn: async () => {
-      const fetchData = await getAuditsDetailActions({
-        auditLogId: Number(id),
-      });
-      console.error(fetchData);
-      if (fetchData) {
-        return fetchData;
-      } else {
-        return null;
+      try {
+        const fetchData = await getAuditsDetailActions({
+          auditLogId: Number(id),
+        });
+
+        if (fetchData) {
+          return fetchData;
+        } else {
+          return null;
+        }
+      } catch (error) {
+        const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+        showToast("error", {
+          message: errorResp,
+        });
+
+        
       }
     },
     retry: 1,
   });
 
   useEffect(() => {
-
     const col: string[] = auditDetails?.column_name || [];
     const transformData = col.map((column, index) => ({
       id: index + 1,
@@ -53,7 +64,7 @@ const ViewDetails = () => {
     const resp = await downloadAuditTrailDetails({
       auditLogId: Number(id) || 1,
     });
-    
+
     if (resp?.downloadUrls) {
       window.open(resp?.downloadUrls, "_blank");
     }
