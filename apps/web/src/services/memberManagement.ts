@@ -8,6 +8,7 @@ import {
   iMemberManagementResponse,
   iDownloadMemberBatchUploadProps,
 } from "types/User/memberManagement";
+import { iApiResponse } from "../types/Global/global";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -86,6 +87,14 @@ interface iVerifyMemberPinResponse {
   message: string;
 }
 
+interface iLinkedIdResponse {
+  memberExternalID: string;
+  idType: string;
+  idNumber: string;
+  frontIdUrl: string;
+  backIdUrl: string;
+}
+
 export const verifyMemberPin = async ({
   externalId,
   philhealthId,
@@ -138,4 +147,35 @@ export const getMemberManagement = async ({
 
   const details = response?.data;
   return details as iMemberManagementResponse;
+};
+
+export const memberLinkNewId = async ({
+  memberExternalID,
+  idType,
+  idNumber,
+  frontIdUrl,
+  backIdUrl,
+}: {
+  memberExternalID: string;
+  idType: string;
+  idNumber: string;
+  frontIdUrl: string;
+  backIdUrl: string;
+}) => {
+  const data = {
+    memberExternalID,
+    idType,
+    idNumber,
+    frontIdUrl,
+    backIdUrl,
+  };
+  const url = `${USER_API_URL}/users/link-an-id`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iLinkedIdResponse>;
+  return apiData;
 };

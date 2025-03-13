@@ -19,6 +19,11 @@ export type KppMemberType = "MEMBER" | "DEPENDENT";
 
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
+export const CUSTOMER_PORTAL_S3_PREFIX = {
+  batchUploadLogs: "batchUploadLogs",
+  linkedIds: "linkedIds",
+};
+
 // Member Status Map
 export const MEMBER_STATUS_MAP: Record<MemberStatusType, string> = {
   VP: "Verified Person",
@@ -148,57 +153,57 @@ export const VALID_IDS_CONFIG: Record<
     name: string;
   }
 > = {
-  driversLicense: {
-    id: "driversLicense",
-    name: "Driver's License",
+  sssCard: {
+    id: "SSS",
+    name: "SSS Card",
   },
   gsisCard: {
-    id: "gsisCard",
+    id: "GEC",
     name: "GSIS e-Card",
   },
+  umidId: {
+    id: "UID",
+    name: "UMID ID",
+  },
+  hmoId: {
+    id: "HMO",
+    name: "HMO ID",
+  },
+  driversLicense: {
+    id: "DL",
+    name: "Driver's License",
+  },
   integratedBarOfThePhilippines: {
-    id: "integratedBarOfThePhilippines",
+    id: "IBP",
     name: "Integrated Bar of the Philippines",
   },
   ncda: {
-    id: "ncda",
+    id: "NCDA",
     name: "NCDA",
   },
   passport: {
-    id: "passport",
+    id: "P",
     name: "Passport",
   },
   postalId: {
-    id: "postalId",
+    id: "PID",
     name: "Postal ID",
   },
   prcId: {
-    id: "prcId",
+    id: "PRC",
     name: "PRC ID",
   },
   schoolId: {
-    id: "schoolId",
+    id: "SID",
     name: "School ID",
   },
   seniorCitizenId: {
-    id: "seniorCitizenId",
+    id: "SCID",
     name: "Senior Citizen ID",
   },
-  sssCard: {
-    id: "sssCard",
-    name: "SSS Card",
-  },
-  umidId: {
-    id: "umidId",
-    name: "UMID ID",
-  },
   votersId: {
-    id: "votersId",
+    id: "VID",
     name: "Voter's ID",
-  },
-  hmoId: {
-    id: "hmoId",
-    name: "HMO ID",
   },
 };
 

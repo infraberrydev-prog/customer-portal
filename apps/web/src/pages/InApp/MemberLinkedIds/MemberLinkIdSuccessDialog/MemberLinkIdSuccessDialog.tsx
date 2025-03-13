@@ -5,7 +5,6 @@ import { SuccessStarsIcon } from "assets/index";
 import "./MemberLinkIdSuccessDialog.scss";
 import { useEffect, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
 
 const MemberLinkIdSuccessDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -17,7 +16,7 @@ const MemberLinkIdSuccessDialog = () => {
       setTimeout(() => setTimer(timer - 1), 1000);
     } else {
       hideDialog();
-      goTo(ROUTES_URL.memberLinkedIds.index);
+      goTo(-1);
     }
   }, [timer]);
 
@@ -37,7 +36,7 @@ const MemberLinkIdSuccessDialog = () => {
           className="mn-health-config-btn"
           onClick={() => {
             hideDialog();
-            goTo(ROUTES_URL.memberLinkedIds.index);
+            goTo(-1);
           }}
         >
           Close ({`${timer}s`})

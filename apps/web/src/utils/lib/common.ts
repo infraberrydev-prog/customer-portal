@@ -1,6 +1,10 @@
 import { marked } from "marked";
 import he from "he";
-import { S3Client, PutObjectCommand, ObjectCannedACL } from "@aws-sdk/client-s3";
+import {
+  S3Client,
+  PutObjectCommand,
+  ObjectCannedACL,
+} from "@aws-sdk/client-s3";
 
 export const stripMarkdown = (markdown: string): string => {
   // Convert markdown to HTML
@@ -52,30 +56,40 @@ export const formatCurrency = (value: string, hidden?: boolean): string => {
   return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };
 
+const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
+const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
+const ACCESS_KEY_ID = import.meta.env.VITE_APP_AWS_S3_ACCESS_KEY_ID;
+const SECRET_ACCESS_KEY = import.meta.env.VITE_APP_AWS_S3_SECRET_ACCESS_KEY;
+const PREFIX_PATH = import.meta.env.VITE_APP_AWS_S3_PREFIX_PATH;
+const S3_BATCH_UPLOAD_BASE_URL = import.meta.env.VITE_APP_AWS_S3_BASE_URL;
+
+const s3Client = new S3Client({
+  region: REGION,
+  credentials: {
+    accessKeyId: ACCESS_KEY_ID,
+    secretAccessKey: SECRET_ACCESS_KEY,
+  },
+});
+
+const acl: ObjectCannedACL = "public-read";
+
+const convertBase64ToUint8Array = (base64: string) => {
+  const binaryString = atob(base64.split(",")[1]);
+  const len = binaryString.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryString.charCodeAt(i);
+  }
+  return bytes;
+};
 
 export const awsUploadFileToS3 = async ({
   file,
-  prefix
+  prefix,
 }: {
   file: File | null;
   prefix: string;
 }) => {
-
-  const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
-  const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
-  const ACCESS_KEY_ID = import.meta.env.VITE_APP_AWS_S3_ACCESS_KEY_ID;
-  const SECRET_ACCESS_KEY = import.meta.env.VITE_APP_AWS_S3_SECRET_ACCESS_KEY;
-  const PREFIX_PATH = import.meta.env.VITE_APP_AWS_S3_PREFIX_PATH;
-  const S3_BATCH_UPLOAD_BASE_URL = import.meta.env.VITE_APP_AWS_S3_BASE_URL;
-
-  const s3Client = new S3Client({
-    region: REGION,
-    credentials: {
-      accessKeyId: ACCESS_KEY_ID,
-      secretAccessKey: SECRET_ACCESS_KEY,
-    },
-  });
-
   if (!file) {
     console.error("Please select a file first.");
     return;
@@ -88,12 +102,9 @@ export const awsUploadFileToS3 = async ({
   const fileKey = `${PREFIX_PATH}${prefix}/${file.name}`;
 
   try {
-
     // Convert file to ArrayBuffer then to Uint8Array
     const arrayBuffer = await file.arrayBuffer();
     const uint8Array = new Uint8Array(arrayBuffer);
-
-    const acl: ObjectCannedACL = "public-read";
 
     // Set up the command parameters
     const params = {
@@ -109,12 +120,63 @@ export const awsUploadFileToS3 = async ({
 
     await s3Client.send(command);
 
-
     return {
       fileUrl: S3_BATCH_UPLOAD_BASE_URL + "/" + fileKey,
-      filename: file.name
-    }
+      filename: file.name,
+    };
   } catch (error) {
     console.error("Error uploading file:", error);
   }
+};
+
+export const awsUploadPhotoToS3 = async ({
+  base64Image,
+  fileName,
+  prefix,
+}: {
+  base64Image: string;
+  fileName: string;
+  prefix: string;
+}) => {
+  if (base64Image && fileName && prefix) {
+    const fileKey = `${PREFIX_PATH}${prefix}/${fileName}`;
+    const uint8Array = convertBase64ToUint8Array(base64Image);
+    const contentType =
+      base64Image.match(/^data:(.*?);base64/)?.[1] || "image/png";
+
+    try {
+      const params = {
+        Bucket: BUCKET_NAME,
+        Key: fileKey,
+        Body: uint8Array,
+        ContentType: contentType,
+        ACL: acl,
+      };
+
+      const command = new PutObjectCommand(params);
+      await s3Client.send(command);
+
+      return {
+        fileUrl: `${S3_BATCH_UPLOAD_BASE_URL}/${fileKey}`,
+        fileName,
+      };
+    } catch (error) {
+      console.error("Error uploading file:", error);
+      throw error;
+    }
+  } else {
+    console.error(
+      "Missing required parameters: base64Image, filename, or prefix."
+    );
+    return;
+  }
+};
+
+export const fileToBase64 = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = (error) => reject(error);
+  });
 };

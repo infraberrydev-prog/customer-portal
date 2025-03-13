@@ -24,6 +24,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { getApiErrorMsg } from "utils/global";
 import { queryClient } from "../../../../routes/RouterQuery";
+import { CUSTOMER_PORTAL_S3_PREFIX } from "../../../../types/Global/constants";
 
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
@@ -108,7 +109,7 @@ const MemberManagementForm = () => {
         // upload file and get url and filename from S3
         const response = await awsUploadFileToS3({
           file: selectedFile,
-          prefix: "company_name",
+          prefix: CUSTOMER_PORTAL_S3_PREFIX.batchUploadLogs,
         });
 
         // console.info(response);
