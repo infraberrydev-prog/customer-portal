@@ -24,8 +24,8 @@ const CompanyProfile = () => {
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
-    if (authUser?.profile?.accountId) {
-      const accountId = authUser?.profile?.accountId;
+    if (authUser?.employmentInformation?.account.id) {
+      const accountId = authUser?.employmentInformation?.account.id;
       fetchAccountProfile(accountId);
     }
   }, [authUser]);

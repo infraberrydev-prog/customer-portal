@@ -23,6 +23,7 @@ import { useAuthStore } from "stores/global/auth";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { getApiErrorMsg } from "utils/global";
+import { queryClient } from "../../../../routes/RouterQuery";
 
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
@@ -93,6 +94,63 @@ const MemberManagementForm = () => {
     }
   }, [isBlocked]);
 
+  const handleUpload = async () => {
+    if (uploadCompleted) {
+      queryClient.invalidateQueries({
+        queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
+      });
+      goTo(ROUTES_URL.memberManagement.index);
+    } else if (selectedFile?.name && authUser?.profile?.id) {
+      setIsSubmitted(true);
+      setUploadingOnprogress(true);
+
+      try {
+        // upload file and get url and filename from S3
+        const response = await awsUploadFileToS3({
+          file: selectedFile,
+          prefix: "company_name",
+        });
+
+        // console.info(response);
+        // progress bar make it work first
+        setProgressValue(progressValue + 0.33);
+        // pass the url, filename and accountid to able to save on db
+        const uploadResult = await memberBatchUpload({
+          accountId: authUser?.employmentInformation?.account.id, //authUser?.profile?.id,
+          fileUrl: response?.fileUrl ?? "",
+          filename: response?.filename ?? "",
+        });
+
+        // console.info(uploadResult);
+        // progress bar make it work first
+        setProgressValue(progressValue + 0.33);
+
+        if (uploadResult?.data?.batchId) {
+          setBatchId(uploadResult?.data?.batchId);
+
+          // get result of batch upload
+          const result = await memberBatchUploadResult({
+            batch_id: uploadResult?.data?.batchId,
+          });
+
+          // console.info(result);
+
+          setMemberResult(result?.metadata);
+        }
+
+        // progress bar make it work first
+        // since there are 3 apis
+        setProgressValue(1);
+      } catch (error) {
+        console.log("error -- ", error);
+        const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+        showToast("error", {
+          message: errorResp,
+        });
+      }
+    }
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
@@ -130,61 +188,7 @@ const MemberManagementForm = () => {
             <div className="add-member-actions">
               <MNButton
                 className="add-member-save-btn"
-                onClick={async () => {
-                  if (uploadCompleted) {
-                    goTo(ROUTES_URL.memberManagement.index);
-                  } else if (selectedFile?.name && authUser?.profile?.id) {
-                    setIsSubmitted(true);
-                    setUploadingOnprogress(true);
-
-                    try {
-                      // upload file and get url and filename from S3
-                      const response = await awsUploadFileToS3({
-                        file: selectedFile,
-                        prefix: "company_name",
-                      });
-
-                      // console.info(response);
-                      // progress bar make it work first
-                      setProgressValue(progressValue + 0.33);
-                      // pass the url, filename and accountid to able to save on db
-                      const uploadResult = await memberBatchUpload({
-                        accountId: authUser?.profile?.accountId, //authUser?.profile?.id,
-                        fileUrl: response?.fileUrl ?? "",
-                        filename: response?.filename ?? "",
-                      });
-
-                      // console.info(uploadResult);
-                      // progress bar make it work first
-                      setProgressValue(progressValue + 0.33);
-
-                      if (uploadResult?.data?.batchId) {
-                        setBatchId(uploadResult?.data?.batchId);
-
-                        // get result of batch upload
-                        const result = await memberBatchUploadResult({
-                          batch_id: uploadResult?.data?.batchId,
-                        });
-
-                        // console.info(result);
-
-                        setMemberResult(result?.metadata);
-                      }
-
-                      // progress bar make it work first
-                      // since there are 3 apis
-                      setProgressValue(1);
-                    } catch (error) {
-                      console.log("error -- ", error);
-                      const errorResp = getApiErrorMsg(
-                        error as unknown as AxiosError
-                      );
-                      showToast("error", {
-                        message: errorResp,
-                      });
-                    }
-                  }
-                }}
+                onClick={handleUpload}
                 disabled={
                   !selectedFile?.name || fileExeededError || isSubmitted
                 }
