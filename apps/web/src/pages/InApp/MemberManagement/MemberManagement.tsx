@@ -18,17 +18,17 @@ const BREADCRUMBS_ITEMS = [
 const MemberManagement = () => {
   const breakpoint = useBreakpoint();
   const { setBreadcrumbsItems } = useHeaderStore();
-  const { resetUploadStore, uploadCompleted, memberResult } = useMemberManagementStore();
+  const { resetUploadStore, uploadCompleted, memberResult } =
+    useMemberManagementStore();
 
   useEffect(() => {
     setBreadcrumbsItems(BREADCRUMBS_ITEMS);
   }, []);
 
   useEffect(() => {
-    
-    if (uploadCompleted) {
+    if (uploadCompleted && memberResult && memberResult.validRecords) {
       showToast("success", {
-        message: `Successfully added ${memberResult?.totalRecords} members!`,
+        message: `Successfully added ${memberResult?.validRecords} members!`,
       });
       resetUploadStore();
     }

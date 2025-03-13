@@ -8,6 +8,7 @@ import { usePageStore } from "stores/global/page";
 interface iActionCellItem {
   label: string;
   onClickFn: (data?: Row<object>) => void;
+  disabled?: boolean;
 }
 
 interface iMNActionCell {
@@ -73,8 +74,9 @@ const MNActionCell: FC<iMNActionCell> = ({ btnActionItems }) => {
         <div className="mn-action-cell-dropdown-menu">
           {btnActionItems.map((dropdownItem, index) => {
             return (
-              <div
+              <button
                 className="mn-action-cell-dropdown-item"
+                disabled={dropdownItem.disabled}
                 key={index}
                 onClick={() => {
                   dropdownItem.onClickFn();
@@ -82,7 +84,7 @@ const MNActionCell: FC<iMNActionCell> = ({ btnActionItems }) => {
                 }}
               >
                 {dropdownItem.label}
-              </div>
+              </button>
             );
           })}
         </div>
