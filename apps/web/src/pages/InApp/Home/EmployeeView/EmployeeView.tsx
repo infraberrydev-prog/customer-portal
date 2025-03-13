@@ -16,8 +16,7 @@ import { useMemo } from "react";
 const HOME_OPTIONS = [
   {
     title: "Verify Your IDs",
-    // message: "Track and manage your health objectives",
-    url: ROUTES_URL.healthGoals.index,
+    url: ROUTES_URL.memberLinkedIds.verifyAnId,
   },
   {
     title: "View Your \n\n Linked IDs",
