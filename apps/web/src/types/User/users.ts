@@ -21,7 +21,6 @@ export interface iMemberProfile {
   statusDescription: string;
   cardInformation: iCardInformation;
   personal: iMemberPersonalInfo;
-  mediflexId: string;
   nationality: iGenericLookUpObj;
   placeOfBirth: {
     country: iGenericLookUpObj;

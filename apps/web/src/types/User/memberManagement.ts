@@ -63,23 +63,23 @@ interface iMemberManagementMeta {
 
 export interface iMemberManagementResponse {
   status: iDataResponse;
-  data: {members: iMemberManagementList[]};
+  data: { members: iMemberManagementList[] };
   meta: iMemberManagementMeta;
 }
 
 export interface iMemberBatchUploadProps extends iDataResponse {
-  data: iMemberBatchUpload
+  data: iMemberBatchUpload;
 }
 
 export interface iDownloadMemberBatchUploadProps extends iDataResponse {
-  data: iDownloadMemberBatchUpload
+  data: iDownloadMemberBatchUpload;
 }
 
 export interface iMemberResultBatchUploadProps extends iDataResponse {
-  metadata: iMemberResultBatchUpload
+  metadata: iMemberResultBatchUpload;
 }
 
 export interface iMemberQRDetailsProps {
-  status: iDataResponse,
-  memberDetails: iMemberQRDetails
+  status: iDataResponse;
+  memberDetails: iMemberQRDetails;
 }

@@ -75,7 +75,9 @@ const MNActionCell: FC<iMNActionCell> = ({ btnActionItems }) => {
           {btnActionItems.map((dropdownItem, index) => {
             return (
               <button
-                className="mn-action-cell-dropdown-item"
+                className={`mn-action-cell-dropdown-item ${
+                  dropdownItem.disabled && "disabled"
+                }`}
                 disabled={dropdownItem.disabled}
                 key={index}
                 onClick={() => {
