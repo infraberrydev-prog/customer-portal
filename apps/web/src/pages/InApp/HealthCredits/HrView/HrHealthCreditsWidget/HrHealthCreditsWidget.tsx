@@ -8,7 +8,7 @@ const HrHealthCreditsWidget = () => {
     {
       type: "currency",
       value: "250,346",
-      label: "Company Health Credit Balance",
+      label: "Organization Health Credit Balance",
       indicator: true,
       indicatorLabel: "Current Balance",
       enableToggleHiddenValue: true,

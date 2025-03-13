@@ -9,7 +9,7 @@ const HrHealthCreditsWidget = () => {
     {
       type: "currency",
       value: "250,346",
-      label: "Company Health Credit Balance",
+      label: "Organization Health Credit Balance",
       indicator: true,
       indicatorLabel: "Current Balance",
       enableToggleHiddenValue: true,
@@ -20,7 +20,7 @@ const HrHealthCreditsWidget = () => {
       label: "Total Transfers",
       description: "As of Jul 1 2024",
       redirectButtonLabel: "Go to Health Credits",
-      redirectButtonLink: ROUTES_URL.healthCredits.index
+      redirectButtonLink: ROUTES_URL.healthCredits.index,
     },
     {
       type: "counter",
@@ -28,7 +28,7 @@ const HrHealthCreditsWidget = () => {
       label: "Active Employees",
       description: "As of Jul 1 2024",
       redirectButtonLabel: "Go to Accounts",
-      redirectButtonLink: ROUTES_URL.accounts.index
+      redirectButtonLink: ROUTES_URL.accounts.index,
     },
   ] as IMNWalletWidget[];
   return (
