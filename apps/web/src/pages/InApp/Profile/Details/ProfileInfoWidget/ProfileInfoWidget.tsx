@@ -5,6 +5,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 import { startCase } from "lodash";
+import { formatContactNumber } from "utils/global";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -62,38 +63,40 @@ const ProfileInfoWidget = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="First Name"
-            value={authUser?.profile?.personal?.firstName || "N/A"}
+            value={authUser?.profile?.personal?.firstName}
           />
           <MNKeyValuePair
             keyText="Middle Name"
-            value={authUser?.profile?.personal?.middleName || "N/A"}
+            value={authUser?.profile?.personal?.middleName}
           />
           <MNKeyValuePair
             keyText="Last Name"
-            value={authUser?.profile?.personal?.lastName || "N/A"}
+            value={authUser?.profile?.personal?.lastName}
           />
           <MNKeyValuePair
             keyText="Extension / Suffix"
-            value={authUser?.profile?.personal?.suffix || "N/A"}
+            value={authUser?.profile?.personal?.suffix}
           />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Personal Email Address"
-            value={authUser?.profile?.personal?.email || "N/A"}
+            value={String(authUser?.profile?.personal?.email)}
           />
           <MNKeyValuePair
-            keyText="Personal Mobile Number"
-            value={authUser?.profile?.personal?.contactNumber || "N/A"}
+            keyText="Personal Contact Number"
+            value={formatContactNumber(
+              String(authUser?.profile?.personal?.contactNumber)
+            )}
           />
           <MNKeyValuePair
             keyText="Gender"
-            value={authUser?.profile?.personal?.gender?.description || "N/A"}
+            value={authUser?.profile?.personal?.gender?.description}
           />
           <MNKeyValuePair
             keyText="Date of Birth"
-            value={authUser?.profile?.personal?.dateOfBirth || "N/A"}
+            value={authUser?.profile?.personal?.dateOfBirth}
           />
         </div>
 
@@ -109,28 +112,22 @@ const ProfileInfoWidget = () => {
           />
           <MNKeyValuePair
             keyText="Civil Status"
-            value={
-              authUser?.profile?.personal?.civilStatus?.description || "N/A"
-            }
+            value={authUser?.profile?.personal?.civilStatus?.description}
           />
           <MNKeyValuePair
             keyText="Nationality"
-            value={authUser?.profile?.nationality?.description || "N/A"}
+            value={authUser?.profile?.nationality?.description}
           />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
-            value={
-              authUser?.profile?.placeOfBirth?.country.description || "N/A"
-            }
+            value={authUser?.profile?.placeOfBirth?.country.description}
           />
           <MNKeyValuePair
             keyText="Place of Birth - Province"
-            value={
-              authUser?.profile?.placeOfBirth?.province?.description || "N/A"
-            }
+            value={authUser?.profile?.placeOfBirth?.province?.description}
           />
           <MNKeyValuePair
             keyText="Place of Birth - Municipality / City"

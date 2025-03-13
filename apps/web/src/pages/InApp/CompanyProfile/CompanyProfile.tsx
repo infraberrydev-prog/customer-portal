@@ -97,7 +97,7 @@ const CompanyProfile = () => {
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
                   {formatContactNumber(
-                    organizationProfile?.accountDetails?.contactNumber
+                    String(organizationProfile?.accountDetails?.contactNumber)
                   )}
                 </p>
               </div>
@@ -203,7 +203,7 @@ const CompanyProfile = () => {
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
                   {formatContactNumber(
-                    organizationProfile?.primaryContact?.contactNumber
+                    String(organizationProfile?.primaryContact?.contactNumber)
                   )}
                 </p>
               </div>
@@ -258,7 +258,7 @@ const CompanyProfile = () => {
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
                   {formatContactNumber(
-                    organizationProfile?.secondaryContact?.contactNumber
+                    String(organizationProfile?.secondaryContact?.contactNumber)
                   )}
                 </p>
               </div>

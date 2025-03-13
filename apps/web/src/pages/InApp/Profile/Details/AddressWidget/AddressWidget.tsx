@@ -11,32 +11,27 @@ const AddressWidget = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
-            value={authUser?.address?.currentAddress?.streetAddress || "N/A"}
+            value={authUser?.address?.currentAddress?.streetAddress}
           />
           <MNKeyValuePair
             keyText="Province"
-            value={
-              authUser?.address?.currentAddress?.province?.description || "N/A"
-            }
+            value={authUser?.address?.currentAddress?.province?.description}
           />
           <MNKeyValuePair
             keyText="Municipality / City"
             value={
-              authUser?.address?.currentAddress?.cityMunicipality
-                ?.description || "N/A"
+              authUser?.address?.currentAddress?.cityMunicipality?.description
             }
           />
           <MNKeyValuePair
             keyText="Barangay"
-            value={
-              authUser?.address?.currentAddress?.barangay?.description || "N/A"
-            }
+            value={authUser?.address?.currentAddress?.barangay?.description}
           />
         </div>
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="ZIP Code"
-            value={authUser?.address?.currentAddress?.zipCode || "N/A"}
+            value={authUser?.address?.currentAddress?.zipCode}
           />
         </div>
 
@@ -45,34 +40,27 @@ const AddressWidget = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
-            value={authUser?.address?.permanentAddress?.streetAddress || "N/A"}
+            value={authUser?.address?.permanentAddress?.streetAddress}
           />
           <MNKeyValuePair
             keyText="Province"
-            value={
-              authUser?.address?.permanentAddress?.province?.description ||
-              "N/A"
-            }
+            value={authUser?.address?.permanentAddress?.province?.description}
           />
           <MNKeyValuePair
             keyText="Municipality / City"
             value={
-              authUser?.address?.permanentAddress?.cityMunicipality
-                ?.description || "N/A"
+              authUser?.address?.permanentAddress?.cityMunicipality?.description
             }
           />
           <MNKeyValuePair
             keyText="Barangay"
-            value={
-              authUser?.address?.permanentAddress?.barangay?.description ||
-              "N/A"
-            }
+            value={authUser?.address?.permanentAddress?.barangay?.description}
           />
         </div>
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="ZIP Code"
-            value={authUser?.address?.permanentAddress?.zipCode || "N/A"}
+            value={authUser?.address?.permanentAddress?.zipCode}
           />
         </div>
       </div>

@@ -13,39 +13,36 @@ const EmploymentInfoWidget = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Employee Number"
-            value={authUser?.employmentInformation?.employeeId || "N/A"}
+            value={authUser?.employmentInformation?.employeeId}
           />
           <MNKeyValuePair
             keyText="Position"
-            value={authUser?.employmentInformation?.position || "N/A"}
+            value={authUser?.employmentInformation?.position}
           />
           <MNKeyValuePair
             keyText="Hire Date"
-            value={authUser?.employmentInformation?.dateHired || "N/A"}
+            value={authUser?.employmentInformation?.dateHired}
           />
         </div>
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Work Email Address"
-            value={authUser?.employmentInformation?.workEmailAddress || "N/A"}
+            value={authUser?.employmentInformation?.workEmailAddress}
           />
           <MNKeyValuePair
-            keyText="Work Mobile Number"
-            value={authUser?.employmentInformation?.workMobileNumber || "N/A"}
+            keyText="Work Contact Number"
+            value={authUser?.employmentInformation?.workMobileNumber}
           />
           <MNKeyValuePair
             keyText="TIN"
-            value={authUser?.employmentInformation?.tinNumber || "N/A"}
+            value={authUser?.employmentInformation?.tinNumber}
           />
           <MNKeyValuePair
             keyText="Gross Monthly Salary"
-            // TODO: Add handler for currency formatting. Will wait for BE return format.
-            value={
-              formatCurrency(
-                authUser?.employmentInformation?.grossMonthlySalary ?? "0"
-              ) || "N/A"
-            }
+            value={formatCurrency(
+              authUser?.employmentInformation?.grossMonthlySalary ?? "0"
+            )}
           />
         </div>
       </div>
