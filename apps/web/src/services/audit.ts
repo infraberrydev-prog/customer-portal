@@ -1,13 +1,12 @@
-import axios from "axios";
+// import axios from "axios";
 import {
-  iAuditTrailDetailsTable,
   iAuditTrailViewTable,
 } from "../types/AuditTrail/audit";
 import { doPost, getRequestHeaders } from "src/api/api";
 
 import { iParams } from "types/Global/global";
 
-const API_URL = import.meta.env.VITE_APP_URL;
+// const API_URL = import.meta.env.VITE_APP_URL;
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 
@@ -33,12 +32,18 @@ export const getAuditTrailData = async ({ params }: iAuditTrailParam) => {
   return { audits: respData, meta: response.data.meta };
 };
 
-export const getAuditsDetailActions = async () => {
-  const response = await axios.post(`${API_URL}/dummyAuditsDetailActions.json`);
+export const getAuditsDetailActions = async ({ auditLogId }: { auditLogId: number }) => {
+  // const response = await axios.post(`${API_URL}/dummyAuditsDetailActions.json`);
+  const data = {
+    auditLogId
+  }
+  const url = `${USER_API_URL}/users/audit-log-by-id`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
 
-  const respData = response.data as iAuditTrailDetailsTable[];
+  const respData = response.data;
 
-  return respData;
+  return respData?.data[0] as iAuditTrailViewTable;
 };
 
 export const downloadAuditTrail = async ({ params }: iAuditTrailParam) => {

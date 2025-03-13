@@ -6,6 +6,7 @@ export interface iAuditTrailViewTable {
   id: number;
   name: string;
   email: string;
+  entity_email: string;
   module: string;
   action: string;
   column_name: string[];
