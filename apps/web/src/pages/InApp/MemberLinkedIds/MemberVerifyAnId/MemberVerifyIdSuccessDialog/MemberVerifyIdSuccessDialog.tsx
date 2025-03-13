@@ -30,19 +30,19 @@ const MemberVerifyIdSuccessDialog = ({
   }, [timer]);
 
   return (
-    <div className={`health-config-confirmation-dialog ${breakpoint}`}>
-      <div className="health-config-icon">
+    <div className={`member-verify-id-confirmation-dialog ${breakpoint}`}>
+      <div className="member-verify-id-icon">
         <SuccessStarsIcon />
       </div>
-      <div className="health-config-title">{idTitle} verified!</div>
-      <div className="health-config-desc">
+      <div className="member-verify-id-title">{idTitle} verified!</div>
+      <div className="member-verify-id-desc">
         You've successfully verified your {idTitle}.
       </div>
-      <div className="health-config-desc">ID Number: {idNumber}</div>
+      <div className="member-verify-id-desc">ID Number: {idNumber}</div>
 
       <div className="consent-action-btns">
         <MNButton
-          className="mn-health-config-btn"
+          className="mn-member-verify-id-btn"
           onClick={() => {
             hideDialog();
             goTo(ROUTES_URL.memberLinkedIds.index);
