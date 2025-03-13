@@ -32,6 +32,7 @@ export interface iMemberProfile {
 export interface iCardInformation {
   type: string; // todo: create const type here for cards, not the Linked card but the SYSTEM GENERATED CARDS
   cardNumber: string;
+  dateIssued: string;
 }
 
 export interface iMemberPersonalInfo {
