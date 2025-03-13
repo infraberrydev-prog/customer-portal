@@ -1,6 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iFilterForm } from "../../../../components/Table/MNDataTableFilter/MNDataTableFilter";
-
+import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 export interface State {
 	selectedFilters: null | iFilterForm;
@@ -16,5 +15,5 @@ export const useAuditTrailStore = createWithEqualityFn<State>((set) => ({
 
 	selectedSort: null,
 	setSelectedSort: (selectedSort) => set({ selectedSort }),
-	
 }));
+

@@ -107,7 +107,6 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
           </div>
         );
       }
-      
     },
   },
   {
@@ -126,7 +125,9 @@ export const AuditTrailColumns: CustomColumnDef<iAuditTrailViewTable>[] = [
     enableSorting: true,
     cell: ({ row }: CustomRow<iAuditTrailViewTable>) => (
       <div>
-        <IonLabel>{dayjs(row.original.timestamp).format("YYYY-MM-DD HH:mm:ss UTC") }</IonLabel>
+        <IonLabel>
+          {dayjs(row.original.timestamp).format("YYYY-MM-DD HH:mm:ss UTC")}
+        </IonLabel>
       </div>
     ),
   },

@@ -14,7 +14,7 @@ import { getAuditTrailData, downloadAuditTrail } from "services/audit";
 import { AuditTrailColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { useAuditTrailStore } from "./store";
+import { useAuditTrailStore } from "../store";
 import { DownloadIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 
@@ -68,7 +68,7 @@ const AuditTrailTable = () => {
   const { data: auditTrailData, refetch } = useQuery({
     queryKey: ["GET_AUDIT_TRAIL", page],
     queryFn: async () => {
-      console.info("@@@@@@", filter);
+      
       const fetchData = await getAuditTrailData({ params: filter });
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
