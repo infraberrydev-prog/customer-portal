@@ -97,9 +97,8 @@ const LoginCredentialsForm = () => {
       mother_maiden_first_name: data.mother_maiden_first_name,
       mother_maiden_last_name: data.mother_maiden_last_name,
     };
-    console.log("data: ", loginCredentialsData);
     const response = await validateLoginCredentials({ loginData: loginCredentialsData });
-    console.log("can't login response: ", response);
+    //console.log("can't login response: ", response);
     if (response) {
       setEmailAddress(response.email);
       setMaskedEmailAddress(response.masked_email);
