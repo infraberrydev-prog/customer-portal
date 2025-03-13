@@ -34,6 +34,8 @@ export interface iParams {
   displayPerPage?: number;
   sortBy?: string;
   orderBy?: string;
+  dateFrom?: string;
+  dateTo?: string;
 }
 export interface iServicePayload {
   params?: iParams;
