@@ -49,7 +49,9 @@ const ProfileInfoWidget = () => {
               </div>
               <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
-                {isStatusActive ? authUser?.profile?.mediflexId : "-"}
+                {isStatusActive
+                  ? authUser?.profile?.cardInformation.cardNumber
+                  : "-"}
               </div>
             </div>
           </div>

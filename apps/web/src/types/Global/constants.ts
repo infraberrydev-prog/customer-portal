@@ -35,7 +35,7 @@ export const MEMBER_STATUS_CONFIG: Record<
 > = {
   A: {
     id: "A",
-    name: "Deactivated",
+    name: "Active",
   },
   E: {
     id: "E",

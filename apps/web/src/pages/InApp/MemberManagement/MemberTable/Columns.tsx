@@ -92,12 +92,13 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
       enableSorting: true,
       cell: ({ row }: CustomRow<iMemberManagementList>) => {
         const { goTo } = useNavigateAnimation();
+        console.log(row.original.status, MEMBER_STATUS_CONFIG.A.name);
         return (
           <MNActionCell
             btnActionItems={[
               {
                 label: "Edit",
-                disabled: row.original.status === MEMBER_STATUS_CONFIG.A.id,
+                disabled: row.original.status === MEMBER_STATUS_CONFIG.A.name,
                 onClickFn: () => {
                   goTo(
                     `${ROUTES_URL.memberManagement.viewMember.replace(
