@@ -31,7 +31,7 @@ const EmploymentInfoWidget = () => {
             value={authUser?.employmentInformation?.workEmailAddress || "N/A"}
           />
           <MNKeyValuePair
-            keyText="Work Contact Number"
+            keyText="Work Mobile Number"
             value={authUser?.employmentInformation?.workMobileNumber || "N/A"}
           />
           <MNKeyValuePair

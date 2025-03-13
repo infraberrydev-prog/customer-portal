@@ -4,7 +4,7 @@ import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import { eyeOffOutline, eyeOutline } from "ionicons/icons";
 import "./ViewMemberCardDetails.scss";
 import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
-import photoId from "assets/genericPNG/generic-photo-id.png";
+//import photoId from "assets/genericPNG/generic-photo-id.png";
 import { MNButton } from "components/MNButton/MNButton";
 import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
@@ -20,7 +20,7 @@ const ViewMemberCardDetails = () => {
   const { authUser } = useAuthStore();
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
-  const cardNumber = "1234 5678 9012 0098";
+  //const cardNumber = "1234 5678 9012 0098";
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
 
@@ -28,9 +28,18 @@ const ViewMemberCardDetails = () => {
     setIsVisible(!isVisible);
   };
 
+  console.log("authUser: ", authUser);
+  const memberData = {
+    faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
+    firstName: authUser?.profile.personal.firstName,
+    middleName: authUser?.profile.personal.middleName,
+    lastName: authUser?.profile.personal.lastName,
+    cardNumber: authUser?.profile.cardInformation.cardNumber || "",
+  }
+
   // Function to mask all but the last 4 digits
   const maskNumber = (text: string) => {
-    return text.replace(/\d{4} \d{4} \d{4}/, "**** **** ****");
+    return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
   };
   return (
     <div className={`card-details-container ${breakpoint}`}>
@@ -46,7 +55,7 @@ const ViewMemberCardDetails = () => {
             {showFrontView && (
               <div className="vmc-card-info-content">
                 <div className="photo-cntr">
-                  <IonImg className="vmc-img-photo" src={photoId} />
+                  <IonImg className="vmc-img-photo" src={memberData.faceUrl} />
                   <MediflexWatermark className="vmc-watermark" />
                 </div>
                 <div className="vmc-card-info">
@@ -63,11 +72,11 @@ const ViewMemberCardDetails = () => {
                   </div>
                   <div className="vmc-personal-card-info">
                     <IonLabel className="vmc-member-name">
-                      Juan S. Dela Cruz
+                      {memberData.firstName}{" "}{memberData.middleName}{" "}{memberData.lastName}
                     </IonLabel>
                     <IonLabel className="vmc-member-id">
                       <span>
-                        {isVisible ? cardNumber : maskNumber(cardNumber)}
+                        {isVisible ? memberData.cardNumber : maskNumber(memberData.cardNumber)}
                       </span>
 
                       <IonIcon

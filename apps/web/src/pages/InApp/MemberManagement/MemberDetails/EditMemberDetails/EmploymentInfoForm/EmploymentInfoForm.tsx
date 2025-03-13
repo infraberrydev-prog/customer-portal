@@ -16,7 +16,7 @@ export interface iEmployeeInfoForm {
   position: string;
   hireDate: string;
   workEmailAddress: string;
-  workContactNumber?: string;
+  workMobileNumber?: string;
   tinNumber: string;
   grossMonthlySalary: string;
 }
@@ -102,9 +102,9 @@ const EmploymentInfoForm = () => {
     },
   };
 
-  const workContactNumberField: MNFormInputProps = {
-    label: "Work Contact Number",
-    name: "workContactNumber",
+  const workMobileNumberField: MNFormInputProps = {
+    label: "Work Mobile Number",
+    name: "workmobileNumber",
     showOptionalMarker: true,
     type: "tel",
     rules: {
@@ -175,7 +175,7 @@ const EmploymentInfoForm = () => {
           <div className="mn-flex">
             <MNFormInput
               className="mi-work-contact-number-inputs"
-              {...workContactNumberField}
+              {...workMobileNumberField}
             />
           </div>
         </div>
