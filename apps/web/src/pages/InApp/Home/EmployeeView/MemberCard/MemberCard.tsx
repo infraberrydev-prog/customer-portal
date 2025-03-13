@@ -15,6 +15,18 @@ const MemberCard = () => {
   const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
+  const memberData = {
+    firstName: authUser?.profile.personal.firstName,
+    middleName: authUser?.profile.personal.middleName,
+    lastName: authUser?.profile.personal.lastName,
+    faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
+    cardNumber: authUser?.profile.cardInformation.cardNumber || "",
+  }
+
+  const maskNumber = (text: string) => {
+    return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
+  };
+
   return (
     <div
       className={`mediflex-card-content ${breakpoint}`}
@@ -27,8 +39,12 @@ const MemberCard = () => {
     >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
       <IonImg className="mdeflex-img-company" src={fxLogo} />
-      <IonLabel className="member-name">Juan S. Dela Cruz</IonLabel>
-      <IonLabel className="member-id">**** **** **** 0098</IonLabel>
+      <IonLabel className="member-name"> 
+        {memberData.firstName}{" "}{memberData.middleName}{" "}{memberData.lastName} 
+      </IonLabel>
+      <IonLabel className="member-id">
+        {maskNumber(memberData.cardNumber)}
+      </IonLabel>
       <div className="qr-container">
         <div className="mdeflex-img-qr">
           <QRCode
