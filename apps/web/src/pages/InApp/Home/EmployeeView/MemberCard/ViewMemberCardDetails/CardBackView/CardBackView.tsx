@@ -12,7 +12,7 @@ const CardBackView = () => {
     dateHired: authUser?.employmentInformation.dateHired || "",
     orgContactNumber: authUser?.employmentInformation.account.orgContactNumber || "",
     orgAddress: [
-      authUser?.employmentInformation.account.orgAddress.street || "", //TODO: BE refactor key from "street" to "streetAddress"
+      authUser?.employmentInformation.account.orgAddress.streetAddress || "",
       authUser?.employmentInformation.account.orgAddress.barangay.description || "",
       authUser?.employmentInformation.account.orgAddress.cityMunicipality.description || "",
       authUser?.employmentInformation.account.orgAddress.province.description || "",

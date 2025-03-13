@@ -97,7 +97,6 @@ export interface iMemberLinkedId {
 }
 
 export interface iAddress {
-  street: string; //  to remove when refactorede by BE
   streetAddress: string;
   province: iGenericLookUpObj;
   cityMunicipality: iGenericLookUpObj;
