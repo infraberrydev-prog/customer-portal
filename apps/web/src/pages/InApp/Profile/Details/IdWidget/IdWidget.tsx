@@ -55,12 +55,12 @@ const IdWidget = () => {
           />
         </div>
         {!isEmpty(linkedIDs) ? (
-          linkedIDs.map((linkedId) => {
+          linkedIDs.map((linkedId, index) => {
             const mapLogo = getIdUrlByType(linkedId.type);
             return (
               <div
                 className="mn-card card-padding-16 mn-flex column gap-16"
-                key={linkedId.idNo}
+                key={`${linkedId.idNo}_${index}_${linkedId.type}`}
               >
                 <div className={`id-logo-verified-container ${breakpoint}`}>
                   <div className="id-type-label">{linkedId.description}</div>

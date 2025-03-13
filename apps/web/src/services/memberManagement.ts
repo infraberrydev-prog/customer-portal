@@ -177,5 +177,5 @@ export const memberLinkNewId = async ({
     data,
   });
   const apiData = response.data as iApiResponse<iLinkedIdResponse>;
-  return apiData;
+  return { ...apiData, data: response.data.linkedID };
 };

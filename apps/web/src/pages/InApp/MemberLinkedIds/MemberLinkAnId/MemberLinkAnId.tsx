@@ -133,15 +133,15 @@ const MemberLinkAnId = () => {
       if (frontImgBase64 && authUser && authUser.profile.id) {
         const frontIdS3Url = await awsUploadPhotoToS3({
           base64Image: frontImgBase64,
-          fileName: `${data.selectId.value}_${
+          fileName: `front_${data.selectId.value}_${
             authUser?.profile.id
           }_${new Date().toISOString()}`,
           prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
         });
         const backIdS3Url = !isEmpty(backImgBase64)
           ? await awsUploadPhotoToS3({
-              base64Image: frontImgBase64,
-              fileName: `${data.selectId.value}_${
+              base64Image: backImgBase64,
+              fileName: `back_${data.selectId.value}_${
                 authUser?.profile.id
               }_${new Date().toISOString()}`,
               prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
@@ -165,7 +165,11 @@ const MemberLinkAnId = () => {
         if (respAddNewId && respAddNewId.status.success) {
           handleRefetchUserData();
           showDialog({
-            dialogComponent: <MemberLinkIdSuccessDialog />,
+            dialogComponent: (
+              <MemberLinkIdSuccessDialog
+                idNumber={respAddNewId.data.idNumber ?? data.idNumber}
+              />
+            ),
             hideCloseBtn: true,
           });
           setFormLoading(false);
