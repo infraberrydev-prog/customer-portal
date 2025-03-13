@@ -1,8 +1,8 @@
 import axios from "axios";
 import { doPost, getRequestHeaders } from "../../api/api";
 import { ViewKppInformation } from "../../types/User/users";
-import { ResponseMetaData } from "../../types/Global/global";
-import { iCompanyMember } from "../../pages/InApp/MemberManagement/MemberTable/Columns";
+// import { ResponseMetaData } from "../../types/Global/global";
+// import { iCompanyMember } from "../../pages/InApp/MemberManagement/MemberTable/Columns";
 
 const API_URL = import.meta.env.VITE_APP_URL;
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -15,7 +15,7 @@ interface iMemberDependentProps {
 }
 
 // static data for HR
-const konsulta = {
+/*const konsulta = {
   beneficiary_id: 57,
   philhealth_id: "09-191919191-9",
   membership_type: "MEMBER",
@@ -52,7 +52,7 @@ const konsulta = {
     },
   ],
   lastDateUpdated: "2025-01-15T06:28:46.702Z",
-};
+};*/
 export const getMemberDependents = async ({
   params,
 }: iMemberDependentProps) => {
@@ -69,34 +69,20 @@ export const getMemberEncounters = async ({
   return response.data;
 };
 
-export const getCompanyMembers = async ({ params }: iMemberDependentProps) => {
-  console.info(params);
-  const response = await axios.get(`${API_URL}dummyCompanyMembers.json`);
-  const data = { ...response.data } as {
-    data: iCompanyMember[];
-    meta: ResponseMetaData;
-  }; // TODO: refactor types here move it to types folder for members - company
-  return data;
-};
-
-export const getMemberKppProfile = async ({ email }: { email: string }) => {
+export const getMemberKppProfile = async ({
+  memberExternalID,
+}: {
+  memberExternalID: string;
+}) => {
   const data = {
-    email,
+    memberExternalID,
   };
-  // simulate hr account
-  if (email.toLowerCase().includes("hr")) {
-    const response = {
-      konsulta: { ...konsulta, email: email },
-    };
-
-    return {
-      konsulta: response.konsulta as ViewKppInformation,
-    };
-  }
   const url = `${USER_API_URL}/users/get-konsulta-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
+
   return {
     konsulta: response.data.konsulta as ViewKppInformation,
+    success: response.data.success,
   };
 };

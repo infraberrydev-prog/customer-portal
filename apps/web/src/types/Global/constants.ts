@@ -26,6 +26,30 @@ export const MEMBER_STATUS_MAP: Record<MemberStatusType, string> = {
   A: "Active",
   D: "Deactivated",
 };
+export const MEMBER_STATUS_CONFIG: Record<
+  MemberStatusType,
+  {
+    id: MemberStatusType;
+    name: string;
+  }
+> = {
+  A: {
+    id: "A",
+    name: "Deactivated",
+  },
+  E: {
+    id: "E",
+    name: "Enrolled",
+  },
+  D: {
+    id: "D",
+    name: "Deactivated",
+  },
+  VP: {
+    id: "A",
+    name: "Verified Person",
+  },
+};
 
 // Civil Status Map
 export const CIVIL_STATUS_MAP: Record<CivilStatusType, string> = {
@@ -83,12 +107,15 @@ export const VERIFY_NATIONAL_ID_TYPE_CONFIG: {
   },
 };
 
-export const VERIFY_IDS_CONFIG: {
-  [id: string]: {
+export type verifyIdsType = "nationalId" | "philhealthId";
+
+export const VERIFY_IDS_CONFIG: Record<
+  verifyIdsType,
+  {
     id: string;
     name: string;
-  };
-} = {
+  }
+> = {
   nationalId: {
     id: "nationalId",
     name: "National ID",
@@ -99,12 +126,28 @@ export const VERIFY_IDS_CONFIG: {
   },
 };
 
-export const VALID_IDS_CONFIG: {
-  [id: string]: {
+export type validIdsType =
+  | "driversLicense"
+  | "gsisCard"
+  | "integratedBarOfThePhilippines"
+  | "ncda"
+  | "passport"
+  | "postalId"
+  | "prcId"
+  | "schoolId"
+  | "seniorCitizenId"
+  | "sssCard"
+  | "umidId"
+  | "votersId"
+  | "hmoId";
+
+export const VALID_IDS_CONFIG: Record<
+  validIdsType,
+  {
     id: string;
     name: string;
-  };
-} = {
+  }
+> = {
   driversLicense: {
     id: "driversLicense",
     name: "Driver's License",
@@ -295,7 +338,7 @@ export const NATIONALITY_CONFIG: Record<
   N: {
     id: "N",
     name: "Non Filipino",
-  }
+  },
 };
 
 // iStaticOptions Interface

@@ -1,14 +1,20 @@
 // import { iResponseProvinces } from "../types/User/location";
 import { doPost, getRequestHeaders } from "../api/api";
-import { iMemberBatchUploadProps, iMemberResultBatchUploadProps, iMemberQRDetailsProps } from "types/User/memberManagement";
-
+import {
+  iMemberBatchUploadProps,
+  iMemberResultBatchUploadProps,
+  iMemberQRDetailsProps,
+  iMemberManagementProps,
+  iMemberManagementResponse,
+  iDownloadMemberBatchUploadProps,
+} from "types/User/memberManagement";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 export const memberBatchUpload = async ({
   filename,
   fileUrl,
-  accountId
+  accountId,
 }: {
   filename: string;
   fileUrl: string;
@@ -17,7 +23,7 @@ export const memberBatchUpload = async ({
   const data = {
     file_url: fileUrl,
     file_name: filename,
-    account_id: accountId
+    account_id: accountId,
   };
   const url = `${USER_API_URL}/users/batch-upload`;
   const headers = await getRequestHeaders();
@@ -26,14 +32,13 @@ export const memberBatchUpload = async ({
   return response.data as iMemberBatchUploadProps;
 };
 
-
 export const memberBatchUploadResult = async ({
-  batch_id
+  batch_id,
 }: {
   batch_id: string;
 }) => {
   const data = {
-    batch_id
+    batch_id,
   };
 
   const url = `${USER_API_URL}/users/batch-upload-results`;
@@ -43,13 +48,29 @@ export const memberBatchUploadResult = async ({
   return response.data as iMemberResultBatchUploadProps;
 };
 
+export const exportMemberBatchUploadResult = async ({
+  batch_id,
+}: {
+  batch_id: string;
+}) => {
+  const data = {
+    batchId: batch_id,
+  };
+
+  const url = `${USER_API_URL}/users/export-batch-upload-report`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as iDownloadMemberBatchUploadProps;
+};
+
 export const getMemberQRDetails = async ({
-  memberId
+  memberId,
 }: {
   memberId: string;
 }) => {
   const data = {
-    memberId
+    memberId,
   };
 
   const url = `${USER_API_URL}/users/get-qr-details`;
@@ -60,3 +81,61 @@ export const getMemberQRDetails = async ({
   return details?.data as iMemberQRDetailsProps;
 };
 
+interface iVerifyMemberPinResponse {
+  isValid: boolean;
+  message: string;
+}
+
+export const verifyMemberPin = async ({
+  externalId,
+  philhealthId,
+}: {
+  externalId: string;
+  philhealthId: string;
+}) => {
+  const data = {
+    externalId,
+    philhealthId,
+  };
+  const url = `${USER_API_URL}/users/verify-member-pin`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iVerifyMemberPinResponse;
+  return apiData;
+};
+export const getMemberManagement = async ({
+  accountId,
+  searchValue,
+  pageNumber,
+  displayPerPage,
+  sortBy,
+  orderBy,
+  dateFrom,
+  dateTo,
+  gender,
+  status,
+}: iMemberManagementProps) => {
+  const data = {
+    accountId,
+    searchValue,
+    pageNumber,
+    displayPerPage,
+    sortBy,
+    orderBy,
+    dateFrom,
+    dateTo,
+    gender,
+    status,
+  };
+
+  const url = `${USER_API_URL}/users/get-member-list`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  const details = response?.data;
+  return details as iMemberManagementResponse;
+};

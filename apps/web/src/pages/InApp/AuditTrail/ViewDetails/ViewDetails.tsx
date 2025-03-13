@@ -1,3 +1,4 @@
+import { useParams } from "react-router-dom";
 import { IonLabel } from "@ionic/react";
 import MNBackButton from "../../../../components/MNBackButton/MNBackButton";
 import MNPageNavAnimation from "../../../../components/MNPageNavAnimation/MNPageNavAnimation";
@@ -6,9 +7,11 @@ import "./ViewDetails.scss";
 import { MNButton } from "../../../../components/MNButton/MNButton";
 import { DownloadIcon } from "../../../../assets";
 import DetailsTable from "./DetailsTable/DetailsTable";
+import { downloadAuditTrailDetails } from "services/audit";
 
 const ViewDetails = () => {
   const breakpoint = useBreakpoint();
+  const { id } = useParams();
 
   // todo: API integration and data design - define the interface here once API is ready
   // todo: once API is ready, create a logic to map the API response with keyLabel and keyValue to retain looping
@@ -30,6 +33,16 @@ const ViewDetails = () => {
     { keyLabel: "Email Address", keyValue: "juandelacruz@email.com" },
   ];
 
+  const exportAuditTrailDetails = async () => {
+    const resp = await downloadAuditTrailDetails({
+      auditLogId: Number(id) || 1,
+    });
+    console.info(resp?.downloadUrls);
+    if (resp?.downloadUrls) {
+      window.open(resp?.downloadUrls, "_blank");
+    }
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>
@@ -43,7 +56,10 @@ const ViewDetails = () => {
                 <IonLabel className="audit-details-header">
                   View Details
                 </IonLabel>
-                <MNButton className="audit-details-download">
+                <MNButton
+                  className="audit-details-download"
+                  onClick={exportAuditTrailDetails}
+                >
                   <div className="mn-flex item-center gap-8">
                     <DownloadIcon className="audit-dl-icon" />
                     <IonLabel>Download Data</IonLabel>

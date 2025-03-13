@@ -59,7 +59,10 @@ const PersonalInformation = () => {
     type: "text",
     placeholder: "Enter Middle Name",
     maxlength: DEFAULT_MAX,
+    noInputChck: true,
+    noInputChckDescription: "No middle name",
     rules: {
+      required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       ...DEFAULT_PATTERN("middle name"),
     },

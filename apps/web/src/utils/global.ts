@@ -4,7 +4,7 @@ import { createBreakpoint } from "react-use";
 
 export const useBreakpoint = createBreakpoint({
   mobile: 350,
-  laptop: 1024,
+  laptop: 1025,
   tablet: 768,
 });
 
@@ -64,4 +64,12 @@ export const stopTokenExpiryCheck = () => {
     intervalId = null;
     console.log("Token expiry check stopped.");
   }
+};
+
+export const formatContactNumber = (contactNumber: string | undefined) => {
+  if (!contactNumber) return "N/A";
+
+  return contactNumber.startsWith("0")
+    ? `+63${contactNumber.slice(1)}`
+    : `+63${contactNumber}`;
 };

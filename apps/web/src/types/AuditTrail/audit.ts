@@ -1,25 +1,21 @@
-export interface ResponseAudits {
-  id: number;
-  firstname: string;
-  lastname: string;
-  email: string;
-  module: string;
-  action: string;
-  info: string;
-  ip: string;
-  date: string;
-  auditDetailsId?: number;
+interface iAuditDetails {
+  [key: string]: string;
 }
 
 export interface iAuditTrailViewTable {
   id: number;
-  user: string;
+  name: string;
+  email: string;
   module: string;
   action: string;
-  info: string;
-  ip: string;
-  date: string;
-  auditDetailsId?: number;
+  column_name: string[];
+  mobile: string;
+  download_link: string;
+  entity_name: string;
+  ip_address: string;
+  timestamp: string;
+  new_value: iAuditDetails;
+  old_value: iAuditDetails;
 }
 
 export interface iAuditTrailDetailsTable {

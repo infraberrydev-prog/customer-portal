@@ -1,4 +1,4 @@
-import React, { FC, memo, Suspense, useEffect, useRef } from "react";
+import React, { FC, memo, Suspense, useEffect, useMemo, useRef } from "react";
 import { useBreakpoint } from "utils/global";
 import MNDesktopLayout from "../../components/MNDesktopLayout/MNDesktopLayout";
 import { MNDialog } from "../../components/MNDialog/MNDialog";
@@ -18,6 +18,9 @@ import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
 import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMenu";
+import ROUTES_URL from "../../routes/constants/routes";
+import { isEmpty } from "lodash";
+import { iSideMenuItem } from "../../types/Global/global";
 
 interface iInApp {
   children: React.ReactNode;
@@ -29,8 +32,8 @@ const InApp: FC<iInApp> = ({ children }) => {
   const contentRef = useRef<HTMLIonContentElement | null>(null);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
-  const { pageView } = useAuthStore((store) => {
-    return { pageView: store.pageView };
+  const { pageView, userKppProfile } = useAuthStore((store) => {
+    return { pageView: store.pageView, userKppProfile: store.userKppProfile };
   }, shallow);
 
   const { sideMenuItems, setSideMenuItems } = useMNSideMenuStore();
@@ -41,6 +44,17 @@ const InApp: FC<iInApp> = ({ children }) => {
       contentRef.current.scrollToTop(500); // smooth scroll to top - ionic - react way of scroll top
     }
   };
+
+  const memoEmployeeNavItems = useMemo(() => {
+    return EMPLOYEE_NAV_ITEMS.map((navItem) => {
+      return navItem.url === ROUTES_URL.konsultaProfile.index
+        ? ({
+            ...navItem,
+            disabled: isEmpty(userKppProfile),
+          } as iSideMenuItem)
+        : navItem;
+    });
+  }, [userKppProfile]);
 
   useEffect(() => {
     // window.scrollTo({ top: 0, behavior: "smooth" });
@@ -56,7 +70,9 @@ const InApp: FC<iInApp> = ({ children }) => {
   console.log("pageView ---- ", pageView, sideMenuItems);
   useEffect(() => {
     setSideMenuItems(
-      pageView === PAGE_VIEW_CONFIG.employee ? EMPLOYEE_NAV_ITEMS : HR_NAV_ITEMS
+      pageView === PAGE_VIEW_CONFIG.employee
+        ? memoEmployeeNavItems
+        : HR_NAV_ITEMS
     );
     // TODO: transfer this somewhere in Permission , once API okay
     setUserAllowedUrls(
@@ -64,7 +80,7 @@ const InApp: FC<iInApp> = ({ children }) => {
         ? EMPLOYEE_ALLOWED_URLS
         : HR_ALLOWED_URLS
     );
-  }, [pageView]);
+  }, [pageView, memoEmployeeNavItems]);
 
   return (
     <>

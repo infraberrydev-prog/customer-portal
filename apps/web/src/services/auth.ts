@@ -11,6 +11,7 @@ import {
   MemberDetails,
   KPPInformation,
   iMemberDetails,
+  iLogInCredentials,
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -156,6 +157,15 @@ export const sendForgotPassword = async ({ email }: { email: string }) => {
 //   return response.data as ValidateUserPassword;
 // };
 
+export const validateLoginCredentials = async ( { loginData }: { loginData: iLogInCredentials } ) => {
+  const data = { ...loginData };
+  const url = `${USER_API_URL}/auth/identify-user`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+  //console.log("can't login response: ", response);
+  return response.data;
+};
+
 export const signUpUser = async (userSignUp: SignUpMediflex) => {
   const data = {
     ...userSignUp,
@@ -173,13 +183,16 @@ export const signUpUser = async (userSignUp: SignUpMediflex) => {
 
 export const signUpKppUser = async ({
   email,
+  memberExternalID,
   kppInformation,
 }: {
   email: string;
+  memberExternalID: string;
   kppInformation: KPPInformation;
 }) => {
   const data = {
     email,
+    memberExternalID,
     data: kppInformation,
   };
   const url = `${USER_API_URL}/users/signup/kpp`;
@@ -203,6 +216,7 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     data,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
+  console.log("api data: ", apiData);
   return apiData;
 };
 

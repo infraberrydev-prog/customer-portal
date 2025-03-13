@@ -1,10 +1,31 @@
 import {
   iResponseCityMunicipals,
+  iResponseCountries,
   iResponseProvinces,
 } from "../types/User/location";
 import { doPost, getRequestHeaders } from "../api/api";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
+
+// todo: optimize country consumption
+export const getCountries = async ({
+  searchValue,
+}: {
+  searchValue?: string;
+}) => {
+  const data = {
+    searchValue: searchValue, // code, name
+    pageNumber: 1,
+    displayPerPage: 300,
+    sortBy: "name",
+    orderBy: "asc",
+  };
+  const url = `${USER_API_URL}/location/get-countries`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as iResponseCountries;
+};
 
 export const getProvinces = async ({
   searchValue,

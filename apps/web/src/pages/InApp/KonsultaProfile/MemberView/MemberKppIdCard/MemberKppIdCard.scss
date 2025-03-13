@@ -33,53 +33,101 @@
     -webkit-mask-composite: destination-out; // Hide the gradient where the card content is
     mask-composite: exclude;
   }
-}
 
-.id-card-logos {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  .id-mediflex-logo {
-    height: 30px;
-    width: 90px;
+  .id-card-logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .id-mediflex-logo {
+      height: 30px;
+      width: 90px;
+    }
+  }
+
+  .id-member-details {
+    margin-top: 36px;
+    display: flex;
+    justify-content: space-between;
+    .id-details {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      .id-name {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 32px;
+        color: var(--ion-color-primary);
+        width: 190px;
+      }
+      .id-number {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 28px;
+        color: #21272a;
+      }
+      .id-status-tag {
+        min-height: 20px !important;
+        font-size: 10px;    
+        padding-left: 10px;
+        padding-right: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .id-view-btn {
+        height: 20px;
+        font-size: 10px;
+        width: 54px;
+        margin: 0;
+      }
+    }
   }
 }
 
-.id-member-details {
-  margin-top: 36px;
-  display: flex;
-  justify-content: space-between;
-  .id-details {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    .id-name {
-      font-size: 24px;
-      font-weight: 700;
-      line-height: 32px;
-      color: var(--ion-color-primary);
-      width: 190px;
-    }
-    .id-number {
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 28px;
-      color: #21272a;
-    }
-    .id-status-tag {
-      min-height: 20px !important;
-      font-size: 10px;    
-      padding-left: 10px;
-      padding-right: 10px;
+.mobile {
+  .kpp-member-id {
+    padding: 10px 20px 4px 20px;
+    max-width: 250px;
+    .id-card-logos {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      justify-content: space-between;
+      column-gap: 10px;
+      width: 150px;
     }
-    .id-view-btn {
-      height: 20px;
-      font-size: 10px;
-      width: 54px;
+    .id-member-details {
+      margin-top: 20px;
+      .id-details {
+        max-width: 120px;
+        gap: 0;
+        .id-name {
+          font-size: 20px;
+          line-height: 24px;
+          width: 100px;
+        }
+        .mn-flex {
+          display: flex;
+          flex-direction: column;
+          max-width: 100px;
+          gap: 0;
+          .id-number {
+            font-size: 10px;
+            line-height: 20px;
+          }
+          .id-status-tag {
+            font-size: 8px;
+            min-height: 10px !important;
+            width: 50px;
+            padding: 0;
+            margin: 0;
+          }
+        }
+      }
+      .id-address-logo {
+        display: flex;
+        width: 50px;
+        position: relative;
+      }
     }
   }
 }

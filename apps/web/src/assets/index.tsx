@@ -6,6 +6,7 @@ import ProgramsIcon from "./programs.svg?react";
 import HomeIcon from "./home.svg?react";
 import EditIcon from "./edit.svg?react";
 import SuccessGreenIcon from "./success-green.svg?react";
+import NoUploadedDocumentsIcon from "./no-uploaded-documents.svg?react";
 import NoResultsIcon from "./no-results.svg?react";
 import NoIDsIcon from "./no-ids-icon.svg?react";
 import InfoDialogIcon from "./info-icon.svg?react";
@@ -55,6 +56,7 @@ import UserIcon from "./user-icon.svg?react";
 import KppLogo from "./kpp/kpp-logo.svg?react";
 import CareSpanLogo from "./kpp/carespan-logo.svg?react";
 import TaguigLogo from "./locationLogos/taguig.svg?react";
+import CareTechLogo from "./kpp/caretech-logo.svg?react";
 
 export {
   SiteLogo,
@@ -66,6 +68,7 @@ export {
   HomeIcon,
   EditIcon,
   SuccessGreenIcon,
+  NoUploadedDocumentsIcon,
   NoResultsIcon,
   NoIDsIcon,
   InfoDialogIcon,
@@ -111,4 +114,5 @@ export {
   MediflexSmallLogo,
   MediflexWatermark,
   VerifiedGreenIcon,
+  CareTechLogo,
 };

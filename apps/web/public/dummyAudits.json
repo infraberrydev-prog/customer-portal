@@ -1,44 +1,124 @@
 {
-  "audits": [
+  "data": [
     {
-      "id": 1,
-      "firstname": "Matt",
-      "lastname": "Murillo",
-      "email": "mmurillo@fxmfg.com",
-      "module": "Audit Trail",
-      "action": "View Module",
-      "info": "email: mmurillo@fxmfg.com",
-      "ip": "192.168l.213.212",
-      "date": "18-JAN-2025 18:45:11 UTC"
-    },
-    {
-      "id": 2,
-      "firstname": "Matt",
-      "lastname": "Murillo",
-      "email": "mmurillo@fxmfg.com",
-      "module": "Member Management",
       "auditDetailsId": 1,
-      "action": "Update Information",
-      "info": "View Details",
-      "ip": "192.168l.213.212",
-      "date": "18-JAN-2025 18:45:11 UTC"
+      "name": "TestAccount",
+      "email": "testAccount@test.com",
+      "ip_address": null,
+      "module": "Member Management",
+      "action": "Delete Members",
+      "timestamp": "2025-02-25T06:03:19.885Z",
+      "entity_name": null,
+      "column_name": null,
+      "old_value": null,
+      "new_value": null,
+      "mobile": "+6393242124556",
+      "download_link": "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/batch_upload_logs/test_company/company_test_file_10rows.xlsx"
     },
     {
-      "id": 3,
-      "firstname": "Matt",
-      "lastname": "Murillo",
-      "email": "mmurillo@fxmfg.com",
-      "module": "Company Profile",
-      "action": "View Module",
-      "info": "email: mmurillo@fxmfg.com",
-      "ip": "192.168l.213.212",
-      "date": "18-JAN-2025 18:45:11 UTC"
+      "auditDetailsId": 2,
+      "name": "John Doe",
+      "email": "johndoe@example.com",
+      "ip_address": "192.168.1.1",
+      "module": "Audit Trail",
+      "action": "Download Data",
+      "timestamp": "2025-02-25T13:34:24.853Z",
+      "entity_name": null,
+      "column_name": null,
+      "old_value": null,
+      "new_value": null,
+      "mobile": "+6393242124556",
+      "download_link": "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/batch_upload_logs/test_company/company_test_file_10rows.xlsx"
+    },
+    {
+      "auditDetailsId": 3,
+      "name": "Jane Smith",
+      "email": "janesmith@example.com",
+      "ip_address": "192.168.1.2",
+      "module": "User Session",
+      "action": "Log out",
+      "timestamp": "2025-02-25T13:34:24.853Z",
+      "entity_name": null,
+      "column_name": null,
+      "old_value": null,
+      "new_value": null,
+      "mobile": "+6393242124556",
+      "download_link": null
+    },
+    {
+      "auditDetailsId": 4,
+      "name": "Alice Johnson",
+      "email": "alice@example.com",
+      "ip_address": "192.168.1.3",
+      "module": "Member Management",
+      "action": "Add Members",
+      "timestamp": "2025-02-25T13:34:24.853Z",
+      "entity_name": null,
+      "column_name": null,
+      "old_value": null,
+      "new_value": null,
+      "download_link": "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/batch_upload_logs/test_company/company_test_file_10rows.xlsx"
+    },
+    {
+      "auditDetailsId": 7,
+      "name": "TestAccount",
+      "email": "testAccount@test.com",
+      "ip_address": null,
+      "module": "Member Management",
+      "action": "Update Member",
+      "timestamp": "2025-02-25T06:03:19.885Z",
+      "entity_name": null,
+      "column_name": null,
+      "old_value": null,
+      "new_value": null,
+      "mobile": "+6393242124556",
+      "download_link": "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/batch_upload_logs/test_company/company_test_file_10rows.xlsx"
+    },
+    {
+      "auditDetailsId": 5,
+      "actor_name": "Test Actor",
+      "actor_email": "test@example.com",
+      "name": "test",
+      "email": "test@example.com",
+      "ip_address": "192.168.1.1",
+      "module": "Member Management",
+      "action": "Update Member",
+      "timestamp": "2025-02-19T16:25:22.251Z",
+      "column_name": {
+        "column1": "value1",
+        "column2": "value2"
+      },
+      "old_value": {
+        "column1": "old_value",
+        "column2": "old_value2"
+      },
+      "new_value": {
+        "column1": "new_value",
+        "column2": "new_value2"
+      },
+      "mobile": "+6393242124556",
+      "download_link": null
+    },
+    {
+      "auditDetailsId": 6,
+      "name": "John Doe",
+      "email": "johndoe@example.com",
+      "ip_address": "192.168.1.1",
+      "module": "User Session",
+      "action": "Log In",
+      "timestamp": "2025-02-25T13:37:49.574Z",
+      "entity_name": null,
+      "column_name": null,
+      "old_value": null,
+      "new_value": null,
+      "mobile": "+6393242124556",
+      "download_link": "https://example.com/download/file1.pdf"
     }
   ],
   "meta": {
     "page": 1,
     "displayPage": 5,
     "pageCount": 1,
-    "totalNumber": 3
+    "totalNumber": 7
   }
 }

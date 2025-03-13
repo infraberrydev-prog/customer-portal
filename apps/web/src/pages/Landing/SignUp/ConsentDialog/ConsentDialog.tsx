@@ -11,12 +11,13 @@ import { useFormsStore } from "../../../../stores/global/forms";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { InfoBlueCircleIcon } from "assets/index";
 import { AxiosError } from "axios";
-// import { signUpKppUser, signUpUser } from "../../../../services/auth";
+//import { signUpKppUser, signUpUser } from "../../../../services/auth";
 import { KPPInformation, SignUpMediflex } from "../../../../types/User/users";
 import dayjs from "dayjs";
 import { useAuthStore } from "../../../../stores/global/auth";
-// import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
+//import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
+import { signUpKppUser } from "../../../../services/auth";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -25,20 +26,20 @@ const ConsentDialog = () => {
     signUpFormValues,
     setSuccessSignUp,
     kppFormValues,
-    // setSuccessUser,
-    // setSuccessKonsulta,
+    //setSuccessUser,
+    //setSuccessKonsulta,
   ] = useSignUpStore(
     (store) => [
       store.signUpFormValues,
       store.setSuccessSignUp,
       store.kppFormValues,
-      // store.setSuccessUser,
-      // store.setSuccessKonsulta,
+      //store.setSuccessUser,
+      //store.setSuccessKonsulta,
     ],
     shallow
   );
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
-  // const { handleRefetchUserData } = useInitAuthUser();
+  //const { handleRefetchUserData } = useInitAuthUser();
   const breakpoint = useBreakpoint();
 
   const handleSignUp = async () => {
@@ -75,6 +76,26 @@ const ConsentDialog = () => {
           } as KPPInformation)
         : null;
 
+      if (authUser && kppData) {
+        console.log("Signing up KPP user with:", kppData);
+
+        await signUpKppUser({
+          email: authUser.profile.personal.email || "",
+          memberExternalID: authUser.profile.id,
+          kppInformation: kppData,
+        });
+        showToast("success", {
+          message:
+            "Successfully registered for KPP. Your profile has been updated.",
+          hideIcon: true,
+        });
+        // Optionally, refresh user data
+        // handleRefetchUserData(); // Uncomment if needed
+      } else {
+        console.error("Missing authUser or kppData:", { authUser, kppData });
+        showToast("error", { message: "Invalid sign-up data." });
+      }
+
       const userSignUp =
         signUpFormValues && !isEmpty(signUpFormValues)
           ? ({
@@ -102,19 +123,21 @@ const ConsentDialog = () => {
           : null;
 
       console.log("userSignUp --- ", userSignUp);
-      // if (userSignUp && !authUser) {
-      //   const response = await signUpUser(userSignUp);
-      //   if (response && response.user && response.konsulta) {
-      //     setSuccessUser({ userDetails: response.user });
-      //     setSuccessKonsulta(response.konsulta);
-      //   }
-      // } else if (authUser && kppData) {
-      //   await signUpKppUser({
-      //     email: authUser.profile.personal.email,
-      //     kppInformation: kppData,
-      //   });
-      //   handleRefetchUserData();
-      // }
+      /*if (userSignUp && !authUser) {
+        const response = await signUpUser(userSignUp);
+         if (response && response.user && response.konsulta) {
+           setSuccessUser({ userDetails: response.user });
+           setSuccessKonsulta(response.konsulta);
+         } else {
+          console.error("Unexpected response structure: ", response);
+         }
+       } else if (authUser && kppData) {
+         await signUpKppUser({
+           email: authUser.profile.personal.email,
+           kppInformation: kppData,
+         });
+         handleRefetchUserData();
+       }*/
       showToast("success", {
         message: authUser
           ? "Successfully registered. You can now view your Konsulta profile in Mediflex."

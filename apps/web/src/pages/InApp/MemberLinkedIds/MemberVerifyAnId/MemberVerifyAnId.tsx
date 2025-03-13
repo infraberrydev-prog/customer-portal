@@ -10,6 +10,7 @@ import {
 import {
   VERIFY_IDS_CONFIG,
   VERIFY_NATIONAL_ID_TYPE_CONFIG,
+  verifyIdsType,
 } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
@@ -18,12 +19,16 @@ import {
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
-import MemberLinkIdSuccessDialog from "../MemberLinkIdSuccessDialog/MemberLinkIdSuccessDialog";
 import {
   MNFormRadioBox,
   MNFormRadioBoxProps,
 } from "components/forms/MNFormRadioBox/MNFormRadioBox";
-import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
+import {
+  DEFAULT_DATE_FORMAT,
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+} from "utils/lib/validations";
 import {
   MNFormDateInput,
   MNFormDateInputProps,
@@ -34,13 +39,17 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
+import { verifyMemberPin } from "services/memberManagement";
+import { useAuthStore } from "stores/global/auth";
+import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVerifyIdSuccessDialog";
 
 interface iVerifyAnIdForm {
   selectId: {
     id: string;
-    value: string;
+    value: verifyIdsType | string;
   };
-  verifyNationalIdBy: string;
+  idNumber: string;
+  verifyNationalIdBy?: string;
   idPhotoFront: File;
   idPhotoBack?: File;
 }
@@ -48,6 +57,7 @@ interface iVerifyAnIdForm {
 const MemberVerifyAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
+  const { authUser } = useAuthStore();
 
   const useFormMethods = useForm<iVerifyAnIdForm>({
     mode: "onChange",
@@ -57,6 +67,7 @@ const MemberVerifyAnId = () => {
         id: "",
         value: "",
       },
+      idNumber: "",
       verifyNationalIdBy: "",
     },
   });
@@ -67,11 +78,25 @@ const MemberVerifyAnId = () => {
 
   const onSubmit: SubmitHandler<iVerifyAnIdForm> = async (data) => {
     try {
-      console.log("API call here", data);
-      showDialog({
-        dialogComponent: <MemberLinkIdSuccessDialog />,
-        hideCloseBtn: true,
-      });
+      if (data.selectId.value === VERIFY_IDS_CONFIG.philhealthId.id) {
+        const response = await verifyMemberPin({
+          externalId: String(authUser?.profile?.id),
+          philhealthId: data?.idNumber,
+        });
+        if (response.isValid && response.message === "Matched") {
+          showDialog({
+            dialogComponent: (
+              <MemberVerifyIdSuccessDialog
+                idTitle={
+                  VERIFY_IDS_CONFIG[data.selectId.value as verifyIdsType].name
+                }
+                idNumber={data.idNumber}
+              />
+            ),
+            hideCloseBtn: true,
+          });
+        }
+      }
     } catch (error) {
       console.log("error -- ", error);
       showToast("error", {
@@ -177,9 +202,14 @@ const MemberVerifyAnId = () => {
     name: "middleName",
     type: "text",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     placeholder: "Enter Middle Name",
+    noInputChck: true,
+    noInputChckDescription: "No middle name",
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("middle name"),
     },
   };
 

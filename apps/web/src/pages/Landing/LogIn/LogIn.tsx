@@ -24,15 +24,13 @@ import { shallow } from "zustand/shallow";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
-  // const { goTo } = useNavigateAnimation();
+  const { goTo } = useNavigateAnimation();
   const { renderPage, setRenderPage, emailAddress } = useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
-  const { goTo } = useNavigateAnimation();
-
   const [isVerifyError, setIsVerifyError] = useState(false);
 
   useEffect(() => {
@@ -68,6 +66,7 @@ const LogIn = () => {
             : response.member.personalEmail
             ? response.member.personalEmail
             : "",
+          id: response.member.externalId,
           token: response.access,
         });
       }

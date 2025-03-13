@@ -11,6 +11,7 @@ import { shallow } from "zustand/shallow";
 import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
 import { useMNDialogStore } from "../components/MNDialog/store";
 import WarningLogOut from "./WarningLogOut";
+import Landing from "../pages/Landing";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
@@ -57,7 +58,7 @@ const AuthenticatedContainer = () => {
         (url.includes(":id") &&
           url.replace(":id", id ? id.toString() : "") === location.pathname)
     );
-    console.log("isLocationExists ---- ", isLocationExists, userAllowedUrls);
+    // console.log("isLocationExists ---- ", isLocationExists, userAllowedUrls);
     if (
       !isLocationExists &&
       !isEmpty(userAllowedUrls) &&
@@ -72,7 +73,13 @@ const AuthenticatedContainer = () => {
     }
   }, [location, pageView, sideMenuItems]);
 
-
+  if (location.pathname === ROUTES_URL.member.index) {
+    return (
+      <Landing>
+        <Outlet />
+      </Landing>
+    );
+  }
   return authUser && !isEmpty(authUser) ? (
     <InApp>
       <Outlet />

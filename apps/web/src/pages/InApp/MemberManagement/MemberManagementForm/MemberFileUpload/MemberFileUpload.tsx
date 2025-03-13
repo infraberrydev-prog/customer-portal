@@ -14,8 +14,9 @@ import FileRemovalConfirmation from "../FileRemovalConfirmation/FileRemovalConfi
 import { useMNDialogStore } from "components/MNDialog/store";
 
 import { useMemberManagementStore } from "../../store";
+import { exportMemberBatchUploadResult } from "services/memberManagement";
 
-const MemberFileUpload: React.FC = () => {
+const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
   const breakpoint = useBreakpoint();
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -162,6 +163,13 @@ const MemberFileUpload: React.FC = () => {
     }
   };
 
+  const downloadUploadedMemberResult = async () => {
+    const result = await exportMemberBatchUploadResult({ batch_id });
+    console.info("---------", result?.data);
+    const url = result?.data?.downloadUrls;
+    window.open(url, "_blank");
+  };
+
   return (
     <div
       className={`member-file-upload-container ${breakpoint} ${
@@ -278,7 +286,10 @@ const MemberFileUpload: React.FC = () => {
                     <div>
                       Only valid rows will be processed for upload. For any rows
                       with errors, you can{" "}
-                      <span className="msg-link" onClick={() => {}}>
+                      <span
+                        className="msg-link"
+                        onClick={downloadUploadedMemberResult}
+                      >
                         download the error report
                       </span>{" "}
                       to review the issues and reupload a corrected version.
@@ -290,7 +301,10 @@ const MemberFileUpload: React.FC = () => {
                     <div>
                       Only valid rows will be processed for upload. Click here
                       to{" "}
-                      <span className="msg-link" onClick={() => {}}>
+                      <span
+                        className="msg-link"
+                        onClick={downloadUploadedMemberResult}
+                      >
                         view the detailed results.
                       </span>
                     </div>

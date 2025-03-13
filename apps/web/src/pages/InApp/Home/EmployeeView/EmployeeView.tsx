@@ -11,12 +11,12 @@ import { useBreakpoint } from "../../../../utils/global";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
 import ReactMarkdown from "react-markdown";
 import MemberCard from "./MemberCard/MemberCard";
+import { useMemo } from "react";
 
 const HOME_OPTIONS = [
   {
     title: "Verify Your IDs",
-    // message: "Track and manage your health objectives",
-    url: ROUTES_URL.healthGoals.index,
+    url: ROUTES_URL.memberLinkedIds.verifyAnId,
   },
   {
     title: "View Your \n\n Linked IDs",
@@ -31,9 +31,12 @@ const HOME_OPTIONS = [
 ];
 
 const EmployeeView = () => {
-  const { authUser } = useAuthStore();
+  const { authUser, userKppProfile } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
+  const kppSignUp = useMemo(() => {
+    if (!userKppProfile) return <NonMemberView />;
+  }, [userKppProfile]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -68,8 +71,10 @@ const EmployeeView = () => {
             ))}
           </div>
         </div>
-        <HomeBanner />
-        <NonMemberView />
+        <div className="mn-flex column gap-16">
+          <HomeBanner />
+          {kppSignUp}
+        </div>
 
         {/* <HealthGoalsWidget />
         <PartnersWidget /> */}

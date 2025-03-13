@@ -25,7 +25,7 @@ const DependentsTable = () => {
     queryFn: async () => {
       if (!authUser) return;
       const fetchData = await getMemberKppProfile({
-        email: authUser?.profile.personal.email ?? "",
+        memberExternalID: authUser.profile.id,
       });
       if (fetchData) {
         return fetchData;
@@ -62,9 +62,9 @@ const DependentsTable = () => {
         <>
           <div className="dependents-title-desc">
             <IonLabel className="dependents-title">Dependents</IonLabel>
-            <IonLabel className="dependents-desc">
+            {/*<IonLabel className="dependents-desc">
               View your list of dependents below.
-            </IonLabel>
+            </IonLabel>*/}
           </div>
 
           {/* SHOW MORE */}
