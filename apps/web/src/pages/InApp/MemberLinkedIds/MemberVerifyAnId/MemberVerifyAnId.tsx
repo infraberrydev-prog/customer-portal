@@ -23,7 +23,12 @@ import {
   MNFormRadioBox,
   MNFormRadioBoxProps,
 } from "components/forms/MNFormRadioBox/MNFormRadioBox";
-import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
+import {
+  DEFAULT_DATE_FORMAT,
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_PATTERN,
+} from "utils/lib/validations";
 import {
   MNFormDateInput,
   MNFormDateInputProps,
@@ -177,9 +182,14 @@ const MemberVerifyAnId = () => {
     name: "middleName",
     type: "text",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     placeholder: "Enter Middle Name",
+    noInputChck: true,
+    noInputChckDescription: "No middle name",
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("middle name"),
     },
   };
 

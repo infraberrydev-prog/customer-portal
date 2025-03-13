@@ -14,6 +14,7 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    margin-left: 24px;
     .welcome-greetings {
       font-size: 36px;
       font-weight: 700;
@@ -68,26 +69,34 @@
   &.mobile,
   &.tablet {
     row-gap: 40px;
-    .employee-options {
-      flex-direction: column;
-      max-height: unset;
-      align-items: flex-start;
-      row-gap: 32px;
-      width: 100%;
-    }
-    .card-container {
-      flex-direction: column;
-
-      .employee-option {
+    .employee-welcome-options {
+      .employee-welcome-ctnr {
+        margin-left: 10px;
+      }
+      .employee-options {
+        flex-direction: column;
+        max-height: unset;
+        align-items: flex-start;
+        row-gap: 32px;
         width: 100%;
+      }
+      .card-container {
+        flex-direction: column;
 
-        .option-title {
-          font-size: 20px;
-          line-height: 24px;
-          font-weight: 700;
-          cursor: pointer;
-          color: var(--ion-color-primary);
+        .employee-option {
+          width: 100%;
+
+          .option-title {
+            font-size: 20px;
+            line-height: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--ion-color-primary);
+          }
         }
+      }
+      .home-banner {
+        margin-left: 0;
       }
     }
   }

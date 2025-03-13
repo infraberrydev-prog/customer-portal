@@ -5,6 +5,7 @@
   align-items: center;
   column-gap: 8px;
   width: 100%;
+  //max-width: 1624px;
   height: 100%;
   background-color: #fafafb;
   max-height: 80px;
@@ -30,6 +31,7 @@
   &.mobile,
   &.tablet {
     padding: 16px;
+    margin-left: 10px;
     .mn-private-contents {
       justify-content: space-between;
     }

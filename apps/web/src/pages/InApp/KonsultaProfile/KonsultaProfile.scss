@@ -1,17 +1,15 @@
-.in-app-main-screen {
-  &.mobile,
-  &.tablet {
-    .konsulta-contents {
-      .gc-banner-cntr {
-        .learn-konsulta-btn {
-          top: 57%;
-          max-width: 70%;
-          font-size: 14px;
-          left: 0;
-          right: 0;
-          margin-left: auto;
-          margin-right: auto;
-        }
+.mobile,
+.tablet {
+  .konsulta-contents {
+    .gc-banner-cntr {
+      .learn-konsulta-btn {
+        top: 57%;
+        max-width: 70%;
+        font-size: 14px;
+        left: 0;
+        right: 0;
+        margin-left: auto;
+        margin-right: auto;
       }
     }
   }

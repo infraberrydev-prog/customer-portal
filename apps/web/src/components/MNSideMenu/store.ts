@@ -1,5 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iSideMenuItem } from "./MNSideMenu";
+import { iSideMenuItem } from "../../types/Global/global";
 
 interface MNSideMenuState {
   sideMenuItems: iSideMenuItem[];
