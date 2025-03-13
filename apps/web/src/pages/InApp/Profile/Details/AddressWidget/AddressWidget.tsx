@@ -66,8 +66,8 @@ const AddressWidget = () => {
       </div>
 
       <p className="mm-view-note">
-        To update this member's profile information, kindly send an SDP request
-        ticket to mediflex_contactus@medilink.ph
+        To update this member's profile information, kindly send us an email to
+        mediflex_contactus@medilink.ph
       </p>
     </div>
   );
