@@ -12,6 +12,7 @@ import NoIDsIcon from "./no-ids-icon.svg?react";
 import InfoDialogIcon from "./info-icon.svg?react";
 import SuccessDialogIcon from "./success-dialog.svg?react";
 import EmailIcon from "./email.svg?react";
+import EmailWhiteOutlineIcon from "./email-white-outline.svg?react";
 import FbIcon from "./socials/fb.svg?react";
 import IgIcon from "./socials/ig.svg?react";
 import XIcon from "./socials/x.svg?react";
@@ -63,6 +64,7 @@ export {
   HeaderLogo,
   FooterLogo,
   EmailIcon,
+  EmailWhiteOutlineIcon,
   FacilitiesIcon,
   ProgramsIcon,
   HomeIcon,
