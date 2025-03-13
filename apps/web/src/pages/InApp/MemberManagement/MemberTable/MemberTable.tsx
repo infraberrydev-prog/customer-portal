@@ -75,6 +75,7 @@ const MemberTable = () => {
 
   const filter = useMemo(() => {
     const list = generateFilterResult();
+    console.log("list --- ", list);
     return {
       accountId: authUser?.profile.accountId,
       searchValue,
@@ -123,6 +124,9 @@ const MemberTable = () => {
     },
   });
 
+  const hasFilterItems =
+    !isEmpty(searchValue) || selectedFilters || selectedSort;
+
   const renderTableView = useMemo(() => {
     return dataTable && !isEmpty(dataTable) ? (
       <>
@@ -142,7 +146,7 @@ const MemberTable = () => {
           onPageClick={handPageClick}
         />
       </>
-    ) : isEmpty(dataTable) && !isEmpty(searchValue) ? (
+    ) : isEmpty(dataTable) && hasFilterItems ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
@@ -171,7 +175,7 @@ const MemberTable = () => {
         </>
       )
     );
-  }, [dataTable, searchValue, fetchingMemberList]);
+  }, [dataTable, hasFilterItems, fetchingMemberList]);
 
   console.log("dataTable -- ", dataTable);
 
