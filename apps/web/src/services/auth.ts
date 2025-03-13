@@ -162,8 +162,7 @@ export const validateLoginCredentials = async ( { loginData }: { loginData: iLog
   const url = `${USER_API_URL}/auth/identify-user`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
-  console.log("can't login response: ", response);
-
+  //console.log("can't login response: ", response);
   return response.data;
 };
 

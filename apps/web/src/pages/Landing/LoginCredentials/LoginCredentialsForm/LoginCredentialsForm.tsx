@@ -24,6 +24,7 @@ import {
 } from "utils/lib/validations";
 import { validateLoginCredentials } from "services/auth";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
 
 export interface iLogInCredentialsForm {
   first_name: string;
@@ -38,7 +39,8 @@ export interface iLogInCredentialsForm {
 
 const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setEmailAddress, setMaskedEmailAddress, setRenderPage } = useLoginStore();
+  const { setEmailAddressDisplay } = useLoginStore(); 
+  const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
   const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
@@ -101,11 +103,11 @@ const LoginCredentialsForm = () => {
     //console.log("can't login response: ", response);
     if (response) {
       setEmailAddress(response.email);
-      setMaskedEmailAddress(response.masked_email);
+      setEmailAddressDisplay(response.masked_email);
       setRenderPage(1);
     } else {
       setEmailAddress("");
-      setMaskedEmailAddress("");
+      setEmailAddressDisplay("");
     }
   };
 
@@ -264,10 +266,7 @@ const LoginCredentialsForm = () => {
             <MNButton
               className="contact-btn-submit"
               disabled={hasEmptyFields}
-              onClick={handleSubmit((data) => {
-                goTo(ROUTES_URL.logIn);
-                onSubmit(data);
-              })}
+              onClick={handleSubmit(onSubmit)}
               isFormComponent
             >
               Submit
