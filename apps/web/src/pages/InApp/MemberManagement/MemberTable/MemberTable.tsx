@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import "./MemberTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
 import dayjs from "dayjs";
@@ -24,6 +24,8 @@ import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
 import { getMemberManagement } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
+import { isEmpty } from "lodash";
+import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -54,26 +56,6 @@ const MemberTable = () => {
   const { showDialog } = useMNDialogStore();
 
   console.log("selectedFilters ---- ", selectedFilters);
-
-  const {
-    data: memberList,
-    refetch,
-    isError,
-  } = useQuery({
-    queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page],
-    queryFn: async () => {
-      const fetchData = await getMemberManagement({ ...filter });
-      console.info("fetchData::", fetchData);
-      if (fetchData) {
-        handleSetTotalPages(fetchData.meta.totalPages);
-        handleSetTotalRows(fetchData.meta.totalNumber);
-        return fetchData.data?.members;
-      } else {
-        return null;
-      }
-    },
-    retry: 1,
-  });
 
   const generateFilterResult = () => {
     const result: { [key: string]: string[] } = {};
@@ -112,24 +94,34 @@ const MemberTable = () => {
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
-  useEffect(() => {
-    console.info("refetch", filter);
-    refetch();
-  }, [filter]);
+  console.log("filter ---- ", filter);
 
-  useEffect(() => {
-    console.info("recall");
-    // set it into empty array to hide Encounters table for withou carespan
-    if (memberList) {
-      handleSetTableData(isError ? [] : (memberList as []));
-    }
-  }, [memberList, isError]);
+  const { isError, error } = useQuery({
+    queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
+    queryFn: async () => {
+      const fetchData = await getMemberManagement({ ...filter });
+      console.info("fetchData::", fetchData);
+      if (fetchData) {
+        handleSetTotalPages(fetchData.meta.totalPages);
+        handleSetTotalRows(fetchData.meta.totalNumber);
+        handleSetTableData(fetchData.data?.members as []);
+        return fetchData.data?.members;
+      } else {
+        return null;
+      }
+    },
+    retry: 1,
+  });
+  useMNDisplayError({
+    isError,
+    error,
+    callBackFn: () => {
+      handleSetTableData([]);
+    },
+  });
 
-  console.log("dataTable, page --- ", dataTable, page, memberList);
-  console.log(selectedRows);
-
-  const RenderNoDataView = () => {
-    return searchValue ? (
+  const RenderNoDataView = useMemo(() => {
+    return dataTable && !isEmpty(dataTable) ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
@@ -156,13 +148,10 @@ const MemberTable = () => {
         />
       </>
     );
-  };
+  }, [dataTable]);
 
-  useEffect(() => {
-    console.info(selectedFilters, selectedSort);
-  }, [selectedFilters, selectedSort]);
+  console.log("selectedRows -- ", selectedRows);
 
-  console.log("memberList -- ", memberList);
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -216,11 +205,11 @@ const MemberTable = () => {
           </MNButton>
         </div>
       </div>
-      {dataTable.length ? (
+      {dataTable ? (
         <>
           <MNDataTable
             columns={MemberManagementColumns}
-            data={memberList ? memberList : []}
+            data={dataTable ? dataTable : []}
             enableRowSelection={true}
             handleSelectedRow={handleRowSelection}
           />
@@ -234,7 +223,7 @@ const MemberTable = () => {
           />
         </>
       ) : (
-        <RenderNoDataView />
+        RenderNoDataView
       )}
     </div>
   );
