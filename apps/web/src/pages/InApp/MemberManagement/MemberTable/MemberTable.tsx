@@ -37,7 +37,6 @@ const MemberTable = () => {
     handleSetSearchValue,
     searchValue,
 
-    selectedRows,
     handleRowSelection,
   } = useMNTableUtil();
 
@@ -121,7 +120,7 @@ const MemberTable = () => {
   });
 
   const RenderNoDataView = useMemo(() => {
-    return dataTable && !isEmpty(dataTable) ? (
+    return dataTable && isEmpty(dataTable) && !isEmpty(searchValue) ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
@@ -148,9 +147,9 @@ const MemberTable = () => {
         />
       </>
     );
-  }, [dataTable]);
+  }, [dataTable, searchValue]);
 
-  console.log("selectedRows -- ", selectedRows);
+  console.log("dataTable -- ", dataTable);
 
   return (
     <div
@@ -205,7 +204,7 @@ const MemberTable = () => {
           </MNButton>
         </div>
       </div>
-      {dataTable ? (
+      {dataTable && !isEmpty(dataTable) ? (
         <>
           <MNDataTable
             columns={MemberManagementColumns}
