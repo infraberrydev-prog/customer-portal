@@ -20,6 +20,8 @@ import { MNButton } from "components/MNButton/MNButton";
 
 import MNPagination from "components/MNPagination/MNPagination";
 import { useMNPagination } from "utils/hooks/useMNPagination";
+import { isEmpty } from "lodash";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
 
@@ -65,33 +67,6 @@ const AuditTrailTable = () => {
     handlePrevPage,
   } = useMNPagination();
 
-  const {
-    data: auditTrailData,
-    refetch,
-    isError,
-  } = useQuery({
-    queryKey: ["GET_AUDIT_TRAIL", page],
-    queryFn: async () => {
-      const fetchData = await getAuditTrailData({ params: filter });
-      if (fetchData) {
-        handleSetTotalPages(fetchData.meta.totalPages);
-        handleSetTotalRows(fetchData.meta.totalNumber);
-        return fetchData.audits;
-      } else {
-        return null;
-      }
-    },
-    retry: 1,
-  });
-
-  const downloadAuditTrailData = async () => {
-    const resp = await downloadAuditTrail({ params: filter });
-    console.info(resp?.downloadUrls);
-    if (resp?.downloadUrls) {
-      window.open(resp?.downloadUrls, "_blank");
-    }
-  };
-
   const filter = useMemo(() => {
     return {
       searchValue,
@@ -109,9 +84,48 @@ const AuditTrailTable = () => {
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
-  useEffect(() => {
-    refetch();
-  }, [filter]);
+  const {
+    isError,
+    error,
+    data: auditTrailData,
+    isFetching: fetchingMemberList,
+    isLoading: loadingMemberList,
+  } = useQuery({
+    queryKey: ["GET_AUDIT_TRAIL", page, filter],
+    queryFn: async () => {
+      const fetchData = await getAuditTrailData({ params: filter });
+      console.info(fetchData)
+      if (fetchData) {
+        handleSetTotalPages(fetchData.meta.totalPages);
+        handleSetTotalRows(fetchData.meta.totalNumber);
+        handleSetTableData(fetchData?.audits as []);
+        return fetchData.audits;
+      } else {
+        return null;
+      }
+    },
+    retry: 1,
+  });
+  useMNDisplayError({
+    isError,
+    error,
+    callBackFn: () => {
+      handleSetTableData([]);
+    },
+  });
+
+  const hasFilterItems =
+    !isEmpty(searchValue) || selectedFilters || selectedSort;
+
+  const loadingTable = fetchingMemberList || loadingMemberList;
+
+  const downloadAuditTrailData = async () => {
+    const resp = await downloadAuditTrail({ params: filter });
+    console.info(resp?.downloadUrls);
+    if (resp?.downloadUrls) {
+      window.open(resp?.downloadUrls, "_blank");
+    }
+  };
 
   useEffect(() => {
     console.info("recall");
@@ -122,24 +136,45 @@ const AuditTrailTable = () => {
   }, [auditTrailData, isError]);
 
   const RenderNoDataView = () => {
-    return searchValue ? (
+    return isEmpty(dataTable) && hasFilterItems && !loadingTable ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
         description="Please adjust your search criteria and try again."
       />
     ) : (
-      <MNNoDataAvailable
-        icon={<GroupUserIcon />}
-        text="No log data available."
-        className="at-no-data"
-      />
+      !loadingTable && (
+        <MNNoDataAvailable
+          icon={<GroupUserIcon />}
+          text="No log data available."
+          className="at-no-data"
+        />
+      )
     );
   };
 
-  useEffect(() => {
-    console.info(selectedFilters, selectedSort);
-  }, [selectedFilters, selectedSort]);
+  const renderTableView = useMemo(() => {
+    return dataTable && !isEmpty(dataTable) ? (
+      <>
+        <MNDataTable
+          columns={AuditTrailColumns}
+          data={auditTrailData ? auditTrailData : []}
+          isLoading={loadingTable}
+        />
+        <MNPagination
+          totalRows={totalRows}
+          currentPage={page ?? 1}
+          totalPages={totalPages ? totalPages : 1}
+          onNextPage={handleNextPage}
+          onPrevPage={handlePrevPage}
+          onPageClick={handPageClick}
+          displayPerPage={10}
+        />
+      </>
+    ) : (
+      <RenderNoDataView />
+    );
+  }, [dataTable, hasFilterItems, loadingTable]);
 
   return (
     <div
@@ -183,25 +218,7 @@ const AuditTrailTable = () => {
           </MNButton>
         </div>
       </div>
-      {dataTable.length ? (
-        <>
-          <MNDataTable
-            columns={AuditTrailColumns}
-            data={auditTrailData ? auditTrailData : []}
-          />
-          <MNPagination
-            totalRows={totalRows}
-            currentPage={page ?? 1}
-            totalPages={totalPages ? totalPages : 1}
-            onNextPage={handleNextPage}
-            onPrevPage={handlePrevPage}
-            onPageClick={handPageClick}
-            displayPerPage={10}
-          />
-        </>
-      ) : (
-        <RenderNoDataView />
-      )}
+      {renderTableView}
     </div>
   );
 };
