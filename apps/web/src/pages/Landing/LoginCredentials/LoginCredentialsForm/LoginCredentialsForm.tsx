@@ -231,14 +231,16 @@ const LoginCredentialsForm = () => {
         <FormProvider {...useFormMethods}>
           <div className="cant-login-form-fields-title"> Member Details </div>
           <div className="cant-login-form-fields-content">
-            <div className="cant-login-form-fields-content column">
+            <div className="mn-flex gap-16 row">
               <MNFormInput {...firstNameField} />
-              <MNFormInput {...lastNameField} />
-              <MNFormSelectInput {...genderField} />
-            </div>
-            <div className="cant-login-form-fields-content column">
               <MNFormInput {...middleNameField} />
+            </div>
+            <div className="mn-flex gap-16 row">
+              <MNFormInput {...lastNameField} />
               <MNFormInput {...extensionNameField} />
+            </div>
+            <div className="mn-flex gap-16 row">
+              <MNFormSelectInput {...genderField} />
               <MNFormInput {...birthYearField} />
             </div>
           </div>
