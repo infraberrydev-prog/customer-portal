@@ -1,6 +1,7 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import "./MemberTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
+import dayjs from "dayjs";
 
 import { useQuery } from "@tanstack/react-query";
 import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
@@ -10,7 +11,6 @@ import MNTableFooterButton from "../../../../components/Table/MNTableFooterButto
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
-import { getCompanyMembers } from "../../../../services/kpp/members";
 import { MemberManagementColumns } from "./Columns";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMemberManagementStore } from "../store";
@@ -22,6 +22,10 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
+import { getMemberManagement } from "services/memberManagement";
+import { useAuthStore } from "stores/global/auth";
+import { isEmpty } from "lodash";
+import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -33,7 +37,6 @@ const MemberTable = () => {
     handleSetSearchValue,
     searchValue,
 
-    selectedRows,
     handleRowSelection,
   } = useMNTableUtil();
 
@@ -47,87 +50,138 @@ const MemberTable = () => {
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
+  const { authUser } = useAuthStore();
 
   const { showDialog } = useMNDialogStore();
 
   console.log("selectedFilters ---- ", selectedFilters);
 
-  const { data: dummyData } = useQuery({
-    queryKey: ["GET_COMPANY_MEMBERS"],
+  const generateFilterResult = () => {
+    const result: { [key: string]: string[] } = {};
+
+    const selected = selectedFilters?.list.split(",");
+    MEMBER_FILTER.forEach((category) => {
+      const values: string[] = [];
+      category.categoriesCheck.forEach((option) => {
+        if (selected?.includes(option.name)) {
+          values.push(option.label);
+        }
+      });
+      const key: string = category.categoryFilterLabel;
+      result[key] = values;
+    });
+    return result;
+  };
+
+  const filter = useMemo(() => {
+    const list = generateFilterResult();
+    console.log("list --- ", list);
+    return {
+      accountId: authUser?.profile.accountId,
+      searchValue,
+      pageNumber: page,
+      displayPerPage: 10,
+      sortBy: "name",
+      orderBy: selectedSort || "asc",
+      dateFrom: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateFrom).format("YYYY-MM-DD")
+        : undefined,
+      dateTo: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateTo).format("YYYY-MM-DD")
+        : undefined,
+      gender: list?.Gender,
+      status: list?.Status,
+    };
+  }, [searchValue, selectedFilters, page, selectedSort]);
+
+  console.log("filter ---- ", filter);
+
+  const {
+    isError,
+    error,
+    isFetching: fetchingMemberList,
+    isLoading: loadingMemberList,
+  } = useQuery({
+    queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
-      const fetchData = await getCompanyMembers({ params: filter });
+      const fetchData = await getMemberManagement({ ...filter });
+      console.info("fetchData::", fetchData);
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
-        return fetchData.data;
+        handleSetTableData(fetchData.data?.members as []);
+        return fetchData.data?.members;
       } else {
         return null;
       }
     },
     retry: 1,
   });
-
-  const filter = useMemo(() => {
-    console.info(searchValue);
-    // static only just to execute search function (remove this whole condition for API integration)
-    if (searchValue) {
-      // temporary no data
+  useMNDisplayError({
+    isError,
+    error,
+    callBackFn: () => {
       handleSetTableData([]);
-    } else if (dummyData) {
-      handleSetTableData(dummyData as []);
-    }
+    },
+  });
 
-    return {
-      searchValue,
-    };
-  }, [searchValue]);
+  const hasFilterItems =
+    !isEmpty(searchValue) || selectedFilters || selectedSort;
 
-  useEffect(() => {
-    console.info("recall");
-    // set it into empty array to hide Encounters table for withou carespan
-    if (dummyData) {
-      handleSetTableData(dummyData as []);
-    }
-  }, [dummyData]);
+  const loadingTable = fetchingMemberList || loadingMemberList;
 
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
-  console.log(selectedRows);
-
-  const RenderNoDataView = () => {
-    return searchValue ? (
+  const renderTableView = useMemo(() => {
+    return dataTable && !isEmpty(dataTable) ? (
+      <>
+        <MNDataTable
+          columns={MemberManagementColumns}
+          data={dataTable ? dataTable : []}
+          enableRowSelection={true}
+          handleSelectedRow={handleRowSelection}
+          isLoading={loadingTable}
+        />
+        <MNPagination
+          totalRows={totalRows}
+          currentPage={page ?? 1}
+          totalPages={totalPages ? totalPages : 1}
+          onNextPage={handleNextPage}
+          onPrevPage={handlePrevPage}
+          onPageClick={handPageClick}
+        />
+      </>
+    ) : isEmpty(dataTable) && hasFilterItems && !loadingTable ? (
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
         description="Please adjust your search criteria and try again."
       />
     ) : (
-      <>
-        <MNNoDataAvailable
-          icon={<GroupUserIcon />}
-          text="No member data available."
-          className="mm-no-data"
-        />
-        <MNTableFooterButton
-          btnLabel="Add Members"
-          icon={<AddUserIcon />}
-          iconSlot="start"
-          className="mm-button-add-member"
-          handleOnClick={() => {
-            showDialog({
-              dialogComponent: <ShareInfoConsentDialog />,
-              hideCloseBtn: true,
-            });
-          }}
-        />
-      </>
+      !loadingTable && (
+        <>
+          <MNNoDataAvailable
+            icon={<GroupUserIcon />}
+            text="No member data available."
+            className="mm-no-data"
+          />
+          <MNTableFooterButton
+            btnLabel="Add Members"
+            icon={<AddUserIcon />}
+            iconSlot="start"
+            className="mm-button-add-member"
+            handleOnClick={() => {
+              showDialog({
+                dialogComponent: <ShareInfoConsentDialog />,
+                hideCloseBtn: true,
+              });
+            }}
+          />
+        </>
+      )
     );
-  };
+  }, [dataTable, hasFilterItems, loadingTable]);
 
-  useEffect(() => {
-    console.info(selectedFilters, selectedSort);
-  }, [selectedFilters, selectedSort]);
+  console.log("dataTable -- ", dataTable, loadingTable);
 
-  console.log("dummyData -- ", dummyData);
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -160,6 +214,7 @@ const MemberTable = () => {
             handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
+            onResetFilter={() => setSelectedFilters(null)}
           />
         </div>
         <div className="add-member-cta">
@@ -180,26 +235,8 @@ const MemberTable = () => {
           </MNButton>
         </div>
       </div>
-      {dataTable.length ? (
-        <>
-          <MNDataTable
-            columns={MemberManagementColumns}
-            data={dummyData ? dummyData : []}
-            enableRowSelection={true}
-            handleSelectedRow={handleRowSelection}
-          />
-          <MNPagination
-            totalRows={totalRows}
-            currentPage={page ?? 1}
-            totalPages={totalPages ? totalPages : 1}
-            onNextPage={handleNextPage}
-            onPrevPage={handlePrevPage}
-            onPageClick={handPageClick}
-          />
-        </>
-      ) : (
-        <RenderNoDataView />
-      )}
+
+      {renderTableView}
     </div>
   );
 };

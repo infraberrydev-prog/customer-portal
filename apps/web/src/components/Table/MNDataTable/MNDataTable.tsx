@@ -16,6 +16,7 @@ import {
   IonIcon,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
+  IonSpinner,
 } from "@ionic/react";
 import { arrowDown, arrowUp } from "ionicons/icons";
 
@@ -35,6 +36,7 @@ interface iMNDataTableProps<T> {
   handleOnScrollLoadMore?: () => void;
   enableRowSelection?: boolean;
   handleSelectedRow?: (selectedRow: []) => void;
+  isLoading?: boolean;
 }
 
 const MNDataTable = <T,>({
@@ -44,6 +46,7 @@ const MNDataTable = <T,>({
   handleOnScrollLoadMore,
   enableRowSelection,
   handleSelectedRow,
+  isLoading,
 }: iMNDataTableProps<T>) => {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
@@ -69,7 +72,11 @@ const MNDataTable = <T,>({
   }, [rowSelection, handleSelectedRow, data, enableRowSelection]);
 
   const renderTable = () => {
-    return (
+    return isLoading ? (
+      <div className="mn-table-loading">
+        <IonSpinner color={"primary"} />
+      </div>
+    ) : (
       <>
         <table className="mn-custom-table">
           <thead>
@@ -200,7 +207,7 @@ const MNDataTable = <T,>({
           </IonContent>
         ) : (
           // todo: revisit this, fit to height, ion-content has not fit-height, due to if has infiniteScroll needs to be wrap inside ionContent
-          <div>{renderTable()}</div>
+          renderTable()
         )}
       </div>
     </div>

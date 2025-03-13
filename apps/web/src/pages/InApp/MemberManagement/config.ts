@@ -8,12 +8,12 @@ export const MEMBER_FILTER = [
     categoriesCheck: [
       {
         label: `Male`,
-        name: "male",
+        name: "Male",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Female`,
-        name: "female",
+        name: "Female",
         className: "ion-no-padding ion-no-margin",
       },
     ]
@@ -23,17 +23,17 @@ export const MEMBER_FILTER = [
     categoriesCheck: [
       {
         label: `Active`,
-        name: "active",
+        name: "Active",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Inactive`,
-        name: "inactive",
+        name: "Inactive",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Enrolled`,
-        name: "enrolled",
+        name: "Enrolled",
         className: "ion-no-padding ion-no-margin",
       },
     ]
@@ -44,11 +44,11 @@ export const MEMBER_FILTER = [
 export const MEMBER_SORT_OPTIONS = [
   {
     label: "Sort by A to Z",
-    value: "new-old",
+    value: "asc",
   },
   {
     label: "Sort by Z to A",
-    value: "old-new",
+    value: "desc",
   },
 
 ] as iSelectOptionsProps[];

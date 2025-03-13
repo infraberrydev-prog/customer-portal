@@ -45,5 +45,19 @@
         }
       }
     }
+    tr:nth-child(-n + 2) {
+      // Targets both the first and second rows
+      td:last-child {
+        // Targets the last cell in those rows
+        .mn-action-cell-dropdown {
+          position: relative;
+
+          .mn-action-cell-dropdown-menu {
+            top: 100%; // Reverse the position to appear above
+            bottom: auto; // Reset the top value
+          }
+        }
+      }
+    }
   }
 }
