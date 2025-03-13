@@ -88,13 +88,12 @@ const AuditTrailTable = () => {
     isError,
     error,
     data: auditTrailData,
-    isFetching: fetchingMemberList,
-    isLoading: loadingMemberList,
+    isLoading: loadingAuditTrail,
   } = useQuery({
-    queryKey: ["GET_AUDIT_TRAIL", page, filter],
+    queryKey: ["GET_AUDIT_TRAILS", page, filter],
     queryFn: async () => {
       const fetchData = await getAuditTrailData({ params: filter });
-      console.info(fetchData)
+      console.info(fetchData);
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -117,7 +116,7 @@ const AuditTrailTable = () => {
   const hasFilterItems =
     !isEmpty(searchValue) || selectedFilters || selectedSort;
 
-  const loadingTable = fetchingMemberList || loadingMemberList;
+  const loadingTable = loadingAuditTrail;
 
   const downloadAuditTrailData = async () => {
     const resp = await downloadAuditTrail({ params: filter });

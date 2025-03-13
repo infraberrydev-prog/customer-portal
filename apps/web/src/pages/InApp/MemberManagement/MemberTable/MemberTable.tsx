@@ -99,7 +99,6 @@ const MemberTable = () => {
   const {
     isError,
     error,
-    isFetching: fetchingMemberList,
     isLoading: loadingMemberList,
   } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
@@ -128,7 +127,7 @@ const MemberTable = () => {
   const hasFilterItems =
     !isEmpty(searchValue) || selectedFilters || selectedSort;
 
-  const loadingTable = fetchingMemberList || loadingMemberList;
+  const loadingTable = loadingMemberList;
 
   const renderTableView = useMemo(() => {
     return dataTable && !isEmpty(dataTable) ? (
