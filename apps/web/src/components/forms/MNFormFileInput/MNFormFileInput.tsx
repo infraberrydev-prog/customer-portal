@@ -139,9 +139,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
               )}
             </IonLabel>
           )}
-          <div
-            className={`file-upload-container ${errors[name] && "hasErrors"}`}
-          >
+          <div className={`file-upload-container ${breakpoint}`}>
             <div className="file-upload-content">
               {!hasSelected?.name ? (
                 <div className="file-upload-content">
