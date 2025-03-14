@@ -4,7 +4,7 @@ export const useMemberData = () => {
   const { authUser } = useAuthStore();
   console.log("authUser: ", authUser);
 
-  return ({
+  return {
     faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
     id: authUser?.profile.id || "",
     firstName: authUser?.profile.personal.firstName,
@@ -15,7 +15,8 @@ export const useMemberData = () => {
     dateOfBirth: authUser?.profile.personal.dateOfBirth || "",
     streetAddress: authUser?.address.currentAddress.streetAddress || "",
     barangay: authUser?.address.currentAddress.barangay.description || "",
-    cityMunicipality: authUser?.address.currentAddress.cityMunicipality.description || "",
+    cityMunicipality:
+      authUser?.address.currentAddress.cityMunicipality.description || "",
     province: authUser?.address.currentAddress.province.description || "",
     zipCode: authUser?.address.currentAddress.zipCode || "",
     emailAddress: authUser?.profile.personal.email || "",
@@ -24,18 +25,25 @@ export const useMemberData = () => {
     employeeNumber: authUser?.employmentInformation.employeeId || "",
     employeePosition: authUser?.employmentInformation.position || "",
     dateHired: authUser?.employmentInformation.dateHired || "",
-    orgContactNumber: authUser?.employmentInformation.account.orgContactNumber || "",
+    orgContactNumber:
+      authUser?.employmentInformation.account.orgContactNumber || "",
     orgAddress: [
       authUser?.employmentInformation.account.orgAddress.streetAddress || "",
-      authUser?.employmentInformation.account.orgAddress.barangay.description || "",
-      authUser?.employmentInformation.account.orgAddress.cityMunicipality.description || "",
-      authUser?.employmentInformation.account.orgAddress.province.description || "",
+      authUser?.employmentInformation.account.orgAddress.barangay.description ||
+        "",
+      authUser?.employmentInformation.account.orgAddress.cityMunicipality
+        .description || "",
+      authUser?.employmentInformation.account.orgAddress.province.description ||
+        "",
       authUser?.employmentInformation.account.orgAddress.zipCode || "",
     ].join(", "),
-    authorizedESig: authUser?.employmentInformation.account.authorizeESignUrl || "",
-    authorizedSignatory: authUser?.employmentInformation.account.authorizeSignatory || "",
+    authorizedESig:
+      authUser?.employmentInformation.account.authorizedESignUrl || "",
+    authorizedSignatory:
+      authUser?.employmentInformation.account.authorizedSignatory || "",
     emergencyName: authUser?.emergencyContact.name || "",
     emergencyAddress: authUser?.emergencyContact.address || "",
     emergencyMobileNumber: authUser?.emergencyContact.contactNumber || "",
-  });
+    dateIssued: authUser?.profile.cardInformation.dateIssued || "",
+  };
 };

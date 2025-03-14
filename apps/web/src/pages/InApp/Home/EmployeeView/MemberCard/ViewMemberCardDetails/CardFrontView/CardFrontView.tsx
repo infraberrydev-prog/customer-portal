@@ -7,12 +7,13 @@ import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 // import QRCode from "assets/genericPNG/MediflexQR.png";
 import { VerifiedIcon } from "assets/index";
 //import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "../../config";
+import { useMemberData } from "../../provider";
+import { formatContactNumber } from "../../../../../../../utils/global";
 
 const CardFrontView = () => {
   //const { authUser } = useAuthStore();
   const memberData = useMemberData();
-  
+
   return (
     <div className="vmc-details-body">
       <IonLabel className="vmc-details-title">Personal Information</IonLabel>
@@ -21,7 +22,10 @@ const CardFrontView = () => {
           <KeyValuePair keyText="Gender" value={memberData.gender} />
         </div>
         <div className="col-6">
-          <KeyValuePair keyText="Date of Birth" value={memberData.dateOfBirth} />
+          <KeyValuePair
+            keyText="Date of Birth"
+            value={memberData.dateOfBirth}
+          />
         </div>
       </div>
 
@@ -37,7 +41,10 @@ const CardFrontView = () => {
           <KeyValuePair keyText="Barangay" value={memberData.barangay} />
         </div>
         <div className="col-6">
-          <KeyValuePair keyText="Municipality / City" value={memberData.cityMunicipality} />
+          <KeyValuePair
+            keyText="Municipality / City"
+            value={memberData.cityMunicipality}
+          />
         </div>
       </div>
 
@@ -58,7 +65,10 @@ const CardFrontView = () => {
           />
         </div>
         <div className="col-6">
-          <KeyValuePair keyText="Mobile Number " value={memberData.mobileNumber} />
+          <KeyValuePair
+            keyText="Mobile Number "
+            value={formatContactNumber(memberData.mobileNumber)}
+          />
         </div>
       </div>
       <div className="verification-cntr">
@@ -76,7 +86,7 @@ const CardFrontView = () => {
             <IonImg className="verified-card-view-img" src={philHealthLogo} />
             <VerifiedIcon className="verified-icon" />
           </div>
-            {/* 
+          {/* 
           <div className="verified-card">
             <IonImg className="verified-card-view-qr" src={QRCode} />
           </div> */}

@@ -8,7 +8,7 @@ import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails
 import { useBreakpoint } from "../../../../../utils/global";
 import ROUTES_URL from "routes/constants/routes";
 //import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "./config";
+import { useMemberData } from "./provider";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -17,7 +17,7 @@ const MemberCard = () => {
   //const { authUser } = useAuthStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-  
+
   const maskNumber = (text: string) => {
     return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
   };
@@ -34,8 +34,8 @@ const MemberCard = () => {
     >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
       <IonImg className="mdeflex-img-company" src={fxLogo} />
-      <IonLabel className="member-name"> 
-        {memberData.firstName}{" "}{memberData.middleName}{" "}{memberData.lastName} 
+      <IonLabel className="member-name">
+        {memberData.firstName} {memberData.middleName} {memberData.lastName}
       </IonLabel>
       <IonLabel className="member-id">
         {maskNumber(memberData.cardNumber)}

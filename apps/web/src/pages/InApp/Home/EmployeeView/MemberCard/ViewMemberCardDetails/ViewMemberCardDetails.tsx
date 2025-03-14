@@ -13,7 +13,9 @@ import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 //import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "../config";
+import { useMemberData } from "../provider";
+import dayjs from "dayjs";
+import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -34,7 +36,7 @@ const ViewMemberCardDetails = () => {
   const maskNumber = (text: string) => {
     return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
   };
-  
+
   return (
     <div className={`card-details-container ${breakpoint}`}>
       <div className={`vmc-details-main-bg `}>
@@ -66,11 +68,14 @@ const ViewMemberCardDetails = () => {
                   </div>
                   <div className="vmc-personal-card-info">
                     <IonLabel className="vmc-member-name">
-                      {memberData.firstName}{" "}{memberData.middleName}{" "}{memberData.lastName}
+                      {memberData.firstName} {memberData.middleName}{" "}
+                      {memberData.lastName}
                     </IonLabel>
                     <IonLabel className="vmc-member-id">
                       <span>
-                        {isVisible ? memberData.cardNumber : maskNumber(memberData.cardNumber)}
+                        {isVisible
+                          ? memberData.cardNumber
+                          : maskNumber(memberData.cardNumber)}
                       </span>
 
                       <IonIcon
@@ -93,7 +98,8 @@ const ViewMemberCardDetails = () => {
           <div className="vmc-details-footer">
             <MediflexSmallLogo className="verified-icon" />
             <IonLabel className="vmc-member-id-label">
-              <span className="vmc-label">Date Issued</span>30-DEC-2024
+              <span className="vmc-label">Date Issued</span>
+              {`${dayjs(memberData.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
             </IonLabel>
           </div>
         </div>
