@@ -3,42 +3,42 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import { useBreakpoint } from "../../../utils/global";
 import IdWidget from "./IdWidget/IdWidget";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useMemberManagementStore } from "../MemberManagement/store";
-import { useEffect } from "react";
-import philSysPng from "assets/genericPNG/philSys.png";
-import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
+import { useEffect, useState } from "react";
 import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import ROUTES_URL from "../../../routes/constants/routes";
+import { useAuthStore } from "../../../stores/global/auth";
+import { shallow } from "zustand/shallow";
+import { iMemberLinkedId } from "../../../types/User/users";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
-  const { memberDetails, setMemberDetails } = useMemberManagementStore();
+  const [verifyIds, setVerifyIds] = useState<iMemberLinkedId[]>([]);
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+
   useEffect(() => {
-    setMemberDetails({
-      status: "active",
-      memberType: "employee",
-      memberLinkedIds: [
-        {
-          id: 1,
-          idType: "Philippine Statistics Authority",
-          idLogoURL: philSysPng,
-          idIsVerified: true,
-          idNumber: "2024-00847833",
-          idDateVerified: "12-NOV-2024",
-          idImagesURL: [],
-        },
-        {
-          id: 2,
-          idType: "PhilHealth ID",
-          idLogoURL: philHealthLogo,
-          idIsVerified: true,
-          idNumber: "03-025527945-5",
-          idDateVerified: "12-NOV-2024",
-          idImagesURL: [philHealthIdFront, philHealthIdBack],
-        },
-      ],
-    });
+    setVerifyIds([
+      {
+        backIdUrl: "",
+        dateCreated: "2025-03-13T11:06:18.448Z",
+        dateVerified: "2025-03-13T11:06:18.448Z",
+        description: "Philippine Statistics Authority",
+        frontIdUrl: "",
+        idNo: "1231231231412",
+        isVerified: false,
+        type: "NI",
+      },
+      {
+        backIdUrl: philHealthIdBack,
+        dateCreated: "2025-03-13T11:06:18.448Z",
+        dateVerified: "2025-03-13T11:06:18.448Z",
+        description: "PhilHealth ID",
+        frontIdUrl: philHealthIdFront,
+        idNo: "1231231231412",
+        isVerified: true,
+        type: "PHI",
+      },
+    ]);
   }, []);
 
   return (
@@ -50,12 +50,16 @@ const MemberLinkedIds = () => {
           <IdWidget
             title="Verified IDs"
             idWidgetType="verified"
-            memberLinkedIds={memberDetails?.memberLinkedIds}
+            memberLinkedIds={verifyIds}
           />
           <IdWidget
             title="Other IDs"
             idWidgetType="other"
-            memberLinkedIds={memberDetails?.memberOtherLinkedIds}
+            memberLinkedIds={
+              authUser && authUser?.linkedIds
+                ? (authUser?.linkedIds as iMemberLinkedId[])
+                : []
+            }
           />
         </div>
       </div>

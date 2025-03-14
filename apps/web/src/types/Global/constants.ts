@@ -112,7 +112,7 @@ export const VERIFY_NATIONAL_ID_TYPE_CONFIG: {
   },
 };
 
-export type verifyIdsType = "nationalId" | "philhealthId";
+export type verifyIdsType = "nationalId" | "philHealthId";
 
 export const VERIFY_IDS_CONFIG: Record<
   verifyIdsType,
@@ -122,11 +122,11 @@ export const VERIFY_IDS_CONFIG: Record<
   }
 > = {
   nationalId: {
-    id: "nationalId",
+    id: "NI",
     name: "National ID",
   },
-  philhealthId: {
-    id: "philhealthId",
+  philHealthId: {
+    id: "PHI",
     name: "PhilHealth ID",
   },
 };
