@@ -67,7 +67,7 @@ const CardFrontView = () => {
         <div className="col-6">
           <KeyValuePair
             keyText="Mobile Number "
-            value={formatContactNumber(memberData.mobileNumber)}
+            value={String(formatContactNumber(memberData.mobileNumber))}
           />
         </div>
       </div>
