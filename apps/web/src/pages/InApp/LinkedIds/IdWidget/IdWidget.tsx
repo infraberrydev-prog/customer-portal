@@ -14,6 +14,7 @@ import { iMemberLinkedId } from "../../../../types/User/users";
 import { getIdUrlByType } from "../../Profile/config";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
+import { isEmpty } from "lodash";
 
 interface IdWidgetProps {
   title?: string;
@@ -120,14 +121,15 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     <div className="mn-flex column gap-8">
                       <div className="profile-details-subtitle">ID Photos</div>
                       <div className="mn-flex gap-8">
-                        {linkedId.frontIdUrl && (
-                          <MNThumbnailPhotoPreview
-                            image={linkedId.frontIdUrl || ""}
-                            title={linkedId.description}
-                            className="profile-image-thumbnails"
-                          />
-                        )}
-                        {linkedId.backIdUrl && (
+                        {linkedId.frontIdUrl &&
+                          !isEmpty(linkedId.frontIdUrl) && (
+                            <MNThumbnailPhotoPreview
+                              image={linkedId.frontIdUrl || ""}
+                              title={linkedId.description}
+                              className="profile-image-thumbnails"
+                            />
+                          )}
+                        {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
                           <MNThumbnailPhotoPreview
                             image={linkedId.backIdUrl || ""}
                             title={linkedId.description}

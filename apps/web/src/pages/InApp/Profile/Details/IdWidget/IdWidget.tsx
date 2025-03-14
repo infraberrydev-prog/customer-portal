@@ -90,14 +90,15 @@ const IdWidget = () => {
                     <div className="mn-flex column gap-8">
                       <div className="profile-details-subtitle">ID Photos</div>
                       <div className="mn-flex gap-8">
-                        {linkedId.frontIdUrl && (
-                          <MNThumbnailPhotoPreview
-                            image={linkedId.frontIdUrl || ""}
-                            title={linkedId.description}
-                            className="profile-image-thumbnails"
-                          />
-                        )}
-                        {linkedId.backIdUrl && (
+                        {linkedId.frontIdUrl &&
+                          !isEmpty(linkedId.frontIdUrl) && (
+                            <MNThumbnailPhotoPreview
+                              image={linkedId.frontIdUrl || ""}
+                              title={linkedId.description}
+                              className="profile-image-thumbnails"
+                            />
+                          )}
+                        {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
                           <MNThumbnailPhotoPreview
                             image={linkedId.backIdUrl || ""}
                             title={linkedId.description}
