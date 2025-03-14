@@ -3,7 +3,6 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { iEmployeeAddressForm } from "../AddressDetailsForm";
 import "../AddressDetailsForm.scss";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -13,6 +12,7 @@ import {
 } from "services/location";
 import { useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
+  iSearchSelectOptions,
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import {
@@ -21,9 +21,11 @@ import {
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { isEmpty } from "lodash";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
+import { iGenericLookUpObj } from "../../../../../../../types/Global/global";
+import { iAddressDetailsForm } from "../AddressDetailsForm";
 
 const CurrentAddressInfo = () => {
-  const { watch, resetField } = useFormContext<iEmployeeAddressForm>();
+  const { watch, resetField } = useFormContext<iAddressDetailsForm>();
 
   const currentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -60,9 +62,10 @@ const CurrentAddressInfo = () => {
         }
         const resp = await getCityMunicipals({
           searchValue:
-            typeof watchProvinceField === "object"
-              ? (watchProvinceField.value as string)
-              : (watchProvinceField as string),
+            typeof watchProvinceField === "object" &&
+            (watchProvinceField as iSearchSelectOptions).value
+              ? ((watchProvinceField as iSearchSelectOptions).value as string)
+              : (watchProvinceField as iGenericLookUpObj).description,
         });
         return resp.data;
       },
@@ -78,9 +81,10 @@ const CurrentAddressInfo = () => {
         }
         const resp = await getBarangays({
           searchValue:
-            typeof watchCurrentCity === "object"
-              ? (watchCurrentCity.value as string)
-              : (watchCurrentCity as string),
+            typeof watchCurrentCity === "object" &&
+            (watchCurrentCity as iSearchSelectOptions).value
+              ? ((watchCurrentCity as iSearchSelectOptions).value as string)
+              : (watchCurrentCity as iGenericLookUpObj).description,
         });
         return resp.data;
       },

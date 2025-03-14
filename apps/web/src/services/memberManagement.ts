@@ -1,4 +1,4 @@
-import { doPost, getRequestHeaders } from "../api/api";
+import { doGet, doPost, getRequestHeaders } from "../api/api";
 import {
   iMemberBatchUploadProps,
   iMemberResultBatchUploadProps,
@@ -189,7 +189,7 @@ export const getMemberProfile = async ({
   console.log("email --- get member profile --- ", memberExternalId);
   const url = `${USER_API_URL}/users/get-member-profile/${memberExternalId}`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
-  const response = await doPost({
+  const response = await doGet({
     url,
     headers,
   });

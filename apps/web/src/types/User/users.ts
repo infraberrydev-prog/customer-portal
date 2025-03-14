@@ -11,6 +11,7 @@ export interface iMemberDetails {
   emergencyContact: iMemberEmergencyContact;
   employmentInformation: iMemberEmployment;
   linkedIds: iMemberLinkedId[];
+  verifyIds: iMemberLinkedId[];
   profile: iMemberProfile;
   roles: UserRole[];
 }

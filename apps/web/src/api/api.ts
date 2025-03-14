@@ -57,7 +57,7 @@ export const doGet = ({
 }: {
   url: string;
   headers: AxiosRequestHeaders;
-  params: iServicePayload;
+  params?: iServicePayload;
 }) => {
   return axios.get(url, {
     headers: headers,
@@ -72,9 +72,9 @@ export const doPost = ({
 }: {
   url: string;
   headers: AxiosRequestHeaders;
-  data?: MNRequestBody;
+  data: MNRequestBody;
 }) => {
-  return axios.post(url, data ? data : {}, {
+  return axios.post(url, data, {
     headers: headers,
   });
 };

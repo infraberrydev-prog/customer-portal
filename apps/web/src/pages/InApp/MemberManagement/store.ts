@@ -1,19 +1,25 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iMemberResultBatchUpload } from "types/User/memberManagement";
-import { iMemberLinkedId } from "../../../types/User/users";
+import { iCardInformation, iMemberLinkedId } from "../../../types/User/users";
+import { iMemberInfoForm } from "./MemberDetails/EditMemberDetails/MemberInfoForm/MemberInfoForm";
+import { iEmployeeInfoForm } from "./MemberDetails/EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
+import { iAddressDetailsForm } from "./MemberDetails/EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 
-interface iMemberProps {
+export interface MemberDetailsForm
+  extends iMemberInfoForm,
+    iEmployeeInfoForm,
+    iAddressDetailsForm {
   status: string;
   memberType: "lgu" | "employee";
-  memberLinkedIds?: iMemberLinkedId[];
-  memberOtherLinkedIds?: iMemberLinkedId[];
+  verifyIds?: iMemberLinkedId[];
+  linkedIds?: iMemberLinkedId[];
+  memberPhoto: string;
+  motherMaidenName: string;
+  cardInfo?: iCardInformation;
 }
 
 export interface State {
-  isEditMember: boolean;
-  setIsEditMember: (isEditMember: boolean) => void;
-
   selectedFilters: null | iFilterForm;
   setSelectedFilters: (selectedFilters: iFilterForm | null) => void;
 
@@ -35,19 +41,33 @@ export interface State {
   uploadCompleted: boolean;
   setUploadCompleted: (uploadCompleted: boolean) => void;
 
-  memberDetails: null | iMemberProps;
-  setMemberDetails: (memberDetails: null | iMemberProps) => void;
-
   memberResult: null | iMemberResultBatchUpload;
   setMemberResult: (uploadCompleted: iMemberResultBatchUpload) => void;
+
+  resetUploadStore: () => void;
 
   progressValue: number;
   setProgressValue: (progressValue: number) => void;
 
-  resetUploadStore: () => void;
+  /* DETAILS */
+
+  isEditMember: boolean;
+  setIsEditMember: (isEditMember: boolean) => void;
+
+  memberDetails: null | MemberDetailsForm;
+  setMemberDetails: (memberDetails: null | MemberDetailsForm) => void;
+
+  loadingMemberDetails: boolean;
+  setLoadingMemberDetails: (loadingMemberDetails: boolean) => void;
+
+  resetMemberDetails: () => void;
 }
 
 export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
+  loadingMemberDetails: false,
+  setLoadingMemberDetails: (loadingMemberDetails: boolean) =>
+    set({ loadingMemberDetails }),
+
   isEditMember: false,
   setIsEditMember: (isEditMember) => set({ isEditMember }),
 
@@ -80,6 +100,11 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
 
   progressValue: 0,
   setProgressValue: (progressValue) => set({ progressValue }),
+
+  resetMemberDetails: () =>
+    set({
+      memberDetails: null,
+    }),
 
   resetUploadStore: () =>
     set({
