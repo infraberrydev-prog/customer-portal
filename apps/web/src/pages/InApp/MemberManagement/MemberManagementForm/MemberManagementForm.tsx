@@ -95,6 +95,14 @@ const MemberManagementForm = () => {
     }
   }, [isBlocked]);
 
+  useEffect(() => {
+    return () => {
+      setBatchId("");
+      setSelectedFile(null);
+      setFileExeededError(false);
+    };
+  }, []);
+
   const handleUpload = async () => {
     if (uploadCompleted) {
       queryClient.invalidateQueries({
