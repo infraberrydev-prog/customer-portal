@@ -1,8 +1,8 @@
 import { IonChip, IonLabel, IonIcon } from "@ionic/react";
 import "./MemberCardDialog.scss";
 import {
-  CareSpanLogo,
-  HeaderLogo,
+  CareTechLogo,
+  //HeaderLogo,
   KppLogo,
   TaguigLogo,
 } from "../../../../../assets";
@@ -52,7 +52,7 @@ const MemberCardDialog = () => {
             <div className="digital-member-qr-footer">
               <KppLogo />
               <IonLabel>
-                ID No. - {/*userKppProfile?.beneficiary_id*/}
+                ID No. {userKppProfile?.beneficiary_id}
                 {/* TODO: temp MVP display dash - carespan API to validate */}
                 {/* {
                   (userKppProfile
@@ -89,13 +89,16 @@ const MemberCardDialog = () => {
                 <IonLabel className="id-number-label">
                   Konsulta Package Provider
                 </IonLabel>
-                <IonLabel className="id-number">
-                  -
-                  {/* TODO: temp MVP display dash - carespan API to validate */}
-                  {/* {userKppProfile &&
-                  userKppProfile.member_first_choice_provider_name
-                    ? userKppProfile.member_first_choice_provider_name
-                    : "N/A"} */}
+                <IonLabel className="id-provider">
+                  {userKppProfile &&
+                    userKppProfile.member_first_choice_provider_name
+                      ? userKppProfile.member_first_choice_provider_name
+                      : "N/A"}
+                  {" "} - {" "}
+                  {userKppProfile &&
+                    userKppProfile.member_first_choice_provider_location_name
+                      ? userKppProfile.member_first_choice_provider_location_name
+                      : "N/A"}
                 </IonLabel>
               </div>
             </div>
@@ -104,9 +107,10 @@ const MemberCardDialog = () => {
       </div>
       <div className="id-member-digital-card-logos">
         {/* TODO: LOGO FOR LGU implement solutions */}
+        <KppLogo />
+        <CareTechLogo />
         <TaguigLogo width={42} />
-        <CareSpanLogo />
-        <HeaderLogo className="id-mediflex-logo" />
+        {/*<HeaderLogo className="id-mediflex-logo" />*/}
       </div>
     </div>
   );
