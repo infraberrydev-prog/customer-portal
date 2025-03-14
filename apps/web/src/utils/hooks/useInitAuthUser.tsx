@@ -5,13 +5,14 @@ import { getUserProfile } from "../../services/auth";
 import { getMemberKppProfile } from "../../services/kpp/members";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
-//import { isEmpty } from "lodash";
+import { isEmpty } from "lodash";
 
 export const useInitAuthUser = () => {
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authToken, setAuthToken, setAuthUser, setUserKppProfile] =
+  const [authUser, authToken, setAuthToken, setAuthUser, setUserKppProfile] =
     useAuthStore(
       (store) => [
+        store.authUser,
         store.authToken,
         store.setAuthToken,
         store.setAuthUser,
@@ -27,20 +28,22 @@ export const useInitAuthUser = () => {
   } = useQuery({
     queryKey: ["GET_USER_PROFILE", userEmail, authToken],
     queryFn: async () => {
-      if (!userEmail) return null;
-      const resp = await getUserProfile({ email: userEmail });
+      const authUserEmail =
+        authUser && !isEmpty(authUser)
+          ? authUser.employmentInformation.workEmailAddress
+          : userEmail;
+      if (!authUserEmail) return null;
+      const resp = await getUserProfile({ email: authUserEmail });
       return resp;
     },
-    enabled: !!userEmail && !!authToken,
     refetchOnWindowFocus: false,
-    retry: false,
+    retry: 1,
   });
 
   const {
     data: respKonsultaProfile,
     isFetching: fetchingKppProfile,
     refetch: refetchKPPProfile,
-    //  isError: errorKppProfile,
   } = useQuery({
     queryKey: ["GET_MEMBER_KPP_PROFILE", respUserDetails],
     queryFn: async () => {
@@ -52,14 +55,16 @@ export const useInitAuthUser = () => {
     },
     enabled: !!authToken,
     refetchOnWindowFocus: false,
-    retry: false,
+    retry: 1,
   });
 
   useEffect(() => {
-    if (!fetchingUserProfile && !fetchingKppProfile) {
+    if (!fetchingUserProfile) {
       if (respUserDetails) {
         setAuthUser({ ...respUserDetails.data });
       }
+    }
+    if (!fetchingKppProfile) {
       if (respKonsultaProfile) {
         setUserKppProfile({ ...respKonsultaProfile.konsulta });
       }

@@ -1,22 +1,13 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFilterForm } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { iMemberResultBatchUpload } from "types/User/memberManagement";
-
-export interface iMemberLinkedID {
-  id: number;
-  idType: string;
-  idLogoURL: string;
-  idIsVerified: boolean;
-  idNumber: string;
-  idDateVerified: string;
-  idImagesURL?: string[];
-}
+import { iMemberLinkedId } from "../../../types/User/users";
 
 interface iMemberProps {
   status: string;
   memberType: "lgu" | "employee";
-  memberLinkedIds?: iMemberLinkedID[];
-  memberOtherLinkedIds?: iMemberLinkedID[];
+  memberLinkedIds?: iMemberLinkedId[];
+  memberOtherLinkedIds?: iMemberLinkedId[];
 }
 
 export interface State {

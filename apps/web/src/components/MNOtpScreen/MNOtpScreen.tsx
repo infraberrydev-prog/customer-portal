@@ -1,5 +1,5 @@
 import { IonLabel } from "@ionic/react";
-import { EmailIcon } from "../../assets";
+import { EmailWhiteOutlineIcon } from "../../assets/index";
 import { MNButton } from "../MNButton/MNButton";
 
 import "./MNOtpScreen.scss";
@@ -30,7 +30,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
     <div className={`otp-screen ${breakpoint}`}>
       <div className="otp-screen-ctnr mn-card secondary mn-border-color">
         <div className="otp-screen-title-text dark">
-          <EmailIcon />
+          <EmailWhiteOutlineIcon />
           <IonLabel className="otp-title">Account Verification</IonLabel>
           <div className="subtext-email">
             <IonLabel className="subtext">

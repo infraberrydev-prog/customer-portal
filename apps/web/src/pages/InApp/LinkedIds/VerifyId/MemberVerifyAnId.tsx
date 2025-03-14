@@ -78,7 +78,7 @@ const MemberVerifyAnId = () => {
 
   const onSubmit: SubmitHandler<iVerifyAnIdForm> = async (data) => {
     try {
-      if (data.selectId.value === VERIFY_IDS_CONFIG.philhealthId.id) {
+      if (data.selectId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
         const response = await verifyMemberPin({
           externalId: String(authUser?.profile?.id),
           philhealthId: data?.idNumber,

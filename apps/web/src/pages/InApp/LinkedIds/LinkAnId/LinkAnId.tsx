@@ -1,5 +1,5 @@
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import "./MemberLinkAnId.scss";
+import "./LinkAnId.scss";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import { useBreakpoint } from "utils/global";
 import { IonIcon, IonLabel } from "@ionic/react";
@@ -8,7 +8,10 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { VALID_IDS_CONFIG } from "types/Global/constants";
+import {
+  CUSTOMER_PORTAL_S3_PREFIX,
+  VALID_IDS_CONFIG,
+} from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
@@ -17,11 +20,17 @@ import {
 import { useMNDialogStore } from "components/MNDialog/store";
 import ListOfValidIdsDialog from "../ListOfValidIdsDialog/ListOfValidIdsDialog";
 import { MNButton } from "components/MNButton/MNButton";
-import MemberLinkIdSuccessDialog from "../MemberLinkIdSuccessDialog/MemberLinkIdSuccessDialog";
+import MemberLinkIdSuccessDialog from "../IdSuccessDialog/MemberLinkIdSuccessDialog";
 import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { awsUploadPhotoToS3, fileToBase64 } from "../../../../utils/lib/common";
+import { useAuthStore } from "../../../../stores/global/auth";
+import { memberLinkNewId } from "../../../../services/memberManagement";
+import { isEmpty } from "lodash";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
+import { useFormsStore } from "../../../../stores/global/forms";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -33,9 +42,11 @@ interface iLinkAnIdForm {
   idPhotoBack?: File;
 }
 
-const MemberLinkAnId = () => {
+const LinkAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
+  const { handleRefetchUserData } = useInitAuthUser();
+  const { authUser } = useAuthStore();
 
   const useFormMethods = useForm<iLinkAnIdForm>({
     mode: "onChange",
@@ -109,19 +120,67 @@ const MemberLinkAnId = () => {
       }
     },
   };
+  const { setFormLoading } = useFormsStore();
 
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
+    setFormLoading(true);
     try {
       console.log("API call here", data);
-      showDialog({
-        dialogComponent: <MemberLinkIdSuccessDialog />,
-        hideCloseBtn: true,
-      });
+      const frontImgBase64 = await fileToBase64(data.idPhotoFront);
+      const backImgBase64 = data.idPhotoBack
+        ? await fileToBase64(data.idPhotoBack)
+        : "";
+      if (frontImgBase64 && authUser && authUser.profile.id) {
+        const frontIdS3Url = await awsUploadPhotoToS3({
+          base64Image: frontImgBase64,
+          fileName: `front_${data.selectId.value}_${
+            authUser?.profile.id
+          }_${new Date().toISOString()}`,
+          prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+        });
+        const backIdS3Url = !isEmpty(backImgBase64)
+          ? await awsUploadPhotoToS3({
+              base64Image: backImgBase64,
+              fileName: `back_${data.selectId.value}_${
+                authUser?.profile.id
+              }_${new Date().toISOString()}`,
+              prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+            })
+          : "";
+
+        const respAddNewId = await memberLinkNewId({
+          memberExternalID: authUser?.profile.id ?? "",
+          idType: data.selectId.value,
+          idNumber: data.idNumber,
+          frontIdUrl: frontIdS3Url?.fileUrl ?? "",
+          backIdUrl: !isEmpty(backIdS3Url)
+            ? (
+                backIdS3Url as {
+                  fileUrl: string;
+                  fileName: string;
+                }
+              )?.fileUrl
+            : "",
+        });
+        if (respAddNewId && respAddNewId.status.success) {
+          handleRefetchUserData();
+          showDialog({
+            dialogComponent: (
+              <MemberLinkIdSuccessDialog
+                idNumber={respAddNewId.data.idNumber ?? data.idNumber}
+              />
+            ),
+            hideCloseBtn: true,
+          });
+          setFormLoading(false);
+        }
+      }
     } catch (error) {
       console.log("error -- ", error);
       showToast("error", {
         message: "Error response from backend",
       });
+      setFormLoading(false);
     }
   };
 
@@ -133,7 +192,7 @@ const MemberLinkAnId = () => {
           <IonLabel>Link an ID</IonLabel>
           <IonIcon
             className="info-icon"
-            color={"#60656D"}
+            color="dark"
             onClick={() => {
               showDialog({
                 dialogComponent: <ListOfValidIdsDialog />,
@@ -166,6 +225,7 @@ const MemberLinkAnId = () => {
               <MNButton
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
+                isFormComponent
                 onClick={handleSubmit(onSubmit)}
                 children={<>Confirm</>}
               />
@@ -177,4 +237,4 @@ const MemberLinkAnId = () => {
   );
 };
 
-export default MemberLinkAnId;
+export default LinkAnId;

@@ -20,9 +20,9 @@ import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 import MemberManagementForm from "pages/InApp/MemberManagement/MemberManagementForm/MemberManagementForm";
 import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
 import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDetails";
-import MemberLinkedIds from "pages/InApp/MemberLinkedIds/MemberLinkedIds";
-import MemberLinkAnId from "pages/InApp/MemberLinkedIds/MemberLinkAnId/MemberLinkAnId";
-import MemberVerifyAnId from "pages/InApp/MemberLinkedIds/MemberVerifyAnId/MemberVerifyAnId";
+import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
+import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
+import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
 
 const PrivateRoutes = () => {
   return [

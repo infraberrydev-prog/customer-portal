@@ -19,6 +19,7 @@ import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/Employ
 import { iEmployeeAddressForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 import { useSearchParams } from "react-router-dom";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
 
 interface EditDetailsForm
   extends iMemberInfoForm,
@@ -43,7 +44,7 @@ const employeeInfoDetails = {
   position: "",
   hireDate: "",
   workEmailAddress: "",
-  workContactNumber: "",
+  workMobileNumber: "",
   tinNumber: "",
   grossMonthlySalary: "",
 } as iEmployeeInfoForm;
@@ -90,9 +91,7 @@ const MemberDetails = () => {
   };
 
   useEffect(() => {
-    if (redirectMode) {
-      setIsEditMember(true);
-    }
+    setIsEditMember(redirectMode);
   }, [redirectMode]);
 
   return (
@@ -103,32 +102,42 @@ const MemberDetails = () => {
             label="Back to Member Management"
             backUrl={ROUTES_URL.memberManagement.index}
           />
-          <div className="member-view-cta">
-            {isEditMember ? (
+          {memberDetails?.status !== MEMBER_STATUS_CONFIG.A.name && (
+            <div className="member-view-cta">
+              {isEditMember ? (
+                <MNButton
+                  className="member-cancel-button"
+                  onClick={() => {
+                    setIsEditMember(false);
+                    searchParams.delete("redirectMode");
+                    setSearchParams(searchParams);
+                  }}
+                >
+                  Cancel
+                </MNButton>
+              ) : (
+                <MNButton
+                  onClick={() => {
+                    setIsEditMember(true);
+                  }}
+                >
+                  <IonIcon
+                    slot="start"
+                    icon={createOutline}
+                    aria-hidden="true"
+                  />
+                  Edit Member Profile
+                </MNButton>
+              )}
               <MNButton
-                color={"danger"}
-                onClick={() => {
-                  setIsEditMember(false);
-                  searchParams.delete("redirectMode");
-                  setSearchParams(searchParams);
-                }}
+                className="member-save-button"
+                onClick={handleSubmit(onSubmit)}
+                disabled={!isEditMember}
               >
-                Cancel
+                Save Changes
               </MNButton>
-            ) : (
-              <MNButton
-                onClick={() => {
-                  setIsEditMember(true);
-                }}
-              >
-                <IonIcon slot="start" icon={createOutline} aria-hidden="true" />
-                Edit Member Profile
-              </MNButton>
-            )}
-            <MNButton onClick={handleSubmit(onSubmit)} disabled={!isEditMember}>
-              Save Changes
-            </MNButton>
-          </div>
+            </div>
+          )}
         </div>
         {isEditMember ? (
           <div className="member-view-container">

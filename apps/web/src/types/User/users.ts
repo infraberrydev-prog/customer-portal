@@ -32,6 +32,7 @@ export interface iMemberProfile {
 export interface iCardInformation {
   type: string; // todo: create const type here for cards, not the Linked card but the SYSTEM GENERATED CARDS
   cardNumber: string;
+  dateIssued: string;
 }
 
 export interface iMemberPersonalInfo {
@@ -64,15 +65,16 @@ export interface iMemberEmployment {
 }
 
 export interface iAccountInformation {
-  authorizeESignUrl: null | string;
-  authorizeSignatory: null | string;
-  authorizeSignatoryPosition: null | string;
+  authorizedESignUrl: null | string;
+  authorizedSignatory: null | string;
+  authorizedSignatoryPosition: null | string;
   id: string;
   logoUrl: null | string;
   name: string;
   orgContactNumber: string;
   orgAddress: iAddress;
 }
+
 export interface iMemberAddresses {
   currentAddress: iAddress;
   permanentAddress: iAddress;

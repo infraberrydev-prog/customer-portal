@@ -4,18 +4,22 @@ import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import { iMemberLinkedID } from "pages/InApp/MemberManagement/store";
 import { MNButton } from "components/MNButton/MNButton";
 import { addOutline } from "ionicons/icons";
 import ShareInfoConsentDialog from "pages/InApp/MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { iMemberLinkedId } from "../../../../types/User/users";
+import { getIdUrlByType } from "../../Profile/config";
+import dayjs from "dayjs";
+import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
+import { isEmpty } from "lodash";
 
 interface IdWidgetProps {
   title?: string;
   idWidgetType?: "verified" | "other";
-  memberLinkedIds?: iMemberLinkedID[];
+  memberLinkedIds?: iMemberLinkedId[];
 }
 
 const IdWidget: React.FC<IdWidgetProps> = ({
@@ -27,28 +31,24 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
+  const handleRedirect = () => {
+    return idWidgetType === "verified"
+      ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
+      : idWidgetType === "other"
+      ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
+      : goTo(ROUTES_URL.memberLinkedIds.index);
+  };
+
   const handleClickAddID = () => {
     if (!memberLinkedIds) {
       showDialog({
         dialogComponent: (
-          <ShareInfoConsentDialog
-            onClickAgreeRoute={() => {
-              idWidgetType === "verified"
-                ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
-                : idWidgetType === "other"
-                ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
-                : goTo(ROUTES_URL.memberLinkedIds.index);
-            }}
-          />
+          <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
         ),
         hideCloseBtn: true,
       });
     } else {
-      idWidgetType === "verified"
-        ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
-        : idWidgetType === "other"
-        ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
-        : goTo(ROUTES_URL.memberLinkedIds.index);
+      handleRedirect();
     }
   };
 
@@ -84,56 +84,65 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         </div>
         {/* ID Cards */}
         {memberLinkedIds && memberLinkedIds.length > 0 ? (
-          memberLinkedIds.map((memberLinkedId) => (
-            <div
-              className="mn-card card-padding-16 mn-flex column gap-16"
-              key={memberLinkedId.idNumber}
-            >
-              <div className={`id-logo-verified-container ${breakpoint}`}>
-                <div className="id-type-label">{memberLinkedId.idType}</div>
-                <div className="mn-flex gap-8">
-                  <IonImg
-                    className="mm-view-img"
-                    src={memberLinkedId.idLogoURL}
-                  />
-                  {memberLinkedId.idIsVerified && (
-                    <div className="id-verified-cntnr">
-                      Verified
-                      <VerifiedIcon className="verified-icon" />
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className="mn-flex wrap gap-8">
-                <MNKeyValuePair
-                  keyText="ID Number"
-                  value={memberLinkedId.idNumber}
-                />
-                <MNKeyValuePair
-                  keyText="Date Verified"
-                  value={memberLinkedId.idDateVerified}
-                />
-              </div>
-              {/* ID Photos */}
-              {memberLinkedId?.idImagesURL && (
-                <div className="mn-flex wrap gap-8">
-                  <div className="mn-flex column gap-8">
-                    <div className="profile-details-subtitle">ID Photos</div>
-                    <div className="mn-flex gap-8">
-                      {memberLinkedId.idImagesURL?.map((item, i) => (
-                        <MNThumbnailPhotoPreview
-                          key={i}
-                          image={item}
-                          title={memberLinkedId.idType}
-                          className="profile-image-thumbnails"
-                        />
-                      ))}
-                    </div>
+          memberLinkedIds.map((linkedId, index) => {
+            const mapLogo = getIdUrlByType(linkedId.type);
+            return (
+              <div
+                className="mn-card card-padding-16 mn-flex column gap-16"
+                key={`${linkedId.idNo}_${index}_${linkedId.type}`}
+              >
+                <div className={`id-logo-verified-container ${breakpoint}`}>
+                  <div className="id-type-label">{linkedId.description}</div>
+                  <div className="mn-flex gap-8">
+                    {mapLogo && (
+                      <IonImg className="mm-view-img" src={mapLogo} />
+                    )}
+                    {linkedId.isVerified && (
+                      <div className="id-verified-cntnr">
+                        Verified
+                        <VerifiedIcon className="verified-icon" />
+                      </div>
+                    )}
                   </div>
                 </div>
-              )}
-            </div>
-          ))
+                <div className="mn-flex wrap gap-8">
+                  <MNKeyValuePair keyText="ID Number" value={linkedId.idNo} />
+                  {linkedId.isVerified && (
+                    <MNKeyValuePair
+                      keyText="Date Verified"
+                      value={dayjs(linkedId?.dateVerified || "").format(
+                        DEFAULT_DATE_FORMAT
+                      )}
+                    />
+                  )}
+                </div>
+                {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
+                  <div className="mn-flex wrap gap-8">
+                    <div className="mn-flex column gap-8">
+                      <div className="profile-details-subtitle">ID Photos</div>
+                      <div className="mn-flex gap-8">
+                        {linkedId.frontIdUrl &&
+                          !isEmpty(linkedId.frontIdUrl) && (
+                            <MNThumbnailPhotoPreview
+                              image={linkedId.frontIdUrl || ""}
+                              title={linkedId.description}
+                              className="profile-image-thumbnails"
+                            />
+                          )}
+                        {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={linkedId.backIdUrl || ""}
+                            title={linkedId.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })
         ) : (
           // NO IDs Handler
           <div className={`no-ids ${breakpoint}`}>

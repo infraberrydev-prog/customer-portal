@@ -22,8 +22,17 @@ const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [hasSelected, setHasSelected] = useState<File | null>(null);
   const [hasExceededSize, setHasExceededSize] = useState(false);
-  // const [progressValue, setProgressValue] = useState<number>(0);
   const { showDialog, hideDialog } = useMNDialogStore();
+
+  useEffect(() => {
+    return () => {
+      setIsDragOver(false);
+      setHasSelected(null);
+      setHasExceededSize(false);
+      resetUploadStore();
+    };
+  }, []);
+
   const {
     onFileSelected,
     onFileError,

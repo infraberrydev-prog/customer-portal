@@ -6,7 +6,7 @@ import { useAuthStore } from "../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "./constants/routes";
-import { InfoBlueCircleIcon } from "../assets";
+import { InfoYellowCircleIcon } from "../assets";
 import { stopTokenExpiryCheck } from "../utils/global";
 
 const WarningLogOut = () => {
@@ -31,7 +31,7 @@ const WarningLogOut = () => {
   return (
     <div className="mn-flex column gap-16 mn-warning-dialog item-center">
       <div className="mn-flex column gap-8 item-center">
-        <InfoBlueCircleIcon className="warning-icon" />
+        <InfoYellowCircleIcon className="warning-icon" />
         <IonLabel className="mn-content-title warning">
           Session Expired
         </IonLabel>

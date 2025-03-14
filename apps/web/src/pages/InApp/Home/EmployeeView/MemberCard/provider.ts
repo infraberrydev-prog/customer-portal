@@ -1,0 +1,49 @@
+import { useAuthStore } from "stores/global/auth";
+
+export const useMemberData = () => {
+  const { authUser } = useAuthStore();
+  console.log("authUser: ", authUser);
+
+  return {
+    faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
+    id: authUser?.profile.id || "",
+    firstName: authUser?.profile.personal.firstName,
+    middleName: authUser?.profile.personal.middleName,
+    lastName: authUser?.profile.personal.lastName,
+    cardNumber: authUser?.profile.cardInformation.cardNumber || "",
+    gender: authUser?.profile.personal.gender.description || "",
+    dateOfBirth: authUser?.profile.personal.dateOfBirth || "",
+    streetAddress: authUser?.address.currentAddress.streetAddress || "",
+    barangay: authUser?.address.currentAddress.barangay.description || "",
+    cityMunicipality:
+      authUser?.address.currentAddress.cityMunicipality.description || "",
+    province: authUser?.address.currentAddress.province.description || "",
+    zipCode: authUser?.address.currentAddress.zipCode || "",
+    emailAddress: authUser?.profile.personal.email || "",
+    mobileNumber: authUser?.profile.personal.contactNumber || "",
+    eSign: authUser?.biometrics.eSignatureUrl || "",
+    employeeNumber: authUser?.employmentInformation.employeeId || "",
+    employeePosition: authUser?.employmentInformation.position || "",
+    dateHired: authUser?.employmentInformation.dateHired || "",
+    orgContactNumber:
+      authUser?.employmentInformation.account.orgContactNumber || "",
+    orgAddress: [
+      authUser?.employmentInformation.account.orgAddress.streetAddress || "",
+      authUser?.employmentInformation.account.orgAddress.barangay.description ||
+        "",
+      authUser?.employmentInformation.account.orgAddress.cityMunicipality
+        .description || "",
+      authUser?.employmentInformation.account.orgAddress.province.description ||
+        "",
+      authUser?.employmentInformation.account.orgAddress.zipCode || "",
+    ].join(", "),
+    authorizedESig:
+      authUser?.employmentInformation.account.authorizedESignUrl || "",
+    authorizedSignatory:
+      authUser?.employmentInformation.account.authorizedSignatory || "",
+    emergencyName: authUser?.emergencyContact.name || "",
+    emergencyAddress: authUser?.emergencyContact.address || "",
+    emergencyMobileNumber: authUser?.emergencyContact.contactNumber || "",
+    dateIssued: authUser?.profile.cardInformation.dateIssued || "",
+  };
+};

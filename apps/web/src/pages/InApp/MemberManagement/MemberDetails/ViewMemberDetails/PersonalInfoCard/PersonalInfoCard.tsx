@@ -52,7 +52,7 @@ const PersonalInfoCard = () => {
             value="ggatchalian@fxmfg.com"
           />
           <MNKeyValuePair
-            keyText="Personal Contact Number"
+            keyText="Personal Mobile Number"
             value="+639299940123"
           />
           <MNKeyValuePair keyText="Gender" value="Male" />

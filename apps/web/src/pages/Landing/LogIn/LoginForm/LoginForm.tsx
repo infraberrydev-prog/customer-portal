@@ -5,10 +5,6 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import {
-  MNFormCheckbox,
-  MNFormCheckboxProps,
-} from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNButton } from "components/MNButton/MNButton";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { useLoginStore } from "../useLoginStore";
@@ -21,7 +17,6 @@ import { getApiErrorMsg } from "../../../../utils/global";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
-import { useRememberMeStore } from "../useRememberMeStore";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
@@ -30,22 +25,17 @@ import { alertCircleOutline } from "ionicons/icons";
 
 interface iLogInForm {
   emailAddress: string;
-  password: string;
-  rememberMe: boolean;
 }
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setRenderPage, setEmailAddress, setEmailAddressDisplay } = useLoginStore();
-  const { rememberMe, setRememberMe, cleanUpRememberMe } = useRememberMeStore();
-
+  const { setRenderPage, setEmailAddress, setEmailAddressDisplay } =
+    useLoginStore();
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
-      rememberMe: !isEmpty(rememberMe),
-      emailAddress: !isEmpty(rememberMe) ? rememberMe.email : "",
-      password: !isEmpty(rememberMe) ? rememberMe.password : "",
+      emailAddress: "",
     },
   });
   const { handleSubmit, watch } = useFormMethods;
@@ -82,12 +72,6 @@ const LoginForm = () => {
     },
   };
 
-  const rememberMeField: MNFormCheckboxProps = {
-    label: `Remember me`,
-    name: "rememberMe",
-    className: "ion-no-padding ion-no-margin",
-  };
-
   const emailWatch = watch("emailAddress");
 
   const hasEmptyFields = useMemo(() => {
@@ -97,16 +81,6 @@ const LoginForm = () => {
   }, [emailWatch]);
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
-    // set remember me
-    if (data.rememberMe) {
-      setRememberMe({
-        email: data.emailAddress,
-        password: data.password,
-      });
-    } else {
-      cleanUpRememberMe();
-    }
-
     setEmailAddress(data.emailAddress);
     setEmailAddressDisplay(data.emailAddress);
     setFormLoading(true);
@@ -141,17 +115,7 @@ const LoginForm = () => {
         <div className="form-fields">
           <FormProvider {...useFormMethods}>
             <MNFormInput {...emailField} />
-            <div className="remember-forgot-cta">
-              <MNFormCheckbox {...rememberMeField} />
-              <button
-                className="login-forgot-password primary"
-                onClick={() => {
-                  goTo(ROUTES_URL.forgotPassword);
-                }}
-              >
-                Forgot Password?
-              </button>
-            </div>
+
             <div className="mn-policies-container text-center dark">
               Can't log in?{" "}
               <span
