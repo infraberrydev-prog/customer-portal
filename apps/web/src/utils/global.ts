@@ -66,8 +66,8 @@ export const stopTokenExpiryCheck = () => {
   }
 };
 
-export const formatContactNumber = (contactNumber: string | undefined) => {
-  if (!contactNumber) return "N/A";
+export const formatContactNumber = (contactNumber: string) => {
+  if (!contactNumber) return;
 
   return contactNumber.startsWith("0")
     ? `+63${contactNumber.slice(1)}`

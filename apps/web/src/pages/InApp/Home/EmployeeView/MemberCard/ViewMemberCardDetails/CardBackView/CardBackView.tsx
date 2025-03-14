@@ -5,6 +5,7 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 //import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "../../provider";
 import { formatContactNumber } from "../../../../../../../utils/global";
+import { isEmpty } from "lodash";
 
 const CardBackView = () => {
   //const { authUser } = useAuthStore();
@@ -30,18 +31,15 @@ const CardBackView = () => {
             />
           </div>
         </div>
-
         <div className="mn-flex wrap fields">
           <KeyValuePair keyText="Hire Date" value={memberData.dateHired} />
         </div>
-
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Organization Contact Number"
-            value={formatContactNumber(memberData.orgContactNumber)}
+            value={String(formatContactNumber(memberData.orgContactNumber))}
           />
         </div>
-
         <div className="mn-flex wrap fields">
           <KeyValuePair
             className="no-ellipsis"
@@ -49,19 +47,23 @@ const CardBackView = () => {
             value={memberData.orgAddress}
           />
         </div>
-
         <div className="sign-back-cntr">
           <div className="e-signature-cntr">
             <div className="e-sign-label">Authorized Signatory</div>
-            <IonImg
-              className="e-sign-back-photo"
-              src={memberData.authorizedESig}
-            />
+            {!isEmpty(memberData.authorizedESig) && (
+              <IonImg
+                className="e-sign-back-photo"
+                src={memberData.authorizedESig}
+              />
+            )}
           </div>
-          <IonLabel className="e-sign-name">
-            {" "}
-            {memberData.authorizedSignatory}{" "}
-          </IonLabel>
+          {!isEmpty(memberData.authorizedESig) ? (
+            <IonLabel className="e-sign-name">
+              {memberData.authorizedSignatory}
+            </IonLabel>
+          ) : (
+            "-"
+          )}
         </div>
       </div>
       <div className="vmc-details-body">

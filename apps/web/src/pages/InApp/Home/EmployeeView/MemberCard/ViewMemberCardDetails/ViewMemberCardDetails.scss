@@ -57,6 +57,8 @@
             box-shadow: 0px 10px 10px #d9d9d9;
             border-radius: 60px;
             overflow: hidden;
+            object-fit: cover;
+            object-position: center;
           }
 
           .vmc-watermark {

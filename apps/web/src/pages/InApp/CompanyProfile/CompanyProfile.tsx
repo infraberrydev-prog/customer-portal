@@ -97,7 +97,7 @@ const CompanyProfile = () => {
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
                   {formatContactNumber(
-                    organizationProfile?.accountDetails?.contactNumber
+                    String(organizationProfile?.accountDetails?.contactNumber)
                   )}
                 </p>
               </div>
@@ -105,7 +105,9 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Email Address</p>
                 <p className="company-text">
-                  {organizationProfile?.accountDetails?.email || "N/A"}
+                  {organizationProfile?.accountDetails?.email || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
@@ -127,25 +129,33 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Street Address</p>
                 <p className="company-text">
-                  {organizationProfile?.address?.street || "N/A"}
+                  {organizationProfile?.address?.street || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Province </p>
                 <p className="company-text">
-                  {organizationProfile?.address?.provinceName || "N/A"}
+                  {organizationProfile?.address?.provinceName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Municipality / City</p>
                 <p className="company-text">
-                  {organizationProfile?.address?.cityMunicipalityName || "N/A"}
+                  {organizationProfile?.address?.cityMunicipalityName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Barangay</p>
                 <p className="company-text">
-                  {organizationProfile?.address?.barangayName || "N/A"}
+                  {organizationProfile?.address?.barangayName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
             </div>
@@ -153,7 +163,9 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">ZIP Code</p>
                 <p className="company-text">
-                  {organizationProfile?.address?.zipCode || "N/A"}
+                  {organizationProfile?.address?.zipCode || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
             </div>
@@ -170,25 +182,33 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">First Name </p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.firstName || "N/A"}
+                  {organizationProfile?.primaryContact?.firstName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Middle Name</p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.middleName || "N/A"}
+                  {organizationProfile?.primaryContact?.middleName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Last Name</p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.lastName || "N/A"}
+                  {organizationProfile?.primaryContact?.lastName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Suffix</p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.suffix || "N/A"}
+                  {organizationProfile?.primaryContact?.suffix || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
             </div>
@@ -196,21 +216,25 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Email Address </p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.email || "N/A"}
+                  {organizationProfile?.primaryContact?.email || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
                   {formatContactNumber(
-                    organizationProfile?.primaryContact?.contactNumber
+                    String(organizationProfile?.primaryContact?.contactNumber)
                   )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Designation</p>
                 <p className="company-text">
-                  {organizationProfile?.primaryContact?.designation || "N/A"}
+                  {organizationProfile?.primaryContact?.designation || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
             </div>
@@ -225,25 +249,33 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">First Name </p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.firstName || "N/A"}
+                  {organizationProfile?.secondaryContact?.firstName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Middle Name</p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.middleName || "N/A"}
+                  {organizationProfile?.secondaryContact?.middleName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Last Name</p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.lastName || "N/A"}
+                  {organizationProfile?.secondaryContact?.lastName || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Suffix</p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.suffix || "N/A"}
+                  {organizationProfile?.secondaryContact?.suffix || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
             </div>
@@ -251,21 +283,25 @@ const CompanyProfile = () => {
               <div className="company-details-content cols-4">
                 <p className="company-label">Email Address </p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.email || "N/A"}
+                  {organizationProfile?.secondaryContact?.email || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Contact Number </p>
                 <p className="company-text">
                   {formatContactNumber(
-                    organizationProfile?.secondaryContact?.contactNumber
+                    String(organizationProfile?.secondaryContact?.contactNumber)
                   )}
                 </p>
               </div>
               <div className="company-details-content cols-4">
                 <p className="company-label">Designation</p>
                 <p className="company-text">
-                  {organizationProfile?.secondaryContact?.designation || "N/A"}
+                  {organizationProfile?.secondaryContact?.designation || (
+                    <IonLabel className="mn-not-available">N/A</IonLabel>
+                  )}
                 </p>
               </div>
             </div>

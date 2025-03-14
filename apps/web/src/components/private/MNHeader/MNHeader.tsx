@@ -43,7 +43,7 @@ const MNHeader = ({
             },
             isHrRole && {
               icon: <IonIcon src={sync} />,
-              text: "Switch to Company View",
+              text: "Switch to Organization View",
               // hidden: true,
               handleOnClick: () => {
                 setPageView(PAGE_VIEW_CONFIG.hr);

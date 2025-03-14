@@ -68,7 +68,12 @@ const ViewMemberCardDetails = () => {
                   </div>
                   <div className="vmc-personal-card-info">
                     <IonLabel className="vmc-member-name">
-                      {memberData.firstName} {memberData.middleName}{" "}
+                      {memberData.firstName}{" "}
+                      {`${
+                        memberData.middleName
+                          ? `${memberData.middleName?.charAt(0)}.`
+                          : ""
+                      }`}
                       {memberData.lastName}
                     </IonLabel>
                     <IonLabel className="vmc-member-id">
