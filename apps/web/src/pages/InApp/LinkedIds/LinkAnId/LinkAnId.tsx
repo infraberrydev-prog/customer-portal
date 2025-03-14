@@ -1,5 +1,5 @@
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import "./MemberLinkAnId.scss";
+import "./LinkAnId.scss";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import { useBreakpoint } from "utils/global";
 import { IonIcon, IonLabel } from "@ionic/react";
@@ -20,7 +20,7 @@ import {
 import { useMNDialogStore } from "components/MNDialog/store";
 import ListOfValidIdsDialog from "../ListOfValidIdsDialog/ListOfValidIdsDialog";
 import { MNButton } from "components/MNButton/MNButton";
-import MemberLinkIdSuccessDialog from "../MemberLinkIdSuccessDialog/MemberLinkIdSuccessDialog";
+import MemberLinkIdSuccessDialog from "../IdSuccessDialog/MemberLinkIdSuccessDialog";
 import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
@@ -42,7 +42,7 @@ interface iLinkAnIdForm {
   idPhotoBack?: File;
 }
 
-const MemberLinkAnId = () => {
+const LinkAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { handleRefetchUserData } = useInitAuthUser();
@@ -192,7 +192,7 @@ const MemberLinkAnId = () => {
           <IonLabel>Link an ID</IonLabel>
           <IonIcon
             className="info-icon"
-            color={"#60656D"}
+            color="dark"
             onClick={() => {
               showDialog({
                 dialogComponent: <ListOfValidIdsDialog />,
@@ -237,4 +237,4 @@ const MemberLinkAnId = () => {
   );
 };
 
-export default MemberLinkAnId;
+export default LinkAnId;

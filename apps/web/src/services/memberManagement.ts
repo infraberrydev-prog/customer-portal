@@ -116,6 +116,7 @@ export const verifyMemberPin = async ({
   const apiData = response.data as iVerifyMemberPinResponse;
   return apiData;
 };
+
 export const getMemberManagement = async ({
   accountId,
   searchValue,

@@ -11,7 +11,6 @@ import ShareInfoConsentDialog from "pages/InApp/MemberManagement/ShareInfoConsen
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-
 interface IdWidgetProps {
   title?: string;
   idWidgetType?: "verified" | "other";
@@ -27,28 +26,24 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
+  const handleRedirect = () => {
+    return idWidgetType === "verified"
+      ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
+      : idWidgetType === "other"
+      ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
+      : goTo(ROUTES_URL.memberLinkedIds.index);
+  };
+
   const handleClickAddID = () => {
     if (!memberLinkedIds) {
       showDialog({
         dialogComponent: (
-          <ShareInfoConsentDialog
-            onClickAgreeRoute={() => {
-              idWidgetType === "verified"
-                ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
-                : idWidgetType === "other"
-                ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
-                : goTo(ROUTES_URL.memberLinkedIds.index);
-            }}
-          />
+          <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
         ),
         hideCloseBtn: true,
       });
     } else {
-      idWidgetType === "verified"
-        ? goTo(ROUTES_URL.memberLinkedIds.verifyAnId)
-        : idWidgetType === "other"
-        ? goTo(ROUTES_URL.memberLinkedIds.linkAnId)
-        : goTo(ROUTES_URL.memberLinkedIds.index);
+      handleRedirect();
     }
   };
 
