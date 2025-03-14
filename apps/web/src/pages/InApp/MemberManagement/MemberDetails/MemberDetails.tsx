@@ -103,36 +103,42 @@ const MemberDetails = () => {
             label="Back to Member Management"
             backUrl={ROUTES_URL.memberManagement.index}
           />
-          <div className="member-view-cta">
-            {isEditMember ? (
+          {memberDetails?.status !== "active" && (
+            <div className="member-view-cta">
+              {isEditMember ? (
+                <MNButton
+                  className="member-cancel-button"
+                  onClick={() => {
+                    setIsEditMember(false);
+                    searchParams.delete("redirectMode");
+                    setSearchParams(searchParams);
+                  }}
+                >
+                  Cancel
+                </MNButton>
+              ) : (
+                <MNButton
+                  onClick={() => {
+                    setIsEditMember(true);
+                  }}
+                >
+                  <IonIcon
+                    slot="start"
+                    icon={createOutline}
+                    aria-hidden="true"
+                  />
+                  Edit Member Profile
+                </MNButton>
+              )}
               <MNButton
-                className="member-cancel-button"
-                onClick={() => {
-                  setIsEditMember(false);
-                  searchParams.delete("redirectMode");
-                  setSearchParams(searchParams);
-                }}
+                className="member-save-button"
+                onClick={handleSubmit(onSubmit)}
+                disabled={!isEditMember}
               >
-                Cancel
+                Save Changes
               </MNButton>
-            ) : (
-              <MNButton
-                onClick={() => {
-                  setIsEditMember(true);
-                }}
-              >
-                <IonIcon slot="start" icon={createOutline} aria-hidden="true" />
-                Edit Member Profile
-              </MNButton>
-            )}
-            <MNButton
-              className="member-save-button"
-              onClick={handleSubmit(onSubmit)}
-              disabled={!isEditMember}
-            >
-              Save Changes
-            </MNButton>
-          </div>
+            </div>
+          )}
         </div>
         {isEditMember ? (
           <div className="member-view-container">
