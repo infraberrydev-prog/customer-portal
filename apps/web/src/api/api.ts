@@ -21,6 +21,7 @@ interface ZustandLocal<
 //   notFound: 404, // Resource not found
 //   internalServerError: 500, // Generic error message, a server-side error
 // };
+export const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
 
 export const getRequestHeaders = async (
   authenticated = false,
@@ -71,9 +72,9 @@ export const doPost = ({
 }: {
   url: string;
   headers: AxiosRequestHeaders;
-  data: MNRequestBody;
+  data?: MNRequestBody;
 }) => {
-  return axios.post(url, data, {
+  return axios.post(url, data ? data : {}, {
     headers: headers,
   });
 };
