@@ -52,7 +52,7 @@ const MemberCardDialog = () => {
             <div className="digital-member-qr-footer">
               <KppLogo />
               <IonLabel>
-                ID No. -
+                ID No. - {/*userKppProfile?.beneficiary_id*/}
                 {/* TODO: temp MVP display dash - carespan API to validate */}
                 {/* {
                   (userKppProfile

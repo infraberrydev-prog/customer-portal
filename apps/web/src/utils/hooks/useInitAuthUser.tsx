@@ -64,10 +64,13 @@ export const useInitAuthUser = () => {
         setAuthUser({ ...respUserDetails.data });
       }
     }
-    if (!fetchingKppProfile) {
+    //if (!fetchingKppProfile) {
       if (respKonsultaProfile) {
         setUserKppProfile({ ...respKonsultaProfile.konsulta });
       }
+    //}
+    if (respUserDetails) {
+      refetchKPPProfile();
     }
   }, [
     respUserDetails,

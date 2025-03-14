@@ -167,6 +167,7 @@ const LinkAnId = () => {
           showDialog({
             dialogComponent: (
               <MemberLinkIdSuccessDialog
+                idType={respAddNewId.data.idType ?? data.selectId.value}
                 idNumber={respAddNewId.data.idNumber ?? data.idNumber}
               />
             ),
