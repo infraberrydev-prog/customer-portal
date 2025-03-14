@@ -35,7 +35,10 @@ const MemberCard = () => {
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
       <IonImg className="mdeflex-img-company" src={fxLogo} />
       <IonLabel className="member-name">
-        {memberData.firstName} {`${memberData.middleName?.charAt(0)}.`}{" "}
+        {memberData.firstName}{" "}
+        {`${
+          memberData.middleName ? `${memberData.middleName?.charAt(0)}.` : ""
+        }`}
         {memberData.lastName}
       </IonLabel>
       <IonLabel className="member-id">

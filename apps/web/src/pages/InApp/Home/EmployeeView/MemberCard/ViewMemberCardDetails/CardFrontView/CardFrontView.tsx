@@ -78,14 +78,17 @@ const CardFrontView = () => {
           <div className="e-sign-label">E-signature of Member</div>
         </div>
         <div className="verify-images">
-          <div className="verified-card">
-            <IonImg className="verified-card-view-img" src={philSysPng} />
-            <VerifiedIcon className="verified-icon" />
-          </div>
-          <div className="verified-card">
-            <IonImg className="verified-card-view-img" src={philHealthLogo} />
-            <VerifiedIcon className="verified-icon" />
-          </div>
+          {/* TODO: integrate and map the data for ids/verifiyids */}
+          <>
+            <div className="verified-card">
+              <IonImg className="verified-card-view-img" src={philSysPng} />
+              <VerifiedIcon className="verified-icon" />
+            </div>
+            <div className="verified-card">
+              <IonImg className="verified-card-view-img" src={philHealthLogo} />
+              <VerifiedIcon className="verified-icon" />
+            </div>
+          </>
           {/* 
           <div className="verified-card">
             <IonImg className="verified-card-view-qr" src={QRCode} />

@@ -48,19 +48,21 @@ const CardBackView = () => {
           />
         </div>
         <div className="sign-back-cntr">
-          {!isEmpty(memberData.authorizedESig) && (
-            <div className="e-signature-cntr">
-              <div className="e-sign-label">Authorized Signatory</div>
+          <div className="e-signature-cntr">
+            <div className="e-sign-label">Authorized Signatory</div>
+            {!isEmpty(memberData.authorizedESig) && (
               <IonImg
                 className="e-sign-back-photo"
                 src={memberData.authorizedESig}
               />
-            </div>
-          )}
-          {!isEmpty(memberData.authorizedESig) && (
+            )}
+          </div>
+          {!isEmpty(memberData.authorizedESig) ? (
             <IonLabel className="e-sign-name">
               {memberData.authorizedSignatory}
             </IonLabel>
+          ) : (
+            "-"
           )}
         </div>
       </div>
