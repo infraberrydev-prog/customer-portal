@@ -19,6 +19,7 @@ import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/Employ
 import { iEmployeeAddressForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 import { useSearchParams } from "react-router-dom";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
 
 interface EditDetailsForm
   extends iMemberInfoForm,
@@ -90,9 +91,7 @@ const MemberDetails = () => {
   };
 
   useEffect(() => {
-    if (redirectMode) {
-      setIsEditMember(true);
-    }
+    setIsEditMember(redirectMode);
   }, [redirectMode]);
 
   return (
@@ -103,7 +102,7 @@ const MemberDetails = () => {
             label="Back to Member Management"
             backUrl={ROUTES_URL.memberManagement.index}
           />
-          {memberDetails?.status !== "active" && (
+          {memberDetails?.status !== MEMBER_STATUS_CONFIG.A.name && (
             <div className="member-view-cta">
               {isEditMember ? (
                 <MNButton
