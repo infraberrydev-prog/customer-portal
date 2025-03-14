@@ -35,6 +35,6 @@ export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
   },
 });
 
-export const DEFAULT_DATE_FORMAT = "MM/DD/YYYY";
+export const DEFAULT_DATE_FORMAT = "DD-MMM-YYYY";
 
 export const DEFAULT_NUMBER_ONLY = /^[0-9]+$/;

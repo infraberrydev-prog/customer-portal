@@ -15,7 +15,7 @@ const EmploymentInfoCard = () => {
 
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair keyText="Work Email Address" value="info@fxmfg.com" />
-          <MNKeyValuePair keyText="Work Contact Number" value="+639299940123" />
+          <MNKeyValuePair keyText="Work Mobile Number" value="+639299940123" />
           <MNKeyValuePair keyText="TIN" value="111-333-444-666" />
           <MNKeyValuePair keyText="Gross Monthly Salary" value="₱28,000.00" />
         </div>
