@@ -36,8 +36,11 @@
 
   .id-card-logos {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
+    //align-items: center;
+    //align-items: left;
+    //justify-content: space-between;
+    gap: 10px;
+
     .id-mediflex-logo {
       height: 30px;
       width: 90px;
@@ -91,8 +94,8 @@
     max-width: 250px;
     .id-card-logos {
       display: flex;
-      justify-content: space-between;
-      column-gap: 10px;
+      //justify-content: space-between;
+      //column-gap: 10px;
       width: 150px;
     }
     .id-member-details {

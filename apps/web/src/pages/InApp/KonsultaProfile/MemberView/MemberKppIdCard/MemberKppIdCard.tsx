@@ -3,7 +3,7 @@ import "./MemberKppIdCard.scss";
 import { MNButton } from "../../../../../components/MNButton/MNButton";
 import {
   CareTechLogo,
-  HeaderLogo,
+  //HeaderLogo,
   KppLogo,
   TaguigLogo,
 } from "../../../../../assets";
@@ -32,7 +32,7 @@ const MemberKppIdCard = () => {
     <div className={`kpp-member-id ${breakpoint}`}>
       <div className="id-card-logos">
         <KppLogo />
-        <HeaderLogo className="id-mediflex-logo" />
+        {/*<HeaderLogo className="id-mediflex-logo" />*/}
         <CareTechLogo />
       </div>
 

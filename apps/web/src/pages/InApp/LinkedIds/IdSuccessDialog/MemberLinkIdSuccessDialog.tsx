@@ -6,7 +6,7 @@ import "./MemberLinkIdSuccessDialog.scss";
 import { useEffect, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
-const MemberLinkIdSuccessDialog = ({ idNumber }: { idNumber?: string }) => {
+const MemberLinkIdSuccessDialog = ({ idType, idNumber }: { idType?: string, idNumber?: string }) => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
@@ -25,9 +25,9 @@ const MemberLinkIdSuccessDialog = ({ idNumber }: { idNumber?: string }) => {
       <div className="health-config-icon">
         <SuccessStarsIcon />
       </div>
-      <div className="health-config-title">Member ID linked!</div>
+      <div className="health-config-title"> {idType} linked!</div>
       <div className="health-config-desc">
-        You've successfully added your ID.
+        You've successfully added your {idType}.
       </div>
       <div className="health-config-desc">{`ID Number: ${
         idNumber ?? "-"

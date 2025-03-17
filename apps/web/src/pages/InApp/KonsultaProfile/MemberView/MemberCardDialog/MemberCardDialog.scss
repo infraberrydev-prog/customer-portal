@@ -1,5 +1,5 @@
 .kpp-member-digital-id {
-  width: 358px;
+  max-width: 358px;
   height: 100%;
   position: relative; // Positioning for pseudo-element control
   border-radius: 20px; // Rounded corners for the card and border
@@ -121,11 +121,17 @@
         font-size: 14px;
         font-weight: 600;
       }
-      .id-number {
+      .id-number,
+      .id-provider {
         font-size: 16px;
-        font-weight: 600;
-        line-height: 28px;
+        font-weight: 600;     
         color: #21272a;
+      }
+      .id-number {
+        line-height: 28px;
+      }
+      .id-provider {
+        text-align: center;
       }
     }
     .id-status-tag {
