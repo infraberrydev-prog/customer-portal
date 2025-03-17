@@ -26,8 +26,8 @@ import {
   DEFAULT_PATTERN,
 } from "utils/lib/validations";
 import MNFormSearchAutoComplete, {
-  MNFormSearchAutoCompleteProps,
   iSearchSelectOptions,
+  MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useEffect, useMemo } from "react";
 
@@ -44,16 +44,19 @@ import {
   getCountries,
   getProvinces,
 } from "../../../../../../services/location";
+import { iGenericLookUpObj } from "../../../../../../types/Global/global";
 
 export interface iMemberInfoForm {
   firstName: string;
   lastName: string;
   middleName?: string;
   extensionName?: string;
-  gender: iSelectOptions | string;
-  placeOfBirthCountry: iSearchSelectOptions | string;
-  placeOfBirthProvince: iSearchSelectOptions | string;
-  placeOfBirthMunicipality: iSelectOptions | string;
+  civilStatus: iGenericLookUpObj | iSelectOptions;
+  nationality: iGenericLookUpObj | iSelectOptions;
+  gender: iGenericLookUpObj | iSelectOptions;
+  placeOfBirthCountry: iGenericLookUpObj | iSearchSelectOptions;
+  placeOfBirthProvince: iGenericLookUpObj | iSearchSelectOptions;
+  placeOfBirthMunicipality: iGenericLookUpObj | iSelectOptions;
   personalEmailAddress: string;
   personalMobileNumber: string;
   dateOfBirth: string;
@@ -95,9 +98,10 @@ const MemberInfoForm = () => {
         }
         const resp = await getCityMunicipals({
           searchValue:
-            typeof watchProvinceField === "object"
-              ? (watchProvinceField.value as string)
-              : (watchProvinceField as string),
+            typeof watchProvinceField === "object" &&
+            (watchProvinceField as iSearchSelectOptions).value
+              ? ((watchProvinceField as iSearchSelectOptions).value as string)
+              : (watchProvinceField as iGenericLookUpObj).description,
         });
         return resp.data;
       },

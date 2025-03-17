@@ -1,23 +1,50 @@
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import "./EmploymentInfoCard.scss";
+import { useMemberManagementStore } from "../../../store";
+import { shallow } from "zustand/shallow";
+import dayjs from "dayjs";
+import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
+import { formatContactNumber } from "../../../../../../utils/global";
+import { formatCurrency } from "../../../../../../utils/lib/common";
 
 const EmploymentInfoCard = () => {
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
+
+  if (!memberDetails) return;
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Employment Information</div>
 
         <div className="mn-flex wrap gap-8">
-          <MNKeyValuePair keyText="Employee Number" value="F133008" />
-          <MNKeyValuePair keyText="Position" value="Machine Operator" />
-          <MNKeyValuePair keyText="Hire Date" value="N/A" />
+          <MNKeyValuePair
+            keyText="Employee Number"
+            value={memberDetails.employeeNumber}
+          />
+          <MNKeyValuePair keyText="Position" value={memberDetails.position} />
+          <MNKeyValuePair
+            keyText="Hire Date"
+            value={dayjs(memberDetails.hireDate).format(DEFAULT_DATE_FORMAT)}
+          />
         </div>
 
         <div className="mn-flex wrap gap-8">
-          <MNKeyValuePair keyText="Work Email Address" value="info@fxmfg.com" />
-          <MNKeyValuePair keyText="Work Mobile Number" value="+639299940123" />
-          <MNKeyValuePair keyText="TIN" value="111-333-444-666" />
-          <MNKeyValuePair keyText="Gross Monthly Salary" value="₱28,000.00" />
+          <MNKeyValuePair
+            keyText="Work Email Address"
+            value={memberDetails.workEmailAddress}
+          />
+          <MNKeyValuePair
+            keyText="Work Mobile Number"
+            value={formatContactNumber(memberDetails.workMobileNumber ?? "")}
+          />
+          <MNKeyValuePair keyText="TIN" value={memberDetails.tinNumber} />
+          <MNKeyValuePair
+            keyText="Gross Monthly Salary"
+            value={formatCurrency(memberDetails.grossMonthlySalary)}
+          />
         </div>
       </div>
     </div>

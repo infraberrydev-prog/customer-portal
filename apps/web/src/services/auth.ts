@@ -1,4 +1,4 @@
-import { doPost, getRequestHeaders } from "../api/api";
+import { APP_PRODUCT_CODE, doPost, getRequestHeaders } from "../api/api";
 import { iApiResponse } from "../types/Global/global";
 import {
   AuthToken,
@@ -14,8 +14,6 @@ import {
   iLogInCredentials,
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
-
-const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
 
 export const loginUser = async ({ email }: { email: string }) => {
   const data = {
@@ -157,7 +155,11 @@ export const sendForgotPassword = async ({ email }: { email: string }) => {
 //   return response.data as ValidateUserPassword;
 // };
 
-export const validateLoginCredentials = async ( { loginData }: { loginData: iLogInCredentials } ) => {
+export const validateLoginCredentials = async ({
+  loginData,
+}: {
+  loginData: iLogInCredentials;
+}) => {
   const data = { ...loginData };
   const url = `${USER_API_URL}/auth/identify-user`;
   const headers = await getRequestHeaders();

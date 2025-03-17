@@ -1,5 +1,4 @@
-// import { iResponseProvinces } from "../types/User/location";
-import { doPost, getRequestHeaders } from "../api/api";
+import { doGet, doPost, getRequestHeaders } from "../api/api";
 import {
   iMemberBatchUploadProps,
   iMemberResultBatchUploadProps,
@@ -9,6 +8,7 @@ import {
   iDownloadMemberBatchUploadProps,
 } from "types/User/memberManagement";
 import { iApiResponse } from "../types/Global/global";
+import { iMemberDetails } from "../types/User/users";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -117,7 +117,7 @@ export const verifyMemberPin = async ({
   return apiData;
 };
 
-export const getMemberManagement = async ({
+export const getMemberList = async ({
   accountId,
   searchValue,
   pageNumber,
@@ -179,4 +179,21 @@ export const memberLinkNewId = async ({
   });
   const apiData = response.data as iApiResponse<iLinkedIdResponse>;
   return { ...apiData, data: response.data.linkedID };
+};
+
+export const getMemberProfile = async ({
+  memberExternalId,
+}: {
+  memberExternalId: string;
+}) => {
+  console.log("email --- get member profile --- ", memberExternalId);
+  const url = `${USER_API_URL}/users/get-member-profile/${memberExternalId}`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doGet({
+    url,
+    headers,
+  });
+  const apiData = response.data as iApiResponse<iMemberDetails>;
+  console.log("api data: ", apiData);
+  return apiData;
 };

@@ -1,11 +1,7 @@
 import { cloneDeep } from "lodash";
 import { useCallback, useState } from "react";
 
-export const DEFAULT_TABLE_ITEMS = 5;
-
-// interface iMNDataTable<T> {
-//   data: T[];
-// }
+export const DEFAULT_TABLE_ITEMS = 10; // todo: make api base in the future default as 10 now
 
 export const useMNTableUtil = () => {
   const [searchValue, setSearchValue] = useState<string>("");

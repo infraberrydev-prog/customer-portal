@@ -1,8 +1,9 @@
 import { useAuthStore } from "stores/global/auth";
 
 export const useMemberData = () => {
-  const { authUser } = useAuthStore();
+  const { authUser, userKppProfile } = useAuthStore();
   console.log("authUser: ", authUser);
+  console.log("userKppProfile: ", userKppProfile);
 
   return {
     faceUrl: authUser?.biometrics.faceBiometricsUrl || "",

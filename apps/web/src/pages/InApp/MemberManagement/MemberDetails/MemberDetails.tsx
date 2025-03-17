@@ -10,82 +10,41 @@ import PersonalInfoCard from "./ViewMemberDetails/PersonalInfoCard/PersonalInfoC
 import EmploymentInfoCard from "./ViewMemberDetails/EmploymentInfoCard/EmploymentInfoCard";
 import AddressInfoCard from "./ViewMemberDetails/AddressInfoCard/AddressInfoCard";
 import LinkedIdCard from "./ViewMemberDetails/LinkedIdCard/LinkedIdCard";
-import { useMemberManagementStore } from "../store";
+import { MemberDetailsForm, useMemberManagementStore } from "../store";
 import { useEffect } from "react";
 import EditMemberDetails from "./EditMemberDetails/EditMemberDetails";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { iMemberInfoForm } from "./EditMemberDetails/MemberInfoForm/MemberInfoForm";
-import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
-import { iEmployeeAddressForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
-import { useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
-
-interface EditDetailsForm
-  extends iMemberInfoForm,
-    iEmployeeInfoForm,
-    iEmployeeAddressForm {}
-
-const memberInfoDetails = {
-  firstName: "",
-  lastName: "",
-  middleName: "",
-  extensionName: "",
-  gender: "",
-  placeOfBirthMunicipality: "",
-  placeOfBirthProvince: "",
-  personalEmailAddress: "",
-  personalMobileNumber: "",
-  dateOfBirth: "",
-} as iMemberInfoForm;
-
-const employeeInfoDetails = {
-  employeeNumber: "",
-  position: "",
-  hireDate: "",
-  workEmailAddress: "",
-  workMobileNumber: "",
-  tinNumber: "",
-  grossMonthlySalary: "",
-} as iEmployeeInfoForm;
-
-const addressInfoDetails = {
-  currentStreetAddress: "",
-  currentProvince: "",
-  currentMunicipality: "",
-  currentBarangay: "",
-  currentZipCode: "",
-  permanentStreetAddress: "",
-  permanentProvince: "",
-  permanentMunicipality: "",
-  permanentBarangay: "",
-  permanentZipCode: "",
-} as iEmployeeAddressForm;
+import { useMemberDetailsProvider } from "./provider";
+import { shallow } from "zustand/shallow";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
   const [searchParams, setSearchParams] = useSearchParams();
   const redirectMode = searchParams.get("redirectMode") === "edit";
+  const { id } = useParams();
+  useMemberDetailsProvider({ memberExternalId: id ?? "" });
 
-  const { setMemberDetails, memberDetails, setIsEditMember, isEditMember } =
-    useMemberManagementStore();
-  useEffect(() => {
-    setMemberDetails({ status: "active", memberType: "employee" });
-  }, []);
+  const { memberDetails, setIsEditMember, isEditMember, resetMemberDetails } =
+    useMemberManagementStore((store) => {
+      return {
+        memberDetails: store.memberDetails,
+        setIsEditMember: store.setIsEditMember,
+        isEditMember: store.isEditMember,
+        resetMemberDetails: store.resetMemberDetails,
+      };
+    }, shallow);
 
-  const useFormMethods = useForm<EditDetailsForm>({
+  const useFormMethods = useForm<MemberDetailsForm>({
     mode: "onChange",
     reValidateMode: "onChange",
-    defaultValues: {
-      ...memberInfoDetails,
-      ...employeeInfoDetails,
-      ...addressInfoDetails,
-    },
   });
 
   const { handleSubmit } = useFormMethods;
 
-  const onSubmit: SubmitHandler<EditDetailsForm> = (data) => {
+  const onSubmit: SubmitHandler<MemberDetailsForm> = (data) => {
     console.log("data -- ", data);
     setIsEditMember(false);
   };
@@ -93,6 +52,12 @@ const MemberDetails = () => {
   useEffect(() => {
     setIsEditMember(redirectMode);
   }, [redirectMode]);
+
+  useEffect(() => {
+    return () => {
+      resetMemberDetails();
+    };
+  }, []);
 
   return (
     <MNPageNavAnimation>
