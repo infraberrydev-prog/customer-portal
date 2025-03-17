@@ -24,10 +24,17 @@ import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../../../../../../types/Global/global";
-import { iAddressDetailsForm } from "../AddressDetailsForm";
+import { iCurrentAddressForm } from "../AddressDetailsForm";
+import { useMemberManagementStore } from "../../../../store";
+import { shallow } from "zustand/shallow";
+import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
 
 const CurrentAddressInfo = () => {
-  const { watch, resetField } = useFormContext<iAddressDetailsForm>();
+  const { watch, resetField } = useFormContext<iCurrentAddressForm>();
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
 
   const currentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -202,6 +209,30 @@ const CurrentAddressInfo = () => {
       },
     },
   };
+
+  useEffect(() => {
+    resetField("currentStreetAddress", {
+      defaultValue: memberDetails?.currentStreetAddress,
+    });
+    resetField("currentProvince", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.currentProvince as iGenericLookUpObj
+      ),
+    });
+    resetField("currentMunicipality", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.currentMunicipality as iGenericLookUpObj
+      ),
+    });
+    resetField("currentBarangay", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.currentBarangay as iGenericLookUpObj
+      ),
+    });
+    resetField("currentZipCode", {
+      defaultValue: memberDetails?.currentZipCode,
+    });
+  }, []);
 
   return (
     <>

@@ -6,12 +6,14 @@ import {
   iGenericLookUpObj,
 } from "../../../../../../types/Global/global";
 
-export interface iAddressDetailsForm {
+export interface iCurrentAddressForm {
   currentStreetAddress: string;
   currentProvince: iFormSearchDropdownProps | iGenericLookUpObj;
   currentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj;
   currentBarangay: iFormSearchDropdownProps | iGenericLookUpObj;
   currentZipCode?: string;
+}
+export interface iPermanentAddressForm {
   permanentStreetAddress: string;
   permanentProvince: iFormSearchDropdownProps | iGenericLookUpObj;
   permanentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj;

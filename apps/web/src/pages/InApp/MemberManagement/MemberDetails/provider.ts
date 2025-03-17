@@ -8,7 +8,10 @@ import { getMemberProfile } from "../../../../services/memberManagement";
 import { useEffect } from "react";
 import { iMemberInfoForm } from "./EditMemberDetails/MemberInfoForm/MemberInfoForm";
 import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
-import { iAddressDetailsForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+import {
+  iCurrentAddressForm,
+  iPermanentAddressForm,
+} from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 
 export const useMemberDetailsProvider = ({
   memberExternalId,
@@ -86,7 +89,7 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.employmentInformation.grossMonthlySalary,
       } as iEmployeeInfoForm;
 
-      const addressInfoDetails = {
+      const currentAddressInfo = {
         currentStreetAddress:
           respMemberProfile?.address.currentAddress.streetAddress,
         currentProvince: respMemberProfile?.address.currentAddress.province,
@@ -94,6 +97,9 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.address.currentAddress.cityMunicipality,
         currentBarangay: respMemberProfile?.address.currentAddress.barangay,
         currentZipCode: respMemberProfile?.address.currentAddress.zipCode,
+      } as iCurrentAddressForm;
+
+      const permanentAddressInfo = {
         permanentStreetAddress:
           respMemberProfile?.address.permanentAddress.streetAddress,
         permanentProvince: respMemberProfile?.address.permanentAddress.province,
@@ -101,7 +107,7 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.address.permanentAddress.cityMunicipality,
         permanentBarangay: respMemberProfile?.address.permanentAddress.barangay,
         permanentZipCode: respMemberProfile?.address.permanentAddress.zipCode,
-      } as iAddressDetailsForm;
+      } as iPermanentAddressForm;
 
       setMemberDetails({
         memberType: respMemberProfile?.employmentInformation.account
@@ -115,7 +121,8 @@ export const useMemberDetailsProvider = ({
 
         ...memberInfoDetails,
         ...employeeInfoDetails,
-        ...addressInfoDetails,
+        ...currentAddressInfo,
+        ...permanentAddressInfo,
       });
     }
   }, [respMemberProfile]);

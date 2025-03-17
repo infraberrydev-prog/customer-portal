@@ -79,6 +79,7 @@ const MemberInfoForm = () => {
     shallow
   );
   const { watch, resetField } = useFormContext<iMemberInfoForm>();
+
   const watchCountryField = watch("placeOfBirthCountry");
   const watchProvinceField = watch("placeOfBirthProvince");
 

@@ -10,6 +10,10 @@ import {
 import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { validateUserEmailExists } from "services/auth";
+import { useMemberManagementStore } from "../../../store";
+import { useFormContext } from "react-hook-form";
+import { shallow } from "zustand/shallow";
+import { useEffect } from "react";
 
 export interface iEmployeeInfoForm {
   employeeNumber: string;
@@ -22,6 +26,12 @@ export interface iEmployeeInfoForm {
 }
 
 const EmploymentInfoForm = () => {
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
+  const { resetField } = useFormContext<iEmployeeInfoForm>();
+
   const employeeNumberField: MNFormInputProps = {
     label: "Employee Number",
     name: "employeeNumber",
@@ -104,7 +114,7 @@ const EmploymentInfoForm = () => {
 
   const workMobileNumberField: MNFormInputProps = {
     label: "Work Mobile Number",
-    name: "workmobileNumber",
+    name: "workMobileNumber",
     showOptionalMarker: true,
     type: "tel",
     rules: {
@@ -137,6 +147,32 @@ const EmploymentInfoForm = () => {
       required: "This field is required.",
     },
   };
+
+  useEffect(() => {
+    resetField("employeeNumber", {
+      defaultValue: memberDetails?.employeeNumber,
+    });
+    resetField("position", {
+      defaultValue: memberDetails?.position,
+    });
+
+    resetField("hireDate", {
+      defaultValue: memberDetails?.hireDate,
+    });
+    resetField("workEmailAddress", {
+      defaultValue: memberDetails?.workEmailAddress,
+    });
+
+    resetField("workMobileNumber", {
+      defaultValue: memberDetails?.workMobileNumber,
+    });
+    resetField("tinNumber", {
+      defaultValue: memberDetails?.tinNumber,
+    });
+    resetField("grossMonthlySalary", {
+      defaultValue: memberDetails?.grossMonthlySalary,
+    });
+  }, []);
 
   return (
     <div className="mm-view-details">

@@ -20,15 +20,21 @@ import {
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { isEmpty } from "lodash";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
-import { iAddressDetailsForm } from "../AddressDetailsForm";
 import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../../../../../../types/Global/global";
+import { iPermanentAddressForm } from "../AddressDetailsForm";
+import { useMemberManagementStore } from "../../../../store";
+import { shallow } from "zustand/shallow";
+import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
 
 const PermanentAddressInfo = () => {
-  const { watch, resetField } = useFormContext<iAddressDetailsForm>();
-
+  const { watch, resetField } = useFormContext<iPermanentAddressForm>();
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
   const permanentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "permanentStreetAddress",
@@ -204,6 +210,30 @@ const PermanentAddressInfo = () => {
       },
     },
   };
+
+  useEffect(() => {
+    resetField("permanentStreetAddress", {
+      defaultValue: memberDetails?.permanentStreetAddress,
+    });
+    resetField("permanentProvince", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.permanentProvince as iGenericLookUpObj
+      ),
+    });
+    resetField("permanentMunicipality", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.permanentMunicipality as iGenericLookUpObj
+      ),
+    });
+    resetField("permanentBarangay", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.permanentBarangay as iGenericLookUpObj
+      ),
+    });
+    resetField("permanentZipCode", {
+      defaultValue: memberDetails?.permanentZipCode,
+    });
+  }, []);
 
   return (
     <>
