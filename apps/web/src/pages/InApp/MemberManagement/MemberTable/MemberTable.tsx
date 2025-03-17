@@ -22,7 +22,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
-import { getMemberManagement } from "services/memberManagement";
+import { getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
@@ -103,11 +103,12 @@ const MemberTable = () => {
   } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
-      const fetchData = await getMemberManagement({ ...filter });
+      const fetchData = await getMemberList({ ...filter });
       console.info("fetchData::", fetchData);
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
+        console.log("fetchData.data?.members --- ", fetchData.data?.members);
         handleSetTableData(fetchData.data?.members as []);
         return fetchData.data?.members;
       } else {
@@ -141,6 +142,7 @@ const MemberTable = () => {
         />
         <MNPagination
           totalRows={totalRows}
+          displayPerPage={10}
           currentPage={page ?? 1}
           totalPages={totalPages ? totalPages : 1}
           onNextPage={handleNextPage}
@@ -178,8 +180,6 @@ const MemberTable = () => {
       )
     );
   }, [dataTable, hasFilterItems, loadingTable]);
-
-  console.log("dataTable -- ", dataTable, loadingTable);
 
   return (
     <div

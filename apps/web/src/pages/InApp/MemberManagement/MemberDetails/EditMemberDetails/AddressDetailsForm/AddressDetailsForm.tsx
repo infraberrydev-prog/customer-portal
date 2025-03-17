@@ -1,18 +1,20 @@
 import "./AddressDetailsForm.scss";
-import { iSearchSelectOptions } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import PermanentAddressInfo from "./PermanentAddressInfo/PermanentAddressInfo";
 import CurrentAddressInfo from "./CurrentAddressInfo/CurrentAddressInfo";
+import { iGenericLookUpObj } from "../../../../../../types/Global/global";
+import { iSearchSelectOptions } from "../../../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { iSelectOptions } from "../../../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
 
-export interface iEmployeeAddressForm {
+export interface iAddressDetailsForm {
   currentStreetAddress: string;
-  currentProvince: string | iSearchSelectOptions;
-  currentMunicipality: string | iSearchSelectOptions;
-  currentBarangay: string | iSearchSelectOptions;
+  currentProvince: iSearchSelectOptions | iGenericLookUpObj;
+  currentMunicipality: iSelectOptions | iGenericLookUpObj;
+  currentBarangay: iSelectOptions | iGenericLookUpObj;
   currentZipCode?: string;
   permanentStreetAddress: string;
-  permanentProvince: string | iSearchSelectOptions;
-  permanentMunicipality: string | iSearchSelectOptions;
-  permanentBarangay: string | iSearchSelectOptions;
+  permanentProvince: iSearchSelectOptions | iGenericLookUpObj;
+  permanentMunicipality: iSelectOptions | iGenericLookUpObj;
+  permanentBarangay: iSelectOptions | iGenericLookUpObj;
   permanentZipCode?: string;
 }
 

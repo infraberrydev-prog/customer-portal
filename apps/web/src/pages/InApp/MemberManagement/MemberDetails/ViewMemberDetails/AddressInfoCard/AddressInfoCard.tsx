@@ -1,7 +1,17 @@
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import "./AddressInfoCard.scss";
+import { useMemberManagementStore } from "../../../store";
+import { shallow } from "zustand/shallow";
+import { iGenericLookUpObj } from "../../../../../../types/Global/global";
 
 const AddressInfoCard = () => {
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
+
+  if (!memberDetails) return;
+
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
@@ -9,17 +19,28 @@ const AddressInfoCard = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
-            value="39 Northgate, Filinvest City"
+            value={memberDetails.currentStreetAddress}
           />
           <MNKeyValuePair keyText="Province" value="Metro Manila" />
           <MNKeyValuePair
             keyText="Municipality / City"
-            value="Muntinlupa City"
+            value={
+              (memberDetails.currentMunicipality as iGenericLookUpObj)
+                .description
+            }
           />
-          <MNKeyValuePair keyText="Barangay" value="Alabang" />
+          <MNKeyValuePair
+            keyText="Barangay"
+            value={
+              (memberDetails.currentBarangay as iGenericLookUpObj).description
+            }
+          />
         </div>
         <div className="mn-flex wrap gap-8">
-          <MNKeyValuePair keyText="ZIP Code" value="1781" />
+          <MNKeyValuePair
+            keyText="ZIP Code"
+            value={memberDetails.currentZipCode}
+          />
         </div>
 
         <div className="profile-details-subtitle">Permanent Address</div>
@@ -27,17 +48,28 @@ const AddressInfoCard = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
-            value="39 Northgate, Filinvest City"
+            value={memberDetails.permanentStreetAddress}
           />
           <MNKeyValuePair keyText="Province" value="Metro Manila" />
           <MNKeyValuePair
             keyText="Municipality / City"
-            value="Muntinlupa City"
+            value={
+              (memberDetails.permanentMunicipality as iGenericLookUpObj)
+                .description
+            }
           />
-          <MNKeyValuePair keyText="Barangay" value="Alabang" />
+          <MNKeyValuePair
+            keyText="Barangay"
+            value={
+              (memberDetails.permanentBarangay as iGenericLookUpObj).description
+            }
+          />
         </div>
         <div className="mn-flex wrap gap-8">
-          <MNKeyValuePair keyText="ZIP Code" value="1781" />
+          <MNKeyValuePair
+            keyText="ZIP Code"
+            value={memberDetails.permanentZipCode}
+          />
         </div>
       </div>
 
