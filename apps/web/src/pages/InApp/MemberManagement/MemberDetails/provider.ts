@@ -118,7 +118,7 @@ export const useMemberDetailsProvider = ({
         verifyIds: respMemberProfile?.verifyIds,
         memberPhoto: respMemberProfile?.biometrics.faceBiometricsUrl ?? "",
         cardInfo: respMemberProfile?.profile.cardInformation,
-
+        externalId: respMemberProfile?.profile.id,
         ...memberInfoDetails,
         ...employeeInfoDetails,
         ...currentAddressInfo,

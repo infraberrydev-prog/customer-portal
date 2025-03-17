@@ -35,11 +35,9 @@ import {
   MEMBER_STATUS_CONFIG,
 } from "types/Global/constants";
 import {
-  emailValidateChars,
   emailValidation,
   getSearchDropdownValueMapper,
 } from "utils/lib/common";
-import { validateUserEmailExists } from "services/auth";
 import { useFormContext } from "react-hook-form";
 import {
   getCityMunicipals,
@@ -195,23 +193,6 @@ const MemberInfoForm = () => {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
-      validate: async (value: string) => {
-        if (emailValidateChars(value) === true) {
-          try {
-            const respEmailValidate = await validateUserEmailExists({
-              email: value,
-            });
-            if (respEmailValidate.isExists) {
-              return "Email address is already taken";
-            }
-          } catch (error) {
-            // silent error - api returns not found
-            console.log(error);
-          }
-        } else {
-          return emailValidateChars(value);
-        }
-      },
     },
   };
 
@@ -266,7 +247,7 @@ const MemberInfoForm = () => {
 
   const mothersNameField: MNFormInputProps = {
     label: "Mother's Maiden Name",
-    name: "motherMaidenName",
+    name: "mothersMaidenName",
     type: "text",
     disabled: true,
     showRequiredMarker: true,

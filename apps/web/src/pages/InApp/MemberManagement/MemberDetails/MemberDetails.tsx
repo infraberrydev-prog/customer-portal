@@ -1,6 +1,6 @@
 import "./MemberDetails.scss";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import { MNButton } from "components/MNButton/MNButton";
 import { IonIcon } from "@ionic/react";
@@ -19,6 +19,10 @@ import ROUTES_URL from "../../../../routes/constants/routes";
 import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
 import { useMemberDetailsProvider } from "./provider";
 import { shallow } from "zustand/shallow";
+import { useFormsStore } from "../../../../stores/global/forms";
+import { AxiosError } from "axios";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { updateMemberDetails } from "../../../../services/memberManagement";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -26,6 +30,7 @@ const MemberDetails = () => {
   const redirectMode = searchParams.get("redirectMode") === "edit";
   const { id } = useParams();
   useMemberDetailsProvider({ memberExternalId: id ?? "" });
+  const { setFormLoading } = useFormsStore();
 
   const { memberDetails, setIsEditMember, isEditMember, resetMemberDetails } =
     useMemberManagementStore((store) => {
@@ -44,9 +49,33 @@ const MemberDetails = () => {
 
   const { handleSubmit } = useFormMethods;
 
-  const onSubmit: SubmitHandler<MemberDetailsForm> = (data) => {
-    console.log("data -- ", data);
-    setIsEditMember(false);
+  const onSubmit: SubmitHandler<MemberDetailsForm> = async (data) => {
+    console.log("data -- ", data, memberDetails);
+    setFormLoading(true);
+    try {
+      // TODO: UPDATE THIS ONCE BE FIX THE EDIT MEMBER API
+      setIsEditMember(false);
+      if (memberDetails && data) {
+        const updateResp = await updateMemberDetails({
+          memberExternalId: memberDetails?.externalId ?? "",
+          payload: memberDetails,
+        });
+        console.log("updateResp --- ", updateResp);
+        if (updateResp && updateResp.status.success) {
+          showToast("success", {
+            message: "Member Details Update Success!",
+          });
+          setFormLoading(false);
+        }
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -71,54 +100,58 @@ const MemberDetails = () => {
   return (
     <MNPageNavAnimation>
       <div className={`member-view-page ${breakpoint}`}>
-        <div className="member-view-header">
-          <MNBackButton
-            label="Back to Member Management"
-            backUrl={ROUTES_URL.memberManagement.index}
-          />
-          {memberDetails?.status !== MEMBER_STATUS_CONFIG.A.name && (
-            <div className="member-view-cta">
-              {isEditMember ? (
+        <FormProvider {...useFormMethods}>
+          <div className="member-view-header">
+            <MNBackButton
+              label="Back to Member Management"
+              backUrl={ROUTES_URL.memberManagement.index}
+            />
+            {memberDetails?.status !== MEMBER_STATUS_CONFIG.A.name && (
+              <div className="member-view-cta">
+                {isEditMember ? (
+                  <MNButton
+                    className="member-cancel-button"
+                    onClick={handleCancelEdit}
+                    isFormComponent
+                  >
+                    Cancel
+                  </MNButton>
+                ) : (
+                  <MNButton onClick={handleEditDetails}>
+                    <IonIcon
+                      slot="start"
+                      icon={createOutline}
+                      aria-hidden="true"
+                    />
+                    Edit Member Profile
+                  </MNButton>
+                )}
                 <MNButton
-                  className="member-cancel-button"
-                  onClick={handleCancelEdit}
+                  className="member-save-button"
+                  onClick={handleSubmit(onSubmit)}
+                  disabled={!isEditMember}
+                  isFormComponent
                 >
-                  Cancel
+                  Save Changes
                 </MNButton>
-              ) : (
-                <MNButton onClick={handleEditDetails}>
-                  <IonIcon
-                    slot="start"
-                    icon={createOutline}
-                    aria-hidden="true"
-                  />
-                  Edit Member Profile
-                </MNButton>
+              </div>
+            )}
+          </div>
+          {isEditMember ? (
+            <div className="member-view-container">
+              <EditMemberDetails />
+            </div>
+          ) : (
+            <div className="member-view-container">
+              <PersonalInfoCard />
+              {memberDetails?.memberType === "employee" && (
+                <EmploymentInfoCard />
               )}
-              <MNButton
-                className="member-save-button"
-                onClick={handleSubmit(onSubmit)}
-                disabled={!isEditMember}
-              >
-                Save Changes
-              </MNButton>
+              <AddressInfoCard />
+              {memberDetails?.status === "active" && <LinkedIdCard />}
             </div>
           )}
-        </div>
-        {isEditMember ? (
-          <div className="member-view-container">
-            <FormProvider {...useFormMethods}>
-              <EditMemberDetails />
-            </FormProvider>
-          </div>
-        ) : (
-          <div className="member-view-container">
-            <PersonalInfoCard />
-            {memberDetails?.memberType === "employee" && <EmploymentInfoCard />}
-            <AddressInfoCard />
-            {memberDetails?.status === "active" && <LinkedIdCard />}
-          </div>
-        )}
+        </FormProvider>
       </div>
     </MNPageNavAnimation>
   );

@@ -18,6 +18,7 @@ export interface MemberDetailsForm
   memberType: "lgu" | "employee";
   verifyIds?: iMemberLinkedId[];
   linkedIds?: iMemberLinkedId[];
+  externalId: string;
   memberPhoto: string;
   cardInfo?: iCardInformation;
 }

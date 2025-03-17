@@ -8,8 +8,7 @@ import {
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
-import { emailValidateChars, emailValidation } from "utils/lib/common";
-import { validateUserEmailExists } from "services/auth";
+import { emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
@@ -92,23 +91,6 @@ const EmploymentInfoForm = () => {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
-      validate: async (value: string) => {
-        if (emailValidateChars(value) === true) {
-          try {
-            const respEmailValidate = await validateUserEmailExists({
-              email: value,
-            });
-            if (respEmailValidate.isExists) {
-              return "Email address is already taken";
-            }
-          } catch (error) {
-            // silent error - api returns not found
-            console.log(error);
-          }
-        } else {
-          return emailValidateChars(value);
-        }
-      },
     },
   };
 
