@@ -15,6 +15,7 @@ import {
   MNFormCheckbox,
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import { iFormSearchDropdownProps } from "../../../types/Global/global";
 
 const DEFAULT_SORT_OPTIONS = [
   {
@@ -33,11 +34,7 @@ const DEFAULT_SORT_OPTIONS = [
     label: "Lowest amount to highest amount",
     value: "low-high",
   },
-] as iSelectOptionsProps[];
-export interface iSelectOptionsProps {
-  label: string;
-  value: string;
-}
+] as iFormSearchDropdownProps[];
 
 export interface iFilterForm {
   dateFrom: string;
@@ -54,7 +51,7 @@ interface iMNDataTableFilter {
   handleSelectedSort: (value: string) => void;
   onResetFilter?: () => void;
   categoryChkBoxList?: iCategoryType[];
-  sortOptions?: iSelectOptionsProps[];
+  sortOptions?: iFormSearchDropdownProps[];
   className?: string | "";
   hideClearSelectOption?: boolean;
 }

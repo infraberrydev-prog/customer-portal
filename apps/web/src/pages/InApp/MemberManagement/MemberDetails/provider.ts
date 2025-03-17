@@ -49,6 +49,12 @@ export const useMemberDetailsProvider = ({
 
   useEffect(() => {
     if (respMemberProfile) {
+      const mothersMaidenName = `${
+        respMemberProfile?.profile.personal.motherFirstName ?? ""
+      } ${respMemberProfile?.profile.personal.motherMiddleName ?? ""} ${
+        respMemberProfile?.profile.personal.motherLastName ?? ""
+      }`.trim();
+
       const memberInfoDetails = {
         firstName: respMemberProfile?.profile.personal.firstName,
         lastName: respMemberProfile?.profile.personal.lastName,
@@ -64,6 +70,7 @@ export const useMemberDetailsProvider = ({
         personalEmailAddress: respMemberProfile?.profile.personal.email,
         personalMobileNumber: respMemberProfile?.profile.personal.contactNumber,
         dateOfBirth: respMemberProfile?.profile.personal.dateOfBirth,
+        mothersMaidenName,
       } as iMemberInfoForm;
 
       const employeeInfoDetails = {
@@ -105,7 +112,7 @@ export const useMemberDetailsProvider = ({
         verifyIds: respMemberProfile?.verifyIds,
         memberPhoto: respMemberProfile?.biometrics.faceBiometricsUrl ?? "",
         cardInfo: respMemberProfile?.profile.cardInformation,
-        motherMaidenName: `${respMemberProfile?.profile.personal.motherFirstName} ${respMemberProfile?.profile.personal.motherMiddleName} ${respMemberProfile?.profile.personal.lastName}`,
+
         ...memberInfoDetails,
         ...employeeInfoDetails,
         ...addressInfoDetails,

@@ -3,6 +3,13 @@ export interface BreadcrumbsItem {
   url: string;
 }
 
+export interface iFormSearchDropdownProps {
+  value: string | number | undefined;
+  label: string;
+  key?: string;
+  imgUrl?: string;
+}
+
 export interface iApiResponse<T = unknown> {
   status: {
     success: boolean;

@@ -59,6 +59,15 @@ const MemberDetails = () => {
     };
   }, []);
 
+  const handleCancelEdit = () => {
+    setIsEditMember(false);
+    searchParams.delete("redirectMode");
+    setSearchParams(searchParams);
+  };
+  const handleEditDetails = () => {
+    setIsEditMember(true);
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`member-view-page ${breakpoint}`}>
@@ -72,20 +81,12 @@ const MemberDetails = () => {
               {isEditMember ? (
                 <MNButton
                   className="member-cancel-button"
-                  onClick={() => {
-                    setIsEditMember(false);
-                    searchParams.delete("redirectMode");
-                    setSearchParams(searchParams);
-                  }}
+                  onClick={handleCancelEdit}
                 >
                   Cancel
                 </MNButton>
               ) : (
-                <MNButton
-                  onClick={() => {
-                    setIsEditMember(true);
-                  }}
-                >
+                <MNButton onClick={handleEditDetails}>
                   <IonIcon
                     slot="start"
                     icon={createOutline}

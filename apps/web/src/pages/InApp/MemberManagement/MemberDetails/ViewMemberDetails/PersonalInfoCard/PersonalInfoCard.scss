@@ -1,11 +1,20 @@
-.profile-headline {
+.mm-details-profile-headline {
   background-color: #f2f4f8;
   border: none;
   display: flex;
   justify-content: center;
   padding: 32px 0;
   border-radius: 12px;
-  .profile-photo-content {
+  align-items: center;
+  gap: 16px;
+  .id-photo {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #e4e0d8;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .mm-details-profile-photo-content {
     display: flex;
     align-items: center;
     max-width: 465px;
@@ -13,17 +22,10 @@
     flex-wrap: wrap;
     justify-content: center;
 
-    .profile-id-content {
+    .mm-details-profile-id-content {
       display: flex;
       flex-direction: column;
       gap: 8px;
-    }
-    .id-photo {
-      width: 120px;
-      height: 120px;
-      border: 2px solid #e4e0d8;
-      border-radius: 100px;
-      overflow: hidden;
     }
 
     .id-name {

@@ -15,7 +15,6 @@ export interface MemberDetailsForm
   verifyIds?: iMemberLinkedId[];
   linkedIds?: iMemberLinkedId[];
   memberPhoto: string;
-  motherMaidenName: string;
   cardInfo?: iCardInformation;
 }
 

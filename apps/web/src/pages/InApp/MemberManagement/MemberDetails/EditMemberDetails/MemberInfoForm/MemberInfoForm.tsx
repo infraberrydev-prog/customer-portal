@@ -1,7 +1,6 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import { useQuery } from "@tanstack/react-query";
 import isEmpty from "lodash/isEmpty";
-import photoId from "assets/genericPNG/generic-photo-id.png";
 import "./MemberInfoForm.scss";
 import { useMemberManagementStore } from "../../../store";
 import { UserIcon } from "assets/index";
@@ -12,7 +11,6 @@ import {
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
-  iSelectOptions,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import {
   MNFormDateInput,
@@ -26,7 +24,6 @@ import {
   DEFAULT_PATTERN,
 } from "utils/lib/validations";
 import MNFormSearchAutoComplete, {
-  iSearchSelectOptions,
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useEffect, useMemo } from "react";
@@ -35,8 +32,13 @@ import {
   CIVIL_STATUS_CONFIG,
   NATIONALITY_CONFIG,
   GENDER_CONFIG,
+  MEMBER_STATUS_CONFIG,
 } from "types/Global/constants";
-import { emailValidateChars, emailValidation } from "utils/lib/common";
+import {
+  emailValidateChars,
+  emailValidation,
+  getSearchDropdownValueMapper,
+} from "utils/lib/common";
 import { validateUserEmailExists } from "services/auth";
 import { useFormContext } from "react-hook-form";
 import {
@@ -44,26 +46,38 @@ import {
   getCountries,
   getProvinces,
 } from "../../../../../../services/location";
-import { iGenericLookUpObj } from "../../../../../../types/Global/global";
+import {
+  iFormSearchDropdownProps,
+  iGenericLookUpObj,
+} from "../../../../../../types/Global/global";
+import { shallow } from "zustand/shallow";
+import { startCase } from "lodash";
 
 export interface iMemberInfoForm {
   firstName: string;
   lastName: string;
   middleName?: string;
+  mothersMaidenName: string;
   extensionName?: string;
-  civilStatus: iGenericLookUpObj | iSelectOptions;
-  nationality: iGenericLookUpObj | iSelectOptions;
-  gender: iGenericLookUpObj | iSelectOptions;
-  placeOfBirthCountry: iGenericLookUpObj | iSearchSelectOptions;
-  placeOfBirthProvince: iGenericLookUpObj | iSearchSelectOptions;
-  placeOfBirthMunicipality: iGenericLookUpObj | iSelectOptions;
+  civilStatus: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  nationality: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  gender: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  placeOfBirthCountry: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  placeOfBirthProvince: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  placeOfBirthMunicipality:
+    | iGenericLookUpObj
+    | iFormSearchDropdownProps
+    | string;
   personalEmailAddress: string;
   personalMobileNumber: string;
   dateOfBirth: string;
 }
 
 const MemberInfoForm = () => {
-  const { memberDetails } = useMemberManagementStore();
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
   const { watch, resetField } = useFormContext<iMemberInfoForm>();
   const watchCountryField = watch("placeOfBirthCountry");
   const watchProvinceField = watch("placeOfBirthProvince");
@@ -90,18 +104,16 @@ const MemberInfoForm = () => {
     useQuery({
       queryKey: ["GET_CURRENT_CITY_MUNICIPALS", watchProvinceField],
       queryFn: async () => {
-        if (
-          isEmpty(watchProvinceField) ||
-          typeof watchProvinceField !== "object"
-        ) {
+        if (isEmpty(watchProvinceField)) {
           return null;
         }
         const resp = await getCityMunicipals({
           searchValue:
             typeof watchProvinceField === "object" &&
-            (watchProvinceField as iSearchSelectOptions).value
-              ? ((watchProvinceField as iSearchSelectOptions).value as string)
-              : (watchProvinceField as iGenericLookUpObj).description,
+            (watchProvinceField as iFormSearchDropdownProps).value
+              ? ((watchProvinceField as iFormSearchDropdownProps)
+                  .value as string)
+              : ((watchProvinceField as iGenericLookUpObj).code as string),
         });
         return resp.data;
       },
@@ -161,6 +173,7 @@ const MemberInfoForm = () => {
     placeholder: "email@domain.com",
     showRequiredMarker: true,
     maxlength: DEFAULT_MAX,
+    disabled: true,
     onKeyDown: (event: React.KeyboardEvent) => {
       const charCode = event.key;
       if (
@@ -206,6 +219,7 @@ const MemberInfoForm = () => {
     name: "personalMobileNumber",
     showRequiredMarker: true,
     type: "tel",
+    disabled: true,
     rules: {
       required: "This field is required",
       minLength: {
@@ -251,8 +265,9 @@ const MemberInfoForm = () => {
 
   const mothersNameField: MNFormInputProps = {
     label: "Mother's Maiden Name",
-    name: "mothersMaidenName",
+    name: "motherMaidenName",
     type: "text",
+    disabled: true,
     showRequiredMarker: true,
     placeholder: "Mother's Maiden Name",
     rules: {
@@ -280,7 +295,7 @@ const MemberInfoForm = () => {
 
   const nationalityField: MNFormSelectInputProps = {
     label: "Nationality Field",
-    name: "nationalityField",
+    name: "nationality",
     type: "text",
     placeholder: "Nationality Field",
     showRequiredMarker: true,
@@ -404,30 +419,89 @@ const MemberInfoForm = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals]);
 
+  const accountStatus = memberDetails?.status;
+
+  console.log("INFO STORE -- memberDetails -- ", memberDetails);
+
+  useEffect(() => {
+    resetField("firstName", { defaultValue: memberDetails?.firstName });
+    resetField("extensionName", { defaultValue: memberDetails?.extensionName });
+    resetField("lastName", { defaultValue: memberDetails?.lastName });
+    resetField("middleName", { defaultValue: memberDetails?.middleName });
+    resetField("civilStatus", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.civilStatus as iGenericLookUpObj
+      ),
+    });
+    resetField("personalEmailAddress", {
+      defaultValue: memberDetails?.personalEmailAddress,
+    });
+    resetField("personalMobileNumber", {
+      defaultValue: memberDetails?.personalMobileNumber,
+    });
+    resetField("dateOfBirth", {
+      defaultValue: memberDetails?.dateOfBirth,
+    });
+    resetField("placeOfBirthCountry", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.placeOfBirthCountry as iGenericLookUpObj
+      ),
+    });
+
+    resetField("placeOfBirthProvince", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.placeOfBirthProvince as iGenericLookUpObj
+      ),
+    });
+    resetField("gender", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.gender as iGenericLookUpObj
+      ),
+    });
+    resetField("mothersMaidenName", {
+      defaultValue: memberDetails?.mothersMaidenName ?? "",
+    });
+    resetField("nationality", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.nationality as iGenericLookUpObj
+      ),
+    });
+  }, []);
+
+  useEffect(() => {
+    resetField("placeOfBirthMunicipality", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.placeOfBirthMunicipality as iGenericLookUpObj
+      ),
+    });
+  }, [respCityMunicipal]);
+
   return (
     <div className="mm-view-details">
-      <div className="mm-view-details mm-headline">
-        <div className="mm-photo-content">
-          {memberDetails?.status === "active" ? (
-            <IonImg src={photoId} class="id-photo" />
-          ) : (
-            <UserIcon />
-          )}
-
-          <div className="mm-id-content">
+      <div className="mm-details-profile-headline">
+        {memberDetails && memberDetails.memberPhoto ? (
+          <IonImg src={memberDetails.memberPhoto} class="id-photo" />
+        ) : (
+          <UserIcon />
+        )}
+        <div className="mm-details-profile-photo-content">
+          <div className="mm-details-profile-id-content">
             <div className="id-name">
-              <span className="id-name-label">Juan S. Dela Cruz</span>{" "}
+              <span className="id-name-label">{`${memberDetails?.firstName} ${memberDetails?.middleName} ${memberDetails?.lastName}`}</span>{" "}
               <span>
                 <IonLabel
-                  className={`mn-status-container ${memberDetails?.status}`}
+                  className={`mn-status-container ${accountStatus?.toLowerCase()}`}
                 >
-                  {memberDetails?.status}
+                  {startCase(accountStatus)}
                 </IonLabel>
               </span>
             </div>
             <div className="id-num-label">Mediflex ID:</div>
             <div className="id-num-value">
-              {memberDetails?.status === "active" ? "0088-8812-7778-0098" : "_"}
+              {accountStatus === MEMBER_STATUS_CONFIG.A.name &&
+              memberDetails?.cardInfo
+                ? memberDetails?.cardInfo.cardNumber
+                : "-"}
             </div>
           </div>
         </div>

@@ -1,20 +1,21 @@
 import "./AddressDetailsForm.scss";
 import PermanentAddressInfo from "./PermanentAddressInfo/PermanentAddressInfo";
 import CurrentAddressInfo from "./CurrentAddressInfo/CurrentAddressInfo";
-import { iGenericLookUpObj } from "../../../../../../types/Global/global";
-import { iSearchSelectOptions } from "../../../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
-import { iSelectOptions } from "../../../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import {
+  iFormSearchDropdownProps,
+  iGenericLookUpObj,
+} from "../../../../../../types/Global/global";
 
 export interface iAddressDetailsForm {
   currentStreetAddress: string;
-  currentProvince: iSearchSelectOptions | iGenericLookUpObj;
-  currentMunicipality: iSelectOptions | iGenericLookUpObj;
-  currentBarangay: iSelectOptions | iGenericLookUpObj;
+  currentProvince: iFormSearchDropdownProps | iGenericLookUpObj;
+  currentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj;
+  currentBarangay: iFormSearchDropdownProps | iGenericLookUpObj;
   currentZipCode?: string;
   permanentStreetAddress: string;
-  permanentProvince: iSearchSelectOptions | iGenericLookUpObj;
-  permanentMunicipality: iSelectOptions | iGenericLookUpObj;
-  permanentBarangay: iSelectOptions | iGenericLookUpObj;
+  permanentProvince: iFormSearchDropdownProps | iGenericLookUpObj;
+  permanentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj;
+  permanentBarangay: iFormSearchDropdownProps | iGenericLookUpObj;
   permanentZipCode?: string;
 }
 

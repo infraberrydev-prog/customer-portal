@@ -12,7 +12,6 @@ import {
 } from "services/location";
 import { useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
-  iSearchSelectOptions,
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import {
@@ -22,7 +21,10 @@ import {
 import { isEmpty } from "lodash";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
 import { iAddressDetailsForm } from "../AddressDetailsForm";
-import { iGenericLookUpObj } from "../../../../../../../types/Global/global";
+import {
+  iFormSearchDropdownProps,
+  iGenericLookUpObj,
+} from "../../../../../../../types/Global/global";
 
 const PermanentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iAddressDetailsForm>();
@@ -63,8 +65,9 @@ const PermanentAddressInfo = () => {
         const resp = await getCityMunicipals({
           searchValue:
             typeof watchProvinceField === "object" &&
-            (watchProvinceField as iSearchSelectOptions).value
-              ? ((watchProvinceField as iSearchSelectOptions).value as string)
+            (watchProvinceField as iFormSearchDropdownProps).value
+              ? ((watchProvinceField as iFormSearchDropdownProps)
+                  .value as string)
               : (watchProvinceField as iGenericLookUpObj).description,
         });
         return resp.data;
@@ -85,8 +88,9 @@ const PermanentAddressInfo = () => {
         const resp = await getBarangays({
           searchValue:
             typeof watchPermanentCity === "object" &&
-            (watchPermanentCity as iSearchSelectOptions).value
-              ? ((watchPermanentCity as iSearchSelectOptions).value as string)
+            (watchPermanentCity as iFormSearchDropdownProps).value
+              ? ((watchPermanentCity as iFormSearchDropdownProps)
+                  .value as string)
               : (watchPermanentCity as iGenericLookUpObj).description,
         });
         return resp.data;
