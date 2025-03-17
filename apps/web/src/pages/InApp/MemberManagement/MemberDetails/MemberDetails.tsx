@@ -23,6 +23,7 @@ import { useFormsStore } from "../../../../stores/global/forms";
 import { AxiosError } from "axios";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { updateMemberDetails } from "../../../../services/memberManagement";
+import { queryClient } from "../../../../routes/RouterQuery";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -64,6 +65,9 @@ const MemberDetails = () => {
         if (updateResp && updateResp.status.success) {
           showToast("success", {
             message: "Member Details Update Success!",
+          });
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
           });
           setFormLoading(false);
         }
