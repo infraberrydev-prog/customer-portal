@@ -154,7 +154,7 @@ const MemberTable = () => {
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
-        description="Please adjust your search criteria and try again."
+        description="Please adjust your search criteria and filters, then try again."
       />
     ) : (
       !loadingTable && (
