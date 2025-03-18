@@ -87,6 +87,7 @@ const HealthConfigTable = () => {
             handleSetSearchValue(value ?? "")
           }
           value={searchValue}
+          maxlength={80}
         />
         <div className="hc-action-btn">
           <MNButton onClick={() => goTo(ROUTES_URL.healthConfig.setup)}>

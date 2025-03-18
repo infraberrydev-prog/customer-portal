@@ -194,6 +194,7 @@ const AuditTrailTable = () => {
                 handleSetSearchValue(value ?? "")
               }
               value={searchValue}
+              maxlength={80}
             />
           </div>
           <MNDataTableFilter

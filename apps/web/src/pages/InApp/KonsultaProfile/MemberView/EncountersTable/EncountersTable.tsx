@@ -138,6 +138,7 @@ const EncountersTable = () => {
                 handleSetTableData(dummyData);
               }}
               value={searchValue}
+              maxlength={80}
             />
           </div>
           <MNDataTableFilter

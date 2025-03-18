@@ -83,6 +83,7 @@ const MerchantsWidget = () => {
               handleSetSearchValue(value ?? "")
             }
             value={searchValue}
+            maxlength={80}
           />
         </div>
         <IonSelect
