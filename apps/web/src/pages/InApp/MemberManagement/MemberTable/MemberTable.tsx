@@ -26,6 +26,7 @@ import { getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -201,7 +202,7 @@ const MemberTable = () => {
                 handleSetSearchValue(value ?? "")
               }
               value={searchValue}
-              maxlength={80}
+              maxlength={DEFAULT_MAX}
             />
           </div>
           <MNDataTableFilter

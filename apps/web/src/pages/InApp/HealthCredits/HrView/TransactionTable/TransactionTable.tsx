@@ -12,6 +12,7 @@ import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTa
 import { useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { TransactionNoDataIcon, NoSearchResult } from "assets/index";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const TransactionTable = () => {
   const breakpoint = useBreakpoint();
@@ -103,7 +104,7 @@ const TransactionTable = () => {
           handleSetSearchValue(value ?? "")
         }
         value={searchValue}
-        maxlength={80}
+        maxlength={DEFAULT_MAX}
       />
       {dataTable.length ? (
         <>

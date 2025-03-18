@@ -18,6 +18,7 @@ import HealthConfigDialog from "../HealthConfigDialog/HealthConfigDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { SettingNoDataIcon } from "assets/index";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const HealthConfigTable = () => {
   const { showDialog } = useMNDialogStore();
@@ -87,7 +88,7 @@ const HealthConfigTable = () => {
             handleSetSearchValue(value ?? "")
           }
           value={searchValue}
-          maxlength={80}
+          maxlength={DEFAULT_MAX}
         />
         <div className="hc-action-btn">
           <MNButton onClick={() => goTo(ROUTES_URL.healthConfig.setup)}>

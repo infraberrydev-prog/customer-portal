@@ -10,6 +10,7 @@ import { add } from "ionicons/icons";
 import MNTableFooterButton from "../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const AccountTable = () => {
   const breakpoint = useBreakpoint();
@@ -75,7 +76,7 @@ const AccountTable = () => {
           handleSetSearchValue(value ?? "")
         }
         value={searchValue}
-        maxlength={80}
+        maxlength={DEFAULT_MAX}
       />
       <RenderTableView />
       <div className="account-table-footer-text">
