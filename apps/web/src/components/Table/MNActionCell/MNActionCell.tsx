@@ -5,7 +5,7 @@ import { ellipsisVertical } from "ionicons/icons";
 import { FC, MouseEvent, useEffect, useRef, useState } from "react";
 import { usePageStore } from "stores/global/page";
 
-interface iActionCellItem {
+export interface iActionCellItem {
   label: string;
   onClickFn: (data?: Row<object>) => void;
   disabled?: boolean;
