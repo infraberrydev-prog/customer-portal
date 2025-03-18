@@ -22,6 +22,9 @@ import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+  SUFFIX_EXTN_PATTERN,
 } from "utils/lib/validations";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
@@ -125,8 +128,11 @@ const MemberInfoForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter First Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("first name"),
     },
   };
 
@@ -152,8 +158,11 @@ const MemberInfoForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Last Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_PATTERN("last name"),
     },
   };
 
@@ -163,6 +172,18 @@ const MemberInfoForm = () => {
     type: "text",
     showOptionalMarker: true,
     placeholder: "Jr., Sr., I, II, III, etc.",
+    maxlength: 3,
+    rules: {
+      maxLength: {
+        value: 3,
+        message: getMaxLengthValidationMsg(3),
+      },
+      minLength: {
+        value: 1,
+        message: getMinLengthValidationMsg(1),
+      },
+      ...SUFFIX_EXTN_PATTERN("Extension / Suffix"),
+    },
   };
 
   const personalEmailField: MNFormInputProps = {

@@ -41,8 +41,13 @@ const PermanentAddressInfo = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
+    maxlength: 255,
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        message: "Invalid street address",
+      },
     },
   };
 
