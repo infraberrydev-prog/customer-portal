@@ -11,8 +11,9 @@ import { useMemberData } from "../../provider";
 import { formatContactNumber } from "../../../../../../../utils/global";
 
 const CardFrontView = () => {
-  //const { authUser } = useAuthStore();
+//  const { authUser } = useAuthStore();
   const memberData = useMemberData();
+  const isVerifiedIds = memberData.verifiedIds.length != 0
 
   return (
     <div className="vmc-details-body">
@@ -78,17 +79,24 @@ const CardFrontView = () => {
           <div className="e-sign-label">E-signature of Member</div>
         </div>
         <div className="verify-images">
-          {/* TODO: integrate and map the data for ids/verifiyids */}
-          <>
-            <div className="verified-card">
-              <IonImg className="verified-card-view-img" src={philSysPng} />
-              <VerifiedIcon className="verified-icon" />
-            </div>
-            <div className="verified-card">
-              <IonImg className="verified-card-view-img" src={philHealthLogo} />
-              <VerifiedIcon className="verified-icon" />
-            </div>
-          </>
+          {isVerifiedIds && memberData.verifiedIds[0].isVerified ?
+            <>
+              <div className="verified-card">
+                <IonImg className="verified-card-view-img" src={philSysPng} />
+                <VerifiedIcon className="verified-icon" />
+              </div>
+            </>
+            : <></>
+          }
+          {isVerifiedIds && memberData.verifiedIds[1].isVerified ?
+            <>
+              <div className="verified-card">
+                <IonImg className="verified-card-view-img" src={philHealthLogo} />
+                <VerifiedIcon className="verified-icon" />
+              </div>
+            </>
+            : <></>
+          }
           {/* 
           <div className="verified-card">
             <IonImg className="verified-card-view-qr" src={QRCode} />
