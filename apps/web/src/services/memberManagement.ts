@@ -1,4 +1,4 @@
-import { doGet, doPost, getRequestHeaders } from "../api/api";
+import { doGet, doPatch, doPost, getRequestHeaders } from "../api/api";
 import {
   iMemberBatchUploadProps,
   iMemberResultBatchUploadProps,
@@ -9,6 +9,7 @@ import {
 } from "types/User/memberManagement";
 import { iApiResponse } from "../types/Global/global";
 import { iMemberDetails } from "../types/User/users";
+import { EditMemberPayload } from "../pages/InApp/MemberManagement/MemberDetails/util";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -192,6 +193,27 @@ export const getMemberProfile = async ({
   const response = await doGet({
     url,
     headers,
+  });
+  const apiData = response.data as iApiResponse<iMemberDetails>;
+  console.log("api data: ", apiData);
+  return apiData;
+};
+
+export const updateMemberDetails = async ({
+  payload,
+}: {
+  payload: EditMemberPayload;
+}) => {
+  const data = {
+    ...payload,
+  };
+  console.log("data --- EDIT member profile --- ", data);
+  const url = `${USER_API_URL}/users/edit-member`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPatch({
+    url,
+    headers,
+    data,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
   console.log("api data: ", apiData);

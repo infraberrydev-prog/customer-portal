@@ -5,6 +5,10 @@ import {
   PutObjectCommand,
   ObjectCannedACL,
 } from "@aws-sdk/client-s3";
+import {
+  iFormSearchDropdownProps,
+  iGenericLookUpObj,
+} from "../../types/Global/global";
 
 export const stripMarkdown = (markdown: string): string => {
   // Convert markdown to HTML
@@ -179,4 +183,14 @@ export const fileToBase64 = (file: File): Promise<string> => {
     reader.onload = () => resolve(reader.result as string);
     reader.onerror = (error) => reject(error);
   });
+};
+
+export const getSearchDropdownValueMapper = (
+  genericObject: iGenericLookUpObj
+) => {
+  return {
+    value: genericObject.code,
+    key: genericObject.code,
+    label: genericObject.description,
+  } as iFormSearchDropdownProps;
 };

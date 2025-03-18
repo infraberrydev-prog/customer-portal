@@ -21,12 +21,7 @@ import "./MNFormSearchAutoComplete.scss";
 import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 import { get } from "lodash";
-
-export interface iSearchSelectOptions {
-  value: string | number | undefined;
-  label: string;
-  key?: string;
-}
+import { iFormSearchDropdownProps } from "../../../types/Global/global";
 
 export interface MNFormSearchAutoCompleteProps {
   name: string;
@@ -36,9 +31,9 @@ export interface MNFormSearchAutoCompleteProps {
   className?: string;
   noMargin?: boolean;
   disabled?: boolean;
-  selectOptions: iSearchSelectOptions[];
-  onSearch?: (query: string) => Promise<iSearchSelectOptions[]>;
-  customOnChange?: (value: string | iSearchSelectOptions) => void;
+  selectOptions: iFormSearchDropdownProps[];
+  onSearch?: (query: string) => Promise<iFormSearchDropdownProps[]>;
+  customOnChange?: (value: string | iFormSearchDropdownProps) => void;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
   hideArrows?: boolean;
@@ -71,12 +66,11 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
 
   const [searchTerm, setSearchTerm] = useState<string>("");
 
-  const [options, setOptions] = useState<iSearchSelectOptions[]>([]);
+  const [options, setOptions] = useState<iFormSearchDropdownProps[]>([]);
   const [showDropdown, setShowDropdown] = useState(false); // add this if the user is select from the dropdown and not by typing it
 
-  const [selectedItem, setSelectedItem] = useState<null | iSearchSelectOptions>(
-    null
-  );
+  const [selectedItem, setSelectedItem] =
+    useState<null | iFormSearchDropdownProps>(null);
 
   const formLoading = useFormsStore((state) => state.formLoading);
   // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
@@ -127,7 +121,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
     }
   }, [searchTerm]);
 
-  const handleSelect = (option: iSearchSelectOptions) => {
+  const handleSelect = (option: iFormSearchDropdownProps) => {
     setSearchTerm(option.label);
     setShowDropdown(false);
     setSelectedItem(option);

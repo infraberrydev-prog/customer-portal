@@ -8,7 +8,10 @@ import { getMemberProfile } from "../../../../services/memberManagement";
 import { useEffect } from "react";
 import { iMemberInfoForm } from "./EditMemberDetails/MemberInfoForm/MemberInfoForm";
 import { iEmployeeInfoForm } from "./EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
-import { iAddressDetailsForm } from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+import {
+  iCurrentAddressForm,
+  iPermanentAddressForm,
+} from "./EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 
 export const useMemberDetailsProvider = ({
   memberExternalId,
@@ -20,14 +23,14 @@ export const useMemberDetailsProvider = ({
     shallow
   );
 
-  console.log("memberExternalId --- provider --- ", memberExternalId);
   const {
     data: respMemberProfile,
     isError,
     error,
     isLoading: loadingMemberDetails,
+    isFetching: fetchingMemberDetails,
   } = useQuery({
-    queryKey: ["GET_MEMBER_MANAGEMENT_LIST", memberExternalId],
+    queryKey: ["GET_MEMBER_DETAILS", memberExternalId],
     queryFn: async () => {
       if (!memberExternalId && isEmpty(memberExternalId)) return;
       const response = await getMemberProfile({
@@ -49,6 +52,12 @@ export const useMemberDetailsProvider = ({
 
   useEffect(() => {
     if (respMemberProfile) {
+      const mothersMaidenName = `${
+        respMemberProfile?.profile.personal.motherFirstName ?? ""
+      } ${respMemberProfile?.profile.personal.motherMiddleName ?? ""} ${
+        respMemberProfile?.profile.personal.motherLastName ?? ""
+      }`.trim();
+
       const memberInfoDetails = {
         firstName: respMemberProfile?.profile.personal.firstName,
         lastName: respMemberProfile?.profile.personal.lastName,
@@ -64,6 +73,7 @@ export const useMemberDetailsProvider = ({
         personalEmailAddress: respMemberProfile?.profile.personal.email,
         personalMobileNumber: respMemberProfile?.profile.personal.contactNumber,
         dateOfBirth: respMemberProfile?.profile.personal.dateOfBirth,
+        mothersMaidenName,
       } as iMemberInfoForm;
 
       const employeeInfoDetails = {
@@ -79,7 +89,7 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.employmentInformation.grossMonthlySalary,
       } as iEmployeeInfoForm;
 
-      const addressInfoDetails = {
+      const currentAddressInfo = {
         currentStreetAddress:
           respMemberProfile?.address.currentAddress.streetAddress,
         currentProvince: respMemberProfile?.address.currentAddress.province,
@@ -87,6 +97,9 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.address.currentAddress.cityMunicipality,
         currentBarangay: respMemberProfile?.address.currentAddress.barangay,
         currentZipCode: respMemberProfile?.address.currentAddress.zipCode,
+      } as iCurrentAddressForm;
+
+      const permanentAddressInfo = {
         permanentStreetAddress:
           respMemberProfile?.address.permanentAddress.streetAddress,
         permanentProvince: respMemberProfile?.address.permanentAddress.province,
@@ -94,7 +107,7 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.address.permanentAddress.cityMunicipality,
         permanentBarangay: respMemberProfile?.address.permanentAddress.barangay,
         permanentZipCode: respMemberProfile?.address.permanentAddress.zipCode,
-      } as iAddressDetailsForm;
+      } as iPermanentAddressForm;
 
       setMemberDetails({
         memberType: respMemberProfile?.employmentInformation.account
@@ -105,13 +118,14 @@ export const useMemberDetailsProvider = ({
         verifyIds: respMemberProfile?.verifyIds,
         memberPhoto: respMemberProfile?.biometrics.faceBiometricsUrl ?? "",
         cardInfo: respMemberProfile?.profile.cardInformation,
-        motherMaidenName: `${respMemberProfile?.profile.personal.motherFirstName} ${respMemberProfile?.profile.personal.motherMiddleName} ${respMemberProfile?.profile.personal.lastName}`,
+        externalId: respMemberProfile?.profile.id,
         ...memberInfoDetails,
         ...employeeInfoDetails,
-        ...addressInfoDetails,
+        ...currentAddressInfo,
+        ...permanentAddressInfo,
       });
     }
-  }, [respMemberProfile]);
+  }, [respMemberProfile, fetchingMemberDetails]);
 
   useEffect(() => {
     setLoadingMemberDetails(loadingMemberDetails);

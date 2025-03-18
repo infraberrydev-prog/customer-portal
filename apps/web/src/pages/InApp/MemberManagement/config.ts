@@ -1,6 +1,5 @@
-
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { iSelectOptionsProps } from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { iFormSearchDropdownProps } from "../../../types/Global/global";
 
 export const MEMBER_FILTER = [
   {
@@ -16,7 +15,7 @@ export const MEMBER_FILTER = [
         name: "Female",
         className: "ion-no-padding ion-no-margin",
       },
-    ]
+    ],
   },
   {
     categoryFilterLabel: "Status",
@@ -36,9 +35,8 @@ export const MEMBER_FILTER = [
         name: "Enrolled",
         className: "ion-no-padding ion-no-margin",
       },
-    ]
+    ],
   },
-
 ] as iCategoryType[];
 
 export const MEMBER_SORT_OPTIONS = [
@@ -50,11 +48,10 @@ export const MEMBER_SORT_OPTIONS = [
     label: "Sort by Z to A",
     value: "desc",
   },
-
-] as iSelectOptionsProps[];
+] as iFormSearchDropdownProps[];
 
 const S3_BATCH_UPLOAD_BASE_URL = import.meta.env.VITE_APP_AWS_S3_BASE_URL;
 export const MEMBER_UPLOAD_TEMPLATE = {
   company: `${S3_BATCH_UPLOAD_BASE_URL}/batch_upload_template/Mediflex_Member_Upload_Company_Template.xlsx`,
-  lgu: `${S3_BATCH_UPLOAD_BASE_URL}/batch_upload_template/Mediflex_Member_Upload_General_Template.xlsx`
-}
+  lgu: `${S3_BATCH_UPLOAD_BASE_URL}/batch_upload_template/Mediflex_Member_Upload_General_Template.xlsx`,
+};

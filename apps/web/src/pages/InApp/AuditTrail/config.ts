@@ -1,4 +1,4 @@
-import { iSelectOptionsProps } from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import { iFormSearchDropdownProps } from "../../../types/Global/global";
 
 export const AUDIT_SORT_OPTIONS = [
   {
@@ -9,5 +9,4 @@ export const AUDIT_SORT_OPTIONS = [
     label: "Oldest to newest",
     value: "asc",
   },
-
-] as iSelectOptionsProps[];
+] as iFormSearchDropdownProps[];

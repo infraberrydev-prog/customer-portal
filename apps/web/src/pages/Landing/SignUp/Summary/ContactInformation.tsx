@@ -4,8 +4,7 @@ import { useSignUpStore } from "../useSignUpStore";
 import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
-import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
-import { iSelectOptions } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 
 const ContactInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -35,7 +34,7 @@ const ContactInformation = () => {
                 ? authUser.address.currentAddress.province.description
                 : signUpFormValues &&
                   typeof signUpFormValues.province === "object"
-                ? (signUpFormValues?.province as iSearchSelectOptions).label
+                ? (signUpFormValues?.province as iFormSearchDropdownProps).label
                 : ""
             }
           />
@@ -46,7 +45,9 @@ const ContactInformation = () => {
                 ? authUser.address.currentAddress.cityMunicipality.description
                 : signUpFormValues &&
                   typeof signUpFormValues.municipalityCity === "object"
-                ? (signUpFormValues?.municipalityCity as iSelectOptions).label
+                ? (
+                    signUpFormValues?.municipalityCity as iFormSearchDropdownProps
+                  ).label
                 : ""
             }
           />
