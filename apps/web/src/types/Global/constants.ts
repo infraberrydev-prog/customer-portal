@@ -13,7 +13,7 @@ export type CivilStatusType = "S" | "M" | "W" | "A" | "D";
 
 export type NationalityType = "F" | "N";
 
-export type MemberStatusType = "VP" | "E" | "A" | "D";
+export type MemberStatusType = "VP" | "E" | "A" | "D" | "I";
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";
 
@@ -29,6 +29,7 @@ export const MEMBER_STATUS_MAP: Record<MemberStatusType, string> = {
   VP: "Verified Person",
   E: "Enrolled",
   A: "Active",
+  I: "Inactive",
   D: "Deactivated",
 };
 export const MEMBER_STATUS_CONFIG: Record<
@@ -41,6 +42,10 @@ export const MEMBER_STATUS_CONFIG: Record<
   A: {
     id: "A",
     name: "Active",
+  },
+  I: {
+    id: "I",
+    name: "Inactive",
   },
   E: {
     id: "E",

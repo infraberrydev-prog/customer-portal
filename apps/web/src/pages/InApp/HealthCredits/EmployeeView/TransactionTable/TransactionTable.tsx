@@ -76,6 +76,7 @@ const TransactionTable = () => {
           handleSetSearchValue(value ?? "")
         }
         value={searchValue}
+        maxlength={80}
       />
       <RenderTableView />
       <MNTableFooterButton

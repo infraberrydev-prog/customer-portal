@@ -37,6 +37,12 @@ const CompanyProfile = () => {
     }
   };
 
+  const addHttps = (url: string) => {
+    const regex = /^https:\/\//i;
+
+    return regex.test(url) ? url : `https://${url}`;
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`company-profile-page ${breakpoint}`}>
@@ -57,20 +63,19 @@ const CompanyProfile = () => {
                 <div className="company-details-content cols-2">
                   <p className="company-label">Website</p>
                   <p className="company-text">
-                    <a href={organizationProfile?.website} target="_blank">
+                    <a
+                      href={addHttps(organizationProfile?.website)}
+                      target="_blank"
+                    >
                       {organizationProfile?.website}
                     </a>
                   </p>
                 </div>
               )}
-              {organizationProfile?.industry && (
-                <div className="company-details-content cols-2">
-                  <p className="company-label">Industry</p>
-                  <p className="company-text">
-                    {organizationProfile?.industry}
-                  </p>
-                </div>
-              )}
+              <div className="company-details-content cols-2">
+                <p className="company-label">Industry</p>
+                <p className="company-text">{organizationProfile?.industry || 'N/A'}</p>
+              </div>
             </div>
             {/* <div className="company-details-content">
               <p className="company-label">Description</p>

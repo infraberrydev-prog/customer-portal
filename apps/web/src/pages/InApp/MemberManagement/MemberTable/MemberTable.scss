@@ -30,6 +30,22 @@
     }
   }
 
+  .mn-table-cntr-label {
+    padding-bottom: 0;
+  }
+
+  .member-management-note {
+    width: 100%;
+    text-align: left;
+    color: #A3A7AB;
+    font-weight: 400;
+    font-size: 14px;
+  
+    .mm-email {
+      font-weight: 600;
+    }
+  }
+
   &.mobile,
   &.tablet {
     padding: 0px 0px 24px;

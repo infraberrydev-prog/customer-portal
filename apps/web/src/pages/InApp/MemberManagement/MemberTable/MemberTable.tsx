@@ -140,6 +140,7 @@ const MemberTable = () => {
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
         />
+        <div className="member-management-note">Only Inactive status rows can be edited or deleted. Otherwise, kindly send us an email to <span className="mm-email">mediflex_contactus@medilink.ph</span>.</div>
         <MNPagination
           totalRows={totalRows}
           displayPerPage={10}
@@ -154,7 +155,7 @@ const MemberTable = () => {
       <MNNoDataAvailable
         icon={<NoSearchResult />}
         text="No results found."
-        description="Please adjust your search criteria and try again."
+        description="Please adjust your search criteria and filters, then try again."
       />
     ) : (
       !loadingTable && (
@@ -200,6 +201,7 @@ const MemberTable = () => {
                 handleSetSearchValue(value ?? "")
               }
               value={searchValue}
+              maxlength={80}
             />
           </div>
           <MNDataTableFilter

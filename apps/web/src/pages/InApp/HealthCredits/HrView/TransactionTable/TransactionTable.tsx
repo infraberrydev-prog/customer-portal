@@ -103,6 +103,7 @@ const TransactionTable = () => {
           handleSetSearchValue(value ?? "")
         }
         value={searchValue}
+        maxlength={80}
       />
       {dataTable.length ? (
         <>
