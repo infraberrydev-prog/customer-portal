@@ -21,7 +21,6 @@ import DependentInformation from "./DependentInformation";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningDialog from "../WarningDialog/WarningDialog";
 import MNFormSearchAutoComplete, {
-  iSearchSelectOptions,
   MNFormSearchAutoCompleteProps,
 } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useAuthStore } from "stores/global/auth";
@@ -32,23 +31,24 @@ import {
 } from "../../../../types/Global/constants";
 import useHospitalPackageProvider from "../../../../providers/useHospitalPackageProvider";
 import { useHospitalPackageStore } from "../../../../stores/global/provider";
+import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 
 export interface iDependent {
   firstName?: string;
   lastName?: string;
   middleName?: string;
   extensionName?: string;
-  firstPackage?: iSearchSelectOptions;
-  secondPackage?: iSearchSelectOptions;
+  firstPackage?: iFormSearchDropdownProps;
+  secondPackage?: iFormSearchDropdownProps;
 }
 
 export interface iKPPForm {
   philHealthId: string;
   memberType: string;
   registrationType: string;
-  previousPackage?: iSearchSelectOptions;
-  firstPackage: iSearchSelectOptions;
-  secondPackage?: iSearchSelectOptions;
+  previousPackage?: iFormSearchDropdownProps;
+  firstPackage: iFormSearchDropdownProps;
+  secondPackage?: iFormSearchDropdownProps;
   dependents?: iDependent[];
 }
 

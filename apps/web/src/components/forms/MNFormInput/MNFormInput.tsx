@@ -89,6 +89,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     control,
     formState: { errors },
     setError,
+    getValues,
     clearErrors,
     setValue,
   } = useFormContext();
@@ -116,6 +117,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     }
   };
 
+  const inputWithNoCheckValue = noInputChck && getValues(name);
   useEffect(() => {
     if (noInputValue && noInputChck) {
       clearErrors(name);
@@ -124,6 +126,14 @@ export const MNFormInput = (props: MNFormInputProps) => {
       setValue(name, "");
     }
   }, [noInputValue, noInputChck]);
+
+  useEffect(() => {
+    if (noInputChck && inputWithNoCheckValue === "") {
+      setNoInputValue(true);
+      clearErrors(name);
+      setValue(name, DEFAULT_NO_VALUE);
+    }
+  }, [inputWithNoCheckValue, noInputChck]);
 
   return (
     <Controller
@@ -196,7 +206,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                 type === "tel" && "mn-tel-contact-number"
               }`} // !workaround istouched in react-hook-form not working??
               value={value || ""}
-              disabled={noInputValue}
+              disabled={noInputValue || props.disabled}
               onIonInput={({ detail: { value } }) => {
                 onChange(value);
                 if (customOnChange !== undefined) {

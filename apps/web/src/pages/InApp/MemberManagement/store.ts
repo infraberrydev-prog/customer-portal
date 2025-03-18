@@ -4,18 +4,22 @@ import { iMemberResultBatchUpload } from "types/User/memberManagement";
 import { iCardInformation, iMemberLinkedId } from "../../../types/User/users";
 import { iMemberInfoForm } from "./MemberDetails/EditMemberDetails/MemberInfoForm/MemberInfoForm";
 import { iEmployeeInfoForm } from "./MemberDetails/EditMemberDetails/EmploymentInfoForm/EmploymentInfoForm";
-import { iAddressDetailsForm } from "./MemberDetails/EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+import {
+  iCurrentAddressForm,
+  iPermanentAddressForm,
+} from "./MemberDetails/EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
 
 export interface MemberDetailsForm
   extends iMemberInfoForm,
     iEmployeeInfoForm,
-    iAddressDetailsForm {
+    iCurrentAddressForm,
+    iPermanentAddressForm {
   status: string;
   memberType: "lgu" | "employee";
   verifyIds?: iMemberLinkedId[];
   linkedIds?: iMemberLinkedId[];
+  externalId: string;
   memberPhoto: string;
-  motherMaidenName: string;
   cardInfo?: iCardInformation;
 }
 

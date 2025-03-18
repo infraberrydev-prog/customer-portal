@@ -14,6 +14,7 @@ import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 import { chevronDown, chevronUp } from "ionicons/icons";
 import { find, isEmpty } from "lodash";
+import { iFormSearchDropdownProps } from "../../../types/Global/global";
 
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
@@ -21,17 +22,11 @@ type OverriddentIonInputProps = Omit<
   "className" | "onIonChange" | "value"
 >;
 
-export interface iSelectOptions {
-  value: string | number | undefined;
-  label: string;
-  key: string;
-  imgUrl?: string;
-}
 // see https://ionicframework.com/docs/api/input for the IonInput props
 export interface MNFormSelectInputProps
   extends Partial<OverriddentIonInputProps> {
   name: string;
-  selectOptions: iSelectOptions[];
+  selectOptions: iFormSearchDropdownProps[];
   className?: string;
   rules?: RegisterOptions;
   label?: string;
@@ -124,7 +119,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               onIonChange={({ detail: { value } }) => {
                 const selectedOption = find(
                   selectOptions,
-                  (option: iSelectOptions) => option.value === value
+                  (option: iFormSearchDropdownProps) => option.value === value
                 );
                 // todo: recheck this implement, value: string - if using the field to edit and display, ex: settings user info | object - if use to display value using other component, ex: summary
                 if (formMode && formMode === "editable") {

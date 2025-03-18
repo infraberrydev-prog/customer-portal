@@ -2,7 +2,6 @@ import "./LoginCredentialsForm.scss";
 import { useMemo } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
-import { iSelectOptions } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import {
@@ -25,13 +24,14 @@ import {
 import { validateLoginCredentials } from "services/auth";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
+import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 
 export interface iLogInCredentialsForm {
   first_name: string;
   middle_name: string;
   last_name: string;
   extension_name?: string;
-  gender: iSelectOptions;
+  gender: iFormSearchDropdownProps;
   birth_year: number;
   mother_maiden_first_name: string;
   mother_maiden_last_name: string;
@@ -39,7 +39,7 @@ export interface iLogInCredentialsForm {
 
 const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setEmailAddressDisplay } = useLoginStore(); 
+  const { setEmailAddressDisplay } = useLoginStore();
   const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
   const breakpoint = useBreakpoint();
 
@@ -57,7 +57,7 @@ const LoginCredentialsForm = () => {
     },
   });
   const { handleSubmit, watch } = useFormMethods;
-  const formWatch = 
+  const formWatch =
     watch([
       "first_name",
       "middle_name",
@@ -99,7 +99,9 @@ const LoginCredentialsForm = () => {
       mother_maiden_first_name: data.mother_maiden_first_name,
       mother_maiden_last_name: data.mother_maiden_last_name,
     };
-    const response = await validateLoginCredentials({ loginData: loginCredentialsData });
+    const response = await validateLoginCredentials({
+      loginData: loginCredentialsData,
+    });
     //console.log("can't login response: ", response);
     if (response) {
       setEmailAddress(response.email);
@@ -274,7 +276,7 @@ const LoginCredentialsForm = () => {
               Submit
             </MNButton>
           </div>
-         </FormProvider>
+        </FormProvider>
       </div>
     </div>
   );

@@ -18,22 +18,19 @@ const PersonalInfoCard = () => {
   );
   const accountStatus = memberDetails?.status;
 
-  console.log("PersonalInfoCard --- memberDetails ----- ", memberDetails);
-
   if (!memberDetails) return;
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       {/* Member Photo & ID Section */}
       <div className="mn-flex column gap-16">
-        <div className="profile-headline">
-          <div className="profile-photo-content">
-            {memberDetails && memberDetails.memberPhoto ? (
-              <IonImg src={memberDetails.memberPhoto} class="id-photo" />
-            ) : (
-              <UserIcon />
-            )}
-
-            <div className="profile-id-content">
+        <div className="mm-details-profile-headline">
+          {memberDetails && memberDetails.memberPhoto ? (
+            <IonImg src={memberDetails.memberPhoto} class="id-photo" />
+          ) : (
+            <UserIcon />
+          )}
+          <div className="mm-details-profile-photo-content">
+            <div className="mm-details-profile-id-content">
               <div className="id-name">
                 <span className="id-name-label">{`${memberDetails.firstName} ${memberDetails.middleName} ${memberDetails.lastName}`}</span>{" "}
                 <span>
@@ -101,7 +98,7 @@ const PersonalInfoCard = () => {
         <div className="mn-flex wrap gap-8">
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
-            value={memberDetails?.motherMaidenName}
+            value={memberDetails?.mothersMaidenName}
           />
           <MNKeyValuePair
             keyText="Civil Status"

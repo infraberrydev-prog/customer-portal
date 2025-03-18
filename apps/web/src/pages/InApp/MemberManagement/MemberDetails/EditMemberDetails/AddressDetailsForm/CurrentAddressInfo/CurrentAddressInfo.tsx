@@ -12,7 +12,6 @@ import {
 } from "services/location";
 import { useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
-  iSearchSelectOptions,
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import {
@@ -21,11 +20,21 @@ import {
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { isEmpty } from "lodash";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
-import { iGenericLookUpObj } from "../../../../../../../types/Global/global";
-import { iAddressDetailsForm } from "../AddressDetailsForm";
+import {
+  iFormSearchDropdownProps,
+  iGenericLookUpObj,
+} from "../../../../../../../types/Global/global";
+import { iCurrentAddressForm } from "../AddressDetailsForm";
+import { useMemberManagementStore } from "../../../../store";
+import { shallow } from "zustand/shallow";
+import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
 
 const CurrentAddressInfo = () => {
-  const { watch, resetField } = useFormContext<iAddressDetailsForm>();
+  const { watch, resetField } = useFormContext<iCurrentAddressForm>();
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
 
   const currentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -35,6 +44,10 @@ const CurrentAddressInfo = () => {
     placeholder: "Enter Street Address",
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        message: "Invalid street address",
+      },
     },
   };
 
@@ -63,8 +76,9 @@ const CurrentAddressInfo = () => {
         const resp = await getCityMunicipals({
           searchValue:
             typeof watchProvinceField === "object" &&
-            (watchProvinceField as iSearchSelectOptions).value
-              ? ((watchProvinceField as iSearchSelectOptions).value as string)
+            (watchProvinceField as iFormSearchDropdownProps).value
+              ? ((watchProvinceField as iFormSearchDropdownProps)
+                  .value as string)
               : (watchProvinceField as iGenericLookUpObj).description,
         });
         return resp.data;
@@ -82,8 +96,8 @@ const CurrentAddressInfo = () => {
         const resp = await getBarangays({
           searchValue:
             typeof watchCurrentCity === "object" &&
-            (watchCurrentCity as iSearchSelectOptions).value
-              ? ((watchCurrentCity as iSearchSelectOptions).value as string)
+            (watchCurrentCity as iFormSearchDropdownProps).value
+              ? ((watchCurrentCity as iFormSearchDropdownProps).value as string)
               : (watchCurrentCity as iGenericLookUpObj).description,
         });
         return resp.data;
@@ -199,6 +213,30 @@ const CurrentAddressInfo = () => {
       },
     },
   };
+
+  useEffect(() => {
+    resetField("currentStreetAddress", {
+      defaultValue: memberDetails?.currentStreetAddress,
+    });
+    resetField("currentProvince", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.currentProvince as iGenericLookUpObj
+      ),
+    });
+    resetField("currentMunicipality", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.currentMunicipality as iGenericLookUpObj
+      ),
+    });
+    resetField("currentBarangay", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.currentBarangay as iGenericLookUpObj
+      ),
+    });
+    resetField("currentZipCode", {
+      defaultValue: memberDetails?.currentZipCode,
+    });
+  }, []);
 
   return (
     <>
