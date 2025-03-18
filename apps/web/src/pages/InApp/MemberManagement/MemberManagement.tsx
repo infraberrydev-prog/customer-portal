@@ -28,7 +28,7 @@ const MemberManagement = () => {
   useEffect(() => {
     if (uploadCompleted && memberResult && memberResult.validRecords) {
       showToast("success", {
-        message: `Successfully added ${memberResult?.validRecords} members!`,
+        message: `Successfully added ${memberResult?.validRecords} member/s!`,
       });
       resetUploadStore();
     }
