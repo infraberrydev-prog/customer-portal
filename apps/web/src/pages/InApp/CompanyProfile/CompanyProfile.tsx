@@ -41,7 +41,7 @@ const CompanyProfile = () => {
     const regex = /^https:\/\//i;
 
     return regex.test(url) ? url : `https://${url}`;
-  }
+  };
 
   return (
     <MNPageNavAnimation>
@@ -72,14 +72,10 @@ const CompanyProfile = () => {
                   </p>
                 </div>
               )}
-              {organizationProfile?.industry && (
-                <div className="company-details-content cols-2">
-                  <p className="company-label">Industry</p>
-                  <p className="company-text">
-                    {organizationProfile?.industry}
-                  </p>
-                </div>
-              )}
+              <div className="company-details-content cols-2">
+                <p className="company-label">Industry</p>
+                <p className="company-text">{organizationProfile?.industry || 'N/A'}</p>
+              </div>
             </div>
             {/* <div className="company-details-content">
               <p className="company-label">Description</p>
