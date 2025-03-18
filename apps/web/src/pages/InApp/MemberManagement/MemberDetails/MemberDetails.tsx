@@ -24,6 +24,7 @@ import { AxiosError } from "axios";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { updateMemberDetails } from "../../../../services/memberManagement";
 import { queryClient } from "../../../../routes/RouterQuery";
+import { FormDataInput, getModifiedFields } from "./util";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -57,17 +58,30 @@ const MemberDetails = () => {
       // TODO: UPDATE THIS ONCE BE FIX THE EDIT MEMBER API
       setIsEditMember(false);
       if (memberDetails && data) {
+        console.log("data ----- for EDIT ---- ", data);
+        console.log("memberDetails ----- for EDIT ---- ", memberDetails);
+
+        const mutatedFormData = getModifiedFields(
+          memberDetails,
+          data as FormDataInput
+        );
+        const payload = {
+          ...mutatedFormData,
+          memberInformation: {
+            ...mutatedFormData.memberInformation,
+            memberExternalId: memberDetails?.externalId ?? "",
+          },
+        };
         const updateResp = await updateMemberDetails({
-          memberExternalId: memberDetails?.externalId ?? "",
-          payload: memberDetails,
+          payload,
         });
         console.log("updateResp --- ", updateResp);
         if (updateResp && updateResp.status.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_DETAILS"],
+          });
           showToast("success", {
             message: "Member Details Update Success!",
-          });
-          queryClient.invalidateQueries({
-            queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
           });
           setFormLoading(false);
         }

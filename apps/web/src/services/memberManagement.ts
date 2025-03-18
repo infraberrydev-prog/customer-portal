@@ -9,7 +9,7 @@ import {
 } from "types/User/memberManagement";
 import { iApiResponse } from "../types/Global/global";
 import { iMemberDetails } from "../types/User/users";
-import { MemberDetailsForm } from "../pages/InApp/MemberManagement/store";
+import { EditMemberPayload } from "../pages/InApp/MemberManagement/MemberDetails/util";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -200,15 +200,15 @@ export const getMemberProfile = async ({
 };
 
 export const updateMemberDetails = async ({
-  memberExternalId,
   payload,
 }: {
-  memberExternalId: string;
-  payload: MemberDetailsForm;
+  payload: EditMemberPayload;
 }) => {
-  console.log("email --- get member profile --- ", memberExternalId);
-  const data = { payload };
-  const url = `${USER_API_URL}/users/update-member-profile/${memberExternalId}`;
+  const data = {
+    ...payload,
+  };
+  console.log("data --- EDIT member profile --- ", data);
+  const url = `${USER_API_URL}/users/edit-member`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPatch({
     url,

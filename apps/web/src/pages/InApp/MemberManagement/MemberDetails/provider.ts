@@ -23,14 +23,14 @@ export const useMemberDetailsProvider = ({
     shallow
   );
 
-  console.log("memberExternalId --- provider --- ", memberExternalId);
   const {
     data: respMemberProfile,
     isError,
     error,
     isLoading: loadingMemberDetails,
+    isFetching: fetchingMemberDetails,
   } = useQuery({
-    queryKey: ["GET_MEMBER_MANAGEMENT_LIST", memberExternalId],
+    queryKey: ["GET_MEMBER_DETAILS", memberExternalId],
     queryFn: async () => {
       if (!memberExternalId && isEmpty(memberExternalId)) return;
       const response = await getMemberProfile({
@@ -125,7 +125,7 @@ export const useMemberDetailsProvider = ({
         ...permanentAddressInfo,
       });
     }
-  }, [respMemberProfile]);
+  }, [respMemberProfile, fetchingMemberDetails]);
 
   useEffect(() => {
     setLoadingMemberDetails(loadingMemberDetails);
