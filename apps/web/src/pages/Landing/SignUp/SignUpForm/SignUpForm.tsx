@@ -16,18 +16,17 @@ import { useEffect } from "react";
 import { useSignUpStore } from "../useSignUpStore";
 import { RENDER_PAGE } from "../config";
 import { isNull } from "lodash";
-import { iSearchSelectOptions } from "../../../../components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
-import { iSelectOptions } from "../../../../components/forms/MNFormSelectInput/MNFormSelectInput";
+import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 
 export interface iSignUpForm {
   firstName: string;
   lastName: string;
   middleName?: string;
   extensionName?: string;
-  gender: iSelectOptions;
+  gender: iFormSearchDropdownProps;
   streetAddress: string;
-  municipalityCity: iSelectOptions | null;
-  province: iSearchSelectOptions;
+  municipalityCity: iFormSearchDropdownProps | null;
+  province: iFormSearchDropdownProps;
   zipCode?: string;
   emailAddress: string;
   contactNumber: string;

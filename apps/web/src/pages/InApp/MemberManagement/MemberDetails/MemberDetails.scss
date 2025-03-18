@@ -2,7 +2,7 @@
   width: 100%;
   height: 100%;
   padding: 32px;
-  min-height: 590px;
+  min-height: calc(100vh - 132px);
 
   .member-view-header {
     display: flex;
@@ -282,12 +282,12 @@
 }
 
 .member-cancel-button::part(native) {
-  background-color: #FAE6E6;
-  color: #6F0000;
+  background-color: #fae6e6;
+  color: #6f0000;
 }
 
 .member-save-button::part(native) {
-  background-color: #FFFFFF;
-  color: #00ADEE;
-  border: 1px solid #00ADEE;
+  background-color: #ffffff;
+  color: #00adee;
+  border: 1px solid #00adee;
 }

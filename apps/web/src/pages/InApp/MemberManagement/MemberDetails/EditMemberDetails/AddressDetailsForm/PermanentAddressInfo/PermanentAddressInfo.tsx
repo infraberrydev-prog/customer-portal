@@ -12,7 +12,6 @@ import {
 } from "services/location";
 import { useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
-  iSearchSelectOptions,
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import {
@@ -21,20 +20,34 @@ import {
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { isEmpty } from "lodash";
 import { DEFAULT_NUMBER_ONLY } from "utils/lib/validations";
-import { iAddressDetailsForm } from "../AddressDetailsForm";
-import { iGenericLookUpObj } from "../../../../../../../types/Global/global";
+import {
+  iFormSearchDropdownProps,
+  iGenericLookUpObj,
+} from "../../../../../../../types/Global/global";
+import { iPermanentAddressForm } from "../AddressDetailsForm";
+import { useMemberManagementStore } from "../../../../store";
+import { shallow } from "zustand/shallow";
+import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
 
 const PermanentAddressInfo = () => {
-  const { watch, resetField } = useFormContext<iAddressDetailsForm>();
-
+  const { watch, resetField } = useFormContext<iPermanentAddressForm>();
+  const [memberDetails] = useMemberManagementStore(
+    (store) => [store.memberDetails],
+    shallow
+  );
   const permanentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "permanentStreetAddress",
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
+    maxlength: 255,
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        message: "Invalid street address",
+      },
     },
   };
 
@@ -63,8 +76,9 @@ const PermanentAddressInfo = () => {
         const resp = await getCityMunicipals({
           searchValue:
             typeof watchProvinceField === "object" &&
-            (watchProvinceField as iSearchSelectOptions).value
-              ? ((watchProvinceField as iSearchSelectOptions).value as string)
+            (watchProvinceField as iFormSearchDropdownProps).value
+              ? ((watchProvinceField as iFormSearchDropdownProps)
+                  .value as string)
               : (watchProvinceField as iGenericLookUpObj).description,
         });
         return resp.data;
@@ -85,8 +99,9 @@ const PermanentAddressInfo = () => {
         const resp = await getBarangays({
           searchValue:
             typeof watchPermanentCity === "object" &&
-            (watchPermanentCity as iSearchSelectOptions).value
-              ? ((watchPermanentCity as iSearchSelectOptions).value as string)
+            (watchPermanentCity as iFormSearchDropdownProps).value
+              ? ((watchPermanentCity as iFormSearchDropdownProps)
+                  .value as string)
               : (watchPermanentCity as iGenericLookUpObj).description,
         });
         return resp.data;
@@ -200,6 +215,30 @@ const PermanentAddressInfo = () => {
       },
     },
   };
+
+  useEffect(() => {
+    resetField("permanentStreetAddress", {
+      defaultValue: memberDetails?.permanentStreetAddress,
+    });
+    resetField("permanentProvince", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.permanentProvince as iGenericLookUpObj
+      ),
+    });
+    resetField("permanentMunicipality", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.permanentMunicipality as iGenericLookUpObj
+      ),
+    });
+    resetField("permanentBarangay", {
+      defaultValue: getSearchDropdownValueMapper(
+        memberDetails?.permanentBarangay as iGenericLookUpObj
+      ),
+    });
+    resetField("permanentZipCode", {
+      defaultValue: memberDetails?.permanentZipCode,
+    });
+  }, []);
 
   return (
     <>
