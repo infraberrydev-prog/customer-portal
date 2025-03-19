@@ -12,19 +12,26 @@ import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
 import { useMNDialogStore } from "../components/MNDialog/store";
 import WarningLogOut from "./WarningLogOut";
 import Landing from "../pages/Landing";
+import {
+  MEMBER_STATUS_CONFIG,
+  PAGE_VIEW_CONFIG,
+} from "../types/Global/constants";
+import { UserRole } from "../types/User/users";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
   const { id } = useParams();
-  const [authUser, pageView, userAllowedUrls, authToken] = useAuthStore(
-    (store) => [
-      store.authUser,
-      store.pageView,
-      store.userAllowedUrls,
-      store.authToken,
-    ],
-    shallow
-  );
+  const [authUser, pageView, userAllowedUrls, authToken, setPageView] =
+    useAuthStore(
+      (store) => [
+        store.authUser,
+        store.pageView,
+        store.userAllowedUrls,
+        store.authToken,
+        store.setPageView,
+      ],
+      shallow
+    );
   const { showDialog } = useMNDialogStore();
 
   const { sideMenuItems } = useMNSideMenuStore();
@@ -72,6 +79,21 @@ const AuthenticatedContainer = () => {
       }
     }
   }, [location, pageView, sideMenuItems]);
+
+  // TODO: RBAC revisit this once table and api for RBAC is okay
+  useEffect(() => {
+    if (authUser && authUser.roles && authUser.profile.status) {
+      const isHrRole = !isEmpty(
+        find(authUser?.roles, (role: UserRole) => role.id === 1)
+      ); // todo: create MAPPING of ID when RBAC API Integration for HR/Employee Roles is okay
+
+      const isVerifiedHR =
+        isHrRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.I.id;
+      if (isHrRole && isVerifiedHR) {
+        setPageView(PAGE_VIEW_CONFIG.hr);
+      }
+    }
+  }, [authUser]);
 
   if (location.pathname === ROUTES_URL.member.index) {
     return (
