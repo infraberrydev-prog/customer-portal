@@ -102,7 +102,10 @@ const MNHeader = ({
                 icon: <IonIcon src={logOutOutline} />,
                 text: "Log Out",
                 handleOnClick: () => {
-                  showDialog({ dialogComponent: <LogOutDialog /> });
+                  showDialog({ 
+                    dialogComponent: <LogOutDialog />, 
+                    hideCloseBtn: true,
+                  });
                 },
               },
             ]}

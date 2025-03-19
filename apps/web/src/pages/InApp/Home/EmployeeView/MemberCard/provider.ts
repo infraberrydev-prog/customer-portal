@@ -45,6 +45,7 @@ export const useMemberData = () => {
     emergencyName: authUser?.emergencyContact.name || "",
     emergencyAddress: authUser?.emergencyContact.address || "",
     emergencyMobileNumber: authUser?.emergencyContact.contactNumber || "",
+    verifiedIds: authUser?.verifyIds || [],
     dateIssued: authUser?.profile.cardInformation.dateIssued || "",
   };
 };
