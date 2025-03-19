@@ -50,8 +50,8 @@ interface iVerifyAnIdForm {
   };
   idNumber: string;
   verifyNationalIdBy?: string;
-  idPhotoFront: File;
-  idPhotoBack?: File;
+  idPhotoFront: File | null;
+  idPhotoBack?: File | null;
 }
 
 const MemberVerifyAnId = () => {
@@ -69,10 +69,17 @@ const MemberVerifyAnId = () => {
       },
       idNumber: "",
       verifyNationalIdBy: "",
+      idPhotoFront: {} as File,
+      idPhotoBack: {} as File,
     },
   });
 
-  const { watch, setValue, handleSubmit } = useFormMethods;
+  const {
+    watch,
+    setValue,
+    handleSubmit,
+    formState: { isValid, isLoading },
+  } = useFormMethods;
   const selectedId = watch("selectId");
   const verifyNationalIdByValue = watch("verifyNationalIdBy");
 
@@ -362,6 +369,7 @@ const MemberVerifyAnId = () => {
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
                 onClick={handleSubmit(onSubmit)}
+                disabled={!isValid || isLoading}
                 children={<>Confirm</>}
               />
             </div>
