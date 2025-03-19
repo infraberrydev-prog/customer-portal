@@ -19,6 +19,7 @@ import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFil
 import { useEncountersStore } from "./store";
 import { isEmpty } from "lodash";
 import MNMobileDataTable from "../../../../../components/Table/MNMobileDataTable/MNMobileDataTable";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const availmentType = [
   {
@@ -138,7 +139,7 @@ const EncountersTable = () => {
                 handleSetTableData(dummyData);
               }}
               value={searchValue}
-              maxlength={80}
+              maxlength={DEFAULT_MAX}
             />
           </div>
           <MNDataTableFilter

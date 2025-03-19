@@ -9,14 +9,13 @@ import { useBreakpoint } from "../../../../utils/global";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
-import ReactMarkdown from "react-markdown";
 import MemberCard from "./MemberCard/MemberCard";
 import { useMemo } from "react";
 
 const HOME_OPTIONS = [
   {
     title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.verifyAnId,
+    url: ROUTES_URL.memberLinkedIds.index,
   },
   {
     title: "View Your \n\n Linked IDs",
@@ -24,7 +23,7 @@ const HOME_OPTIONS = [
     url: ROUTES_URL.memberLinkedIds.index,
   },
   {
-    title: "View Your \n\n Profile Information",
+    title: "View Your \n\n Profile",
     // message: "Update your personal information",
     url: ROUTES_URL.profile.index,
   },
@@ -55,16 +54,12 @@ const EmployeeView = () => {
             {HOME_OPTIONS.map((option, index) => (
               <div className="employee-option" key={index}>
                 <IonLabel
-                  className="option-title"
+                  className="home-option-title"
                   onClick={() => {
                     goTo(option.url);
                   }}
                 >
-                  {breakpoint != "mobile" && breakpoint != "tablet" ? (
-                    <ReactMarkdown>{option.title}</ReactMarkdown>
-                  ) : (
-                    option.title
-                  )}
+                  {option.title}
                 </IonLabel>
                 {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
               </div>
