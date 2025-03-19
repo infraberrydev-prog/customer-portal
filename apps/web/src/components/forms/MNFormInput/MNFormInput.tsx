@@ -123,12 +123,16 @@ export const MNFormInput = (props: MNFormInputProps) => {
       clearErrors(name);
       setValue(name, DEFAULT_NO_VALUE);
     } else if (!noInputValue && noInputChck) {
-      setValue(name, "");
+      setValue(name, null);
     }
   }, [noInputValue, noInputChck]);
 
   useEffect(() => {
-    if (noInputChck && inputWithNoCheckValue === "") {
+    if (
+      noInputChck &&
+      inputWithNoCheckValue !== undefined &&
+      inputWithNoCheckValue === ""
+    ) {
       setNoInputValue(true);
       clearErrors(name);
       setValue(name, DEFAULT_NO_VALUE);
