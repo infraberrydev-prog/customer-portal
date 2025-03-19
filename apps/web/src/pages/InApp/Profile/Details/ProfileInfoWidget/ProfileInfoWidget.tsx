@@ -5,7 +5,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 import { startCase } from "lodash";
-import { formatContactNumber } from "utils/global";
+import { formatCardNumber, formatContactNumber } from "utils/global";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -51,7 +51,9 @@ const ProfileInfoWidget = () => {
               <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
                 {isStatusActive
-                  ? authUser?.profile?.cardInformation.cardNumber
+                  ? formatCardNumber(
+                      authUser?.profile?.cardInformation.cardNumber
+                    )
                   : "-"}
               </div>
             </div>
