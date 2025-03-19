@@ -266,7 +266,7 @@ const MemberVerifyAnId = () => {
       <div className={`link-id-details-page ${breakpoint}`}>
         <MNBackButton label="Back" />
         <div className="link-id-details-header">
-          <IonLabel>Verify an ID</IonLabel>
+          <IonLabel>Verify ID</IonLabel>
         </div>
         <FormProvider {...useFormMethods}>
           <div className={`link-id-details-container ${breakpoint}`}>
