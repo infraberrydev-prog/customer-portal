@@ -17,6 +17,7 @@ import {
   PAGE_VIEW_CONFIG,
 } from "../types/Global/constants";
 import { UserRole } from "../types/User/users";
+import { useLoginStore } from "../pages/Landing/LogIn/useLoginStore";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
@@ -36,6 +37,7 @@ const AuthenticatedContainer = () => {
 
   const { sideMenuItems } = useMNSideMenuStore();
   const { goTo } = useNavigateAnimation();
+  const { emailAddress } = useLoginStore();
 
   const handleLogOutSession = () => {
     const handleShowLogOutWarning = () => {
@@ -87,13 +89,18 @@ const AuthenticatedContainer = () => {
         find(authUser?.roles, (role: UserRole) => role.id === 1)
       ); // todo: create MAPPING of ID when RBAC API Integration for HR/Employee Roles is okay
 
-      const isVerifiedHR =
+      const isInActiveHR =
         isHrRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.I.id;
-      if (isHrRole && isVerifiedHR) {
+      if (
+        //
+        (isHrRole && isInActiveHR) ||
+        (isHrRole &&
+          emailAddress === authUser.employmentInformation?.workEmailAddress)
+      ) {
         setPageView(PAGE_VIEW_CONFIG.hr);
       }
     }
-  }, [authUser]);
+  }, [authUser, emailAddress]);
 
   if (location.pathname === ROUTES_URL.member.index) {
     return (
