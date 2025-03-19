@@ -245,7 +245,7 @@ const LoginCredentialsForm = () => {
 
   return (
     <div
-      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color`}
+      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${notVerified ? "error-visible" : ""}`}
     >
       <div className="form-title-desc dark">
         <div className="form-title">{`Can't Login?`}</div>
