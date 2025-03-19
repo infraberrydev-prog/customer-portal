@@ -32,6 +32,9 @@
         text-transform: uppercase;
       }
     }
+    .file-title {
+      max-width: 150px;
+    }
   }
   .drag-drop-file-content {
     display: flex;
