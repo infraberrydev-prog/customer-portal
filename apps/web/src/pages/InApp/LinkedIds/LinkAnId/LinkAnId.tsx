@@ -53,7 +53,10 @@ const LinkAnId = () => {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit } = useFormMethods;
+  const {
+    handleSubmit,
+    formState: { isValid, isLoading },
+  } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -228,6 +231,7 @@ const LinkAnId = () => {
                 color="primary"
                 isFormComponent
                 onClick={handleSubmit(onSubmit)}
+                disabled={!isValid || isLoading}
                 children={<>Confirm</>}
               />
             </div>
