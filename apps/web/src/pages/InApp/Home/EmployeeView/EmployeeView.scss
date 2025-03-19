@@ -43,19 +43,17 @@
     .employee-option {
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      height: 100%;
       row-gap: 8px;
       border-left: 1px solid #e3e4e5;
       padding-left: 24px;
       width: 33.333%;
-      .option-title {
-        .sc-ion-label-md,
-        p {
-          font-size: 20px;
-          line-height: 24px;
-          font-weight: 700;
-          cursor: pointer;
-          color: var(--ion-color-primary);
-        }
+      .home-option-title {
+        width: 100px;
+        font-weight: 700;
+        cursor: pointer;
+        color: var(--ion-color-primary);
       }
     }
   }
@@ -78,7 +76,7 @@
         flex-direction: column;
         max-height: unset;
         align-items: flex-start;
-        row-gap: 32px;
+        row-gap: 24px;
         width: 100%;
       }
       .card-container {
@@ -86,13 +84,9 @@
 
         .employee-option {
           width: 100%;
-
-          .option-title {
+          .home-option-title {
             font-size: 20px;
-            line-height: 24px;
-            font-weight: 700;
-            cursor: pointer;
-            color: var(--ion-color-primary);
+            line-height: 28px;
           }
         }
       }
