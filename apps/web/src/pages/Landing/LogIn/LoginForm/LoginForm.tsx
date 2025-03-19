@@ -14,7 +14,6 @@ import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimati
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { loginUser } from "../../../../services/auth";
 import { getApiErrorMsg } from "../../../../utils/global";
-import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
 import {
@@ -95,12 +94,8 @@ const LoginForm = () => {
       }
       setFormLoading(false);
     } catch (error) {
-      console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        icon: alertCircleOutline,
-        message: errorResp,
-      });
+      console.log("error Login -- ", errorResp);
       setFormLoading(false);
       setNotverified(true);
     }
@@ -117,7 +112,8 @@ const LoginForm = () => {
             size={"large"}
           />
           <IonLabel>
-            User not found. Ensure the email address is correct or contact support for assistance.
+            User not found. Ensure the email address is correct or contact
+            support for assistance.
           </IonLabel>
         </div>
       </div>

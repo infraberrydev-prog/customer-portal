@@ -1,4 +1,5 @@
 import { IonImg, IonLabel } from "@ionic/react";
+import find from "lodash/find";
 import "./CardFrontView.scss";
 //import eSignature from "assets/genericPNG/e-sig.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
@@ -9,11 +10,27 @@ import { VerifiedIcon } from "assets/index";
 //import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "../../provider";
 import { formatContactNumber } from "../../../../../../../utils/global";
+import { iMemberLinkedId } from "../../../../../../../types/User/users";
+import { VERIFY_IDS_CONFIG } from "../../../../../../../types/Global/constants";
 
 const CardFrontView = () => {
-//  const { authUser } = useAuthStore();
+  //  const { authUser } = useAuthStore();
   const memberData = useMemberData();
-  const isVerifiedIds = memberData.verifiedIds.length != 0
+  const isVerifiedIds = memberData.verifiedIds.length != 0;
+  const isVerifiedPhic =
+    isVerifiedIds &&
+    find(
+      memberData.verifiedIds,
+      (id: iMemberLinkedId) =>
+        id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
+    );
+  const isVerifiedNatId =
+    isVerifiedIds &&
+    find(
+      memberData.verifiedIds,
+      (id: iMemberLinkedId) =>
+        id.type === VERIFY_IDS_CONFIG.nationalId.id && id.isVerified
+    );
 
   return (
     <div className="vmc-details-body">
@@ -79,24 +96,18 @@ const CardFrontView = () => {
           <div className="e-sign-label">E-signature of Member</div>
         </div>
         <div className="verify-images">
-          {isVerifiedIds && memberData.verifiedIds[0].isVerified ?
-            <>
-              <div className="verified-card">
-                <IonImg className="verified-card-view-img" src={philSysPng} />
-                <VerifiedIcon className="verified-icon" />
-              </div>
-            </>
-            : <></>
-          }
-          {isVerifiedIds && memberData.verifiedIds[1].isVerified ?
-            <>
-              <div className="verified-card">
-                <IonImg className="verified-card-view-img" src={philHealthLogo} />
-                <VerifiedIcon className="verified-icon" />
-              </div>
-            </>
-            : <></>
-          }
+          {isVerifiedNatId && (
+            <div className="verified-card">
+              <IonImg className="verified-card-view-img" src={philSysPng} />
+              <VerifiedIcon className="verified-icon" />
+            </div>
+          )}
+          {isVerifiedPhic && (
+            <div className="verified-card">
+              <IonImg className="verified-card-view-img" src={philHealthLogo} />
+              <VerifiedIcon className="verified-icon" />
+            </div>
+          )}
           {/* 
           <div className="verified-card">
             <IonImg className="verified-card-view-qr" src={QRCode} />
