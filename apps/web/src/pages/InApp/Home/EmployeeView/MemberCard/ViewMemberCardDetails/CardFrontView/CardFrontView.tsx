@@ -1,5 +1,6 @@
 import { IonImg, IonLabel } from "@ionic/react";
 import find from "lodash/find";
+import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 //import eSignature from "assets/genericPNG/e-sig.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
@@ -19,17 +20,21 @@ const CardFrontView = () => {
   const isVerifiedIds = memberData.verifiedIds.length != 0;
   const isVerifiedPhic =
     isVerifiedIds &&
-    find(
-      memberData.verifiedIds,
-      (id: iMemberLinkedId) =>
-        id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
+    !isEmpty(
+      find(
+        memberData.verifiedIds,
+        (id: iMemberLinkedId) =>
+          id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
+      )
     );
   const isVerifiedNatId =
     isVerifiedIds &&
-    find(
-      memberData.verifiedIds,
-      (id: iMemberLinkedId) =>
-        id.type === VERIFY_IDS_CONFIG.nationalId.id && id.isVerified
+    !isEmpty(
+      find(
+        memberData.verifiedIds,
+        (id: iMemberLinkedId) =>
+          id.type === VERIFY_IDS_CONFIG.nationalId.id && id.isVerified
+      )
     );
 
   return (
