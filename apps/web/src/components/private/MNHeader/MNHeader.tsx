@@ -14,10 +14,14 @@ import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation"
 import { useMNDialogStore } from "../../MNDialog/store";
 import LogOutDialog from "./LogOutDialog/LogOutDialog";
 // import MNWallet from "../../MNWallet/MNWallet";
-import { PAGE_VIEW_CONFIG } from "../../../types/Global/constants";
-import { compact } from "lodash";
+import {
+  MEMBER_STATUS_CONFIG,
+  PAGE_VIEW_CONFIG,
+} from "../../../types/Global/constants";
+import { compact, find, isEmpty } from "lodash";
 import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
+import { UserRole } from "../../../types/User/users";
 
 const MNHeader = ({
   pageRef,
@@ -28,8 +32,14 @@ const MNHeader = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { showDialog } = useMNDialogStore();
-  const { pageView, setPageView } = useAuthStore();
-  const isHrRole = true; // todo: API Integration for HR/Employee Roles
+  const { pageView, setPageView, authUser } = useAuthStore();
+  const isHrRole = !isEmpty(
+    find(authUser?.roles, (role: UserRole) => role.id === 1)
+  ); // todo: create MAPPING of ID when RBAC API Integration for HR/Employee Roles is okay
+
+  const isVerifiedHR =
+    isHrRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.A.id;
+
   const headerDropdownItems = useMemo(() => {
     return compact(
       pageView === "employee"
@@ -69,6 +79,7 @@ const MNHeader = ({
             {
               icon: <IonIcon src={sync} />,
               text: "Switch to Member View",
+              disabled: !isVerifiedHR,
               handleOnClick: () => {
                 setPageView(PAGE_VIEW_CONFIG.employee);
                 goTo(ROUTES_URL.memberManagement.index, location.pathname);
@@ -76,7 +87,7 @@ const MNHeader = ({
             },
           ]
     );
-  }, [pageView, isHrRole]);
+  }, [pageView, isHrRole, isVerifiedHR]);
 
   return (
     <nav className={`mn-private-nav ${pageView} ${breakpoint}`}>
@@ -102,8 +113,8 @@ const MNHeader = ({
                 icon: <IonIcon src={logOutOutline} />,
                 text: "Log Out",
                 handleOnClick: () => {
-                  showDialog({ 
-                    dialogComponent: <LogOutDialog />, 
+                  showDialog({
+                    dialogComponent: <LogOutDialog />,
                     hideCloseBtn: true,
                   });
                 },

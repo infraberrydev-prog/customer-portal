@@ -23,6 +23,7 @@ interface iMNSytemTray {
     icon: React.ReactNode;
     text: string;
     hidden?: boolean;
+    disabled?: boolean;
     handleOnClick: () => void;
   }[];
   pageRef: MutableRefObject<HTMLDivElement | null>;
@@ -149,7 +150,9 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
 
             return (
               <div
-                className="mn-header-dropdown-item"
+                className={`mn-header-dropdown-item ${
+                  dropdownItem.disabled && "disabled"
+                }`}
                 key={index}
                 onClick={() => {
                   dropdownItem.handleOnClick();
