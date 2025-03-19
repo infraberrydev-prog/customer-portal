@@ -250,7 +250,10 @@ const MemberVerifyAnId = () => {
   };
 
   const idNumberField: MNFormInputProps = {
-    label: "ID Number",
+    label:
+      selectedId?.value === VERIFY_IDS_CONFIG.philHealthId.id
+        ? "PhilHealth Number"
+        : "ID Number",
     name: "idNumber",
     type: "text",
     placeholder: "Enter ID Number",
@@ -277,6 +280,13 @@ const MemberVerifyAnId = () => {
                   {...selectIdField}
                 />
               </div>
+              {selectedId?.value === VERIFY_IDS_CONFIG.philHealthId.id && (
+                <div className="mi-id-note">
+                  Only PhilHealth members can be verified; dependents are not
+                  included.
+                </div>
+              )}
+
               {selectedId?.value === "nationalId" ? (
                 <>
                   <div className="mn-flex">
