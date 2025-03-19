@@ -1,7 +1,7 @@
 import "./LoginCredentialsForm.scss";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonIcon } from "@ionic/react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import {
@@ -25,6 +25,7 @@ import { validateLoginCredentials } from "services/auth";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
+import { alertCircleOutline } from "ionicons/icons";
 
 export interface iLogInCredentialsForm {
   first_name: string;
@@ -41,6 +42,7 @@ const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
   const { setEmailAddressDisplay } = useLoginStore();
   const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
+  const [notVerified, setNotVerified] = useState<boolean>(false);
   const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
@@ -99,17 +101,22 @@ const LoginCredentialsForm = () => {
       mother_maiden_first_name: data.mother_maiden_first_name,
       mother_maiden_last_name: data.mother_maiden_last_name,
     };
-    const response = await validateLoginCredentials({
-      loginData: loginCredentialsData,
-    });
-    //console.log("can't login response: ", response);
-    if (response) {
-      setEmailAddress(response.email);
-      setEmailAddressDisplay(response.masked_email);
-      setRenderPage(1);
-    } else {
-      setEmailAddress("");
-      setEmailAddressDisplay("");
+    try {
+      const response = await validateLoginCredentials({
+        loginData: loginCredentialsData,
+      });
+      //console.log("can't login response: ", response);
+      if (response) {
+        setEmailAddress(response.email);
+        setEmailAddressDisplay(response.masked_email);
+        setRenderPage(1);
+      } else {
+        setEmailAddress("");
+        setEmailAddressDisplay("");
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      setNotVerified(true);
     }
   };
 
@@ -215,6 +222,27 @@ const LoginCredentialsForm = () => {
     },
   };
 
+  const errorBanner = useMemo(() => {
+    return notVerified ? (
+      <div className="login-warning">
+        <div className="warning-msg mn-flex row item-center gap-16">
+          <IonIcon
+            src={alertCircleOutline}
+            color="danger"
+            className="warning-icon"
+            size={"large"}
+          />
+          <IonLabel>
+            No member matches the Name, Gender, Year of Birth, and Mother's Maiden Name.
+          </IonLabel>
+        </div>
+      </div>
+    ) : (
+      <></>
+    );
+  }, [notVerified]);
+  console.log("not verified: ", notVerified);
+
   return (
     <div
       className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color`}
@@ -227,6 +255,7 @@ const LoginCredentialsForm = () => {
             an OTP at your registered email address.
           </IonLabel>
         </div>
+        {errorBanner}
       </div>
 
       <div className="cant-login-form-fields">
