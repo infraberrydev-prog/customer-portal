@@ -287,6 +287,11 @@ ion-content::part(scroll) {
     background-color: #efeff0;
     color: #a3a7ab;
   }
+
+  &.enrolled {
+    background-color: #E6EFFA;
+    color: #0158BC;
+  }
 }
 
 @media (max-width: $tablet) {

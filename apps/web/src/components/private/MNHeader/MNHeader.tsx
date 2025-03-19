@@ -47,6 +47,7 @@ const MNHeader = ({
               // hidden: true,
               handleOnClick: () => {
                 setPageView(PAGE_VIEW_CONFIG.hr);
+                goTo(ROUTES_URL.home.index, location.pathname);
               },
             },
           ]
@@ -70,6 +71,7 @@ const MNHeader = ({
               text: "Switch to Member View",
               handleOnClick: () => {
                 setPageView(PAGE_VIEW_CONFIG.employee);
+                goTo(ROUTES_URL.memberManagement.index, location.pathname);
               },
             },
           ]
@@ -100,7 +102,10 @@ const MNHeader = ({
                 icon: <IonIcon src={logOutOutline} />,
                 text: "Log Out",
                 handleOnClick: () => {
-                  showDialog({ dialogComponent: <LogOutDialog /> });
+                  showDialog({ 
+                    dialogComponent: <LogOutDialog />, 
+                    hideCloseBtn: true,
+                  });
                 },
               },
             ]}

@@ -1,4 +1,6 @@
 import { IonImg, IonLabel } from "@ionic/react";
+import find from "lodash/find";
+import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 //import eSignature from "assets/genericPNG/e-sig.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
@@ -9,10 +11,31 @@ import { VerifiedIcon } from "assets/index";
 //import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "../../provider";
 import { formatContactNumber } from "../../../../../../../utils/global";
+import { iMemberLinkedId } from "../../../../../../../types/User/users";
+import { VERIFY_IDS_CONFIG } from "../../../../../../../types/Global/constants";
 
 const CardFrontView = () => {
-  //const { authUser } = useAuthStore();
+  //  const { authUser } = useAuthStore();
   const memberData = useMemberData();
+  const isVerifiedIds = memberData.verifiedIds.length != 0;
+  const isVerifiedPhic =
+    isVerifiedIds &&
+    !isEmpty(
+      find(
+        memberData.verifiedIds,
+        (id: iMemberLinkedId) =>
+          id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
+      )
+    );
+  const isVerifiedNatId =
+    isVerifiedIds &&
+    !isEmpty(
+      find(
+        memberData.verifiedIds,
+        (id: iMemberLinkedId) =>
+          id.type === VERIFY_IDS_CONFIG.nationalId.id && id.isVerified
+      )
+    );
 
   return (
     <div className="vmc-details-body">
@@ -78,17 +101,18 @@ const CardFrontView = () => {
           <div className="e-sign-label">E-signature of Member</div>
         </div>
         <div className="verify-images">
-          {/* TODO: integrate and map the data for ids/verifiyids */}
-          <>
+          {isVerifiedNatId && (
             <div className="verified-card">
               <IonImg className="verified-card-view-img" src={philSysPng} />
               <VerifiedIcon className="verified-icon" />
             </div>
+          )}
+          {isVerifiedPhic && (
             <div className="verified-card">
               <IonImg className="verified-card-view-img" src={philHealthLogo} />
               <VerifiedIcon className="verified-icon" />
             </div>
-          </>
+          )}
           {/* 
           <div className="verified-card">
             <IonImg className="verified-card-view-qr" src={QRCode} />

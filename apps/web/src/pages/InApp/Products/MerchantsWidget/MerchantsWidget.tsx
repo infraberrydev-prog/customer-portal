@@ -15,6 +15,7 @@ import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { add } from "ionicons/icons";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { ProductsNoDataIcon, SortUpDownArrowIcon } from "assets/index";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const PRODUCT_LIST = [
   {
@@ -83,7 +84,7 @@ const MerchantsWidget = () => {
               handleSetSearchValue(value ?? "")
             }
             value={searchValue}
-            maxlength={80}
+            maxlength={DEFAULT_MAX}
           />
         </div>
         <IonSelect

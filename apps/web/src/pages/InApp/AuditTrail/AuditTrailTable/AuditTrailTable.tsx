@@ -24,6 +24,7 @@ import { isEmpty } from "lodash";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
+import { DEFAULT_MAX } from "utils/lib/validations";
 
 const moduleCheckItems = [
   {
@@ -194,7 +195,7 @@ const AuditTrailTable = () => {
                 handleSetSearchValue(value ?? "")
               }
               value={searchValue}
-              maxlength={80}
+              maxlength={DEFAULT_MAX}
             />
           </div>
           <MNDataTableFilter

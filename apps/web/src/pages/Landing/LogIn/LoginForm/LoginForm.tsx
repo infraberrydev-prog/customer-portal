@@ -1,4 +1,4 @@
-import { memo, useMemo } from "react";
+import { memo, useMemo, useState } from "react";
 import "./LoginForm.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
@@ -14,7 +14,6 @@ import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimati
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { loginUser } from "../../../../services/auth";
 import { getApiErrorMsg } from "../../../../utils/global";
-import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useFormsStore } from "../../../../stores/global/forms";
 import {
@@ -22,6 +21,7 @@ import {
   DEFAULT_MIN_MAX,
 } from "../../../../utils/lib/validations";
 import { alertCircleOutline } from "ionicons/icons";
+import { IonIcon, IonLabel } from "@ionic/react";
 
 interface iLogInForm {
   emailAddress: string;
@@ -39,7 +39,7 @@ const LoginForm = () => {
     },
   });
   const { handleSubmit, watch } = useFormMethods;
-
+  const [notVerified, setNotverified] = useState<boolean>(false);
   // const breakpoint = useBreakpoint();
 
   const emailField: MNFormInputProps = {
@@ -76,9 +76,9 @@ const LoginForm = () => {
 
   const hasEmptyFields = useMemo(() => {
     const fieldsEmpty = isEmpty(emailWatch);
-
     return fieldsEmpty;
   }, [emailWatch]);
+
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
     setEmailAddress(data.emailAddress);
@@ -94,15 +94,33 @@ const LoginForm = () => {
       }
       setFormLoading(false);
     } catch (error) {
-      console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        icon: alertCircleOutline,
-        message: errorResp,
-      });
+      console.log("error Login -- ", errorResp);
       setFormLoading(false);
+      setNotverified(true);
     }
   };
+
+  const errorBanner = useMemo(() => {
+    return notVerified ? (
+      <div className="login-warning">
+        <div className="warning-msg mn-flex row item-center gap-16">
+          <IonIcon
+            src={alertCircleOutline}
+            color="danger"
+            className="warning-icon"
+            size={"large"}
+          />
+          <IonLabel>
+            User not found. Ensure the email address is correct or contact
+            support for assistance.
+          </IonLabel>
+        </div>
+      </div>
+    ) : (
+      <></>
+    );
+  }, [notVerified]);
 
   return (
     <div className="login-form-contents">
@@ -110,8 +128,8 @@ const LoginForm = () => {
         <div className="form-title-desc dark">
           <div className="form-title">{`Customer Login`}</div>
           <div className="form-desc">Enter your credentials to continue</div>
+          {errorBanner}
         </div>
-
         <div className="form-fields">
           <FormProvider {...useFormMethods}>
             <MNFormInput {...emailField} />
