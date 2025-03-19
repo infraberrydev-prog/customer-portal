@@ -28,8 +28,8 @@ const MNHeader = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { showDialog } = useMNDialogStore();
-  const { pageView, setPageView } = useAuthStore();
-  const isHrRole = true; // todo: API Integration for HR/Employee Roles
+  const { pageView, setPageView, authUser } = useAuthStore();
+  const isHrRole = authUser?.roles?.some(item => item.name.toLowerCase() === "company hr");  // todo: revisit once RBAC API from BE is okay
   const headerDropdownItems = useMemo(() => {
     return compact(
       pageView === "employee"
