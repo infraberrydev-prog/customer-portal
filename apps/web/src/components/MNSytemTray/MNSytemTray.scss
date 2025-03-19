@@ -114,6 +114,11 @@
     align-items: center;
     font-size: 16px;
     column-gap: 8px;
+    &.disabled {
+      pointer-events: none;
+      cursor: not-allowed;
+      color: #a3a7ab;
+    }
     &:hover {
       background-color: #f1f1f1;
     }

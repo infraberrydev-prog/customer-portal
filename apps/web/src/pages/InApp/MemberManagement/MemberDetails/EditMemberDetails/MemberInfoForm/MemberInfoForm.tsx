@@ -37,10 +37,7 @@ import {
   GENDER_CONFIG,
   MEMBER_STATUS_CONFIG,
 } from "types/Global/constants";
-import {
-  emailValidation,
-  getSearchDropdownValueMapper,
-} from "utils/lib/common";
+import { getSearchDropdownValueMapper } from "utils/lib/common";
 import { useFormContext } from "react-hook-form";
 import {
   getCityMunicipals,
@@ -210,11 +207,6 @@ const MemberInfoForm = () => {
         event.preventDefault();
       }
     },
-    rules: {
-      required: "This field is required.",
-      ...DEFAULT_MIN_MAX,
-      pattern: emailValidation(),
-    },
   };
 
   const personalMobileNumberField: MNFormInputProps = {
@@ -223,13 +215,6 @@ const MemberInfoForm = () => {
     showRequiredMarker: true,
     type: "tel",
     disabled: true,
-    rules: {
-      required: "This field is required",
-      minLength: {
-        value: 10,
-        message: "Invalid mobile number",
-      },
-    },
   };
 
   const genderField: MNFormSelectInputProps = {
@@ -273,9 +258,6 @@ const MemberInfoForm = () => {
     disabled: true,
     showRequiredMarker: true,
     placeholder: "Mother's Maiden Name",
-    rules: {
-      required: "This field is required.",
-    },
   };
 
   const civilStatusField: MNFormSelectInputProps = {
