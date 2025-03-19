@@ -56,7 +56,6 @@ const MemberDetails = () => {
     setFormLoading(true);
     try {
       // TODO: UPDATE THIS ONCE BE FIX THE EDIT MEMBER API
-      setIsEditMember(false);
       if (memberDetails && data) {
         console.log("data ----- for EDIT ---- ", data);
         console.log("memberDetails ----- for EDIT ---- ", memberDetails);
@@ -84,6 +83,7 @@ const MemberDetails = () => {
             message: "Member Details Update Success!",
           });
           setFormLoading(false);
+          setIsEditMember(false);
         }
       }
     } catch (error) {
@@ -169,7 +169,7 @@ const MemberDetails = () => {
         )}
       </FormProvider>
     );
-  }, [memberDetails]);
+  }, [memberDetails, isEditMember]);
   return (
     <MNPageNavAnimation>
       <div className={`member-view-page ${breakpoint}`}>
