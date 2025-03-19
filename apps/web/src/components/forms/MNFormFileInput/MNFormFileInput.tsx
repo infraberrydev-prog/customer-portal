@@ -70,10 +70,6 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
     const fileSize = formatBytes(file.size);
     if (fileSize.size > maxSize && fileSize.unit === "MB") {
       setHasExceededSize(true);
-      setError(name, {
-        type: "manual",
-        message: `File exceeds maximum size of ${maxSize}MB`,
-      });
       return;
     }
 
@@ -105,7 +101,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   const FileUploadStatus = () => {
     if (hasExceededSize) {
       return (
-        <span className="file-status-error">File exceeds {maxSize}MB</span>
+        <span className="file-status-error">File exceeds {maxSize}MB.</span>
       );
     }
     return <></>;
@@ -209,7 +205,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
             />
           </div>
           {hasExceededSize && (
-            <div className="file-error">File exceeds {maxSize}MB</div>
+            <div className="file-error">File exceeds {maxSize}MB.</div>
           )}
           {errors[name] && (
             <div className="file-error">{String(errors[name]?.message)}</div>
