@@ -16,7 +16,7 @@ import { useMemo } from "react";
 const HOME_OPTIONS = [
   {
     title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.verifyAnId,
+    url: ROUTES_URL.memberLinkedIds.index,
   },
   {
     title: "View Your \n\n Linked IDs",
