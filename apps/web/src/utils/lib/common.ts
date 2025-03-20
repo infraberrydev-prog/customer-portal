@@ -9,6 +9,7 @@ import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../types/Global/global";
+import { isEmpty } from "lodash";
 
 export const stripMarkdown = (markdown: string): string => {
   // Convert markdown to HTML
@@ -210,4 +211,12 @@ export const maskEmail = (email: string): string => {
     username[username.length - 1];
 
   return `${maskedUsername}@${domain}`;
+};
+
+export const formatPhicNumber = (idNo: string) => {
+  const formattedValue =
+    idNo && !isEmpty(idNo)
+      ? idNo.replace(/(\d{2})(\d{9})(\d{1})/, "$1-$2-$3")
+      : "N/A";
+  return formattedValue;
 };

@@ -12,13 +12,14 @@ import { useNavigateAnimation } from "../../../../../utils/hooks/useNavigateAnim
 import { useMNDialogStore } from "../../../../../components/MNDialog/store";
 import ShareInfoConsentDialog from "../../../MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import ROUTES_URL from "../../../../../routes/constants/routes";
-import { isEmpty } from "lodash";
+import { compact, concat, isEmpty } from "lodash";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
 
-  const linkedIDs = authUser?.linkedIds || [];
+  const linkedIDs =
+    compact(concat(authUser?.verifyIds, authUser?.linkedIds)) || [];
 
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -49,7 +50,7 @@ const IdWidget = () => {
             children={
               <>
                 <IonIcon src={addOutline} />
-                Link an ID
+                View Your Linked IDs
               </>
             }
           />

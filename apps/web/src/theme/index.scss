@@ -208,7 +208,7 @@ ion-content::part(scroll) {
 }
 
 .mn-policies-container {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 400;
   line-height: 24px;
   &.text-center {
@@ -216,7 +216,8 @@ ion-content::part(scroll) {
   }
 }
 .highlight-text {
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 400;
   text-decoration: none;
   cursor: pointer;
   color: #52a1ff;

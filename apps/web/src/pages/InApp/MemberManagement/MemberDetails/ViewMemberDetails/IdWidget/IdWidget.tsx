@@ -4,7 +4,7 @@ import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
-import { isEmpty } from "lodash";
+import { compact, concat, isEmpty } from "lodash";
 import { getIdUrlByType } from "../../../../Profile/config";
 import { useMemberManagementStore } from "../../../store";
 import { shallow } from "zustand/shallow";
@@ -17,7 +17,8 @@ const IdWidget = () => {
     };
   }, shallow);
 
-  const linkedIDs = memberDetails?.linkedIds || [];
+  const linkedIDs =
+    compact(concat(memberDetails?.verifyIds, memberDetails?.linkedIds)) || [];
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
