@@ -116,19 +116,6 @@ const IdWidget = () => {
           <div className={`no-ids ${breakpoint}`}>
             {<NoIDsIcon className="no-ids-image" />}
             <IonLabel className="no-ids-label">No linked IDs yet.</IonLabel>
-
-            <MNButton
-              className="no-ids-btn"
-              fill="outline"
-              color="primary"
-              onClick={handleClickAddID}
-              children={
-                <>
-                  <IonIcon src={addOutline} />
-                  Link an ID
-                </>
-              }
-            />
           </div>
         )}
       </div>
