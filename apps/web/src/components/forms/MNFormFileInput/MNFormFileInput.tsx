@@ -107,12 +107,8 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
     }
 
     const fileSize = formatBytes(file.size);
-    if (fileSize.size > maxSize && fileSize.unit === "MB") {
-      setHasExceededSize(true);
-      return;
-    }
 
-    setHasExceededSize(false);
+    setHasExceededSize(fileSize.size > maxSize && fileSize.unit === "MB");
     setHasSelected(file);
     setValue(name, file);
     onFileSelected && onFileSelected(file);
@@ -135,15 +131,6 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
       fileInputRef.current.value = "";
     }
     hideDialog();
-  };
-
-  const FileUploadStatus = () => {
-    if (hasExceededSize) {
-      return (
-        <span className="file-status-error">File exceeds {maxSize}MB.</span>
-      );
-    }
-    return <></>;
   };
 
   // Clear errors when file is selected successfully
@@ -205,7 +192,11 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                 </div>
               ) : (
                 <div className="selected-file-container">
-                  <div className="selected-file">
+                  <div
+                    className={`selected-file ${
+                      hasExceededSize ? "has-error" : ""
+                    }`}
+                  >
                     <div className="file-content">
                       <div className="file-content-desc">
                         <div className="file-icon">
@@ -220,7 +211,6 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                         </div>
                       </div>
                       <div className="file-cta">
-                        <FileUploadStatus />
                         <IonIcon
                           src={trashOutline}
                           color="danger"
@@ -239,6 +229,10 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                       </div>
                     </div>
                   </div>
+
+                  {hasExceededSize && (
+                    <div className="file-error">File exceeds {maxSize}MB</div>
+                  )}
                 </div>
               )}
             </div>
@@ -251,9 +245,6 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
               style={{ display: "none" }}
             />
           </div>
-          {hasExceededSize && (
-            <div className="file-error">File exceeds {maxSize}MB.</div>
-          )}
           {errors[name] && (
             <div className="file-error">{String(errors[name]?.message)}</div>
           )}
