@@ -3,7 +3,6 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import { useBreakpoint } from "../../../utils/global";
 import IdWidget from "./IdWidget/IdWidget";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useEffect, useState } from "react";
 import ROUTES_URL from "../../../routes/constants/routes";
 import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
@@ -11,12 +10,7 @@ import { iMemberLinkedId } from "../../../types/User/users";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
-  const [verifyIds, setVerifyIds] = useState<iMemberLinkedId[]>([]);
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
-
-  useEffect(() => {
-    setVerifyIds(authUser?.verifyIds || []);
-  }, [authUser?.verifyIds]);
 
   return (
     <MNPageNavAnimation>
@@ -27,7 +21,9 @@ const MemberLinkedIds = () => {
           <IdWidget
             title="Verified IDs"
             idWidgetType="verified"
-            memberLinkedIds={verifyIds}
+            memberLinkedIds={authUser && authUser?.verifyIds
+              ? (authUser?.verifyIds as iMemberLinkedId[])
+              : []}
           />
           <IdWidget
             title="Other IDs"
