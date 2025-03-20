@@ -3,22 +3,13 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { SuccessStarsIcon } from "assets/index";
 import "./MemberLinkIdSuccessDialog.scss";
-import { useEffect, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 const MemberLinkIdSuccessDialog = ({ idType, idNumber }: { idType?: string, idNumber?: string }) => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const [timer, setTimer] = useState(5);
-  useEffect(() => {
-    if (timer) {
-      setTimeout(() => setTimer(timer - 1), 1000);
-    } else {
-      hideDialog();
-      goTo(-1);
-    }
-  }, [timer]);
+
 
   return (
     <div className={`health-config-confirmation-dialog ${breakpoint}`}>
@@ -41,7 +32,7 @@ const MemberLinkIdSuccessDialog = ({ idType, idNumber }: { idType?: string, idNu
             goTo(-1);
           }}
         >
-          Close ({`${timer}s`})
+          Close
         </MNButton>
       </div>
     </div>

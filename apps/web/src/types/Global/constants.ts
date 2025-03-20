@@ -117,7 +117,9 @@ export const VERIFY_NATIONAL_ID_TYPE_CONFIG: {
   },
 };
 
-export type verifyIdsType = "nationalId" | "philHealthId";
+// NOTE: Temporarily removed national ID. TODO: Uncomment this when National ID is decided.
+// export type verifyIdsType = "nationalId" | "philHealthId";
+export type verifyIdsType = "philHealthId";
 
 export const VERIFY_IDS_CONFIG: Record<
   verifyIdsType,
@@ -126,10 +128,11 @@ export const VERIFY_IDS_CONFIG: Record<
     name: string;
   }
 > = {
-  nationalId: {
-    id: "NI",
-    name: "National ID",
-  },
+  // NOTE: Temporarily removed national ID. TODO: Uncomment this when National ID is decided.
+  // nationalId: {
+  //   id: "NI",
+  //   name: "National ID",
+  // },
   philHealthId: {
     id: "PHI",
     name: "PhilHealth ID",

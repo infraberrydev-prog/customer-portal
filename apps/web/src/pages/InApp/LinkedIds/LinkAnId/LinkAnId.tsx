@@ -1,7 +1,7 @@
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import "./LinkAnId.scss";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { IonIcon, IonLabel } from "@ionic/react";
 import { informationCircleOutline } from "ionicons/icons";
 import {
@@ -31,6 +31,7 @@ import { memberLinkNewId } from "../../../../services/memberManagement";
 import { isEmpty } from "lodash";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { useFormsStore } from "../../../../stores/global/forms";
+import { AxiosError } from "axios";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -53,7 +54,10 @@ const LinkAnId = () => {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit } = useFormMethods;
+  const {
+    handleSubmit,
+    formState: { isValid, isLoading },
+  } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -178,8 +182,9 @@ const LinkAnId = () => {
       }
     } catch (error) {
       console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
-        message: "Error response from backend",
+        message: errorResp,
       });
       setFormLoading(false);
     }
@@ -228,6 +233,7 @@ const LinkAnId = () => {
                 color="primary"
                 isFormComponent
                 onClick={handleSubmit(onSubmit)}
+                disabled={!isValid || isLoading}
                 children={<>Confirm</>}
               />
             </div>
