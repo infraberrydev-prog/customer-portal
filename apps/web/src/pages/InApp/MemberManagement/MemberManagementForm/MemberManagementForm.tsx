@@ -29,7 +29,6 @@ import { CUSTOMER_PORTAL_S3_PREFIX } from "../../../../types/Global/constants";
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
   const [selectedFile, setSelectedFile] = useState<File | null>();
-  const [fileExeededError, setFileExeededError] = useState<boolean>(false);
   const [batchId, setBatchId] = useState<string>("");
   const {
     fileSelected,
@@ -76,10 +75,6 @@ const MemberManagementForm = () => {
   }, [fileSelected]);
 
   useEffect(() => {
-    setFileExeededError(fileError);
-  }, [fileError]);
-
-  useEffect(() => {
     if (isBlocked) {
       showDialog({
         dialogComponent: (
@@ -99,7 +94,6 @@ const MemberManagementForm = () => {
     return () => {
       setBatchId("");
       setSelectedFile(null);
-      setFileExeededError(false);
     };
   }, []);
 
@@ -198,9 +192,7 @@ const MemberManagementForm = () => {
               <MNButton
                 className="add-member-save-btn"
                 onClick={handleUpload}
-                disabled={
-                  !selectedFile?.name || fileExeededError || isSubmitted
-                }
+                disabled={!selectedFile?.name || fileError || isSubmitted}
               >
                 {uploadCompleted ? "Done" : "Upload"}
               </MNButton>
