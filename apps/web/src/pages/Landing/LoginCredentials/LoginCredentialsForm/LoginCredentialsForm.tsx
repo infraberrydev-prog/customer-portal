@@ -38,6 +38,17 @@ export interface iLogInCredentialsForm {
   mother_maiden_last_name: string;
 }
 
+interface LoginCredentialsData {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  extension_name?: string;
+  gender: string;
+  birth_year: number;
+  mother_maiden_first_name: string;
+  mother_maiden_last_name: string;
+}
+
 const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
   const { setEmailAddressDisplay } = useLoginStore();
@@ -52,6 +63,7 @@ const LoginCredentialsForm = () => {
       first_name: "",
       middle_name: "",
       last_name: "",
+      extension_name: "",
       gender: undefined,
       birth_year: undefined,
       mother_maiden_first_name: "",
@@ -93,7 +105,7 @@ const LoginCredentialsForm = () => {
   }, [formWatch]);
 
   const onSubmit: SubmitHandler<iLogInCredentialsForm> = async (data) => {
-    const loginCredentialsData = {
+    const loginCredentialsData: LoginCredentialsData = {
       first_name: data.first_name,
       middle_name: data.middle_name || "N/A",
       last_name: data.last_name,
@@ -101,6 +113,7 @@ const LoginCredentialsForm = () => {
       birth_year: data.birth_year,
       mother_maiden_first_name: data.mother_maiden_first_name,
       mother_maiden_last_name: data.mother_maiden_last_name,
+      ...(data.extension_name?.trim() ? { extension_name: data.extension_name } : {}),
     };
     try {
       const response = await validateLoginCredentials({
