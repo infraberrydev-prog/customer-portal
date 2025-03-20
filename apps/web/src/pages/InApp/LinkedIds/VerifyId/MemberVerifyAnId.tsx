@@ -7,11 +7,7 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import {
-  VERIFY_IDS_CONFIG,
-  VERIFY_NATIONAL_ID_TYPE_CONFIG,
-  verifyIdsType,
-} from "types/Global/constants";
+import { VERIFY_IDS_CONFIG, verifyIdsType } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
@@ -19,7 +15,7 @@ import {
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import MNFormFileInput, {
   MNFormFileInputProps,
@@ -28,6 +24,10 @@ import { verifyMemberPin } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVerifyIdSuccessDialog";
 import { AxiosError } from "axios";
+import { find, isEmpty } from "lodash";
+import { iMemberLinkedId } from "../../../../types/User/users";
+import { formatPhicNumber } from "../../../../utils/lib/common";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 
 interface iVerifyAnIdForm {
   selectId: {
@@ -60,9 +60,10 @@ const MemberVerifyAnId = () => {
     },
   });
 
+  const { handleRefetchUserData } = useInitAuthUser();
   const {
     watch,
-    setValue,
+    resetField,
     handleSubmit,
     formState: { isValid, isLoading },
   } = useFormMethods;
@@ -73,16 +74,15 @@ const MemberVerifyAnId = () => {
       if (data.selectId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
         const response = await verifyMemberPin({
           externalId: String(authUser?.profile?.id),
-          philhealthId: data?.idNumber,
+          philhealthId: data?.idNumber.replace(/-/g, ""),
         });
         if (response.isValid && response.message === "Matched") {
+          handleRefetchUserData();
           showDialog({
             dialogComponent: (
               <MemberVerifyIdSuccessDialog
-                idTitle={
-                  VERIFY_IDS_CONFIG[data.selectId.value as verifyIdsType].name
-                }
-                idNumber={data.idNumber}
+                idTitle={VERIFY_IDS_CONFIG.philHealthId.name}
+                idNumber={formatPhicNumber(data.idNumber)}
               />
             ),
             hideCloseBtn: true,
@@ -97,15 +97,6 @@ const MemberVerifyAnId = () => {
       });
     }
   };
-
-  useEffect(() => {
-    if (selectedId.value === "nationalId") {
-      setValue(
-        "verifyNationalIdBy",
-        VERIFY_NATIONAL_ID_TYPE_CONFIG.personalInfo?.id
-      );
-    }
-  }, [selectedId]);
 
   const idPhotoFrontField: MNFormFileInputProps = {
     name: "idPhotoFront",
@@ -166,11 +157,32 @@ const MemberVerifyAnId = () => {
     type: "text",
     placeholder: "PhilHealth Number",
     showRequiredMarker: true,
-    maxlength: 13,
     rules: {
       required: "Please enter PhilHealth Number",
+      pattern: {
+        value: /^\d{2}-\d{9}-\d$/,
+        message: "Invalid PhilHealth Number",
+      },
     },
   };
+
+  const [defaultVal, setDefaultVal] = useState<string | undefined>();
+
+  useEffect(() => {
+    if (authUser && selectedId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
+      const idDetails = find(
+        authUser?.verifyIds,
+        (id: iMemberLinkedId) => id.type === VERIFY_IDS_CONFIG.philHealthId.id
+      );
+
+      if (idDetails) {
+        setDefaultVal(formatPhicNumber(idDetails.idNo));
+        resetField("idNumber", {
+          defaultValue: formatPhicNumber(idDetails.idNo),
+        });
+      }
+    }
+  }, [authUser, selectedId]);
 
   return (
     <MNPageNavAnimation>
@@ -198,8 +210,18 @@ const MemberVerifyAnId = () => {
               <>
                 <div className="mn-flex">
                   <MNFormInput
+                    disabled={!isEmpty(defaultVal)}
                     className="mi-id-number-input"
                     {...idNumberField}
+                    mask={{
+                      mask: [
+                        ...Array(2).fill(/\d/),
+                        "-",
+                        ...Array(9).fill(/\d/),
+                        "-",
+                        ...Array(1).fill(/\d/),
+                      ],
+                    }}
                   />
                 </div>
                 <div>

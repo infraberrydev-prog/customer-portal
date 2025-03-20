@@ -95,7 +95,7 @@ export const useInitAuthUser = () => {
 
   const handleRefetchUserData = () => {
     refetchUserProfile();
-    refetchKPPProfile();
+    // refetchKPPProfile(); // todo: enable this if KPP is okay
   };
   const handleCleanUp = () => {};
   return {
