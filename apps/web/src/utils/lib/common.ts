@@ -194,3 +194,20 @@ export const getSearchDropdownValueMapper = (
     label: genericObject.description,
   } as iFormSearchDropdownProps;
 };
+
+export const maskEmail = (email: string): string => {
+  if (!email.includes("@")) return email; // Return as is if it's not a valid email
+
+  const [username, domain] = email.split("@");
+
+  if (username.length <= 2) {
+    return `${username[0]}*@${domain}`; // Handle short usernames
+  }
+
+  const maskedUsername =
+    username[0] +
+    "*".repeat(username.length - 2) +
+    username[username.length - 1];
+
+  return `${maskedUsername}@${domain}`;
+};
