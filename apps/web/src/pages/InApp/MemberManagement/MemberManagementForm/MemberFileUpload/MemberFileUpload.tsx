@@ -16,7 +16,11 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberManagementStore } from "../../store";
 import { exportMemberBatchUploadResult } from "services/memberManagement";
 
-const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
+const MemberFileUpload: React.FC<{
+  batch_id: string;
+  uploadError: string | null;
+  setUploadError: (error: string | null) => void;
+}> = ({ batch_id, uploadError, setUploadError }) => {
   const breakpoint = useBreakpoint();
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -110,6 +114,7 @@ const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
     setHasSelected(null);
     setHasExceededSize(false);
     resetUploadStore();
+    setUploadError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -333,6 +338,7 @@ const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
         onChange={handleFileInputChange}
         style={{ display: "none" }}
       />
+      <div className="file-error">{uploadError}</div>
     </div>
   );
 };
