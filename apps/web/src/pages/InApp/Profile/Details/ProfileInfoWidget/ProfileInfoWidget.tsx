@@ -40,7 +40,7 @@ const ProfileInfoWidget = () => {
                     authUser?.profile?.personal?.suffix
                       ? authUser.profile.personal.suffix
                       : ""
-                  }`} 
+                  }`}
                 </span>
                 <span>
                   <IonLabel className={`mn-status-container ${accountStatus}`}>
