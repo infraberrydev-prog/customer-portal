@@ -20,7 +20,6 @@ import {
   memberBatchUploadResult,
 } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { getApiErrorMsg } from "utils/global";
 import { queryClient } from "../../../../routes/RouterQuery";
@@ -29,7 +28,6 @@ import { CUSTOMER_PORTAL_S3_PREFIX } from "../../../../types/Global/constants";
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
   const [selectedFile, setSelectedFile] = useState<File | null>();
-  const [fileExeededError, setFileExeededError] = useState<boolean>(false);
   const [batchId, setBatchId] = useState<string>("");
   const {
     fileSelected,
@@ -76,10 +74,6 @@ const MemberManagementForm = () => {
   }, [fileSelected]);
 
   useEffect(() => {
-    setFileExeededError(fileError);
-  }, [fileError]);
-
-  useEffect(() => {
     if (isBlocked) {
       showDialog({
         dialogComponent: (
@@ -99,10 +93,10 @@ const MemberManagementForm = () => {
     return () => {
       setBatchId("");
       setSelectedFile(null);
-      setFileExeededError(false);
     };
   }, []);
 
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const handleUpload = async () => {
     if (uploadCompleted) {
       queryClient.invalidateQueries({
@@ -153,9 +147,8 @@ const MemberManagementForm = () => {
       } catch (error) {
         console.log("error -- ", error);
         const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-        showToast("error", {
-          message: errorResp,
-        });
+        setUploadError(errorResp);
+        setUploadingOnprogress(false);
       }
     }
   };
@@ -193,14 +186,17 @@ const MemberManagementForm = () => {
             <IonLabel className="add-member-upload-title">
               Upload file here:
             </IonLabel>
-            <MemberFileUpload batch_id={batchId} />
+
+            <MemberFileUpload
+              batch_id={batchId}
+              uploadError={uploadError}
+              setUploadError={setUploadError}
+            />
             <div className="add-member-actions">
               <MNButton
                 className="add-member-save-btn"
                 onClick={handleUpload}
-                disabled={
-                  !selectedFile?.name || fileExeededError || isSubmitted
-                }
+                disabled={!selectedFile?.name || fileError || isSubmitted}
               >
                 {uploadCompleted ? "Done" : "Upload"}
               </MNButton>

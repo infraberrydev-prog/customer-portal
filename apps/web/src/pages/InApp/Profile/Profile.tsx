@@ -5,9 +5,13 @@ import AddressWidget from "./Details/AddressWidget/AddressWidget";
 import EmploymentInfoWidget from "./Details/EmploymentInfoWidget/EmploymentInfoWidget";
 import ProfileInfoWidget from "./Details/ProfileInfoWidget/ProfileInfoWidget";
 import IdWidget from "./Details/IdWidget/IdWidget";
+import { useAuthStore } from "../../../stores/global/auth";
+import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 
 const Profile = () => {
   const breakpoint = useBreakpoint();
+
+  const { authUser } = useAuthStore();
 
   return (
     <MNPageNavAnimation>
@@ -15,7 +19,8 @@ const Profile = () => {
         <div className="profile-details-header">Profile</div>
         <div className="profile-details-container">
           <ProfileInfoWidget />
-          <EmploymentInfoWidget />
+          {authUser?.employmentInformation.account.type.code ===
+            MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoWidget />}
           <AddressWidget />
           <IdWidget />
         </div>

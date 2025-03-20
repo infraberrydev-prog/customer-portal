@@ -16,7 +16,11 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberManagementStore } from "../../store";
 import { exportMemberBatchUploadResult } from "services/memberManagement";
 
-const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
+const MemberFileUpload: React.FC<{
+  batch_id: string;
+  uploadError: string | null;
+  setUploadError: (error: string | null) => void;
+}> = ({ batch_id, uploadError, setUploadError }) => {
   const breakpoint = useBreakpoint();
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -79,10 +83,10 @@ const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
 
   // Validate and send the file to the parent component
   const processFile = (file: File) => {
-    if (!file.name.endsWith(".xlsx")) {
-      console.error("Please upload a valid .xlsx file.");
-      return;
-    }
+    // if (!file.name.endsWith(".xlsx")) {
+    //   console.error("Please upload a valid .xlsx file.");
+    //   return;
+    // }
 
     setHasSelected(file);
     onFileSelected && onFileSelected(file);
@@ -108,7 +112,9 @@ const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
 
   const removeSelectedFile = () => {
     setHasSelected(null);
+    setHasExceededSize(false);
     resetUploadStore();
+    setUploadError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -327,11 +333,12 @@ const MemberFileUpload: React.FC<{ batch_id: string }> = ({ batch_id }) => {
 
       <input
         type="file"
-        accept=".xlsx"
+        // accept=".xlsx"
         ref={fileInputRef}
         onChange={handleFileInputChange}
         style={{ display: "none" }}
       />
+      <div className="file-error">{uploadError}</div>
     </div>
   );
 };

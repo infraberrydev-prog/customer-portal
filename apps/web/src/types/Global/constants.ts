@@ -11,6 +11,8 @@ export type GenderType = "M" | "F" | "O";
 
 export type CivilStatusType = "S" | "M" | "W" | "A" | "D";
 
+export type MemberAccountType = "L" | "C";
+
 export type NationalityType = "F" | "N";
 
 export type MemberStatusType = "VP" | "E" | "A" | "D" | "I";
@@ -22,6 +24,29 @@ export type KppRegistrationType = "NEW" | "TRANSFER";
 export const CUSTOMER_PORTAL_S3_PREFIX = {
   batchUploadLogs: "batchUploadLogs",
   linkedIds: "linkedIds",
+};
+
+// Member Status Map
+export const MEMBER_ACCOUNT_TYPE: Record<MemberAccountType, string> = {
+  L: "LGU",
+  C: "Company",
+};
+
+export const MEMBER_ACCOUNT_TYPE_CONFIG: Record<
+  MemberAccountType,
+  {
+    id: MemberAccountType;
+    name: string;
+  }
+> = {
+  L: {
+    id: "C",
+    name: "LGU",
+  },
+  C: {
+    id: "C",
+    name: "Company",
+  },
 };
 
 // Member Status Map

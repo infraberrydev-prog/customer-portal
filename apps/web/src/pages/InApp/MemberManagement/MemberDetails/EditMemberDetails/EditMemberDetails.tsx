@@ -5,6 +5,7 @@ import EmploymentInfoForm from "./EmploymentInfoForm/EmploymentInfoForm";
 import AddressDetailsForm from "./AddressDetailsForm/AddressDetailsForm";
 import { shallow } from "zustand/shallow";
 import { isEmpty } from "lodash";
+import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../../types/Global/constants";
 
 const EditMemberDetails = () => {
   const [memberDetails] = useMemberManagementStore(
@@ -15,7 +16,9 @@ const EditMemberDetails = () => {
   return (
     <div className="member-view-container">
       <MemberInfoForm />
-      {memberDetails?.memberType === "employee" && <EmploymentInfoForm />}
+      {memberDetails?.memberType.code === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
+        <EmploymentInfoForm />
+      )}
       <AddressDetailsForm />
     </div>
   );
