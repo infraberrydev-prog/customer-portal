@@ -50,6 +50,7 @@ import {
 } from "../../../../../../types/Global/global";
 import { shallow } from "zustand/shallow";
 import { startCase } from "lodash";
+import { formatCardNumber } from "utils/global";
 
 export interface iMemberInfoForm {
   firstName: string;
@@ -485,7 +486,7 @@ const MemberInfoForm = () => {
             <div className="id-num-value">
               {accountStatus === MEMBER_STATUS_CONFIG.A.name &&
               memberDetails?.cardInfo
-                ? memberDetails?.cardInfo.cardNumber
+                ? formatCardNumber(memberDetails?.cardInfo.cardNumber)
                 : "-"}
             </div>
           </div>
