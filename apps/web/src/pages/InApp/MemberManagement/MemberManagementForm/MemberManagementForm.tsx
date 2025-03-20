@@ -20,7 +20,6 @@ import {
   memberBatchUploadResult,
 } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { getApiErrorMsg } from "utils/global";
 import { queryClient } from "../../../../routes/RouterQuery";
@@ -103,6 +102,7 @@ const MemberManagementForm = () => {
     };
   }, []);
 
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const handleUpload = async () => {
     if (uploadCompleted) {
       queryClient.invalidateQueries({
@@ -153,9 +153,8 @@ const MemberManagementForm = () => {
       } catch (error) {
         console.log("error -- ", error);
         const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-        showToast("error", {
-          message: errorResp,
-        });
+        setUploadError(errorResp);
+        setUploadingOnprogress(false);
       }
     }
   };
@@ -193,7 +192,12 @@ const MemberManagementForm = () => {
             <IonLabel className="add-member-upload-title">
               Upload file here:
             </IonLabel>
-            <MemberFileUpload batch_id={batchId} />
+
+            <MemberFileUpload
+              batch_id={batchId}
+              uploadError={uploadError}
+              setUploadError={setUploadError}
+            />
             <div className="add-member-actions">
               <MNButton
                 className="add-member-save-btn"
