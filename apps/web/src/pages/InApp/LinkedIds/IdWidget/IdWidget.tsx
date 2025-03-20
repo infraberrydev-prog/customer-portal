@@ -31,6 +31,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
+  const allowed =
+    idWidgetType === "verified"
+      ? memberLinkedIds?.some((i) => i.isVerified)
+      : true;
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -64,31 +68,27 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               ? "Other IDs"
               : title}
           </div>
-          {memberLinkedIds &&
-            memberLinkedIds.length > 0 &&
-            memberLinkedIds.some((i) => i.isVerified) && (
-              <MNButton
-                className="add-ids-btn"
-                fill="outline"
-                color="primary"
-                onClick={handleClickAddID}
-                children={
-                  <>
-                    <IonIcon src={addOutline} />
-                    {idWidgetType === "verified"
-                      ? "Verify an ID"
-                      : idWidgetType === "other"
-                      ? "Link an ID"
-                      : "Add an ID"}
-                  </>
-                }
-              />
-            )}
+          {memberLinkedIds && memberLinkedIds.length > 0 && allowed && (
+            <MNButton
+              className="add-ids-btn"
+              fill="outline"
+              color="primary"
+              onClick={handleClickAddID}
+              children={
+                <>
+                  <IonIcon src={addOutline} />
+                  {idWidgetType === "verified"
+                    ? "Verify an ID"
+                    : idWidgetType === "other"
+                    ? "Link an ID"
+                    : "Add an ID"}
+                </>
+              }
+            />
+          )}
         </div>
         {/* ID Cards */}
-        {memberLinkedIds &&
-        memberLinkedIds.length > 0 &&
-        memberLinkedIds.some((i) => i.isVerified) ? (
+        {memberLinkedIds && memberLinkedIds.length > 0 && allowed ? (
           memberLinkedIds.map((linkedId, index) => {
             const mapLogo = getIdUrlByType(linkedId.type);
             return (
