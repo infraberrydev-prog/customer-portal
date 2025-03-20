@@ -126,7 +126,7 @@ const LoginForm = () => {
     <div className="login-form-contents">
       <div className="login-form-card mn-card secondary mn-border-color">
         <div className="form-title-desc dark">
-          <div className="form-title">{`Customer Login`}</div>
+          <div className="form-title">{`Login`}</div>
           <div className="form-desc">Enter your credentials to continue</div>
           {errorBanner}
         </div>
@@ -134,6 +134,14 @@ const LoginForm = () => {
           <FormProvider {...useFormMethods}>
             <MNFormInput {...emailField} />
 
+            <MNButton
+              className="contact-btn-submit"
+              disabled={hasEmptyFields}
+              onClick={handleSubmit(onSubmit)}
+              isFormComponent
+            >
+              Log in
+            </MNButton>
             <div className="mn-policies-container text-center dark">
               Can't log in?{" "}
               <span
@@ -145,14 +153,6 @@ const LoginForm = () => {
                 Get help
               </span>
             </div>
-            <MNButton
-              className="contact-btn-submit"
-              disabled={hasEmptyFields}
-              onClick={handleSubmit(onSubmit)}
-              isFormComponent
-            >
-              Log in as Customer
-            </MNButton>
           </FormProvider>
           {/* TODO: comment out this once TnC and PP content is okay and ready */}
           {/* <div className="mn-policies-container text-center dark">

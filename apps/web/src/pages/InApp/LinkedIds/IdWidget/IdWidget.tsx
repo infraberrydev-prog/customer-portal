@@ -31,6 +31,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
+  const allowed =
+    idWidgetType === "verified"
+      ? memberLinkedIds?.some((i) => i.isVerified)
+      : true;
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -64,7 +68,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               ? "Other IDs"
               : title}
           </div>
-          {memberLinkedIds && memberLinkedIds.length > 0 && (
+          {memberLinkedIds && memberLinkedIds.length > 0 && allowed && (
             <MNButton
               className="add-ids-btn"
               fill="outline"
@@ -84,7 +88,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
           )}
         </div>
         {/* ID Cards */}
-        {memberLinkedIds && memberLinkedIds.length > 0 ? (
+        {memberLinkedIds && memberLinkedIds.length > 0 && allowed ? (
           memberLinkedIds.map((linkedId, index) => {
             const mapLogo = getIdUrlByType(linkedId.type);
             return (
