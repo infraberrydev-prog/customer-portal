@@ -191,7 +191,7 @@ const AuditTrailTable = () => {
             <IonSearchbar
               placeholder="Search user, module or action"
               className="mn-search-input at-search-input"
-              onIonChange={({ detail: { value } }) =>
+              onIonInput={({ detail: { value } }) =>
                 handleSetSearchValue(value ?? "")
               }
               value={searchValue}
