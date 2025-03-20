@@ -116,7 +116,7 @@ const MemberTable = () => {
         return null;
       }
     },
-    retry: 1,
+    retry: 0,
   });
   useMNDisplayError({
     isError,
@@ -141,7 +141,11 @@ const MemberTable = () => {
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
         />
-        <div className="member-management-note">Only Inactive status rows can be edited or deleted. Otherwise, kindly send us an email to <span className="mm-email">mediflex_contactus@medilink.ph</span>.</div>
+        <div className="member-management-note">
+          Only Inactive status rows can be edited or deleted. Otherwise, kindly
+          send us an email to{" "}
+          <span className="mm-email">mediflex_contactus@medilink.ph</span>.
+        </div>
         <MNPagination
           totalRows={totalRows}
           displayPerPage={10}
@@ -183,6 +187,27 @@ const MemberTable = () => {
     );
   }, [dataTable, hasFilterItems, loadingTable]);
 
+  const handleKeyUp = (e: React.KeyboardEvent) => {
+    const input = e.target as HTMLInputElement;
+    if (e.key === "Backspace" && isEmpty(input?.value)) {
+      handleSetSearchValue(input?.value);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const input = e.target as HTMLInputElement;
+    if (e.key === "Enter") {
+      handleSetSearchValue(input?.value);
+    }
+
+    if (e.key.length !== 1) return;
+
+    const allowedCharRegex = /[A-Za-z0-9 ,.'&ñÑ-]/;
+    if (!allowedCharRegex.test(e.key)) {
+      e.preventDefault();
+    }
+  };
+
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -198,9 +223,14 @@ const MemberTable = () => {
             <IonSearchbar
               placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
-              onIonChange={({ detail: { value } }) =>
-                handleSetSearchValue(value ?? "")
-              }
+              // onIonChange={({ detail: { value } }) =>
+              //   handleSetSearchValue(value ?? "")
+              // }
+              // onIonInput={handleSearchInput}
+              // onIonInput={(e) => handleSetSearchValue(e.detail.value!)}
+              onKeyDown={handleKeyDown}
+              onKeyUp={handleKeyUp}
+              onIonClear={() => handleSetSearchValue("")}
               value={searchValue}
               maxlength={DEFAULT_MAX}
             />
