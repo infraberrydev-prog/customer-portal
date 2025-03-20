@@ -1,7 +1,7 @@
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import "./MemberVerifyAnId.scss";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { IonLabel } from "@ionic/react";
 import {
   MNFormSelectInput,
@@ -42,6 +42,7 @@ import MNFormFileInput, {
 import { verifyMemberPin } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVerifyIdSuccessDialog";
+import { AxiosError } from "axios";
 
 interface iVerifyAnIdForm {
   selectId: {
@@ -50,8 +51,8 @@ interface iVerifyAnIdForm {
   };
   idNumber: string;
   verifyNationalIdBy?: string;
-  idPhotoFront: File;
-  idPhotoBack?: File;
+  idPhotoFront: File | null;
+  idPhotoBack?: File | null;
 }
 
 const MemberVerifyAnId = () => {
@@ -69,10 +70,17 @@ const MemberVerifyAnId = () => {
       },
       idNumber: "",
       verifyNationalIdBy: "",
+      idPhotoFront: {} as File,
+      idPhotoBack: {} as File,
     },
   });
 
-  const { watch, setValue, handleSubmit } = useFormMethods;
+  const {
+    watch,
+    setValue,
+    handleSubmit,
+    formState: { isValid, isLoading },
+  } = useFormMethods;
   const selectedId = watch("selectId");
   const verifyNationalIdByValue = watch("verifyNationalIdBy");
 
@@ -99,8 +107,9 @@ const MemberVerifyAnId = () => {
       }
     } catch (error) {
       console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
-        message: "Error response from backend",
+        message: errorResp,
       });
     }
   };
@@ -352,6 +361,7 @@ const MemberVerifyAnId = () => {
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
                 onClick={handleSubmit(onSubmit)}
+                disabled={!isValid || isLoading}
                 children={<>Confirm</>}
               />
             </div>

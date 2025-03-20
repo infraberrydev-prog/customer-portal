@@ -2,7 +2,10 @@
   padding: 24px;
   &.mobile, &.tablet {
     padding: 16px;
+    .list-of-valid-ids-text {
+      min-width: 300px;
   }
+}
 }
 .list-of-valid-ids-container {
   display: flex;

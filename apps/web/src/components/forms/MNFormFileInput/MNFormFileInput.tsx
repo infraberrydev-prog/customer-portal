@@ -34,6 +34,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   showOptionalMarker,
 }) => {
   const breakpoint = useBreakpoint();
+  const [isDragOver, setIsDragOver] = useState(false);
   const {
     control,
     setValue,
@@ -46,10 +47,48 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   const [hasExceededSize, setHasExceededSize] = useState(false);
   const { showDialog, hideDialog } = useMNDialogStore();
 
+  useEffect(() => {
+    return () => {
+      setIsDragOver(false);
+      setHasSelected(null);
+      setHasExceededSize(false);
+    };
+  }, []);
+
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       processFile(file);
+    }
+  };
+
+  // Handle drag events to update styling
+  const handleDragEnter = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(true);
+  };
+
+  const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
+
+  const handleDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsDragOver(false);
+    const files = e.dataTransfer.files;
+    if (files && files.length > 0) {
+      processFile(files[0]);
+      // Clear the drag data cache (for security reasons)
+      e.dataTransfer.clearData();
     }
   };
 
@@ -70,10 +109,6 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
     const fileSize = formatBytes(file.size);
     if (fileSize.size > maxSize && fileSize.unit === "MB") {
       setHasExceededSize(true);
-      setError(name, {
-        type: "manual",
-        message: `File exceeds maximum size of ${maxSize}MB`,
-      });
       return;
     }
 
@@ -105,7 +140,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   const FileUploadStatus = () => {
     if (hasExceededSize) {
       return (
-        <span className="file-status-error">File exceeds {maxSize}MB</span>
+        <span className="file-status-error">File exceeds {maxSize}MB.</span>
       );
     }
     return <></>;
@@ -124,7 +159,12 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
       control={control}
       rules={rules}
       render={() => (
-        <>
+        <div
+          onDragEnter={handleDragEnter}
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+        >
           {!isEmpty(label) && (
             <IonLabel className={`mn-input-label ${breakpoint}`}>
               {label}
@@ -139,7 +179,11 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
               )}
             </IonLabel>
           )}
-          <div className={`file-upload-container ${breakpoint}`}>
+          <div
+            className={`file-upload-container ${breakpoint} ${
+              isDragOver ? "drag-over" : ""
+            }`}
+          >
             <div className="file-upload-content">
               {!hasSelected?.name ? (
                 <div className="file-upload-content">
@@ -209,12 +253,12 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
             />
           </div>
           {hasExceededSize && (
-            <div className="file-error">File exceeds {maxSize}MB</div>
+            <div className="file-error">File exceeds {maxSize}MB.</div>
           )}
           {errors[name] && (
             <div className="file-error">{String(errors[name]?.message)}</div>
           )}
-        </>
+        </div>
       )}
     />
   );
