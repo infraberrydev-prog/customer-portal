@@ -50,7 +50,7 @@ const IdWidget = () => {
             children={
               <>
                 <IonIcon src={addOutline} />
-                Link an ID
+                View Your Linked IDs
               </>
             }
           />
