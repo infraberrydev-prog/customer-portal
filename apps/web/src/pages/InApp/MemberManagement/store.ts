@@ -8,6 +8,8 @@ import {
   iCurrentAddressForm,
   iPermanentAddressForm,
 } from "./MemberDetails/EditMemberDetails/AddressDetailsForm/AddressDetailsForm";
+import { iGenericLookUpObj } from "../../../types/Global/global";
+import { MemberAccountType } from "../../../types/Global/constants";
 
 export interface MemberDetailsForm
   extends iMemberInfoForm,
@@ -15,7 +17,7 @@ export interface MemberDetailsForm
     iCurrentAddressForm,
     iPermanentAddressForm {
   status: string;
-  memberType: "lgu" | "employee";
+  memberType: iGenericLookUpObj<MemberAccountType>;
   verifyIds?: iMemberLinkedId[];
   linkedIds?: iMemberLinkedId[];
   externalId: string;

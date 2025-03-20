@@ -15,7 +15,10 @@ import EditMemberDetails from "./EditMemberDetails/EditMemberDetails";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useParams, useSearchParams } from "react-router-dom";
 import ROUTES_URL from "../../../../routes/constants/routes";
-import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
+import {
+  MEMBER_ACCOUNT_TYPE_CONFIG,
+  MEMBER_STATUS_CONFIG,
+} from "../../../../types/Global/constants";
 import { useMemberDetailsProvider } from "./provider";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
@@ -164,8 +167,8 @@ const MemberDetails = () => {
         ) : (
           <div className="member-view-container">
             <PersonalInfoCard />
-            {/* edit: when BE refactor is done*/}
-            {memberDetails?.memberType === "employee" && <EmploymentInfoCard />}
+            {memberDetails?.memberType.code ===
+              MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoCard />}
             <AddressInfoCard />
             {memberDetails?.status === MEMBER_STATUS_CONFIG.A.name && (
               <IdWidget />
