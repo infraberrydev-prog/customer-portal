@@ -32,7 +32,7 @@ const PersonalInfoCard = () => {
           <div className="mm-details-profile-photo-content">
             <div className="mm-details-profile-id-content">
               <div className="id-name">
-                <span className="id-name-label">{`${memberDetails.firstName} {" "} ${memberDetails.middleName} {" "} ${memberDetails.lastName}`}</span>{" "}
+                <span className="id-name-label">{`${memberDetails.firstName} ${memberDetails.middleName} ${memberDetails.lastName}`}</span>{" "}
                 <span>
                   <IonLabel
                     className={`mn-status-container ${accountStatus?.toLowerCase()}`}
