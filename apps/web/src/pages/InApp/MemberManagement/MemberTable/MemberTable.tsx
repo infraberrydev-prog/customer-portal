@@ -190,12 +190,16 @@ const MemberTable = () => {
     );
   }, [dataTable, hasFilterItems, loadingTable]);
 
+  const userCompany = authUser && authUser.employmentInformation.account.name;
+
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
     >
       <div className="mm-title-desc">
-        <IonLabel className="mm-title">FX Manufacturing, Inc. Member</IonLabel>
+        <IonLabel className="mm-title">{`${
+          userCompany ?? ""
+        } Members`}</IonLabel>
       </div>
 
       {/* SHOW MORE */}

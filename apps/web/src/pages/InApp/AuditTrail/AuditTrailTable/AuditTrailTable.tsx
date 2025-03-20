@@ -25,6 +25,7 @@ import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
 import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
+import { useAuthStore } from "../../../../stores/global/auth";
 
 const moduleCheckItems = [
   {
@@ -181,12 +182,15 @@ const AuditTrailTable = () => {
     );
   }, [dataTable, hasFilterItems, loadingTable]);
 
+  const { authUser } = useAuthStore();
+  const userCompany = authUser && authUser.employmentInformation.account.name;
+
   return (
     <div
       className={`hr-audit-trail-table mn-card secondary mn-bd-color ${breakpoint}`}
     >
       <div className="at-title-desc">
-        <IonLabel className="at-title">FX Manufacturing, Inc.</IonLabel>
+        <IonLabel className="at-title">{userCompany ?? ""}</IonLabel>
       </div>
 
       {/* SHOW MORE */}
