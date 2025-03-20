@@ -5,6 +5,7 @@ import {
   MemberStatusType,
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
+import { UserRoleType } from "../Global/roles";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
@@ -162,7 +163,7 @@ export interface AuthToken {
 }
 
 export interface UserRole {
-  id: number;
+  id: UserRoleType;
   name: string;
 }
 
