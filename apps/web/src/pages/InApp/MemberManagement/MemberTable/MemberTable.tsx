@@ -102,6 +102,11 @@ const MemberTable = () => {
   } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
+      if (
+        !!filter.searchValue &&
+        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+      )
+        return null;
       const fetchData = await getMemberList({ ...filter });
       console.info("fetchData::", fetchData);
       if (fetchData) {
@@ -201,14 +206,7 @@ const MemberTable = () => {
               placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
               onIonInput={({ detail: { value } }) => {
-                if (
-                  value !== null &&
-                  DEFAULT_REGEX_VALIDATION.test(value ?? "")
-                ) {
-                  handleSetSearchValue(value ?? "");
-                } else {
-                  handleSetSearchValue("");
-                }
+                handleSetSearchValue(value ?? "");
               }}
               onIonClear={() => handleSetSearchValue("")}
               value={searchValue}

@@ -93,6 +93,11 @@ const AuditTrailTable = () => {
   } = useQuery({
     queryKey: ["GET_AUDIT_TRAILS", page, filter],
     queryFn: async () => {
+      if (
+        !!filter.searchValue &&
+        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+      )
+        return null;
       const fetchData = await getAuditTrailData({ params: filter });
       console.info(fetchData);
       if (fetchData) {
@@ -192,14 +197,7 @@ const AuditTrailTable = () => {
               placeholder="Search user, module or action"
               className="mn-search-input at-search-input"
               onIonInput={({ detail: { value } }) => {
-                if (
-                  value !== null &&
-                  DEFAULT_REGEX_VALIDATION.test(value ?? "")
-                ) {
-                  handleSetSearchValue(value ?? "");
-                } else {
-                  handleSetSearchValue("");
-                }
+                handleSetSearchValue(value ?? "");
               }}
               value={searchValue}
               maxlength={DEFAULT_MAX}
