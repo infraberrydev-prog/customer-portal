@@ -5,9 +5,11 @@ import AddressWidget from "./Details/AddressWidget/AddressWidget";
 import EmploymentInfoWidget from "./Details/EmploymentInfoWidget/EmploymentInfoWidget";
 import ProfileInfoWidget from "./Details/ProfileInfoWidget/ProfileInfoWidget";
 import IdWidget from "./Details/IdWidget/IdWidget";
+import { useMemberData } from "../Home/EmployeeView/MemberCard/provider";
 
 const Profile = () => {
   const breakpoint = useBreakpoint();
+  const memberData = useMemberData();
 
   return (
     <MNPageNavAnimation>
@@ -15,7 +17,10 @@ const Profile = () => {
         <div className="profile-details-header">Profile</div>
         <div className="profile-details-container">
           <ProfileInfoWidget />
-          <EmploymentInfoWidget />
+          {memberData.employeeNumber ? /*to edit when BE setup complete: 
+          memberData.emplymentInformation.account.type.code --> code: L (LGU) or E (Company)*/
+            <EmploymentInfoWidget /> : <></> 
+          }
           <AddressWidget />
           <IdWidget />
         </div>

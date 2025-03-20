@@ -48,6 +48,7 @@ const MemberDetails = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
+  console.log("Member details: ", memberDetails);
 
   const { handleSubmit } = useFormMethods;
 
@@ -162,9 +163,10 @@ const MemberDetails = () => {
         ) : (
           <div className="member-view-container">
             <PersonalInfoCard />
+            {/* edit: when BE refactor is done*/}
             {memberDetails?.memberType === "employee" && <EmploymentInfoCard />}
             <AddressInfoCard />
-            {memberDetails?.status === "active" && <LinkedIdCard />}
+            {memberDetails?.status === "Active" && <LinkedIdCard />}
           </div>
         )}
       </FormProvider>

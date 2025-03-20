@@ -18,7 +18,7 @@ const MemberCard = () => {
   const breakpoint = useBreakpoint();
 
   const maskNumber = (text: string) => {
-    return text.replace(/\d{4}\d{4}\d{4}/, "**** **** ****");
+    return text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ");
   };
 
   return (
@@ -42,9 +42,9 @@ const MemberCard = () => {
       <IonLabel className="member-name">
         {memberData.firstName}{" "}
         {`${
-          memberData.middleName ? `${memberData.middleName?.charAt(0)}.{" "}` : ""
+          memberData.middleName ? `${memberData.middleName?.charAt(0)}.` : ""
         }`}
-        {memberData.lastName}
+        {" "}{memberData.lastName}
       </IonLabel>
       <IonLabel className="member-id">
         {maskNumber(memberData.cardNumber)}
