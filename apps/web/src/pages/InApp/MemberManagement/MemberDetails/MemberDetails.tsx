@@ -9,7 +9,6 @@ import { createOutline } from "ionicons/icons";
 import PersonalInfoCard from "./ViewMemberDetails/PersonalInfoCard/PersonalInfoCard";
 import EmploymentInfoCard from "./ViewMemberDetails/EmploymentInfoCard/EmploymentInfoCard";
 import AddressInfoCard from "./ViewMemberDetails/AddressInfoCard/AddressInfoCard";
-import LinkedIdCard from "./ViewMemberDetails/LinkedIdCard/LinkedIdCard";
 import { MemberDetailsForm, useMemberManagementStore } from "../store";
 import { useEffect, useMemo } from "react";
 import EditMemberDetails from "./EditMemberDetails/EditMemberDetails";
@@ -25,6 +24,7 @@ import { showToast } from "../../../../components/MNToastMessage/MNToastMessage"
 import { updateMemberDetails } from "../../../../services/memberManagement";
 import { queryClient } from "../../../../routes/RouterQuery";
 import { FormDataInput, getModifiedFields } from "./util";
+import IdWidget from "./ViewMemberDetails/IdWidget/IdWidget";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -118,6 +118,7 @@ const MemberDetails = () => {
 
   const renderMemberDetails = useMemo(() => {
     if (!memberDetails) return;
+    console.log(memberDetails?.status);
     return (
       <FormProvider {...useFormMethods}>
         <div className="member-view-header">
@@ -166,7 +167,9 @@ const MemberDetails = () => {
             {/* edit: when BE refactor is done*/}
             {memberDetails?.memberType === "employee" && <EmploymentInfoCard />}
             <AddressInfoCard />
-            {memberDetails?.status === "Active" && <LinkedIdCard />}
+            {memberDetails?.status === MEMBER_STATUS_CONFIG.A.name && (
+              <IdWidget />
+            )}
           </div>
         )}
       </FormProvider>
