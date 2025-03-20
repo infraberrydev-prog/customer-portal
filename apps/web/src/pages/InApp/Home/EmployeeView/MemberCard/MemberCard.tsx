@@ -2,7 +2,6 @@ import { IonLabel, IonImg } from "@ionic/react";
 import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
-import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
@@ -33,7 +32,13 @@ const MemberCard = () => {
       }}
     >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
-      <IonImg className="mdeflex-img-company" src={fxLogo} />
+      
+      <div className="mdeflex-img-company">
+        {memberData.logoUrl && (
+          <IonImg className="mdeflex-img-company" src={memberData.logoUrl} />
+        )}
+      </div>
+
       <IonLabel className="member-name">
         {memberData.firstName}{" "}
         {`${
