@@ -1,7 +1,7 @@
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import "./MemberVerifyAnId.scss";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { IonLabel } from "@ionic/react";
 import {
   MNFormSelectInput,
@@ -42,6 +42,7 @@ import MNFormFileInput, {
 import { verifyMemberPin } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVerifyIdSuccessDialog";
+import { AxiosError } from "axios";
 
 interface iVerifyAnIdForm {
   selectId: {
@@ -106,8 +107,9 @@ const MemberVerifyAnId = () => {
       }
     } catch (error) {
       console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
-        message: "Error response from backend",
+        message: errorResp,
       });
     }
   };
