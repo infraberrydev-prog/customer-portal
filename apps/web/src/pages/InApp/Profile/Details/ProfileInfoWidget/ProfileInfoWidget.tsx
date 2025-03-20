@@ -32,11 +32,11 @@ const ProfileInfoWidget = () => {
             <div className="profile-id-content">
               <div className="id-name">
                 <span className="id-name-label">
-                  {`${authUser?.profile?.personal?.firstName} ${
+                  {`${authUser?.profile?.personal?.firstName}{" "} ${
                     authUser?.profile?.personal?.middleName
                       ? `${authUser.profile.personal.middleName.charAt(0)}.` // Display only the first initial of middleName
                       : ""
-                  } ${authUser?.profile?.personal?.lastName} ${
+                  } {" "}${authUser?.profile?.personal?.lastName} {" "}${
                     authUser?.profile?.personal?.suffix
                       ? authUser.profile.personal.suffix
                       : ""
