@@ -9,10 +9,14 @@ import { useAuthStore } from "stores/global/auth";
 import { MNButton } from "../../../../../components/MNButton/MNButton";
 import { addOutline } from "ionicons/icons";
 import { useNavigateAnimation } from "../../../../../utils/hooks/useNavigateAnimation";
-import { useMNDialogStore } from "../../../../../components/MNDialog/store";
-import ShareInfoConsentDialog from "../../../MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
+// import { useMNDialogStore } from "../../../../../components/MNDialog/store";
+// import ShareInfoConsentDialog from "../../../MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import ROUTES_URL from "../../../../../routes/constants/routes";
 import { compact, concat, isEmpty } from "lodash";
+import { VERIFY_IDS_CONFIG } from "../../../../../types/Global/constants";
+import { formatPhicNumber } from "../../../../../utils/lib/common";
+import dayjs from "dayjs";
+import { DEFAULT_DATE_FORMAT } from "../../../../../utils/lib/validations";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
@@ -21,20 +25,21 @@ const IdWidget = () => {
   const linkedIDs =
     compact(concat(authUser?.verifyIds, authUser?.linkedIds)) || [];
 
-  const { showDialog } = useMNDialogStore();
+  // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
   const handleClickAddID = () => {
-    showDialog({
-      dialogComponent: (
-        <ShareInfoConsentDialog
-          onClickAgreeRoute={() => {
-            goTo(ROUTES_URL.memberLinkedIds.linkAnId);
-          }}
-        />
-      ),
-      hideCloseBtn: true,
-    });
+    goTo(ROUTES_URL.memberLinkedIds.index);
+    // showDialog({
+    //   dialogComponent: (
+    //     <ShareInfoConsentDialog
+    //       onClickAgreeRoute={() => {
+    //         goTo(ROUTES_URL.memberLinkedIds.index);
+    //       }}
+    //     />
+    //   ),
+    //   hideCloseBtn: true,
+    // });
   };
 
   return (
@@ -78,11 +83,24 @@ const IdWidget = () => {
                   </div>
                 </div>
                 <div className="mn-flex wrap gap-8">
-                  <MNKeyValuePair keyText="ID Number" value={linkedId.idNo} />
+                  <MNKeyValuePair
+                    keyText={
+                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                        ? "Philhealth Number"
+                        : "ID Number"
+                    }
+                    value={
+                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                        ? formatPhicNumber(linkedId.idNo)
+                        : linkedId.idNo
+                    }
+                  />
                   {linkedId.isVerified && (
                     <MNKeyValuePair
                       keyText="Date Verified"
-                      value={linkedId?.dateVerified || ""}
+                      value={dayjs(linkedId?.dateVerified || "").format(
+                        DEFAULT_DATE_FORMAT
+                      )}
                     />
                   )}
                 </div>

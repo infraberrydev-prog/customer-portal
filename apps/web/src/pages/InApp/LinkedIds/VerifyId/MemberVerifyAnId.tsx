@@ -7,7 +7,7 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { VERIFY_IDS_CONFIG, verifyIdsType } from "types/Global/constants";
+import { VERIFY_IDS_CONFIG } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
@@ -28,12 +28,10 @@ import { find, isEmpty } from "lodash";
 import { iMemberLinkedId } from "../../../../types/User/users";
 import { formatPhicNumber } from "../../../../utils/lib/common";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
+import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 
 interface iVerifyAnIdForm {
-  selectId: {
-    id: string;
-    value: verifyIdsType | string;
-  };
+  selectId: iFormSearchDropdownProps;
   idNumber: string;
   verifyNationalIdBy?: string;
   idPhotoFront: File | null;
@@ -50,8 +48,9 @@ const MemberVerifyAnId = () => {
     reValidateMode: "onChange",
     defaultValues: {
       selectId: {
-        id: "",
-        value: "",
+        value: VERIFY_IDS_CONFIG.philHealthId.id,
+        label: VERIFY_IDS_CONFIG.philHealthId.name,
+        key: VERIFY_IDS_CONFIG.philHealthId.id as string,
       },
       idNumber: "",
       verifyNationalIdBy: "",
