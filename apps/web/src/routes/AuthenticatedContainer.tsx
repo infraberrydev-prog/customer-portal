@@ -5,7 +5,7 @@ import { useAuthStore } from "../stores/global/auth";
 import { useEffect } from "react";
 import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "../components/MNSideMenu/store";
-import { find, isEmpty } from "lodash";
+import { find, includes, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
 import { shallow } from "zustand/shallow";
 import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
@@ -18,6 +18,7 @@ import {
 } from "../types/Global/constants";
 import { UserRole } from "../types/User/users";
 import { useLoginStore } from "../pages/Landing/LogIn/useLoginStore";
+import { ALLOWED_ADMIN_ROLES_ID } from "../types/Global/roles";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
@@ -85,16 +86,18 @@ const AuthenticatedContainer = () => {
   // TODO: RBAC revisit this once table and api for RBAC is okay
   useEffect(() => {
     if (authUser && authUser.roles && authUser.profile.status) {
-      const isHrRole = !isEmpty(
-        find(authUser?.roles, (role: UserRole) => role.id === 1)
-      ); // todo: create MAPPING of ID when RBAC API Integration for HR/Employee Roles is okay
+      const isAllowedRole = !isEmpty(
+        find(authUser?.roles, (role: UserRole) =>
+          includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+        )
+      ); // todo: RBAC move this - to util check
 
-      const isInActiveHR =
-        isHrRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.I.id;
+      const isInActiveUserRole =
+        isAllowedRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.I.id;
       if (
         //
-        (isHrRole && isInActiveHR) ||
-        (isHrRole &&
+        (isAllowedRole && isInActiveUserRole) ||
+        (isAllowedRole &&
           emailAddress === authUser.employmentInformation?.workEmailAddress)
       ) {
         setPageView(PAGE_VIEW_CONFIG.hr);

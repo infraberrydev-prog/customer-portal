@@ -18,10 +18,11 @@ import {
   MEMBER_STATUS_CONFIG,
   PAGE_VIEW_CONFIG,
 } from "../../../types/Global/constants";
-import { compact, find, isEmpty } from "lodash";
+import { compact, find, includes, isEmpty } from "lodash";
 import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
 import { UserRole } from "../../../types/User/users";
+import { ALLOWED_ADMIN_ROLES_ID } from "../../../types/Global/roles";
 
 const MNHeader = ({
   pageRef,
@@ -33,12 +34,14 @@ const MNHeader = ({
   const isMobile = breakpoint !== "laptop";
   const { showDialog } = useMNDialogStore();
   const { pageView, setPageView, authUser } = useAuthStore();
-  const isHrRole = !isEmpty(
-    find(authUser?.roles, (role: UserRole) => role.id === 1)
-  ); // todo: create MAPPING of ID when RBAC API Integration for HR/Employee Roles is okay
+  const isAllowedRole = !isEmpty(
+    find(authUser?.roles, (role: UserRole) =>
+      includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+    )
+  ); // todo: RBAC move this - to util check
 
-  const isVerifiedHR =
-    isHrRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.A.id;
+  const isVerifiedAllowedRole =
+    isAllowedRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.A.id;
 
   const headerDropdownItems = useMemo(() => {
     return compact(
@@ -51,7 +54,7 @@ const MNHeader = ({
                 goTo(ROUTES_URL.profile.index, location.pathname);
               },
             },
-            isHrRole && {
+            isAllowedRole && {
               icon: <IonIcon src={sync} />,
               text: "Switch to Organization View",
               // hidden: true,
@@ -79,7 +82,7 @@ const MNHeader = ({
             {
               icon: <IonIcon src={sync} />,
               text: "Switch to Member View",
-              disabled: !isVerifiedHR,
+              disabled: !isVerifiedAllowedRole,
               handleOnClick: () => {
                 setPageView(PAGE_VIEW_CONFIG.employee);
                 goTo(ROUTES_URL.memberManagement.index, location.pathname);
@@ -87,7 +90,7 @@ const MNHeader = ({
             },
           ]
     );
-  }, [pageView, isHrRole, isVerifiedHR]);
+  }, [pageView, isAllowedRole, isVerifiedAllowedRole]);
 
   return (
     <nav className={`mn-private-nav ${pageView} ${breakpoint}`}>

@@ -3,7 +3,7 @@ import { PageView } from "./global";
 
 // we chose mapped object because the display texts might change
 export const PAGE_VIEW_CONFIG = {
-  hr: "hr",
+  hr: "hr", // todo: hr --> meaning admin access / screens
   employee: "employee",
 } satisfies { [x: string]: PageView };
 

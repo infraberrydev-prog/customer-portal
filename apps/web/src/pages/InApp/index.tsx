@@ -66,7 +66,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     }
   }, [location, contentRef]);
 
-  // TODO: handle the HR / EMPLOYEE items here
+  // TODO: RBAC move this - handle the HR / EMPLOYEE items here
   console.log("pageView ---- ", pageView, sideMenuItems);
   useEffect(() => {
     setSideMenuItems(
@@ -74,7 +74,7 @@ const InApp: FC<iInApp> = ({ children }) => {
         ? memoEmployeeNavItems
         : HR_NAV_ITEMS
     );
-    // TODO: transfer this somewhere in Permission , once API okay
+    // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
     setUserAllowedUrls(
       pageView === PAGE_VIEW_CONFIG.employee
         ? EMPLOYEE_ALLOWED_URLS

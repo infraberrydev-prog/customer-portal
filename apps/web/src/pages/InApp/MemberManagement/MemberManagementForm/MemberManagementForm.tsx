@@ -24,6 +24,9 @@ import { AxiosError } from "axios";
 import { getApiErrorMsg } from "utils/global";
 import { queryClient } from "../../../../routes/RouterQuery";
 import { CUSTOMER_PORTAL_S3_PREFIX } from "../../../../types/Global/constants";
+import { find, isEmpty } from "lodash";
+import { UserRole } from "../../../../types/User/users";
+import { USER_ROLES_CONFIG } from "../../../../types/Global/roles";
 
 const MemberManagementForm = () => {
   const breakpoint = useBreakpoint();
@@ -46,7 +49,16 @@ const MemberManagementForm = () => {
   const { showDialog, hideDialog } = useMNDialogStore();
   const { isBlocked, reset } = useNavigationBlocker(uploadingOnprogress);
 
-  const userType = "company";
+  const userType =
+    authUser &&
+    !isEmpty(
+      find(
+        authUser?.roles,
+        (role: UserRole) => role.id === USER_ROLES_CONFIG[1].id
+      )
+    )
+      ? "company"
+      : "lgu";
   const templateUrl = MEMBER_UPLOAD_TEMPLATE[userType];
 
   const handleFileSelected = (file: File | null) => {
