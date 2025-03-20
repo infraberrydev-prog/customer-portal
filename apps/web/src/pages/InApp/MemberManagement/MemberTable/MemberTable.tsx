@@ -26,7 +26,7 @@ import { getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
-import { DEFAULT_MAX } from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -94,8 +94,6 @@ const MemberTable = () => {
       status: list?.Status,
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
-
-  console.log("filter ---- ", filter);
 
   const {
     isError,
@@ -202,9 +200,16 @@ const MemberTable = () => {
             <IonSearchbar
               placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
-              onIonInput={({ detail: { value } }) =>
-                handleSetSearchValue(value ?? "")
-              }
+              onIonInput={({ detail: { value } }) => {
+                if (
+                  value !== null &&
+                  DEFAULT_REGEX_VALIDATION.test(value ?? "")
+                ) {
+                  handleSetSearchValue(value ?? "");
+                } else {
+                  handleSetSearchValue("");
+                }
+              }}
               onIonClear={() => handleSetSearchValue("")}
               value={searchValue}
               maxlength={DEFAULT_MAX}
