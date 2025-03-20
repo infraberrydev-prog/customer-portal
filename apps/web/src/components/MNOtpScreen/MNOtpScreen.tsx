@@ -7,6 +7,7 @@ import MNOtpFields from "./MNOtpFields/MNOtpFields";
 import { FC, memo } from "react";
 import { useBreakpoint } from "../../utils/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { maskEmail } from "../../utils/lib/common";
 
 interface iMNOtpScreen {
   handleSubmitOTP: (otpCode: string) => void;
@@ -36,7 +37,9 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
             <IonLabel className="subtext">
               Verify your account by entering the code we sent to
             </IonLabel>
-            <IonLabel className="email">{emailAddressDisplay ?? "-"}</IonLabel>
+            <IonLabel className="email">
+              {maskEmail(emailAddressDisplay) ?? "-"}
+            </IonLabel>
           </div>
         </div>
         <MNOtpFields
