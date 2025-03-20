@@ -24,7 +24,7 @@ import { isEmpty } from "lodash";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
-import { DEFAULT_MAX } from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
 
 const moduleCheckItems = [
   {
@@ -93,6 +93,11 @@ const AuditTrailTable = () => {
   } = useQuery({
     queryKey: ["GET_AUDIT_TRAILS", page, filter],
     queryFn: async () => {
+      if (
+        !!filter.searchValue &&
+        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+      )
+        return null;
       const fetchData = await getAuditTrailData({ params: filter });
       console.info(fetchData);
       if (fetchData) {
@@ -191,9 +196,9 @@ const AuditTrailTable = () => {
             <IonSearchbar
               placeholder="Search user, module or action"
               className="mn-search-input at-search-input"
-              onIonInput={({ detail: { value } }) =>
-                handleSetSearchValue(value ?? "")
-              }
+              onIonInput={({ detail: { value } }) => {
+                handleSetSearchValue(value ?? "");
+              }}
               value={searchValue}
               maxlength={DEFAULT_MAX}
             />
