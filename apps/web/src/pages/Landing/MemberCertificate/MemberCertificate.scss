@@ -52,7 +52,7 @@
   z-index: 1;
   width: 100%;
   height: calc(100vh - 80px);
-  
+
   .member-cert-content-cntr {
     background-color: #f2f4f8;
     padding: 24px;
@@ -104,7 +104,10 @@
         display: flex;
         width: 50%;
         justify-content: space-between;
-
+        &.name {
+          width: 100%;
+          max-width: 320px;
+        }
         .mn-key-text {
           margin-bottom: 10px;
         }
@@ -126,7 +129,7 @@
 
         &.head {
           height: 52px;
-          background-color: #EFEFF0 !important;
+          background-color: #efeff0 !important;
           font-weight: 700;
         }
         div {
@@ -137,7 +140,7 @@
         }
 
         &:nth-child(odd) {
-          background-color: #F6F7F7; 
+          background-color: #f6f7f7;
         }
       }
     }
@@ -148,7 +151,7 @@
       width: 100%;
       align-items: center;
       .mc-footer-contact {
-        color: #ACADB0;
+        color: #acadb0;
         font-weight: 500;
         font-size: 12px;
         width: 205px;
