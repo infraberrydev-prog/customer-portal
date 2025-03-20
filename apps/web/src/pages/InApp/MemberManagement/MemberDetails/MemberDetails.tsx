@@ -9,14 +9,16 @@ import { createOutline } from "ionicons/icons";
 import PersonalInfoCard from "./ViewMemberDetails/PersonalInfoCard/PersonalInfoCard";
 import EmploymentInfoCard from "./ViewMemberDetails/EmploymentInfoCard/EmploymentInfoCard";
 import AddressInfoCard from "./ViewMemberDetails/AddressInfoCard/AddressInfoCard";
-import LinkedIdCard from "./ViewMemberDetails/LinkedIdCard/LinkedIdCard";
 import { MemberDetailsForm, useMemberManagementStore } from "../store";
 import { useEffect, useMemo } from "react";
 import EditMemberDetails from "./EditMemberDetails/EditMemberDetails";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useParams, useSearchParams } from "react-router-dom";
 import ROUTES_URL from "../../../../routes/constants/routes";
-import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
+import {
+  MEMBER_ACCOUNT_TYPE_CONFIG,
+  MEMBER_STATUS_CONFIG,
+} from "../../../../types/Global/constants";
 import { useMemberDetailsProvider } from "./provider";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "../../../../stores/global/forms";
@@ -25,6 +27,7 @@ import { showToast } from "../../../../components/MNToastMessage/MNToastMessage"
 import { updateMemberDetails } from "../../../../services/memberManagement";
 import { queryClient } from "../../../../routes/RouterQuery";
 import { FormDataInput, getModifiedFields } from "./util";
+import IdWidget from "./ViewMemberDetails/IdWidget/IdWidget";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -117,6 +120,7 @@ const MemberDetails = () => {
 
   const renderMemberDetails = useMemo(() => {
     if (!memberDetails) return;
+    console.log(memberDetails?.status);
     return (
       <FormProvider {...useFormMethods}>
         <div className="member-view-header">
@@ -162,9 +166,12 @@ const MemberDetails = () => {
         ) : (
           <div className="member-view-container">
             <PersonalInfoCard />
-            {memberDetails?.memberType === "employee" && <EmploymentInfoCard />}
+            {memberDetails?.memberType.code ===
+              MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoCard />}
             <AddressInfoCard />
-            {memberDetails?.status === "active" && <LinkedIdCard />}
+            {memberDetails?.status === MEMBER_STATUS_CONFIG.A.name && (
+              <IdWidget />
+            )}
           </div>
         )}
       </FormProvider>

@@ -1,0 +1,97 @@
+import "./IdWidget.scss";
+import { IonImg, IonLabel } from "@ionic/react";
+import { NoIDsIcon, VerifiedIcon } from "assets/index";
+import { useBreakpoint } from "utils/global";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
+import { isEmpty } from "lodash";
+import { getIdUrlByType } from "../../../../Profile/config";
+import { useMemberManagementStore } from "../../../store";
+import { shallow } from "zustand/shallow";
+
+const IdWidget = () => {
+  const breakpoint = useBreakpoint();
+  const { memberDetails } = useMemberManagementStore((store) => {
+    return {
+      memberDetails: store.memberDetails,
+    };
+  }, shallow);
+
+  const linkedIDs = memberDetails?.linkedIds || [];
+
+  return (
+    <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
+      <div className="mn-flex column gap-16">
+        <div className="id-title-btn-cntnr">
+          <div className="profile-details-subtitle">Linked IDs</div>
+        </div>
+        {!isEmpty(linkedIDs) ? (
+          linkedIDs.map((linkedId, index) => {
+            const mapLogo = getIdUrlByType(linkedId.type);
+            return (
+              <div
+                className="mn-card card-padding-16 mn-flex column gap-16"
+                key={`${linkedId.idNo}_${index}_${linkedId.type}`}
+              >
+                <div className={`id-logo-verified-container ${breakpoint}`}>
+                  <div className="id-type-label">{linkedId.description}</div>
+                  <div className="mn-flex gap-8">
+                    {mapLogo && (
+                      <IonImg className="mm-view-img" src={mapLogo} />
+                    )}
+                    {linkedId.isVerified && (
+                      <div className="id-verified-cntnr">
+                        Verified
+                        <VerifiedIcon className="verified-icon" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className="mn-flex wrap gap-8">
+                  <MNKeyValuePair keyText="ID Number" value={linkedId.idNo} />
+                  {linkedId.isVerified && (
+                    <MNKeyValuePair
+                      keyText="Date Verified"
+                      value={linkedId?.dateVerified || ""}
+                    />
+                  )}
+                </div>
+                {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
+                  <div className="mn-flex wrap gap-8">
+                    <div className="mn-flex column gap-8">
+                      <div className="profile-details-subtitle">ID Photos</div>
+                      <div className="mn-flex gap-8">
+                        {linkedId.frontIdUrl &&
+                          !isEmpty(linkedId.frontIdUrl) && (
+                            <MNThumbnailPhotoPreview
+                              image={linkedId.frontIdUrl || ""}
+                              title={linkedId.description}
+                              className="profile-image-thumbnails"
+                            />
+                          )}
+                        {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={linkedId.backIdUrl || ""}
+                            title={linkedId.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        ) : (
+          <div className={`no-ids ${breakpoint}`}>
+            {<NoIDsIcon className="no-ids-image" />}
+            <IonLabel className="no-ids-label">No linked IDs yet.</IonLabel>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default IdWidget;
