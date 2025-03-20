@@ -20,10 +20,15 @@ export const DEFAULT_MIN_MAX = {
     message: getMaxLengthValidationMsg(80),
   },
 };
+export const DEFAULT_DATE_FORMAT = "DD-MMM-YYYY";
+
+export const DEFAULT_NUMBER_ONLY = /^[0-9]+$/;
+export const DEFAULT_REGEX_VALIDATION =
+  /^(?!\s*$)(?!.*\s{2,})(N\/A|[A-Za-zÑñ.\- ]+)$/;
 
 export const DEFAULT_PATTERN = (fieldName: string) => ({
   pattern: {
-    value: /^(?!\s*$)(?!.*\s{2,})(N\/A|[A-Za-zÑñ.\- ]+)$/, // (?!.*\s{2,}) prevent two or more consecutive spaces
+    value: DEFAULT_REGEX_VALIDATION, // (?!.*\s{2,}) prevent two or more consecutive spaces
     message: `Invalid ${fieldName}`,
   },
 });
@@ -34,7 +39,3 @@ export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
     message: `Invalid ${fieldName}`,
   },
 });
-
-export const DEFAULT_DATE_FORMAT = "DD-MMM-YYYY";
-
-export const DEFAULT_NUMBER_ONLY = /^[0-9]+$/;

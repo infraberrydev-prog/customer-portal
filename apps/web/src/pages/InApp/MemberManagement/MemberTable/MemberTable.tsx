@@ -26,7 +26,7 @@ import { getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
-import { DEFAULT_MAX } from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -95,8 +95,6 @@ const MemberTable = () => {
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
-  console.log("filter ---- ", filter);
-
   const {
     isError,
     error,
@@ -104,6 +102,11 @@ const MemberTable = () => {
   } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
+      if (
+        !!filter.searchValue &&
+        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+      )
+        return null;
       const fetchData = await getMemberList({ ...filter });
       console.info("fetchData::", fetchData);
       if (fetchData) {
@@ -116,7 +119,7 @@ const MemberTable = () => {
         return null;
       }
     },
-    retry: 1,
+    retry: 0,
   });
   useMNDisplayError({
     isError,
@@ -141,7 +144,11 @@ const MemberTable = () => {
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
         />
-        <div className="member-management-note">Only Inactive status rows can be edited or deleted. Otherwise, kindly send us an email to <span className="mm-email">mediflex_contactus@medilink.ph</span>.</div>
+        <div className="member-management-note">
+          Only Inactive status rows can be edited or deleted. Otherwise, kindly
+          send us an email to{" "}
+          <span className="mm-email">mediflex_contactus@medilink.ph</span>.
+        </div>
         <MNPagination
           totalRows={totalRows}
           displayPerPage={10}
@@ -198,9 +205,10 @@ const MemberTable = () => {
             <IonSearchbar
               placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
-              onIonChange={({ detail: { value } }) =>
-                handleSetSearchValue(value ?? "")
-              }
+              onIonInput={({ detail: { value } }) => {
+                handleSetSearchValue(value ?? "");
+              }}
+              onIonClear={() => handleSetSearchValue("")}
               value={searchValue}
               maxlength={DEFAULT_MAX}
             />
