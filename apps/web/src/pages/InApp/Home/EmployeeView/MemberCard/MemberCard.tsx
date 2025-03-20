@@ -42,7 +42,7 @@ const MemberCard = () => {
       <IonLabel className="member-name">
         {memberData.firstName}{" "}
         {`${
-          memberData.middleName ? `${memberData.middleName?.charAt(0)}.` : ""
+          memberData.middleName ? `${memberData.middleName?.charAt(0)}.{" "}` : ""
         }`}
         {memberData.lastName}
       </IonLabel>
