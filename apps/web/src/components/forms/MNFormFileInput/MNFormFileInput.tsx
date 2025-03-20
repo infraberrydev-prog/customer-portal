@@ -159,12 +159,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
       control={control}
       rules={rules}
       render={() => (
-        <div
-          onDragEnter={handleDragEnter}
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-        >
+        <div>
           {!isEmpty(label) && (
             <IonLabel className={`mn-input-label ${breakpoint}`}>
               {label}
@@ -180,6 +175,10 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
             </IonLabel>
           )}
           <div
+            onDragEnter={handleDragEnter}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
             className={`file-upload-container ${breakpoint} ${
               isDragOver ? "drag-over" : ""
             }`}
