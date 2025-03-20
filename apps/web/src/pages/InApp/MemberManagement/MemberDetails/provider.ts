@@ -110,9 +110,7 @@ export const useMemberDetailsProvider = ({
       } as iPermanentAddressForm;
 
       setMemberDetails({
-        memberType: respMemberProfile?.employmentInformation.account
-          ? "employee"
-          : "lgu",
+        memberType: respMemberProfile?.employmentInformation.account.type,
         status: respMemberProfile?.profile.statusDescription ?? "", // status code
         linkedIds: respMemberProfile?.linkedIds,
         verifyIds: respMemberProfile?.verifyIds,

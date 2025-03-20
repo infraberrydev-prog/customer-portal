@@ -1,6 +1,7 @@
 import {
   CivilStatusType,
   GenderType,
+  MemberAccountType,
   MemberStatusType,
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
@@ -74,6 +75,7 @@ export interface iAccountInformation {
   name: string;
   orgContactNumber: string;
   orgAddress: iAddress;
+  type: iGenericLookUpObj<MemberAccountType>;
 }
 
 export interface iMemberAddresses {
