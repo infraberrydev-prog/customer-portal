@@ -6,8 +6,20 @@
 }
 
 .mn-image-thumbnail-preview {
-  .mn-thumbnail-preview-cta-close {
-    margin-top: 15px;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  .mn-thumbnail-img-preview {
+    &::part(image) {
+      height: 100%;
+      width: 100%;
+      max-width: 400px;
+      object-fit: contain;
+    }
   }
 }
 
