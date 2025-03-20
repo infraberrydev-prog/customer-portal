@@ -3,8 +3,6 @@ import QRCode from "react-qr-code";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import { eyeOffOutline, eyeOutline } from "ionicons/icons";
 import "./ViewMemberCardDetails.scss";
-import fxLogo from "assets/genericPNG/FXManufacturingLogo.png";
-//import photoId from "assets/genericPNG/generic-photo-id.png";
 import { MNButton } from "components/MNButton/MNButton";
 import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
@@ -12,7 +10,7 @@ import CardBackView from "./CardBackView/CardBackView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
-//import { useAuthStore } from "stores/global/auth";
+import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "../provider";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
@@ -20,10 +18,9 @@ import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const ViewMemberCardDetails = () => {
-  //const { authUser } = useAuthStore();
+  const { authUser } = useAuthStore();
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
-  //const cardNumber = "1234 5678 9012 0098";
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
@@ -47,7 +44,12 @@ const ViewMemberCardDetails = () => {
             }`}
           />
           <div className="vmc-details-header">
-            <IonImg className="vmc-img-company" src={fxLogo} />
+            {authUser && authUser.employmentInformation.account.logoUrl && (
+              <IonImg
+                className="vmc-img-company"
+                src={authUser.employmentInformation.account.logoUrl}
+              />
+            )}
             {showFrontView && (
               <div className="vmc-card-info-content">
                 <div className="photo-cntr">

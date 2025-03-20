@@ -27,15 +27,17 @@ const CardFrontView = () => {
           id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
       )
     );
-  const isVerifiedNatId =
-    isVerifiedIds &&
-    !isEmpty(
-      find(
-        memberData.verifiedIds,
-        (id: iMemberLinkedId) =>
-          id.type === VERIFY_IDS_CONFIG.nationalId.id && id.isVerified
-      )
-    );
+  const isVerifiedNatId = false;
+  // NOTE: Temporarily removed national ID. TODO: Uncomment this when National ID is decided.
+  // const isVerifiedNatId =
+  //   isVerifiedIds &&
+  //   !isEmpty(
+  //     find(
+  //       memberData.verifiedIds,
+  //       (id: iMemberLinkedId) =>
+  //         id.type === VERIFY_IDS_CONFIG.nationalId.id && id.isVerified
+  //     )
+  //   );
 
   return (
     <div className="vmc-details-body">

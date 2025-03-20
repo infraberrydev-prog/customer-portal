@@ -6,7 +6,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMemberManagementStore } from "../../../store";
 import { shallow } from "zustand/shallow";
 import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
-import { formatContactNumber } from "utils/global";
+import { formatCardNumber, formatContactNumber } from "utils/global";
 import dayjs from "dayjs";
 import { iGenericLookUpObj } from "types/Global/global";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
@@ -45,7 +45,7 @@ const PersonalInfoCard = () => {
               <div className="id-num-value">
                 {accountStatus === MEMBER_STATUS_CONFIG.A.name &&
                 memberDetails?.cardInfo
-                  ? memberDetails?.cardInfo.cardNumber
+                  ? formatCardNumber(memberDetails?.cardInfo.cardNumber)
                   : "-"}
               </div>
             </div>
