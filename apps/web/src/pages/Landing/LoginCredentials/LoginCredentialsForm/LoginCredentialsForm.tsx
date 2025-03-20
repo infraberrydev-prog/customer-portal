@@ -95,6 +95,7 @@ const LoginCredentialsForm = () => {
   const onSubmit: SubmitHandler<iLogInCredentialsForm> = async (data) => {
     const loginCredentialsData = {
       first_name: data.first_name,
+      middle_name: data.middle_name || "N/A",
       last_name: data.last_name,
       gender: String(data.gender.value),
       birth_year: data.birth_year,
