@@ -4,8 +4,6 @@ import { useBreakpoint } from "../../../utils/global";
 import IdWidget from "./IdWidget/IdWidget";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import { useEffect, useState } from "react";
-import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
-import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import ROUTES_URL from "../../../routes/constants/routes";
 import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
@@ -17,29 +15,8 @@ const MemberLinkedIds = () => {
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
 
   useEffect(() => {
-    setVerifyIds([
-      {
-        backIdUrl: "",
-        dateCreated: "2025-03-13T11:06:18.448Z",
-        dateVerified: "2025-03-13T11:06:18.448Z",
-        description: "Philippine Statistics Authority",
-        frontIdUrl: "",
-        idNo: "1231231231412",
-        isVerified: false,
-        type: "NI",
-      },
-      {
-        backIdUrl: philHealthIdBack,
-        dateCreated: "2025-03-13T11:06:18.448Z",
-        dateVerified: "2025-03-13T11:06:18.448Z",
-        description: "PhilHealth ID",
-        frontIdUrl: philHealthIdFront,
-        idNo: "1231231231412",
-        isVerified: true,
-        type: "PHI",
-      },
-    ]);
-  }, []);
+    setVerifyIds(authUser?.verifyIds || []);
+  }, [authUser?.verifyIds]);
 
   return (
     <MNPageNavAnimation>

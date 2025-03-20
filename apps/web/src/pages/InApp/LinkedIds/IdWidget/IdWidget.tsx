@@ -15,6 +15,7 @@ import { getIdUrlByType } from "../../Profile/config";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { isEmpty } from "lodash";
+import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
 
 interface IdWidgetProps {
   title?: string;
@@ -106,7 +107,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   </div>
                 </div>
                 <div className="mn-flex wrap gap-8">
-                  <MNKeyValuePair keyText="ID Number" value={linkedId.idNo} />
+                  <MNKeyValuePair
+                    keyText={
+                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                        ? "Philhealth Number"
+                        : "ID Number"
+                    }
+                    value={linkedId.idNo}
+                  />
                   {linkedId.isVerified && (
                     <MNKeyValuePair
                       keyText="Date Verified"
