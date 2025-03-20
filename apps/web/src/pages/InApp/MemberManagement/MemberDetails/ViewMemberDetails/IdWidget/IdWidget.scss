@@ -1,7 +1,17 @@
+.id-title-btn-cntnr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  .add-new-id-btn {
+    width: 150px;
+  }
+}
 .id-logo-verified-container {
   display: flex;
   align-items: center;
   gap: 16px;
+
   .id-type-label {
     font-size: 12px;
     font-size: 16px;
@@ -23,5 +33,12 @@
     .id-verified-cntnr {
       font-size: 11px;
     }
+  }
+}
+
+.profile-image-thumbnails {
+  .mn-thumbnail-img {
+    border: 2px solid #dcdee2;
+    border-radius: 2px;
   }
 }
