@@ -26,6 +26,7 @@ export const useMemberData = () => {
     employeeNumber: authUser?.employmentInformation.employeeId || "",
     employeePosition: authUser?.employmentInformation.position || "",
     dateHired: authUser?.employmentInformation.dateHired || "",
+    //employmentType: authUser?.employmentInformation.account.type.code || "",
     orgContactNumber:
       authUser?.employmentInformation.account.orgContactNumber || "",
     orgAddress: [

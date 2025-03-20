@@ -51,6 +51,7 @@ const MemberDetails = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
+  console.log("Member details: ", memberDetails);
 
   const { handleSubmit } = useFormMethods;
 
