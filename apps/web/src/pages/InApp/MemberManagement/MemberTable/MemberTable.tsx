@@ -116,7 +116,7 @@ const MemberTable = () => {
         return null;
       }
     },
-    retry: 1,
+    retry: 0,
   });
   useMNDisplayError({
     isError,
@@ -141,7 +141,11 @@ const MemberTable = () => {
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
         />
-        <div className="member-management-note">Only Inactive status rows can be edited or deleted. Otherwise, kindly send us an email to <span className="mm-email">mediflex_contactus@medilink.ph</span>.</div>
+        <div className="member-management-note">
+          Only Inactive status rows can be edited or deleted. Otherwise, kindly
+          send us an email to{" "}
+          <span className="mm-email">mediflex_contactus@medilink.ph</span>.
+        </div>
         <MNPagination
           totalRows={totalRows}
           displayPerPage={10}
@@ -198,9 +202,10 @@ const MemberTable = () => {
             <IonSearchbar
               placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
-              onIonChange={({ detail: { value } }) =>
+              onIonInput={({ detail: { value } }) =>
                 handleSetSearchValue(value ?? "")
               }
+              onIonClear={() => handleSetSearchValue("")}
               value={searchValue}
               maxlength={DEFAULT_MAX}
             />
