@@ -83,10 +83,10 @@ const MemberFileUpload: React.FC<{
 
   // Validate and send the file to the parent component
   const processFile = (file: File) => {
-    // if (!file.name.endsWith(".xlsx")) {
-    //   console.error("Please upload a valid .xlsx file.");
-    //   return;
-    // }
+    if (!file.name.endsWith(".xlsx")) {
+      console.error("Please upload a valid .xlsx file.");
+      return;
+    }
 
     setHasSelected(file);
     onFileSelected && onFileSelected(file);
@@ -333,7 +333,7 @@ const MemberFileUpload: React.FC<{
 
       <input
         type="file"
-        // accept=".xlsx"
+        accept=".xlsx"
         ref={fileInputRef}
         onChange={handleFileInputChange}
         style={{ display: "none" }}
