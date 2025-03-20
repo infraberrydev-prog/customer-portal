@@ -129,19 +129,12 @@ const ProfileInfoWidget = () => {
           />
           <MNKeyValuePair
             keyText="Place of Birth - Province"
-            value={
-              authUser?.profile?.placeOfBirth?.province.code === "000000000"
-                ? "Overseas"
-                : authUser?.profile?.placeOfBirth?.province?.description
-            }
+            value={authUser?.profile?.placeOfBirth?.province?.description}
           />
           <MNKeyValuePair
             keyText="Place of Birth - Municipality / City"
             value={
-              authUser?.profile?.placeOfBirth?.cityMunicipality.code ===
-              "000000000"
-                ? "Overseas"
-                : authUser?.profile?.placeOfBirth?.cityMunicipality?.description
+              authUser?.profile?.placeOfBirth?.cityMunicipality?.description
             }
           />
         </div>
