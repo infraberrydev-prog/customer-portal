@@ -32,6 +32,8 @@ import { isEmpty } from "lodash";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { AxiosError } from "axios";
+import { getMaxLengthValidationMsg } from "../../../../utils/lib/validations";
+import { useMemo } from "react";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -50,14 +52,11 @@ const LinkAnId = () => {
   const { authUser } = useAuthStore();
 
   const useFormMethods = useForm<iLinkAnIdForm>({
-    mode: "onChange",
+    mode: "all",
     reValidateMode: "onChange",
   });
 
-  const {
-    handleSubmit,
-    formState: { isValid, isLoading },
-  } = useFormMethods;
+  const { handleSubmit, watch } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -87,6 +86,10 @@ const LinkAnId = () => {
     maxlength: 13,
     rules: {
       required: "Please enter ID Number",
+      maxLength: {
+        value: 13,
+        message: getMaxLengthValidationMsg(13),
+      },
     },
   };
 
@@ -190,6 +193,19 @@ const LinkAnId = () => {
     }
   };
 
+  const watchSelectedID = watch("selectId");
+  const watchIdNo = watch("idNumber");
+  const watchFrontId = watch("idPhotoFront");
+
+  const hasEmptyFields = useMemo(() => {
+    const fieldsEmpty =
+      isEmpty(watchSelectedID) ||
+      isEmpty(watchIdNo) ||
+      watchFrontId === undefined ||
+      watchFrontId === null;
+    return fieldsEmpty;
+  }, [watchSelectedID, watchIdNo, watchFrontId]);
+
   return (
     <MNPageNavAnimation>
       <div className={`link-id-details-page ${breakpoint}`}>
@@ -232,10 +248,11 @@ const LinkAnId = () => {
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
                 isFormComponent
+                disabled={hasEmptyFields}
                 onClick={handleSubmit(onSubmit)}
-                disabled={!isValid || isLoading}
-                children={<>Confirm</>}
-              />
+              >
+                Confirm
+              </MNButton>
             </div>
           </div>
         </FormProvider>

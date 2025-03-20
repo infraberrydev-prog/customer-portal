@@ -14,8 +14,9 @@ import { iMemberLinkedId } from "../../../../types/User/users";
 import { getIdUrlByType } from "../../Profile/config";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
-import { isEmpty } from "lodash";
+import { compact, filter, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
+import { formatPhicNumber } from "../../../../utils/lib/common";
 
 interface IdWidgetProps {
   title?: string;
@@ -31,10 +32,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const allowed =
-    idWidgetType === "verified"
-      ? memberLinkedIds?.some((i) => i.isVerified)
-      : true;
+  const hideVerifyIdBtn =
+    idWidgetType === "verified" &&
+    isEmpty(
+      compact(filter(memberLinkedIds, (id: iMemberLinkedId) => id.isVerified))
+    );
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -56,7 +58,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       handleRedirect();
     }
   };
-
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
@@ -68,7 +69,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               ? "Other IDs"
               : title}
           </div>
-          {memberLinkedIds && memberLinkedIds.length > 0 && allowed && (
+          {memberLinkedIds && memberLinkedIds.length > 0 && hideVerifyIdBtn && (
             <MNButton
               className="add-ids-btn"
               fill="outline"
@@ -88,7 +89,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
           )}
         </div>
         {/* ID Cards */}
-        {memberLinkedIds && memberLinkedIds.length > 0 && allowed ? (
+        {memberLinkedIds && memberLinkedIds.length > 0 ? (
           memberLinkedIds.map((linkedId, index) => {
             const mapLogo = getIdUrlByType(linkedId.type);
             return (
@@ -117,7 +118,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                         ? "Philhealth Number"
                         : "ID Number"
                     }
-                    value={linkedId.idNo}
+                    value={
+                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                        ? formatPhicNumber(linkedId.idNo)
+                        : linkedId.idNo
+                    }
                   />
                   {linkedId.isVerified && (
                     <MNKeyValuePair

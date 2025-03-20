@@ -8,6 +8,10 @@ import { compact, concat, isEmpty } from "lodash";
 import { getIdUrlByType } from "../../../../Profile/config";
 import { useMemberManagementStore } from "../../../store";
 import { shallow } from "zustand/shallow";
+import { VERIFY_IDS_CONFIG } from "../../../../../../types/Global/constants";
+import { formatPhicNumber } from "../../../../../../utils/lib/common";
+import dayjs from "dayjs";
+import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
@@ -49,11 +53,24 @@ const IdWidget = () => {
                   </div>
                 </div>
                 <div className="mn-flex wrap gap-8">
-                  <MNKeyValuePair keyText="ID Number" value={linkedId.idNo} />
+                  <MNKeyValuePair
+                    keyText={
+                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                        ? "Philhealth Number"
+                        : "ID Number"
+                    }
+                    value={
+                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                        ? formatPhicNumber(linkedId.idNo)
+                        : linkedId.idNo
+                    }
+                  />
                   {linkedId.isVerified && (
                     <MNKeyValuePair
                       keyText="Date Verified"
-                      value={linkedId?.dateVerified || ""}
+                      value={dayjs(linkedId?.dateVerified || "").format(
+                        DEFAULT_DATE_FORMAT
+                      )}
                     />
                   )}
                 </div>

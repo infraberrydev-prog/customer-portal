@@ -7,10 +7,24 @@ import ROUTES_URL from "../../../routes/constants/routes";
 import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { iMemberLinkedId } from "../../../types/User/users";
+import { compact, concat, filter } from "lodash";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+
+  const allLinkIds = compact(
+    concat(authUser?.verifyIds, authUser?.linkedIds) || []
+  );
+
+  const filterNotVerifiedIds = filter(
+    allLinkIds,
+    (ids: iMemberLinkedId) => !ids.isVerified
+  );
+  const filterVerifiedIds = filter(
+    allLinkIds,
+    (ids: iMemberLinkedId) => ids.isVerified
+  );
 
   return (
     <MNPageNavAnimation>
@@ -21,18 +35,12 @@ const MemberLinkedIds = () => {
           <IdWidget
             title="Verified IDs"
             idWidgetType="verified"
-            memberLinkedIds={authUser && authUser?.verifyIds
-              ? (authUser?.verifyIds as iMemberLinkedId[])
-              : []}
+            memberLinkedIds={filterVerifiedIds}
           />
           <IdWidget
             title="Other IDs"
             idWidgetType="other"
-            memberLinkedIds={
-              authUser && authUser?.linkedIds
-                ? (authUser?.linkedIds as iMemberLinkedId[])
-                : []
-            }
+            memberLinkedIds={filterNotVerifiedIds}
           />
         </div>
       </div>
