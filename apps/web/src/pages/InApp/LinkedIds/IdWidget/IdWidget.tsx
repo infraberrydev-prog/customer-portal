@@ -1,3 +1,4 @@
+import { memo } from "react";
 import "./IdWidget.scss";
 import { IonIcon, IonImg, IonLabel } from "@ionic/react";
 import { NoIDsIcon, VerifiedIcon } from "assets/index";
@@ -32,11 +33,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const hideVerifyIdBtn =
-    idWidgetType === "verified" &&
-    isEmpty(
-      compact(filter(memberLinkedIds, (id: iMemberLinkedId) => id.isVerified))
-    );
+  const hideVerifyIdBtn = isEmpty(
+    compact(filter(memberLinkedIds, (id: iMemberLinkedId) => id.isVerified))
+  );
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -58,6 +57,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       handleRedirect();
     }
   };
+
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
@@ -195,4 +195,4 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   );
 };
 
-export default IdWidget;
+export default memo(IdWidget);
