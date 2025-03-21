@@ -50,6 +50,7 @@ const MNHeader = ({
             {
               icon: <IonIcon src={personOutline} />,
               text: "Profile",
+              disabled: !isVerifiedAllowedRole,
               handleOnClick: () => {
                 goTo(ROUTES_URL.profile.index, location.pathname);
               },

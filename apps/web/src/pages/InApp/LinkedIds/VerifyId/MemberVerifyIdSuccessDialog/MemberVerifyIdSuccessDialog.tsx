@@ -48,7 +48,7 @@ const MemberVerifyIdSuccessDialog = ({
             goTo(ROUTES_URL.memberLinkedIds.index);
           }}
         >
-          Close ({`${timer}s`})
+          Okay
         </MNButton>
       </div>
     </div>
