@@ -31,7 +31,10 @@ const ViewMemberCardDetails = () => {
 
   // Function to mask all but the last 4 digits
   const maskNumber = (text: string) => {
-    return text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ");
+    return text.replace(
+      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
+      "**** **** **** "
+    );
   };
 
   return (
@@ -75,8 +78,8 @@ const ViewMemberCardDetails = () => {
                         memberData.middleName
                           ? `${memberData.middleName?.charAt(0)}.`
                           : ""
-                      }`}
-                      {" "}{memberData.lastName}
+                      }`}{" "}
+                      {memberData.lastName}
                     </IonLabel>
                     <IonLabel className="vmc-member-id">
                       <span>
