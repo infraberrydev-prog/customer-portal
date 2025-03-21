@@ -16,7 +16,7 @@ const AddressInfoCard = () => {
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Current Address</div>
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
             value={memberDetails.currentStreetAddress}
@@ -36,7 +36,7 @@ const AddressInfoCard = () => {
             }
           />
         </div>
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="ZIP Code"
             value={memberDetails.currentZipCode}
@@ -45,7 +45,7 @@ const AddressInfoCard = () => {
 
         <div className="profile-details-subtitle">Permanent Address</div>
 
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
             value={memberDetails.permanentStreetAddress}
@@ -65,7 +65,7 @@ const AddressInfoCard = () => {
             }
           />
         </div>
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="ZIP Code"
             value={memberDetails.permanentZipCode}

@@ -19,7 +19,7 @@ const EmploymentInfoCard = () => {
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Employment Information</div>
 
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Employee Number"
             value={memberDetails.employeeNumber}
@@ -33,7 +33,7 @@ const EmploymentInfoCard = () => {
           <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Work Email Address"
             value={memberDetails.workEmailAddress}

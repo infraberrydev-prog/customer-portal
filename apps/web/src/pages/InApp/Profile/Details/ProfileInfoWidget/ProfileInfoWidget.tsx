@@ -62,7 +62,7 @@ const ProfileInfoWidget = () => {
 
         {/* Member Information Section */}
         <div className="profile-details-subtitle">Member Information</div>
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="First Name"
             value={authUser?.profile?.personal?.firstName}
@@ -81,7 +81,7 @@ const ProfileInfoWidget = () => {
           />
         </div>
 
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={String(authUser?.profile?.personal?.email)}
@@ -102,7 +102,7 @@ const ProfileInfoWidget = () => {
           />
         </div>
 
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
             value={
@@ -124,7 +124,7 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex content-container wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
             value={authUser?.profile?.placeOfBirth?.country.description}
