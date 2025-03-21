@@ -13,59 +13,61 @@ const CardBackView = () => {
 
   return (
     <>
-      <div className="vmc-details-body large-margin-top">
-        <IonLabel className="vmc-details-title">
-          Employment Information
-        </IonLabel>
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Employee Number"
-              value={memberData.employeeNumber}
-            />
-          </div>
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Position"
-              value={memberData.employeePosition}
-            />
-          </div>
-        </div>
-        <div className="mn-flex wrap fields">
-          <KeyValuePair keyText="Hire Date" value={memberData.dateHired} />
-        </div>
-        <div className="mn-flex wrap fields">
-          <KeyValuePair
-            keyText="Organization Contact Number"
-            value={String(formatContactNumber(memberData.orgContactNumber))}
-          />
-        </div>
-        <div className="mn-flex wrap fields">
-          <KeyValuePair
-            className="no-ellipsis"
-            keyText="Organization Address"
-            value={memberData.orgAddress}
-          />
-        </div>
-        <div className="sign-back-cntr">
-          <div className="e-signature-cntr">
-            <div className="e-sign-label">Authorized Signatory</div>
-            {!isEmpty(memberData.authorizedESig) && (
-              <IonImg
-                className="e-sign-back-photo"
-                src={memberData.authorizedESig}
+      {memberData?.employmentType === "C" && (
+        <div className="vmc-details-body large-margin-top">
+          <IonLabel className="vmc-details-title">
+            Employment Information
+          </IonLabel>
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Employee Number"
+                value={memberData.employeeNumber}
               />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Position"
+                value={memberData.employeePosition}
+              />
+            </div>
+          </div>
+          <div className="mn-flex wrap fields">
+            <KeyValuePair keyText="Hire Date" value={memberData.dateHired} />
+          </div>
+          <div className="mn-flex wrap fields">
+            <KeyValuePair
+              keyText="Organization Contact Number"
+              value={String(formatContactNumber(memberData.orgContactNumber))}
+            />
+          </div>
+          <div className="mn-flex wrap fields">
+            <KeyValuePair
+              className="no-ellipsis"
+              keyText="Organization Address"
+              value={memberData.orgAddress}
+            />
+          </div>
+          <div className="sign-back-cntr">
+            <div className="e-signature-cntr">
+              <div className="e-sign-label">Authorized Signatory</div>
+              {!isEmpty(memberData.authorizedESig) && (
+                <IonImg
+                  className="e-sign-back-photo"
+                  src={memberData.authorizedESig}
+                />
+              )}
+            </div>
+            {!isEmpty(memberData.authorizedESig) ? (
+              <IonLabel className="e-sign-name">
+                {memberData.authorizedSignatory}
+              </IonLabel>
+            ) : (
+              "-"
             )}
           </div>
-          {!isEmpty(memberData.authorizedESig) ? (
-            <IonLabel className="e-sign-name">
-              {memberData.authorizedSignatory}
-            </IonLabel>
-          ) : (
-            "-"
-          )}
         </div>
-      </div>
+      )}
       <div className="vmc-details-body">
         <IonLabel className="vmc-details-title">
           In case of emergency, please notify:
