@@ -54,7 +54,7 @@ const PersonalInfoCard = () => {
 
         {/* Member Information Section */}
         <div className="profile-details-subtitle">Member Information</div>
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex content-container wrap gap-8">
           <MNKeyValuePair
             keyText="First Name"
             value={memberDetails?.firstName}
@@ -70,7 +70,7 @@ const PersonalInfoCard = () => {
           />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex content-container wrap gap-8">
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={memberDetails?.personalEmailAddress}
@@ -95,7 +95,7 @@ const PersonalInfoCard = () => {
           />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex content-container wrap gap-8">
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
             value={memberDetails?.mothersMaidenName}
@@ -112,9 +112,11 @@ const PersonalInfoCard = () => {
               (memberDetails?.nationality as iGenericLookUpObj).description
             }
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex content-container wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
             value={
@@ -136,6 +138,8 @@ const PersonalInfoCard = () => {
                 .description
             }
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
       </div>
     </div>
