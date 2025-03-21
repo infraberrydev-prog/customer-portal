@@ -11,6 +11,7 @@ import { useAuthStore } from "stores/global/auth";
 import { iAccountProfile } from "types/User/account";
 import { IonLabel } from "@ionic/react";
 import { NoUploadedDocumentsIcon } from "assets/index";
+import { UPLOADED_DOCUMENTS } from "./config";
 
 const BREADCRUMBS_ITEMS = [
   { url: ROUTES_URL.profile.index, text: "Organization Profile" },
@@ -74,7 +75,9 @@ const CompanyProfile = () => {
               )}
               <div className="company-details-content cols-2">
                 <p className="company-label">Industry</p>
-                <p className="company-text">{organizationProfile?.industry || 'N/A'}</p>
+                <p className="company-text">
+                  {organizationProfile?.industry || "N/A"}
+                </p>
               </div>
             </div>
             {/* <div className="company-details-content">
@@ -319,7 +322,59 @@ const CompanyProfile = () => {
             {organizationProfile?.uploadedDocuments &&
             organizationProfile?.uploadedDocuments?.length > 0 ? (
               <div className="company-details-content-row">
-                {organizationProfile?.uploadedDocuments?.map(
+                {UPLOADED_DOCUMENTS.map((docs, index) => {
+                  const uploadedDocument =
+                    organizationProfile?.uploadedDocuments.find(
+                      (item) => item.type === docs.type
+                    );
+                  console.info(index, uploadedDocument);
+                  return (
+                    <div
+                      key={index}
+                      className="company-details-content file-container"
+                    >
+                      <p className="company-label">
+                        {uploadedDocument?.description || docs.description}
+                      </p>
+                      <div className="file-content">
+                        <div className="file-content-desc">
+                          <div className="file-icon">
+                            {uploadedDocument?.url ? (
+                              <FileIcon className="file" />
+                            ) : (
+                              <NoUploadedDocumentsIcon className="icon" />
+                            )}
+                          </div>
+                          <div className="file-title">
+                            <span
+                              className={`filename ${
+                                uploadedDocument?.name ? "" : "no-file"
+                              }`}
+                            >
+                              {uploadedDocument?.name || docs?.name}
+                            </span>
+                            {uploadedDocument?.url && (
+                              <span className="filesize">5.0MB</span>
+                            )}
+                          </div>
+                        </div>
+                        <div className="file-cta">
+                          {uploadedDocument?.url && (
+                            <button
+                              className="file-cta-btn"
+                              onClick={() =>
+                                window.open(uploadedDocument?.url, "_blank")
+                              }
+                            >
+                              Download
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+                {/* {organizationProfile?.uploadedDocuments?.map(
                   (uploadedDocument, index) => (
                     <div
                       key={index}
@@ -353,7 +408,7 @@ const CompanyProfile = () => {
                       </div>
                     </div>
                   )
-                )}
+                )} */}
               </div>
             ) : (
               <div className="no-uploaded-documents-container">
