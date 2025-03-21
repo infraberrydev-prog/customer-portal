@@ -19,7 +19,7 @@ const EmploymentInfoCard = () => {
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Employment Information</div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex content-container wrap gap-8">
           <MNKeyValuePair
             keyText="Employee Number"
             value={memberDetails.employeeNumber}
@@ -29,9 +29,11 @@ const EmploymentInfoCard = () => {
             keyText="Hire Date"
             value={dayjs(memberDetails.hireDate).format(DEFAULT_DATE_FORMAT)}
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex content-container wrap gap-8">
           <MNKeyValuePair
             keyText="Work Email Address"
             value={memberDetails.workEmailAddress}
