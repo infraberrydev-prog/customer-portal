@@ -1,0 +1,54 @@
+.mm-linked-ids-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1647px;
+  height: 100%;
+  min-height: calc(100vh - 132px);
+  padding: 24px;
+
+  .mm-linked-ids-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+  }
+}
+.mm-linked-ids-container {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .mm-linked-ids-title {
+    font-size: 24px;
+    line-height: 40px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #21272a;
+  }
+
+  .mm-linked-ids-subtitle {
+    color: #21272a;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    .mm-view-verify-content {
+      display: flex;
+      color: #13adea;
+      gap: 10px;
+      align-items: center;
+
+      .mm-view-img {
+        width: 66px;
+      }
+    }
+  }
+}

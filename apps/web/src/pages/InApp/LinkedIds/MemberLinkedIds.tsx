@@ -28,10 +28,10 @@ const MemberLinkedIds = () => {
 
   return (
     <MNPageNavAnimation>
-      <div className={`profile-details-page ${breakpoint}`}>
+      <div className={`mm-linked-ids-page ${breakpoint}`}>
         <MNBackButton label="Back" backUrl={ROUTES_URL.home.index} />
-        <div className="profile-details-header">Your Linked IDs</div>
-        <div className="profile-details-container">
+        <div className="mm-linked-ids-header">Your Linked IDs</div>
+        <div className="mm-linked-ids-container">
           <IdWidget
             title="Verified IDs"
             idWidgetType="verified"
