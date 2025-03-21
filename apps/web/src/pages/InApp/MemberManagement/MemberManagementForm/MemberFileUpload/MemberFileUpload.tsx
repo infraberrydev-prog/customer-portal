@@ -6,6 +6,7 @@ import {
   SuccessStarsIcon,
   SuccessOutlinedGray,
   XLSIcon,
+  FileIconError,
 } from "assets/index";
 import { trashOutline } from "ionicons/icons";
 import { IonIcon, IonProgressBar } from "@ionic/react";
@@ -210,13 +211,17 @@ const MemberFileUpload: React.FC<{
         <div className="selected-file-container">
           <div
             className={`member-selected-file ${
-              hasExceededSize ? "has-error" : ""
-            }`}
+              hasExceededSize || uploadError ? "has-error" : ""
+            } `}
           >
             <div className="file-content">
               <div className="file-content-desc">
                 <div className="file-icon">
-                  <FileIcon />
+                  {hasExceededSize || uploadError ? (
+                    <FileIconError />
+                  ) : (
+                    <FileIcon />
+                  )}
                 </div>
                 <div className="file-title">
                   <span className="filename">{hasSelected?.name}</span>
@@ -330,7 +335,6 @@ const MemberFileUpload: React.FC<{
           )}
         </div>
       )}
-
       <input
         type="file"
         accept=".xlsx"
