@@ -6,6 +6,7 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import { useMemberData } from "../../provider";
 import { formatContactNumber } from "../../../../../../../utils/global";
 import { isEmpty } from "lodash";
+import { MEMBER_ACCOUNT_TYPE_CONFIG } from "types/Global/constants";
 
 const CardBackView = () => {
   //const { authUser } = useAuthStore();
@@ -13,7 +14,7 @@ const CardBackView = () => {
 
   return (
     <>
-      {memberData?.employmentType === "C" && (
+      {memberData?.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
         <div className="vmc-details-body large-margin-top">
           <IonLabel className="vmc-details-title">
             Employment Information
