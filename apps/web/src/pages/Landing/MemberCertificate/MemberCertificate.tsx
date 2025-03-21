@@ -37,7 +37,7 @@ const MemberCertificate = () => {
             <SiteLogo className="member-cert-logo" />
             <div className="member-cert-contents">
               <div className="member-cert-card">
-                <div className="mc-row">
+                <div className="mc-row name">
                   <KeyValuePair
                     keyText="Full Name"
                     value={memberData?.memberDetails?.name || ""}
