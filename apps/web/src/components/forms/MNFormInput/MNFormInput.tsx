@@ -131,7 +131,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     if (
       noInputChck &&
       inputWithNoCheckValue !== undefined &&
-      inputWithNoCheckValue === ""
+      inputWithNoCheckValue === DEFAULT_NO_VALUE
     ) {
       setNoInputValue(true);
       clearErrors(name);

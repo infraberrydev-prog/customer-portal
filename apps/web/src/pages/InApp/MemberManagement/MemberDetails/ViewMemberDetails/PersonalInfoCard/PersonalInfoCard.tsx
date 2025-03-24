@@ -5,7 +5,6 @@ import { UserIcon } from "assets/index";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMemberManagementStore } from "../../../store";
 import { shallow } from "zustand/shallow";
-import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
 import { formatCardNumber, formatContactNumber } from "utils/global";
 import dayjs from "dayjs";
 import { iGenericLookUpObj } from "types/Global/global";
@@ -43,8 +42,7 @@ const PersonalInfoCard = () => {
               </div>
               <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
-                {accountStatus === MEMBER_STATUS_CONFIG.A.name &&
-                memberDetails?.cardInfo
+                {memberDetails?.cardInfo && memberDetails?.cardInfo
                   ? formatCardNumber(memberDetails?.cardInfo.cardNumber)
                   : "-"}
               </div>

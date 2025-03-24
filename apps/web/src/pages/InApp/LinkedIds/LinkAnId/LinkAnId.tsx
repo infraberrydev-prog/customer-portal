@@ -32,7 +32,11 @@ import { isEmpty } from "lodash";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { AxiosError } from "axios";
-import { getMaxLengthValidationMsg } from "../../../../utils/lib/validations";
+import {
+  DEFAULT_ID_MAX,
+  getMaxLengthValidationMsg,
+  ID_PATTERN,
+} from "../../../../utils/lib/validations";
 import { useMemo } from "react";
 
 interface iLinkAnIdForm {
@@ -83,13 +87,14 @@ const LinkAnId = () => {
     type: "text",
     placeholder: "Enter ID Number",
     showRequiredMarker: true,
-    maxlength: 13,
+    maxlength: DEFAULT_ID_MAX,
     rules: {
       required: "Please enter ID Number",
       maxLength: {
-        value: 13,
-        message: getMaxLengthValidationMsg(13),
+        value: DEFAULT_ID_MAX,
+        message: getMaxLengthValidationMsg(DEFAULT_ID_MAX),
       },
+      ...ID_PATTERN("ID Number"),
     },
   };
 
