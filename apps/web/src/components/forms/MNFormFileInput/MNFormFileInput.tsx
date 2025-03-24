@@ -3,7 +3,7 @@ import { IonIcon, IonLabel } from "@ionic/react";
 import { trashOutline } from "ionicons/icons";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { FileIcon } from "assets/index";
+import { FileIcon, FileIconError } from "assets/index";
 import FileRemovalConfirmation from "pages/InApp/MemberManagement/MemberManagementForm/FileRemovalConfirmation/FileRemovalConfirmation";
 import "./MNFormFileInput.scss";
 import { useBreakpoint } from "utils/global";
@@ -200,7 +200,11 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                     <div className="file-content">
                       <div className="file-content-desc">
                         <div className="file-icon">
-                          <FileIcon />
+                          {hasExceededSize || errors ? (
+                            <FileIconError />
+                          ) : (
+                            <FileIcon />
+                          )}
                         </div>
                         <div className="file-title">
                           <span className="filename">{hasSelected?.name}</span>
