@@ -9,7 +9,7 @@ const EmploymentInfoWidget = () => {
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Employment Information</div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Employee Number"
             value={authUser?.employmentInformation?.employeeId}
@@ -22,9 +22,11 @@ const EmploymentInfoWidget = () => {
             keyText="Hire Date"
             value={authUser?.employmentInformation?.dateHired}
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Work Email Address"
             value={authUser?.employmentInformation?.workEmailAddress}
@@ -37,6 +39,8 @@ const EmploymentInfoWidget = () => {
             keyText="TIN"
             value={authUser?.employmentInformation?.tinNumber}
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
       </div>
     </div>
