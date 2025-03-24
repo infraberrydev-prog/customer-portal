@@ -65,17 +65,16 @@ const IdWidget = () => {
                         : linkedId.idNo
                     }
                   />
-                  {linkedId.isVerified ? (
+                  <MNKeyValuePair
+                    keyText="Date Added"
+                    value={dayjs(linkedId?.dateCreated || "").format(
+                      DEFAULT_DATE_FORMAT
+                    )}
+                  />
+                  {linkedId.isVerified && (
                     <MNKeyValuePair
                       keyText="Date Verified"
                       value={dayjs(linkedId?.dateVerified || "").format(
-                        DEFAULT_DATE_FORMAT
-                      )}
-                    />
-                  ) : (
-                    <MNKeyValuePair
-                      keyText="Date Added"
-                      value={dayjs(linkedId?.dateCreated || "").format(
                         DEFAULT_DATE_FORMAT
                       )}
                     />
