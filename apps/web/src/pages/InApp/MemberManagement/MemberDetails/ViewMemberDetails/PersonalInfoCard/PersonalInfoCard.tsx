@@ -5,7 +5,6 @@ import { UserIcon } from "assets/index";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMemberManagementStore } from "../../../store";
 import { shallow } from "zustand/shallow";
-import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
 import { formatCardNumber, formatContactNumber } from "utils/global";
 import dayjs from "dayjs";
 import { iGenericLookUpObj } from "types/Global/global";
@@ -43,8 +42,7 @@ const PersonalInfoCard = () => {
               </div>
               <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
-                {accountStatus === MEMBER_STATUS_CONFIG.A.name &&
-                memberDetails?.cardInfo
+                {memberDetails?.cardInfo && memberDetails?.cardInfo
                   ? formatCardNumber(memberDetails?.cardInfo.cardNumber)
                   : "-"}
               </div>
@@ -54,7 +52,7 @@ const PersonalInfoCard = () => {
 
         {/* Member Information Section */}
         <div className="profile-details-subtitle">Member Information</div>
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="First Name"
             value={memberDetails?.firstName}
@@ -70,7 +68,7 @@ const PersonalInfoCard = () => {
           />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={memberDetails?.personalEmailAddress}
@@ -95,7 +93,7 @@ const PersonalInfoCard = () => {
           />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
             value={memberDetails?.mothersMaidenName}
@@ -112,9 +110,11 @@ const PersonalInfoCard = () => {
               (memberDetails?.nationality as iGenericLookUpObj).description
             }
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex wrap gap-8">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
             value={
@@ -136,6 +136,8 @@ const PersonalInfoCard = () => {
                 .description
             }
           />
+          {/* Do not remove: Empty element to match responsive layout */}
+          <MNKeyValuePair keyText="" value={" "} />
         </div>
       </div>
     </div>

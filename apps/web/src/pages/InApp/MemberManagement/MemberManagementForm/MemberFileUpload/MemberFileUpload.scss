@@ -81,11 +81,12 @@
             justify-content: center;
             border-radius: 20px;
             margin-right: 10px;
-            svg {
-              path {
-                stroke: #005826;
-              }
-            }
+            // Note: SVG styling removed as file icons has already stroke colors. Put back if needed.
+            // svg {
+            //   path {
+            //     stroke: #005826;
+            //   }
+            // }
           }
 
           .file-title {
@@ -244,4 +245,5 @@
   color: #b70000;
   font-weight: 400;
   font-size: 12px;
+  width: 100%;
 }

@@ -12,18 +12,27 @@ import { useNavigateAnimation } from "../../../../../utils/hooks/useNavigateAnim
 // import { useMNDialogStore } from "../../../../../components/MNDialog/store";
 // import ShareInfoConsentDialog from "../../../MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import ROUTES_URL from "../../../../../routes/constants/routes";
-import { compact, concat, isEmpty } from "lodash";
+import { compact, concat, filter, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../../types/Global/constants";
 import { formatPhicNumber } from "../../../../../utils/lib/common";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../../utils/lib/validations";
+import { iMemberLinkedId } from "../../../../../types/User/users";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
 
   const linkedIDs =
-    compact(concat(authUser?.verifyIds, authUser?.linkedIds)) || [];
+    compact(
+      concat(
+        filter(
+          authUser?.verifyIds,
+          (verifyID: iMemberLinkedId) => verifyID.isVerified
+        ),
+        authUser?.linkedIds
+      )
+    ) || [];
 
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -94,6 +103,12 @@ const IdWidget = () => {
                         ? formatPhicNumber(linkedId.idNo)
                         : linkedId.idNo
                     }
+                  />
+                  <MNKeyValuePair
+                    keyText="Date Added"
+                    value={dayjs(linkedId?.dateCreated || "").format(
+                      DEFAULT_DATE_FORMAT
+                    )}
                   />
                   {linkedId.isVerified && (
                     <MNKeyValuePair

@@ -85,13 +85,14 @@
             border-radius: 10px;
             padding: 5px;
             width: 100px;
-            height: 100px;
+            height: 86px;
           }
           .vmc-personal-card-info {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            max-width: 164px;
           }
 
           .vmc-member-name {
@@ -99,6 +100,7 @@
             color: #21272a;
             font-weight: 700;
             font-size: 20px;
+            text-align: center;
           }
 
           .vmc-member-id {

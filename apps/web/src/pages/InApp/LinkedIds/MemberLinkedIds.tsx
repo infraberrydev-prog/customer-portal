@@ -17,10 +17,6 @@ const MemberLinkedIds = () => {
     concat(authUser?.verifyIds, authUser?.linkedIds) || []
   );
 
-  const filterNotVerifiedIds = filter(
-    allLinkIds,
-    (ids: iMemberLinkedId) => !ids.isVerified
-  );
   const filterVerifiedIds = filter(
     allLinkIds,
     (ids: iMemberLinkedId) => ids.isVerified
@@ -40,7 +36,7 @@ const MemberLinkedIds = () => {
           <IdWidget
             title="Other IDs"
             idWidgetType="other"
-            memberLinkedIds={filterNotVerifiedIds}
+            memberLinkedIds={authUser?.linkedIds}
           />
         </div>
       </div>
