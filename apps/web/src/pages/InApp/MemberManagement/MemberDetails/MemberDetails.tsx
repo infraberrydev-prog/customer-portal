@@ -170,7 +170,8 @@ const MemberDetails = () => {
             {memberDetails?.memberType.code ===
               MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoCard />}
             <AddressInfoCard />
-            {memberDetails?.status === MEMBER_STATUS_CONFIG.A.name && (
+            {(memberDetails?.status === MEMBER_STATUS_CONFIG.A.name ||
+              memberDetails?.status === MEMBER_STATUS_CONFIG.E.name) && (
               <IdWidget />
             )}
           </div>
