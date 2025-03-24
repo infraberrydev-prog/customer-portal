@@ -40,8 +40,9 @@ export interface Contact {
 }
 
 export interface UploadedDocument {
-  type: string;
+  type: "C" | "S" | "BIR" | "D" | "B";
   description: string;
   name: string;
   url: string;
+  size: string;
 }
