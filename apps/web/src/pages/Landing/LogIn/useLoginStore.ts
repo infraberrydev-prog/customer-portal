@@ -11,6 +11,7 @@ export interface State {
   setEmailAddress: (emailAddress: string) => void;
   setEmailAddressDisplay: (emailAddressDisplay: string) => void;
   setPassword: (password: string) => void;
+  resetLoginStore: () => void;
 }
 
 export const useLoginStore = createWithEqualityFn<State>((set) => ({
@@ -23,4 +24,9 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
   setEmailAddress: (emailAddress: string) => set({ emailAddress }),
   setEmailAddressDisplay: (emailAddressDisplay: string) => set({ emailAddressDisplay }),
   setPassword: (password: string) => set({ password }),
+  resetLoginStore: () => set({
+    emailAddress: "",
+    emailAddressDisplay: "",
+    password: "",
+  }),
 }));

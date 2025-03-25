@@ -181,7 +181,7 @@ const MemberFileUpload: React.FC<{
 
   const downloadUploadedMemberResult = async () => {
     const result = await exportMemberBatchUploadResult({ batch_id });
-    console.info("---------", result?.data);
+
     const url = result?.data?.downloadUrls;
     window.open(url, "_blank");
   };
@@ -261,17 +261,18 @@ const MemberFileUpload: React.FC<{
               </div>
             </div>
 
-            {(isSubmitted || uploadingOnprogress || uploadCompleted) && (
-              <div className="uploading-progress">
-                <IonProgressBar
-                  value={progressValue}
-                  className="progress-bar-upload"
-                ></IonProgressBar>
-                <div className="progress-percentage">
-                  {(progressValue * 100).toFixed(0)}%
+            {!uploadError &&
+              (isSubmitted || uploadingOnprogress || uploadCompleted) && (
+                <div className="uploading-progress">
+                  <IonProgressBar
+                    value={progressValue}
+                    className="progress-bar-upload"
+                  ></IonProgressBar>
+                  <div className="progress-percentage">
+                    {(progressValue * 100).toFixed(0)}%
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
           </div>
           {hasExceededSize && (
             <div className="file-error">File exceeds 25MB</div>

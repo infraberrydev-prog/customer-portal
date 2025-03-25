@@ -3,7 +3,6 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import { useBreakpoint } from "../../../utils/global";
 import IdWidget from "./IdWidget/IdWidget";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import ROUTES_URL from "../../../routes/constants/routes";
 import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { iMemberLinkedId } from "../../../types/User/users";
@@ -25,7 +24,7 @@ const MemberLinkedIds = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-linked-ids-page ${breakpoint}`}>
-        <MNBackButton label="Back" backUrl={ROUTES_URL.home.index} />
+        <MNBackButton label="Back" />
         <div className="mm-linked-ids-header">Your Linked IDs</div>
         <div className="mm-linked-ids-container">
           <IdWidget

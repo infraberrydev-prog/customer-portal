@@ -50,7 +50,7 @@ const availmentType = [
 ] as iCategoryType[];
 
 const EncountersTable = () => {
-  const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
+  const { setSelectedFilters, setSelectedSort } =
     useEncountersStore();
   const breakpoint = useBreakpoint();
   const {
@@ -80,7 +80,7 @@ const EncountersTable = () => {
   const isMobile = breakpoint === "mobile";
 
   const filter = useMemo(() => {
-    // console.info(searchValue);
+
     // // static only just to execute search function (remove this whole condition for API integration)
     if (!isEmpty(searchValue)) {
       // temporary no data
@@ -116,10 +116,6 @@ const EncountersTable = () => {
       />
     );
   };
-
-  useEffect(() => {
-    console.info(selectedFilters, selectedSort);
-  }, [selectedFilters, selectedSort]);
 
   return (
     <div
