@@ -26,7 +26,7 @@ import { getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
-import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_REGEX_SEARCH_VALIDATION } from "utils/lib/validations";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -105,7 +105,7 @@ const MemberTable = () => {
     queryFn: async () => {
       if (
         !!filter.searchValue &&
-        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+        !DEFAULT_REGEX_SEARCH_VALIDATION.test(filter.searchValue ?? "")
       )
         return null;
       const fetchData = await getMemberList({ ...filter });
@@ -211,6 +211,7 @@ const MemberTable = () => {
               placeholder="Search Mediflex ID or name"
               className="mn-search-input mm-search-input"
               onIonInput={({ detail: { value } }) => {
+                console.info(value);
                 handleSetSearchValue(value ?? "");
               }}
               onIonClear={() => handleSetSearchValue("")}

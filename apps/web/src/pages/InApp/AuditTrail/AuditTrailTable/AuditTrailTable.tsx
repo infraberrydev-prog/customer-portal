@@ -24,7 +24,7 @@ import { isEmpty } from "lodash";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
-import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_REGEX_SEARCH_VALIDATION } from "utils/lib/validations";
 import { useAuthStore } from "../../../../stores/global/auth";
 
 const moduleCheckItems = [
@@ -96,7 +96,7 @@ const AuditTrailTable = () => {
     queryFn: async () => {
       if (
         !!filter.searchValue &&
-        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+        !DEFAULT_REGEX_SEARCH_VALIDATION.test(filter.searchValue ?? "")
       )
         return null;
       const fetchData = await getAuditTrailData({ params: filter });
