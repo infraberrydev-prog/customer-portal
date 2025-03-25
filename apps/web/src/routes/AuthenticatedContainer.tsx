@@ -22,6 +22,7 @@ import { ALLOWED_ADMIN_ROLES_ID } from "../types/Global/roles";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
+  const { resetLoginStore } = useLoginStore();
   const { id } = useParams();
   const [authUser, pageView, userAllowedUrls, authToken, setPageView] =
     useAuthStore(
@@ -101,6 +102,9 @@ const AuthenticatedContainer = () => {
           emailAddress === authUser.employmentInformation?.workEmailAddress)
       ) {
         setPageView(PAGE_VIEW_CONFIG.hr);
+
+        // clear login store
+        resetLoginStore();
       }
     }
   }, [authUser, emailAddress]);
