@@ -40,7 +40,7 @@ export const MEMBER_ACCOUNT_TYPE_CONFIG: Record<
   }
 > = {
   L: {
-    id: "C",
+    id: "L",
     name: "LGU",
   },
   C: {
