@@ -195,7 +195,6 @@ export const getMemberProfile = async ({
     headers,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
-  console.log("api data: ", apiData);
   return apiData;
 };
 
@@ -216,6 +215,5 @@ export const updateMemberDetails = async ({
     data,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
-  console.log("api data: ", apiData);
   return apiData;
 };

@@ -46,13 +46,16 @@ export const getProvinces = async ({
   return response.data as iResponseProvinces;
 };
 
+// •⁠  ⁠Search Value -> code or name of city/municpality
+// •⁠  provinceCode(optional): province code
 export const getCityMunicipals = async ({
-  searchValue, // province code / name
+  provinceCode,
 }: {
-  searchValue?: string;
+  provinceCode?: string;
 }) => {
   const data = {
-    searchValue: searchValue, // province code / name
+    searchValue: "",
+    provinceCode: provinceCode, // province code / name
     pageNumber: 1,
     displayPerPage: 100,
     sortBy: "name",
@@ -65,13 +68,15 @@ export const getCityMunicipals = async ({
   return response.data as iResponseCityMunicipals;
 };
 
+// •⁠  ⁠Search Value -> code or name of brgy
+// •⁠  cityMunicipalityCode code(optional): city_municpality code
 export const getBarangays = async ({
-  searchValue, // cityMunicipal code / name
+  cityMunicipalCode, // cityMunicipal code / name
 }: {
-  searchValue?: string;
+  cityMunicipalCode?: string;
 }) => {
   const data = {
-    searchValue: searchValue, // cityMunicipal code / name
+    cityMunicipalityCode: cityMunicipalCode, // cityMunicipal code / name
     pageNumber: 1,
     displayPerPage: 100,
     sortBy: "name",

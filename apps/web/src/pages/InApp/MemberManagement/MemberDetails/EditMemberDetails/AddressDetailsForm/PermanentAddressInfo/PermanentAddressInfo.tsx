@@ -74,7 +74,7 @@ const PermanentAddressInfo = () => {
           return null;
         }
         const resp = await getCityMunicipals({
-          searchValue:
+          provinceCode:
             typeof watchProvinceField === "object" &&
             (watchProvinceField as iFormSearchDropdownProps).value
               ? ((watchProvinceField as iFormSearchDropdownProps)
@@ -97,7 +97,7 @@ const PermanentAddressInfo = () => {
           return null;
         }
         const resp = await getBarangays({
-          searchValue:
+          cityMunicipalCode:
             typeof watchPermanentCity === "object" &&
             (watchPermanentCity as iFormSearchDropdownProps).value
               ? ((watchPermanentCity as iFormSearchDropdownProps)
