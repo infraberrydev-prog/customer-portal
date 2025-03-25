@@ -24,7 +24,7 @@ import { isEmpty } from "lodash";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
-import { DEFAULT_MAX, DEFAULT_REGEX_VALIDATION } from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_REGEX_SEARCH_VALIDATION } from "utils/lib/validations";
 import { useAuthStore } from "../../../../stores/global/auth";
 
 const moduleCheckItems = [
@@ -96,11 +96,11 @@ const AuditTrailTable = () => {
     queryFn: async () => {
       if (
         !!filter.searchValue &&
-        !DEFAULT_REGEX_VALIDATION.test(filter.searchValue ?? "")
+        !DEFAULT_REGEX_SEARCH_VALIDATION.test(filter.searchValue ?? "")
       )
         return null;
       const fetchData = await getAuditTrailData({ params: filter });
-      console.info(fetchData);
+      
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -127,14 +127,14 @@ const AuditTrailTable = () => {
 
   const downloadAuditTrailData = async () => {
     const resp = await downloadAuditTrail({ params: filter });
-    console.info(resp?.downloadUrls);
+    
     if (resp?.downloadUrls) {
       window.open(resp?.downloadUrls, "_blank");
     }
   };
 
   useEffect(() => {
-    console.info("recall");
+    
     // set it into empty array to hide Encounters table for withou carespan
     if (auditTrailData) {
       handleSetTableData(isError ? [] : (auditTrailData as []));

@@ -40,7 +40,7 @@ const TransactionTable = () => {
   });
 
   const filter = useMemo(() => {
-    console.info(searchValue);
+
     // static only just to execute search function (remove this whole condition for API integration)
     if (searchValue) {
       // temporary no data
@@ -55,7 +55,7 @@ const TransactionTable = () => {
   }, [searchValue]);
 
   useEffect(() => {
-    console.info("recall")
+
     if (dummyData) {
       handleSetTableData(dummyData as []);
     }

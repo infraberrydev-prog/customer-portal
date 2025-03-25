@@ -15,7 +15,7 @@ interface iAuditTrailParam {
 }
 
 export const getAuditTrailData = async ({ params }: iAuditTrailParam) => {
-  console.info(params);
+
   // const response = await axios.get(`${API_URL}/users/get-audit-logs`);
   const data = {
     ...params
@@ -26,7 +26,6 @@ export const getAuditTrailData = async ({ params }: iAuditTrailParam) => {
   const response = await doPost({ url, headers, data });
 
   const respData = response.data?.data as iAuditTrailViewTable[];
-  console.info(">>> || ", respData)
 
 
   return { audits: respData, meta: response.data.meta };

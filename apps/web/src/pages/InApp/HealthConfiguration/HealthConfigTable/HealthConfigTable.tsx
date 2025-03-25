@@ -34,7 +34,7 @@ const HealthConfigTable = () => {
   } = useMNTableUtil();
 
   const filter = useMemo(() => {
-    console.info(searchValue);
+
     return {
       searchValue,
     };
@@ -60,7 +60,7 @@ const HealthConfigTable = () => {
   }, [dummyData]);
 
   const onConfirm = () => {
-    console.info("Confirm dialog");
+
     showToast("success", {
       message: "Health Configuration has been submitted",
     });

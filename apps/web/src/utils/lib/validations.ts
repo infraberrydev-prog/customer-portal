@@ -28,6 +28,9 @@ export const DEFAULT_NUMBER_ONLY = /^[0-9]+$/;
 export const DEFAULT_REGEX_VALIDATION =
   /^(?!\s*$)(?!.*\s{2,})(N\/A|[A-Za-zÑñ.\- ]+)$/;
 
+// allow only letters (A-Z, a-z) | spaces | numbers (0-9) | commas (,) | periods (.) | apostrophes (') | ampersands (&)| dash (-)| Enye (ñ) or (Ñ)
+export const DEFAULT_REGEX_SEARCH_VALIDATION = /^[A-Za-z0-9 ñÑ,.'&-]+$/;
+
 export const DEFAULT_PATTERN = (fieldName: string) => ({
   pattern: {
     value: DEFAULT_REGEX_VALIDATION, // (?!.*\s{2,}) prevent two or more consecutive spaces

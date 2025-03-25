@@ -117,7 +117,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   };
 
   const resetFields = () => {
-    console.info("reset");
     resetField("dateTo", {
       defaultValue: "",
     });

@@ -24,7 +24,6 @@ const AccountTransactionTable = () => {
   } = useMNTableUtil();
 
   const filter = useMemo(() => {
-    console.info(searchValue);
     return {
       searchValue,
     };
