@@ -108,7 +108,7 @@ const MemberInfoForm = () => {
           return null;
         }
         const resp = await getCityMunicipals({
-          searchValue:
+          provinceCode:
             typeof watchProvinceField === "object" &&
             (watchProvinceField as iFormSearchDropdownProps).value
               ? ((watchProvinceField as iFormSearchDropdownProps)
