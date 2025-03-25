@@ -327,7 +327,7 @@ const CompanyProfile = () => {
                     organizationProfile?.uploadedDocuments.find(
                       (item) => item.type === docs.type
                     );
-                  console.info(index, uploadedDocument);
+
                   return (
                     <div
                       key={index}

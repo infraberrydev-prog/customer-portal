@@ -108,7 +108,6 @@ const MemberTable = () => {
       )
         return null;
       const fetchData = await getMemberList({ ...filter });
-      console.info("fetchData::", fetchData);
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);

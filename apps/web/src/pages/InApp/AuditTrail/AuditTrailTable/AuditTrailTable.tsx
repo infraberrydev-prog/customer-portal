@@ -100,7 +100,7 @@ const AuditTrailTable = () => {
       )
         return null;
       const fetchData = await getAuditTrailData({ params: filter });
-      console.info(fetchData);
+      
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -127,14 +127,14 @@ const AuditTrailTable = () => {
 
   const downloadAuditTrailData = async () => {
     const resp = await downloadAuditTrail({ params: filter });
-    console.info(resp?.downloadUrls);
+    
     if (resp?.downloadUrls) {
       window.open(resp?.downloadUrls, "_blank");
     }
   };
 
   useEffect(() => {
-    console.info("recall");
+    
     // set it into empty array to hide Encounters table for withou carespan
     if (auditTrailData) {
       handleSetTableData(isError ? [] : (auditTrailData as []));

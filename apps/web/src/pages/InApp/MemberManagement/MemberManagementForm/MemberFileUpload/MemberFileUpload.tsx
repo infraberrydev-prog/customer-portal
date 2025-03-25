@@ -181,7 +181,7 @@ const MemberFileUpload: React.FC<{
 
   const downloadUploadedMemberResult = async () => {
     const result = await exportMemberBatchUploadResult({ batch_id });
-    console.info("---------", result?.data);
+
     const url = result?.data?.downloadUrls;
     window.open(url, "_blank");
   };

@@ -126,7 +126,6 @@ const MemberManagementForm = () => {
           prefix: CUSTOMER_PORTAL_S3_PREFIX.batchUploadLogs,
         });
 
-        // console.info(response);
         // progress bar make it work first
         setProgressValue(progressValue + 0.33);
         // pass the url, filename and accountid to able to save on db
@@ -136,7 +135,6 @@ const MemberManagementForm = () => {
           filename: response?.filename ?? "",
         });
 
-        // console.info(uploadResult);
         // progress bar make it work first
         setProgressValue(progressValue + 0.33);
 
@@ -148,7 +146,6 @@ const MemberManagementForm = () => {
             batch_id: uploadResult?.data?.batchId,
           });
 
-          // console.info(result);
 
           setMemberResult(result?.metadata);
         }
