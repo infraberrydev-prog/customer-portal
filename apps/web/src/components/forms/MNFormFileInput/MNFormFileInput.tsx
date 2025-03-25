@@ -200,7 +200,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                     <div className="file-content">
                       <div className="file-content-desc">
                         <div className="file-icon">
-                          {hasExceededSize || errors ? (
+                          {hasExceededSize || !isEmpty(errors) ? (
                             <FileIconError />
                           ) : (
                             <FileIcon />

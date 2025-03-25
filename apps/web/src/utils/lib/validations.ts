@@ -10,6 +10,8 @@ export const getMaxLengthValidationMsg = (length: number) => {
 
 export const DEFAULT_MAX = 80;
 
+export const DEFAULT_ID_MAX = 13;
+
 export const DEFAULT_MIN_MAX = {
   minLength: {
     value: 1,
@@ -36,6 +38,13 @@ export const DEFAULT_PATTERN = (fieldName: string) => ({
 export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[IVJRSivjrs.]+$/,
+    message: `Invalid ${fieldName}`,
+  },
+});
+
+export const ID_PATTERN = (fieldName: string) => ({
+  pattern: {
+    value: /^[A-Za-z0-9-]{1,13}$/,
     message: `Invalid ${fieldName}`,
   },
 });

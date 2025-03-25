@@ -4,7 +4,7 @@ import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
-import { compact, concat, isEmpty } from "lodash";
+import { compact, concat, filter, isEmpty } from "lodash";
 import { getIdUrlByType } from "../../../../Profile/config";
 import { useMemberManagementStore } from "../../../store";
 import { shallow } from "zustand/shallow";
@@ -12,6 +12,7 @@ import { VERIFY_IDS_CONFIG } from "../../../../../../types/Global/constants";
 import { formatPhicNumber } from "../../../../../../utils/lib/common";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
+import { iMemberLinkedId } from "../../../../../../types/User/users";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
@@ -22,7 +23,15 @@ const IdWidget = () => {
   }, shallow);
 
   const linkedIDs =
-    compact(concat(memberDetails?.verifyIds, memberDetails?.linkedIds)) || [];
+    compact(
+      concat(
+        filter(
+          memberDetails?.verifyIds,
+          (verifyID: iMemberLinkedId) => verifyID.isVerified
+        ),
+        memberDetails?.linkedIds
+      )
+    ) || [];
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>

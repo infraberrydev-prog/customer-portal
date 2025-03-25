@@ -55,7 +55,7 @@ const ContactInformation = () => {
       queryFn: async () => {
         if (watchProvinceField === null) return;
         const resp = await getCityMunicipals({
-          searchValue: watchProvinceField.value as string,
+          provinceCode: watchProvinceField.value as string,
         });
         return resp.data;
       },

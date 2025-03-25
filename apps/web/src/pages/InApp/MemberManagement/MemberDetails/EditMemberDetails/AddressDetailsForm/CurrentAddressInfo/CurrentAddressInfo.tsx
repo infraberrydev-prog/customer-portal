@@ -74,7 +74,7 @@ const CurrentAddressInfo = () => {
           return null;
         }
         const resp = await getCityMunicipals({
-          searchValue:
+          provinceCode:
             typeof watchProvinceField === "object" &&
             (watchProvinceField as iFormSearchDropdownProps).value
               ? ((watchProvinceField as iFormSearchDropdownProps)
@@ -94,7 +94,7 @@ const CurrentAddressInfo = () => {
           return null;
         }
         const resp = await getBarangays({
-          searchValue:
+          cityMunicipalCode:
             typeof watchCurrentCity === "object" &&
             (watchCurrentCity as iFormSearchDropdownProps).value
               ? ((watchCurrentCity as iFormSearchDropdownProps).value as string)
@@ -246,37 +246,25 @@ const CurrentAddressInfo = () => {
 
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-middle-name-inputs"
-              {...currentStreetAddressField}
-            />
-          </div>
+          <MNFormInput className="mi-inputs" {...currentStreetAddressField} />
         </div>
         <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormSearchAutoComplete {...currentProvinceField} />
-          </div>
+          <MNFormSearchAutoComplete {...currentProvinceField} />
         </div>
         <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormSelectInput {...currentMunicipalityField} />
-          </div>
+          <MNFormSelectInput {...currentMunicipalityField} />
         </div>
         <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormSelectInput
-              className="mi-middle-name-inputs"
-              {...currentBarangayField}
-            />
-          </div>
+          <MNFormSelectInput className="mi-inputs" {...currentBarangayField} />
         </div>
       </div>
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput {...currentZipCodeField} onKeyDown={handleKeyDown} />
-          </div>
+          <MNFormInput
+            className="mi-inputs"
+            {...currentZipCodeField}
+            onKeyDown={handleKeyDown}
+          />
         </div>
         <div className="mm-view-details-content cols-4" />
         <div className="mm-view-details-content cols-4" />

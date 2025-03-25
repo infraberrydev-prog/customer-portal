@@ -1,12 +1,20 @@
 import { AxiosError } from "axios";
 import { isEmpty } from "lodash";
 import { createBreakpoint } from "react-use";
+import { iFormSearchDropdownProps } from "../types/Global/global";
 
 export const useBreakpoint = createBreakpoint({
   mobile: 350,
   laptop: 1025,
   tablet: 768,
 });
+
+export const DEFAULT_COUNTRY_CODE = "PH";
+export const DEFAULT_OVERSEAS_OPTION = {
+  value: "000000000",
+  key: "000000000",
+  label: "Overseas",
+} as iFormSearchDropdownProps;
 
 export const EMAIL_CONTACT = "mediflex_contactus@medilink.ph";
 
@@ -75,14 +83,10 @@ export const formatContactNumber = (contactNumber: string) => {
 };
 
 export const formatCardNumber = (cardNumber: string) => {
-  // Remove any non-digit characters (in case the card number is provided with spaces or dashes)
+  if (!cardNumber && isEmpty(cardNumber)) return "-";
   const cleaned = cardNumber.replace(/\D/g, "");
-
-  // Check if the cleaned card number length is valid
   if (cleaned.length !== 16) {
-    return cardNumber; // Return the original card number if it's invalid
+    return cardNumber;
   }
-
-  // Format the card number in ####-####-####-####
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1-");
 };

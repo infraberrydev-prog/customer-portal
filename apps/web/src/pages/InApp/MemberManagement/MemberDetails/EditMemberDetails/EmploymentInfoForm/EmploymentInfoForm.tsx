@@ -162,52 +162,34 @@ const EmploymentInfoForm = () => {
         <div className="member-view-subtitle">Employment Information</div>
       </div>
 
-      <div className="mm-view-details-content-row">
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-employee-number-inputs"
-              {...employeeNumberField}
-            />
+      <div className="mn-flex column gap-8">
+        <div className="mm-view-details-content-row">
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...employeeNumberField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput className="mi-position-inputs" {...positionField} />
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...positionField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+          <div className="mm-view-details-content cols-4">
             <MNFormDateInput {...hireDateField} isFormComponent />
           </div>
+          <div className="mm-view-details-content cols-4" />
         </div>
-        <div className="mm-view-details-content cols-4" />
-      </div>
-      <div className="mm-view-details-content-row">
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput className="mi-work-email-inputs" {...workEmailField} />
+        <div className="mm-view-details-content-row">
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...workEmailField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+          <div className="mm-view-details-content cols-4">
             <MNFormInput
               className="mi-work-contact-number-inputs"
               {...workMobileNumberField}
             />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput className="mi-tin-number-inputs" {...tinNumberField} />
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...tinNumberField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-gross-monthly-salary-inputs"
-              {...grossMonthlySalaryField}
-            />
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...grossMonthlySalaryField} />
           </div>
         </div>
       </div>

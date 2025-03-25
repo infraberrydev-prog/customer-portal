@@ -36,7 +36,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     return { pageView: store.pageView, userKppProfile: store.userKppProfile };
   }, shallow);
 
-  const { sideMenuItems, setSideMenuItems } = useMNSideMenuStore();
+  const { setSideMenuItems } = useMNSideMenuStore();
   const { setUserAllowedUrls } = useAuthStore();
 
   const scrollToTop = () => {
@@ -67,7 +67,6 @@ const InApp: FC<iInApp> = ({ children }) => {
   }, [location, contentRef]);
 
   // TODO: RBAC move this - handle the HR / EMPLOYEE items here
-  console.log("pageView ---- ", pageView, sideMenuItems);
   useEffect(() => {
     setSideMenuItems(
       pageView === PAGE_VIEW_CONFIG.employee

@@ -50,7 +50,11 @@ import {
 } from "../../../../../../types/Global/global";
 import { shallow } from "zustand/shallow";
 import { startCase } from "lodash";
-import { formatCardNumber } from "utils/global";
+import {
+  DEFAULT_COUNTRY_CODE,
+  DEFAULT_OVERSEAS_OPTION,
+  formatCardNumber,
+} from "utils/global";
 
 export interface iMemberInfoForm {
   firstName: string;
@@ -77,9 +81,11 @@ const MemberInfoForm = () => {
     (store) => [store.memberDetails],
     shallow
   );
-  const { watch, resetField } = useFormContext<iMemberInfoForm>();
+  const { watch, resetField, setValue } = useFormContext<iMemberInfoForm>();
 
-  const watchCountryField = watch("placeOfBirthCountry");
+  const selectedCountry = watch(
+    "placeOfBirthCountry"
+  ) as iFormSearchDropdownProps;
   const watchProvinceField = watch("placeOfBirthProvince");
 
   const { data: respCountries } = useQuery({
@@ -108,7 +114,7 @@ const MemberInfoForm = () => {
           return null;
         }
         const resp = await getCityMunicipals({
-          searchValue:
+          provinceCode:
             typeof watchProvinceField === "object" &&
             (watchProvinceField as iFormSearchDropdownProps).value
               ? ((watchProvinceField as iFormSearchDropdownProps)
@@ -347,7 +353,9 @@ const MemberInfoForm = () => {
         rules: {
           required: "This field is required.",
         },
-        disabled: isEmpty(watchCountryField),
+        disabled:
+          isEmpty(selectedCountry) ||
+          selectedCountry.value !== DEFAULT_COUNTRY_CODE,
         selectOptions: (respProvinces?.data || []).map((value) => {
           return {
             value: value.code,
@@ -374,15 +382,7 @@ const MemberInfoForm = () => {
           );
         },
       };
-    }, [respProvinces, watchCountryField]);
-
-  useEffect(() => {
-    resetField("placeOfBirthMunicipality");
-  }, [respCityMunicipal]);
-
-  useEffect(() => {
-    resetField("placeOfBirthProvince");
-  }, [watchCountryField]);
+    }, [respProvinces, selectedCountry]);
 
   const placeOfBirthMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -391,7 +391,11 @@ const MemberInfoForm = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      disabled:
+        isEmpty(respCityMunicipal) ||
+        isFetchingCityMunicipals ||
+        isEmpty(selectedCountry) ||
+        selectedCountry.value !== DEFAULT_COUNTRY_CODE,
       selectOptions: (respCityMunicipal || []).map((value) => {
         return {
           value: value.code,
@@ -403,11 +407,9 @@ const MemberInfoForm = () => {
         required: "This field is required.",
       },
     };
-  }, [respCityMunicipal, isFetchingCityMunicipals]);
+  }, [respCityMunicipal, isFetchingCityMunicipals, selectedCountry]);
 
   const accountStatus = memberDetails?.status;
-
-  console.log("INFO STORE -- memberDetails -- ", memberDetails);
 
   useEffect(() => {
     resetField("firstName", { defaultValue: memberDetails?.firstName });
@@ -462,6 +464,23 @@ const MemberInfoForm = () => {
     });
   }, [respCityMunicipal]);
 
+  useEffect(() => {
+    const currentCountry =
+      memberDetails?.placeOfBirthCountry as iGenericLookUpObj;
+    if (selectedCountry && selectedCountry.value !== currentCountry.code) {
+      if (selectedCountry.value !== DEFAULT_COUNTRY_CODE) {
+        setValue("placeOfBirthProvince", DEFAULT_OVERSEAS_OPTION);
+        setValue("placeOfBirthMunicipality", DEFAULT_OVERSEAS_OPTION);
+      } else {
+        setValue("placeOfBirthProvince", "");
+        setValue("placeOfBirthMunicipality", "");
+      }
+    } else {
+      resetField("placeOfBirthProvince");
+      resetField("placeOfBirthMunicipality");
+    }
+  }, [selectedCountry]);
+
   return (
     <div className="mm-view-details">
       <div className="mm-details-profile-headline">
@@ -496,108 +515,68 @@ const MemberInfoForm = () => {
         <div className="member-view-subtitle">Member Information</div>
       </div>
 
-      <div className="mm-view-details-content-row">
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput className="mi-first-name-inputs" {...firstNameField} />
+      <div className="mm-form-container">
+        <div className="mm-view-details-content-row">
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...firstNameField} />
+          </div>
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...middleNameField} />
+          </div>
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...lastNameField} />
+          </div>
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...extensionNameField} />
           </div>
         </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-middle-name-inputs"
-              {...middleNameField}
-            />
-          </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput className="mi-last-name-inputs" {...lastNameField} />
-          </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-extension-name-inputs"
-              {...extensionNameField}
-            />
-          </div>
-        </div>
-      </div>
 
-      <div className="mm-view-details-content-row">
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-personal-email-inputs"
-              {...personalEmailField}
-            />
+        <div className="mm-view-details-content-row">
+          <div className="mm-view-details-content cols-4">
+            <div className="mn-flex">
+              <MNFormInput className="mi-inputs" {...personalEmailField} />
+            </div>
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-personal-mobile-inputs"
-              {...personalMobileNumberField}
-            />
+          <div className="mm-view-details-content cols-4">
+            <div className="mn-flex">
+              <MNFormInput
+                className="mi-inputs"
+                {...personalMobileNumberField}
+              />
+            </div>
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+          <div className="mm-view-details-content cols-4">
             <MNFormSelectInput className="mi-gender-inputs" {...genderField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+          <div className="mm-view-details-content cols-4">
             <MNFormDateInput {...dateOfBirthField} isFormComponent />
           </div>
         </div>
-      </div>
 
-      <div className="mm-view-details-content-row">
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormInput
-              className="mi-mothers-name-inputs"
-              {...mothersNameField}
-            />
+        <div className="mm-view-details-content-row">
+          <div className="mm-view-details-content cols-4">
+            <MNFormInput className="mi-inputs" {...mothersNameField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormSelectInput
-              className="mi-civil-status-inputs"
-              {...civilStatusField}
-            />
+          <div className="mm-view-details-content cols-4">
+            <MNFormSelectInput className="mi-inputs" {...civilStatusField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
-            <MNFormSelectInput
-              className="mi-nationality-inputs"
-              {...nationalityField}
-            />
+          <div className="mm-view-details-content cols-4">
+            <MNFormSelectInput className="mi-inputs" {...nationalityField} />
           </div>
+          <div className="mm-view-details-content cols-4" />
         </div>
-        <div className="mm-view-details-content cols-4" />
-      </div>
-      <div className="mm-view-details-content-row">
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+        <div className="mm-view-details-content-row">
+          <div className="mm-view-details-content cols-4">
             <MNFormSearchAutoComplete {...placeOfBirthCountryField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+          <div className="mm-view-details-content cols-4">
             <MNFormSearchAutoComplete {...placeOfBirthProvinceField} />
           </div>
-        </div>
-        <div className="mm-view-details-content cols-4">
-          <div className="mn-flex">
+          <div className="mm-view-details-content cols-4">
             <MNFormSelectInput {...placeOfBirthMunicipalityField} />
           </div>
+          <div className="mm-view-details-content cols-4" />
         </div>
-        <div className="mm-view-details-content cols-4" />
       </div>
     </div>
   );

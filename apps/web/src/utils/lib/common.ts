@@ -52,6 +52,7 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
 };
 
 export const formatCurrency = (value: string, hidden?: boolean): string => {
+  if (!value && isEmpty(value)) return "0";
   const numericValue = value.replace(/[^0-9]/g, ""); // remove non-numeric characters
   const formatted = new Intl.NumberFormat("en-PH", {
     style: "currency",

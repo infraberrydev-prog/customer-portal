@@ -138,15 +138,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                       )}
                     />
                   )}
-                  
-                  {idWidgetType === "other" && (
-                    <MNKeyValuePair
-                      keyText="Date Added"
-                      value={dayjs(linkedId?.dateCreated || "").format(
-                        DEFAULT_DATE_FORMAT
-                      )}
-                    />
-                  )}
                 </div>
                 {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
                   <div className="mn-flex wrap gap-8">

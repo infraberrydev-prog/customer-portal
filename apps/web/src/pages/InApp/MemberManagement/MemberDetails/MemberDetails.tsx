@@ -3,14 +3,14 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import { MNButton } from "components/MNButton/MNButton";
-import { IonIcon } from "@ionic/react";
+import { IonIcon, IonSpinner } from "@ionic/react";
 import { createOutline } from "ionicons/icons";
 
 import PersonalInfoCard from "./ViewMemberDetails/PersonalInfoCard/PersonalInfoCard";
 import EmploymentInfoCard from "./ViewMemberDetails/EmploymentInfoCard/EmploymentInfoCard";
 import AddressInfoCard from "./ViewMemberDetails/AddressInfoCard/AddressInfoCard";
 import { MemberDetailsForm, useMemberManagementStore } from "../store";
-import { useEffect, useMemo } from "react";
+import { useEffect } from "react";
 import EditMemberDetails from "./EditMemberDetails/EditMemberDetails";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { useParams, useSearchParams } from "react-router-dom";
@@ -51,19 +51,14 @@ const MemberDetails = () => {
     mode: "onChange",
     reValidateMode: "onChange",
   });
-  console.log("Member details: ", memberDetails);
 
   const { handleSubmit } = useFormMethods;
 
   const onSubmit: SubmitHandler<MemberDetailsForm> = async (data) => {
-    console.log("data -- ", data, memberDetails);
     setFormLoading(true);
     try {
       // TODO: UPDATE THIS ONCE BE FIX THE EDIT MEMBER API
       if (memberDetails && data) {
-        console.log("data ----- for EDIT ---- ", data);
-        console.log("memberDetails ----- for EDIT ---- ", memberDetails);
-
         const mutatedFormData = getModifiedFields(
           memberDetails,
           data as FormDataInput
@@ -78,7 +73,6 @@ const MemberDetails = () => {
         const updateResp = await updateMemberDetails({
           payload,
         });
-        console.log("updateResp --- ", updateResp);
         if (updateResp && updateResp.status.success) {
           queryClient.invalidateQueries({
             queryKey: ["GET_MEMBER_DETAILS"],
@@ -119,70 +113,69 @@ const MemberDetails = () => {
     setIsEditMember(true);
   };
 
-  const renderMemberDetails = useMemo(() => {
-    if (!memberDetails) return;
-    console.log(memberDetails?.status);
+  if (!memberDetails)
     return (
-      <FormProvider {...useFormMethods}>
-        <div className="member-view-header">
-          <MNBackButton
-            label="Back to Member Management"
-            backUrl={ROUTES_URL.memberManagement.index}
-          />
-          {memberDetails?.status !== MEMBER_STATUS_CONFIG.A.name && (
-            <div className="member-view-cta">
-              {isEditMember ? (
-                <MNButton
-                  className="member-cancel-button"
-                  onClick={handleCancelEdit}
-                  isFormComponent
-                >
-                  Cancel
-                </MNButton>
-              ) : (
-                <MNButton onClick={handleEditDetails}>
-                  <IonIcon
-                    slot="start"
-                    icon={createOutline}
-                    aria-hidden="true"
-                  />
-                  Edit Member Profile
-                </MNButton>
-              )}
-              <MNButton
-                className="member-save-button"
-                onClick={handleSubmit(onSubmit)}
-                disabled={!isEditMember}
-                isFormComponent
-              >
-                Save Changes
-              </MNButton>
-            </div>
-          )}
-        </div>
-        {isEditMember ? (
-          <div className="member-view-container">
-            <EditMemberDetails />
-          </div>
-        ) : (
-          <div className="member-view-container">
-            <PersonalInfoCard />
-            {memberDetails?.memberType.code ===
-              MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoCard />}
-            <AddressInfoCard />
-            {(memberDetails?.status === MEMBER_STATUS_CONFIG.A.name ||
-              memberDetails?.status === MEMBER_STATUS_CONFIG.E.name) && (
-              <IdWidget />
-            )}
-          </div>
-        )}
-      </FormProvider>
+      <div className="mn-default-holder-container">
+        <IonSpinner color={"primary"} />
+      </div>
     );
-  }, [memberDetails, isEditMember]);
   return (
     <MNPageNavAnimation>
       <div className={`member-view-page ${breakpoint}`}>
-        {renderMemberDetails}
+        <FormProvider {...useFormMethods}>
+          <div className="member-view-header">
+            <MNBackButton
+              label="Back to Member Management"
+              backUrl={ROUTES_URL.memberManagement.index}
+            />
+            {memberDetails?.status === MEMBER_STATUS_CONFIG.I.name && (
+              <div className="member-view-cta">
+                {isEditMember ? (
+                  <MNButton
+                    className="member-cancel-button"
+                    onClick={handleCancelEdit}
+                    isFormComponent
+                  >
+                    Cancel
+                  </MNButton>
+                ) : (
+                  <MNButton onClick={handleEditDetails}>
+                    <IonIcon
+                      slot="start"
+                      icon={createOutline}
+                      aria-hidden="true"
+                    />
+                    Edit Member Profile
+                  </MNButton>
+                )}
+                <MNButton
+                  className="member-save-button"
+                  onClick={handleSubmit(onSubmit)}
+                  disabled={!isEditMember}
+                  isFormComponent
+                >
+                  Save Changes
+                </MNButton>
+              </div>
+            )}
+          </div>
+          {isEditMember ? (
+            <div className="member-view-container">
+              <EditMemberDetails />
+            </div>
+          ) : (
+            <div className="member-view-container">
+              <PersonalInfoCard />
+              {memberDetails?.memberType.code ===
+                MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoCard />}
+              <AddressInfoCard />
+              {(memberDetails?.status === MEMBER_STATUS_CONFIG.A.name ||
+                memberDetails?.status === MEMBER_STATUS_CONFIG.E.name) && (
+                <IdWidget />
+              )}
+            </div>
+          )}
+        </FormProvider>
       </div>
     </MNPageNavAnimation>
   );

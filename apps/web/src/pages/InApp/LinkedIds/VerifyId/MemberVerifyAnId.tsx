@@ -15,7 +15,7 @@ import {
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import MNFormFileInput, {
   MNFormFileInputProps,
@@ -29,6 +29,7 @@ import { iMemberLinkedId } from "../../../../types/User/users";
 import { formatPhicNumber } from "../../../../utils/lib/common";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
+import { useFormsStore } from "../../../../stores/global/forms";
 
 interface iVerifyAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -60,22 +61,21 @@ const MemberVerifyAnId = () => {
   });
 
   const { handleRefetchUserData } = useInitAuthUser();
-  const {
-    watch,
-    resetField,
-    handleSubmit,
-    formState: { isValid, isLoading },
-  } = useFormMethods;
+  const { watch, resetField, handleSubmit } = useFormMethods;
   const selectedId = watch("selectId");
+
+  const { setFormLoading } = useFormsStore();
 
   const onSubmit: SubmitHandler<iVerifyAnIdForm> = async (data) => {
     try {
+      setFormLoading(true);
       if (data.selectId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
         const response = await verifyMemberPin({
           externalId: String(authUser?.profile?.id),
           philhealthId: data?.idNumber.replace(/-/g, ""),
         });
         if (response.isValid && response.message === "Matched") {
+          // todo: hard coded as BE return this from SOAP of phic API - revisit
           handleRefetchUserData();
           showDialog({
             dialogComponent: (
@@ -86,10 +86,12 @@ const MemberVerifyAnId = () => {
             ),
             hideCloseBtn: true,
           });
+          setFormLoading(false);
         }
       }
     } catch (error) {
       console.log("error -- ", error);
+      setFormLoading(false);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
         message: errorResp,
@@ -183,6 +185,19 @@ const MemberVerifyAnId = () => {
     }
   }, [authUser, selectedId]);
 
+  const watchSelectedID = watch("selectId");
+  const watchIdNo = watch("idNumber");
+  const watchFrontId = watch("idPhotoFront");
+
+  const hasEmptyFields = useMemo(() => {
+    const fieldsEmpty =
+      isEmpty(watchSelectedID) ||
+      isEmpty(watchIdNo) ||
+      watchFrontId === undefined ||
+      watchFrontId === null;
+    return fieldsEmpty;
+  }, [watchSelectedID, watchIdNo, watchFrontId]);
+
   return (
     <MNPageNavAnimation>
       <div className={`link-id-details-page ${breakpoint}`}>
@@ -235,9 +250,11 @@ const MemberVerifyAnId = () => {
                 className={`confirm-btn ${breakpoint}`}
                 color="primary"
                 onClick={handleSubmit(onSubmit)}
-                disabled={!isValid || isLoading}
-                children={<>Confirm</>}
-              />
+                disabled={hasEmptyFields}
+                isFormComponent
+              >
+                Confirm
+              </MNButton>
             </div>
           </div>
         </FormProvider>
