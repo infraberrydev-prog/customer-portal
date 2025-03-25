@@ -25,7 +25,7 @@ import { shallow } from "zustand/shallow";
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const { renderPage, setRenderPage, emailAddress } = useLoginStore();
+  const { renderPage, setRenderPage, emailAddress, resetLoginStore } = useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
@@ -69,6 +69,9 @@ const LogIn = () => {
           id: response.member.externalId,
           token: response.access,
         });
+
+        // clear login store
+        resetLoginStore();
       }
     } catch (error) {
       console.log("error -- ", error);
