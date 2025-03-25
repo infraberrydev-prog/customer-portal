@@ -218,7 +218,6 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     data,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
-  console.log("api data: ", apiData);
   return apiData;
 };
 

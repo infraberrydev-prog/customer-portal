@@ -290,8 +290,8 @@ ion-content::part(scroll) {
   }
 
   &.enrolled {
-    background-color: #E6EFFA;
-    color: #0158BC;
+    background-color: #e6effa;
+    color: #0158bc;
   }
 }
 
@@ -376,4 +376,12 @@ ion-content::part(scroll) {
     height: 32px;
     width: 244px;
   }
+}
+
+.mn-default-holder-container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
 }
