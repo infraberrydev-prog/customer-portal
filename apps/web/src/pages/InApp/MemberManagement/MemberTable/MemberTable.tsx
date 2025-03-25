@@ -99,6 +99,7 @@ const MemberTable = () => {
     isError,
     error,
     isLoading: loadingMemberList,
+    isFetching,
   } = useQuery({
     queryKey: ["GET_MEMBER_MANAGEMENT_LIST", page, filter],
     queryFn: async () => {
@@ -166,7 +167,8 @@ const MemberTable = () => {
         description="Please adjust your search criteria and filters, then try again."
       />
     ) : (
-      !loadingTable && (
+      !loadingTable &&
+      !isFetching && (
         <>
           <MNNoDataAvailable
             icon={<GroupUserIcon />}
