@@ -75,14 +75,10 @@ export const formatContactNumber = (contactNumber: string) => {
 };
 
 export const formatCardNumber = (cardNumber: string) => {
-  // Remove any non-digit characters (in case the card number is provided with spaces or dashes)
+  if (!cardNumber && isEmpty(cardNumber)) return "-";
   const cleaned = cardNumber.replace(/\D/g, "");
-
-  // Check if the cleaned card number length is valid
   if (cleaned.length !== 16) {
-    return cardNumber; // Return the original card number if it's invalid
+    return cardNumber;
   }
-
-  // Format the card number in ####-####-####-####
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1-");
 };
