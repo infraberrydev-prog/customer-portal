@@ -22,6 +22,7 @@ import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import { memberDeleteLinkedId } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useMemberEditIdStore } from "../EditAnId/store";
 
 interface IdWidgetProps {
   title?: string;
@@ -37,6 +38,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
+  const { setMemberEditIdDetails } = useMemberEditIdStore();
   const { authUser } = useAuthStore();
   const { handleRefetchUserData } = useInitAuthUser();
   const hideVerifyIdBtn = isEmpty(
@@ -102,9 +104,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               {
                 label: "Edit",
                 onClickFn: () => {
-                  // TODO: LinkAnId page with added props
-                  goTo(ROUTES_URL.memberLinkedIds.linkAnId);
-                  console.log("edit", linkedId);
+                  setMemberEditIdDetails(linkedId);
+                  goTo(ROUTES_URL.memberLinkedIds.editAnId);
                 },
               },
               {

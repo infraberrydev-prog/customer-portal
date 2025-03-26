@@ -8,6 +8,7 @@ import FileRemovalConfirmation from "pages/InApp/MemberManagement/MemberManageme
 import "./MNFormFileInput.scss";
 import { useBreakpoint } from "utils/global";
 import { isEmpty } from "lodash";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 
 export interface MNFormFileInputProps {
   name: string;
@@ -21,6 +22,7 @@ export interface MNFormFileInputProps {
   rules?: RegisterOptions;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
+  previousImageUrl?: string | null;
 }
 
 const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
@@ -32,6 +34,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   rules,
   showRequiredMarker,
   showOptionalMarker,
+  previousImageUrl,
 }) => {
   const breakpoint = useBreakpoint();
   const [isDragOver, setIsDragOver] = useState(false);
@@ -171,6 +174,13 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
             }`}
           >
             <div className="file-upload-content">
+              {previousImageUrl && !isEmpty(previousImageUrl) && (
+                <MNThumbnailPhotoPreview
+                  image={previousImageUrl || ""}
+                  title={name}
+                  className="profile-image-thumbnails"
+                />
+              )}
               {!hasSelected?.name ? (
                 <div className="file-upload-content">
                   <div className="drag-drop-file-content">
