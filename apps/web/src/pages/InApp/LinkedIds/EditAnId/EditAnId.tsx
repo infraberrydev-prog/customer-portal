@@ -149,7 +149,6 @@ const LinkAnId = () => {
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
     setFormLoading(true);
     try {
-      console.log("API call here", data);
       const frontImgBase64 = await fileToBase64(data.idPhotoFront);
       const backImgBase64 = data.idPhotoBack
         ? await fileToBase64(data.idPhotoBack)
@@ -176,7 +175,9 @@ const LinkAnId = () => {
           memberExternalID: authUser?.profile.id ?? "",
           idType: data.selectId.value,
           idNumber: data.idNumber,
-          frontIdUrl: frontIdS3Url?.fileUrl ?? "",
+          frontIdUrl: frontIdS3Url?.fileUrl
+            ? frontIdS3Url.fileUrl
+            : memberEditIdDetails?.frontIdUrl || "",
           backIdUrl: !isEmpty(backIdS3Url)
             ? (
                 backIdS3Url as {
@@ -184,7 +185,7 @@ const LinkAnId = () => {
                   fileName: string;
                 }
               )?.fileUrl
-            : "",
+            : memberEditIdDetails?.backIdUrl || "",
         });
         if (responseEditId && responseEditId.status.success) {
           handleRefetchUserData();

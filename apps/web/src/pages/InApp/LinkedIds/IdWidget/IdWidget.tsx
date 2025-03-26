@@ -23,6 +23,7 @@ import { memberDeleteLinkedId } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { useMemberEditIdStore } from "../EditAnId/store";
+import DeleteIdConfirmation from "../DeleteIdConfirmation/DeleteIdConfirmation";
 
 interface IdWidgetProps {
   title?: string;
@@ -36,7 +37,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   memberLinkedIds,
 }) => {
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
+  const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { setMemberEditIdDetails } = useMemberEditIdStore();
   const { authUser } = useAuthStore();
@@ -64,6 +65,18 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     } else {
       handleRedirect();
     }
+  };
+
+  const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
+    const response = await memberDeleteLinkedId({
+      memberExternalID: authUser?.profile.id ?? "",
+      idNumber: linkedId.idNo,
+      idType: linkedId.type,
+    });
+    if (response.status.success) {
+      handleRefetchUserData();
+    }
+    hideDialog();
   };
 
   return (
@@ -111,15 +124,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               {
                 label: "Delete",
                 onClickFn: async () => {
-                  const response = await memberDeleteLinkedId({
-                    memberExternalID: authUser?.profile.id ?? "",
-                    idNumber: linkedId.idNo,
-                    idType: linkedId.type,
+                  showDialog({
+                    hideCloseBtn: true,
+                    dialogComponent: (
+                      <DeleteIdConfirmation
+                        onConfirm={() => removeSelectedFile(linkedId)}
+                      />
+                    ),
                   });
-                  if (response.status.success) {
-                    handleRefetchUserData();
-                  }
-                  return;
                 },
               },
             ];
