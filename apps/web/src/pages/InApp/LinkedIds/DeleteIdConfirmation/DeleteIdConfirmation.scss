@@ -1,0 +1,23 @@
+.delete-id-dialog {
+  padding: 24px;
+  width: 400px;
+  text-align: center;
+}
+.delete-id-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  margin-bottom: 16px;
+}
+.mn-delete-id-btn {
+  --background-hover-opacity: 0;
+  --background: #b70000;
+}
+
+.delete-id-dialog {
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}

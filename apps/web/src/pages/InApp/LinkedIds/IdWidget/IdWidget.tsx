@@ -18,6 +18,10 @@ import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { compact, filter, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
 import { formatPhicNumber } from "../../../../utils/lib/common";
+import MNActionCell from "components/Table/MNActionCell/MNActionCell";
+import { memberDeleteLinkedId } from "services/memberManagement";
+import { useAuthStore } from "stores/global/auth";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 
 interface IdWidgetProps {
   title?: string;
@@ -33,6 +37,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
+  const { authUser } = useAuthStore();
+  const { handleRefetchUserData } = useInitAuthUser();
   const hideVerifyIdBtn = isEmpty(
     compact(filter(memberLinkedIds, (id: iMemberLinkedId) => id.isVerified))
   );
@@ -92,13 +98,46 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         {memberLinkedIds && memberLinkedIds.length > 0 ? (
           memberLinkedIds.map((linkedId, index) => {
             const mapLogo = getIdUrlByType(linkedId.type);
+            const btns = [
+              {
+                label: "Edit",
+                onClickFn: () => {
+                  // TODO: LinkAnId page with added props
+                  goTo(ROUTES_URL.memberLinkedIds.linkAnId);
+                  console.log("edit", linkedId);
+                },
+              },
+              {
+                label: "Delete",
+                onClickFn: async () => {
+                  const response = await memberDeleteLinkedId({
+                    memberExternalID: authUser?.profile.id ?? "",
+                    idNumber: linkedId.idNo,
+                    idType: linkedId.type,
+                  });
+                  if (response.status.success) {
+                    handleRefetchUserData();
+                  }
+                  return;
+                },
+              },
+            ];
+
             return (
               <div
                 className="mn-card card-padding-16 mn-flex column gap-16"
                 key={`${linkedId.idNo}_${index}_${linkedId.type}`}
               >
                 <div className={`id-logo-verified-container ${breakpoint}`}>
-                  <div className="id-type-label">{linkedId.description}</div>
+                  <div className="mn-flex between id-header-container">
+                    <div className="id-type-label">{linkedId.description}</div>
+                    <div>
+                      {idWidgetType === "other" && (
+                        <MNActionCell btnActionItems={btns} />
+                      )}
+                    </div>
+                  </div>
+
                   <div className="mn-flex gap-8">
                     {mapLogo && (
                       <IonImg className="mm-view-img" src={mapLogo} />

@@ -27,7 +27,10 @@ import MNFormFileInput, {
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { awsUploadPhotoToS3, fileToBase64 } from "../../../../utils/lib/common";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { memberLinkNewId } from "../../../../services/memberManagement";
+import {
+  memberEditLinkedId,
+  memberLinkNewId,
+} from "../../../../services/memberManagement";
 import { isEmpty } from "lodash";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { useFormsStore } from "../../../../stores/global/forms";
@@ -49,7 +52,12 @@ interface iLinkAnIdForm {
   idPhotoBack?: File;
 }
 
-const LinkAnId = () => {
+interface LinkAnIdProps {
+  isEdit?: boolean;
+  initialValues?: iLinkAnIdForm;
+}
+
+const LinkAnId = ({ isEdit, initialValues }: LinkAnIdProps) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { handleRefetchUserData } = useInitAuthUser();
@@ -58,6 +66,12 @@ const LinkAnId = () => {
   const useFormMethods = useForm<iLinkAnIdForm>({
     mode: "all",
     reValidateMode: "onChange",
+    defaultValues: initialValues || {
+      selectId: { id: "", value: "" },
+      idNumber: "",
+      idPhotoFront: undefined,
+      idPhotoBack: undefined,
+    },
   });
 
   const { handleSubmit, watch } = useFormMethods;
@@ -160,6 +174,35 @@ const LinkAnId = () => {
             })
           : "";
 
+        if (isEdit) {
+          const responseEditId = await memberEditLinkedId({
+            memberExternalID: authUser?.profile.id ?? "",
+            idType: data.selectId.value,
+            idNumber: data.idNumber,
+            frontIdUrl: frontIdS3Url?.fileUrl ?? "",
+            backIdUrl: !isEmpty(backIdS3Url)
+              ? (
+                  backIdS3Url as {
+                    fileUrl: string;
+                    fileName: string;
+                  }
+                )?.fileUrl
+              : "",
+          });
+          if (responseEditId && responseEditId.status.success) {
+            handleRefetchUserData();
+            showDialog({
+              dialogComponent: (
+                <MemberLinkIdSuccessDialog
+                  idType={responseEditId.data.idType ?? data.selectId.value}
+                  idNumber={responseEditId.data.idNumber ?? data.idNumber}
+                />
+              ),
+              hideCloseBtn: true,
+            });
+            setFormLoading(false);
+          }
+        }
         const respAddNewId = await memberLinkNewId({
           memberExternalID: authUser?.profile.id ?? "",
           idType: data.selectId.value,
@@ -216,7 +259,7 @@ const LinkAnId = () => {
       <div className={`link-id-details-page ${breakpoint}`}>
         <MNBackButton label="Back" />
         <div className="link-id-details-header">
-          <IonLabel>Link an ID</IonLabel>
+          <IonLabel>{isEdit ? "Edit" : "Link"} an ID</IonLabel>
           <IonIcon
             className="info-icon"
             color="dark"
