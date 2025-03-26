@@ -136,7 +136,8 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
             },
           ];
         }
-        return <MNActionCell btnActionItems={btns} />;
+        // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
+        return <MNActionCell btnActionItems={btns} disabled={true} />;
       },
     },
   ];

@@ -13,9 +13,10 @@ export interface iActionCellItem {
 
 interface iMNActionCell {
   btnActionItems: iActionCellItem[];
+  disabled?: boolean;
 }
 
-const MNActionCell: FC<iMNActionCell> = ({ btnActionItems }) => {
+const MNActionCell: FC<iMNActionCell> = ({ btnActionItems, disabled }) => {
   const [isOpen, setIsOpen] = useState(false);
   const { contentRef } = usePageStore();
   const dropdownRef = useRef(null);
@@ -67,7 +68,12 @@ const MNActionCell: FC<iMNActionCell> = ({ btnActionItems }) => {
 
   return (
     <div className="mn-action-cell-dropdown" ref={dropdownRef}>
-      <IonButton fill="clear" color="medium" onClick={toggleDropdown}>
+      <IonButton
+        fill="clear"
+        color="medium"
+        onClick={toggleDropdown}
+        disabled={disabled}
+      >
         <IonIcon src={ellipsisVertical} />
       </IonButton>
       {isOpen && (

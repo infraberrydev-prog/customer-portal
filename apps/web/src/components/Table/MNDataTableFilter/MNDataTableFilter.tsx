@@ -220,6 +220,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           onIonChange={({ detail: { value } }) => {
             setSort(value);
           }}
+          disabled={true} // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
         >
           <IonLabel className="mn-dt-sort-selection-label" slot="start">
             <div className="mn-sort-label-marker">
@@ -247,16 +248,17 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
         </IonSelect>
       </div>
       <div className="mn-dt-filter-cntr">
-        <div
+        <MNButton
           onClick={() => setOpenFilter(!openFilter)}
-          className="mn-dt-filter-cta"
+          className="mn-dt-filter-cta ion-no-margin"
+          disabled={true} // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
         >
           <FillterIcon />
           <div className="mn-filter-label-marker">
             <div>Filter</div>
             {!isEmpty(filterValues) && <div className="mn-filter-marker" />}
           </div>
-        </div>
+        </MNButton>
         {openFilter && (
           <div className="ion-padding mn-dt-filter-content-fields">
             {renderForm}
