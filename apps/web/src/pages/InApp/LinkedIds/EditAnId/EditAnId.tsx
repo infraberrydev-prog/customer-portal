@@ -110,6 +110,7 @@ const EditAnId = () => {
     rules: {
       required: "Please select an ID",
     },
+    disabled: true,
   };
 
   const idNumberField: MNFormInputProps = {
