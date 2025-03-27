@@ -24,6 +24,7 @@ import { useAuthStore } from "stores/global/auth";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { useMemberEditIdStore } from "../EditAnId/store";
 import DeleteIdConfirmation from "../DeleteIdConfirmation/DeleteIdConfirmation";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 interface IdWidgetProps {
   title?: string;
@@ -74,6 +75,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       idType: linkedId.type,
     });
     if (response.status.success) {
+      showToast("success", {
+        message: "Successfully deleted a Linked ID!",
+      });
       handleRefetchUserData();
     }
     hideDialog();
