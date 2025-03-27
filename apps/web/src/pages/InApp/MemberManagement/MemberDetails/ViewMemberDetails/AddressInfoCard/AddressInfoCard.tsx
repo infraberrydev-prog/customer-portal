@@ -21,7 +21,12 @@ const AddressInfoCard = () => {
             keyText="Street Address"
             value={memberDetails.currentStreetAddress}
           />
-          <MNKeyValuePair keyText="Province" value="Metro Manila" />
+          <MNKeyValuePair
+            keyText="Province"
+            value={
+              (memberDetails.currentProvince as iGenericLookUpObj).description
+            }
+          />
           <MNKeyValuePair
             keyText="Municipality / City"
             value={
@@ -50,7 +55,12 @@ const AddressInfoCard = () => {
             keyText="Street Address"
             value={memberDetails.permanentStreetAddress}
           />
-          <MNKeyValuePair keyText="Province" value="Metro Manila" />
+          <MNKeyValuePair
+            keyText="Province"
+            value={
+              (memberDetails.permanentProvince as iGenericLookUpObj).description
+            }
+          />
           <MNKeyValuePair
             keyText="Municipality / City"
             value={
