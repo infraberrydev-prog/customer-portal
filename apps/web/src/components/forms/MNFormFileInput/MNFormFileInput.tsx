@@ -204,6 +204,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                               dialogComponent: (
                                 <FileRemovalConfirmation
                                   onConfirm={() => {
+                                    setValue(name, null);
                                     setShowFileUpload(true);
                                     hideDialog();
                                   }}

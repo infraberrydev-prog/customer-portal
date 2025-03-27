@@ -34,53 +34,60 @@ import {
   getMaxLengthValidationMsg,
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useMemberEditIdStore } from "./store";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { shallow } from "zustand/shallow";
 
-interface iLinkAnIdForm {
+interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
   idNumber: string;
   idPhotoFront: File | string;
   idPhotoBack?: File | string;
 }
 
-const LinkAnId = () => {
+const EditAnId = () => {
   const breakpoint = useBreakpoint();
   const { handleRefetchUserData } = useInitAuthUser();
-  const { memberEditIdDetails } = useMemberEditIdStore();
+  const { memberEditIdDetails } = useMemberEditIdStore((store) => {
+    return {
+      memberEditIdDetails: store.memberEditIdDetails,
+      resetMemberEditIdDetails: store.resetMemberEditIdDetails,
+    };
+  }, shallow);
   const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
 
-  useEffect(() => {
-    if (isEmpty(memberEditIdDetails)) {
-      showToast("error", {
-        message: "No ID details found",
-      });
-      goTo(ROUTES_URL.memberLinkedIds.index);
-    }
-  }, []);
-
-  const useFormMethods = useForm<iLinkAnIdForm>({
+  const useFormMethods = useForm<iEditAnIdForm>({
     mode: "all",
     reValidateMode: "onChange",
     defaultValues: {
       selectId: {
         value:
-          memberEditIdDetails?.type ??
-          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id,
+          memberEditIdDetails?.type &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            : "",
         label:
-          memberEditIdDetails?.type ??
-          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name,
+          memberEditIdDetails?.type &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name
+            : "",
         key:
-          memberEditIdDetails?.type ??
-          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id,
+          memberEditIdDetails?.type &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            : "",
       },
       idNumber: memberEditIdDetails?.idNo ?? "",
-      idPhotoFront: memberEditIdDetails?.frontIdUrl ? ({} as File) : undefined,
-      idPhotoBack: memberEditIdDetails?.backIdUrl ? ({} as File) : undefined,
+      idPhotoFront: memberEditIdDetails?.frontIdUrl
+        ? memberEditIdDetails?.frontIdUrl
+        : undefined,
+      idPhotoBack: memberEditIdDetails?.backIdUrl
+        ? memberEditIdDetails?.backIdUrl
+        : undefined,
     },
   });
 
@@ -162,7 +169,7 @@ const LinkAnId = () => {
   const watchIdNo = watch("idNumber");
   const watchFrontId = watch("idPhotoFront");
 
-  const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
+  const onSubmit: SubmitHandler<iEditAnIdForm> = async (data) => {
     setFormLoading(true);
     let frontIdS3Url: { fileUrl: string; fileName: string } | undefined;
     let backIdS3Url: { fileUrl: string; fileName: string } | undefined;
@@ -232,6 +239,7 @@ const LinkAnId = () => {
     const fieldsEmpty =
       isEmpty(watchSelectedID) ||
       isEmpty(watchIdNo) ||
+      (isEmpty(watchFrontId) && !(watchFrontId as File)?.name) ||
       watchFrontId === undefined ||
       watchFrontId === null;
     return fieldsEmpty;
@@ -288,4 +296,4 @@ const LinkAnId = () => {
   );
 };
 
-export default LinkAnId;
+export default EditAnId;

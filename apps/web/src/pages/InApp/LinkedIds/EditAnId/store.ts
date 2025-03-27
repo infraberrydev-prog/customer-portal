@@ -1,4 +1,5 @@
 import { iMemberLinkedId } from "types/User/users";
+import { persist } from "zustand/middleware";
 import { createWithEqualityFn } from "zustand/traditional";
 
 export interface State {
@@ -7,12 +8,23 @@ export interface State {
   resetMemberEditIdDetails: () => void;
 }
 
-export const useMemberEditIdStore = createWithEqualityFn<State>((set) => ({
-  memberEditIdDetails: null,
-  setMemberEditIdDetails: (memberEditIdDetails) => set({ memberEditIdDetails }),
-
-  resetMemberEditIdDetails: () =>
-    set({
+export const useMemberEditIdStore = createWithEqualityFn<
+  State,
+  [["zustand/persist", State]]
+>(
+  persist(
+    (set) => ({
       memberEditIdDetails: null,
+      setMemberEditIdDetails: (memberEditIdDetails) =>
+        set({ memberEditIdDetails }),
+
+      resetMemberEditIdDetails: () =>
+        set({
+          memberEditIdDetails: null,
+        }),
     }),
-}));
+    {
+      name: "selectEditId",
+    }
+  )
+);
