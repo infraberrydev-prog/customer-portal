@@ -1,0 +1,299 @@
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import "./EditAnId.scss";
+import MNBackButton from "components/MNBackButton/MNBackButton";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
+import { IonLabel } from "@ionic/react";
+import {
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import {
+  CUSTOMER_PORTAL_S3_PREFIX,
+  VALID_IDS_CONFIG,
+  validIdsType,
+} from "types/Global/constants";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import {
+  MNFormInput,
+  MNFormInputProps,
+} from "components/forms/MNFormInput/MNFormInput";
+import { MNButton } from "components/MNButton/MNButton";
+import MNFormFileInput, {
+  MNFormFileInputProps,
+} from "components/forms/MNFormFileInput/MNFormFileInput";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { awsUploadPhotoToS3, fileToBase64 } from "../../../../utils/lib/common";
+import { useAuthStore } from "../../../../stores/global/auth";
+import { memberEditLinkedId } from "../../../../services/memberManagement";
+import { isEmpty } from "lodash";
+import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
+import { useFormsStore } from "../../../../stores/global/forms";
+import { AxiosError } from "axios";
+import {
+  DEFAULT_ID_MAX,
+  getMaxLengthValidationMsg,
+  ID_PATTERN,
+} from "../../../../utils/lib/validations";
+import { useMemo } from "react";
+import { useMemberEditIdStore } from "./store";
+import { iFormSearchDropdownProps } from "types/Global/global";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { shallow } from "zustand/shallow";
+
+interface iEditAnIdForm {
+  selectId: iFormSearchDropdownProps;
+  idNumber: string;
+  idPhotoFront: File | string;
+  idPhotoBack?: File | string;
+}
+
+const EditAnId = () => {
+  const breakpoint = useBreakpoint();
+  const { handleRefetchUserData } = useInitAuthUser();
+  const { memberEditIdDetails } = useMemberEditIdStore((store) => {
+    return {
+      memberEditIdDetails: store.memberEditIdDetails,
+      resetMemberEditIdDetails: store.resetMemberEditIdDetails,
+    };
+  }, shallow);
+  const { authUser } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
+
+  const useFormMethods = useForm<iEditAnIdForm>({
+    mode: "all",
+    reValidateMode: "onChange",
+    defaultValues: {
+      selectId: {
+        value:
+          memberEditIdDetails?.type &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            : "",
+        label:
+          memberEditIdDetails?.type &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name
+            : "",
+        key:
+          memberEditIdDetails?.type &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+            : "",
+      },
+      idNumber: memberEditIdDetails?.idNo ?? "",
+      idPhotoFront: memberEditIdDetails?.frontIdUrl
+        ? memberEditIdDetails?.frontIdUrl
+        : undefined,
+      idPhotoBack: memberEditIdDetails?.backIdUrl
+        ? memberEditIdDetails?.backIdUrl
+        : undefined,
+    },
+  });
+
+  const { handleSubmit, watch } = useFormMethods;
+
+  const selectIdField: MNFormSelectInputProps = {
+    label: "Select ID",
+    name: "selectId",
+    type: "text",
+    placeholder: "Select ID",
+    showRequiredMarker: true,
+    // implement If the user has already linked an ID and tries to link again, the ID that has already been linked will be disabled.
+    selectOptions: Object.entries(VALID_IDS_CONFIG).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
+    rules: {
+      required: "Please select an ID",
+    },
+  };
+
+  const idNumberField: MNFormInputProps = {
+    label: "ID Number",
+    name: "idNumber",
+    type: "text",
+    placeholder: "Enter ID Number",
+    showRequiredMarker: true,
+    maxlength: DEFAULT_ID_MAX,
+    rules: {
+      required: "Please enter ID Number",
+      maxLength: {
+        value: DEFAULT_ID_MAX,
+        message: getMaxLengthValidationMsg(DEFAULT_ID_MAX),
+      },
+      ...ID_PATTERN("ID Number"),
+    },
+  };
+
+  const idPhotoFrontField: MNFormFileInputProps = {
+    name: "idPhotoFront",
+    label: "ID Photo (Front)",
+    maxSize: 5,
+    acceptedFileTypes: [".jpg", ".jpeg", ".png"],
+    showRequiredMarker: true,
+    rules: {
+      required: "ID Photo Front is required",
+    },
+    onFileSelected: (file) => {
+      console.log("File selected:", file);
+    },
+    onFileError: (hasError) => {
+      if (hasError) {
+        console.log("File selection error occurred!");
+      }
+    },
+  };
+
+  const idPhotoBackField: MNFormFileInputProps = {
+    name: "idPhotoBack",
+    label: "ID Photo (Back)",
+    maxSize: 5,
+    acceptedFileTypes: [".jpg", ".jpeg", ".png"],
+    showOptionalMarker: true,
+    onFileSelected: (file) => {
+      console.log("File selected:", file);
+    },
+    onFileError: (hasError) => {
+      if (hasError) {
+        console.log("File selection error occurred!");
+      }
+    },
+  };
+  const { setFormLoading } = useFormsStore();
+
+  const watchSelectedID = watch("selectId");
+  const watchIdNo = watch("idNumber");
+  const watchFrontId = watch("idPhotoFront");
+
+  const onSubmit: SubmitHandler<iEditAnIdForm> = async (data) => {
+    setFormLoading(true);
+    let frontIdS3Url: { fileUrl: string; fileName: string } | undefined;
+    let backIdS3Url: { fileUrl: string; fileName: string } | undefined;
+    try {
+      if (data && data.idPhotoFront instanceof File) {
+        const frontImgBase64 = await fileToBase64(data.idPhotoFront);
+        frontIdS3Url = await awsUploadPhotoToS3({
+          base64Image: frontImgBase64,
+          fileName: `front_${data.selectId.value}_${
+            authUser?.profile.id
+          }_${new Date().toISOString()}`,
+          prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+        });
+      }
+      if (data && data.idPhotoBack instanceof File) {
+        const backImgBase64 = data.idPhotoBack
+          ? await fileToBase64(data.idPhotoBack)
+          : "";
+        backIdS3Url = !isEmpty(backImgBase64)
+          ? await awsUploadPhotoToS3({
+              base64Image: backImgBase64,
+              fileName: `back_${data.selectId.value}_${
+                authUser?.profile.id
+              }_${new Date().toISOString()}`,
+              prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+            })
+          : undefined;
+      }
+      if (authUser && authUser.profile.id) {
+        const payload = {
+          memberExternalID: authUser?.profile.id ?? "",
+          idType: data.selectId.value,
+          idNumber: data.idNumber,
+          frontIdUrl: frontIdS3Url?.fileUrl
+            ? frontIdS3Url.fileUrl
+            : memberEditIdDetails?.frontIdUrl || "",
+          backIdUrl: !isEmpty(backIdS3Url)
+            ? (
+                backIdS3Url as {
+                  fileUrl: string;
+                  fileName: string;
+                }
+              )?.fileUrl
+            : memberEditIdDetails?.backIdUrl || "",
+        };
+        const responseEditId = await memberEditLinkedId(payload);
+        if (responseEditId && responseEditId.status.success) {
+          handleRefetchUserData();
+          showToast("success", {
+            message: "Successfully updated a Linked ID!",
+          });
+          setFormLoading(false);
+          goTo(ROUTES_URL.memberLinkedIds.index);
+        }
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
+  };
+
+  const hasEmptyFields = useMemo(() => {
+    const fieldsEmpty =
+      isEmpty(watchSelectedID) ||
+      isEmpty(watchIdNo) ||
+      (isEmpty(watchFrontId) && !(watchFrontId as File)?.name) ||
+      watchFrontId === undefined ||
+      watchFrontId === null;
+    return fieldsEmpty;
+  }, [watchSelectedID, watchIdNo, watchFrontId]);
+
+  return (
+    <MNPageNavAnimation>
+      <div className={`link-id-details-page ${breakpoint}`}>
+        <MNBackButton label="Back" />
+        <div className="link-id-details-header">
+          <IonLabel>Edit ID Details</IonLabel>
+        </div>
+        <FormProvider {...useFormMethods}>
+          <div className="link-id-details-container">
+            <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
+              <div className="mn-flex">
+                <MNFormSelectInput
+                  className="mi-select-id-input"
+                  {...selectIdField}
+                />
+              </div>
+              <div className="mn-flex">
+                <MNFormInput
+                  className="mi-id-number-input"
+                  {...idNumberField}
+                />
+              </div>
+              <div>
+                <MNFormFileInput
+                  {...idPhotoFrontField}
+                  previousImageUrl={memberEditIdDetails?.frontIdUrl}
+                />
+              </div>
+              <div>
+                <MNFormFileInput
+                  {...idPhotoBackField}
+                  previousImageUrl={memberEditIdDetails?.backIdUrl}
+                />
+              </div>
+              <MNButton
+                className={`confirm-btn ${breakpoint}`}
+                color="primary"
+                isFormComponent
+                disabled={hasEmptyFields}
+                onClick={handleSubmit(onSubmit)}
+              >
+                Confirm
+              </MNButton>
+            </div>
+          </div>
+        </FormProvider>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+
+export default EditAnId;

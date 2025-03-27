@@ -165,19 +165,19 @@ export const VERIFY_IDS_CONFIG: Record<
 };
 
 export type validIdsType =
-  | "driversLicense"
-  | "gsisCard"
-  | "integratedBarOfThePhilippines"
-  | "ncda"
-  | "passport"
-  | "postalId"
-  | "prcId"
-  | "schoolId"
-  | "seniorCitizenId"
-  | "sssCard"
-  | "umidId"
-  | "votersId"
-  | "hmoId";
+  | "DL"
+  | "GEC"
+  | "IBP"
+  | "NCDA"
+  | "P"
+  | "PID"
+  | "PRC"
+  | "SID"
+  | "SCID"
+  | "SSS"
+  | "UID"
+  | "VID"
+  | "HMO";
 
 export const VALID_IDS_CONFIG: Record<
   validIdsType,
@@ -186,55 +186,55 @@ export const VALID_IDS_CONFIG: Record<
     name: string;
   }
 > = {
-  sssCard: {
+  SSS: {
     id: "SSS",
     name: "SSS Card",
   },
-  gsisCard: {
+  GEC: {
     id: "GEC",
     name: "GSIS e-Card",
   },
-  umidId: {
+  UID: {
     id: "UID",
     name: "UMID ID",
   },
-  hmoId: {
+  HMO: {
     id: "HMO",
     name: "HMO ID",
   },
-  driversLicense: {
+  DL: {
     id: "DL",
     name: "Driver's License",
   },
-  integratedBarOfThePhilippines: {
+  IBP: {
     id: "IBP",
     name: "Integrated Bar of the Philippines",
   },
-  ncda: {
+  NCDA: {
     id: "NCDA",
     name: "NCDA",
   },
-  passport: {
+  P: {
     id: "P",
     name: "Passport",
   },
-  postalId: {
+  PID: {
     id: "PID",
     name: "Postal ID",
   },
-  prcId: {
+  PRC: {
     id: "PRC",
     name: "PRC ID",
   },
-  schoolId: {
+  SID: {
     id: "SID",
     name: "School ID",
   },
-  seniorCitizenId: {
+  SCID: {
     id: "SCID",
     name: "Senior Citizen ID",
   },
-  votersId: {
+  VID: {
     id: "VID",
     name: "Voter's ID",
   },

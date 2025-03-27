@@ -193,6 +193,7 @@ const MemberVerifyAnId = () => {
     const fieldsEmpty =
       isEmpty(watchSelectedID) ||
       isEmpty(watchIdNo) ||
+      !watchFrontId?.name ||
       watchFrontId === undefined ||
       watchFrontId === null;
     return fieldsEmpty;
