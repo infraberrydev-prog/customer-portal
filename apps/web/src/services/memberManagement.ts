@@ -190,7 +190,7 @@ export const memberEditLinkedId = async ({
   backIdUrl,
 }: {
   memberExternalID: string;
-  idType: string;
+  idType?: string | number;
   idNumber: string;
   frontIdUrl: string;
   backIdUrl: string;

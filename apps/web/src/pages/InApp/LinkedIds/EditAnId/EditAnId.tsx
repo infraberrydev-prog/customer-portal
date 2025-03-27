@@ -10,15 +10,14 @@ import {
 import {
   CUSTOMER_PORTAL_S3_PREFIX,
   VALID_IDS_CONFIG,
+  validIdsType,
 } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
-import MemberLinkIdSuccessDialog from "../IdSuccessDialog/MemberLinkIdSuccessDialog";
 import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
@@ -35,35 +34,49 @@ import {
   getMaxLengthValidationMsg,
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useMemberEditIdStore } from "./store";
+import { iFormSearchDropdownProps } from "types/Global/global";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 interface iLinkAnIdForm {
-  selectId: {
-    id: string;
-    value: string;
-  };
+  selectId: iFormSearchDropdownProps;
   idNumber: string;
-  idPhotoFront: File;
-  idPhotoBack?: File;
+  idPhotoFront: File | string;
+  idPhotoBack?: File | string;
 }
 
 const LinkAnId = () => {
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
   const { handleRefetchUserData } = useInitAuthUser();
   const { memberEditIdDetails } = useMemberEditIdStore();
   const { authUser } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
 
-  console.log("memberEditIdDetails", memberEditIdDetails);
+  useEffect(() => {
+    if (isEmpty(memberEditIdDetails)) {
+      showToast("error", {
+        message: "No ID details found",
+      });
+      goTo(ROUTES_URL.memberLinkedIds.index);
+    }
+  }, []);
 
   const useFormMethods = useForm<iLinkAnIdForm>({
     mode: "all",
     reValidateMode: "onChange",
     defaultValues: {
       selectId: {
-        id: VALID_IDS_CONFIG.DL.id, // Get the id from VALID_IDS_CONFIG
-        value: VALID_IDS_CONFIG.DL.name, // Get the name from VALID_IDS_CONFIG
+        value:
+          memberEditIdDetails?.type ??
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id,
+        label:
+          memberEditIdDetails?.type ??
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name,
+        key:
+          memberEditIdDetails?.type ??
+          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id,
       },
       idNumber: memberEditIdDetails?.idNo ?? "",
       idPhotoFront: memberEditIdDetails?.frontIdUrl ? ({} as File) : undefined,
@@ -90,7 +103,6 @@ const LinkAnId = () => {
     rules: {
       required: "Please select an ID",
     },
-    defaultValue: memberEditIdDetails?.description,
   };
 
   const idNumberField: MNFormInputProps = {
@@ -146,22 +158,30 @@ const LinkAnId = () => {
   };
   const { setFormLoading } = useFormsStore();
 
+  const watchSelectedID = watch("selectId");
+  const watchIdNo = watch("idNumber");
+  const watchFrontId = watch("idPhotoFront");
+
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
     setFormLoading(true);
+    let frontIdS3Url: { fileUrl: string; fileName: string } | undefined;
+    let backIdS3Url: { fileUrl: string; fileName: string } | undefined;
     try {
-      const frontImgBase64 = await fileToBase64(data.idPhotoFront);
-      const backImgBase64 = data.idPhotoBack
-        ? await fileToBase64(data.idPhotoBack)
-        : "";
-      if (frontImgBase64 && authUser && authUser.profile.id) {
-        const frontIdS3Url = await awsUploadPhotoToS3({
+      if (data && data.idPhotoFront instanceof File) {
+        const frontImgBase64 = await fileToBase64(data.idPhotoFront);
+        frontIdS3Url = await awsUploadPhotoToS3({
           base64Image: frontImgBase64,
           fileName: `front_${data.selectId.value}_${
             authUser?.profile.id
           }_${new Date().toISOString()}`,
           prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
         });
-        const backIdS3Url = !isEmpty(backImgBase64)
+      }
+      if (data && data.idPhotoBack instanceof File) {
+        const backImgBase64 = data.idPhotoBack
+          ? await fileToBase64(data.idPhotoBack)
+          : "";
+        backIdS3Url = !isEmpty(backImgBase64)
           ? await awsUploadPhotoToS3({
               base64Image: backImgBase64,
               fileName: `back_${data.selectId.value}_${
@@ -169,9 +189,10 @@ const LinkAnId = () => {
               }_${new Date().toISOString()}`,
               prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
             })
-          : "";
-
-        const responseEditId = await memberEditLinkedId({
+          : undefined;
+      }
+      if (authUser && authUser.profile.id) {
+        const payload = {
           memberExternalID: authUser?.profile.id ?? "",
           idType: data.selectId.value,
           idNumber: data.idNumber,
@@ -186,19 +207,15 @@ const LinkAnId = () => {
                 }
               )?.fileUrl
             : memberEditIdDetails?.backIdUrl || "",
-        });
+        };
+        const responseEditId = await memberEditLinkedId(payload);
         if (responseEditId && responseEditId.status.success) {
           handleRefetchUserData();
-          showDialog({
-            dialogComponent: (
-              <MemberLinkIdSuccessDialog
-                idType={responseEditId.data.idType ?? data.selectId.value}
-                idNumber={responseEditId.data.idNumber ?? data.idNumber}
-              />
-            ),
-            hideCloseBtn: true,
+          showToast("success", {
+            message: "Successfully updated a Linked ID!",
           });
           setFormLoading(false);
+          goTo(ROUTES_URL.memberLinkedIds.index);
         }
       }
     } catch (error) {
@@ -210,10 +227,6 @@ const LinkAnId = () => {
       setFormLoading(false);
     }
   };
-
-  const watchSelectedID = watch("selectId");
-  const watchIdNo = watch("idNumber");
-  const watchFrontId = watch("idPhotoFront");
 
   const hasEmptyFields = useMemo(() => {
     const fieldsEmpty =
