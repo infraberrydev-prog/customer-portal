@@ -8,6 +8,7 @@ import FileRemovalConfirmation from "pages/InApp/MemberManagement/MemberManageme
 import "./MNFormFileInput.scss";
 import { useBreakpoint } from "utils/global";
 import { isEmpty } from "lodash";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 
 export interface MNFormFileInputProps {
   name: string;
@@ -21,6 +22,7 @@ export interface MNFormFileInputProps {
   rules?: RegisterOptions;
   showRequiredMarker?: boolean;
   showOptionalMarker?: boolean;
+  previousImageUrl?: string | null;
 }
 
 const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
@@ -32,6 +34,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   rules,
   showRequiredMarker,
   showOptionalMarker,
+  previousImageUrl,
 }) => {
   const breakpoint = useBreakpoint();
   const [isDragOver, setIsDragOver] = useState(false);
@@ -46,6 +49,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   const [hasSelected, setHasSelected] = useState<File | null>(null);
   const [hasExceededSize, setHasExceededSize] = useState(false);
   const { showDialog, hideDialog } = useMNDialogStore();
+  const [showFileUpload, setShowFileUpload] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -171,47 +175,22 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
             }`}
           >
             <div className="file-upload-content">
-              {!hasSelected?.name ? (
-                <div className="file-upload-content">
-                  <div className="drag-drop-file-content">
-                    <p className="drag-drop-file-text">
-                      Drop your file here, or
-                    </p>
-                    <p
-                      className="browse-file"
-                      onClick={() => fileInputRef.current?.click()}
-                    >
-                      click here to browse.
-                    </p>
-                  </div>
-                  <div>
-                    <small className="file-size-text">
-                      PNG or JPG (maximum file size 5MB)
-                    </small>
-                  </div>
-                </div>
-              ) : (
+              {!showFileUpload &&
+              previousImageUrl &&
+              !isEmpty(previousImageUrl) ? (
                 <div className="selected-file-container">
-                  <div
-                    className={`selected-file ${
-                      hasExceededSize ? "has-error" : ""
-                    }`}
-                  >
+                  <div className="selected-file">
                     <div className="file-content">
                       <div className="file-content-desc">
                         <div className="file-icon">
-                          {hasExceededSize || !isEmpty(errors) ? (
-                            <FileIconError />
-                          ) : (
-                            <FileIcon />
-                          )}
+                          <FileIcon />
                         </div>
                         <div className="file-title">
-                          <span className="filename">{hasSelected?.name}</span>
-                          <span className="filesize">
-                            {formatBytes(hasSelected?.size).size}{" "}
-                            {formatBytes(hasSelected?.size).unit}
-                          </span>
+                          <MNThumbnailPhotoPreview
+                            image={previousImageUrl || ""}
+                            title={name}
+                            className="profile-image-thumbnails"
+                          />
                         </div>
                       </div>
                       <div className="file-cta">
@@ -224,7 +203,10 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                               hideCloseBtn: true,
                               dialogComponent: (
                                 <FileRemovalConfirmation
-                                  onConfirm={removeSelectedFile}
+                                  onConfirm={() => {
+                                    setShowFileUpload(true);
+                                    hideDialog();
+                                  }}
                                 />
                               ),
                             });
@@ -233,11 +215,82 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                       </div>
                     </div>
                   </div>
-
-                  {hasExceededSize && (
-                    <div className="file-error">File exceeds {maxSize}MB</div>
-                  )}
                 </div>
+              ) : (
+                <>
+                  {!hasSelected?.name ? (
+                    <div className="file-upload-content">
+                      <div className="drag-drop-file-content">
+                        <p className="drag-drop-file-text">
+                          Drop your file here, or
+                        </p>
+                        <p
+                          className="browse-file"
+                          onClick={() => fileInputRef.current?.click()}
+                        >
+                          click here to browse.
+                        </p>
+                      </div>
+                      <div>
+                        <small className="file-size-text">
+                          PNG or JPG (maximum file size 5MB)
+                        </small>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="selected-file-container">
+                      <div
+                        className={`selected-file ${
+                          hasExceededSize ? "has-error" : ""
+                        }`}
+                      >
+                        <div className="file-content">
+                          <div className="file-content-desc">
+                            <div className="file-icon">
+                              {hasExceededSize || !isEmpty(errors) ? (
+                                <FileIconError />
+                              ) : (
+                                <FileIcon />
+                              )}
+                            </div>
+                            <div className="file-title">
+                              <span className="filename">
+                                {hasSelected?.name}
+                              </span>
+                              <span className="filesize">
+                                {formatBytes(hasSelected?.size).size}{" "}
+                                {formatBytes(hasSelected?.size).unit}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="file-cta">
+                            <IonIcon
+                              src={trashOutline}
+                              color="danger"
+                              className="file-cta-btn"
+                              onClick={() => {
+                                showDialog({
+                                  hideCloseBtn: true,
+                                  dialogComponent: (
+                                    <FileRemovalConfirmation
+                                      onConfirm={removeSelectedFile}
+                                    />
+                                  ),
+                                });
+                              }}
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {hasExceededSize && (
+                        <div className="file-error">
+                          File exceeds {maxSize}MB
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </>
               )}
             </div>
 

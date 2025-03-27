@@ -182,6 +182,62 @@ export const memberLinkNewId = async ({
   return { ...apiData, data: response.data.linkedID };
 };
 
+export const memberEditLinkedId = async ({
+  memberExternalID,
+  idType,
+  idNumber,
+  frontIdUrl,
+  backIdUrl,
+}: {
+  memberExternalID: string;
+  idType?: string | number;
+  idNumber: string;
+  frontIdUrl: string;
+  backIdUrl: string;
+}) => {
+  const data = {
+    memberExternalID,
+    idType,
+    idNumber,
+    frontIdUrl,
+    backIdUrl,
+  };
+  const url = `${USER_API_URL}/users/edit-linked-id`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iLinkedIdResponse>;
+  return { ...apiData, data: response.data.linkedID };
+};
+
+export const memberDeleteLinkedId = async ({
+  memberExternalID,
+  idType,
+  idNumber,
+}: {
+  memberExternalID: string;
+  idType: string;
+  idNumber: string;
+}) => {
+  const data = {
+    memberExternalID,
+    idType,
+    idNumber,
+  };
+  const url = `${USER_API_URL}/users/delete-linked-id`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iLinkedIdResponse>;
+  return { ...apiData, data: response.data.linkedID };
+};
+
 export const getMemberProfile = async ({
   memberExternalId,
 }: {

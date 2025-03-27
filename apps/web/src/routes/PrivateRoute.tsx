@@ -22,6 +22,7 @@ import ViewDetails from "../pages/InApp/AuditTrail/ViewDetails/ViewDetails";
 import MemberDetails from "pages/InApp/MemberManagement/MemberDetails/MemberDetails";
 import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
+import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
 
 const PrivateRoutes = () => {
@@ -167,6 +168,15 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.memberLinkedIds.linkAnId,
               element: <MemberLinkAnId />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.memberLinkedIds.editAnId,
+              element: <MemberEditAnId />,
             },
           ],
         },
