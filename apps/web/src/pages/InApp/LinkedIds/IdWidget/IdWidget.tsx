@@ -56,16 +56,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   };
 
   const handleClickAddID = () => {
-    if (!memberLinkedIds) {
-      showDialog({
-        dialogComponent: (
-          <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
-        ),
-        hideCloseBtn: true,
-      });
-    } else {
-      handleRedirect();
-    }
+    showDialog({
+      dialogComponent: (
+        <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
+      ),
+      hideCloseBtn: true,
+    });
   };
 
   const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
