@@ -7,7 +7,10 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { VERIFY_IDS_CONFIG } from "types/Global/constants";
+import {
+  CUSTOMER_PORTAL_S3_PREFIX,
+  VERIFY_IDS_CONFIG,
+} from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
@@ -26,7 +29,11 @@ import MemberVerifyIdSuccessDialog from "./MemberVerifyIdSuccessDialog/MemberVer
 import { AxiosError } from "axios";
 import { find, isEmpty } from "lodash";
 import { iMemberLinkedId } from "../../../../types/User/users";
-import { formatPhicNumber } from "../../../../utils/lib/common";
+import {
+  awsUploadPhotoToS3,
+  fileToBase64,
+  formatPhicNumber,
+} from "../../../../utils/lib/common";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 import { useFormsStore } from "../../../../stores/global/forms";
@@ -70,10 +77,44 @@ const MemberVerifyAnId = () => {
     try {
       setFormLoading(true);
       if (data.selectId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
+        const frontImgBase64 = data.idPhotoFront
+          ? await fileToBase64(data.idPhotoFront)
+          : "";
+        const backImgBase64 = data.idPhotoBack
+          ? await fileToBase64(data.idPhotoBack)
+          : "";
+
+        const frontIdS3Url = await awsUploadPhotoToS3({
+          base64Image: frontImgBase64,
+          fileName: `front_${data.selectId.value}_${
+            authUser?.profile.id
+          }_${new Date().toISOString()}`,
+          prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+        });
+        const backIdS3Url = !isEmpty(backImgBase64)
+          ? await awsUploadPhotoToS3({
+              base64Image: backImgBase64,
+              fileName: `back_${data.selectId.value}_${
+                authUser?.profile.id
+              }_${new Date().toISOString()}`,
+              prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+            })
+          : "";
+
         const response = await verifyMemberPin({
           externalId: String(authUser?.profile?.id),
           philhealthId: data?.idNumber.replace(/-/g, ""),
+          frontIdUrl: frontIdS3Url?.fileUrl ?? "",
+          backIdUrl: !isEmpty(backIdS3Url)
+            ? (
+                backIdS3Url as {
+                  fileUrl: string;
+                  fileName: string;
+                }
+              )?.fileUrl
+            : "",
         });
+
         if (response.isValid && response.message === "Matched") {
           // todo: hard coded as BE return this from SOAP of phic API - revisit
           handleRefetchUserData();
