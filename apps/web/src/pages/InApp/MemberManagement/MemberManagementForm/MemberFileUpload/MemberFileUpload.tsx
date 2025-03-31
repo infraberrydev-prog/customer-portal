@@ -326,7 +326,7 @@ const MemberFileUpload: React.FC<{
                         className="msg-link"
                         onClick={downloadUploadedMemberResult}
                       >
-                        view the detailed results.
+                        download the detailed results.
                       </span>
                     </div>
                   </>

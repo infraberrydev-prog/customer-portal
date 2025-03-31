@@ -43,8 +43,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const { setMemberEditIdDetails } = useMemberEditIdStore();
   const { authUser } = useAuthStore();
   const { handleRefetchUserData } = useInitAuthUser();
-  const hideVerifyIdBtn = isEmpty(
-    compact(filter(memberLinkedIds, (id: iMemberLinkedId) => id.isVerified))
+  const isDisabled = isEmpty(
+    compact(filter(memberLinkedIds, (id: iMemberLinkedId) => !id.isVerified))
   );
 
   const handleRedirect = () => {
@@ -56,16 +56,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   };
 
   const handleClickAddID = () => {
-    if (!memberLinkedIds) {
-      showDialog({
-        dialogComponent: (
-          <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
-        ),
-        hideCloseBtn: true,
-      });
-    } else {
-      handleRedirect();
-    }
+    showDialog({
+      dialogComponent: (
+        <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
+      ),
+      hideCloseBtn: true,
+    });
   };
 
   const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
@@ -94,23 +90,23 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               ? "Other IDs"
               : title}
           </div>
-          {memberLinkedIds && memberLinkedIds.length > 0 && hideVerifyIdBtn && (
+          {memberLinkedIds && memberLinkedIds.length > 0 && (
             <MNButton
               className="add-ids-btn"
               fill="outline"
               color="primary"
+              disabled={isDisabled}
               onClick={handleClickAddID}
-              children={
-                <>
-                  <IonIcon src={addOutline} />
-                  {idWidgetType === "verified"
-                    ? "Verify an ID"
-                    : idWidgetType === "other"
-                    ? "Link an ID"
-                    : "Add an ID"}
-                </>
-              }
-            />
+            >
+              <>
+                <IonIcon src={addOutline} />
+                {idWidgetType === "verified"
+                  ? "Verify an ID"
+                  : idWidgetType === "other"
+                  ? "Link an ID"
+                  : "Add an ID"}
+              </>
+            </MNButton>
           )}
         </div>
         {/* ID Cards */}
