@@ -78,7 +78,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     label: "Date From",
     name: "dateFrom",
     title: "Date From",
-    dateFormat: "DD-MMM-YYYY",
     presentation: "date",
   };
 
@@ -86,7 +85,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     label: "Date To",
     name: "dateTo",
     title: "Date To",
-    dateFormat: "DD-MMM-YYYY",
     presentation: "date",
   };
 
@@ -220,7 +218,6 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
           onIonChange={({ detail: { value } }) => {
             setSort(value);
           }}
-          disabled={true} // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
         >
           <IonLabel className="mn-dt-sort-selection-label" slot="start">
             <div className="mn-sort-label-marker">
@@ -249,9 +246,9 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       </div>
       <div className="mn-dt-filter-cntr">
         <MNButton
+          fill="clear"
           onClick={() => setOpenFilter(!openFilter)}
           className="mn-dt-filter-cta ion-no-margin"
-          disabled={true} // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
         >
           <FillterIcon />
           <div className="mn-filter-label-marker">

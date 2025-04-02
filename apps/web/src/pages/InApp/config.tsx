@@ -93,7 +93,6 @@ export const HR_NAV_ITEMS = [
     url: ROUTES_URL.auditTrail.index,
     text: "Audit Trail",
     icon: <FileCodeIcon />,
-    disabled: true, // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
   },
   // {
   //   url: ROUTES_URL.home.index,
