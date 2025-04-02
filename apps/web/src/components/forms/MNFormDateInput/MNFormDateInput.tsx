@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import isEmpty from "lodash/isEmpty";
 import { IonDatetime, IonIcon, IonInput, IonLabel } from "@ionic/react";
-import { alertCircleOutline, calendarOutline } from "ionicons/icons";
+import { calendarOutline } from "ionicons/icons";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import "./MNFormDateInput.scss";
 import { useWindowSize } from "react-use";
@@ -19,7 +19,6 @@ export interface MNFormDateInputProps
   extends Partial<OverriddentIonDatetimeProps> {
   name: string;
   presentation: "date-time" | "date";
-  dateFormat?: string;
   className?: string;
   rules?: RegisterOptions;
   label?: string;
@@ -38,7 +37,6 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
     rules,
     label,
     presentation,
-    dateFormat = "MM/DD/YYYY",
     disabled,
     min,
     max,
@@ -127,20 +125,24 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
               id={name}
               type="text"
               mode="md"
-              placeholder={dateFormat}
-              className={`mn-form-input ion-no-margin ${
+              placeholder={
+                presentation === "date-time"
+                  ? "DD-MMM-YYYY hh:mmA"
+                  : "DD-MMM-YYYY"
+              }
+              className={`mn-form-date-input ion-no-margin ${
                 hasErrors && "ion-invalid"
               } ${true && "ion-touched"} ${
                 className !== undefined ? className : ""
-              } 
+              }
               }`}
               value={
                 dateValue === undefined
                   ? dateValue
                   : dayjs(dateValue).format(
                       presentation === "date-time"
-                        ? `${dateFormat} hh:mmA`
-                        : dateFormat
+                        ? "DD-MMM-YYYY hh:mmA"
+                        : "DD-MMM-YYYY"
                     )
               }
               fill="outline"
@@ -159,9 +161,6 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
             >
               <div className="start-slots" slot="start">
                 <IonIcon icon={calendarOutline} color={"medium"} />
-                {hasErrors && (
-                  <IonIcon icon={alertCircleOutline} color={"danger"} />
-                )}
               </div>
             </IonInput>
             {dropdownOpen && (
@@ -174,9 +173,11 @@ export const MNFormDateInput = (props: MNFormDateInputProps) => {
                 <IonDatetime
                   {...remainingProps}
                   className="ion-no-padding ion-no-margin dark"
-                  {...(dateValue && {
-                    value: toIsoDateTime(new Date(dateValue)),
-                  })}
+                  value={toIsoDateTime(
+                    new Date(
+                      dateValue ? dateValue : max ? max : new Date().toString
+                    )
+                  )}
                   onIonChange={(e: CustomEvent) => {
                     const inputVal = e.detail.value;
                     if (inputVal) {

@@ -67,10 +67,12 @@
         align-items: center;
         justify-content: center;
         position: relative;
+        color: var(--ion-color-medium);
+        margin-left: 4px;
         .mn-filter-marker {
           position: absolute;
           right: -4px;
-          top: 4px;
+          top: 2px;
           height: 6px;
           width: 6px;
           border-radius: 50%;
