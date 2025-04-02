@@ -21,6 +21,8 @@ const MemberLinkedIds = () => {
     (ids: iMemberLinkedId) => ids.isVerified
   );
 
+  console.log("auth User: ", authUser);
+
   return (
     <MNPageNavAnimation>
       <div className={`mm-linked-ids-page ${breakpoint}`}>
