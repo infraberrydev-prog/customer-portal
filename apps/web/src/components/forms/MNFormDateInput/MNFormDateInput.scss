@@ -17,6 +17,8 @@
   border-radius: 10px;
   padding: 10px;
   transition: top 0.2s ease, bottom 0.2s ease;
+  width: 100%;
+  max-width: 307px;
 
   &.open-up {
     top: auto;
@@ -30,6 +32,7 @@
 }
 
 .mn-input-label {
+  margin-bottom: 8px;
   font-weight: 500;
   line-height: 20px;
   font-size: 14px;
@@ -44,13 +47,14 @@
   }
 }
 
-.mn-form-input {
+.mn-form-date-input {
   height: 100%;
   min-height: 44px !important;
   --background: white;
   --border-radius: 10px !important;
   --border-color: #d0d5dd;
   --highlight-color-focused: rgba(82, 160, 255, 0.555);
+  text-transform: uppercase;
   color: #0a121a;
   &.isSmallDevice {
     // min-height: 36px !important;
@@ -110,4 +114,12 @@
   --height: fit-content;
   --width: fit-content;
   --border-radius: 10px;
+}
+
+ion-datetime::part(calendar-day active),
+ion-datetime::part(calendar-day active):focus {
+  background-color: #00adee;
+  border-color: #00adee;
+  color: #fff;
+  border-radius: 8px;
 }

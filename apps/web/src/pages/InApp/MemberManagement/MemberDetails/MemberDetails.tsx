@@ -139,8 +139,7 @@ const MemberDetails = () => {
                     Cancel
                   </MNButton>
                 ) : (
-                  // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
-                  <MNButton onClick={handleEditDetails} disabled={true}>
+                  <MNButton onClick={handleEditDetails}>
                     <IonIcon
                       slot="start"
                       icon={createOutline}
