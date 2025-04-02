@@ -18,6 +18,13 @@ import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { compact, filter, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
 import { formatPhicNumber } from "../../../../utils/lib/common";
+import MNActionCell from "components/Table/MNActionCell/MNActionCell";
+import { memberDeleteLinkedId } from "services/memberManagement";
+import { useAuthStore } from "stores/global/auth";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useMemberEditIdStore } from "../EditAnId/store";
+import DeleteIdConfirmation from "../DeleteIdConfirmation/DeleteIdConfirmation";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 interface IdWidgetProps {
   title?: string;
@@ -31,10 +38,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   memberLinkedIds,
 }) => {
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
+  const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const hideVerifyIdBtn = isEmpty(
-    compact(filter(memberLinkedIds, (id: iMemberLinkedId) => id.isVerified))
+  const { setMemberEditIdDetails } = useMemberEditIdStore();
+  const { authUser } = useAuthStore();
+  const { handleRefetchUserData } = useInitAuthUser();
+  const isDisabled = isEmpty(
+    compact(filter(memberLinkedIds, (id: iMemberLinkedId) => !id.isVerified))
   );
 
   const handleRedirect = () => {
@@ -46,16 +56,27 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   };
 
   const handleClickAddID = () => {
-    if (!memberLinkedIds) {
-      showDialog({
-        dialogComponent: (
-          <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
-        ),
-        hideCloseBtn: true,
+    showDialog({
+      dialogComponent: (
+        <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} />
+      ),
+      hideCloseBtn: true,
+    });
+  };
+
+  const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
+    const response = await memberDeleteLinkedId({
+      memberExternalID: authUser?.profile.id ?? "",
+      idNumber: linkedId.idNo,
+      idType: linkedId.type,
+    });
+    if (response.status.success) {
+      showToast("success", {
+        message: "Successfully deleted a Linked ID!",
       });
-    } else {
-      handleRedirect();
+      handleRefetchUserData();
     }
+    hideDialog();
   };
 
   return (
@@ -69,47 +90,79 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               ? "Other IDs"
               : title}
           </div>
-          {memberLinkedIds && memberLinkedIds.length > 0 && hideVerifyIdBtn && (
+          {memberLinkedIds && memberLinkedIds.length > 0 && (
             <MNButton
               className="add-ids-btn"
               fill="outline"
               color="primary"
+              disabled={isDisabled}
               onClick={handleClickAddID}
-              children={
-                <>
-                  <IonIcon src={addOutline} />
-                  {idWidgetType === "verified"
-                    ? "Verify an ID"
-                    : idWidgetType === "other"
-                    ? "Link an ID"
-                    : "Add an ID"}
-                </>
-              }
-            />
+            >
+              <>
+                <IonIcon src={addOutline} />
+                {idWidgetType === "verified"
+                  ? "Verify an ID"
+                  : idWidgetType === "other"
+                  ? "Link an ID"
+                  : "Add an ID"}
+              </>
+            </MNButton>
           )}
         </div>
         {/* ID Cards */}
         {memberLinkedIds && memberLinkedIds.length > 0 ? (
           memberLinkedIds.map((linkedId, index) => {
             const mapLogo = getIdUrlByType(linkedId.type);
+            const btns = [
+              {
+                label: "Edit",
+                onClickFn: () => {
+                  setMemberEditIdDetails(linkedId);
+                  goTo(ROUTES_URL.memberLinkedIds.editAnId);
+                },
+              },
+              {
+                label: "Delete",
+                onClickFn: async () => {
+                  showDialog({
+                    hideCloseBtn: true,
+                    dialogComponent: (
+                      <DeleteIdConfirmation
+                        onConfirm={() => removeSelectedFile(linkedId)}
+                      />
+                    ),
+                  });
+                },
+              },
+            ];
+
             return (
               <div
                 className="mn-card card-padding-16 mn-flex column gap-16"
                 key={`${linkedId.idNo}_${index}_${linkedId.type}`}
               >
                 <div className={`id-logo-verified-container ${breakpoint}`}>
-                  <div className="id-type-label">{linkedId.description}</div>
-                  <div className="mn-flex gap-8">
-                    {mapLogo && (
-                      <IonImg className="mm-view-img" src={mapLogo} />
-                    )}
-                    {linkedId.isVerified && (
-                      <div className="id-verified-cntnr">
-                        Verified
-                        <VerifiedIcon className="verified-icon" />
-                      </div>
+                  <div className="mn-flex between id-header-container">
+                    <div className="id-type-label">{linkedId.description}</div>
+                    {idWidgetType === "other" && (
+                      <MNActionCell btnActionItems={btns} />
                     )}
                   </div>
+                  {(mapLogo || linkedId.isVerified) && (
+                    <>
+                      <div className="mn-flex gap-8">
+                        {mapLogo && (
+                          <IonImg className="mm-view-img" src={mapLogo} />
+                        )}
+                        {linkedId.isVerified && (
+                          <div className="id-verified-cntnr">
+                            Verified
+                            <VerifiedIcon className="verified-icon" />
+                          </div>
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
                 <div className="mn-flex wrap gap-8">
                   <MNKeyValuePair

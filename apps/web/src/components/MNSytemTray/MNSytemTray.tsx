@@ -11,11 +11,15 @@ import React, {
   useState,
 } from "react";
 import { chevronDown } from "ionicons/icons";
-// import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
+import {
+  PAGE_VIEW_CONFIG,
+  MEMBER_ACCOUNT_TYPE_CONFIG,
+} from "../../types/Global/constants";
 import { useAuthStore } from "../../stores/global/auth";
 import { useBreakpoint } from "../../utils/global";
 import { shallow } from "zustand/shallow";
 import { isEmpty } from "lodash";
+import { USER_ROLES_CONFIG } from "types/Global/roles";
 
 interface iMNSytemTray {
   dropdownItems: {
@@ -42,7 +46,15 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const userRole = useMemo(() => {
-    return authUser?.roles[0].name; // todo: update this API for RBAC pageView === PAGE_VIEW_CONFIG.employee ? "Employee" : "HR Admin";
+    const type =
+      MEMBER_ACCOUNT_TYPE_CONFIG[
+        authUser?.employmentInformation.account.type.code || "C"
+      ];
+    return pageView === PAGE_VIEW_CONFIG.employee
+      ? "Member"
+      : type.name === MEMBER_ACCOUNT_TYPE_CONFIG.L.name
+      ? authUser?.roles[0].name
+      : USER_ROLES_CONFIG[1].name;
   }, [pageView]);
   const userName =
     authUser && authUser.profile.personal

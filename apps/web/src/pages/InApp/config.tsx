@@ -17,14 +17,15 @@ import ROUTES_URL from "../../routes/constants/routes";
 
 export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.home.index,
-  ROUTES_URL.konsultaProfile.index,
-  ROUTES_URL.healthCredits.index,
-  ROUTES_URL.healthGoals.index,
-  ROUTES_URL.healthGoals.addHealthGoal,
-  ROUTES_URL.healthGoals.viewHealthGoal, // static for now
-  ROUTES_URL.products.index,
+  // ROUTES_URL.konsultaProfile.index,
+  // ROUTES_URL.healthCredits.index,
+  // ROUTES_URL.healthGoals.index,
+  // ROUTES_URL.healthGoals.addHealthGoal,
+  // ROUTES_URL.healthGoals.viewHealthGoal, // static for now
+  // ROUTES_URL.products.index,
   ROUTES_URL.memberLinkedIds.index,
   ROUTES_URL.memberLinkedIds.linkAnId,
+  ROUTES_URL.memberLinkedIds.editAnId,
   ROUTES_URL.memberLinkedIds.verifyAnId,
   ROUTES_URL.profile.index,
   ROUTES_URL.member.index,
@@ -39,13 +40,14 @@ export const HR_ALLOWED_URLS = [
   ROUTES_URL.auditTrail.index,
   ROUTES_URL.auditTrail.details,
   ROUTES_URL.accounts.accountDetails, // static for now
-  ROUTES_URL.healthCredits.index,
-  ROUTES_URL.healthCredits.disburse,
+  // ROUTES_URL.healthCredits.index,
+  // ROUTES_URL.healthCredits.disburse,
   ROUTES_URL.memberLinkedIds.index,
   ROUTES_URL.memberLinkedIds.linkAnId,
+  ROUTES_URL.memberLinkedIds.editAnId,
   ROUTES_URL.memberLinkedIds.verifyAnId,
-  ROUTES_URL.healthConfig.index,
-  ROUTES_URL.healthConfig.setup,
+  // ROUTES_URL.healthConfig.index,
+  // ROUTES_URL.healthConfig.setup,
   ROUTES_URL.companyProfile.index,
   ROUTES_URL.profile.index,
 ];
@@ -91,7 +93,6 @@ export const HR_NAV_ITEMS = [
     url: ROUTES_URL.auditTrail.index,
     text: "Audit Trail",
     icon: <FileCodeIcon />,
-    disabled: true, // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
   },
   // {
   //   url: ROUTES_URL.home.index,

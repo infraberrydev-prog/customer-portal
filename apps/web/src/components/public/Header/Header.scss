@@ -7,14 +7,14 @@
   justify-content: space-between;
   z-index: 1000;
   // background-color: transparent; enable this for scrolled animation
-  background-color: white;
+  background-color: #FAFAFB;
   transition: all 200ms ease-in-out;
   &.fixedHeader {
     position: fixed;
   }
   &.stickyHeader {
     position: sticky;
-    background-color: #fff;
+    background-color: #FAFAFB;
     box-shadow: 0 4px 6px rgb(0 0 0 / 2%);
     .landing-nav-link {
       color: #333;

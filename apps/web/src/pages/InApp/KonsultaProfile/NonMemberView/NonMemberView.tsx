@@ -38,7 +38,6 @@ const NonMemberView = () => {
               onClick={() => {
                 window.open(ROUTES_URL.member.index, "_blank");
               }}
-              disabled={true} // todo: temp disable - https://medilinknetwork.atlassian.net/browse/PHILG-2315
               children={
                 <>
                   Be a Konsulta Member&nbsp;
