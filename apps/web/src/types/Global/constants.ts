@@ -7,7 +7,7 @@ export const PAGE_VIEW_CONFIG = {
   employee: "employee",
 } satisfies { [x: string]: PageView };
 
-export type GenderType = "M" | "F" | "O";
+export type GenderType = "M" | "F";
 
 export type CivilStatusType = "S" | "M" | "W" | "A" | "D";
 
@@ -99,7 +99,6 @@ export const CIVIL_STATUS_MAP: Record<CivilStatusType, string> = {
 export const GENDER_MAP: Record<GenderType, string> = {
   M: "Male",
   F: "Female",
-  O: "Others",
 };
 
 // Gender Config
@@ -117,10 +116,6 @@ export const GENDER_CONFIG: Record<
   F: {
     id: "F",
     name: "Female",
-  },
-  O: {
-    id: "O",
-    name: "Others",
   },
 };
 

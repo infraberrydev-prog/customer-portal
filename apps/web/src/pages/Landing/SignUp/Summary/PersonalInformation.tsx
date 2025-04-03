@@ -64,7 +64,7 @@ const PersonalInformation = () => {
                       signUpFormValues.gender &&
                       typeof signUpFormValues.gender === "object"
                     ? (signUpFormValues?.gender.value as GenderType)
-                    : "O" // todo: default O, revisit this
+                    : "M" // Note: "O" or "Others" has been removed. Fallback to "M" if no valid gender is found
                 ]
               }
             />
