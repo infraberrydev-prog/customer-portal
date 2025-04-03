@@ -100,7 +100,6 @@ const EmploymentInfoForm = () => {
     showOptionalMarker: true,
     type: "tel",
     rules: {
-      required: "This field is required",
       minLength: {
         value: 10,
         message: "Invalid mobile number",
