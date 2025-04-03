@@ -3,6 +3,11 @@ import { useCallback, useState } from "react";
 
 export const DEFAULT_TABLE_ITEMS = 10; // todo: make api base in the future default as 10 now
 
+export interface ValidateRowsOptions {
+  allowed: boolean;
+  message: string;
+}
+
 export const useMNTableUtil = () => {
   const [searchValue, setSearchValue] = useState<string>("");
   const [dataTable, setDataTable] = useState<[]>([]);
@@ -49,6 +54,17 @@ export const useMNTableUtil = () => {
     setSelectedRows(selected);
   }, []);
 
+  console.log("UTIL -- selectedRows -- ", selectedRows);
+
+  const validateSelectedRows = () => {
+    // todo logic here
+    return {
+      allowed: false,
+      message:
+        "Only Inactive members can be deleted. If you wish to delete an Active and Enrolled member's data, kindly email us at mediflex_contactus@medilink.ph.",
+    };
+  };
+
   return {
     searchValue,
     handleSetSearchValue,
@@ -67,5 +83,7 @@ export const useMNTableUtil = () => {
 
     selectedRows,
     handleRowSelection,
+
+    validateSelectedRows,
   };
 };

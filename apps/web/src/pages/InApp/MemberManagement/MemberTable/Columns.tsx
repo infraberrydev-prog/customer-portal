@@ -94,7 +94,6 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
       enableSorting: true,
       cell: ({ row }: CustomRow<iMemberManagementList>) => {
         const { goTo } = useNavigateAnimation();
-        console.log(row.original.status, MEMBER_STATUS_CONFIG.A.name);
 
         let btns: iActionCellItem[] = [];
 

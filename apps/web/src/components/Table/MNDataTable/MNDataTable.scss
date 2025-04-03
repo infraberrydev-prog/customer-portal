@@ -3,6 +3,22 @@
   width: 100%;
   overflow: hidden;
   padding-bottom: 32px;
+  .mn-table-rows-tooltip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .mn-table-tooltip-btn {
+      --height: 24px;
+      --width: 24px;
+    }
+    .mn-tooltip-icon {
+      height: 24px;
+      width: 24px;
+    }
+  }
+}
+.mn-dt-tooltip-popover {
+  --background: #ffec8c;
 }
 
 .mn-table-container {

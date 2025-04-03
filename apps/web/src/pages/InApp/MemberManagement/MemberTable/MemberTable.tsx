@@ -26,7 +26,10 @@ import { getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
-import { DEFAULT_MAX, DEFAULT_REGEX_SEARCH_VALIDATION } from "utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_REGEX_SEARCH_VALIDATION,
+} from "utils/lib/validations";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -54,8 +57,6 @@ const MemberTable = () => {
   const { authUser } = useAuthStore();
 
   const { showDialog } = useMNDialogStore();
-
-  console.log("selectedFilters ---- ", selectedFilters);
 
   const generateFilterResult = () => {
     const result: { [key: string]: string[] } = {};
