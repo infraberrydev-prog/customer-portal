@@ -66,6 +66,9 @@ export interface State {
   loadingMemberDetails: boolean;
   setLoadingMemberDetails: (loadingMemberDetails: boolean) => void;
 
+  editMemberOnProgress: boolean;
+  setEditMemberOnProgress: (editMemberOnProgress: boolean) => void;
+
   resetMemberDetails: () => void;
 }
 
@@ -106,6 +109,9 @@ export const useMemberManagementStore = createWithEqualityFn<State>((set) => ({
 
   progressValue: 0,
   setProgressValue: (progressValue) => set({ progressValue }),
+
+  editMemberOnProgress: false,
+  setEditMemberOnProgress: (editMemberOnProgress) => set({ editMemberOnProgress }),
 
   resetMemberDetails: () =>
     set({
