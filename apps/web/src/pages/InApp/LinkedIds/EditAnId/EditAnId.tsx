@@ -43,6 +43,7 @@ import { shallow } from "zustand/shallow";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { useMNDialogStore } from "components/MNDialog/store";
 import DiscardChangesDialog from "./DiscardChangesDialog/DiscardChangesDialog";
+import SaveChangesDialog from "./SaveChangesDialog/SaveChangesDialog";
 
 interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -54,7 +55,11 @@ interface iEditAnIdForm {
 const EditAnId = () => {
   const breakpoint = useBreakpoint();
   const { handleRefetchUserData } = useInitAuthUser();
-  const { memberEditIdDetails, linkedIDChangeOnProgress, setLinkedIDChangeOnProgress } = useMemberEditIdStore((store) => {
+  const {
+    memberEditIdDetails,
+    linkedIDChangeOnProgress,
+    setLinkedIDChangeOnProgress,
+  } = useMemberEditIdStore((store) => {
     return {
       memberEditIdDetails: store.memberEditIdDetails,
       linkedIDChangeOnProgress: store.linkedIDChangeOnProgress,
@@ -63,8 +68,10 @@ const EditAnId = () => {
   }, shallow);
   const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
-    const { showDialog, hideDialog } = useMNDialogStore();
-    const { isBlocked, reset, proceed } = useNavigationBlocker(linkedIDChangeOnProgress);
+  const { showDialog, hideDialog } = useMNDialogStore();
+  const { isBlocked, reset, proceed } = useNavigationBlocker(
+    linkedIDChangeOnProgress
+  );
 
   const useFormMethods = useForm<iEditAnIdForm>({
     mode: "all",
@@ -97,7 +104,11 @@ const EditAnId = () => {
     },
   });
 
-  const { handleSubmit, watch, formState: {isDirty} } = useFormMethods;
+  const {
+    handleSubmit,
+    watch,
+    formState: { isDirty },
+  } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -177,7 +188,18 @@ const EditAnId = () => {
   const watchFrontId = watch("idPhotoFront");
 
   const onSubmit: SubmitHandler<iEditAnIdForm> = async (data) => {
+    showDialog({
+      dialogComponent: (
+        <SaveChangesDialog onConfirm={() => confirmSubmission(data)} />
+      ),
+      hideCloseBtn: true,
+    });
+  };
+
+  const confirmSubmission: SubmitHandler<iEditAnIdForm> = async (data) => {
+    console.info("Submitted data", data);
     setFormLoading(true);
+    setLinkedIDChangeOnProgress(false);
     let frontIdS3Url: { fileUrl: string; fileName: string } | undefined;
     let backIdS3Url: { fileUrl: string; fileName: string } | undefined;
     try {
@@ -208,8 +230,8 @@ const EditAnId = () => {
       if (authUser && authUser.profile.id) {
         const payload = {
           memberExternalID: authUser?.profile.id ?? "",
-          idType: data.selectId.value,
-          idNumber: data.idNumber,
+          idType: data?.selectId.value,
+          idNumber: data?.idNumber || "",
           frontIdUrl: frontIdS3Url?.fileUrl
             ? frontIdS3Url.fileUrl
             : memberEditIdDetails?.frontIdUrl || "",
@@ -239,6 +261,8 @@ const EditAnId = () => {
         message: errorResp,
       });
       setFormLoading(false);
+    } finally {
+      hideDialog();
     }
   };
 
@@ -253,8 +277,8 @@ const EditAnId = () => {
   }, [watchSelectedID, watchIdNo, watchFrontId]);
 
   useEffect(() => {
-    setLinkedIDChangeOnProgress(isDirty)
-  },[isDirty])
+    setLinkedIDChangeOnProgress(isDirty);
+  }, [isDirty]);
 
   useEffect(() => {
     if (isBlocked) {
@@ -275,7 +299,6 @@ const EditAnId = () => {
         hideCloseBtn: true,
       });
     }
-    
   }, [isBlocked]);
 
   return (
@@ -304,7 +327,10 @@ const EditAnId = () => {
                 <MNFormFileInput
                   {...idPhotoFrontField}
                   previousImageUrl={memberEditIdDetails?.frontIdUrl}
-                  onFileRemoved={() => {console.info("FILE HAS BEEN REMOVED");setLinkedIDChangeOnProgress(true)}}
+                  onFileRemoved={() => {
+                    console.info("FILE HAS BEEN REMOVED");
+                    setLinkedIDChangeOnProgress(true);
+                  }}
                 />
               </div>
               <div>

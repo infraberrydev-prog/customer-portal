@@ -1,0 +1,17 @@
+.save-changes-id-dialog {
+  padding: 24px;
+  width: 500px;
+  text-align: center;
+}
+// .mn-save-changes-id-btn {
+//   --background-hover-opacity: 0;
+//   --background: #b70000;
+// }
+
+.save-changes-id-dialog {
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}
