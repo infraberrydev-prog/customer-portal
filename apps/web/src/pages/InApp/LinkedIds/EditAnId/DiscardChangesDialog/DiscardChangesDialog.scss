@@ -1,0 +1,23 @@
+.discard-id-dialog {
+  padding: 24px;
+  width: 500px;
+  text-align: center;
+}
+.discard-id-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  margin-bottom: 16px;
+}
+.mn-discard-id-btn {
+  --background-hover-opacity: 0;
+  --background: #b70000;
+}
+
+.discard-id-dialog {
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}

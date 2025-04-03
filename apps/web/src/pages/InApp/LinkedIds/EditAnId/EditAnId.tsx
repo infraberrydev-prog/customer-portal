@@ -34,12 +34,15 @@ import {
   getMaxLengthValidationMsg,
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useMemberEditIdStore } from "./store";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { shallow } from "zustand/shallow";
+import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
+import { useMNDialogStore } from "components/MNDialog/store";
+import DiscardChangesDialog from "./DiscardChangesDialog/DiscardChangesDialog";
 
 interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -51,14 +54,17 @@ interface iEditAnIdForm {
 const EditAnId = () => {
   const breakpoint = useBreakpoint();
   const { handleRefetchUserData } = useInitAuthUser();
-  const { memberEditIdDetails } = useMemberEditIdStore((store) => {
+  const { memberEditIdDetails, linkedIDChangeOnProgress, setLinkedIDChangeOnProgress } = useMemberEditIdStore((store) => {
     return {
       memberEditIdDetails: store.memberEditIdDetails,
-      resetMemberEditIdDetails: store.resetMemberEditIdDetails,
+      linkedIDChangeOnProgress: store.linkedIDChangeOnProgress,
+      setLinkedIDChangeOnProgress: store.setLinkedIDChangeOnProgress,
     };
   }, shallow);
   const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
+    const { showDialog, hideDialog } = useMNDialogStore();
+    const { isBlocked, reset, proceed } = useNavigationBlocker(linkedIDChangeOnProgress);
 
   const useFormMethods = useForm<iEditAnIdForm>({
     mode: "all",
@@ -91,7 +97,7 @@ const EditAnId = () => {
     },
   });
 
-  const { handleSubmit, watch } = useFormMethods;
+  const { handleSubmit, watch, formState: {isDirty} } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
     label: "Select ID",
@@ -246,6 +252,32 @@ const EditAnId = () => {
     return fieldsEmpty;
   }, [watchSelectedID, watchIdNo, watchFrontId]);
 
+  useEffect(() => {
+    setLinkedIDChangeOnProgress(isDirty)
+  },[isDirty])
+
+  useEffect(() => {
+    if (isBlocked) {
+      showDialog({
+        dialogComponent: (
+          <DiscardChangesDialog
+            onConfirm={() => {
+              hideDialog();
+              // reset && reset();
+              proceed && proceed();
+            }}
+            onCancel={() => {
+              hideDialog();
+              reset && reset();
+            }}
+          />
+        ),
+        hideCloseBtn: true,
+      });
+    }
+    
+  }, [isBlocked]);
+
   return (
     <MNPageNavAnimation>
       <div className={`link-id-details-page ${breakpoint}`}>
@@ -272,12 +304,14 @@ const EditAnId = () => {
                 <MNFormFileInput
                   {...idPhotoFrontField}
                   previousImageUrl={memberEditIdDetails?.frontIdUrl}
+                  onFileRemoved={() => {console.info("FILE HAS BEEN REMOVED");setLinkedIDChangeOnProgress(true)}}
                 />
               </div>
               <div>
                 <MNFormFileInput
                   {...idPhotoBackField}
                   previousImageUrl={memberEditIdDetails?.backIdUrl}
+                  onFileRemoved={() => setLinkedIDChangeOnProgress(true)}
                 />
               </div>
               <MNButton
