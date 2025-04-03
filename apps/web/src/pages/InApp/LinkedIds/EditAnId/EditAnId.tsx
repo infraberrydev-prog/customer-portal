@@ -157,6 +157,7 @@ const EditAnId = () => {
       required: "ID Photo Front is required",
     },
     onFileSelected: (file) => {
+      setLinkedIDChangeOnProgress(true); // set on progress once selected new image
       console.log("File selected:", file);
     },
     onFileError: (hasError) => {
@@ -173,6 +174,7 @@ const EditAnId = () => {
     acceptedFileTypes: [".jpg", ".jpeg", ".png"],
     showOptionalMarker: true,
     onFileSelected: (file) => {
+      setLinkedIDChangeOnProgress(true); // set on progress once selected new image
       console.log("File selected:", file);
     },
     onFileError: (hasError) => {
@@ -197,7 +199,6 @@ const EditAnId = () => {
   };
 
   const confirmSubmission: SubmitHandler<iEditAnIdForm> = async (data) => {
-    console.info("Submitted data", data);
     setFormLoading(true);
     setLinkedIDChangeOnProgress(false);
     let frontIdS3Url: { fileUrl: string; fileName: string } | undefined;
@@ -242,7 +243,8 @@ const EditAnId = () => {
                   fileName: string;
                 }
               )?.fileUrl
-            : memberEditIdDetails?.backIdUrl || "",
+            : (isEmpty(data.idPhotoBack) ? "" : (data.idPhotoBack as string)) ||
+              "",
         };
         const responseEditId = await memberEditLinkedId(payload);
         if (responseEditId && responseEditId.status.success) {
