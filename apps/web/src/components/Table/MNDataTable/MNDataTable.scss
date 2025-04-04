@@ -7,6 +7,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    height: 30px;
+
     .mn-table-tooltip-btn {
       --height: 24px;
       --width: 24px;
@@ -19,6 +21,8 @@
 }
 .mn-dt-tooltip-popover {
   --background: #ffec8c;
+  --width: 100%;
+  --max-width: 370px;
 }
 
 .mn-table-container {
@@ -99,7 +103,6 @@
   color: #666668;
   font-weight: 700;
   font-size: 16px;
-  margin-bottom: 4px;
 }
 
 .mn-link-style {

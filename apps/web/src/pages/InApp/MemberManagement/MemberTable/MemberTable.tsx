@@ -30,6 +30,7 @@ import {
   DEFAULT_MAX,
   DEFAULT_REGEX_SEARCH_VALIDATION,
 } from "utils/lib/validations";
+import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -42,6 +43,7 @@ const MemberTable = () => {
     searchValue,
 
     handleRowSelection,
+    validateSelectedRows,
   } = useMNTableUtil();
 
   const {
@@ -134,6 +136,12 @@ const MemberTable = () => {
     !isEmpty(searchValue) || selectedFilters || selectedSort;
 
   const loadingTable = loadingMemberList;
+  const validateRowOptions = validateSelectedRows({
+    fieldName: "status",
+    acceptedValue: MEMBER_STATUS_CONFIG.I.name,
+    message:
+      "Only Inactive members can be deleted. If you wish to delete an Active and Enrolled member's data, kindly email us at <b>mediflex_contactus@medilink.ph</b>.",
+  });
 
   const renderTableView = useMemo(() => {
     return dataTable && !isEmpty(dataTable) ? (
@@ -144,6 +152,7 @@ const MemberTable = () => {
           enableRowSelection={true}
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
+          validateRowsOptions={validateRowOptions}
         />
         <div className="member-management-note">
           Only Inactive status rows can be edited or deleted. Otherwise, kindly
@@ -190,7 +199,7 @@ const MemberTable = () => {
         </>
       )
     );
-  }, [dataTable, hasFilterItems, loadingTable]);
+  }, [dataTable, hasFilterItems, loadingTable, validateRowOptions]);
 
   const userCompany = authUser && authUser.employmentInformation.account.name;
 
@@ -246,7 +255,7 @@ const MemberTable = () => {
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>
-          <MNButton disabled>
+          <MNButton disabled={!validateRowOptions?.allowed}>
             <IonIcon slot="start" icon={trashOutline} aria-hidden="true" />
             Delete
           </MNButton>

@@ -41,7 +41,7 @@ interface iMNDataTableProps<T> {
   enableRowSelection?: boolean;
   handleSelectedRow?: (selectedRow: []) => void;
   isLoading?: boolean;
-  validateRowsOptions?: ValidateRowsOptions;
+  validateRowsOptions?: ValidateRowsOptions | null;
 }
 
 const MNDataTable = <T,>({
@@ -214,9 +214,12 @@ const MNDataTable = <T,>({
                 triggerAction="hover"
                 arrow={true}
               >
-                <div className="ion-padding">
-                  {validateRowsOptions?.message}
-                </div>
+                <div
+                  className="ion-padding"
+                  dangerouslySetInnerHTML={{
+                    __html: validateRowsOptions?.message,
+                  }}
+                />
               </IonPopover>
             </>
           )}

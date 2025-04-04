@@ -1,4 +1,4 @@
-import { cloneDeep } from "lodash";
+import { cloneDeep, filter, isEmpty } from "lodash";
 import { useCallback, useState } from "react";
 
 export const DEFAULT_TABLE_ITEMS = 10; // todo: make api base in the future default as 10 now
@@ -54,16 +54,30 @@ export const useMNTableUtil = () => {
     setSelectedRows(selected);
   }, []);
 
-  console.log("UTIL -- selectedRows -- ", selectedRows);
+  const validateSelectedRows = useCallback(
+    ({
+      fieldName,
+      acceptedValue,
+      message,
+    }: {
+      fieldName: string;
+      acceptedValue: string;
+      message: string;
+    }): ValidateRowsOptions | null => {
+      if (isEmpty(selectedRows)) return null;
 
-  const validateSelectedRows = () => {
-    // todo logic here
-    return {
-      allowed: false,
-      message:
-        "Only Inactive members can be deleted. If you wish to delete an Active and Enrolled member's data, kindly email us at mediflex_contactus@medilink.ph.",
-    };
-  };
+      const hasInvalid = !isEmpty(
+        filter(selectedRows, (row) => {
+          return row[fieldName] !== acceptedValue;
+        })
+      );
+      return {
+        allowed: !hasInvalid,
+        message,
+      };
+    },
+    [selectedRows]
+  );
 
   return {
     searchValue,
