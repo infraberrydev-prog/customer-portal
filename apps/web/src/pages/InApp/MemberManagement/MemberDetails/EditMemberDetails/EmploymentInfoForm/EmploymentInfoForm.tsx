@@ -8,7 +8,11 @@ import {
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
-import { emailValidation, tinValidation } from "utils/lib/common";
+import {
+  emailValidation,
+  salaryValidation,
+  tinValidation,
+} from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
@@ -132,10 +136,12 @@ const EmploymentInfoForm = () => {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
     type: "text",
+    maxlength: 18,
     showRequiredMarker: true,
     placeholder: "₱0.00",
     rules: {
       required: "This field is required.",
+      pattern: salaryValidation(),
     },
   };
 
