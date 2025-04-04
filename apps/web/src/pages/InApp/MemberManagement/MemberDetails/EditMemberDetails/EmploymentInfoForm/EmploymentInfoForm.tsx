@@ -12,7 +12,7 @@ import { emailValidation, tinValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
-import { useEffect } from "react";
+import { /*useState,*/ useEffect } from "react";
 
 export interface iEmployeeInfoForm {
   employeeNumber: string;
@@ -30,6 +30,13 @@ const EmploymentInfoForm = () => {
     shallow
   );
   const { resetField } = useFormContext<iEmployeeInfoForm>();
+  //const { watch, resetField, setValue } = useFormContext<iEmployeeInfoForm>();
+
+  // const tinNumber = watch("tinNumber");
+  // const maskTinNumber = (text: string) => {
+  //   const cleanedText = text.replace(/\D/g, '');
+  //   return cleanedText.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, '$1-$2-$3-$4');
+  // };
 
   const employeeNumberField: MNFormInputProps = {
     label: "Employee Number",
@@ -48,8 +55,17 @@ const EmploymentInfoForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Position",
+    maxlength: 80,
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^[a-zA-Z0-9,.-]*$/,
+        message: "Invalid position",
+      },
+      // maxLength: {   // testing
+      //   value: 80,
+      //   message: "Position cannot exceed 80 characters.",
+      // },
     },
   };
 
@@ -112,7 +128,7 @@ const EmploymentInfoForm = () => {
     name: "tinNumber",
     type: "text",
     showRequiredMarker: true,
-    placeholder: "000 - 000 - 000 - 000",
+    placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
       pattern: tinValidation(),
@@ -144,7 +160,6 @@ const EmploymentInfoForm = () => {
     resetField("workEmailAddress", {
       defaultValue: memberDetails?.workEmailAddress,
     });
-
     resetField("workMobileNumber", {
       defaultValue: memberDetails?.workMobileNumber,
     });

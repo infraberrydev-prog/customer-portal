@@ -475,10 +475,13 @@ const MemberInfoForm = () => {
         setValue("placeOfBirthProvince", "");
         setValue("placeOfBirthMunicipality", "");
       }
-    } else {
+    } else if (isEmpty(selectedCountry)) {
+      setValue("placeOfBirthProvince", "");
+      setValue("placeOfBirthMunicipality", "");
+    }else {
       resetField("placeOfBirthProvince");
       resetField("placeOfBirthMunicipality");
-    }
+    } 
   }, [selectedCountry]);
 
   return (
