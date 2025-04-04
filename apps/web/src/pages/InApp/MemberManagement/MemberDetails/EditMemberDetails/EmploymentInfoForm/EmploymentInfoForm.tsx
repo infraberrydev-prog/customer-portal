@@ -43,6 +43,10 @@ const EmploymentInfoForm = () => {
     placeholder: "Employee Number",
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^[A-Za-z0-9,-.]{1,80}$/,
+        message: "Invalid employee number",
+      },
     },
   };
 
