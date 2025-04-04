@@ -1,14 +1,15 @@
 import { IonLabel, IonImg } from "@ionic/react";
+import isEmpty from "lodash/isEmpty";
 // import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
-import logoPlaceHolder from "assets/genericPNG/mediflex-card-id-placeholder2.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
 // import ROUTES_URL from "routes/constants/routes";
 //import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "./provider";
+import { SiteLogo } from "../../../../../assets";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -36,13 +37,13 @@ const MemberCard = () => {
       }}
     >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
-      <IonImg className="mdeflex-img-bg-logo" src={logoPlaceHolder} />
 
       <div className="mdeflex-img-company-container">
-        {memberData.logoUrl && (
+        {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
           <IonImg className="mdeflex-img-company" src={memberData.logoUrl} />
+        ) : (
+          <SiteLogo className="mdeflex-img-company placeholder" />
         )}
-          <IonImg className="mdeflex-img-company" src={logoPlaceHolder} />
       </div>
 
       {/* <IonLabel className="member-name">

@@ -76,17 +76,22 @@
     width: 100%;
     max-width: 340px;
     max-height: 150px;
-    opacity: 0.10;
+    opacity: 0.1;
   }
 
   .mdeflex-img-company-container {
     z-index: 2;
     .mdeflex-img-company {
       z-index: 2;
+      &.placeholder {
+        width: 100%;
+        max-width: 190px;
+        max-height: 50px;
+      }
     }
     ion-img::part(image) {
-      width: auto;
-      max-width: 250px;
+      width: 100%;
+      max-width: 220px;
       max-height: 50px;
     }
   }
