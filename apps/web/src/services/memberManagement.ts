@@ -279,3 +279,25 @@ export const updateMemberDetails = async ({
   const apiData = response.data as iApiResponse<iMemberDetails>;
   return apiData;
 };
+
+export const deleteMembers = async ({
+  memberExternalIds,
+  adminExternalId,
+}: {
+  memberExternalIds: { ids: string }[];
+  adminExternalId: string;
+}) => {
+  const data = {
+    memberExternalIds,
+    adminExternalId,
+  };
+  const url = `${USER_API_URL}/users/delete-member`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iMemberDetails>;
+  return apiData;
+};

@@ -8,7 +8,7 @@ import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
 import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
 import { trashOutline } from "ionicons/icons";
 import MNTableFooterButton from "../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
 import { MemberManagementColumns } from "./Columns";
@@ -22,7 +22,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
-import { getMemberList } from "services/memberManagement";
+import { deleteMembers, getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
@@ -31,6 +31,12 @@ import {
   DEFAULT_REGEX_SEARCH_VALIDATION,
 } from "utils/lib/validations";
 import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
+import DeleteConfirmation from "./DeleteConfirmation/DeleteConfirmation";
+import { useFormsStore } from "../../../../stores/global/forms";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { queryClient } from "../../../../routes/RouterQuery";
+import { iMemberManagementList } from "../../../../types/User/memberManagement";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -41,7 +47,7 @@ const MemberTable = () => {
     handleSetTableData,
     handleSetSearchValue,
     searchValue,
-
+    selectedRows,
     handleRowSelection,
     validateSelectedRows,
   } = useMNTableUtil();
@@ -57,6 +63,7 @@ const MemberTable = () => {
     handlePrevPage,
   } = useMNPagination();
   const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
 
   const { showDialog } = useMNDialogStore();
 
@@ -203,6 +210,50 @@ const MemberTable = () => {
 
   const userCompany = authUser && authUser.employmentInformation.account.name;
 
+  const handleConfirm = async () => {
+    setFormLoading(true);
+    try {
+      if (!isEmpty(selectedRows) && authUser) {
+        const memberExternalIds = selectedRows.map(
+          (row: iMemberManagementList) => {
+            return {
+              ids: row.memberExternalId,
+            };
+          }
+        );
+        const deleteResp = await deleteMembers({
+          memberExternalIds,
+          adminExternalId: authUser?.profile.id,
+        });
+
+        console.log("memberExternalIds ---- ", memberExternalIds);
+        if (deleteResp && deleteResp.status.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_DETAILS"],
+          });
+          showToast("success", {
+            message: `Successfully deleted ${selectedRows.length} member/s!`,
+          });
+          setFormLoading(false);
+        }
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
+  };
+
+  const handleDeleteSelected = () => {
+    showDialog({
+      dialogComponent: <DeleteConfirmation onConfirm={handleConfirm} />,
+      hideCloseBtn: true,
+    });
+  };
+
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -255,8 +306,11 @@ const MemberTable = () => {
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>
-          <MNButton disabled={!validateRowOptions?.allowed}>
-            <IonIcon slot="start" icon={trashOutline} aria-hidden="true" />
+          <MNButton
+            disabled={!validateRowOptions?.allowed}
+            onClick={handleDeleteSelected}
+          >
+            <IonIcon slot="start" icon={trashOutline} />
             Delete
           </MNButton>
         </div>

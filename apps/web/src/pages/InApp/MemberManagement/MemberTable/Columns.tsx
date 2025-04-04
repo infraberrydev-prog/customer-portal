@@ -3,7 +3,6 @@ import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
-// import { GENDER_MAP, GenderType } from "types/Global/constants";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import MNActionCell, {
@@ -11,6 +10,15 @@ import MNActionCell, {
 } from "components/Table/MNActionCell/MNActionCell";
 import { iMemberManagementList } from "types/User/memberManagement";
 import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
+import DeleteConfirmation from "./DeleteConfirmation/DeleteConfirmation";
+import { useMNDialogStore } from "../../../../components/MNDialog/store";
+import { isEmpty } from "lodash";
+import { getApiErrorMsg } from "../../../../utils/global";
+import { AxiosError } from "axios";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { deleteMembers } from "../../../../services/memberManagement";
+import { queryClient } from "../../../../routes/RouterQuery";
+import { useAuthStore } from "../../../../stores/global/auth";
 
 export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
   [
@@ -94,8 +102,34 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
       enableSorting: true,
       cell: ({ row }: CustomRow<iMemberManagementList>) => {
         const { goTo } = useNavigateAnimation();
-
+        const { authUser } = useAuthStore();
+        const { showDialog } = useMNDialogStore();
         let btns: iActionCellItem[] = [];
+        const handleConfirm = async (selectedId: string) => {
+          try {
+            if (!isEmpty(selectedId) && authUser) {
+              const memberExternalIds = [{ ids: selectedId }];
+              const deleteResp = await deleteMembers({
+                memberExternalIds,
+                adminExternalId: authUser?.profile.id,
+              });
+              if (deleteResp && deleteResp.status.success) {
+                queryClient.invalidateQueries({
+                  queryKey: ["GET_MEMBER_DETAILS"],
+                });
+                showToast("success", {
+                  message: `Successfully deleted 1 member/s!`,
+                });
+              }
+            }
+          } catch (error) {
+            console.log("error -- ", error);
+            const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+            showToast("error", {
+              message: errorResp,
+            });
+          }
+        };
 
         if (row.original.status === MEMBER_STATUS_CONFIG.I.name) {
           btns = [
@@ -114,6 +148,16 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
               label: "Delete",
               onClickFn: () => {
                 console.log("DELETE -- this --- ", row);
+                showDialog({
+                  dialogComponent: (
+                    <DeleteConfirmation
+                      onConfirm={() => {
+                        handleConfirm(row.original.memberExternalId);
+                      }}
+                    />
+                  ),
+                  hideCloseBtn: true,
+                });
               },
             },
           ];
