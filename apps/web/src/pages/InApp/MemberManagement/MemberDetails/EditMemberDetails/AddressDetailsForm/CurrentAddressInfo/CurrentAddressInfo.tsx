@@ -223,7 +223,11 @@ const CurrentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isEmpty(respBarangay) || isFetchingCurrentBarangay,
+      disabled:
+        isEmpty(respBarangay) ||
+        isFetchingCurrentBarangay ||
+        isEmpty(watchCurrentCity) ||
+        isEmpty(watchProvinceField),
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,
@@ -235,7 +239,12 @@ const CurrentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay, isFetchingCurrentBarangay]);
+  }, [
+    respBarangay,
+    isFetchingCurrentBarangay,
+    watchCurrentCity,
+    watchProvinceField,
+  ]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
