@@ -143,26 +143,30 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               >
                 <div className={`id-logo-verified-container ${breakpoint}`}>
                   <div className="mn-flex between id-header-container">
-                    <div className="id-type-label">{linkedId.description}</div>
+                    <div className="mn-flex gap-16">
+                      <div className="id-type-label">
+                        {linkedId.description}
+                      </div>
+                      {(mapLogo || linkedId.isVerified) && (
+                        <>
+                          <div className="mn-flex gap-8">
+                            {mapLogo && (
+                              <IonImg className="mm-view-img" src={mapLogo} />
+                            )}
+                            {linkedId.isVerified && (
+                              <div className="id-verified-cntnr">
+                                Verified
+                                <VerifiedIcon className="verified-icon" />
+                              </div>
+                            )}
+                          </div>
+                        </>
+                      )}
+                    </div>
                     {idWidgetType === "other" && (
                       <MNActionCell btnActionItems={btns} />
                     )}
                   </div>
-                  {(mapLogo || linkedId.isVerified) && (
-                    <>
-                      <div className="mn-flex gap-8">
-                        {mapLogo && (
-                          <IonImg className="mm-view-img" src={mapLogo} />
-                        )}
-                        {linkedId.isVerified && (
-                          <div className="id-verified-cntnr">
-                            Verified
-                            <VerifiedIcon className="verified-icon" />
-                          </div>
-                        )}
-                      </div>
-                    </>
-                  )}
                 </div>
                 <div className="mn-flex wrap gap-8">
                   <MNKeyValuePair

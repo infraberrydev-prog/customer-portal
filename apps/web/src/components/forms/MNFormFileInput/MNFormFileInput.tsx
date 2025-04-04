@@ -18,6 +18,7 @@ export interface MNFormFileInputProps {
   successMsg?: string;
   errorMsg?: string;
   onFileSelected?: (file: File) => void;
+  onFileRemoved?: (file: File | null) => void;
   onFileError?: (hasError: boolean) => void;
   rules?: RegisterOptions;
   showRequiredMarker?: boolean;
@@ -31,6 +32,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   acceptedFileTypes = [".jpg", ".jpeg", ".png"],
   label,
   onFileSelected,
+  onFileRemoved,
   rules,
   showRequiredMarker,
   showOptionalMarker,
@@ -129,6 +131,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
   };
 
   const removeSelectedFile = () => {
+    onFileRemoved && onFileRemoved(hasSelected);
     setHasSelected(null);
     setValue(name, null);
     if (fileInputRef.current) {
@@ -207,6 +210,7 @@ const MNFormFileInput: React.FC<MNFormFileInputProps> = ({
                                     setValue(name, null);
                                     setShowFileUpload(true);
                                     hideDialog();
+                                    onFileRemoved && onFileRemoved(hasSelected);
                                   }}
                                 />
                               ),

@@ -55,14 +55,12 @@ const QRInformation = () => {
                 className="col1"
                 value={
                   authUser && authUser.profile.personal
-                    ? GENDER_MAP[authUser.profile.personal.gender.code ?? ""]
-                    : GENDER_MAP[
-                        signUpFormValues &&
-                        signUpFormValues.gender &&
-                        typeof signUpFormValues.gender === "object"
-                          ? (signUpFormValues?.gender.value as GenderType)
-                          : "O" // todo: default O, revisit this
-                      ] ?? ""
+                    ? GENDER_MAP[authUser.profile.personal.gender.code]
+                    : signUpFormValues &&
+                      signUpFormValues.gender &&
+                      typeof signUpFormValues.gender === "object"
+                    ? GENDER_MAP[signUpFormValues?.gender.value as GenderType]
+                    : GENDER_MAP["M"] // Note: "O" or "Others" has been removed. Fallback to "M" if no valid gender is found
                 }
               />
               <TextValuePair

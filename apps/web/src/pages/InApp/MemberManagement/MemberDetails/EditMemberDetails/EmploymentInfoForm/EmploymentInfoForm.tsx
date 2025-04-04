@@ -8,7 +8,7 @@ import {
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
-import { emailValidation } from "utils/lib/common";
+import { emailValidation, tinValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
@@ -100,7 +100,6 @@ const EmploymentInfoForm = () => {
     showOptionalMarker: true,
     type: "tel",
     rules: {
-      required: "This field is required",
       minLength: {
         value: 10,
         message: "Invalid mobile number",
@@ -116,6 +115,7 @@ const EmploymentInfoForm = () => {
     placeholder: "000 - 000 - 000 - 000",
     rules: {
       required: "This field is required.",
+      pattern: tinValidation(),
     },
   };
 

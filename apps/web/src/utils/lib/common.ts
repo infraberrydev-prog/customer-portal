@@ -36,6 +36,13 @@ export const emailValidation = (errMsg?: string) => {
   };
 };
 
+export const tinValidation = (errMsg?: string) => {
+  return {
+    value: /^[0-9]{12}$/,
+    message: errMsg || "Invalid tax identification number.",
+  };
+};
+
 export const emailValidateChars = (value: string) => {
   const repetitiveSpecialChars = /(\.\.|@@|__|--)/;
   return !repetitiveSpecialChars.test(value) || "Invalid email address";

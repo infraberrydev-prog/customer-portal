@@ -29,6 +29,10 @@ import { queryClient } from "../../../../routes/RouterQuery";
 import { FormDataInput, getModifiedFields } from "./util";
 import IdWidget from "./ViewMemberDetails/IdWidget/IdWidget";
 
+import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
+import { useMNDialogStore } from "components/MNDialog/store";
+import DiscardChangesDialog from "pages/InApp/LinkedIds/EditAnId/DiscardChangesDialog/DiscardChangesDialog";
+
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,22 +41,74 @@ const MemberDetails = () => {
   useMemberDetailsProvider({ memberExternalId: id ?? "" });
   const { setFormLoading } = useFormsStore();
 
-  const { memberDetails, setIsEditMember, isEditMember, resetMemberDetails } =
-    useMemberManagementStore((store) => {
-      return {
-        memberDetails: store.memberDetails,
-        setIsEditMember: store.setIsEditMember,
-        isEditMember: store.isEditMember,
-        resetMemberDetails: store.resetMemberDetails,
-      };
-    }, shallow);
+  const {
+    memberDetails,
+    setIsEditMember,
+    isEditMember,
+    resetMemberDetails,
+    editMemberOnProgress,
+    setEditMemberOnProgress,
+  } = useMemberManagementStore((store) => {
+    return {
+      memberDetails: store.memberDetails,
+      setIsEditMember: store.setIsEditMember,
+      isEditMember: store.isEditMember,
+      resetMemberDetails: store.resetMemberDetails,
+      editMemberOnProgress: store.editMemberOnProgress,
+      setEditMemberOnProgress: store.setEditMemberOnProgress,
+    };
+  }, shallow);
+  const { isBlocked, reset, proceed } =
+    useNavigationBlocker(editMemberOnProgress);
+  const { showDialog, hideDialog } = useMNDialogStore();
 
   const useFormMethods = useForm<MemberDetailsForm>({
     mode: "onChange",
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit } = useFormMethods;
+  const {
+    handleSubmit,
+    formState: { isDirty },
+  } = useFormMethods;
+
+  useEffect(() => {
+    setEditMemberOnProgress(isDirty && isEditMember);
+  }, [isDirty]);
+
+  const showDiscardChangesModal = (fromCancel?: boolean) => {
+    showDialog({
+      dialogComponent: (
+        <DiscardChangesDialog
+          onConfirm={() => {
+            if (fromCancel) {
+              setIsEditMember(false);
+              searchParams.delete("redirectMode");
+              setSearchParams(searchParams);
+
+              setEditMemberOnProgress(false);
+              hideDialog();
+              reset && reset();
+            } else {
+              hideDialog();
+              // reset && reset();
+              proceed && proceed();
+            }
+          }}
+          onCancel={() => {
+            
+            hideDialog();
+            reset && reset();
+          }}
+        />
+      ),
+      hideCloseBtn: true,
+    });
+  };
+
+  useEffect(() => {
+    if (isBlocked && isEditMember) showDiscardChangesModal();
+  }, [isBlocked]);
 
   const onSubmit: SubmitHandler<MemberDetailsForm> = async (data) => {
     setFormLoading(true);
@@ -105,9 +161,14 @@ const MemberDetails = () => {
   }, []);
 
   const handleCancelEdit = () => {
-    setIsEditMember(false);
-    searchParams.delete("redirectMode");
-    setSearchParams(searchParams);
+    if (isDirty) {
+      setEditMemberOnProgress(isDirty);
+      showDiscardChangesModal(isDirty);
+    } else {
+      setIsEditMember(false);
+      searchParams.delete("redirectMode");
+      setSearchParams(searchParams);
+    }
   };
   const handleEditDetails = () => {
     setIsEditMember(true);
@@ -151,7 +212,7 @@ const MemberDetails = () => {
                 <MNButton
                   className="member-save-button"
                   onClick={handleSubmit(onSubmit)}
-                  disabled={!isEditMember}
+                  disabled={!isEditMember || !isDirty}
                   isFormComponent
                 >
                   Save Changes

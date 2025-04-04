@@ -11,6 +11,7 @@ import {
 import {
   CUSTOMER_PORTAL_S3_PREFIX,
   VALID_IDS_CONFIG,
+  validIdsType,
 } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
@@ -179,7 +180,12 @@ const LinkAnId = () => {
           showDialog({
             dialogComponent: (
               <MemberLinkIdSuccessDialog
-                idType={respAddNewId.data.idType ?? data.selectId.value}
+                idType={
+                  respAddNewId.data.idType
+                    ? VALID_IDS_CONFIG[respAddNewId.data.idType as validIdsType]
+                        .name
+                    : VALID_IDS_CONFIG[data.selectId.value as validIdsType].name
+                }
                 idNumber={respAddNewId.data.idNumber ?? data.idNumber}
               />
             ),
