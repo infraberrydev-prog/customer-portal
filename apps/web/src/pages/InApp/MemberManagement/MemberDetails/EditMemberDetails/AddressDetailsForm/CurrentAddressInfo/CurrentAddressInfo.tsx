@@ -147,7 +147,7 @@ const CurrentAddressInfo = () => {
     resetField("currentMunicipality");
   }, [respCityMunicipal]);
 
-  console.log("respCityMunicipal ---- ", respCityMunicipal);
+  //console.log("respCityMunicipal ---- ", respCityMunicipal);
 
   const currentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {

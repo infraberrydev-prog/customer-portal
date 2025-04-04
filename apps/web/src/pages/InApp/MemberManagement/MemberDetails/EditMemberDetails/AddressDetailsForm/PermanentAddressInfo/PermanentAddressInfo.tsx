@@ -1,3 +1,4 @@
+import "./PermanentAddressInfo.scss"
 import { useFormContext } from "react-hook-form";
 import {
   MNFormInput,
@@ -10,7 +11,7 @@ import {
   getCityMunicipals,
   getProvinces,
 } from "services/location";
-import { useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -28,13 +29,19 @@ import { iPermanentAddressForm } from "../AddressDetailsForm";
 import { useMemberManagementStore } from "../../../../store";
 import { shallow } from "zustand/shallow";
 import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
+import { IonCheckbox } from "@ionic/react";
 
 const PermanentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iPermanentAddressForm>();
+  const [isSameAsCurrentAddress, setIsSameAsCurrentAddress] = useState(false);
   const [memberDetails] = useMemberManagementStore(
     (store) => [store.memberDetails],
     shallow
-  );
+  )
+
+  console.log("sameAddress: ", isSameAsCurrentAddress);
+  
+  console.log("memberDetails: ", memberDetails);
   const permanentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "permanentStreetAddress",
@@ -42,6 +49,7 @@ const PermanentAddressInfo = () => {
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
     maxlength: 255,
+    disabled: isSameAsCurrentAddress,
     rules: {
       required: "This field is required.",
       pattern: {
@@ -115,6 +123,7 @@ const PermanentAddressInfo = () => {
       name: "permanentProvince",
       placeholder: "Province",
       showRequiredMarker: true,
+      disabled: isSameAsCurrentAddress,
       hideArrows: true,
       rules: {
         required: "This field is required.",
@@ -158,7 +167,7 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals || isSameAsCurrentAddress,
       selectOptions: (respCityMunicipal || []).map((value) => {
         return {
           value: value.code,
@@ -179,7 +188,7 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isEmpty(respBarangay) || isFetchingPermanentBarangay,
+      disabled: isEmpty(respBarangay) || isFetchingPermanentBarangay || isSameAsCurrentAddress,
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,
@@ -206,6 +215,7 @@ const PermanentAddressInfo = () => {
     name: "permanentZipCode",
     type: "text",
     placeholder: "Enter Zip code",
+    disabled: isSameAsCurrentAddress,
     showOptionalMarker: true,
     maxlength: 4,
     rules: {
@@ -215,7 +225,7 @@ const PermanentAddressInfo = () => {
       },
     },
   };
-
+  
   useEffect(() => {
     resetField("permanentStreetAddress", {
       defaultValue: memberDetails?.permanentStreetAddress,
@@ -242,8 +252,14 @@ const PermanentAddressInfo = () => {
 
   return (
     <>
-      <div className="mm-view-detals-header">
+      <div className="mm-view-detals-header permanent-address">
         <div className="member-view-subtitle">Permanent Address</div>
+        <IonCheckbox
+          className="mn-no-checkbox"
+          checked={isSameAsCurrentAddress}
+          onIonChange={() => setIsSameAsCurrentAddress((prev) => !prev)}
+        > Same as current address
+        </IonCheckbox>
       </div>
 
       <div className="mm-view-details-content-row">

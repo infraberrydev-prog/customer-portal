@@ -227,8 +227,8 @@ export const getModifiedFields = (
   );
   compareAndAssign<EmploymentInformation, keyof EmploymentInformation>(
     "tinNumber",
-    newData.tinNumber,
-    currentData.tinNumber,
+    newData.tinNumber.replace(/-/g, ""),
+    currentData.tinNumber.replace(/-/g, ""),
     "employmentInformation"
   );
   compareAndAssign<EmploymentInformation, keyof EmploymentInformation>(

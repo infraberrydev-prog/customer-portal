@@ -12,7 +12,7 @@ import { emailValidation, tinValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
-import { /*useState,*/ useEffect } from "react";
+import { useEffect } from "react";
 
 export interface iEmployeeInfoForm {
   employeeNumber: string;
@@ -29,14 +29,17 @@ const EmploymentInfoForm = () => {
     (store) => [store.memberDetails],
     shallow
   );
-  const { resetField } = useFormContext<iEmployeeInfoForm>();
-  //const { watch, resetField, setValue } = useFormContext<iEmployeeInfoForm>();
+  const { watch, resetField, setValue } = useFormContext<iEmployeeInfoForm>();
 
-  // const tinNumber = watch("tinNumber");
-  // const maskTinNumber = (text: string) => {
-  //   const cleanedText = text.replace(/\D/g, '');
-  //   return cleanedText.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, '$1-$2-$3-$4');
-  // };
+  const tinNumber = watch("tinNumber");
+  const maskTinNumber = (text: string) => {
+    const cleanedText = text.replace(/\D/g, '');
+    return cleanedText.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, '$1-$2-$3-$4');
+  };
+
+  useEffect(() => {
+    console.log("TIN Number has changed:", tinNumber);
+  }, [tinNumber]);
 
   const employeeNumberField: MNFormInputProps = {
     label: "Employee Number",
@@ -133,8 +136,16 @@ const EmploymentInfoForm = () => {
       required: "This field is required.",
       pattern: tinValidation(),
     },
+    customOnChange: (e) => {
+      if (e && e.length === 12) {
+        setValue(
+          "tinNumber", 
+          maskTinNumber(e.replace(/\D/g, "")), 
+          { shouldValidate: true });
+      }
+    },
   };
-
+  
   const grossMonthlySalaryField: MNFormInputProps = {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
@@ -153,7 +164,6 @@ const EmploymentInfoForm = () => {
     resetField("position", {
       defaultValue: memberDetails?.position,
     });
-
     resetField("hireDate", {
       defaultValue: memberDetails?.hireDate,
     });
@@ -163,6 +173,7 @@ const EmploymentInfoForm = () => {
     resetField("workMobileNumber", {
       defaultValue: memberDetails?.workMobileNumber,
     });
+    //console.log("tin: ", tinNumber);
     resetField("tinNumber", {
       defaultValue: memberDetails?.tinNumber,
     });
