@@ -1,15 +1,32 @@
 .mediflex-card-content {
   position: relative;
   width: 100%;
-  max-width: 405px;
+  max-width: 393px;
   height: 100%;
   min-height: 225px;
-  padding: 24px 4%;
+  padding: 24px 25px 17px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
   overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(
+      122.45deg,
+      rgba(192, 202, 205, 0.765) 7.19%,
+      #e6eef1 47.94%,
+      #d5dfe27e 67.83%,
+      #fff 95.65%
+    ),
+    radial-gradient(
+      38.95% 44.81% at 75.38% 57.71%,
+      rgba(217, 224, 226, 0.5) 0%,
+      rgba(255, 255, 255, 0.5) 70%
+    );
+
+  box-shadow: 0px 3.27px 3.27px 0px #00000026;
+
+  border: 1px solid #60656d;
 
   .member-name {
     color: #21272a;
@@ -17,25 +34,66 @@
     font-size: 24px;
   }
 
+  .member-id-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2;
+    .member-id-name {
+      color: #21272a;
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+
   .member-id {
     color: #666668;
-    font-size: 15px;
+    font-size: 18px;
     font-weight: 600;
   }
 
   .mdeflex-img-bg {
     position: absolute;
-    z-index: -1;
+    z-index: 1;
     top: 0;
     left: 0;
     height: 100%;
     width: 100%;
+    border-radius: 20px;
+    box-shadow: -3.27px -3.27px 0.55px 0px #0000001a inset,
+      3.27px 4.37px 0.55px 0px #ffffff66 inset;
   }
 
-  .mdeflex-img-company {
-    max-width: 150px;
+  .mdeflex-img-bg-logo {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    height: 100%;
     width: 100%;
-    height: 20px;
+    max-width: 340px;
+    max-height: 150px;
+    opacity: 0.1;
+  }
+
+  .mdeflex-img-company-container {
+    z-index: 2;
+    .mdeflex-img-company {
+      z-index: 2;
+      &.placeholder {
+        width: 100%;
+        max-width: 190px;
+        max-height: 50px;
+      }
+    }
+    ion-img::part(image) {
+      width: 100%;
+      max-width: 220px;
+      max-height: 50px;
+    }
   }
 
   .qr-container {
@@ -50,9 +108,9 @@
     }
   }
   &.mobile {
-    padding: calc(10% + 8px) 6.5%;
+    // padding: calc(10% + 8px) 6.5%;
   }
   &.tablet {
-    padding: 4.5% 6%;
+    // padding: 4.5% 6%;
   }
 }
