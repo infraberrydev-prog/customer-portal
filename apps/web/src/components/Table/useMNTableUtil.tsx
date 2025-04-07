@@ -1,7 +1,12 @@
-import { cloneDeep } from "lodash";
+import { cloneDeep, filter, isEmpty } from "lodash";
 import { useCallback, useState } from "react";
 
 export const DEFAULT_TABLE_ITEMS = 10; // todo: make api base in the future default as 10 now
+
+export interface ValidateRowsOptions {
+  allowed: boolean;
+  message: string;
+}
 
 export const useMNTableUtil = () => {
   const [searchValue, setSearchValue] = useState<string>("");
@@ -49,6 +54,31 @@ export const useMNTableUtil = () => {
     setSelectedRows(selected);
   }, []);
 
+  const validateSelectedRows = useCallback(
+    ({
+      fieldName,
+      acceptedValue,
+      message,
+    }: {
+      fieldName: string;
+      acceptedValue: string;
+      message: string;
+    }): ValidateRowsOptions | null => {
+      if (isEmpty(selectedRows)) return null;
+
+      const hasInvalid = !isEmpty(
+        filter(selectedRows, (row) => {
+          return row[fieldName] !== acceptedValue;
+        })
+      );
+      return {
+        allowed: !hasInvalid,
+        message,
+      };
+    },
+    [selectedRows]
+  );
+
   return {
     searchValue,
     handleSetSearchValue,
@@ -67,5 +97,7 @@ export const useMNTableUtil = () => {
 
     selectedRows,
     handleRowSelection,
+
+    validateSelectedRows,
   };
 };

@@ -8,7 +8,7 @@ import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
 import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
 import { trashOutline } from "ionicons/icons";
 import MNTableFooterButton from "../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
 import { MemberManagementColumns } from "./Columns";
@@ -22,11 +22,21 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { MEMBER_FILTER, MEMBER_SORT_OPTIONS } from "../config";
 import MNPagination from "../../../../components/MNPagination/MNPagination";
 import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
-import { getMemberList } from "services/memberManagement";
+import { deleteMembers, getMemberList } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "../../../../utils/hooks/useMNDisplayError";
-import { DEFAULT_MAX, DEFAULT_REGEX_SEARCH_VALIDATION } from "utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_REGEX_SEARCH_VALIDATION,
+} from "utils/lib/validations";
+import { MEMBER_STATUS_CONFIG } from "../../../../types/Global/constants";
+import DeleteConfirmation from "./DeleteConfirmation/DeleteConfirmation";
+import { useFormsStore } from "../../../../stores/global/forms";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { queryClient } from "../../../../routes/RouterQuery";
+import { iMemberManagementList } from "../../../../types/User/memberManagement";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -37,8 +47,9 @@ const MemberTable = () => {
     handleSetTableData,
     handleSetSearchValue,
     searchValue,
-
+    selectedRows,
     handleRowSelection,
+    validateSelectedRows,
   } = useMNTableUtil();
 
   const {
@@ -52,10 +63,9 @@ const MemberTable = () => {
     handlePrevPage,
   } = useMNPagination();
   const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
 
-  const { showDialog } = useMNDialogStore();
-
-  console.log("selectedFilters ---- ", selectedFilters);
+  const { showDialog, hideDialog } = useMNDialogStore();
 
   const generateFilterResult = () => {
     const result: { [key: string]: string[] } = {};
@@ -133,6 +143,12 @@ const MemberTable = () => {
     !isEmpty(searchValue) || selectedFilters || selectedSort;
 
   const loadingTable = loadingMemberList;
+  const validateRowOptions = validateSelectedRows({
+    fieldName: "status",
+    acceptedValue: MEMBER_STATUS_CONFIG.I.name,
+    message:
+      "Only Inactive members can be deleted. If you wish to delete an Active and Enrolled member's data, kindly email us at <b>mediflex_contactus@medilink.ph</b>.",
+  });
 
   const renderTableView = useMemo(() => {
     return dataTable && !isEmpty(dataTable) ? (
@@ -143,6 +159,7 @@ const MemberTable = () => {
           enableRowSelection={true}
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
+          validateRowsOptions={validateRowOptions}
         />
         <div className="member-management-note">
           Only Inactive status rows can be edited or deleted. Otherwise, kindly
@@ -189,9 +206,55 @@ const MemberTable = () => {
         </>
       )
     );
-  }, [dataTable, hasFilterItems, loadingTable]);
+  }, [dataTable, hasFilterItems, loadingTable, validateRowOptions]);
 
   const userCompany = authUser && authUser.employmentInformation.account.name;
+
+  const handleConfirm = async () => {
+    setFormLoading(true);
+    try {
+      if (!isEmpty(selectedRows) && authUser) {
+        const memberExternalIds = selectedRows.map(
+          (row: iMemberManagementList) => {
+            return {
+              ids: row.memberExternalId,
+            };
+          }
+        );
+        const deleteResp = await deleteMembers({
+          memberExternalIds,
+          adminExternalId: authUser?.profile.id,
+        });
+
+        console.log("memberExternalIds ---- ", memberExternalIds);
+        if (deleteResp && deleteResp.status.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
+          });
+
+          hideDialog();
+          showToast("success", {
+            message: `Successfully deleted ${selectedRows.length} member/s!`,
+          });
+          setFormLoading(false);
+        }
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      setFormLoading(false);
+    }
+  };
+
+  const handleDeleteSelected = () => {
+    showDialog({
+      dialogComponent: <DeleteConfirmation onConfirm={handleConfirm} />,
+      hideCloseBtn: true,
+    });
+  };
 
   return (
     <div
@@ -245,8 +308,11 @@ const MemberTable = () => {
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>
-          <MNButton disabled>
-            <IonIcon slot="start" icon={trashOutline} aria-hidden="true" />
+          <MNButton
+            disabled={!validateRowOptions?.allowed}
+            onClick={handleDeleteSelected}
+          >
+            <IonIcon slot="start" icon={trashOutline} />
             Delete
           </MNButton>
         </div>
