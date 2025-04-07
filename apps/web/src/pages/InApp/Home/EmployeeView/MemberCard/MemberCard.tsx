@@ -46,13 +46,14 @@ const MemberCard = () => {
         )}
       </div>
 
-      {/* <IonLabel className="member-name">
-        {memberData.firstName}{" "}
-        {`${
-          memberData.middleName ? `${memberData.middleName?.charAt(0)}.` : ""
-        }`}{" "}
-        {memberData.lastName}
-      </IonLabel> */}
+      <div className="mdeflex-img-company-container-watermark">
+        {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+          <IonImg className="mdeflex-img-company-watermark" src={memberData.logoUrl}/>
+        ) : (
+          <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+        )}
+      </div>
+
       <div className="member-id-card-info">
         <IonLabel className="member-id">
           {maskNumber(memberData.cardNumber)}

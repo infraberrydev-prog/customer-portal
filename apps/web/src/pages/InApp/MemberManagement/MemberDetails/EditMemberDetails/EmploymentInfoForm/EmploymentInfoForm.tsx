@@ -48,8 +48,17 @@ const EmploymentInfoForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Position",
+    maxlength: 80,
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^[a-zA-Z0-9 ,.-]*$/,
+        message: "Invalid position",
+      },
+      // maxLength: {   // testing
+      //   value: 80,
+      //   message: "Position cannot exceed 80 characters.",
+      // },
     },
   };
 
@@ -112,13 +121,13 @@ const EmploymentInfoForm = () => {
     name: "tinNumber",
     type: "text",
     showRequiredMarker: true,
-    placeholder: "000 - 000 - 000 - 000",
+    placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
       pattern: tinValidation(),
     },
   };
-
+  
   const grossMonthlySalaryField: MNFormInputProps = {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
@@ -137,17 +146,16 @@ const EmploymentInfoForm = () => {
     resetField("position", {
       defaultValue: memberDetails?.position,
     });
-
     resetField("hireDate", {
       defaultValue: memberDetails?.hireDate,
     });
     resetField("workEmailAddress", {
       defaultValue: memberDetails?.workEmailAddress,
     });
-
     resetField("workMobileNumber", {
       defaultValue: memberDetails?.workMobileNumber,
     });
+    //console.log("tin: ", tinNumber);
     resetField("tinNumber", {
       defaultValue: memberDetails?.tinNumber,
     });
@@ -186,7 +194,20 @@ const EmploymentInfoForm = () => {
             />
           </div>
           <div className="mm-view-details-content cols-4">
-            <MNFormInput className="mi-inputs" {...tinNumberField} />
+            <MNFormInput className="mi-inputs" 
+              {...tinNumberField} 
+              mask={{
+                mask: [
+                  ...Array(3).fill(/\d/),
+                  "-",
+                  ...Array(3).fill(/\d/),
+                  "-",
+                  ...Array(3).fill(/\d/),
+                  "-",
+                  ...Array(3).fill(/\d/)
+                ],
+              }}
+            />
           </div>
           <div className="mm-view-details-content cols-4">
             <MNFormInput className="mi-inputs" {...grossMonthlySalaryField} />

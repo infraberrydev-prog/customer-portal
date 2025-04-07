@@ -28,12 +28,58 @@ import { iCurrentAddressForm } from "../AddressDetailsForm";
 import { useMemberManagementStore } from "../../../../store";
 import { shallow } from "zustand/shallow";
 import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
+import { useMemberAddressStore } from "../useMemberAddressStore";
 
 const CurrentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iCurrentAddressForm>();
   const [memberDetails] = useMemberManagementStore(
     (store) => [store.memberDetails],
     shallow
+  );
+
+  const { setStreet, setProvince, setCity, setBarangay, setZipCode } = 
+    useMemberAddressStore((state) => ({
+      setStreet: state.setStreet,
+      setProvince: state.setProvince,
+      setCity: state.setCity,
+      setBarangay: state.setBarangay,
+      setZipCode: state.setZipCode,
+    }), 
+  shallow);
+
+  useEffect(() => {
+    const currentStreetAddress = watch("currentStreetAddress");
+    setStreet(currentStreetAddress || "");
+
+    const currentProvince = watch("currentProvince");
+    const mappedProvince: iGenericLookUpObj<string> = {
+      code: String((currentProvince as iFormSearchDropdownProps)?.value || ""),
+      description: (currentProvince as iFormSearchDropdownProps)?.label || "",
+    };
+    setProvince(mappedProvince);
+
+    const currentCity = watch("currentMunicipality");
+    const mappedCity: iGenericLookUpObj<string> = {
+      code: String((currentCity as iFormSearchDropdownProps)?.value || ""),
+      description: (currentCity as iFormSearchDropdownProps)?.label || "",
+    };
+    setCity(mappedCity);
+
+    const currentBarangay = watch("currentBarangay");
+    const mappedBarangay: iGenericLookUpObj<string> = {
+      code: String((currentBarangay as iFormSearchDropdownProps)?.value || ""),
+      description: (currentBarangay as iFormSearchDropdownProps)?.label || "",
+    };
+    setBarangay(mappedBarangay);
+
+    const currentZipCode = watch("currentZipCode");
+    setZipCode(currentZipCode || "");
+
+  }, [ watch("currentStreetAddress"), 
+       watch("currentProvince"), 
+       watch("currentMunicipality"), 
+       watch("currentBarangay"), 
+       watch("currentZipCode") ]
   );
 
   const currentStreetAddressField: MNFormInputProps = {
@@ -147,7 +193,7 @@ const CurrentAddressInfo = () => {
     resetField("currentMunicipality");
   }, [respCityMunicipal]);
 
-  console.log("respCityMunicipal ---- ", respCityMunicipal);
+  //console.log("respCityMunicipal ---- ", respCityMunicipal);
 
   const currentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
