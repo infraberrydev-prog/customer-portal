@@ -134,8 +134,14 @@ const CurrentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingCurrentBarangay } =
     useQuery({
-      queryKey: ["GET_CURRENT_BARANGAYS", watchCurrentCity],
+      queryKey: ["GET_CURRENT_BARANGAYS", watchProvinceField, watchCurrentCity],
       queryFn: async () => {
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         if (isEmpty(watchCurrentCity) || typeof watchCurrentCity !== "object") {
           return null;
         }

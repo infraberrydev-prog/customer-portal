@@ -129,8 +129,18 @@ const PermanentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingPermanentBarangay } =
     useQuery({
-      queryKey: ["GET_PERMANENT_BARANGAYS", watchPermanentCity],
+      queryKey: [
+        "GET_PERMANENT_BARANGAYS",
+        watchProvinceField,
+        watchPermanentCity,
+      ],
       queryFn: async () => {
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         if (
           isEmpty(watchPermanentCity) ||
           typeof watchPermanentCity !== "object"
