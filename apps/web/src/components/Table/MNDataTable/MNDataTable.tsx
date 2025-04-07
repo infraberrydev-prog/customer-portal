@@ -11,14 +11,18 @@ import {
 } from "@tanstack/react-table";
 import "./MNDataTable.scss";
 import {
+  IonButton,
   IonCheckbox,
   IonContent,
   IonIcon,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
+  IonPopover,
   IonSpinner,
 } from "@ionic/react";
-import { arrowDown, arrowUp } from "ionicons/icons";
+import { arrowDown, arrowUp, informationCircleOutline } from "ionicons/icons";
+import { ValidateRowsOptions } from "../useMNTableUtil";
+import { isEmpty } from "lodash";
 
 // Define the CustomColumnDef type alias
 export type CustomColumnDef<T> = ColumnDef<T> & {
@@ -37,6 +41,7 @@ interface iMNDataTableProps<T> {
   enableRowSelection?: boolean;
   handleSelectedRow?: (selectedRow: []) => void;
   isLoading?: boolean;
+  validateRowsOptions?: ValidateRowsOptions | null;
 }
 
 const MNDataTable = <T,>({
@@ -47,6 +52,7 @@ const MNDataTable = <T,>({
   enableRowSelection,
   handleSelectedRow,
   isLoading,
+  validateRowsOptions,
 }: iMNDataTableProps<T>) => {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
@@ -179,11 +185,45 @@ const MNDataTable = <T,>({
   };
   return (
     <div className="mn-table-cntr-label">
-      {rowSelection && Object.entries(rowSelection).length !== 0 && (
-        <div className="mn-row-counter">{`(${
-          Object.entries(rowSelection).length
-        }) selected rows`}</div>
-      )}
+      <div className="mn-table-rows-tooltip">
+        {rowSelection && Object.entries(rowSelection).length !== 0 && (
+          <div className="mn-row-counter">{`(${
+            Object.entries(rowSelection).length
+          }) selected rows`}</div>
+        )}
+        {validateRowsOptions &&
+          !isEmpty(validateRowsOptions) &&
+          !validateRowsOptions.allowed && (
+            <>
+              <IonButton
+                id="hover-trigger"
+                fill="clear"
+                color={"warning"}
+                className="mn-table-tooltip-btn ion-no-padding ion-no-margin"
+              >
+                <IonIcon
+                  className="mn-tooltip-icon"
+                  color={"warning"}
+                  src={informationCircleOutline}
+                />
+              </IonButton>
+              <IonPopover
+                mode="ios"
+                className="mn-dt-tooltip-popover"
+                trigger="hover-trigger"
+                triggerAction="hover"
+                arrow={true}
+              >
+                <div
+                  className="ion-padding"
+                  dangerouslySetInnerHTML={{
+                    __html: validateRowsOptions?.message,
+                  }}
+                />
+              </IonPopover>
+            </>
+          )}
+      </div>
       <div className="mn-table-container">
         {enableInfiniteScroll && handleOnScrollLoadMore ? (
           <IonContent>
