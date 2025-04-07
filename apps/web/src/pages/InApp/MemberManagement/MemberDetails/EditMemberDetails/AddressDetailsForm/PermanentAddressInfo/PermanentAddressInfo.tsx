@@ -30,6 +30,7 @@ import { useMemberManagementStore } from "../../../../store";
 import { shallow } from "zustand/shallow";
 import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
 import { IonCheckbox } from "@ionic/react";
+import { useMemberAddressStore } from "../useMemberAddressStore";
 
 const PermanentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iPermanentAddressForm>();
@@ -39,7 +40,50 @@ const PermanentAddressInfo = () => {
     shallow
   )
 
+  const { street, province, city, barangay, zipCode } = 
+    useMemberAddressStore((state) => ({
+      street: state.street,
+      province: state.province,
+      city: state.city,
+      barangay: state.barangay,
+      zipCode: state.zipCode,
+    }), 
+  shallow);
+
+  useEffect(() => {
+    console.log("street: ", street);
+    console.log("province: ", province);
+    console.log("city: ", city);
+    console.log("barangay: ", barangay);
+    console.log("zip code: ", zipCode);
+  }, [street, province, city, barangay, zipCode])
+
   console.log("sameAddress: ", isSameAsCurrentAddress);
+  useEffect(() => { 
+    if (isSameAsCurrentAddress) {
+      resetField("permanentStreetAddress", {
+        defaultValue: street,
+      });
+      // resetField("permanentProvince", {
+      //   defaultValue: getSearchDropdownValueMapper(
+      //     province as iFormSearchDropdownProps
+      //   ),
+      // });
+      // resetField("permanentMunicipality", {
+      //   defaultValue: getSearchDropdownValueMapper(
+      //     city as iFormSearchDropdownProps
+      //   ),
+      // });
+      // resetField("permanentBarangay", {
+      //   defaultValue: getSearchDropdownValueMapper(
+      //     barangay as iFormSearchDropdownProps
+      //   ),
+      // });
+      resetField("permanentZipCode", {
+        defaultValue: zipCode,
+      });
+    }
+  }, [isSameAsCurrentAddress])
   
   console.log("memberDetails: ", memberDetails);
   const permanentStreetAddressField: MNFormInputProps = {
@@ -167,7 +211,7 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals || isSameAsCurrentAddress,
+      disabled: isSameAsCurrentAddress || isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
       selectOptions: (respCityMunicipal || []).map((value) => {
         return {
           value: value.code,
@@ -188,7 +232,7 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isEmpty(respBarangay) || isFetchingPermanentBarangay || isSameAsCurrentAddress,
+      disabled: isSameAsCurrentAddress || isEmpty(respBarangay) || isFetchingPermanentBarangay,
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,

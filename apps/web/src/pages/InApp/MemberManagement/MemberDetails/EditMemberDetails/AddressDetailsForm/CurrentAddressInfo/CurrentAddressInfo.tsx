@@ -28,12 +28,59 @@ import { iCurrentAddressForm } from "../AddressDetailsForm";
 import { useMemberManagementStore } from "../../../../store";
 import { shallow } from "zustand/shallow";
 import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
+import { useMemberAddressStore } from "../useMemberAddressStore";
 
 const CurrentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iCurrentAddressForm>();
   const [memberDetails] = useMemberManagementStore(
     (store) => [store.memberDetails],
     shallow
+  );
+
+  const { setStreet, setProvince, setCity, setBarangay, setZipCode } = 
+    useMemberAddressStore((state) => ({
+      setStreet: state.setStreet,
+      setProvince: state.setProvince,
+      setCity: state.setCity,
+      setBarangay: state.setBarangay,
+      setZipCode: state.setZipCode,
+    }), 
+  shallow);
+
+  useEffect(() => {
+    const currentStreetAddress = watch("currentStreetAddress");
+    setStreet(currentStreetAddress || "");
+
+    const currentProvince = watch("currentProvince");
+    console.log("currentProvince: ", currentProvince);
+    setProvince({
+      value: (currentProvince as iFormSearchDropdownProps)?.value || "",
+      key: (currentProvince as iFormSearchDropdownProps)?.key || "",
+      label: (currentProvince as iFormSearchDropdownProps)?.label || "",
+    })
+
+    const currentCity = watch("currentMunicipality");
+    setCity({
+      value: (currentCity as iFormSearchDropdownProps)?.value || "",
+      key: (currentCity as iFormSearchDropdownProps)?.key || "",
+      label: (currentCity as iFormSearchDropdownProps)?.label || "",
+    });
+
+    const currentBarangay = watch("currentBarangay");
+    setBarangay({
+      value: (currentBarangay as iFormSearchDropdownProps)?.value || "",
+      key: (currentBarangay as iFormSearchDropdownProps)?.key || "",
+      label: (currentBarangay as iFormSearchDropdownProps)?.label || "",
+    });
+
+    const currentZipCode = watch("currentZipCode");
+    setZipCode(currentZipCode || "");
+
+  }, [ watch("currentStreetAddress"), 
+       watch("currentProvince"), 
+       watch("currentMunicipality"), 
+       watch("currentBarangay"), 
+       watch("currentZipCode") ]
   );
 
   const currentStreetAddressField: MNFormInputProps = {
