@@ -1,3 +1,4 @@
+import "./PermanentAddressInfo.scss";
 import { useFormContext } from "react-hook-form";
 import {
   MNFormInput,
@@ -10,7 +11,7 @@ import {
   getCityMunicipals,
   getProvinces,
 } from "services/location";
-import { useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import MNFormSearchAutoComplete, {
   MNFormSearchAutoCompleteProps,
 } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -28,13 +29,52 @@ import { iPermanentAddressForm } from "../AddressDetailsForm";
 import { useMemberManagementStore } from "../../../../store";
 import { shallow } from "zustand/shallow";
 import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
+import { IonCheckbox } from "@ionic/react";
+import { useMemberAddressStore } from "../useMemberAddressStore";
 
 const PermanentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iPermanentAddressForm>();
+  const [isSameAsCurrentAddress, setIsSameAsCurrentAddress] = useState(false);
   const [memberDetails] = useMemberManagementStore(
     (store) => [store.memberDetails],
     shallow
   );
+
+  const { street, province, city, barangay, zipCode } = useMemberAddressStore(
+    (state) => ({
+      street: state.street,
+      province: state.province,
+      city: state.city,
+      barangay: state.barangay,
+      zipCode: state.zipCode,
+    }),
+    shallow
+  );
+
+  useEffect(() => {
+    if (isSameAsCurrentAddress) {
+      resetField("permanentStreetAddress", {
+        defaultValue: street,
+      });
+      resetField("permanentProvince", {
+        defaultValue: getSearchDropdownValueMapper(
+          province as iGenericLookUpObj
+        ),
+      });
+      resetField("permanentMunicipality", {
+        defaultValue: getSearchDropdownValueMapper(city as iGenericLookUpObj),
+      });
+      resetField("permanentBarangay", {
+        defaultValue: getSearchDropdownValueMapper(
+          barangay as iGenericLookUpObj
+        ),
+      });
+      resetField("permanentZipCode", {
+        defaultValue: zipCode,
+      });
+    }
+  }, [isSameAsCurrentAddress]);
+
   const permanentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "permanentStreetAddress",
@@ -42,10 +82,11 @@ const PermanentAddressInfo = () => {
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
     maxlength: 255,
+    disabled: isSameAsCurrentAddress,
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']{1,250}$/,
         message: "Invalid street address",
       },
     },
@@ -88,8 +129,18 @@ const PermanentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingPermanentBarangay } =
     useQuery({
-      queryKey: ["GET_PERMANENT_BARANGAYS", watchPermanentCity],
+      queryKey: [
+        "GET_PERMANENT_BARANGAYS",
+        watchProvinceField,
+        watchPermanentCity,
+      ],
       queryFn: async () => {
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         if (
           isEmpty(watchPermanentCity) ||
           typeof watchPermanentCity !== "object"
@@ -115,6 +166,7 @@ const PermanentAddressInfo = () => {
       name: "permanentProvince",
       placeholder: "Province",
       showRequiredMarker: true,
+      disabled: isSameAsCurrentAddress,
       hideArrows: true,
       rules: {
         required: "This field is required.",
@@ -145,7 +197,7 @@ const PermanentAddressInfo = () => {
         );
       },
     };
-  }, [respProvinces]);
+  }, [respProvinces, isSameAsCurrentAddress]);
 
   useEffect(() => {
     resetField("permanentMunicipality");
@@ -158,7 +210,10 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      disabled:
+        isEmpty(respCityMunicipal) ||
+        isFetchingCityMunicipals ||
+        isSameAsCurrentAddress,
       selectOptions: (respCityMunicipal || []).map((value) => {
         return {
           value: value.code,
@@ -170,7 +225,15 @@ const PermanentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respCityMunicipal, isFetchingCityMunicipals]);
+  }, [respCityMunicipal, isFetchingCityMunicipals, isSameAsCurrentAddress]);
+
+  useEffect(() => {
+    if (isEmpty(watchProvinceField) || isEmpty(watchPermanentCity)) {
+      resetField("permanentBarangay");
+    }
+  }, [respBarangay, watchProvinceField, watchPermanentCity]);
+
+  console.log("respBarangay ---- ", respBarangay);
 
   const permanentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -179,7 +242,10 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isEmpty(respBarangay) || isFetchingPermanentBarangay,
+      disabled:
+        isEmpty(respBarangay) ||
+        isFetchingPermanentBarangay ||
+        isSameAsCurrentAddress,
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,
@@ -191,7 +257,7 @@ const PermanentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay, isFetchingPermanentBarangay]);
+  }, [respBarangay, isFetchingPermanentBarangay, isSameAsCurrentAddress]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
@@ -206,6 +272,7 @@ const PermanentAddressInfo = () => {
     name: "permanentZipCode",
     type: "text",
     placeholder: "Enter Zip code",
+    disabled: isSameAsCurrentAddress,
     showOptionalMarker: true,
     maxlength: 4,
     rules: {
@@ -242,8 +309,16 @@ const PermanentAddressInfo = () => {
 
   return (
     <>
-      <div className="mm-view-detals-header">
+      <div className="mm-view-detals-header permanent-address">
         <div className="member-view-subtitle">Permanent Address</div>
+        <div className="address-checkbox">
+          <IonCheckbox
+            className="mn-no-checkbox"
+            checked={isSameAsCurrentAddress}
+            onIonChange={() => setIsSameAsCurrentAddress((prev) => !prev)}
+          />{" "}
+          <span> Same as current address </span>
+        </div>
       </div>
 
       <div className="mm-view-details-content-row">

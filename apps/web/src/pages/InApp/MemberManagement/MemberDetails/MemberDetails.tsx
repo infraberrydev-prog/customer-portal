@@ -32,6 +32,7 @@ import IdWidget from "./ViewMemberDetails/IdWidget/IdWidget";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { useMNDialogStore } from "components/MNDialog/store";
 import DiscardChangesDialog from "pages/InApp/LinkedIds/EditAnId/DiscardChangesDialog/DiscardChangesDialog";
+import { useAuthStore } from "stores/global/auth";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -40,6 +41,7 @@ const MemberDetails = () => {
   const { id } = useParams();
   useMemberDetailsProvider({ memberExternalId: id ?? "" });
   const { setFormLoading } = useFormsStore();
+  const authUser = useAuthStore().authUser;
 
   const {
     memberDetails,
@@ -125,6 +127,7 @@ const MemberDetails = () => {
             ...mutatedFormData.memberInformation,
             memberExternalId: memberDetails?.externalId ?? "",
           },
+          adminExternalId: authUser?.profile?.id,
         };
         const updateResp = await updateMemberDetails({
           payload,

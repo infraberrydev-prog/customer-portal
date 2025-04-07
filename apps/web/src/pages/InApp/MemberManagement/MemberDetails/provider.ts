@@ -84,7 +84,7 @@ export const useMemberDetailsProvider = ({
           respMemberProfile?.employmentInformation.workEmailAddress,
         workMobileNumber:
           respMemberProfile?.employmentInformation.workMobileNumber,
-        tinNumber: respMemberProfile?.employmentInformation.tinNumber,
+        tinNumber: respMemberProfile?.employmentInformation.tinNumber.replace(/-/g, ""),
         grossMonthlySalary:
           respMemberProfile?.employmentInformation.grossMonthlySalary,
       } as iEmployeeInfoForm;

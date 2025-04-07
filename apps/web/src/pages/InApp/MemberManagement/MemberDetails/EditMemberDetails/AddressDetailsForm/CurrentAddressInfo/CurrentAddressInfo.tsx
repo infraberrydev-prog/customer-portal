@@ -28,12 +28,58 @@ import { iCurrentAddressForm } from "../AddressDetailsForm";
 import { useMemberManagementStore } from "../../../../store";
 import { shallow } from "zustand/shallow";
 import { getSearchDropdownValueMapper } from "../../../../../../../utils/lib/common";
+import { useMemberAddressStore } from "../useMemberAddressStore";
 
 const CurrentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iCurrentAddressForm>();
   const [memberDetails] = useMemberManagementStore(
     (store) => [store.memberDetails],
     shallow
+  );
+
+  const { setStreet, setProvince, setCity, setBarangay, setZipCode } = 
+    useMemberAddressStore((state) => ({
+      setStreet: state.setStreet,
+      setProvince: state.setProvince,
+      setCity: state.setCity,
+      setBarangay: state.setBarangay,
+      setZipCode: state.setZipCode,
+    }), 
+  shallow);
+
+  useEffect(() => {
+    const currentStreetAddress = watch("currentStreetAddress");
+    setStreet(currentStreetAddress || "");
+
+    const currentProvince = watch("currentProvince");
+    const mappedProvince: iGenericLookUpObj<string> = {
+      code: String((currentProvince as iFormSearchDropdownProps)?.value || ""),
+      description: (currentProvince as iFormSearchDropdownProps)?.label || "",
+    };
+    setProvince(mappedProvince);
+
+    const currentCity = watch("currentMunicipality");
+    const mappedCity: iGenericLookUpObj<string> = {
+      code: String((currentCity as iFormSearchDropdownProps)?.value || ""),
+      description: (currentCity as iFormSearchDropdownProps)?.label || "",
+    };
+    setCity(mappedCity);
+
+    const currentBarangay = watch("currentBarangay");
+    const mappedBarangay: iGenericLookUpObj<string> = {
+      code: String((currentBarangay as iFormSearchDropdownProps)?.value || ""),
+      description: (currentBarangay as iFormSearchDropdownProps)?.label || "",
+    };
+    setBarangay(mappedBarangay);
+
+    const currentZipCode = watch("currentZipCode");
+    setZipCode(currentZipCode || "");
+
+  }, [ watch("currentStreetAddress"), 
+       watch("currentProvince"), 
+       watch("currentMunicipality"), 
+       watch("currentBarangay"), 
+       watch("currentZipCode") ]
   );
 
   const currentStreetAddressField: MNFormInputProps = {
@@ -45,7 +91,7 @@ const CurrentAddressInfo = () => {
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']{1,250}$/,
         message: "Invalid street address",
       },
     },
@@ -88,8 +134,14 @@ const CurrentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingCurrentBarangay } =
     useQuery({
-      queryKey: ["GET_CURRENT_BARANGAYS", watchCurrentCity],
+      queryKey: ["GET_CURRENT_BARANGAYS", watchProvinceField, watchCurrentCity],
       queryFn: async () => {
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         if (isEmpty(watchCurrentCity) || typeof watchCurrentCity !== "object") {
           return null;
         }
@@ -147,7 +199,7 @@ const CurrentAddressInfo = () => {
     resetField("currentMunicipality");
   }, [respCityMunicipal]);
 
-  console.log("respCityMunicipal ---- ", respCityMunicipal);
+  //console.log("respCityMunicipal ---- ", respCityMunicipal);
 
   const currentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -170,6 +222,14 @@ const CurrentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals]);
 
+  useEffect(() => {
+    if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
+      resetField("currentBarangay");
+    }
+  }, [respBarangay, watchProvinceField, watchCurrentCity]);
+
+  console.log("respBarangay ---- ", respBarangay);
+
   const currentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Barangay",
@@ -177,7 +237,11 @@ const CurrentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isEmpty(respBarangay) || isFetchingCurrentBarangay,
+      disabled:
+        isEmpty(respBarangay) ||
+        isFetchingCurrentBarangay ||
+        isEmpty(watchCurrentCity) ||
+        isEmpty(watchProvinceField),
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,
@@ -189,7 +253,12 @@ const CurrentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay, isFetchingCurrentBarangay]);
+  }, [
+    respBarangay,
+    isFetchingCurrentBarangay,
+    watchCurrentCity,
+    watchProvinceField,
+  ]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;

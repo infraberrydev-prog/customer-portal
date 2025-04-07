@@ -78,7 +78,7 @@ export const getBarangays = async ({
   const data = {
     cityMunicipalityCode: cityMunicipalCode, // cityMunicipal code / name
     pageNumber: 1,
-    displayPerPage: 100,
+    displayPerPage: 900,
     sortBy: "name",
     orderBy: "asc",
   };
