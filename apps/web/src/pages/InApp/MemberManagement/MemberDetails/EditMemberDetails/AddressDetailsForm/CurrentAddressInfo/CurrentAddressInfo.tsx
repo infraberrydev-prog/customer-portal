@@ -216,6 +216,14 @@ const CurrentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals]);
 
+  useEffect(() => {
+    if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
+      resetField("currentBarangay");
+    }
+  }, [respBarangay, watchProvinceField, watchCurrentCity]);
+
+  console.log("respBarangay ---- ", respBarangay);
+
   const currentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Barangay",

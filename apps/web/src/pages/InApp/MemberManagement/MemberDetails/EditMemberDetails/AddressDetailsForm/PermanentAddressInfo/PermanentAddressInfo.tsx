@@ -217,6 +217,14 @@ const PermanentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals, isSameAsCurrentAddress]);
 
+  useEffect(() => {
+    if (isEmpty(watchProvinceField) || isEmpty(watchPermanentCity)) {
+      resetField("permanentBarangay");
+    }
+  }, [respBarangay, watchProvinceField, watchPermanentCity]);
+
+  console.log("respBarangay ---- ", respBarangay);
+
   const permanentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Barangay",
