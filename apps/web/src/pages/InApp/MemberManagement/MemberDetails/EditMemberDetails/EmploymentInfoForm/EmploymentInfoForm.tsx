@@ -153,7 +153,7 @@ const EmploymentInfoForm = () => {
     type: "text",
     maxlength: 18,
     showRequiredMarker: true,
-    placeholder: "₱0.00",
+    placeholder: "0.00",
     rules: {
       required: "This field is required.",
       pattern: salaryValidation(),
@@ -232,7 +232,11 @@ const EmploymentInfoForm = () => {
             />
           </div>
           <div className="mm-view-details-content cols-4">
-            <MNFormInput className="mi-inputs" {...grossMonthlySalaryField} />
+            <MNFormInput
+              className="mi-inputs"
+              {...grossMonthlySalaryField}
+              prefix="₱"
+            />
           </div>
         </div>
       </div>

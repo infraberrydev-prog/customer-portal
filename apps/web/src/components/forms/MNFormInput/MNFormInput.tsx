@@ -48,6 +48,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   customOnChange?: (value: string | null | undefined) => void;
   noInputChck?: boolean;
   noInputChckDescription?: string;
+  prefix?: string;
 }
 
 /**
@@ -82,6 +83,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     mask,
     noInputChck,
     noInputChckDescription,
+    prefix,
     ...remainingProps
   } = props;
 
@@ -233,6 +235,11 @@ export const MNFormInput = (props: MNFormInputProps) => {
                     className="news-letter-icon"
                     src={mailOutline}
                   ></IonIcon>
+                </div>
+              )}
+              {prefix && (
+                <div slot="start" className="prefix-slot">
+                  <span>{prefix}</span>
                 </div>
               )}
               <div className="end-slots" slot="end">
