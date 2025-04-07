@@ -12,7 +12,7 @@ import {
   DEFAULT_MIN_MAX,
   DEFAULT_NUMBER_ONLY,
 } from "utils/lib/validations";
-import { emailValidation, salaryValidation } from "utils/lib/common";
+import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
@@ -156,7 +156,6 @@ const EmploymentInfoForm = () => {
     placeholder: "0.00",
     rules: {
       required: "This field is required.",
-      pattern: salaryValidation(),
     },
   };
 
@@ -236,6 +235,7 @@ const EmploymentInfoForm = () => {
               className="mi-inputs"
               {...grossMonthlySalaryField}
               prefix="₱"
+              mask={currencyMask}
             />
           </div>
         </div>

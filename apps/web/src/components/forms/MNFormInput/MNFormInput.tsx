@@ -20,7 +20,7 @@ import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 
 import { useMaskito } from "@maskito/react";
-import { MaskitoOptions } from "@maskito/core";
+import { MaskitoOptions, maskitoTransform } from "@maskito/core";
 import { get } from "lodash";
 
 // Get all props from IonInput then removed className and onIonChange to override
@@ -146,6 +146,9 @@ export const MNFormInput = (props: MNFormInputProps) => {
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
+        const formattedValue = mask
+          ? maskitoTransform(String(value), mask)
+          : value;
         return (
           <div className="mn-input-cta ion-invalid">
             <div className="mn-label-check-cntr">
@@ -211,7 +214,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
               } ${type} ${className !== undefined ? className : ""} ${
                 type === "tel" && "mn-tel-contact-number"
               }`} // !workaround istouched in react-hook-form not working??
-              value={value || ""}
+              value={formattedValue || ""}
               disabled={noInputValue || props.disabled}
               onIonInput={({ detail: { value } }) => {
                 onChange(value);

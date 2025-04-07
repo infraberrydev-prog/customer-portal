@@ -10,6 +10,7 @@ import {
   iGenericLookUpObj,
 } from "../../types/Global/global";
 import { isEmpty } from "lodash";
+import { maskitoNumberOptionsGenerator } from "@maskito/kit";
 
 export const stripMarkdown = (markdown: string): string => {
   // Convert markdown to HTML
@@ -236,3 +237,10 @@ export const formatPhicNumber = (idNo: string) => {
       : "N/A";
   return formattedValue;
 };
+
+export const currencyMask = maskitoNumberOptionsGenerator({
+  decimalSeparator: ".",
+  thousandSeparator: ",",
+  precision: 2,
+  prefix: "",
+});

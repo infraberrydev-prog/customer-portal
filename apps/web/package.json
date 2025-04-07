@@ -15,6 +15,7 @@
     "@ionic/react": "8.0.0",
     "@maskito/angular": "^3.2.0",
     "@maskito/core": "^3.2.0",
+    "@maskito/kit": "^3.5.0",
     "@maskito/react": "^3.2.0",
     "@maskito/vue": "^3.2.0",
     "@react-email/components": "0.0.21",
