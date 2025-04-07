@@ -96,6 +96,18 @@
     }
   }
 
+  .mdeflex-img-company-watermark {
+    position: absolute;
+    margin: 1rem;
+    padding: 1rem 1.5rem;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    height: 90%;
+    width: 90%;
+    opacity: 0.15;
+  }
+
   .qr-container {
     display: flex;
     justify-content: end;

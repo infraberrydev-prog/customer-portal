@@ -36,9 +36,8 @@ const PermanentAddressInfo = () => {
   const { watch, resetField } = useFormContext<iPermanentAddressForm>();
   const [isSameAsCurrentAddress, setIsSameAsCurrentAddress] = useState(false);
   const [memberDetails] = useMemberManagementStore(
-    (store) => [store.memberDetails],
-    shallow
-  )
+    (store) => [store.memberDetails], 
+  shallow);
 
   const { street, province, city, barangay, zipCode } = 
     useMemberAddressStore((state) => ({
@@ -50,15 +49,6 @@ const PermanentAddressInfo = () => {
     }), 
   shallow);
 
-  useEffect(() => {
-    console.log("street: ", street);
-    console.log("province: ", province);
-    console.log("city: ", city);
-    console.log("barangay: ", barangay);
-    console.log("zip code: ", zipCode);
-  }, [street, province, city, barangay, zipCode])
-
-  console.log("sameAddress: ", isSameAsCurrentAddress);
   useEffect(() => { 
     if (isSameAsCurrentAddress) {
       resetField("permanentStreetAddress", {
@@ -85,7 +75,6 @@ const PermanentAddressInfo = () => {
     }
   }, [isSameAsCurrentAddress])
   
-  console.log("memberDetails: ", memberDetails);
   const permanentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
     name: "permanentStreetAddress",

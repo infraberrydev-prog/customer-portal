@@ -52,7 +52,6 @@ const CurrentAddressInfo = () => {
     setStreet(currentStreetAddress || "");
 
     const currentProvince = watch("currentProvince");
-    console.log("currentProvince: ", currentProvince);
     const mappedProvince: iGenericLookUpObj<string> = {
       code: String((currentProvince as iFormSearchDropdownProps)?.value || ""),
       description: (currentProvince as iFormSearchDropdownProps)?.label || "",
@@ -60,7 +59,6 @@ const CurrentAddressInfo = () => {
     setProvince(mappedProvince);
 
     const currentCity = watch("currentMunicipality");
-    console.log("currentcity: ", currentCity);
     const mappedCity: iGenericLookUpObj<string> = {
       code: String((currentCity as iFormSearchDropdownProps)?.value || ""),
       description: (currentCity as iFormSearchDropdownProps)?.label || "",
@@ -68,7 +66,6 @@ const CurrentAddressInfo = () => {
     setCity(mappedCity);
 
     const currentBarangay = watch("currentBarangay");
-    console.log("currentBarangay  ", currentBarangay);
     const mappedBarangay: iGenericLookUpObj<string> = {
       code: String((currentBarangay as iFormSearchDropdownProps)?.value || ""),
       description: (currentBarangay as iFormSearchDropdownProps)?.label || "",
