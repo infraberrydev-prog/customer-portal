@@ -187,7 +187,7 @@ const PermanentAddressInfo = () => {
         );
       },
     };
-  }, [respProvinces]);
+  }, [respProvinces, isSameAsCurrentAddress]);
 
   useEffect(() => {
     resetField("permanentMunicipality");
@@ -200,7 +200,7 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Municipality / City",
       showRequiredMarker: true,
-      disabled: isSameAsCurrentAddress || isEmpty(respCityMunicipal) || isFetchingCityMunicipals,
+      disabled: isEmpty(respCityMunicipal) || isFetchingCityMunicipals || isSameAsCurrentAddress,
       selectOptions: (respCityMunicipal || []).map((value) => {
         return {
           value: value.code,
@@ -212,7 +212,7 @@ const PermanentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respCityMunicipal, isFetchingCityMunicipals]);
+  }, [respCityMunicipal, isFetchingCityMunicipals, isSameAsCurrentAddress]);
 
   const permanentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -221,7 +221,7 @@ const PermanentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isSameAsCurrentAddress || isEmpty(respBarangay) || isFetchingPermanentBarangay,
+      disabled: isEmpty(respBarangay) || isFetchingPermanentBarangay || isSameAsCurrentAddress,
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,
@@ -233,7 +233,7 @@ const PermanentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay, isFetchingPermanentBarangay]);
+  }, [respBarangay, isFetchingPermanentBarangay, isSameAsCurrentAddress]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;

@@ -29,17 +29,7 @@ const EmploymentInfoForm = () => {
     (store) => [store.memberDetails],
     shallow
   );
-  const { watch, resetField, setValue } = useFormContext<iEmployeeInfoForm>();
-
-  const tinNumber = watch("tinNumber");
-  const maskTinNumber = (text: string) => {
-    const cleanedText = text.replace(/\D/g, '');
-    return cleanedText.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, '$1-$2-$3-$4');
-  };
-
-  useEffect(() => {
-    console.log("TIN Number has changed:", tinNumber);
-  }, [tinNumber]);
+  const { resetField } = useFormContext<iEmployeeInfoForm>();
 
   const employeeNumberField: MNFormInputProps = {
     label: "Employee Number",
@@ -62,7 +52,7 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^[a-zA-Z0-9,.-]*$/,
+        value: /^[a-zA-Z0-9 ,.-]*$/,
         message: "Invalid position",
       },
       // maxLength: {   // testing
@@ -136,14 +126,6 @@ const EmploymentInfoForm = () => {
       required: "This field is required.",
       pattern: tinValidation(),
     },
-    customOnChange: (e) => {
-      if (e && e.length === 12) {
-        setValue(
-          "tinNumber", 
-          maskTinNumber(e.replace(/\D/g, "")), 
-          { shouldValidate: true });
-      }
-    },
   };
   
   const grossMonthlySalaryField: MNFormInputProps = {
@@ -212,7 +194,20 @@ const EmploymentInfoForm = () => {
             />
           </div>
           <div className="mm-view-details-content cols-4">
-            <MNFormInput className="mi-inputs" {...tinNumberField} />
+            <MNFormInput className="mi-inputs" 
+              {...tinNumberField} 
+              mask={{
+                mask: [
+                  ...Array(3).fill(/\d/),
+                  "-",
+                  ...Array(3).fill(/\d/),
+                  "-",
+                  ...Array(3).fill(/\d/),
+                  "-",
+                  ...Array(3).fill(/\d/)
+                ],
+              }}
+            />
           </div>
           <div className="mm-view-details-content cols-4">
             <MNFormInput className="mi-inputs" {...grossMonthlySalaryField} />
