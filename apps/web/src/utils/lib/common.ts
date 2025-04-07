@@ -10,6 +10,7 @@ import {
   iGenericLookUpObj,
 } from "../../types/Global/global";
 import { isEmpty } from "lodash";
+import { maskitoNumberOptionsGenerator } from "@maskito/kit";
 
 export const stripMarkdown = (markdown: string): string => {
   // Convert markdown to HTML
@@ -42,7 +43,13 @@ export const tinValidation = (errMsg?: string) => {
     value: /^\d{3}-?\d{3}-?\d{3}-?\d{3}$/,
     message: errMsg || "Invalid tax identification number.",
   };
-  
+};
+
+export const salaryValidation = (errMsg?: string) => {
+  return {
+    value: /^(\d{1,3})(?:,\d{3})*(?:\.\d{1,2})?$/,
+    message: errMsg || "Invalid salary.",
+  };
 };
 
 export const emailValidateChars = (value: string) => {
@@ -230,3 +237,10 @@ export const formatPhicNumber = (idNo: string) => {
       : "N/A";
   return formattedValue;
 };
+
+export const currencyMask = maskitoNumberOptionsGenerator({
+  decimalSeparator: ".",
+  thousandSeparator: ",",
+  precision: 2,
+  prefix: "",
+});

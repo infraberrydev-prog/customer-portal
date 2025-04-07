@@ -7,8 +7,12 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
-import { emailValidation, tinValidation } from "utils/lib/common";
+import {
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
+} from "utils/lib/validations";
+import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
@@ -39,6 +43,10 @@ const EmploymentInfoForm = () => {
     placeholder: "Employee Number",
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^[A-Za-z0-9,-.]{1,80}$/,
+        message: "Invalid employee number",
+      },
     },
   };
 
@@ -116,6 +124,14 @@ const EmploymentInfoForm = () => {
     },
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent) => {
+    const charCode = event.key;
+    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
+    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
+      event.preventDefault();
+    }
+  };
+
   const tinNumberField: MNFormInputProps = {
     label: "TIN",
     name: "tinNumber",
@@ -124,16 +140,20 @@ const EmploymentInfoForm = () => {
     placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
-      pattern: tinValidation(),
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid TIN number.",
+      },
     },
   };
-  
+
   const grossMonthlySalaryField: MNFormInputProps = {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
     type: "text",
+    maxlength: 18,
     showRequiredMarker: true,
-    placeholder: "₱0.00",
+    placeholder: "0.00",
     rules: {
       required: "This field is required.",
     },
@@ -194,8 +214,9 @@ const EmploymentInfoForm = () => {
             />
           </div>
           <div className="mm-view-details-content cols-4">
-            <MNFormInput className="mi-inputs" 
-              {...tinNumberField} 
+            <MNFormInput
+              className="mi-inputs"
+              {...tinNumberField}
               mask={{
                 mask: [
                   ...Array(3).fill(/\d/),
@@ -204,13 +225,18 @@ const EmploymentInfoForm = () => {
                   "-",
                   ...Array(3).fill(/\d/),
                   "-",
-                  ...Array(3).fill(/\d/)
+                  ...Array(3).fill(/\d/),
                 ],
               }}
             />
           </div>
           <div className="mm-view-details-content cols-4">
-            <MNFormInput className="mi-inputs" {...grossMonthlySalaryField} />
+            <MNFormInput
+              className="mi-inputs"
+              {...grossMonthlySalaryField}
+              prefix="₱"
+              mask={currencyMask}
+            />
           </div>
         </div>
       </div>

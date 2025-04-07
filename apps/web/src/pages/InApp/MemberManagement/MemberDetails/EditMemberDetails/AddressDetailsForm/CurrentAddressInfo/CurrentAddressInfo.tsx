@@ -91,7 +91,7 @@ const CurrentAddressInfo = () => {
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']+$/,
+        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']{1,250}$/,
         message: "Invalid street address",
       },
     },
@@ -134,8 +134,14 @@ const CurrentAddressInfo = () => {
 
   const { data: respBarangay, isFetching: isFetchingCurrentBarangay } =
     useQuery({
-      queryKey: ["GET_CURRENT_BARANGAYS", watchCurrentCity],
+      queryKey: ["GET_CURRENT_BARANGAYS", watchProvinceField, watchCurrentCity],
       queryFn: async () => {
+        if (
+          isEmpty(watchProvinceField) ||
+          typeof watchProvinceField !== "object"
+        ) {
+          return null;
+        }
         if (isEmpty(watchCurrentCity) || typeof watchCurrentCity !== "object") {
           return null;
         }
@@ -216,6 +222,14 @@ const CurrentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals]);
 
+  useEffect(() => {
+    if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
+      resetField("currentBarangay");
+    }
+  }, [respBarangay, watchProvinceField, watchCurrentCity]);
+
+  console.log("respBarangay ---- ", respBarangay);
+
   const currentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Barangay",
@@ -223,7 +237,11 @@ const CurrentAddressInfo = () => {
       type: "text",
       placeholder: "Barangay",
       showRequiredMarker: true,
-      disabled: isEmpty(respBarangay) || isFetchingCurrentBarangay,
+      disabled:
+        isEmpty(respBarangay) ||
+        isFetchingCurrentBarangay ||
+        isEmpty(watchCurrentCity) ||
+        isEmpty(watchProvinceField),
       selectOptions: (respBarangay || []).map((value) => {
         return {
           value: value.code,
@@ -235,7 +253,12 @@ const CurrentAddressInfo = () => {
         required: "This field is required.",
       },
     };
-  }, [respBarangay, isFetchingCurrentBarangay]);
+  }, [
+    respBarangay,
+    isFetchingCurrentBarangay,
+    watchCurrentCity,
+    watchProvinceField,
+  ]);
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
     const charCode = event.key;
