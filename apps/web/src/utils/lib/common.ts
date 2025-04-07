@@ -42,7 +42,6 @@ export const tinValidation = (errMsg?: string) => {
     value: /^\d{3}-?\d{3}-?\d{3}-?\d{3}$/,
     message: errMsg || "Invalid tax identification number.",
   };
-  
 };
 
 export const salaryValidation = (errMsg?: string) => {

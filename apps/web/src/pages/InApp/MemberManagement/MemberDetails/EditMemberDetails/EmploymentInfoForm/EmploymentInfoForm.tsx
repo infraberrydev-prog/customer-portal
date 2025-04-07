@@ -7,12 +7,12 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
 import {
-  emailValidation,
-  salaryValidation,
-  tinValidation,
-} from "utils/lib/common";
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
+} from "utils/lib/validations";
+import { emailValidation, salaryValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
 import { shallow } from "zustand/shallow";
@@ -132,10 +132,13 @@ const EmploymentInfoForm = () => {
     placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
-      pattern: tinValidation(),
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid TIN number.",
+      },
     },
   };
-  
+
   const grossMonthlySalaryField: MNFormInputProps = {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
@@ -204,8 +207,9 @@ const EmploymentInfoForm = () => {
             />
           </div>
           <div className="mm-view-details-content cols-4">
-            <MNFormInput className="mi-inputs" 
-              {...tinNumberField} 
+            <MNFormInput
+              className="mi-inputs"
+              {...tinNumberField}
               mask={{
                 mask: [
                   ...Array(3).fill(/\d/),
@@ -214,7 +218,7 @@ const EmploymentInfoForm = () => {
                   "-",
                   ...Array(3).fill(/\d/),
                   "-",
-                  ...Array(3).fill(/\d/)
+                  ...Array(3).fill(/\d/),
                 ],
               }}
             />
