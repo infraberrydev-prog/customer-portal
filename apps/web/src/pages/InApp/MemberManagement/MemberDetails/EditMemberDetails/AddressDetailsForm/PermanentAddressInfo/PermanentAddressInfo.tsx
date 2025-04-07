@@ -64,21 +64,21 @@ const PermanentAddressInfo = () => {
       resetField("permanentStreetAddress", {
         defaultValue: street,
       });
-      // resetField("permanentProvince", {
-      //   defaultValue: getSearchDropdownValueMapper(
-      //     province as iFormSearchDropdownProps
-      //   ),
-      // });
-      // resetField("permanentMunicipality", {
-      //   defaultValue: getSearchDropdownValueMapper(
-      //     city as iFormSearchDropdownProps
-      //   ),
-      // });
-      // resetField("permanentBarangay", {
-      //   defaultValue: getSearchDropdownValueMapper(
-      //     barangay as iFormSearchDropdownProps
-      //   ),
-      // });
+      resetField("permanentProvince", {
+        defaultValue: getSearchDropdownValueMapper(
+          province as iGenericLookUpObj
+        ),
+      });
+      resetField("permanentMunicipality", {
+        defaultValue: getSearchDropdownValueMapper(
+          city as iGenericLookUpObj
+        ),
+      });
+      resetField("permanentBarangay", {
+        defaultValue: getSearchDropdownValueMapper(
+          barangay as iGenericLookUpObj
+        ),
+      });
       resetField("permanentZipCode", {
         defaultValue: zipCode,
       });
@@ -298,12 +298,13 @@ const PermanentAddressInfo = () => {
     <>
       <div className="mm-view-detals-header permanent-address">
         <div className="member-view-subtitle">Permanent Address</div>
-        <IonCheckbox
-          className="mn-no-checkbox"
-          checked={isSameAsCurrentAddress}
-          onIonChange={() => setIsSameAsCurrentAddress((prev) => !prev)}
-        > Same as current address
-        </IonCheckbox>
+        <div className="address-checkbox">
+          <IonCheckbox
+            className="mn-no-checkbox"
+            checked={isSameAsCurrentAddress}
+            onIonChange={() => setIsSameAsCurrentAddress((prev) => !prev)}
+          /> <span> Same as current address </span>
+        </div>
       </div>
 
       <div className="mm-view-details-content-row">

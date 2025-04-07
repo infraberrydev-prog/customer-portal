@@ -53,25 +53,27 @@ const CurrentAddressInfo = () => {
 
     const currentProvince = watch("currentProvince");
     console.log("currentProvince: ", currentProvince);
-    setProvince({
-      value: (currentProvince as iFormSearchDropdownProps)?.value || "",
-      key: (currentProvince as iFormSearchDropdownProps)?.key || "",
-      label: (currentProvince as iFormSearchDropdownProps)?.label || "",
-    })
+    const mappedProvince: iGenericLookUpObj<string> = {
+      code: String((currentProvince as iFormSearchDropdownProps)?.value || ""),
+      description: (currentProvince as iFormSearchDropdownProps)?.label || "",
+    };
+    setProvince(mappedProvince);
 
     const currentCity = watch("currentMunicipality");
-    setCity({
-      value: (currentCity as iFormSearchDropdownProps)?.value || "",
-      key: (currentCity as iFormSearchDropdownProps)?.key || "",
-      label: (currentCity as iFormSearchDropdownProps)?.label || "",
-    });
+    console.log("currentcity: ", currentCity);
+    const mappedCity: iGenericLookUpObj<string> = {
+      code: String((currentCity as iFormSearchDropdownProps)?.value || ""),
+      description: (currentCity as iFormSearchDropdownProps)?.label || "",
+    };
+    setCity(mappedCity);
 
     const currentBarangay = watch("currentBarangay");
-    setBarangay({
-      value: (currentBarangay as iFormSearchDropdownProps)?.value || "",
-      key: (currentBarangay as iFormSearchDropdownProps)?.key || "",
-      label: (currentBarangay as iFormSearchDropdownProps)?.label || "",
-    });
+    console.log("currentBarangay  ", currentBarangay);
+    const mappedBarangay: iGenericLookUpObj<string> = {
+      code: String((currentBarangay as iFormSearchDropdownProps)?.value || ""),
+      description: (currentBarangay as iFormSearchDropdownProps)?.label || "",
+    };
+    setBarangay(mappedBarangay);
 
     const currentZipCode = watch("currentZipCode");
     setZipCode(currentZipCode || "");

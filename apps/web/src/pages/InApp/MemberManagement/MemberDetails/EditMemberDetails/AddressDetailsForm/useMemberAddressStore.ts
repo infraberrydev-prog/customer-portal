@@ -4,34 +4,28 @@ export interface State {
   street: string;
   setStreet: (street: string) => void,
   province: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string | number;
+    description: string;
   };
   setProvince: (province: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string;
+    description: string;
   }) => void;
   city: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string;
+    description: string;
   };
   setCity: (city: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string;
+    description: string;
   }) => void,
   barangay: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string;
+    description: string;
   };
   setBarangay: (barangay: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string;
+    description: string;
   }) => void;
   zipCode: string;
   setZipCode: (zipCode: string) => void;
@@ -41,34 +35,28 @@ export const useMemberAddressStore = createWithEqualityFn<State>((set) => ({
   street: "",
   setStreet: (street: string) => set({ street }),
   province:  {
-    value: "",
-    key: "",
-    label: "",
+    code: "",
+    description: "",
   },
   setProvince: (province: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string,
+    description: string,
   }) => set({ province }),
   city: {
-    value: "",
-    key: "",
-    label: "",
+    code: "",
+    description: "",
   },
   setCity: (city: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string,
+    description: string,
   }) => set({ city }),
   barangay: {
-    value: "",
-    key: "",
-    label: "",
+    code: "",
+    description: "",
   },
   setBarangay: (barangay: {
-    value: string | number,
-    key: string,
-    label: string,
+    code: string,
+    description: string,
   }) => set({ barangay }),
   zipCode: "",
   setZipCode: (zipCode: string) => set({ zipCode }),
