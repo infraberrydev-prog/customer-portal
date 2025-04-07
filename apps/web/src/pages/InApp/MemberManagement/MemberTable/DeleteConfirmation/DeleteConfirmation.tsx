@@ -16,7 +16,7 @@ const DeleteConfirmation: React.FC<DeleteConfirmationProps> = ({
   const breakpoint = useBreakpoint();
 
   const handleConfirmDelete = async () => {
-    onConfirm && onConfirm();
+    if (onConfirm) onConfirm();
   };
 
   return (

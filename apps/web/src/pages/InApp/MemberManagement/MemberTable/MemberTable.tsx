@@ -65,7 +65,7 @@ const MemberTable = () => {
   const { authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
 
-  const { showDialog } = useMNDialogStore();
+  const { showDialog, hideDialog } = useMNDialogStore();
 
   const generateFilterResult = () => {
     const result: { [key: string]: string[] } = {};
@@ -229,8 +229,10 @@ const MemberTable = () => {
         console.log("memberExternalIds ---- ", memberExternalIds);
         if (deleteResp && deleteResp.status.success) {
           queryClient.invalidateQueries({
-            queryKey: ["GET_MEMBER_DETAILS"],
+            queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
           });
+
+          hideDialog();
           showToast("success", {
             message: `Successfully deleted ${selectedRows.length} member/s!`,
           });

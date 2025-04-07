@@ -103,8 +103,51 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
       cell: ({ row }: CustomRow<iMemberManagementList>) => {
         const { goTo } = useNavigateAnimation();
         const { authUser } = useAuthStore();
-        const { showDialog } = useMNDialogStore();
-        let btns: iActionCellItem[] = [];
+        const { showDialog, hideDialog } = useMNDialogStore();
+        const btns: iActionCellItem[] = [
+          {
+            label: "View",
+            onClickFn: () => {
+              goTo(
+                `${ROUTES_URL.memberManagement.viewMember.replace(
+                  ":id",
+                  row.original.memberExternalId.toString()
+                )}`
+              );
+            },
+          },
+          ...(row.original.status === MEMBER_STATUS_CONFIG.I.name
+            ? [
+                {
+                  label: "Edit",
+                  onClickFn: () => {
+                    goTo(
+                      `${ROUTES_URL.memberManagement.viewMember.replace(
+                        ":id",
+                        row.original.memberExternalId.toString()
+                      )}?redirectMode=edit`
+                    );
+                  },
+                },
+                {
+                  label: "Delete",
+                  onClickFn: () => {
+                    console.log("DELETE -- this --- ", row);
+                    showDialog({
+                      dialogComponent: (
+                        <DeleteConfirmation
+                          onConfirm={() => {
+                            handleConfirm(row.original.memberExternalId);
+                          }}
+                        />
+                      ),
+                      hideCloseBtn: true,
+                    });
+                  },
+                },
+              ]
+            : []),
+        ];
         const handleConfirm = async (selectedId: string) => {
           try {
             if (!isEmpty(selectedId) && authUser) {
@@ -115,8 +158,10 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
               });
               if (deleteResp && deleteResp.status.success) {
                 queryClient.invalidateQueries({
-                  queryKey: ["GET_MEMBER_DETAILS"],
+                  queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
                 });
+
+                hideDialog();
                 showToast("success", {
                   message: `Successfully deleted 1 member/s!`,
                 });
@@ -130,55 +175,6 @@ export const MemberManagementColumns: CustomColumnDef<iMemberManagementList>[] =
             });
           }
         };
-
-        if (row.original.status === MEMBER_STATUS_CONFIG.I.name) {
-          btns = [
-            {
-              label: "Edit",
-              onClickFn: () => {
-                goTo(
-                  `${ROUTES_URL.memberManagement.viewMember.replace(
-                    ":id",
-                    row.original.memberExternalId.toString()
-                  )}?redirectMode=edit`
-                );
-              },
-            },
-            {
-              label: "Delete",
-              onClickFn: () => {
-                console.log("DELETE -- this --- ", row);
-                showDialog({
-                  dialogComponent: (
-                    <DeleteConfirmation
-                      onConfirm={() => {
-                        handleConfirm(row.original.memberExternalId);
-                      }}
-                    />
-                  ),
-                  hideCloseBtn: true,
-                });
-              },
-            },
-          ];
-        } else if (
-          row.original.status === MEMBER_STATUS_CONFIG.A.name ||
-          row.original.status === MEMBER_STATUS_CONFIG.E.name
-        ) {
-          btns = [
-            {
-              label: "View",
-              onClickFn: () => {
-                goTo(
-                  `${ROUTES_URL.memberManagement.viewMember.replace(
-                    ":id",
-                    row.original.memberExternalId.toString()
-                  )}`
-                );
-              },
-            },
-          ];
-        }
 
         return <MNActionCell btnActionItems={btns} />;
       },
