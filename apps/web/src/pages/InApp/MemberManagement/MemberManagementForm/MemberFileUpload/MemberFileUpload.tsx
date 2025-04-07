@@ -300,7 +300,7 @@ const MemberFileUpload: React.FC<{
                 </div>
               </div>
 
-              <div className="result-message">
+              <div className="upload-result-message">
                 {memberResult?.invalidRecords ? (
                   <>
                     <div className="msg-note">Note:</div>

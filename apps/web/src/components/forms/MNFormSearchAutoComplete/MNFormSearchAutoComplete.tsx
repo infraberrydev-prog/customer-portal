@@ -178,7 +178,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 ) : null}
               </IonLabel>
             )}
-            <div ref={containerRef}>
+            <div className="mn-search-input-cntr" ref={containerRef}>
               <IonInput
                 autocomplete="off"
                 type="text"
