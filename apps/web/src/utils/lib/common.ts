@@ -46,7 +46,7 @@ export const tinValidation = (errMsg?: string) => {
 
 export const salaryValidation = (errMsg?: string) => {
   return {
-    value: /^(₱?\d{1,18})(?:\.\d{1,2})?$/,
+    value: /^(\d{1,3})(?:,\d{3})*(?:\.\d{1,2})?$/,
     message: errMsg || "Invalid salary.",
   };
 };
