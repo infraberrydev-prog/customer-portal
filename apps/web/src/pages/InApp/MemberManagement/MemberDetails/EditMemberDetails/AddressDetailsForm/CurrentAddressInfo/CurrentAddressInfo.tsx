@@ -227,11 +227,11 @@ const CurrentAddressInfo = () => {
 
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
-      resetField("currentBarangay");
+      resetField("currentBarangay", {
+        defaultValue: { key: "", label: "", value: "" },
+      });
     }
   }, [respBarangay, watchProvinceField, watchCurrentCity]);
-
-  console.log("respBarangay ---- ", respBarangay);
 
   const currentBarangayField: MNFormSelectInputProps = useMemo(() => {
     return {
