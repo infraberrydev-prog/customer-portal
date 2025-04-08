@@ -243,4 +243,5 @@ export const currencyMask = maskitoNumberOptionsGenerator({
   thousandSeparator: ",",
   precision: 2,
   prefix: "",
+  min: 0,
 });

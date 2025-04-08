@@ -7,10 +7,7 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import {
-  DEFAULT_MAX,
-  DEFAULT_MIN_MAX,
-} from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
 import { tinValidation } from "utils/lib/common";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";

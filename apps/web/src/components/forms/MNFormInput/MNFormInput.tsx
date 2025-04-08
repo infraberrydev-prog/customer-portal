@@ -123,9 +123,9 @@ export const MNFormInput = (props: MNFormInputProps) => {
   useEffect(() => {
     if (noInputValue && noInputChck) {
       clearErrors(name);
-      setValue(name, DEFAULT_NO_VALUE);
+      setValue(name, DEFAULT_NO_VALUE, { shouldDirty: true });
     } else if (!noInputValue && noInputChck) {
-      setValue(name, null);
+      setValue(name, null, { shouldDirty: true });
     }
   }, [noInputValue, noInputChck]);
 
@@ -137,7 +137,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     ) {
       setNoInputValue(true);
       clearErrors(name);
-      setValue(name, DEFAULT_NO_VALUE);
+      setValue(name, DEFAULT_NO_VALUE, { shouldDirty: true });
     }
   }, [inputWithNoCheckValue, noInputChck]);
 
