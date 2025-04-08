@@ -37,15 +37,17 @@ const CurrentAddressInfo = () => {
     shallow
   );
 
-  const { setStreet, setProvince, setCity, setBarangay, setZipCode } = 
-    useMemberAddressStore((state) => ({
-      setStreet: state.setStreet,
-      setProvince: state.setProvince,
-      setCity: state.setCity,
-      setBarangay: state.setBarangay,
-      setZipCode: state.setZipCode,
-    }), 
-  shallow);
+  const { setStreet, setProvince, setCity, setBarangay, setZipCode } =
+    useMemberAddressStore(
+      (state) => ({
+        setStreet: state.setStreet,
+        setProvince: state.setProvince,
+        setCity: state.setCity,
+        setBarangay: state.setBarangay,
+        setZipCode: state.setZipCode,
+      }),
+      shallow
+    );
 
   useEffect(() => {
     const currentStreetAddress = watch("currentStreetAddress");
@@ -74,13 +76,13 @@ const CurrentAddressInfo = () => {
 
     const currentZipCode = watch("currentZipCode");
     setZipCode(currentZipCode || "");
-
-  }, [ watch("currentStreetAddress"), 
-       watch("currentProvince"), 
-       watch("currentMunicipality"), 
-       watch("currentBarangay"), 
-       watch("currentZipCode") ]
-  );
+  }, [
+    watch("currentStreetAddress"),
+    watch("currentProvince"),
+    watch("currentMunicipality"),
+    watch("currentBarangay"),
+    watch("currentZipCode"),
+  ]);
 
   const currentStreetAddressField: MNFormInputProps = {
     label: "Street Address",
@@ -88,10 +90,11 @@ const CurrentAddressInfo = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
+    maxlength: 250,
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']{1,250}$/,
+        value: /^(?!\s*$)(?!.*\s{2,}).{1,250}$/,
         message: "Invalid street address",
       },
     },
