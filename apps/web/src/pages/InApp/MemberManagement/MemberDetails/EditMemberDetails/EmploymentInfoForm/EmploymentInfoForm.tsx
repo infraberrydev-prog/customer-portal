@@ -8,7 +8,6 @@ import {
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
 import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
-import { tinValidation } from "utils/lib/common";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
@@ -123,10 +122,10 @@ const EmploymentInfoForm = () => {
     name: "tinNumber",
     type: "text",
     showRequiredMarker: true,
+    maxlength: 15,
     placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
-      pattern: tinValidation(),
     },
   };
 

@@ -68,16 +68,23 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
 };
 
 export const formatCurrency = (value: string, hidden?: boolean): string => {
-  if (!value && isEmpty(value)) return "0";
-  const numericValue = value.replace(/[^0-9]/g, ""); // remove non-numeric characters
+  if (!value || value.trim() === "") return "0";
+
+  // Keep digits and the first decimal point only
+  const cleaned = value
+    .replace(/[^\d.]/g, "")
+    .replace(/^([^.]*)\.(.*)\./, "$1.$2");
+  const numeric = parseFloat(cleaned) || 0;
+
   const formatted = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
-  }).format(parseInt(numericValue, 10) || 0);
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(numeric);
 
   return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };
-
 const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
 const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
 const ACCESS_KEY_ID = import.meta.env.VITE_APP_AWS_S3_ACCESS_KEY_ID;
@@ -245,3 +252,9 @@ export const currencyMask = maskitoNumberOptionsGenerator({
   prefix: "",
   min: 0,
 });
+
+export const numberFieldParser = (numericString: string) => {
+  return numericString && !isEmpty(numericString)
+    ? parseFloat(numericString.replace(/,/g, ""))
+    : 0;
+};

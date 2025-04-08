@@ -7,6 +7,7 @@ import {
 } from "../../../../types/Global/constants";
 import { iGenericLookUpObj } from "../../../../types/Global/global";
 import { iAddress } from "../../../../types/User/users";
+import { numberFieldParser } from "../../../../utils/lib/common";
 import { MemberDetailsForm } from "../store";
 
 interface EmploymentInformation {
@@ -234,8 +235,8 @@ export const getModifiedFields = (
   );
   compareAndAssign<EmploymentInformation, keyof EmploymentInformation>(
     "grossMonthlySalary",
-    Number(newData.grossMonthlySalary),
-    Number(currentData.grossMonthlySalary),
+    numberFieldParser(newData.grossMonthlySalary),
+    numberFieldParser(currentData.grossMonthlySalary),
     "employmentInformation"
   );
 
