@@ -7,11 +7,7 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import {
-  DEFAULT_MAX,
-  DEFAULT_MIN_MAX,
-  DEFAULT_NUMBER_ONLY,
-} from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
@@ -133,7 +129,7 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
       pattern: {
-        value: DEFAULT_NUMBER_ONLY,
+        value: /^\d{3}-\d{3}-\d{3}-\d{3}$/,
         message: "Invalid TIN number.",
       },
     },
