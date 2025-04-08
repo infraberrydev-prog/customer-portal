@@ -2,7 +2,6 @@ import { useBlocker } from "react-router-dom";
 
 export const useNavigationBlocker = (shouldBlock: boolean) => {
   const blocker = useBlocker(() => shouldBlock);
-
   return {
     // checker if the router is blocked or unblocked
     isBlocked: blocker.state === "blocked",

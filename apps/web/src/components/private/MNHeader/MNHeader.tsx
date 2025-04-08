@@ -23,6 +23,8 @@ import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "../../../utils/global";
 import { UserRole } from "../../../types/User/users";
 import { ALLOWED_ADMIN_ROLES_ID } from "../../../types/Global/roles";
+import { useMemberManagementStore } from "../../../pages/InApp/MemberManagement/store";
+import { useMemberEditIdStore } from "../../../pages/InApp/LinkedIds/EditAnId/store";
 
 const MNHeader = ({
   pageRef,
@@ -43,6 +45,13 @@ const MNHeader = ({
   const isVerifiedAllowedRole =
     isAllowedRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.A.id;
 
+  const { uploadingOnprogress } = useMemberManagementStore();
+  const { linkedIDChangeOnProgress } = useMemberEditIdStore();
+  const { editMemberOnProgress } = useMemberManagementStore();
+
+  const allowToSwitch =
+    !editMemberOnProgress && !linkedIDChangeOnProgress && !uploadingOnprogress;
+
   const headerDropdownItems = useMemo(() => {
     return compact(
       pageView === "employee"
@@ -59,7 +68,9 @@ const MNHeader = ({
               text: "Switch to Organization View",
               // hidden: true,
               handleOnClick: () => {
-                setPageView(PAGE_VIEW_CONFIG.hr);
+                if (allowToSwitch) {
+                  setPageView(PAGE_VIEW_CONFIG.hr);
+                }
                 goTo(ROUTES_URL.home.index, location.pathname);
               },
             },
@@ -85,13 +96,15 @@ const MNHeader = ({
               text: "Switch to Member View",
               disabled: !isVerifiedAllowedRole,
               handleOnClick: () => {
-                setPageView(PAGE_VIEW_CONFIG.employee);
+                if (allowToSwitch) {
+                  setPageView(PAGE_VIEW_CONFIG.employee);
+                }
                 goTo(ROUTES_URL.memberManagement.index, location.pathname);
               },
             },
           ]
     );
-  }, [pageView, isAllowedRole, isVerifiedAllowedRole]);
+  }, [pageView, isAllowedRole, isVerifiedAllowedRole, allowToSwitch]);
 
   return (
     <nav className={`mn-private-nav ${pageView} ${breakpoint}`}>
