@@ -180,7 +180,7 @@ const MemberDetails = () => {
               isFormComponent
               onClick={() => {
                 hideDialog();
-                handleSubmit(onSubmit)();
+                handleSubmit(onSubmit);
               }}
             >
               Yes, proceed
