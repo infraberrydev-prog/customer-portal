@@ -89,7 +89,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
     presentation: "date",
   };
 
-  const checkedValues = Object.keys(watch()).filter((key) => watch()[key]);
+  const checkedValues = Object.keys(watch()).filter((key) => watch()[key] && key!=="dateTo" && key!=="dateFrom");
   const datefrom = watch("dateFrom");
   const dateto = watch("dateTo");
 
@@ -158,7 +158,22 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   }, []);
   
   const filterValues = getValues() && pickBy(getValues(), identity);
-  const renderForm = useMemo(() => {
+  
+  const isApplyButtonDisabled = () => {
+    const hasCheckboxes = checkedValues.length > 0;
+    const hasDateFrom = !!datefrom;
+    const hasDateTo = !!dateto;
+
+    if (hasCheckboxes && !hasDateFrom && !hasDateTo) return false;
+    if ((hasCheckboxes && !hasDateFrom && hasDateTo) ||
+        (hasCheckboxes && hasDateFrom && !hasDateTo) || 
+        (!hasCheckboxes && !hasDateFrom && hasDateTo) ||
+        (!hasCheckboxes && hasDateFrom && !hasDateTo)) return true;
+    if ((hasDateFrom && hasDateTo) || (hasCheckboxes && hasDateFrom && hasDateTo)) return false;
+    return true;
+  };
+
+  const renderForm = useMemo(() => {  
     return (
       <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
@@ -194,7 +209,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
             Reset
           </MNButton>
           <MNButton
-            disabled={(checkedValues.length && datefrom && dateto) ? false : true}
+            disabled={isApplyButtonDisabled()}
             onClick={handleSubmit(onSubmit)}
           >
             Apply
