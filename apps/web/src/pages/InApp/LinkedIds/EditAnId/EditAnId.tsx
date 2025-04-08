@@ -73,6 +73,12 @@ const EditAnId = () => {
     linkedIDChangeOnProgress
   );
 
+  useEffect(() => {
+    return () => {
+      setLinkedIDChangeOnProgress(false);
+    };
+  }, []);
+
   const useFormMethods = useForm<iEditAnIdForm>({
     mode: "all",
     reValidateMode: "onChange",

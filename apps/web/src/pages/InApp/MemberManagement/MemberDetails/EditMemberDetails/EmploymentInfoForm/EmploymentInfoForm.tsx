@@ -7,11 +7,7 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import {
-  DEFAULT_MAX,
-  DEFAULT_MIN_MAX,
-  DEFAULT_NUMBER_ONLY,
-} from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
@@ -41,6 +37,7 @@ const EmploymentInfoForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Employee Number",
+    maxlength: 80,
     rules: {
       required: "This field is required.",
       pattern: {
@@ -60,13 +57,9 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^[a-zA-Z0-9 ,.-]*$/,
+        value: /^[a-zA-Z0-9 ,.-]{1,80}$/,
         message: "Invalid position",
       },
-      // maxLength: {   // testing
-      //   value: 80,
-      //   message: "Position cannot exceed 80 characters.",
-      // },
     },
   };
 
@@ -129,13 +122,10 @@ const EmploymentInfoForm = () => {
     name: "tinNumber",
     type: "text",
     showRequiredMarker: true,
+    maxlength: 15,
     placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
-      pattern: {
-        value: DEFAULT_NUMBER_ONLY,
-        message: "Invalid TIN number.",
-      },
     },
   };
 

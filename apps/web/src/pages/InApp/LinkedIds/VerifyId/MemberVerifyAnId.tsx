@@ -77,13 +77,11 @@ const MemberVerifyAnId = () => {
     try {
       setFormLoading(true);
       if (data.selectId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
-        const frontImgBase64 = data.idPhotoFront
-          ? await fileToBase64(data.idPhotoFront)
-          : "";
-        const backImgBase64 = data.idPhotoBack
-          ? await fileToBase64(data.idPhotoBack)
-          : "";
-
+        const frontImgBase64 = await fileToBase64(data.idPhotoFront as File);
+        const backImgBase64 =
+          data.idPhotoBack && data.idPhotoBack.name
+            ? await fileToBase64(data.idPhotoBack)
+            : "";
         const frontIdS3Url = await awsUploadPhotoToS3({
           base64Image: frontImgBase64,
           fileName: `front_${data.selectId.value}_${

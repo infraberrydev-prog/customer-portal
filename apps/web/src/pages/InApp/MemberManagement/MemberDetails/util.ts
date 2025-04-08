@@ -1,4 +1,5 @@
 import { DEFAULT_NO_VALUE } from "../../../../components/forms/MNFormInput/MNFormInput";
+import { parsedNoValueField } from "../../../../components/forms/MNFormInput/util";
 import {
   CivilStatusType,
   GenderType,
@@ -6,6 +7,7 @@ import {
 } from "../../../../types/Global/constants";
 import { iGenericLookUpObj } from "../../../../types/Global/global";
 import { iAddress } from "../../../../types/User/users";
+import { numberFieldParser } from "../../../../utils/lib/common";
 import { MemberDetailsForm } from "../store";
 
 interface EmploymentInformation {
@@ -135,7 +137,7 @@ export const getModifiedFields = (
   );
   compareAndAssign<MemberInformation, keyof MemberInformation>(
     "middleName",
-    newData.middleName,
+    parsedNoValueField(newData.middleName),
     currentData.middleName,
     "memberInformation"
   );
@@ -233,8 +235,8 @@ export const getModifiedFields = (
   );
   compareAndAssign<EmploymentInformation, keyof EmploymentInformation>(
     "grossMonthlySalary",
-    Number(newData.grossMonthlySalary),
-    Number(currentData.grossMonthlySalary),
+    numberFieldParser(newData.grossMonthlySalary),
+    numberFieldParser(currentData.grossMonthlySalary),
     "employmentInformation"
   );
 
