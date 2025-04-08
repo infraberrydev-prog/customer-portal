@@ -74,6 +74,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   const [openFilter, setOpenFilter] = useState(false);
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
+  
   const dateFromField: MNFormDateInputProps = {
     label: "Date From",
     name: "dateFrom",
@@ -89,6 +90,8 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   };
 
   const checkedValues = Object.keys(watch()).filter((key) => watch()[key]);
+  const datefrom = watch("dateFrom");
+  const dateto = watch("dateTo");
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -105,12 +108,10 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
         dateTo: filterData.dateTo || "",
         list: checkboxList.join(","),
       };
-
       if (onFilterSubmitted) {
         onFilterSubmitted(!isEmpty(filterData) ? payload : null);
       }
     }
-
     setOpenFilter(false);
   };
 
@@ -155,6 +156,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+  
   const filterValues = getValues() && pickBy(getValues(), identity);
   const renderForm = useMemo(() => {
     return (
@@ -192,7 +194,7 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
             Reset
           </MNButton>
           <MNButton
-            disabled={checkedValues.length ? false : true}
+            disabled={(checkedValues.length && datefrom && dateto) ? false : true}
             onClick={handleSubmit(onSubmit)}
           >
             Apply

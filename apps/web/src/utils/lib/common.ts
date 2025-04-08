@@ -40,7 +40,7 @@ export const emailValidation = (errMsg?: string) => {
 export const tinValidation = (errMsg?: string) => {
   return {
     //value: /^[0-9]{12}$/,
-    value: /^\d{3}-?\d{3}-?\d{3}-?\d{3}$/,
+    value: /^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}$/,
     message: errMsg || "Invalid tax identification number.",
   };
 };

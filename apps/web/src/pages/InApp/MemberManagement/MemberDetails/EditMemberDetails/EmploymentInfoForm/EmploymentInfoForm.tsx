@@ -10,8 +10,8 @@ import {
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
-  DEFAULT_NUMBER_ONLY,
 } from "utils/lib/validations";
+import { tinValidation } from "utils/lib/common";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
@@ -56,17 +56,12 @@ const EmploymentInfoForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Position",
-    maxlength: 80,
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^[a-zA-Z0-9 ,.-]*$/,
+        value: /^[a-zA-Z0-9 ,.-]{1,80}$/,
         message: "Invalid position",
       },
-      // maxLength: {   // testing
-      //   value: 80,
-      //   message: "Position cannot exceed 80 characters.",
-      // },
     },
   };
 
@@ -132,10 +127,7 @@ const EmploymentInfoForm = () => {
     placeholder: "000-000-000-000",
     rules: {
       required: "This field is required.",
-      pattern: {
-        value: DEFAULT_NUMBER_ONLY,
-        message: "Invalid TIN number.",
-      },
+      pattern: tinValidation(),
     },
   };
 
