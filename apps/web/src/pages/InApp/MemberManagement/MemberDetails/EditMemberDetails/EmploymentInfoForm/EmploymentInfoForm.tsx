@@ -40,8 +40,8 @@ const EmploymentInfoForm = () => {
     name: "employeeNumber",
     type: "text",
     showRequiredMarker: true,
-    maxlength: 80,
     placeholder: "Employee Number",
+    maxlength: 80,
     rules: {
       required: "This field is required.",
       pattern: {
@@ -56,8 +56,8 @@ const EmploymentInfoForm = () => {
     name: "position",
     type: "text",
     showRequiredMarker: true,
-    maxlength: 80,
     placeholder: "Position",
+    maxlength: 80,
     rules: {
       required: "This field is required.",
       pattern: {
