@@ -98,7 +98,6 @@ const MemberDetails = () => {
             }
           }}
           onCancel={() => {
-            
             hideDialog();
             reset && reset();
           }}
