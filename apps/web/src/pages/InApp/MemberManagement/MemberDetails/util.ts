@@ -1,5 +1,5 @@
 import { DEFAULT_NO_VALUE } from "../../../../components/forms/MNFormInput/MNFormInput";
-import { parsedMiddleName } from "../../../../components/forms/MNFormInput/util";
+import { parsedNoValueField } from "../../../../components/forms/MNFormInput/util";
 import {
   CivilStatusType,
   GenderType,
@@ -136,7 +136,7 @@ export const getModifiedFields = (
   );
   compareAndAssign<MemberInformation, keyof MemberInformation>(
     "middleName",
-    parsedMiddleName(newData.middleName),
+    parsedNoValueField(newData.middleName),
     currentData.middleName,
     "memberInformation"
   );

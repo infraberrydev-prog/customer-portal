@@ -55,7 +55,7 @@ import {
   DEFAULT_OVERSEAS_OPTION,
   formatCardNumber,
 } from "utils/global";
-import { parsedMiddleName } from "../../../../../../components/forms/MNFormInput/util";
+import { parsedNoValueField } from "../../../../../../components/forms/MNFormInput/util";
 
 export interface iMemberInfoForm {
   firstName: string;
@@ -417,7 +417,7 @@ const MemberInfoForm = () => {
     resetField("extensionName", { defaultValue: memberDetails?.extensionName });
     resetField("lastName", { defaultValue: memberDetails?.lastName });
     resetField("middleName", {
-      defaultValue: parsedMiddleName(memberDetails?.middleName ?? ""),
+      defaultValue: parsedNoValueField(memberDetails?.middleName ?? ""),
     });
     resetField("civilStatus", {
       defaultValue: getSearchDropdownValueMapper(
