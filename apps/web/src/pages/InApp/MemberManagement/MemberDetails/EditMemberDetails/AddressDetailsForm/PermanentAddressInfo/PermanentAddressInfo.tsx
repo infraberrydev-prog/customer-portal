@@ -166,7 +166,7 @@ const PermanentAddressInfo = () => {
       name: "permanentProvince",
       placeholder: "Province",
       showRequiredMarker: true,
-      disabled: isSameAsCurrentAddress,
+      disabled: isSameAsCurrentAddress || isEmpty(respProvinces),
       hideArrows: true,
       rules: {
         required: "This field is required.",
@@ -313,6 +313,10 @@ const PermanentAddressInfo = () => {
     });
   }, []);
 
+  const handleSetSameAddress = () => {
+    setIsSameAsCurrentAddress((prev) => !prev);
+  };
+
   return (
     <>
       <div className="mm-view-detals-header permanent-address">
@@ -321,7 +325,7 @@ const PermanentAddressInfo = () => {
           <IonCheckbox
             className="mn-no-checkbox"
             checked={isSameAsCurrentAddress}
-            onIonChange={() => setIsSameAsCurrentAddress((prev) => !prev)}
+            onIonChange={handleSetSameAddress}
           />{" "}
           <span> Same as current address </span>
         </div>
