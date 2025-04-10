@@ -142,6 +142,7 @@ const MemberDetails = () => {
           });
           setFormLoading(false);
           setIsEditMember(false);
+          hideDialog();
         }
       }
     } catch (error) {
@@ -160,14 +161,15 @@ const MemberDetails = () => {
         <div className={`member-edit-save-dialog ${breakpoint}`}>
           <div className="mn-flex column gap-8 item-center">
             <InfoBlueCircleIcon className="warning-icon" />
-            <IonLabel className="mn-content-title warning">Save Changes</IonLabel>
+            <IonLabel className="mn-content-title warning">
+              Save Changes
+            </IonLabel>
           </div>
           <div>
             You can make updates while the member's account is <b>Inactive</b>.
             However, once the account becomes <b>Active</b>, kindly send us an
-            email to <b>mediflex_constactus@medilink.ph</b> to make changes.
-
-            Are you sure you want to proceed?
+            email to <b>mediflex_constactus@medilink.ph</b> to make changes. Are
+            you sure you want to proceed?
           </div>
 
           <div className="consent-action-btns">
@@ -179,7 +181,6 @@ const MemberDetails = () => {
               color="primary"
               isFormComponent
               onClick={() => {
-                hideDialog();
                 handleSubmit(onSubmit);
               }}
             >
@@ -190,7 +191,7 @@ const MemberDetails = () => {
       ),
       hideCloseBtn: true,
     });
-  }
+  };
 
   useEffect(() => {
     setIsEditMember(redirectMode);
@@ -213,19 +214,12 @@ const MemberDetails = () => {
     }
   };
   const handleEditDetails = () => {
-    if (isDirty) {
-      setEditMemberOnProgress(isDirty);
-      showDiscardChangesModal(isDirty);
-    } else {
-      setIsEditMember(false);
-      searchParams.delete("redirectMode");
-      setSearchParams(searchParams);
-    }
+    setIsEditMember(true);
   };
 
   const handleSaveEdit = () => {
     showSaveChangesModal();
-  }
+  };
 
   if (!memberDetails)
     return (
