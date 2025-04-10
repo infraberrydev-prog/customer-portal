@@ -49,11 +49,13 @@ const CurrentAddressInfo = () => {
       shallow
     );
 
+  const currentStreetAddress = watch("currentStreetAddress");
   const watchProvinceField = watch("currentProvince");
   const watchCurrentCity = watch("currentMunicipality");
+  const currentBarangay = watch("currentBarangay");
+  const currentZipCode = watch("currentZipCode");
 
   useEffect(() => {
-    const currentStreetAddress = watch("currentStreetAddress");
     setStreet(currentStreetAddress || "");
 
     const currentProvince = watch("currentProvince");
@@ -70,21 +72,19 @@ const CurrentAddressInfo = () => {
     };
     setCity(mappedCity);
 
-    const currentBarangay = watch("currentBarangay");
     const mappedBarangay: iGenericLookUpObj<string> = {
       code: String((currentBarangay as iFormSearchDropdownProps)?.value || ""),
       description: (currentBarangay as iFormSearchDropdownProps)?.label || "",
     };
     setBarangay(mappedBarangay);
 
-    const currentZipCode = watch("currentZipCode");
     setZipCode(currentZipCode || "");
   }, [
-    watch("currentStreetAddress"),
+    currentStreetAddress,
     watchProvinceField,
     watchCurrentCity,
-    watch("currentBarangay"),
-    watch("currentZipCode"),
+    currentBarangay,
+    currentZipCode,
   ]);
 
   const currentStreetAddressField: MNFormInputProps = {
@@ -166,6 +166,7 @@ const CurrentAddressInfo = () => {
       name: "currentProvince",
       placeholder: "Province",
       showRequiredMarker: true,
+      disabled: isEmpty(respProvinces),
       hideArrows: true,
       rules: {
         required: "This field is required.",
