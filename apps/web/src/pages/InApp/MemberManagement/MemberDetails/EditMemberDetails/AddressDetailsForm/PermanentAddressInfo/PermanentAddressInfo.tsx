@@ -200,7 +200,9 @@ const PermanentAddressInfo = () => {
   }, [respProvinces, isSameAsCurrentAddress]);
 
   useEffect(() => {
-    resetField("permanentMunicipality");
+    resetField("permanentMunicipality", {
+      defaultValue: { key: "", label: "", value: "" },
+    });
   }, [respCityMunicipal]);
 
   const permanentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
