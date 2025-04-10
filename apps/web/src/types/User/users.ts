@@ -77,6 +77,7 @@ export interface iAccountInformation {
   orgContactNumber: string;
   orgAddress: iAddress;
   type: iGenericLookUpObj<MemberAccountType>;
+  watermarkLogoUrl: string;
 }
 
 export interface iMemberAddresses {
