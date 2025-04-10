@@ -218,14 +218,6 @@ const ContactInformation = () => {
     showRequiredMarker: true,
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    const charCode = event.key;
-    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
-    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
-      event.preventDefault();
-    }
-  };
-
   return (
     <div className="fields-container">
       <IonLabel className="field-title">Contact Information</IonLabel>
@@ -235,7 +227,7 @@ const ContactInformation = () => {
       </div>
       <div className="field-row">
         <MNFormSelectInput {...municipalityCityField} />
-        <MNFormInput {...zipCodeField} onKeyDown={handleKeyDown} />
+        <MNFormInput {...zipCodeField} />
       </div>
       <div className="field-row">
         <MNFormInput {...emailField} />

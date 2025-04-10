@@ -199,7 +199,7 @@ const CurrentAddressInfo = () => {
         );
       },
     };
-  }, [respProvinces]);
+  }, [respProvinces, watchProvinceField]);
 
   const currentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -281,14 +281,6 @@ const CurrentAddressInfo = () => {
     watchProvinceField,
   ]);
 
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    const charCode = event.key;
-    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
-    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
-      event.preventDefault();
-    }
-  };
-
   const currentZipCodeField: MNFormInputProps = {
     label: "ZIP Code",
     name: "currentZipCode",
@@ -350,11 +342,7 @@ const CurrentAddressInfo = () => {
       </div>
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
-          <MNFormInput
-            className="mi-inputs"
-            {...currentZipCodeField}
-            onKeyDown={handleKeyDown}
-          />
+          <MNFormInput className="mi-inputs" {...currentZipCodeField} />
         </div>
         <div className="mm-view-details-content cols-4" />
         <div className="mm-view-details-content cols-4" />
