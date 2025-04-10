@@ -211,6 +211,10 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 placeholder={placeholder}
                 value={inputVal}
                 onIonInput={({ detail: { value } }) => {
+                  console.log(
+                    "searchAuto component, value --- onIonInput --  ",
+                    value
+                  );
                   if (value !== searchTerm) {
                     setShowDropdown(true);
                     setSearchTerm(value || "");
@@ -218,10 +222,19 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                     setSelectedItem(null);
                   }
                 }}
+                onKeyUp={(event) => {
+                  if (event.key === "Backspace" && isEmpty(value)) {
+                    console.log(
+                      "backspace hit -- value -- KEY UP ---- ",
+                      value
+                    );
+                    onChange(value);
+                  }
+                }}
                 readonly={formLoading}
                 className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
                   hasErrors && "ion-invalid"
-                } ${true && "ion-touched"} ${noMargin ? "no-margin" : ""} } ${
+                } ${true && "ion-touched"} ${noMargin ? "no-margin" : ""} ${
                   className !== undefined ? className : ""
                 } `} // !workaround istouched in react-hook-form not working??
                 disabled={disabled}
