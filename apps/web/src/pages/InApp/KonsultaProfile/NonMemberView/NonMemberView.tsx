@@ -38,6 +38,7 @@ const NonMemberView = () => {
               onClick={() => {
                 window.open(ROUTES_URL.member.index, "_blank");
               }}
+              disabled={true} // todo: enable this once ready
               children={
                 <>
                   Be a Konsulta Member&nbsp;
