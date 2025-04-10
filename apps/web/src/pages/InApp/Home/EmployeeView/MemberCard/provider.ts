@@ -32,19 +32,20 @@ export const useMemberData = () => {
     orgAddress: [
       authUser?.employmentInformation.account.orgAddress.streetAddress || "",
       authUser?.employmentInformation.account.orgAddress.barangay.description ||
-      "",
+        "",
       authUser?.employmentInformation.account.orgAddress.cityMunicipality
         .description || "",
       authUser?.employmentInformation.account.orgAddress.province.description ||
-      "",
+        "",
       authUser?.employmentInformation.account.orgAddress.zipCode || "",
     ].join(", "),
     authorizedESig:
       authUser?.employmentInformation.account.authorizedESignUrl || "",
     authorizedSignatory:
       authUser?.employmentInformation.account.authorizedSignatory || "",
-    logoUrl:
-      authUser?.employmentInformation.account.logoUrl || "",
+    logoUrl: authUser?.employmentInformation.account.logoUrl || "",
+    watermarkLogoUrl:
+      authUser?.employmentInformation.account.watermarkLogoUrl || "",
     emergencyName: authUser?.emergencyContact.name || "",
     emergencyAddress: authUser?.emergencyContact.address || "",
     emergencyMobileNumber: authUser?.emergencyContact.contactNumber || "",

@@ -59,9 +59,10 @@ import KppLogo from "./kpp/kpp-logo.svg?react";
 import CareSpanLogo from "./kpp/carespan-logo.svg?react";
 import TaguigLogo from "./locationLogos/taguig.svg?react";
 import CareTechLogo from "./kpp/caretech-logo.svg?react";
-import MedilinkWatermark from "./medilfex-watermark.svg?react";
+import MNIWatermark from "./mniWatermark.svg?react";
 
 export {
+  MNIWatermark,
   SiteLogo,
   HeaderLogo,
   FooterLogo,
@@ -120,5 +121,4 @@ export {
   MediflexWatermark,
   VerifiedGreenIcon,
   CareTechLogo,
-  MedilinkWatermark,
 };

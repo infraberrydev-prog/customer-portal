@@ -106,6 +106,9 @@
     height: 90%;
     width: 90%;
     opacity: 0.15;
+    &.mniDefault {
+      opacity: 1;
+    }
   }
 
   .qr-container {
