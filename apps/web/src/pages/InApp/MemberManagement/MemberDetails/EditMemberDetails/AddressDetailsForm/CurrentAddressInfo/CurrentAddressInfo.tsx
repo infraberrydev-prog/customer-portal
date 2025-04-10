@@ -49,6 +49,9 @@ const CurrentAddressInfo = () => {
       shallow
     );
 
+  const watchProvinceField = watch("currentProvince");
+  const watchCurrentCity = watch("currentMunicipality");
+
   useEffect(() => {
     const currentStreetAddress = watch("currentStreetAddress");
     setStreet(currentStreetAddress || "");
@@ -78,8 +81,8 @@ const CurrentAddressInfo = () => {
     setZipCode(currentZipCode || "");
   }, [
     watch("currentStreetAddress"),
-    watch("currentProvince"),
-    watch("currentMunicipality"),
+    watchProvinceField,
+    watchCurrentCity,
     watch("currentBarangay"),
     watch("currentZipCode"),
   ]);
@@ -99,9 +102,6 @@ const CurrentAddressInfo = () => {
       },
     },
   };
-
-  const watchProvinceField = watch("currentProvince");
-  const watchCurrentCity = watch("currentMunicipality");
 
   const { data: respProvinces } = useQuery({
     queryKey: ["GET_CURRENT_ALL_PROVINCES"],
@@ -199,7 +199,9 @@ const CurrentAddressInfo = () => {
   }, [respProvinces]);
 
   useEffect(() => {
-    resetField("currentMunicipality");
+    resetField("currentMunicipality", {
+      defaultValue: { key: "", label: "", value: "" },
+    });
   }, [respCityMunicipal]);
 
   //console.log("respCityMunicipal ---- ", respCityMunicipal);

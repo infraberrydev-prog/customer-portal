@@ -200,7 +200,9 @@ const PermanentAddressInfo = () => {
   }, [respProvinces, isSameAsCurrentAddress]);
 
   useEffect(() => {
-    resetField("permanentMunicipality");
+    resetField("permanentMunicipality", {
+      defaultValue: { key: "", label: "", value: "" },
+    });
   }, [respCityMunicipal]);
 
   const permanentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
@@ -229,7 +231,9 @@ const PermanentAddressInfo = () => {
 
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchPermanentCity)) {
-      resetField("permanentBarangay");
+      resetField("permanentBarangay", {
+        defaultValue: { key: "", label: "", value: "" },
+      });
     }
   }, [respBarangay, watchProvinceField, watchPermanentCity]);
 

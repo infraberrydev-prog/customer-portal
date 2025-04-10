@@ -245,6 +245,14 @@ export const formatPhicNumber = (idNo: string) => {
   return formattedValue;
 };
 
+export const formatTINnumber = (idNo: string) => {
+  const formattedValue =
+    idNo && !isEmpty(idNo)
+      ? idNo.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, "$3-$3-$3-$3")
+      : "N/A";
+  return formattedValue;
+};
+
 export const currencyMask = maskitoNumberOptionsGenerator({
   decimalSeparator: ".",
   thousandSeparator: ",",

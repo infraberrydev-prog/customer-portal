@@ -5,7 +5,7 @@ const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
 const FOOTER_LINKS = [
   {
     url: `${MAIN_WEB_URL}terms-and-conditions`,
-    text: "Terms and Condition",
+    text: "Terms and Conditions",
   },
   {
     url: `${MAIN_WEB_URL}privacy-policy`,

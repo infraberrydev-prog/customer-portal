@@ -7,15 +7,16 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
 // import ROUTES_URL from "routes/constants/routes";
-//import { useAuthStore } from "stores/global/auth";
+import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "./provider";
-import { SiteLogo } from "../../../../../assets";
+import { MNIWatermark, SiteLogo } from "../../../../../assets";
+import { includes } from "lodash";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
 const MemberCard = () => {
   const { showDialog } = useMNDialogStore();
-  //const { authUser } = useAuthStore();
+  const { authUser } = useAuthStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
 
@@ -47,8 +48,24 @@ const MemberCard = () => {
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
-        {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
-          <IonImg className="mdeflex-img-company-watermark" src={memberData.logoUrl}/>
+        {authUser &&
+        authUser.employmentInformation.account && // TODO HARD CODED - refactor this PHILG-2677, BE will return a watermark logo url
+        includes(
+          authUser.employmentInformation.account.name.toLowerCase(),
+          "medilink"
+        ) ? (
+          <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
+        ) : memberData.watermarkLogoUrl &&
+          !isEmpty(memberData.watermarkLogoUrl) ? (
+          <IonImg
+            className="mdeflex-img-company-watermark"
+            src={memberData.watermarkLogoUrl}
+          />
+        ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+          <IonImg
+            className="mdeflex-img-company-watermark"
+            src={memberData.logoUrl}
+          />
         ) : (
           <SiteLogo className="mdeflex-img-company-watermark placeholder" />
         )}

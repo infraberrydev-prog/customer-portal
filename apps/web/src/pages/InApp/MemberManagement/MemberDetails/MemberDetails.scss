@@ -292,3 +292,13 @@
   color: #00adee;
   border: 1px solid #00adee;
 }
+
+.member-edit-save-dialog {
+  padding: 24px;
+  width: 500px;
+  text-align: center;
+  margin: 4px 8px;
+  .mn-content-title.warning {
+    margin-bottom: 8px;
+  }
+}
