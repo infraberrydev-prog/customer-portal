@@ -143,6 +143,7 @@ const MemberDetails = () => {
           });
           setFormLoading(false);
           setIsEditMember(false);
+          setEditMemberOnProgress(false);
           hideDialog();
         }
       }
