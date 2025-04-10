@@ -60,7 +60,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
     control,
     formState: { defaultValues, errors },
     setError,
-    setValue,
   } = useFormContext();
   const { height } = useWindowSize();
   const isSmallDevice = height <= 667;
@@ -99,7 +98,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
           )
         );
       }
-    }, 250);
+    }, 100);
   }, [onSearch, selectOptions]);
 
   // Cleanup for debounce
@@ -117,7 +116,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   useEffect(() => {
     if (typeof searchTerm === "string" && searchTerm && searchTerm.trim()) {
       debouncedSearch(searchTerm);
-      setValue(name, null, { shouldDirty: true });
     } else {
       setOptions([]);
     }
