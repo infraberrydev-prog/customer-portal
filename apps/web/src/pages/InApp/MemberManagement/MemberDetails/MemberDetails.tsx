@@ -35,6 +35,7 @@ import DiscardChangesDialog from "pages/InApp/LinkedIds/EditAnId/DiscardChangesD
 import { useAuthStore } from "stores/global/auth";
 import { InfoBlueCircleIcon } from "assets/index";
 import { IonLabel } from "@ionic/react";
+import { isEmpty } from "lodash";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -73,7 +74,7 @@ const MemberDetails = () => {
 
   const {
     handleSubmit,
-    formState: { isDirty },
+    formState: { isDirty, errors, isValid },
   } = useFormMethods;
 
   useEffect(() => {
@@ -219,6 +220,9 @@ const MemberDetails = () => {
     showSaveChangesModal();
   };
 
+  const allowSaveChanges =
+    isEditMember && isDirty && isEmpty(errors) && isValid;
+
   if (!memberDetails)
     return (
       <div className="mn-default-holder-container">
@@ -257,7 +261,7 @@ const MemberDetails = () => {
                 <MNButton
                   className="member-save-button"
                   onClick={handleSaveEdit}
-                  disabled={!isEditMember || !isDirty}
+                  disabled={!allowSaveChanges}
                   isFormComponent
                 >
                   Save Changes
