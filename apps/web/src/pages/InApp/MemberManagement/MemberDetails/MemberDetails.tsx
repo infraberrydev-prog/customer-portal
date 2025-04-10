@@ -33,6 +33,8 @@ import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { useMNDialogStore } from "components/MNDialog/store";
 import DiscardChangesDialog from "pages/InApp/LinkedIds/EditAnId/DiscardChangesDialog/DiscardChangesDialog";
 import { useAuthStore } from "stores/global/auth";
+import { InfoBlueCircleIcon } from "assets/index";
+import { IonLabel } from "@ionic/react";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -140,6 +142,7 @@ const MemberDetails = () => {
           });
           setFormLoading(false);
           setIsEditMember(false);
+          hideDialog();
         }
       }
     } catch (error) {
@@ -150,6 +153,42 @@ const MemberDetails = () => {
       });
       setFormLoading(false);
     }
+  };
+
+  const showSaveChangesModal = () => {
+    showDialog({
+      dialogComponent: (
+        <div className={`member-edit-save-dialog ${breakpoint}`}>
+          <div className="mn-flex column gap-8 item-center">
+            <InfoBlueCircleIcon className="warning-icon" />
+            <IonLabel className="mn-content-title warning">
+              Save Changes
+            </IonLabel>
+          </div>
+          <div>
+            You can make updates while the member's account is <b>Inactive</b>.
+            However, once the account becomes <b>Active</b>, kindly send us an
+            email to <b>mediflex_constactus@medilink.ph</b> to make changes. Are
+            you sure you want to proceed?
+          </div>
+
+          <div className="consent-action-btns">
+            <MNButton fill="outline" color="primary" onClick={hideDialog}>
+              Cancel
+            </MNButton>
+            <MNButton
+              className="mn-member-edit-save-btn"
+              color="primary"
+              isFormComponent
+              onClick={handleSubmit(onSubmit)}
+            >
+              Yes, proceed
+            </MNButton>
+          </div>
+        </div>
+      ),
+      hideCloseBtn: true,
+    });
   };
 
   useEffect(() => {
@@ -174,6 +213,10 @@ const MemberDetails = () => {
   };
   const handleEditDetails = () => {
     setIsEditMember(true);
+  };
+
+  const handleSaveEdit = () => {
+    showSaveChangesModal();
   };
 
   if (!memberDetails)
@@ -213,7 +256,7 @@ const MemberDetails = () => {
                 )}
                 <MNButton
                   className="member-save-button"
-                  onClick={handleSubmit(onSubmit)}
+                  onClick={handleSaveEdit}
                   disabled={!isEditMember || !isDirty}
                   isFormComponent
                 >
