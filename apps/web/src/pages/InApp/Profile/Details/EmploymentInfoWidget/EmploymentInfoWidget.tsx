@@ -1,5 +1,6 @@
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
+import { formatTINnumber } from "../../../../../utils/lib/common";
 
 const EmploymentInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -37,7 +38,9 @@ const EmploymentInfoWidget = () => {
           />
           <MNKeyValuePair
             keyText="TIN"
-            value={authUser?.employmentInformation?.tinNumber}
+            value={formatTINnumber(
+              authUser?.employmentInformation?.tinNumber ?? ""
+            )}
           />
           {/* Do not remove: Empty element to match responsive layout */}
           <MNKeyValuePair keyText="" value={" "} />

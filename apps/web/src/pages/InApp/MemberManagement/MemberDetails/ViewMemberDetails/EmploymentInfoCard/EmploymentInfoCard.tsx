@@ -5,7 +5,10 @@ import { shallow } from "zustand/shallow";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
 import { formatContactNumber } from "../../../../../../utils/global";
-import { formatCurrency } from "../../../../../../utils/lib/common";
+import {
+  formatCurrency,
+  formatTINnumber,
+} from "../../../../../../utils/lib/common";
 
 const EmploymentInfoCard = () => {
   const [memberDetails] = useMemberManagementStore(
@@ -42,7 +45,10 @@ const EmploymentInfoCard = () => {
             keyText="Work Mobile Number"
             value={formatContactNumber(memberDetails.workMobileNumber ?? "")}
           />
-          <MNKeyValuePair keyText="TIN" value={memberDetails.tinNumber} />
+          <MNKeyValuePair
+            keyText="TIN"
+            value={formatTINnumber(memberDetails.tinNumber)}
+          />
           <MNKeyValuePair
             keyText="Gross Monthly Salary"
             value={formatCurrency(memberDetails.grossMonthlySalary)}
