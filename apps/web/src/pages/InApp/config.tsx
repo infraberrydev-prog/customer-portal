@@ -37,8 +37,8 @@ export const HR_ALLOWED_URLS = [
   ROUTES_URL.memberManagement.index,
   ROUTES_URL.memberManagement.addMember,
   ROUTES_URL.memberManagement.viewMember,
-  ROUTES_URL.auditTrail.index,
-  ROUTES_URL.auditTrail.details,
+  // ROUTES_URL.auditTrail.index,
+  // ROUTES_URL.auditTrail.details,
   ROUTES_URL.accounts.accountDetails, // static for now
   // ROUTES_URL.healthCredits.index,
   // ROUTES_URL.healthCredits.disburse,
@@ -62,6 +62,7 @@ export const EMPLOYEE_NAV_ITEMS = [
     url: ROUTES_URL.konsultaProfile.index,
     text: "PhilHealth Konsulta",
     icon: <TablerStethoscope />,
+    disabled: true,
   },
   // {
   //   url: ROUTES_URL.healthCredits.index,
@@ -93,6 +94,7 @@ export const HR_NAV_ITEMS = [
     url: ROUTES_URL.auditTrail.index,
     text: "Audit Trail",
     icon: <FileCodeIcon />,
+    disabled: true,
   },
   // {
   //   url: ROUTES_URL.home.index,
