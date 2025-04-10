@@ -198,14 +198,6 @@ const CurrentAddressInfo = () => {
     };
   }, [respProvinces]);
 
-  useEffect(() => {
-    resetField("currentMunicipality", {
-      defaultValue: { key: "", label: "", value: "" },
-    });
-  }, [respCityMunicipal]);
-
-  //console.log("respCityMunicipal ---- ", respCityMunicipal);
-
   const currentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
       label: "Municipality / City",
@@ -226,6 +218,14 @@ const CurrentAddressInfo = () => {
       },
     };
   }, [respCityMunicipal, isFetchingCityMunicipals]);
+
+  useEffect(() => {
+    if (isEmpty(watchProvinceField)) {
+      resetField("currentMunicipality", {
+        defaultValue: { key: "", label: "", value: "" },
+      });
+    }
+  }, [respCityMunicipal, watchProvinceField]);
 
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
