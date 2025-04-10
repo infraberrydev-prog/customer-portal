@@ -229,7 +229,9 @@ const PermanentAddressInfo = () => {
 
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchPermanentCity)) {
-      resetField("permanentBarangay");
+      resetField("permanentBarangay", {
+        defaultValue: { key: "", label: "", value: "" },
+      });
     }
   }, [respBarangay, watchProvinceField, watchPermanentCity]);
 

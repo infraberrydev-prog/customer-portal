@@ -180,9 +180,7 @@ const MemberDetails = () => {
               className="mn-member-edit-save-btn"
               color="primary"
               isFormComponent
-              onClick={() => {
-                handleSubmit(onSubmit);
-              }}
+              onClick={handleSubmit(onSubmit)}
             >
               Yes, proceed
             </MNButton>
