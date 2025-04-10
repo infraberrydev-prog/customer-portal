@@ -459,6 +459,11 @@ const MemberInfoForm = () => {
     });
   }, []);
 
+  console.log(
+    "watchProvinceField --- MemberInfo ---- POB --- ",
+    watchProvinceField
+  );
+
   useEffect(() => {
     resetField("placeOfBirthMunicipality", {
       defaultValue: getSearchDropdownValueMapper(

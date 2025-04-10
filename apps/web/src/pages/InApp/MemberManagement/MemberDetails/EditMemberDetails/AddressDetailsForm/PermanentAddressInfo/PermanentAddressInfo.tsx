@@ -222,9 +222,16 @@ const PermanentAddressInfo = () => {
       },
     };
   }, [respCityMunicipal, isFetchingCityMunicipals, isSameAsCurrentAddress]);
-
+  const isEqualProv =
+    watchProvinceField &&
+    (watchProvinceField as iFormSearchDropdownProps).value ===
+      (memberDetails?.currentProvince as iGenericLookUpObj).code;
+  console.log(
+    "watchProvinceField ------------- PERMA ------- ",
+    watchProvinceField
+  );
   useEffect(() => {
-    if (isEmpty(watchProvinceField)) {
+    if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {
       resetField("permanentMunicipality", {
         defaultValue: { key: "", label: "", value: "" },
       });
@@ -251,6 +258,8 @@ const PermanentAddressInfo = () => {
       disabled:
         isEmpty(respBarangay) ||
         isFetchingPermanentBarangay ||
+        isEmpty((watchPermanentCity as iFormSearchDropdownProps).value) ||
+        isEmpty(watchProvinceField) ||
         isSameAsCurrentAddress,
       selectOptions: (respBarangay || []).map((value) => {
         return {

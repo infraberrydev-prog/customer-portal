@@ -58,10 +58,12 @@ const CurrentAddressInfo = () => {
   useEffect(() => {
     setStreet(currentStreetAddress || "");
 
-    const currentProvince = watch("currentProvince");
     const mappedProvince: iGenericLookUpObj<string> = {
-      code: String((currentProvince as iFormSearchDropdownProps)?.value || ""),
-      description: (currentProvince as iFormSearchDropdownProps)?.label || "",
+      code: String(
+        (watchProvinceField as iFormSearchDropdownProps)?.value || ""
+      ),
+      description:
+        (watchProvinceField as iFormSearchDropdownProps)?.label || "",
     };
     setProvince(mappedProvince);
 
@@ -220,13 +222,26 @@ const CurrentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals]);
 
+  const isEqualProv =
+    watchProvinceField &&
+    (watchProvinceField as iFormSearchDropdownProps).value ===
+      (memberDetails?.currentProvince as iGenericLookUpObj).code;
+  console.log(
+    "watchProvinceField ------------- CURRENT ------- ",
+    watchProvinceField,
+    watchCurrentCity,
+    currentBarangay,
+    memberDetails?.currentProvince,
+    isEqualProv
+  );
+
   useEffect(() => {
-    if (isEmpty(watchProvinceField)) {
+    if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {
       resetField("currentMunicipality", {
         defaultValue: { key: "", label: "", value: "" },
       });
     }
-  }, [respCityMunicipal, watchProvinceField]);
+  }, [respCityMunicipal, watchProvinceField, memberDetails]);
 
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
@@ -246,7 +261,7 @@ const CurrentAddressInfo = () => {
       disabled:
         isEmpty(respBarangay) ||
         isFetchingCurrentBarangay ||
-        isEmpty(watchCurrentCity) ||
+        isEmpty((watchCurrentCity as iFormSearchDropdownProps).value) ||
         isEmpty(watchProvinceField),
       selectOptions: (respBarangay || []).map((value) => {
         return {
