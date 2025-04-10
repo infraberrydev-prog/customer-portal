@@ -197,7 +197,7 @@ const PermanentAddressInfo = () => {
         );
       },
     };
-  }, [respProvinces, isSameAsCurrentAddress]);
+  }, [respProvinces, watchProvinceField, isSameAsCurrentAddress]);
 
   const permanentMunicipalityField: MNFormSelectInputProps = useMemo(() => {
     return {
@@ -231,7 +231,7 @@ const PermanentAddressInfo = () => {
       (memberDetails?.permanentProvince as iGenericLookUpObj).code;
 
   console.log(
-    "watchProvinceField ------------- CURRENT ------- ",
+    "watchProvinceField ------------- PERMA ------- ",
     watchProvinceField,
     watchPermanentCity,
     watchPermanentBarangay,
@@ -282,14 +282,6 @@ const PermanentAddressInfo = () => {
       },
     };
   }, [respBarangay, isFetchingPermanentBarangay, isSameAsCurrentAddress]);
-
-  const handleKeyDown = (event: React.KeyboardEvent) => {
-    const charCode = event.key;
-    // Check if the pressed key is not a number (0-9) or control keys (like Backspace)
-    if (!/^[0-9]$/.test(charCode) && event.key !== "Backspace") {
-      event.preventDefault();
-    }
-  };
 
   const permanentZipCodeField: MNFormInputProps = {
     label: "ZIP Code",
@@ -380,7 +372,7 @@ const PermanentAddressInfo = () => {
       <div className="mm-view-details-content-row">
         <div className="mm-view-details-content cols-4">
           <div className="mn-flex">
-            <MNFormInput {...permanentZipCodeField} onKeyDown={handleKeyDown} />
+            <MNFormInput {...permanentZipCodeField} />
           </div>
         </div>
         <div className="mm-view-details-content cols-4" />

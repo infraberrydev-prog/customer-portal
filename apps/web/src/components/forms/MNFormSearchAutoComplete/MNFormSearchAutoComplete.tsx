@@ -160,6 +160,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
       name={name}
       render={({ field: { value, onChange } }) => {
         const inputVal = typeof value === "object" ? value.label : value;
+        console.log("inputVal ---- ", inputVal);
         return (
           <div
             className={`mn-input-cta ${className}`}
@@ -213,7 +214,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 onIonInput={({ detail: { value } }) => {
                   console.log(
                     "searchAuto component, value --- onIonInput --  ",
-                    value
+                    value,
+                    searchTerm
                   );
                   if (value !== searchTerm) {
                     setShowDropdown(true);
