@@ -86,7 +86,7 @@ const PermanentAddressInfo = () => {
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']{1,250}$/,
+        value: /^(?!\s*$)(?!.*\s{2,}).{1,250}$/,
         message: "Invalid street address",
       },
     },
