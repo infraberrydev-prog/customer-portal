@@ -226,14 +226,6 @@ const CurrentAddressInfo = () => {
     watchProvinceField &&
     (watchProvinceField as iFormSearchDropdownProps).value ===
       (memberDetails?.currentProvince as iGenericLookUpObj).code;
-  console.log(
-    "watchProvinceField ------------- CURRENT ------- ",
-    watchProvinceField,
-    watchCurrentCity,
-    currentBarangay,
-    memberDetails?.currentProvince,
-    isEqualProv
-  );
 
   useEffect(() => {
     if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {
