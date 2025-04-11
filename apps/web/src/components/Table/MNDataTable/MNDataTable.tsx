@@ -42,6 +42,7 @@ interface iMNDataTableProps<T> {
   handleSelectedRow?: (selectedRow: []) => void;
   isLoading?: boolean;
   validateRowsOptions?: ValidateRowsOptions | null;
+  selectedRows?: [] | null;
 }
 
 const MNDataTable = <T,>({
@@ -53,6 +54,7 @@ const MNDataTable = <T,>({
   handleSelectedRow,
   isLoading,
   validateRowsOptions,
+  selectedRows,
 }: iMNDataTableProps<T>) => {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [rowSelection, setRowSelection] = useState<RowSelectionState>({});
@@ -72,10 +74,16 @@ const MNDataTable = <T,>({
   });
 
   useEffect(() => {
-    if (handleSelectedRow && enableRowSelection) {
+    if (handleSelectedRow && enableRowSelection && !isEmpty(rowSelection)) {
       handleSelectedRow(data.filter((_, index) => rowSelection[index]) as []);
     }
   }, [rowSelection, handleSelectedRow, data, enableRowSelection]);
+
+  useEffect(() => {
+    if (enableRowSelection && selectedRows && isEmpty(selectedRows)) {
+      setRowSelection({});
+    }
+  }, [selectedRows, enableRowSelection]);
 
   const renderTable = () => {
     return isLoading ? (

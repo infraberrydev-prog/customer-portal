@@ -13,7 +13,7 @@ export const useMNTableUtil = () => {
   const [dataTable, setDataTable] = useState<[]>([]);
   const [totalNumber, setTotalNumber] = useState<null | number>(null);
   const [page, setPage] = useState<number>(1);
-  const [selectedRows, setSelectedRows] = useState<[]>([]);
+  const [selectedRows, setSelectedRows] = useState<[] | null>(null);
 
   const handleSetSearchValue = (value: string) => {
     setSearchValue(value);
