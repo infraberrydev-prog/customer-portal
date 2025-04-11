@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import "./MemberTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
 import dayjs from "dayjs";
@@ -255,7 +255,15 @@ const MemberTable = () => {
       hideCloseBtn: true,
     });
   };
+  const handleResetFilter = () => {
+    setSelectedFilters(null);
+  };
 
+  useEffect(() => {
+    return () => {
+      handleResetFilter();
+    };
+  }, []);
   return (
     <div
       className={`hr-member-management-table mn-card secondary mn-bd-color ${breakpoint}`}
@@ -293,7 +301,7 @@ const MemberTable = () => {
             handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
-            onResetFilter={() => setSelectedFilters(null)}
+            onResetFilter={handleResetFilter}
           />
         </div>
         <div className="add-member-cta">
