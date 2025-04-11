@@ -100,7 +100,7 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      pattern: emailValidation('Invalid work email address'),
+      pattern: emailValidation("Invalid work email address"),
     },
   };
 
@@ -133,7 +133,7 @@ const EmploymentInfoForm = () => {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
     type: "text",
-    maxlength: 18,
+    maxlength: 15,
     showRequiredMarker: true,
     placeholder: "0.00",
     rules: {
