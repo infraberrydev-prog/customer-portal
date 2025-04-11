@@ -81,7 +81,7 @@ const PermanentAddressInfo = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
-    maxlength: 255,
+    maxlength: 250,
     disabled: isSameAsCurrentAddress,
     rules: {
       required: "This field is required.",

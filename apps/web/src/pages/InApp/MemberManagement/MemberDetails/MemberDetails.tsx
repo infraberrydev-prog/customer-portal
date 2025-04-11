@@ -139,7 +139,7 @@ const MemberDetails = () => {
             queryKey: ["GET_MEMBER_DETAILS"],
           });
           showToast("success", {
-            message: "Member Details Update Success!",
+            message: "This member’s profile has been successfully updated!",
           });
           setFormLoading(false);
           setIsEditMember(false);
