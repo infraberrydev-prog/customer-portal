@@ -1,4 +1,4 @@
-import { APP_PRODUCT_CODE, doPost, getRequestHeaders } from "../api/api";
+import { APP_PRODUCT_CODE, doPost, doGet, getRequestHeaders } from "../api/api";
 import { iApiResponse } from "../types/Global/global";
 import {
   AuthToken,
@@ -243,4 +243,40 @@ export const validateUserEmailExists = async ({ email }: { email: string }) => {
   const response = await doPost({ url, headers, data });
 
   return { isExists: response.data.isExists };
+};
+
+export const acceptConsent = async ({
+  memberId,
+  module,
+  isAccepted,
+}: {
+  memberId: string,
+  module: string,
+  isAccepted: boolean,
+}) => {
+  const data = {
+    memberId, 
+    module,
+    isAccepted
+  };
+
+  const url = `${USER_API_URL}/consent/accept-consent`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+console.log("response: ", response);
+  return response.data;
+};
+
+export const checkConsent = async ({
+  memberId,
+  module,
+}: {
+  memberId: string,
+  module: string,
+}) => {
+  const url = `${USER_API_URL}/consent/check-consent/${module}/${memberId}`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doGet({ url, headers });
+console.log("check consent response: ", response);
+  return response.data;
 };

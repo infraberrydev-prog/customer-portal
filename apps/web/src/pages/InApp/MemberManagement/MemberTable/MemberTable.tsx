@@ -37,6 +37,9 @@ import { showToast } from "../../../../components/MNToastMessage/MNToastMessage"
 import { AxiosError } from "axios";
 import { queryClient } from "../../../../routes/RouterQuery";
 import { iMemberManagementList } from "../../../../types/User/memberManagement";
+import { checkConsent } from "services/auth";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -51,6 +54,7 @@ const MemberTable = () => {
     handleRowSelection,
     validateSelectedRows,
   } = useMNTableUtil();
+  const { goTo } = useNavigateAnimation();
 
   const {
     page,
@@ -150,6 +154,10 @@ const MemberTable = () => {
       "Only Inactive members can be deleted. If you wish to delete an Active and Enrolled member's data, kindly email us at <b>mediflex_contactus@medilink.ph</b>.",
   });
 
+  const handleRedirect = () => {
+    return goTo(ROUTES_URL.memberManagement.addMember);
+  };
+
   const renderTableView = useMemo(() => {
     return dataTable && !isEmpty(dataTable) ? (
       <>
@@ -198,7 +206,11 @@ const MemberTable = () => {
             className="mm-button-add-member"
             handleOnClick={() => {
               showDialog({
-                dialogComponent: <ShareInfoConsentDialog />,
+                dialogComponent: <ShareInfoConsentDialog 
+                                    onClickAgreeRoute={handleRedirect} 
+                                    module={"employeemanagement"} 
+                                    memberId={String(authUser?.profile?.id)}
+                                 />,
                 hideCloseBtn: true,
               });
             }}
@@ -249,6 +261,47 @@ const MemberTable = () => {
     }
   };
 
+  const handleAddMembers = async ({module}: {module: string}) => {
+    try {
+      const checkIDconsent = await checkConsent({
+        memberId: String(authUser?.profile?.id),
+        module: module,
+      });
+      console.log("check id consent", checkIDconsent);
+      if (checkIDconsent) {
+        handleRedirect();
+      } /* else {
+        showDialog({
+          dialogComponent: (
+            <ShareInfoConsentDialog 
+              onClickAgreeRoute={handleRedirect} 
+              module={module} 
+              memberId={String(authUser?.profile?.id)}
+            />
+          ),
+          hideCloseBtn: true,
+        });
+      } */
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+      // no error handling on BE side for now
+      showDialog({
+        dialogComponent: (
+          <ShareInfoConsentDialog 
+            onClickAgreeRoute={handleRedirect} 
+            module={module} 
+            memberId={String(authUser?.profile?.id)}
+          />
+        ),
+        hideCloseBtn: true,
+      });
+    }    
+  };
+
   const handleDeleteSelected = () => {
     showDialog({
       dialogComponent: <DeleteConfirmation onConfirm={handleConfirm} />,
@@ -297,14 +350,7 @@ const MemberTable = () => {
           />
         </div>
         <div className="add-member-cta">
-          <MNButton
-            onClick={() =>
-              showDialog({
-                dialogComponent: <ShareInfoConsentDialog />,
-                hideCloseBtn: true,
-              })
-            }
-          >
+          <MNButton onClick={() => handleAddMembers({module: "employeemanagement"})}>
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>
