@@ -100,7 +100,7 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      pattern: emailValidation(),
+      pattern: emailValidation('Invalid work email address'),
     },
   };
 

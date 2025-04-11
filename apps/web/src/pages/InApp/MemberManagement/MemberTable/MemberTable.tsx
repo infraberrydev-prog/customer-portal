@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import "./MemberTable.scss";
 import { useMNTableUtil } from "../../../../components/Table/useMNTableUtil";
 import dayjs from "dayjs";
@@ -168,6 +168,7 @@ const MemberTable = () => {
           handleSelectedRow={handleRowSelection}
           isLoading={loadingTable}
           validateRowsOptions={validateRowOptions}
+          selectedRows={selectedRows}
         />
         <div className="member-management-note">
           Only Inactive status rows can be edited or deleted. Otherwise, kindly
@@ -218,14 +219,20 @@ const MemberTable = () => {
         </>
       )
     );
-  }, [dataTable, hasFilterItems, loadingTable, validateRowOptions]);
+  }, [
+    dataTable,
+    hasFilterItems,
+    loadingTable,
+    validateRowOptions,
+    selectedRows,
+  ]);
 
   const userCompany = authUser && authUser.employmentInformation.account.name;
 
   const handleConfirm = async () => {
     setFormLoading(true);
     try {
-      if (!isEmpty(selectedRows) && authUser) {
+      if (selectedRows && !isEmpty(selectedRows) && authUser) {
         const memberExternalIds = selectedRows.map(
           (row: iMemberManagementList) => {
             return {
@@ -243,7 +250,7 @@ const MemberTable = () => {
           queryClient.invalidateQueries({
             queryKey: ["GET_MEMBER_MANAGEMENT_LIST"],
           });
-
+          handleRowSelection([]);
           hideDialog();
           showToast("success", {
             message: `Successfully deleted ${selectedRows.length} member/s!`,
@@ -308,6 +315,15 @@ const MemberTable = () => {
       hideCloseBtn: true,
     });
   };
+  const handleResetFilter = () => {
+    setSelectedFilters(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      handleResetFilter();
+    };
+  }, []);
 
   return (
     <div
@@ -346,7 +362,7 @@ const MemberTable = () => {
             handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
-            onResetFilter={() => setSelectedFilters(null)}
+            onResetFilter={handleResetFilter}
           />
         </div>
         <div className="add-member-cta">

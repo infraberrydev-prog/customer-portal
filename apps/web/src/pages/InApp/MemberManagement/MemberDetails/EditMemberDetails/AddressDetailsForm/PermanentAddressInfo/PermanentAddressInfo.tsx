@@ -81,12 +81,12 @@ const PermanentAddressInfo = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Street Address",
-    maxlength: 255,
+    maxlength: 250,
     disabled: isSameAsCurrentAddress,
     rules: {
       required: "This field is required.",
       pattern: {
-        value: /^(?!\s*$)(?!.*\s{2,})[A-Za-z0-9 ,.&#']{1,250}$/,
+        value: /^(?!\s*$)(?!.*\s{2,}).{1,250}$/,
         message: "Invalid street address",
       },
     },
@@ -223,21 +223,10 @@ const PermanentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals, isSameAsCurrentAddress]);
 
-  const watchPermanentBarangay = watch("permanentBarangay");
-
   const isEqualProv =
     watchProvinceField &&
     (watchProvinceField as iFormSearchDropdownProps).value ===
       (memberDetails?.permanentProvince as iGenericLookUpObj).code;
-
-  console.log(
-    "watchProvinceField ------------- PERMA ------- ",
-    watchProvinceField,
-    watchPermanentCity,
-    watchPermanentBarangay,
-    memberDetails?.currentProvince,
-    isEqualProv
-  );
 
   useEffect(() => {
     if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {

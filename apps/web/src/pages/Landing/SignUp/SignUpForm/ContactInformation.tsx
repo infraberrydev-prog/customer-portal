@@ -67,7 +67,7 @@ const ContactInformation = () => {
     name: "streetAddress",
     type: "text",
     placeholder: "Street Address",
-    maxlength: 255,
+    maxlength: 250,
     rules: {
       required: "This field is required.",
       pattern: {

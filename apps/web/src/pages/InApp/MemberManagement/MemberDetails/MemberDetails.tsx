@@ -36,6 +36,7 @@ import { useAuthStore } from "stores/global/auth";
 import { InfoBlueCircleIcon } from "assets/index";
 import { IonLabel } from "@ionic/react";
 import { isEmpty } from "lodash";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 
 const MemberDetails = () => {
   const breakpoint = useBreakpoint();
@@ -72,6 +73,7 @@ const MemberDetails = () => {
     reValidateMode: "onChange",
   });
 
+  const { goTo } = useNavigateAnimation();
   const {
     handleSubmit,
     formState: { isDirty, errors, isValid },
@@ -81,24 +83,14 @@ const MemberDetails = () => {
     setEditMemberOnProgress(isDirty && isEditMember);
   }, [isDirty]);
 
-  const showDiscardChangesModal = (fromCancel?: boolean) => {
+  const showDiscardChangesModal = () => {
     showDialog({
       dialogComponent: (
         <DiscardChangesDialog
           onConfirm={() => {
-            if (fromCancel) {
-              setIsEditMember(false);
-              searchParams.delete("redirectMode");
-              setSearchParams(searchParams);
-
-              setEditMemberOnProgress(false);
-              hideDialog();
-              reset && reset();
-            } else {
-              hideDialog();
-              // reset && reset();
-              proceed && proceed();
-            }
+            hideDialog();
+            proceed && proceed();
+            goTo(ROUTES_URL.memberManagement.index);
           }}
           onCancel={() => {
             hideDialog();
@@ -139,7 +131,7 @@ const MemberDetails = () => {
             queryKey: ["GET_MEMBER_DETAILS"],
           });
           showToast("success", {
-            message: "Member Details Update Success!",
+            message: "This member’s profile has been successfully updated!",
           });
           setFormLoading(false);
           setIsEditMember(false);
@@ -205,8 +197,8 @@ const MemberDetails = () => {
 
   const handleCancelEdit = () => {
     if (isDirty) {
-      setEditMemberOnProgress(isDirty);
-      showDiscardChangesModal(isDirty);
+      setEditMemberOnProgress(false);
+      showDiscardChangesModal();
     } else {
       setIsEditMember(false);
       searchParams.delete("redirectMode");
@@ -246,6 +238,7 @@ const MemberDetails = () => {
                     className="member-cancel-button"
                     onClick={handleCancelEdit}
                     isFormComponent
+                    fill="clear"
                   >
                     Cancel
                   </MNButton>
@@ -264,6 +257,7 @@ const MemberDetails = () => {
                   onClick={handleSaveEdit}
                   disabled={!allowSaveChanges}
                   isFormComponent
+                  fill="clear"
                 >
                   Save Changes
                 </MNButton>
