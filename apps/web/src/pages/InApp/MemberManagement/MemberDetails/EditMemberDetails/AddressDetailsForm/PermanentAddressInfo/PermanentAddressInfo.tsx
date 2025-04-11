@@ -223,21 +223,10 @@ const PermanentAddressInfo = () => {
     };
   }, [respCityMunicipal, isFetchingCityMunicipals, isSameAsCurrentAddress]);
 
-  const watchPermanentBarangay = watch("permanentBarangay");
-
   const isEqualProv =
     watchProvinceField &&
     (watchProvinceField as iFormSearchDropdownProps).value ===
       (memberDetails?.permanentProvince as iGenericLookUpObj).code;
-
-  console.log(
-    "watchProvinceField ------------- PERMA ------- ",
-    watchProvinceField,
-    watchPermanentCity,
-    watchPermanentBarangay,
-    memberDetails?.currentProvince,
-    isEqualProv
-  );
 
   useEffect(() => {
     if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {

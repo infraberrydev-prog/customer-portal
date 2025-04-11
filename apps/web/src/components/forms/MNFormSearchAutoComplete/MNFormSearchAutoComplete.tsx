@@ -160,7 +160,6 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
       name={name}
       render={({ field: { value, onChange } }) => {
         const inputVal = typeof value === "object" ? value.label : value;
-        console.log("inputVal ---- ", inputVal);
         return (
           <div
             className={`mn-input-cta ${className}`}
@@ -212,26 +211,10 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 placeholder={placeholder}
                 value={inputVal}
                 onIonInput={({ detail: { value } }) => {
-                  console.log(
-                    "searchAuto component, value --- onIonInput --  ",
-                    value,
-                    searchTerm
-                  );
-                  if (value !== searchTerm) {
-                    setShowDropdown(true);
-                    setSearchTerm(value || "");
-                    onChange(value);
-                    setSelectedItem(null);
-                  }
-                }}
-                onKeyUp={(event) => {
-                  if (event.key === "Backspace" && isEmpty(value)) {
-                    console.log(
-                      "backspace hit -- value -- KEY UP ---- ",
-                      value
-                    );
-                    onChange(value);
-                  }
+                  setShowDropdown(true);
+                  setSearchTerm(value || "");
+                  onChange(value);
+                  setSelectedItem(null);
                 }}
                 readonly={formLoading}
                 className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
