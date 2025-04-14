@@ -207,11 +207,13 @@ const MemberTable = () => {
             className="mm-button-add-member"
             handleOnClick={() => {
               showDialog({
-                dialogComponent: <ShareInfoConsentDialog 
-                                    onClickAgreeRoute={handleRedirect} 
-                                    module={"employeemanagement"} 
-                                    memberId={String(authUser?.profile?.id)}
-                                 />,
+                dialogComponent: (
+                  <ShareInfoConsentDialog
+                    onClickAgreeRoute={handleRedirect}
+                    module={"employeemanagement"}
+                    memberId={String(authUser?.profile?.id)}
+                  />
+                ),
                 hideCloseBtn: true,
               });
             }}
@@ -268,7 +270,7 @@ const MemberTable = () => {
     }
   };
 
-  const handleAddMembers = async ({module}: {module: string}) => {
+  const handleAddMembers = async ({ module }: { module: string }) => {
     try {
       const checkIDconsent = await checkConsent({
         memberId: String(authUser?.profile?.id),
@@ -277,7 +279,7 @@ const MemberTable = () => {
       console.log("check id consent", checkIDconsent);
       if (checkIDconsent) {
         handleRedirect();
-      } /* else {
+      } /* else { // TODO: no error handling on BE side for now
         showDialog({
           dialogComponent: (
             <ShareInfoConsentDialog 
@@ -291,22 +293,24 @@ const MemberTable = () => {
       } */
     } catch (error) {
       console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
-      // no error handling on BE side for now
-      showDialog({
-        dialogComponent: (
-          <ShareInfoConsentDialog 
-            onClickAgreeRoute={handleRedirect} 
-            module={module} 
-            memberId={String(authUser?.profile?.id)}
-          />
-        ),
-        hideCloseBtn: true,
-      });
-    }    
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      // TODO: no error handling on BE side for now
+      if (respError.statusCode === 404) {
+        showDialog({
+          dialogComponent: (
+            <ShareInfoConsentDialog
+              onClickAgreeRoute={handleRedirect}
+              module={module}
+              memberId={String(authUser?.profile?.id)}
+            />
+          ),
+          hideCloseBtn: true,
+        });
+      }
+    }
   };
 
   const handleDeleteSelected = () => {
@@ -366,7 +370,9 @@ const MemberTable = () => {
           />
         </div>
         <div className="add-member-cta">
-          <MNButton onClick={() => handleAddMembers({module: "employeemanagement"})}>
+          <MNButton
+            onClick={() => handleAddMembers({ module: "employeemanagement" })}
+          >
             <AddUserIcon className="add-member-icon" />
             Add Members
           </MNButton>

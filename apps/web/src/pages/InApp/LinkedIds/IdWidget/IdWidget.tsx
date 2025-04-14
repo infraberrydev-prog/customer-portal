@@ -26,7 +26,6 @@ import { useMemberEditIdStore } from "../EditAnId/store";
 import DeleteIdConfirmation from "../DeleteIdConfirmation/DeleteIdConfirmation";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { checkConsent } from "services/auth";
-import { getApiErrorMsg } from "utils/global";
 import { AxiosError } from "axios";
 
 interface IdWidgetProps {
@@ -60,7 +59,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       : goTo(ROUTES_URL.memberLinkedIds.index);
   };
 
-  const handleClickAddID = async({module}: {module: string}) => {
+  const handleClickAddID = async ({ module }: { module: string }) => {
     try {
       const checkIDconsent = await checkConsent({
         memberId: String(authUser?.profile?.id),
@@ -69,7 +68,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       console.log("check id consent", checkIDconsent);
       if (checkIDconsent?.status) {
         handleRedirect();
-      } /* else {
+      } /* else {   // TODO: no error handling on BE side for now
         showDialog({
           dialogComponent: (
             <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} module={module} memberId={String(authUser?.profile?.id)}/>
@@ -79,19 +78,24 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       } */
     } catch (error) {
       console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
-
-      // no error handling on BE side for now
-      showDialog({
-        dialogComponent: (
-          <ShareInfoConsentDialog onClickAgreeRoute={handleRedirect} module={module} memberId={String(authUser?.profile?.id)}/>
-        ),
-        hideCloseBtn: true,
-      });
-    }    
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      // TODO: no error handling on BE side for now
+      if (respError.statusCode === 404) {
+        showDialog({
+          dialogComponent: (
+            <ShareInfoConsentDialog
+              onClickAgreeRoute={handleRedirect}
+              module={module}
+              memberId={String(authUser?.profile?.id)}
+            />
+          ),
+          hideCloseBtn: true,
+        });
+      }
+    }
   };
 
   const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
@@ -126,7 +130,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               fill="outline"
               color="primary"
               disabled={isDisabled}
-              onClick={() => {handleClickAddID({module: "linkanid"})}}
+              onClick={() => {
+                handleClickAddID({ module: "linkanid" });
+              }}
             >
               <>
                 <IonIcon src={addOutline} />
@@ -269,7 +275,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               className="no-ids-btn"
               fill="outline"
               color="primary"
-              onClick={() => {handleClickAddID({module: "verifyid"})}}
+              onClick={() => {
+                handleClickAddID({ module: "verifyid" });
+              }}
               children={
                 <>
                   <IonIcon src={addOutline} />
