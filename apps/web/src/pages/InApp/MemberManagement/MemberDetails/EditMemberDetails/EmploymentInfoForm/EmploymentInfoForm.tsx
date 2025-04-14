@@ -7,7 +7,11 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
+import {
+  currencyRangeValidator,
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "utils/lib/validations";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
@@ -138,6 +142,7 @@ const EmploymentInfoForm = () => {
     placeholder: "0.00",
     rules: {
       required: "This field is required.",
+      validate: currencyRangeValidator(0, 999999999.99),
     },
   };
 
