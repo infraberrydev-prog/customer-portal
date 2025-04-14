@@ -11,6 +11,10 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
+import { acceptConsent } from "services/auth";
+import { getApiErrorMsg } from "utils/global";
+import { AxiosError } from "axios";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 interface iConsentForm {
   chkTerms: boolean;
@@ -19,8 +23,12 @@ interface iConsentForm {
 
 const ShareInfoConsentDialog = ({
   onClickAgreeRoute,
+  module, 
+  memberId,
 }: {
   onClickAgreeRoute?: () => void;
+  module: string,
+  memberId: string,
 }) => {
   const { hideDialog } = useMNDialogStore();
   // const { setAuthUser } = useAuthStore();
@@ -39,12 +47,27 @@ const ShareInfoConsentDialog = ({
     className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
   };
 
-  const onSubmit: SubmitHandler<iConsentForm> = (data) => {
+  const onSubmit: SubmitHandler<iConsentForm> = async(data) => {
     console.log("consent -- ", data);
-    onClickAgreeRoute
-      ? onClickAgreeRoute()
-      : goTo(ROUTES_URL.memberManagement.addMember); // make kunsulta profile as default;
-    hideDialog();
+    if (!data.chkTerms) return;
+    try {
+      await acceptConsent({
+        memberId: memberId,
+        module: module,
+        isAccepted: watchCheckTerms,
+      });
+
+      onClickAgreeRoute
+        ? onClickAgreeRoute()
+        : goTo(ROUTES_URL.memberManagement.addMember); // make konsulta profile as default; 
+      hideDialog();
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      showToast("error", {
+        message: errorResp,
+      });
+    }    
   };
 
   const watchCheckTerms = watch("chkTerms");
