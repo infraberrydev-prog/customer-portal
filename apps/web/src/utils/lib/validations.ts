@@ -51,3 +51,12 @@ export const ID_PATTERN = (fieldName: string) => ({
     message: `Invalid ${fieldName}`,
   },
 });
+
+export const currencyRangeValidator =
+  (min: number, max: number) => (val: string) => {
+    const parsed = parseFloat(val.replace(/,/g, ""));
+    if (isNaN(parsed)) return "Enter a valid number";
+    if (parsed < min) return `Minimum allowed is ${min.toLocaleString()}`;
+    if (parsed > max) return `Maximum allowed is ${max.toLocaleString()}`;
+    return true;
+  };
