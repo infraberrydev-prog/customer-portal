@@ -9,15 +9,15 @@ import {
 export interface iCurrentAddressForm {
   currentStreetAddress: string;
   currentProvince: iFormSearchDropdownProps | iGenericLookUpObj;
-  currentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj;
-  currentBarangay: iFormSearchDropdownProps | iGenericLookUpObj;
+  currentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj | null;
+  currentBarangay: iFormSearchDropdownProps | iGenericLookUpObj | null;
   currentZipCode?: string;
 }
 export interface iPermanentAddressForm {
   permanentStreetAddress: string;
   permanentProvince: iFormSearchDropdownProps | iGenericLookUpObj;
-  permanentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj;
-  permanentBarangay: iFormSearchDropdownProps | iGenericLookUpObj;
+  permanentMunicipality: iFormSearchDropdownProps | iGenericLookUpObj | null;
+  permanentBarangay: iFormSearchDropdownProps | iGenericLookUpObj | null;
   permanentZipCode?: string;
 }
 

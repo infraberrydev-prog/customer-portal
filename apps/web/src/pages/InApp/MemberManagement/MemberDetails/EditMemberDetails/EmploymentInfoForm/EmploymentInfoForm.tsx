@@ -7,7 +7,11 @@ import {
   MNFormDateInput,
   MNFormDateInputProps,
 } from "components/forms/MNFormDateInput/MNFormDateInput";
-import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
+import {
+  currencyRangeValidator,
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+} from "utils/lib/validations";
 import { currencyMask, emailValidation } from "utils/lib/common";
 import { useMemberManagementStore } from "../../../store";
 import { useFormContext } from "react-hook-form";
@@ -100,7 +104,7 @@ const EmploymentInfoForm = () => {
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      pattern: emailValidation('Invalid work email address'),
+      pattern: emailValidation("Invalid work email address"),
     },
   };
 
@@ -133,11 +137,12 @@ const EmploymentInfoForm = () => {
     label: "Gross Monthly Salary",
     name: "grossMonthlySalary",
     type: "text",
-    maxlength: 18,
+    maxlength: 15,
     showRequiredMarker: true,
     placeholder: "0.00",
     rules: {
       required: "This field is required.",
+      validate: currencyRangeValidator(0, 999999999.99),
     },
   };
 

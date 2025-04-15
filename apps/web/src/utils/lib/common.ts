@@ -246,11 +246,15 @@ export const formatPhicNumber = (idNo: string) => {
 };
 
 export const formatTINnumber = (idNo: string) => {
-  const formattedValue =
-    idNo && !isEmpty(idNo)
-      ? idNo.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, "$3-$3-$3-$3")
-      : "N/A";
-  return formattedValue;
+  if (!idNo || idNo.trim() === "") return "N/A";
+
+  if (/^\d{9}$/.test(idNo)) {
+    return idNo.replace(/(\d{3})(\d{3})(\d{3})/, "$1-$2-$3");
+  } else if (/^\d{12}$/.test(idNo)) {
+    return idNo.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, "$1-$2-$3-$4");
+  }
+
+  return "Invalid TIN";
 };
 
 export const currencyMask = maskitoNumberOptionsGenerator({

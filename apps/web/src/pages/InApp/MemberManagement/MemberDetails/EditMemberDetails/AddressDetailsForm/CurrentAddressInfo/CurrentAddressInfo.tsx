@@ -230,7 +230,7 @@ const CurrentAddressInfo = () => {
   useEffect(() => {
     if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {
       resetField("currentMunicipality", {
-        defaultValue: { key: "", label: "", value: "" },
+        defaultValue: null,
       });
     }
   }, [respCityMunicipal, watchProvinceField, memberDetails]);
@@ -238,7 +238,7 @@ const CurrentAddressInfo = () => {
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchCurrentCity)) {
       resetField("currentBarangay", {
-        defaultValue: { key: "", label: "", value: "" },
+        defaultValue: null,
       });
     }
   }, [respBarangay, watchProvinceField, watchCurrentCity]);

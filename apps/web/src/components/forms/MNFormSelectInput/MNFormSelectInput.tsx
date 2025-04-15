@@ -85,7 +85,8 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
-        const inputVal = typeof value === "object" ? value.value : value;
+        const inputVal =
+          value && typeof value === "object" ? value.value : value;
         return (
           <div className="mn-select-cta">
             {label && (
