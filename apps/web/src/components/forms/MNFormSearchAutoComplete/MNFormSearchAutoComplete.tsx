@@ -159,7 +159,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
-        const inputVal = typeof value === "object" ? value.label : value;
+        const inputVal =
+          value && typeof value === "object" ? value.label : value ? value : "";
         return (
           <div
             className={`mn-input-cta ${className}`}
