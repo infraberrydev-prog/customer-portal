@@ -231,7 +231,7 @@ const PermanentAddressInfo = () => {
   useEffect(() => {
     if (!watchProvinceField || isEmpty(watchProvinceField) || !isEqualProv) {
       resetField("permanentMunicipality", {
-        defaultValue: { key: "", label: "", value: "" },
+        defaultValue: null,
       });
     }
   }, [respCityMunicipal, watchProvinceField]);
@@ -239,7 +239,7 @@ const PermanentAddressInfo = () => {
   useEffect(() => {
     if (isEmpty(watchProvinceField) || isEmpty(watchPermanentCity)) {
       resetField("permanentBarangay", {
-        defaultValue: { key: "", label: "", value: "" },
+        defaultValue: null,
       });
     }
   }, [respBarangay, watchProvinceField, watchPermanentCity]);

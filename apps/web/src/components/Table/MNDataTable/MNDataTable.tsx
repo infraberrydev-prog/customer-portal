@@ -22,7 +22,7 @@ import {
 } from "@ionic/react";
 import { arrowDown, arrowUp, informationCircleOutline } from "ionicons/icons";
 import { ValidateRowsOptions } from "../useMNTableUtil";
-import { isEmpty } from "lodash";
+import { isEmpty, isNull } from "lodash";
 
 // Define the CustomColumnDef type alias
 export type CustomColumnDef<T> = ColumnDef<T> & {
@@ -72,15 +72,19 @@ const MNDataTable = <T,>({
     getSortedRowModel: getSortedRowModel(),
     enableRowSelection: enableRowSelection,
   });
-
   useEffect(() => {
-    if (handleSelectedRow && enableRowSelection && !isEmpty(rowSelection)) {
+    if (handleSelectedRow && enableRowSelection) {
       handleSelectedRow(data.filter((_, index) => rowSelection[index]) as []);
     }
   }, [rowSelection, handleSelectedRow, data, enableRowSelection]);
 
   useEffect(() => {
-    if (enableRowSelection && selectedRows && isEmpty(selectedRows)) {
+    if (
+      enableRowSelection &&
+      !selectedRows &&
+      isNull(selectedRows) &&
+      !isEmpty(rowSelection)
+    ) {
       setRowSelection({});
     }
   }, [selectedRows, enableRowSelection]);
