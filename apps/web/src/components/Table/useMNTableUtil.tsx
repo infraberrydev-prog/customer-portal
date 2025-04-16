@@ -51,7 +51,7 @@ export const useMNTableUtil = () => {
     }
   };
   const handleRowSelection = useCallback((selected: []) => {
-    setSelectedRows(selected);
+    setSelectedRows(selected && !isEmpty(selected) ? selected : null);
   }, []);
 
   const validateSelectedRows = useCallback(

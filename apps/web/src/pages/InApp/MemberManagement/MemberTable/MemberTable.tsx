@@ -40,6 +40,7 @@ import { iMemberManagementList } from "../../../../types/User/memberManagement";
 import { checkConsent } from "services/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { ConsentModuleType } from "../../../../types/Global/global";
 
 const MemberTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
@@ -246,7 +247,6 @@ const MemberTable = () => {
           memberExternalIds,
           adminExternalId: authUser?.profile.id,
         });
-
         console.log("memberExternalIds ---- ", memberExternalIds);
         if (deleteResp && deleteResp.status.success) {
           queryClient.invalidateQueries({
@@ -270,7 +270,11 @@ const MemberTable = () => {
     }
   };
 
-  const handleAddMembers = async ({ module }: { module: string }) => {
+  const handleAddMembers = async ({
+    module,
+  }: {
+    module: ConsentModuleType;
+  }) => {
     try {
       const checkIDconsent = await checkConsent({
         memberId: String(authUser?.profile?.id),
