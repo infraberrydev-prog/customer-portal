@@ -19,6 +19,7 @@ import { useAuthStore } from "../../../../stores/global/auth";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { signUpKppUser } from "../../../../services/auth";
 import { acceptConsent } from "../../../../services/auth";
+import { ConsentModuleType } from "../../../../types/Global/global";
 
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -43,7 +44,7 @@ const ConsentDialog = () => {
   //const { handleRefetchUserData } = useInitAuthUser();
   const breakpoint = useBreakpoint();
 
-  const handleSignUp = async ({module}: {module: string}) => {
+  const handleSignUp = async ({ module }: { module: ConsentModuleType }) => {
     setFormLoading(true);
 
     try {
@@ -183,7 +184,13 @@ const ConsentDialog = () => {
         >
           Cancel
         </MNButton>
-        <MNButton color="primary" onClick={() => {handleSignUp({module: "kppregistration"})}} isFormComponent>
+        <MNButton
+          color="primary"
+          onClick={() => {
+            handleSignUp({ module: "kppregistration" });
+          }}
+          isFormComponent
+        >
           Yes, confirm
         </MNButton>
       </div>

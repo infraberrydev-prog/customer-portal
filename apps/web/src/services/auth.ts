@@ -1,5 +1,5 @@
 import { APP_PRODUCT_CODE, doPost, doGet, getRequestHeaders } from "../api/api";
-import { iApiResponse } from "../types/Global/global";
+import { ConsentModuleType, iApiResponse } from "../types/Global/global";
 import {
   AuthToken,
   SignUpMediflex,
@@ -250,20 +250,20 @@ export const acceptConsent = async ({
   module,
   isAccepted,
 }: {
-  memberId: string,
-  module: string,
-  isAccepted: boolean,
+  memberId: string;
+  module: ConsentModuleType;
+  isAccepted: boolean;
 }) => {
   const data = {
-    memberId, 
+    memberId,
     module,
-    isAccepted
+    isAccepted,
   };
 
   const url = `${USER_API_URL}/consent/accept-consent`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
-console.log("response: ", response);
+  console.log("response: ", response);
   return response.data;
 };
 
@@ -271,12 +271,12 @@ export const checkConsent = async ({
   memberId,
   module,
 }: {
-  memberId: string,
-  module: string,
+  memberId: string;
+  module: ConsentModuleType;
 }) => {
   const url = `${USER_API_URL}/consent/check-consent/${module}/${memberId}`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doGet({ url, headers });
-console.log("check consent response: ", response);
+  console.log("check consent response: ", response);
   return response.data;
 };

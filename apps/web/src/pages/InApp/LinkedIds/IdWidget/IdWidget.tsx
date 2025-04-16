@@ -27,6 +27,7 @@ import DeleteIdConfirmation from "../DeleteIdConfirmation/DeleteIdConfirmation";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { checkConsent } from "services/auth";
 import { AxiosError } from "axios";
+import { ConsentModuleType } from "../../../../types/Global/global";
 
 interface IdWidgetProps {
   title?: string;
@@ -59,7 +60,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       : goTo(ROUTES_URL.memberLinkedIds.index);
   };
 
-  const handleClickAddID = async ({ module }: { module: string }) => {
+  const handleClickAddID = async ({
+    module,
+  }: {
+    module: ConsentModuleType;
+  }) => {
     try {
       const checkIDconsent = await checkConsent({
         memberId: String(authUser?.profile?.id),

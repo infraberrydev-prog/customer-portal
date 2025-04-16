@@ -3,6 +3,12 @@ export interface BreadcrumbsItem {
   url: string;
 }
 
+export type ConsentModuleType =
+  | "linkanid"
+  | "verifyid"
+  | "employeemanagement"
+  | "kppregistration";
+
 export interface iFormSearchDropdownProps {
   value: string | number | undefined;
   label: string;
