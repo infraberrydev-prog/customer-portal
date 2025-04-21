@@ -3,9 +3,6 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import MNBreadcrumbs from "components/forms/MNBreadcrumbs/MNBreadcrumbs";
 import { useBreakpoint } from "../../../utils/global";
 
-import { useEffect } from "react";
-import ROUTES_URL from "routes/constants/routes";
-import { useHeaderStore } from "stores/global/header";
 import TransactionTable from "./AccountTable/AccountTable";
 
 export interface IAccountsColumn {
@@ -17,17 +14,8 @@ export interface IAccountsColumn {
   status: string;
 }
 
-const BREADCRUMBS_ITEMS = [
-  { url: ROUTES_URL.accounts.index, text: "Accounts" },
-];
-
 const Accounts = () => {
   const breakpoint = useBreakpoint();
-  const { setBreadcrumbsItems } = useHeaderStore();
-
-  useEffect(() => {
-    setBreadcrumbsItems(BREADCRUMBS_ITEMS);
-  }, []);
 
   return (
     <MNPageNavAnimation>
