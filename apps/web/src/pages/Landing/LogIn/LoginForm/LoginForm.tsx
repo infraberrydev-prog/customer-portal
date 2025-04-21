@@ -124,38 +124,37 @@ const LoginForm = () => {
 
   return (
     <div className="login-form-contents">
-      <div className="login-form-card mn-card secondary mn-border-color">
-        <div className="form-title-desc dark">
-          <div className="form-title">{`Login`}</div>
-          <div className="form-desc">Enter your credentials to continue</div>
-          {errorBanner}
-        </div>
-        <div className="form-fields">
-          <FormProvider {...useFormMethods}>
-            <MNFormInput {...emailField} />
+      <div className="form-title-desc dark">
+        <div className="form-title">{`Login`}</div>
+        <div className="form-desc">Enter your credentials to continue</div>
+        {errorBanner}
+      </div>
+      <div className="form-fields">
+        <FormProvider {...useFormMethods}>
+          <MNFormInput {...emailField} />
 
-            <MNButton
-              className="contact-btn-submit"
-              disabled={hasEmptyFields}
-              onClick={handleSubmit(onSubmit)}
-              isFormComponent
+          <MNButton
+            className="contact-btn-submit"
+            disabled={hasEmptyFields}
+            onClick={handleSubmit(onSubmit)}
+            isFormComponent
+          >
+            Log in
+          </MNButton>
+          <div className="mn-policies-container text-center dark">
+            Can't log in?
+            <span
+              className="highlight-text"
+              onClick={() => {
+                goTo(ROUTES_URL.loginCredentials);
+              }}
             >
-              Log in
-            </MNButton>
-            <div className="mn-policies-container text-center dark">
-              Can't log in?{" "}
-              <span
-                className="highlight-text"
-                onClick={() => {
-                  goTo(ROUTES_URL.loginCredentials);
-                }}
-              >
-                Get help
-              </span>
-            </div>
-          </FormProvider>
-          {/* TODO: comment out this once TnC and PP content is okay and ready */}
-          {/* <div className="mn-policies-container text-center dark">
+              Get help
+            </span>
+          </div>
+        </FormProvider>
+        {/* TODO: comment out this once TnC and PP content is okay and ready */}
+        {/* <div className="mn-policies-container text-center dark">
             By proceeding, you agree to our
             <a
               href="https://www.medilink.com.ph/"
@@ -172,7 +171,6 @@ const LoginForm = () => {
             </a>
             .
           </div> */}
-        </div>
       </div>
     </div>
   );

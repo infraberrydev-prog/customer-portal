@@ -21,6 +21,7 @@ import { validateOTPLogin } from "../../../services/auth";
 import { AxiosError } from "axios";
 import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
+import { MNButton } from "../../../components/MNButton/MNButton";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -95,7 +96,29 @@ const LogIn = () => {
           >
             <SiteLogo className="login-form-logo" />
             <SwiperSlide>
-              <LoginForm />
+              <div className="login-verify-cntnr mn-card secondary mn-border-color">
+                <LoginForm />
+                <div className="mn-divider vertical padded" />
+                <div className="verify-contents">
+                  <div className="verify-content-title-desc dark">
+                    <div className="verify-content-title">
+                      Verify Your Account
+                    </div>
+                    <div className="verify-content-desc">
+                      Are you part of an organization but haven't verified your
+                      profile? Get started here.
+                    </div>
+                    <MNButton
+                      className="start-verify-btn ion-no-margin ion-no-padding"
+                      onClick={() => {
+                        goTo(ROUTES_URL.account.verify);
+                      }}
+                    >
+                      Start Verifying Account
+                    </MNButton>
+                  </div>
+                </div>
+              </div>
             </SwiperSlide>
             <SwiperSlide>
               <MNOtpScreen

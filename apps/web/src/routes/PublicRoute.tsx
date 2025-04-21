@@ -20,6 +20,10 @@ const PublicRoutes = () => {
           path: ROUTES_URL.logIn,
         },
         {
+          element: <>Verify</>,
+          path: ROUTES_URL.account.verify,
+        },
+        {
           element: <ForgotPassword />,
           path: ROUTES_URL.forgotPassword,
         },
@@ -34,7 +38,8 @@ const PublicRoutes = () => {
         {
           element: <ResetPassword type="setup" />,
           path: ROUTES_URL.setPassword,
-        },             {
+        },
+        {
           path: ROUTES_URL.member.certificate,
           element: <MemberCertificate />,
         },

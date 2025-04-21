@@ -104,6 +104,11 @@ ion-content::part(scroll) {
   height: 1px;
   width: 100%;
   background-color: #d6d7d8;
+  &.vertical {
+    height: 100%;
+    width: 1px;
+    margin: 0px 32px;
+  }
 }
 .mn-flex {
   display: flex;
