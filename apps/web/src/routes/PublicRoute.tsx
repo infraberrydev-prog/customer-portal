@@ -9,6 +9,7 @@ import LoginCredentials from "pages/Landing/LoginCredentials/LoginCredentials";
 import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
 import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
+import Verification from "../pages/Landing/Verification/Verification";
 
 const PublicRoutes = () => {
   return [
@@ -20,7 +21,7 @@ const PublicRoutes = () => {
           path: ROUTES_URL.logIn,
         },
         {
-          element: <>Verify</>,
+          element: <Verification />,
           path: ROUTES_URL.account.verify,
         },
         {

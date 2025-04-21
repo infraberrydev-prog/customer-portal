@@ -1,0 +1,62 @@
+.verify-confirm-page-content {
+  background-color: #f2f3f4;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  &.mobile,
+  &.tablet {
+    height: calc(100vh + 24px);
+    padding: 88px 16px 0px 16px;
+    .verify-confirm-verify-cntnr {
+      flex-direction: column;
+      height: 100%;
+      .mn-divider {
+        height: 1px;
+        width: 100%;
+        margin: 32px 0px;
+      }
+    }
+    .verify-confirm-form-container {
+      row-gap: 24px;
+      .verify-confirm-form-logo {
+        height: 32px;
+        width: 244px;
+      }
+      .verify-confirm-form-card {
+        width: 100%;
+        .form-title {
+          font-size: 32px;
+        }
+      }
+    }
+  }
+}
+
+.verify-confirm-form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  width: 100%;
+  height: calc(100vh - 80px);
+  .verify-confirm-form-logo {
+    width: 325px;
+    height: 47px;
+  }
+}
+
+.swiperVerifyConfirm {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: center;
+  row-gap: 24px;
+  width: 100%;
+  height: 110vh;
+  padding-bottom: 50px;
+}
