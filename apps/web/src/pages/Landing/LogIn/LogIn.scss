@@ -20,6 +20,9 @@
         margin: 32px 0px;
       }
     }
+    .verify-contents {
+      margin-top: 0px;
+    }
     .login-form-container {
       row-gap: 24px;
       .login-form-logo {
@@ -52,7 +55,7 @@
   height: 100%;
   gap: 24px;
   display: flex;
-  margin-bottom: 4px;
+  margin-top: 32px;
   .verify-content-title-desc {
     display: flex;
     flex-direction: column;
