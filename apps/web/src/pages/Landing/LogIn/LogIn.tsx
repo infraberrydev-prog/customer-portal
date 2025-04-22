@@ -5,7 +5,6 @@ import "./LogIn.scss";
 import { useEffect, useRef, useState } from "react";
 
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { SiteLogo } from "assets";
 // import { useMNDialogStore } from "components/MNDialog/store";
 // import ConsentDialog from "./ConsentDialog/ConsentDialog";
 import { useLoginStore } from "./useLoginStore";
@@ -94,7 +93,6 @@ const LogIn = () => {
             slidesPerView={1}
             initialSlide={renderPage}
           >
-            <SiteLogo className="login-form-logo" />
             <SwiperSlide>
               <div className="login-verify-cntnr mn-card secondary mn-border-color">
                 <LoginForm />

@@ -38,6 +38,13 @@ export const DEFAULT_PATTERN = (fieldName: string) => ({
   },
 });
 
+export const DEFAULT_NAME_PATTERN = (fieldName: string) => ({
+  pattern: {
+    value: /^(?!\s*$)(?!.*\s{2,})(N\/A|[A-Za-zÑñ0-9.,'\- ]+)$/, // (?!.*\s{2,}) prevent two or more consecutive spaces
+    message: `Invalid ${fieldName}`,
+  },
+});
+
 export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[IVJRSivjrs.,]+$/,
