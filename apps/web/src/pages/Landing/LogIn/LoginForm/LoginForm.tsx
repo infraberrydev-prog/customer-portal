@@ -104,14 +104,14 @@ const LoginForm = () => {
   const errorBanner = useMemo(() => {
     return notVerified ? (
       <div className="login-warning">
-        <div className="warning-msg mn-flex row item-center gap-16">
+        <div className="warning-msg mn-flex row item-center gap-8">
           <IonIcon
             src={alertCircleOutline}
             color="danger"
             className="warning-icon"
             size={"large"}
           />
-          <IonLabel>
+          <IonLabel className="warning-login-msg">
             User not found. Ensure the email address is correct or contact
             support for assistance.
           </IonLabel>
@@ -149,7 +149,7 @@ const LoginForm = () => {
                 goTo(ROUTES_URL.loginCredentials);
               }}
             >
-              Get help
+              {` Get help`}
             </span>
           </div>
         </FormProvider>

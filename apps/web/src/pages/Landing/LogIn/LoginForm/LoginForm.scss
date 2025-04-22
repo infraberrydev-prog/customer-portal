@@ -2,12 +2,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   width: 100%;
-  height: auto;
-  gap: 24px;
-  display: flex;
-  margin-bottom: 4px;
+  height: 100%;
+  gap: 26px;
   .form-title-desc {
     display: flex;
     flex-direction: column;
@@ -45,11 +42,16 @@
 }
 
 .login-warning {
+  .warning-icon {
+    height: 24px;
+    width: 24px;
+  }
   .warning-msg {
-    padding: 10px 20px;
+    padding: 10px;
     background-color: #fae6e6;
     color: #c90000;
     border: solid 1px #c90000;
     border-radius: 10px;
+    font-size: 11px;
   }
 }
