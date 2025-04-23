@@ -8,11 +8,9 @@ import { TransactionsColumns, TransactionsMobileColumns } from "./Columns";
 import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
 import { IonIcon, IonLabel, IonSearchbar } from "@ionic/react";
 import { add } from "ionicons/icons";
-import ROUTES_URL from "routes/constants/routes";
 import MNTableFooterButton from "../../../../components/Table/MNTableFooterButton/MNTableFooterButton";
 import MNMobileDataTable from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { useBreakpoint } from "utils/global";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNDialogStore } from "components/MNDialog/store";
 import HealthConfigDialog from "../HealthConfigDialog/HealthConfigDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
@@ -22,7 +20,6 @@ import { DEFAULT_MAX } from "utils/lib/validations";
 
 const HealthConfigTable = () => {
   const { showDialog } = useMNDialogStore();
-  const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const {
     dataTable,
@@ -34,7 +31,6 @@ const HealthConfigTable = () => {
   } = useMNTableUtil();
 
   const filter = useMemo(() => {
-
     return {
       searchValue,
     };
@@ -60,7 +56,6 @@ const HealthConfigTable = () => {
   }, [dummyData]);
 
   const onConfirm = () => {
-
     showToast("success", {
       message: "Health Configuration has been submitted",
     });
@@ -91,7 +86,7 @@ const HealthConfigTable = () => {
           maxlength={DEFAULT_MAX}
         />
         <div className="hc-action-btn">
-          <MNButton onClick={() => goTo(ROUTES_URL.healthConfig.setup)}>
+          <MNButton onClick={() => {}}>
             <IonIcon src={add} />
             Set-up Health Configuration
           </MNButton>
