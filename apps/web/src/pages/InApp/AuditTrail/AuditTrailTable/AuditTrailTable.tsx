@@ -252,9 +252,11 @@ const AuditTrailTable = () => {
             categoryChkBoxList={moduleCheckItems}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
+              handleSetPage(1);
             }}
             handleSelectedSort={(data) => {
               setSelectedSort(data);
+              handleSetPage(1);
             }}
             onResetFilter={handleResetFilter}
           />
