@@ -71,6 +71,7 @@ const AuditTrailTable = () => {
     handleSetTotalPages,
     totalPages,
     totalRows,
+    handleSetPage,
     handleSetTotalRows,
     handPageClick,
     handleNextPage,
@@ -237,6 +238,7 @@ const AuditTrailTable = () => {
               placeholder="Search user, module or action"
               className="mn-search-input at-search-input"
               onIonInput={({ detail: { value } }) => {
+                handleSetPage(1);
                 handleSetSearchValue(value ?? "");
               }}
               value={searchValue}

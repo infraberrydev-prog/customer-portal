@@ -66,6 +66,7 @@ const MemberTable = () => {
     handPageClick,
     handleNextPage,
     handlePrevPage,
+    handleSetPage,
   } = useMNPagination();
   const { authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
@@ -353,6 +354,7 @@ const MemberTable = () => {
               onIonInput={({ detail: { value } }) => {
                 console.info(value);
                 handleSetSearchValue(value ?? "");
+                handleSetPage(1);
               }}
               onIonClear={() => handleSetSearchValue("")}
               value={searchValue}
