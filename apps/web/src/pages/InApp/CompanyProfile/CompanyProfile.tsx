@@ -1,9 +1,6 @@
 import { useEffect, useState } from "react";
 import "./CompanyProfile.scss";
-import { useHeaderStore } from "../../../stores/global/header";
-import ROUTES_URL from "../../../routes/constants/routes";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
-import MNBreadcrumbs from "components/forms/MNBreadcrumbs/MNBreadcrumbs";
 import { formatContactNumber, useBreakpoint } from "utils/global";
 import { FileIcon } from "assets/index";
 import { getAccountProfile } from "services/accounts";
@@ -13,18 +10,14 @@ import { IonLabel } from "@ionic/react";
 import { NoUploadedDocumentsIcon } from "assets/index";
 import { UPLOADED_DOCUMENTS } from "./config";
 
-const BREADCRUMBS_ITEMS = [
-  { url: ROUTES_URL.profile.index, text: "Organization Profile" },
-];
+
 const CompanyProfile = () => {
-  const { setBreadcrumbsItems } = useHeaderStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const [organizationProfile, setOrganizationProfile] =
     useState<iAccountProfile>();
 
   useEffect(() => {
-    setBreadcrumbsItems(BREADCRUMBS_ITEMS);
     if (authUser?.employmentInformation?.account.id) {
       const accountId = authUser?.employmentInformation?.account.id;
       fetchAccountProfile(accountId);
@@ -47,7 +40,7 @@ const CompanyProfile = () => {
   return (
     <MNPageNavAnimation>
       <div className={`company-profile-page ${breakpoint}`}>
-        <MNBreadcrumbs />
+      <div className="company-profile-header">Organization Profile</div>
         <div className="company-profile-container">
           {/* <div className="company-profile-title">Company Details</div>
           <div className="company-profile-subtitle">

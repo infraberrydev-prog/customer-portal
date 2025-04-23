@@ -66,6 +66,7 @@ const MemberTable = () => {
     handPageClick,
     handleNextPage,
     handlePrevPage,
+    handleSetPage,
   } = useMNPagination();
   const { authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
@@ -353,6 +354,7 @@ const MemberTable = () => {
               onIonInput={({ detail: { value } }) => {
                 console.info(value);
                 handleSetSearchValue(value ?? "");
+                handleSetPage(1);
               }}
               onIonClear={() => handleSetSearchValue("")}
               value={searchValue}
@@ -366,9 +368,11 @@ const MemberTable = () => {
             categoryChkBoxList={MEMBER_FILTER}
             onFilterSubmitted={(data) => {
               setSelectedFilters(data);
+              handleSetPage(1);
             }}
             handleSelectedSort={(data) => {
               setSelectedSort(data);
+              handleSetPage(1);
             }}
             onResetFilter={handleResetFilter}
           />

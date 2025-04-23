@@ -178,15 +178,17 @@ const IdWidget = () => {
           </MNButton>
         </div>
         {renderIdView}
-        <MNPagination
-          totalRows={totalRows}
-          currentPage={page ?? 1}
-          totalPages={totalPages || 1}
-          onNextPage={handleNextPage}
-          onPrevPage={handlePrevPage}
-          onPageClick={handPageClick}
-          displayPerPage={3}
-        />
+        {!isEmpty(linkedIDs) ? 
+          <MNPagination
+            totalRows={totalRows}
+            currentPage={page ?? 1}
+            totalPages={totalPages || 1}
+            onNextPage={handleNextPage}
+            onPrevPage={handlePrevPage}
+            onPageClick={handPageClick}
+            displayPerPage={3}
+          /> : <></>
+        }
       </div>
     </div>
   );
