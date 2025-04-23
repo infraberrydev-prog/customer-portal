@@ -4,11 +4,11 @@ import { trashOutline } from "ionicons/icons";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { FileIcon, FileIconError } from "assets/index";
-import FileRemovalConfirmation from "pages/InApp/MemberManagement/MemberManagementForm/FileRemovalConfirmation/FileRemovalConfirmation";
 import "./MNFormFileInput.scss";
 import { useBreakpoint } from "utils/global";
 import { isEmpty } from "lodash";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
+import FileRemovalConfirmation from "./FileRemovalConfirmation/FileRemovalConfirmation";
 
 export interface MNFormFileInputProps {
   name: string;

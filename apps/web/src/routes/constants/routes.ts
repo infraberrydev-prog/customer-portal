@@ -19,15 +19,6 @@ const ROUTES_URL = {
   konsultaProfile: {
     index: "/konsulta-profile",
   },
-  memberManagement: {
-    index: "/member-management",
-    addMember: "/member-management/add",
-    viewMember: "/member-management/details/:id", // id is static for now
-  },
-  auditTrail: {
-    index: "/audit-trail",
-    details: "/audit-trail/details/:id", // note: should use the params :id, not id
-  },
   healthCredits: {
     index: "/health-credits",
     disburse: "/health-credits/disburse",
@@ -49,16 +40,9 @@ const ROUTES_URL = {
     editAnId: "/member-linked-ids/edit",
     verifyAnId: "/member-linked-ids/verify",
   },
-  healthConfig: {
-    index: "/health-configuration",
-    setup: "/health-configuration/setup",
-  },
   accounts: {
     index: "/accounts",
     accountDetails: "/accounts/id",
-  },
-  companyProfile: {
-    index: "/company-profile",
   },
   authentication: {
     index: "/authentication",

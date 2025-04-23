@@ -7,13 +7,7 @@ import { usePageStore } from "../../stores/global/page";
 
 import "./InApp.scss";
 import { useMNSideMenuStore } from "../../components/MNSideMenu/store";
-import {
-  EMPLOYEE_ALLOWED_URLS,
-  EMPLOYEE_NAV_ITEMS,
-  HR_ALLOWED_URLS,
-  HR_NAV_ITEMS,
-} from "./config";
-import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
+import { EMPLOYEE_ALLOWED_URLS, EMPLOYEE_NAV_ITEMS } from "./config";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
@@ -32,8 +26,8 @@ const InApp: FC<iInApp> = ({ children }) => {
   const contentRef = useRef<HTMLIonContentElement | null>(null);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
-  const { pageView, userKppProfile } = useAuthStore((store) => {
-    return { pageView: store.pageView, userKppProfile: store.userKppProfile };
+  const { userKppProfile } = useAuthStore((store) => {
+    return { userKppProfile: store.userKppProfile };
   }, shallow);
 
   const { setSideMenuItems } = useMNSideMenuStore();
@@ -68,18 +62,10 @@ const InApp: FC<iInApp> = ({ children }) => {
 
   // TODO: RBAC move this - handle the HR / EMPLOYEE items here
   useEffect(() => {
-    setSideMenuItems(
-      pageView === PAGE_VIEW_CONFIG.employee
-        ? memoEmployeeNavItems
-        : HR_NAV_ITEMS
-    );
+    setSideMenuItems(memoEmployeeNavItems);
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
-    setUserAllowedUrls(
-      pageView === PAGE_VIEW_CONFIG.employee
-        ? EMPLOYEE_ALLOWED_URLS
-        : HR_ALLOWED_URLS
-    );
-  }, [pageView, memoEmployeeNavItems]);
+    setUserAllowedUrls(EMPLOYEE_ALLOWED_URLS);
+  }, [memoEmployeeNavItems]);
 
   return (
     <>
