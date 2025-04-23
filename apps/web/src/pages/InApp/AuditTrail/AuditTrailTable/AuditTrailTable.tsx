@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import MNDataTable from "../../../../components/Table/MNDataTable/MNDataTable";
 import { IonLabel, IonSearchbar } from "@ionic/react";
 
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { GroupUserIcon, NoSearchResult } from "assets/index";
 import { getAuditTrailData, downloadAuditTrail } from "services/audit";
@@ -24,8 +24,15 @@ import { isEmpty } from "lodash";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 import { AUDIT_SORT_OPTIONS } from "../config";
-import { DEFAULT_MAX, DEFAULT_REGEX_SEARCH_VALIDATION } from "utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_REGEX_SEARCH_VALIDATION,
+} from "utils/lib/validations";
 import { useAuthStore } from "../../../../stores/global/auth";
+import { useMNDialogStore } from "../../../../components/MNDialog/store";
+import DownloadConfirmDialog from "./DownloadConfirmDialog/DownloadConfirmDialog";
+import { AxiosError } from "axios";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 
 const moduleCheckItems = [
   {
@@ -54,6 +61,7 @@ const AuditTrailTable = () => {
   const { setSelectedFilters, selectedFilters, setSelectedSort, selectedSort } =
     useAuditTrailStore();
 
+  const { showDialog, hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
     useMNTableUtil();
@@ -100,7 +108,7 @@ const AuditTrailTable = () => {
       )
         return null;
       const fetchData = await getAuditTrailData({ params: filter });
-      
+
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -125,16 +133,34 @@ const AuditTrailTable = () => {
 
   const loadingTable = loadingAuditTrail;
 
-  const downloadAuditTrailData = async () => {
-    const resp = await downloadAuditTrail({ params: filter });
-    
-    if (resp?.downloadUrls) {
-      window.open(resp?.downloadUrls, "_blank");
+  const handleDownloadAuditTrail = async () => {
+    try {
+      const resp = await downloadAuditTrail({ params: filter });
+
+      if (resp?.downloadUrls) {
+        window.open(resp?.downloadUrls, "_blank");
+      }
+      hideDialog();
+    } catch (error) {
+      console.log("error -- ", error);
+      const axiosError = error as unknown as AxiosError;
+      const errorResp = getApiErrorMsg(axiosError);
+      showToast("error", {
+        message: errorResp,
+      });
     }
   };
 
+  const handleShowConfirmDownload = () => {
+    showDialog({
+      dialogComponent: (
+        <DownloadConfirmDialog onClick={handleDownloadAuditTrail} />
+      ),
+      hideCloseBtn: true,
+    });
+  };
+
   useEffect(() => {
-    
     // set it into empty array to hide Encounters table for withou carespan
     if (auditTrailData) {
       handleSetTableData(isError ? [] : (auditTrailData as []));
@@ -222,7 +248,7 @@ const AuditTrailTable = () => {
           />
         </div>
         <div className="add-audit-cta">
-          <MNButton onClick={downloadAuditTrailData}>
+          <MNButton onClick={handleShowConfirmDownload}>
             <DownloadIcon className="add-audit-icon" />
             Download Data
           </MNButton>
