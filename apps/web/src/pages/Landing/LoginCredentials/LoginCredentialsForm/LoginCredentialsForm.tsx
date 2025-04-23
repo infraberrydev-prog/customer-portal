@@ -16,6 +16,7 @@ import ROUTES_URL from "routes/constants/routes";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
   DEFAULT_PATTERN,
   getMaxLengthValidationMsg,
   getMinLengthValidationMsg,
@@ -188,11 +189,18 @@ const LoginCredentialsForm = () => {
   const birthYearField: MNFormInputProps = {
     label: "Year of Birth",
     name: "birth_year",
-    type: "number",
+    type: "text",
     placeholder: "Enter Year of Birth",
     showRequiredMarker: true,
+    maxlength: 4,
     rules: {
       required: "This field is required.",
+      minLength: { value: 4, message: "Invalid year of birth" },
+      maxLength: { value: 4, message: "Invalid year of birth" },
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid year of birth",
+      },
     },
   };
   const mothersFirstNameField: MNFormInputProps = {
