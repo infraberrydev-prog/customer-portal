@@ -8,8 +8,6 @@ import {
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
 import { acceptConsent } from "services/auth";
 import { getApiErrorMsg } from "utils/global";
@@ -21,8 +19,6 @@ interface iConsentForm {
   chkTerms: boolean;
   chkPolicy: boolean;
 }
-
-const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
 
 const ShareInfoConsentDialog = ({
   onClickAgreeRoute,
@@ -36,7 +32,6 @@ const ShareInfoConsentDialog = ({
   const { hideDialog } = useMNDialogStore();
   // const { setAuthUser } = useAuthStore();
 
-  const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iConsentForm>({
     reValidateMode: "onChange",
@@ -60,9 +55,9 @@ const ShareInfoConsentDialog = ({
         isAccepted: watchCheckTerms,
       });
 
-      onClickAgreeRoute
-        ? onClickAgreeRoute()
-        : goTo(ROUTES_URL.memberManagement.addMember); // make konsulta profile as default;
+      if (onClickAgreeRoute) {
+        onClickAgreeRoute();
+      }
       hideDialog();
     } catch (error) {
       console.log("error -- ", error);
@@ -102,21 +97,9 @@ const ShareInfoConsentDialog = ({
           <FormProvider {...useFormMethods}>
             <div className="chk-lbl-ctnr">
               <MNFormCheckbox {...chkTermsField} />
-              <a
-                className="text-terms-policy"
-                href={`${MAIN_WEB_URL}terms-and-conditions`}
-                target="_blank"
-              >
-                Terms & Condition
-              </a>
+              <a className="text-terms-policy">Terms & Condition</a>
               and
-              <a
-                className="text-terms-policy"
-                href={`${MAIN_WEB_URL}privacy-policy`}
-                target="_blank"
-              >
-                Privacy Policy
-              </a>
+              <a className="text-terms-policy">Privacy Policy</a>
             </div>
           </FormProvider>
         </div>

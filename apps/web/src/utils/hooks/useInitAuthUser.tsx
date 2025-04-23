@@ -5,7 +5,8 @@ import { getUserProfile } from "../../services/auth";
 import { getMemberKppProfile } from "../../services/kpp/members";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
-import { isEmpty } from "lodash";
+import { includes, isEmpty, remove } from "lodash";
+import { ALLOWED_ADMIN_ROLES_ID } from "../../types/Global/roles";
 
 export const useInitAuthUser = () => {
   const [userEmail, setUserEmail] = useState<null | string>(null);
@@ -61,6 +62,8 @@ export const useInitAuthUser = () => {
   useEffect(() => {
     if (!fetchingUserProfile) {
       if (respUserDetails) {
+        const userRoles = respUserDetails.data.roles;
+        remove(userRoles, (role) => includes(ALLOWED_ADMIN_ROLES_ID, role.id));
         setAuthUser({ ...respUserDetails.data });
       }
     }
