@@ -16,6 +16,7 @@ import ROUTES_URL from "routes/constants/routes";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
+  DEFAULT_NUMBER_ONLY,
   DEFAULT_PATTERN,
   getMaxLengthValidationMsg,
   getMinLengthValidationMsg,
@@ -71,38 +72,16 @@ const LoginCredentialsForm = () => {
     },
   });
   const { handleSubmit, watch } = useFormMethods;
-  const formWatch =
-    watch([
-      "first_name",
-      "middle_name",
-      "last_name",
-      "gender",
-      "birth_year",
-      "mother_maiden_first_name",
-      "mother_maiden_last_name",
-    ]) || [];
 
-  const hasEmptyFields = useMemo(() => {
-    return formWatch.some((field, index) => {
-      const fieldNames = [
-        "first_name",
-        "middle_name",
-        "last_name",
-        "gender",
-        "birth_year",
-        "mother_maiden_first_name",
-        "mother_maiden_last_name",
-      ];
-      const fieldName = fieldNames[index];
-      if (fieldName === "middle_name") {
-        return false;
-      }
-      if (typeof field === "object" && field !== null) {
-        return !field.value;
-      }
-      return !field || field === "";
-    });
-  }, [formWatch]);
+  const formValues = watch();
+  const isFormValid =
+    formValues.first_name &&
+    formValues.middle_name &&
+    formValues.last_name &&
+    formValues.gender &&
+    formValues.birth_year &&
+    formValues.mother_maiden_first_name &&
+    formValues.mother_maiden_last_name;
 
   const onSubmit: SubmitHandler<iLogInCredentialsForm> = async (data) => {
     const loginCredentialsData: LoginCredentialsData = {
@@ -113,7 +92,9 @@ const LoginCredentialsForm = () => {
       birth_year: data.birth_year,
       mother_maiden_first_name: data.mother_maiden_first_name,
       mother_maiden_last_name: data.mother_maiden_last_name,
-      ...(data.extension_name?.trim() ? { extension_name: data.extension_name } : {}),
+      ...(data.extension_name?.trim()
+        ? { extension_name: data.extension_name }
+        : {}),
     };
     try {
       const response = await validateLoginCredentials({
@@ -202,17 +183,24 @@ const LoginCredentialsForm = () => {
       };
     }),
     rules: {
-      required: "Please select a gender",
+      required: "Select a gender",
     },
   };
   const birthYearField: MNFormInputProps = {
     label: "Year of Birth",
     name: "birth_year",
-    type: "number",
+    type: "text",
     placeholder: "Enter Year of Birth",
     showRequiredMarker: true,
+    maxlength: 4,
     rules: {
       required: "This field is required.",
+      minLength: { value: 4, message: "Invalid year of birth" },
+      maxLength: { value: 4, message: "Invalid year of birth" },
+      pattern: {
+        value: DEFAULT_NUMBER_ONLY,
+        message: "Invalid year of birth",
+      },
     },
   };
   const mothersFirstNameField: MNFormInputProps = {
@@ -247,7 +235,8 @@ const LoginCredentialsForm = () => {
             size={"large"}
           />
           <IonLabel>
-            No member matches the Name, Gender, Year of Birth, and Mother's Maiden Name.
+            No member matches the Name, Gender, Year of Birth, and Mother's
+            Maiden Name.
           </IonLabel>
         </div>
       </div>
@@ -255,11 +244,12 @@ const LoginCredentialsForm = () => {
       <></>
     );
   }, [notVerified]);
-  console.log("not verified: ", notVerified);
 
   return (
     <div
-      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${notVerified ? "error-visible" : ""}`}
+      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${
+        notVerified ? "error-visible" : ""
+      }`}
     >
       <div className="form-title-desc dark">
         <div className="form-title">{`Can't Login?`}</div>
@@ -312,7 +302,7 @@ const LoginCredentialsForm = () => {
             </MNButton>
             <MNButton
               className="contact-btn-submit"
-              disabled={hasEmptyFields}
+              disabled={!isFormValid}
               onClick={handleSubmit(onSubmit)}
               isFormComponent
             >
