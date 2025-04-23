@@ -94,6 +94,16 @@ const AuditTrailTable = () => {
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
+  const handleResetFilter = () => {
+    setSelectedFilters(null);
+  };
+
+  useEffect(() => {
+    return () => {
+      handleResetFilter();
+    };
+  }, []);
+
   const {
     isError,
     error,
@@ -244,7 +254,7 @@ const AuditTrailTable = () => {
             handleSelectedSort={(data) => {
               setSelectedSort(data);
             }}
-            onResetFilter={() => setSelectedFilters(null)}
+            onResetFilter={handleResetFilter}
           />
         </div>
         <div className="add-audit-cta">
