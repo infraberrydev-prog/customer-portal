@@ -3,7 +3,14 @@
   height: 100%;
   padding: 32px;
   min-height: 590px;
-
+  .company-profile-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 40px;
+  }
+  
   &.tablet,
   &.mobile {
     .company-profile-container {
