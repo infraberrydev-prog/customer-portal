@@ -49,7 +49,6 @@ const ROUTES_URL = {
   },
   account: {
     verify: "/account/verify",
-    confirm: "/account/confirm",
     setup: "/account/profile-setup",
   },
   notAllowed: "/403",

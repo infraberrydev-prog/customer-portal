@@ -10,6 +10,7 @@ import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
 import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
 import Verification from "../pages/Landing/Verification/Verification";
+import MemberProfileSetup from "../pages/Landing/MemberProfileSetup/MemberProfileSetup";
 
 const PublicRoutes = () => {
   return [
@@ -23,6 +24,10 @@ const PublicRoutes = () => {
         {
           element: <Verification />,
           path: ROUTES_URL.account.verify,
+        },
+        {
+          element: <MemberProfileSetup />,
+          path: ROUTES_URL.account.setup,
         },
         {
           element: <ForgotPassword />,
