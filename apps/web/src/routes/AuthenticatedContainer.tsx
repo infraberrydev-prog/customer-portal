@@ -5,41 +5,25 @@ import { useAuthStore } from "../stores/global/auth";
 import { useEffect } from "react";
 import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "../components/MNSideMenu/store";
-import { find, includes, isEmpty } from "lodash";
+import { find, isEmpty } from "lodash";
 import ROUTES_URL from "./constants/routes";
 import { shallow } from "zustand/shallow";
 import { startTokenExpiryCheck, stopTokenExpiryCheck } from "../utils/global";
 import { useMNDialogStore } from "../components/MNDialog/store";
 import WarningLogOut from "./WarningLogOut";
 import Landing from "../pages/Landing";
-import {
-  MEMBER_STATUS_CONFIG,
-  PAGE_VIEW_CONFIG,
-} from "../types/Global/constants";
-import { UserRole } from "../types/User/users";
-import { useLoginStore } from "../pages/Landing/LogIn/useLoginStore";
-import { ALLOWED_ADMIN_ROLES_ID } from "../types/Global/roles";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
-  const { resetLoginStore } = useLoginStore();
   const { id } = useParams();
-  const [authUser, pageView, userAllowedUrls, authToken, setPageView] =
-    useAuthStore(
-      (store) => [
-        store.authUser,
-        store.pageView,
-        store.userAllowedUrls,
-        store.authToken,
-        store.setPageView,
-      ],
-      shallow
-    );
+  const [authUser, userAllowedUrls, authToken] = useAuthStore(
+    (store) => [store.authUser, store.userAllowedUrls, store.authToken],
+    shallow
+  );
   const { showDialog } = useMNDialogStore();
 
   const { sideMenuItems } = useMNSideMenuStore();
   const { goTo } = useNavigateAnimation();
-  const { emailAddress } = useLoginStore();
 
   const handleLogOutSession = () => {
     const handleShowLogOutWarning = () => {
@@ -75,39 +59,9 @@ const AuthenticatedContainer = () => {
       !isEmpty(userAllowedUrls) &&
       location.pathname !== ROUTES_URL.notAllowed // todo: recheck implementation for 403 this when Permission API is ready
     ) {
-      // goTo(ROUTES_URL.home.index); //temporary disabled the home page
-      if (pageView === "employee") {
-        goTo(ROUTES_URL.home.index);
-      } else {
-        goTo(ROUTES_URL.memberManagement.index);
-      }
+      goTo(ROUTES_URL.home.index);
     }
-  }, [location, pageView, sideMenuItems]);
-
-  // TODO: RBAC revisit this once table and api for RBAC is okay
-  useEffect(() => {
-    if (authUser && authUser.roles && authUser.profile.status) {
-      const isAllowedRole = !isEmpty(
-        find(authUser?.roles, (role: UserRole) =>
-          includes(ALLOWED_ADMIN_ROLES_ID, role.id)
-        )
-      ); // todo: RBAC move this - to util check
-
-      const isInActiveUserRole =
-        isAllowedRole && authUser?.profile.status === MEMBER_STATUS_CONFIG.I.id;
-      if (
-        //
-        (isAllowedRole && isInActiveUserRole) ||
-        (isAllowedRole &&
-          emailAddress === authUser.employmentInformation?.workEmailAddress)
-      ) {
-        setPageView(PAGE_VIEW_CONFIG.hr);
-
-        // clear login store
-        resetLoginStore();
-      }
-    }
-  }, [authUser, emailAddress]);
+  }, [location, sideMenuItems]);
 
   if (location.pathname === ROUTES_URL.member.index) {
     return (
