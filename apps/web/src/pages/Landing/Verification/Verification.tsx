@@ -14,17 +14,31 @@ import { shallow } from "zustand/shallow";
 import DetailsForm from "./DetailsForm/DetailsForm";
 import { useVerifyProfileStore } from "./store";
 import { RENDER_PAGE } from "./config";
+import ConfirmIdentity from "./ConfirmIdentity/ConfirmIdentity";
+import { usePageStore } from "../../../stores/global/page";
 
 const Verification = () => {
   const { goTo } = useNavigateAnimation();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
-
+  const { contentRef } = usePageStore();
   const [renderPage, setRenderPage] = useVerifyProfileStore(
     (store) => [store.renderPage, store.setRenderPage],
     shallow
   );
+
+  const scrollToTop = () => {
+    if (contentRef && contentRef.current) {
+      contentRef.current.scrollToTop(500); // smooth scroll to top - ionic - react way of scroll top
+    }
+  };
+  useEffect(() => {
+    if (contentRef && contentRef.current) {
+      scrollToTop();
+    }
+  }, [renderPage]);
+
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
       swiper.current.swiper.slideTo(renderPage);
@@ -52,6 +66,7 @@ const Verification = () => {
             className="swiperVerifyConfirm"
             ref={swiper}
             noSwiping={true}
+            autoHeight={true}
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
@@ -60,7 +75,7 @@ const Verification = () => {
               <DetailsForm />
             </SwiperSlide>
             <SwiperSlide>
-              <div>CONFIRM SCREEN HERE</div>
+              <ConfirmIdentity />
             </SwiperSlide>
           </Swiper>
         </div>

@@ -172,6 +172,7 @@ const DetailsForm = () => {
   console.log("authUser --- ", authUser);
   const [errorMsg, setErrorMsg] = useState<null | string>(null);
   const onSubmit: SubmitHandler<iDetailsForm> = async (data) => {
+    // TODO: API Integration here
     try {
       setFormLoading(true);
       setErrorMsg(null);
