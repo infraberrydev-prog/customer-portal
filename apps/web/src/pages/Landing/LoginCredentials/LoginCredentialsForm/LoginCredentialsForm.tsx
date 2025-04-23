@@ -182,7 +182,7 @@ const LoginCredentialsForm = () => {
       };
     }),
     rules: {
-      required: "Please select a gender",
+      required: "Select a gender",
     },
   };
   const birthYearField: MNFormInputProps = {

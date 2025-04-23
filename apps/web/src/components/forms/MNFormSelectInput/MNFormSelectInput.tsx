@@ -135,7 +135,10 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
                 if (isEmpty(value) && rules && rules?.required) {
                   setError(name, {
                     type: "required",
-                    message: "This field is required.",
+                    message:
+                      rules && rules.required && !isEmpty(rules.required)
+                        ? String(rules.required) ?? ""
+                        : "This field is required.",
                   });
                 }
               }}
