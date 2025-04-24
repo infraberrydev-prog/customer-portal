@@ -2,25 +2,29 @@ import { useEffect, useState } from "react";
 import { AuthToken } from "../../types/User/users";
 import { useQuery } from "@tanstack/react-query";
 import { getUserProfile } from "../../services/auth";
-import { getMemberKppProfile } from "../../services/kpp/members";
+// import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { includes, isEmpty, remove } from "lodash";
 import { ALLOWED_ADMIN_ROLES_ID } from "../../types/Global/roles";
+import { MEMBER_STATUS_CONFIG } from "../../types/Global/constants";
+import { showToast } from "../../components/MNToastMessage/MNToastMessage";
+import { useLoginStore } from "../../pages/Landing/LogIn/useLoginStore";
+import { RENDER_PAGE } from "../../pages/Landing/LogIn/config";
 
 export const useInitAuthUser = () => {
+  const { setRenderPage, resetLoginStore } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authUser, authToken, setAuthToken, setAuthUser, setUserKppProfile] =
-    useAuthStore(
-      (store) => [
-        store.authUser,
-        store.authToken,
-        store.setAuthToken,
-        store.setAuthUser,
-        store.setUserKppProfile,
-      ],
-      shallow
-    );
+  const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
+    (store) => [
+      store.authUser,
+      store.authToken,
+      store.setAuthToken,
+      store.setAuthUser,
+      // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
+    ],
+    shallow
+  );
 
   const {
     data: respUserDetails,
@@ -41,42 +45,54 @@ export const useInitAuthUser = () => {
     retry: 1,
   });
 
-  const {
-    data: respKonsultaProfile,
-    isFetching: fetchingKppProfile,
-    refetch: refetchKPPProfile,
-  } = useQuery({
-    queryKey: ["GET_MEMBER_KPP_PROFILE", respUserDetails],
-    queryFn: async () => {
-      if (!respUserDetails) return null;
-      const resp = await getMemberKppProfile({
-        memberExternalID: respUserDetails.data.profile.id,
-      });
-      return resp;
-    },
-    enabled: !!authToken,
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
+  // todo: enable this if konsulta feature is needed
+  // const {
+  //   data: respKonsultaProfile,
+  //   isFetching: fetchingKppProfile,
+  //   refetch: refetchKPPProfile,
+  // } = useQuery({
+  //   queryKey: ["GET_MEMBER_KPP_PROFILE", respUserDetails],
+  //   queryFn: async () => {
+  //     if (!respUserDetails) return null;
+  //     const resp = await getMemberKppProfile({
+  //       memberExternalID: respUserDetails.data.profile.id,
+  //     });
+  //     return resp;
+  //   },
+  //   enabled: !!authToken,
+  //   refetchOnWindowFocus: false,
+  //   retry: 1,
+  // });
 
   useEffect(() => {
     if (!fetchingUserProfile) {
       if (respUserDetails) {
         const userRoles = respUserDetails.data.roles;
-        remove(userRoles, (role) => includes(ALLOWED_ADMIN_ROLES_ID, role.id));
-        setAuthUser({ ...respUserDetails.data });
+        const userStatus = respUserDetails.data.profile.status;
+        const isNotAllowedYet = userStatus !== MEMBER_STATUS_CONFIG.A.id;
+        if (isNotAllowedYet) {
+          showToast("error", { message: "Account is not yet activated" });
+          setRenderPage(RENDER_PAGE.login);
+          resetLoginStore();
+        } else {
+          remove(userRoles, (role) =>
+            includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+          );
+          setAuthUser({ ...respUserDetails.data });
+        }
       }
     }
-    if (respUserDetails) {
-      if (respKonsultaProfile) {
-        setUserKppProfile({ ...respKonsultaProfile.konsulta });
-      }
-    }
+    // todo: enable this if konsulta feature is needed
+    // if (respUserDetails) {
+    //   if (respKonsultaProfile) {
+    //     setUserKppProfile({ ...respKonsultaProfile.konsulta });
+    //   }
+    // }
   }, [
     respUserDetails,
-    respKonsultaProfile,
+    // respKonsultaProfile, // todo: enable this if konsulta feature is needed
     fetchingUserProfile,
-    fetchingKppProfile,
+    // fetchingKppProfile, // todo: enable this if konsulta feature is needed
   ]);
 
   const handleFetchUser = ({
@@ -85,15 +101,16 @@ export const useInitAuthUser = () => {
     token,
   }: {
     email: string;
-    id: string;
+    id?: string;
     token?: AuthToken;
   }) => {
     setUserEmail(email);
     setAuthToken(token ? token : null);
-
-    if (id && token) {
-      refetchKPPProfile();
-    }
+    console.log(id);
+    // todo: enable this if konsulta feature is needed
+    // if (id && token) {
+    //   refetchKPPProfile();
+    // }
   };
 
   const handleRefetchUserData = () => {
