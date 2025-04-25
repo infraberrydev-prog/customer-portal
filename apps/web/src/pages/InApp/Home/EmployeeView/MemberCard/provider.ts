@@ -23,6 +23,7 @@ export const useMemberData = () => {
     emailAddress: authUser?.profile.personal.email || "",
     mobileNumber: authUser?.profile.personal.contactNumber || "",
     eSign: authUser?.biometrics.eSignatureUrl || "",
+    employmentCompany: authUser?.employmentInformation?.account?.name || "",
     employeeNumber: authUser?.employmentInformation.employeeId || "",
     employeePosition: authUser?.employmentInformation.position || "",
     dateHired: authUser?.employmentInformation.dateHired || "",

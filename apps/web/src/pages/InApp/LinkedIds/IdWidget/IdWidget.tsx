@@ -1,6 +1,6 @@
-import { memo } from "react";
+import { memo, useMemo, useEffect } from "react";
 import "./IdWidget.scss";
-import { IonIcon, IonImg, IonLabel } from "@ionic/react";
+import { IonIcon, IonImg, IonLabel, IonButton } from "@ionic/react";
 import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 import { useBreakpoint } from "utils/global";
@@ -28,10 +28,16 @@ import { checkConsent } from "services/auth";
 import { AxiosError } from "axios";
 import { ConsentModuleType } from "../../../../types/Global/global";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
+import { useIdWidgetStore } from "./useIdWidgetStore";
+import { RENDER_PAGE_IDS } from "./config";
+import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
+import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useMNPagination } from "utils/hooks/useMNPagination";
+import MNPagination from "components/MNPagination/MNPagination";
 
 interface IdWidgetProps {
   title?: string;
-  idWidgetType?: "verified" | "other";
+  idWidgetType?: "verified" | "dependent" | "other";
   memberLinkedIds?: iMemberLinkedId[];
 }
 
@@ -49,8 +55,90 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const isDisabled = isEmpty(
     compact(filter(memberLinkedIds, (id: iMemberLinkedId) => !id.isVerified))
   );
+  const { renderPage, setRenderPage } = useIdWidgetStore();
+  const memberData = useMemberData();
+  const {
+    page,
+    handleSetTotalPages,
+    totalPages,
+    totalRows,
+    handleSetTotalRows,
+    handPageClick,
+    handleNextPage,
+    handlePrevPage,
+  } = useMNPagination();
 
-  //console.log("authUser: ", authUser);
+  console.log("authUser: ", authUser);
+
+  useEffect(() => {
+    if (memberLinkedIds && memberLinkedIds.length >= 1) {
+      handleSetTotalRows(memberLinkedIds.length);
+      handleSetTotalPages(Math.ceil(memberLinkedIds.length / 3));
+      if (idWidgetType === "verified") {
+        handleSetTotalRows(memberLinkedIds.length + 1);
+      handleSetTotalPages(Math.ceil((memberLinkedIds.length + 1) / 3));
+      }
+    }
+  }, [memberLinkedIds, handleSetTotalRows, handleSetTotalPages]);
+
+  const paginatedMemberLinkedIds = useMemo(() => {
+    if (memberLinkedIds && !isEmpty(memberLinkedIds)) {
+      return memberLinkedIds.slice((page - 1) * 3, (page * 3));
+    }
+  }, [page, memberLinkedIds]);
+
+  const maskNumber = (text: string) => {
+    return text.replace(
+      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
+      "**** **** **** "
+    );
+  };
+
+  const handleTabClick = (index: number) => {
+    setRenderPage(index);
+  };
+// Reusable for dependent ID
+  const memberCardContent = ({ idcard }: { idcard: typeof memberData }) => (
+    <div className="ids-container">
+      <div className={`mn-flex gap-16 ${breakpoint}`}>
+        <div className="id-photo"> <MemberCard /> </div>
+        <div
+          className="mn-card card-padding-16 mn-flex column gap-16"
+          key={`${idcard.id}`}
+        >
+          <div className={`id-logo-verified-container ${breakpoint}`}>
+            <div className="id-contents">
+              <div className="mn-flex row gap-16">
+                <div className="id-type-label"> {idcard.employmentCompany} </div>
+                <div className="mn-flex gap-8">
+                  <IonImg className="mm-view-img" src={idcard.logoUrl} />
+                  <div className="id-verified-cntnr">
+                    Verified
+                    <VerifiedIcon className="verified-icon" />
+                  </div>
+                </div>
+              </div>
+    
+              <div className={`mn-flex wrap ${breakpoint}`}>
+                <MNKeyValuePair
+                  keyText={"Account Number"}
+                  value={idcard.employeeNumber}
+                />
+                <MNKeyValuePair
+                  keyText={"Card Number"}
+                  value={maskNumber(idcard.cardNumber)}
+                />
+                <MNKeyValuePair
+                  keyText="Date Verified"
+                  value={dayjs(idcard.dateIssued || "").format(DEFAULT_DATE_FORMAT)}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -119,183 +207,225 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   };
 
   return (
-    <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
-      <div className="mn-flex column gap-16">
-        <div className={`header-container ${breakpoint}`}>
-          <div className="profile-details-subtitle">
-            {idWidgetType === "verified"
-              ? "Verified IDs"
-              : idWidgetType === "other"
-              ? "Other IDs"
-              : title}
-          </div>
-          {memberLinkedIds && memberLinkedIds.length > 0 && (
-            <MNButton
-              className="add-ids-btn"
-              fill="outline"
-              color="primary"
-              disabled={isDisabled}
-              onClick={() => {
-                handleClickAddID({ module: "linkanid" });
-              }}
-            >
-              <>
-                <IonIcon src={addOutline} />
-                {idWidgetType === "verified"
-                  ? "Verify an ID"
-                  : idWidgetType === "other"
-                  ? "Link an ID"
-                  : "Add an ID"}
-              </>
-            </MNButton>
-          )}
-        </div>
-        {/* ID Cards */}
-        {memberLinkedIds && memberLinkedIds.length > 0 ? (
-          memberLinkedIds.map((linkedId, index) => {
-            const mapLogo = getIdUrlByType(linkedId.type);
-            const btns = [
-              {
-                label: "Edit",
-                onClickFn: () => {
-                  setMemberEditIdDetails(linkedId);
-                  goTo(ROUTES_URL.memberLinkedIds.editAnId);
-                },
-              },
-              {
-                label: "Delete",
-                onClickFn: async () => {
-                  showDialog({
-                    hideCloseBtn: true,
-                    dialogComponent: (
-                      <DeleteIdConfirmation
-                        onConfirm={() => removeSelectedFile(linkedId)}
-                      />
-                    ),
-                  });
-                },
-              },
-            ];
-
-            return (
-              <div
-                className="mn-card card-padding-16 mn-flex column gap-16"
-                key={`${linkedId.idNo}_${index}_${linkedId.type}`}
+    <div className={`id-widget ${breakpoint}`}>
+      <div className="mn-flex column gap-8 mn-card card-padding-24">
+        <div className="mn-flex column gap-16">
+          <div className="header-container">
+            <div className="mm-linked-ids-tabs"> {/* Tabs header and buttons */}
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.verified ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.verified)}
               >
-                <div className={`id-logo-verified-container ${breakpoint}`}>
-                  <div className="mn-flex between id-header-container">
-                    <div className="mn-flex gap-16">
-                      <div className="id-type-label">
-                        {linkedId.description}
-                      </div>
-                      {(mapLogo || linkedId.isVerified) && (
-                        <>
-                          <div className="mn-flex gap-8">
-                            {mapLogo && (
-                              <IonImg className="mm-view-img" src={mapLogo} />
-                            )}
-                            {linkedId.isVerified && (
-                              <div className="id-verified-cntnr">
-                                Verified
-                                <VerifiedIcon className="verified-icon" />
-                              </div>
-                            )}
-                          </div>
-                        </>
-                      )}
+                Verified IDs
+              </IonButton>
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.dependent ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.dependent)}
+              >
+                Dependent IDs
+              </IonButton>
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.other ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.other)}
+              >
+                Other IDs
+              </IonButton>
+            </div>
+            <div className={`header-container-row ${breakpoint}`}>  {/* Tab Title */}
+              <div className="profile-details-subtitle">
+                {idWidgetType === "verified"
+                  ? "Verified IDs"
+                  : idWidgetType === "dependent"
+                  ? "Dependent IDs"
+                  : idWidgetType === "other"
+                  ? "Other IDs"
+                  : title}
+              </div>
+              {memberLinkedIds && memberLinkedIds.length > 0 && (
+                <MNButton
+                  className="add-ids-btn"
+                  fill="outline"
+                  color="primary"
+                  disabled={isDisabled}
+                  onClick={() => {
+                    handleClickAddID({ module: "linkanid" });
+                  }}
+                > {/* Verify/Add/Link an Id button */}
+                  <>
+                    <IonIcon src={addOutline} />
+                    {idWidgetType === "verified"
+                      ? "Verify an ID"
+                      : idWidgetType === "other"
+                      ? "Link an ID"
+                      : "Add an ID"}
+                  </>
+                </MNButton>
+              )}
+            </div>
+          </div>
+          {/* Member Card separate display from mapping of memberLinkedIds */}
+          {(memberData.cardNumber.length > 1) && idWidgetType === "verified" ? memberCardContent({idcard: memberData}) : <></>}
+          
+          {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
+            paginatedMemberLinkedIds.map((linkedId, index) => {
+              const mapLogo = getIdUrlByType(linkedId.type);
+              const btns = [
+                {
+                  label: "Edit",
+                  onClickFn: () => {
+                    setMemberEditIdDetails(linkedId);
+                    goTo(ROUTES_URL.memberLinkedIds.editAnId);
+                  },
+                },
+                {
+                  label: "Delete",
+                  onClickFn: async () => {
+                    showDialog({
+                      hideCloseBtn: true,
+                      dialogComponent: (
+                        <DeleteIdConfirmation
+                          onConfirm={() => removeSelectedFile(linkedId)}
+                        />
+                      ),
+                    });
+                  },
+                },
+              ];
+
+              return (
+                <div className="ids-container" key={`${linkedId.idNo}_${index}`}>
+                  <div className={`mn-flex gap-16 ${breakpoint}`}> 
+                    <div className="id-photo">  {/* ID Photo Front */}
+                      {linkedId.frontIdUrl &&
+                        !isEmpty(linkedId.frontIdUrl) && (
+                          <IonImg className="mm-id" src={linkedId.frontIdUrl || ""} />
+                        )}
                     </div>
-                    {idWidgetType === "other" && (
-                      <MNActionCell btnActionItems={btns} />
-                    )}
-                  </div>
-                </div>
-                <div className="mn-flex wrap gap-8">
-                  <MNKeyValuePair
-                    keyText={
-                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
-                        ? "Philhealth Number"
-                        : "ID Number"
-                    }
-                    value={
-                      linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
-                        ? formatPhicNumber(linkedId.idNo)
-                        : linkedId.idNo
-                    }
-                  />
-                  <MNKeyValuePair
-                    keyText="Date Added"
-                    value={dayjs(linkedId?.dateCreated || "").format(
-                      DEFAULT_DATE_FORMAT
-                    )}
-                  />
-                  {linkedId.isVerified && (
-                    <MNKeyValuePair
-                      keyText="Date Verified"
-                      value={dayjs(linkedId?.dateVerified || "").format(
-                        DEFAULT_DATE_FORMAT
-                      )}
-                    />
-                  )}
-                </div>
-                {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
-                  <div className="mn-flex wrap gap-8">
-                    <div className="mn-flex column gap-8">
-                      <div className="profile-details-subtitle">ID Photos</div>
-                      <div className="mn-flex gap-8">
-                        {linkedId.frontIdUrl &&
-                          !isEmpty(linkedId.frontIdUrl) && (
-                            <MNThumbnailPhotoPreview
-                              image={linkedId.frontIdUrl || ""}
-                              title={linkedId.description}
-                              className="profile-image-thumbnails"
+                  <div className="mn-card card-padding-16 mn-flex column gap-16">
+                    <div className={`id-logo-verified-container ${breakpoint}`}>
+                      <div className="id-contents"> {/* ID Contents, i.e Company Name, Logo, Verification Status, Card Number, etc. */}
+                        <div className="mn-flex row gap-16">
+                          <div className="id-type-label"> {linkedId.description} </div>
+                          {(mapLogo || linkedId.isVerified) && (
+                            <>
+                              <div className="mn-flex gap-8">
+                                {mapLogo && (
+                                  <IonImg className="mm-view-img" src={mapLogo} />
+                                )}
+                                {linkedId.isVerified && (
+                                  <div className="id-verified-cntnr">
+                                    Verified
+                                    <VerifiedIcon className="verified-icon" />
+                                  </div>
+                                )}
+                              </div>
+                            </>
+                          )} 
+                        </div>     
+                        {/* Edit/Delete kebab button for Other ID */}
+                        {idWidgetType === "other" && (
+                          <MNActionCell btnActionItems={btns} /> 
+                        )}
+
+                        <div className={`mn-flex wrap ${breakpoint}`}>
+                          <MNKeyValuePair
+                            keyText={
+                              linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                                ? "Philhealth Number"
+                                : "ID Number"
+                            }
+                            value={
+                              linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                                ? formatPhicNumber(linkedId.idNo)
+                                : linkedId.idNo
+                            }
+                          />
+                          {linkedId.isVerified && (
+                            <MNKeyValuePair
+                              keyText="Date Verified"
+                              value={dayjs(linkedId?.dateVerified || "").format(
+                                DEFAULT_DATE_FORMAT
+                              )}
                             />
                           )}
-                        {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
-                          <MNThumbnailPhotoPreview
-                            image={linkedId.backIdUrl || ""}
-                            title={linkedId.description}
-                            className="profile-image-thumbnails"
-                          />
-                        )}
+                        
+                          {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
+                            <div className="mn-flex column gap-8">
+                              <div className="profile-details-subtitle">ID Photos</div>
+                              <div className="mn-flex gap-8">
+                                {linkedId.frontIdUrl &&
+                                  !isEmpty(linkedId.frontIdUrl) && (
+                                    <MNThumbnailPhotoPreview
+                                      image={linkedId.frontIdUrl || ""}
+                                      title={linkedId.description}
+                                      className="profile-image-thumbnails"
+                                    />
+                                  )}
+                                {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
+                                  <MNThumbnailPhotoPreview
+                                    image={linkedId.backIdUrl || ""}
+                                    title={linkedId.description}
+                                    className="profile-image-thumbnails"
+                                  />
+                                )}
+                              </div>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
-            );
-          })
-        ) : (
-          // NO IDs Handler
-          <div className={`no-ids ${breakpoint}`}>
-            {<NoIDsIcon className="no-ids-image" />}
-            <IonLabel className="no-ids-label">
-              {idWidgetType === "verified"
-                ? "No verified IDs yet."
-                : idWidgetType === "other"
-                ? "No linked IDs yet."
-                : "No IDs yet."}
-            </IonLabel>
+              );
+            })
+          ) : (
+            // NO IDs Handler
+            <div className={`no-ids ${breakpoint}`}>
+              {<NoIDsIcon className="no-ids-image" />}
+              <IonLabel className="no-ids-label">
+                {idWidgetType === "verified"
+                  ? "No verified IDs yet."
+                  : idWidgetType === "other" || idWidgetType === "dependent"
+                  ? "No linked IDs yet."
+                  : "No IDs yet."}
+              </IonLabel>
 
-            <MNButton
-              className="no-ids-btn"
-              fill="outline"
-              color="primary"
-              onClick={() => {
-                handleClickAddID({ module: "verifyid" });
-              }}
-              children={
-                <>
-                  <IonIcon src={addOutline} />
-                  {idWidgetType === "verified"
-                    ? "Verify an ID"
-                    : idWidgetType === "other"
-                    ? "Link an ID"
-                    : "Add an ID"}
-                </>
-              }
-            />
-          </div>
-        )}
+              <MNButton
+                className="no-ids-btn"
+                fill="outline"
+                color="primary"
+                onClick={() => {
+                  handleClickAddID({ module: "verifyid" });
+                }}
+                children={
+                  <>
+                    <IonIcon src={addOutline} />
+                    {idWidgetType === "verified"
+                      ? "Verify an ID"
+                      : idWidgetType === "other" || idWidgetType === "dependent"
+                      ? "Link an ID"
+                      : "Add an ID"}
+                  </>
+                }
+              />
+            </div>
+          )}
+        </div>
+        {!isEmpty(memberLinkedIds) ? 
+          <MNPagination
+            totalRows={totalRows}
+            currentPage={page ?? 1}
+            totalPages={totalPages || 1}
+            onNextPage={handleNextPage}
+            onPrevPage={handlePrevPage}
+            onPageClick={handPageClick}
+            displayPerPage={3}
+          /> : <></>
+        }
       </div>
     </div>
   );
