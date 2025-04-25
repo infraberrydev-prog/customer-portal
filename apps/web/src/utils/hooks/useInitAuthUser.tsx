@@ -15,7 +15,7 @@ import { RENDER_PAGE } from "../../pages/Landing/LogIn/config";
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
 export const useInitAuthUser = () => {
-  const { setRenderPage, resetLoginStore } = useLoginStore();
+  const { setRenderPage, resetLoginStore, emailAddress } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
   const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
     (store) => [
@@ -73,24 +73,28 @@ export const useInitAuthUser = () => {
         const userRoles = respUserDetails.data.roles;
         const userStatus = respUserDetails.data.profile.status;
         const isNotAllowedYet = userStatus !== MEMBER_STATUS_CONFIG.A.id;
-        if (isNotAllowedYet) {
-          showToast("error", { message: "Account is not yet activated" });
+        const isWorkEmail =
+          emailAddress ===
+          respUserDetails.data.employmentInformation.workEmailAddress;
+        const isAdmin = find(userRoles, (role) =>
+          includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+        );
+        console.log(isAdmin, isWorkEmail, isNotAllowedYet);
+        if ((isAdmin && isWorkEmail) || isNotAllowedYet) {
+          showToast("info", {
+            message:
+              "You'll be redirected to Management Portal. Please Try Again",
+          });
           setRenderPage(RENDER_PAGE.login);
           resetLoginStore();
+          window.open(managementAppUrl);
         } else {
-          // todo: RBAC - remove this if rbac is okay
-          const isAdmin = find(userRoles, (role) =>
-            includes(ALLOWED_ADMIN_ROLES_ID, role.id)
-          );
-          if (isAdmin && isNotAllowedYet) {
-            showToast("info", {
-              message:
-                "You'll be redirected to Management Portal. Please Try Again",
-            });
+          if (isNotAllowedYet) {
+            showToast("error", { message: "Account is not yet activated" });
             setRenderPage(RENDER_PAGE.login);
             resetLoginStore();
-            window.open(managementAppUrl);
           } else {
+            // todo: RBAC - remove this if rbac is okay
             remove(userRoles, (role) =>
               includes(ALLOWED_ADMIN_ROLES_ID, role.id)
             );
