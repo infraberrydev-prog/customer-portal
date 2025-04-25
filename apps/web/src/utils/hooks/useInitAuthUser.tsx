@@ -5,7 +5,7 @@ import { getUserProfile } from "../../services/auth";
 // import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
-import { find, includes, isEmpty } from "lodash";
+import { find, includes, isEmpty, remove } from "lodash";
 import { ALLOWED_ADMIN_ROLES_ID } from "../../types/Global/roles";
 import { MEMBER_STATUS_CONFIG } from "../../types/Global/constants";
 import { showToast } from "../../components/MNToastMessage/MNToastMessage";
@@ -66,6 +66,7 @@ export const useInitAuthUser = () => {
   //   retry: 1,
   // });
 
+  // TODO: RBAC - this is RBAC can be a global hooks once RBAC is READY
   useEffect(() => {
     if (!fetchingUserProfile) {
       if (respUserDetails) {
@@ -81,7 +82,7 @@ export const useInitAuthUser = () => {
           const isAdmin = find(userRoles, (role) =>
             includes(ALLOWED_ADMIN_ROLES_ID, role.id)
           );
-          if (isAdmin) {
+          if (isAdmin && isNotAllowedYet) {
             showToast("info", {
               message:
                 "You'll be redirected to Management Portal. Please Try Again",
@@ -90,6 +91,9 @@ export const useInitAuthUser = () => {
             resetLoginStore();
             window.open(managementAppUrl);
           } else {
+            remove(userRoles, (role) =>
+              includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+            );
             setAuthUser({ ...respUserDetails.data });
           }
         }
