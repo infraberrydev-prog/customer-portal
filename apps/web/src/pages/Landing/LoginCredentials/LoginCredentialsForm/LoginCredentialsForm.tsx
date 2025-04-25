@@ -16,6 +16,7 @@ import ROUTES_URL from "routes/constants/routes";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
+  DEFAULT_NAME_PATTERN,
   DEFAULT_NUMBER_ONLY,
   DEFAULT_PATTERN,
   getMaxLengthValidationMsg,
@@ -121,8 +122,11 @@ const LoginCredentialsForm = () => {
     type: "text",
     placeholder: "Enter First Name",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("First Name"),
     },
   };
   const middleNameField: MNFormInputProps = {
@@ -137,7 +141,7 @@ const LoginCredentialsForm = () => {
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
-      ...DEFAULT_PATTERN("middle name"),
+      ...DEFAULT_PATTERN("Middle Name"),
     },
   };
 
@@ -147,8 +151,11 @@ const LoginCredentialsForm = () => {
     type: "text",
     placeholder: "Enter Last Name",
     showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("Last Name"),
     },
   };
   const extensionNameField: MNFormInputProps = {
@@ -157,6 +164,7 @@ const LoginCredentialsForm = () => {
     type: "text",
     showOptionalMarker: true,
     placeholder: "Jr., Sr., I, II, III, etc.",
+    maxlength: 3,
     rules: {
       maxLength: {
         value: 3,
@@ -209,8 +217,11 @@ const LoginCredentialsForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Mother's Maiden First Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("Mother's Maiden first name"),
     },
   };
   const mothersLastNameField: MNFormInputProps = {
@@ -219,8 +230,11 @@ const LoginCredentialsForm = () => {
     type: "text",
     showRequiredMarker: true,
     placeholder: "Enter Mother's Maiden Last Name",
+    maxlength: DEFAULT_MAX,
     rules: {
       required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("Mother's Maiden last name"),
     },
   };
 
