@@ -5,12 +5,14 @@ import { getUserProfile } from "../../services/auth";
 // import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
-import { includes, isEmpty, remove } from "lodash";
+import { find, includes, isEmpty } from "lodash";
 import { ALLOWED_ADMIN_ROLES_ID } from "../../types/Global/roles";
 import { MEMBER_STATUS_CONFIG } from "../../types/Global/constants";
 import { showToast } from "../../components/MNToastMessage/MNToastMessage";
 import { useLoginStore } from "../../pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "../../pages/Landing/LogIn/config";
+
+const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
 export const useInitAuthUser = () => {
   const { setRenderPage, resetLoginStore } = useLoginStore();
@@ -75,10 +77,21 @@ export const useInitAuthUser = () => {
           setRenderPage(RENDER_PAGE.login);
           resetLoginStore();
         } else {
-          remove(userRoles, (role) =>
+          // todo: RBAC - remove this if rbac is okay
+          const isAdmin = find(userRoles, (role) =>
             includes(ALLOWED_ADMIN_ROLES_ID, role.id)
           );
-          setAuthUser({ ...respUserDetails.data });
+          if (isAdmin) {
+            showToast("info", {
+              message:
+                "You'll be redirected to Management Portal. Please Try Again",
+            });
+            setRenderPage(RENDER_PAGE.login);
+            resetLoginStore();
+            window.open(managementAppUrl);
+          } else {
+            setAuthUser({ ...respUserDetails.data });
+          }
         }
       }
     }
