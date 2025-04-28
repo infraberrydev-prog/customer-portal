@@ -9,8 +9,11 @@ import { useBreakpoint } from "../../../../utils/global";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
-import MemberCard from "./MemberCard/MemberCard";
+// import MemberCard from "./MemberCard/MemberCard";
+import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
+import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { useMemo } from "react";
+import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 
 const HOME_OPTIONS = [
   {
@@ -26,6 +29,17 @@ const HOME_OPTIONS = [
     title: "View Your \n\n Profile",
     // message: "Update your personal information",
     url: ROUTES_URL.profile.index,
+  },
+];
+
+const STACKED_CARDS = [
+  {
+    type: "MemberCard",
+  },
+  {
+    type: "others",
+    frontSrc: philHealthIdFront,
+    backSrc: philHealthIdBack,
   },
 ];
 
@@ -49,8 +63,10 @@ const EmployeeView = () => {
           </IonLabel>
         </div>
         <div className="card-container">
-          <MemberCard />
-          <div className="employee-options mn-card secondary mn-bd-color">
+          <div className="card-stacks-container">
+            <MNStackedCard cards={STACKED_CARDS} />
+          </div>
+          <div className="employee-options secondary mn-bd-color">
             {HOME_OPTIONS.map((option, index) => (
               <div className="employee-option" key={index}>
                 <IonLabel
