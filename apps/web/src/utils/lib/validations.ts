@@ -60,3 +60,10 @@ export const currencyRangeValidator =
     if (parsed > max) return `Maximum allowed is ${max.toLocaleString()}`;
     return true;
   };
+
+export const DEFAULT_NAME_PATTERN = (fieldName: string) => ({
+  pattern: {
+    value: /^(?!\s*$)(?!.*\s{2,})(N\/A|[A-Za-zÑñ0-9.,'\- ]+)$/, // (?!.*\s{2,}) prevent two or more consecutive spaces
+    message: `Invalid ${fieldName}`,
+  },
+});

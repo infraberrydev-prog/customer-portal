@@ -1,5 +1,5 @@
 import { IonApp, IonRouterOutlet, setupIonicReact } from "@ionic/react";
-
+import * as pjson from "../package.json";
 import RouterQuery from "./routes/RouterQuery";
 import relativeTime from "dayjs/plugin/relativeTime";
 import dayjs from "dayjs";
@@ -36,6 +36,7 @@ import MNToastMessage from "./components/MNToastMessage/MNToastMessage";
 setupIonicReact();
 
 // initialize google analytics here: useMNGoogleAnalytics.tsx hooks for intructions
+const appEnv = import.meta.env.VITE_APP_MODE;
 
 const App: React.FC = () => {
   // Info: Plugins for dayjs
@@ -43,6 +44,7 @@ const App: React.FC = () => {
   // https://day.js.org/docs/en/plugin/relative-time
   dayjs.extend(relativeTime);
 
+  console.log("Env | Version --- ", appEnv, pjson.version);
   return (
     <IonApp>
       <IonRouterOutlet>
