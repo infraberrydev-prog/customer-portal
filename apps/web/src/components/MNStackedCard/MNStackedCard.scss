@@ -160,51 +160,6 @@
     top: 125px;
     z-index: 4;
   }
-
-  &.member-card-small {
-    width: 78px;
-    height: 46px;
-    padding: 2px;
-    border-radius: 2px;
-    border: 0.5px;
-    .mdeflex-img-bg {
-      box-shadow: none;
-    }
-    .mdeflex-img-company-container {
-      margin-top: -10px;
-      .mdeflex-img-company {
-        &.placeholder {
-          max-width: 25px;
-          max-height: 5px;
-        }
-      }
-      ion-img::part(image) {
-        width: 100%;
-        max-width: 220px;
-        max-height: 5px;
-      }
-    }
-    .member-id-card-info {
-      gap: 4px;
-      z-index: 2;
-      .member-id-name {
-        color: #21272a;
-        font-size: 3px;
-        font-weight: 700;
-      }
-      .member-id-org-name {
-        color: #21272a;
-        font-size: 2px;
-        font-weight: 500;
-      }
-    }
-
-    .member-id {
-      color: #666668;
-      font-size: 4px;
-      font-weight: 600;
-    }
-  }
 }
 .mdeflex-other-card {
   position: relative;

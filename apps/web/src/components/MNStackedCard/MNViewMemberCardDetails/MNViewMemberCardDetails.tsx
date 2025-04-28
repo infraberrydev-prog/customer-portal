@@ -20,11 +20,12 @@ import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import //MNStackedCard, 
-{ iMNStackedCardDetails } from "../MNStackedCard";
+import {
+  //MNStackedCard,
+  iMNStackedCardDetails,
+} from "../MNStackedCard";
+import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
-
-
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
 interface iViewMemberCardDetails {
@@ -59,7 +60,9 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
         src={closeOutline}
-        className={`mn-close-card ${selectedThumbnail > 1 ? "other-card-close" : ""}`}
+        className={`mn-close-card ${
+          selectedThumbnail > 1 ? "other-card-close" : ""
+        }`}
         onClick={hideDialog}
       />
       <IonIcon
@@ -200,8 +203,9 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                   setSelectedThumbnail(index + 1);
                 }}
               >
-                {/* <MNStackedCard cards={[card]} isThumbnail/> */}
-                <SiteLogo className="mn-site-logo" />
+                <IonImg src={genericThumbnail} />
+                <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
+                <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
               </div>
             ) : (
               <IonImg
