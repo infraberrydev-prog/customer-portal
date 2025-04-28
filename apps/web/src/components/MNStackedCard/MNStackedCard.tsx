@@ -23,10 +23,9 @@ export interface iMNStackedCardDetails {
 }
 interface iMNStackedCard {
   cards: iMNStackedCardDetails[];
-  isThumbnail?: boolean;
 }
 
-const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
+const MNStackedCard = ({ cards }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
   const memberData = useMemberData();
@@ -47,14 +46,12 @@ const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
             <div
               className={`mediflex-card-content ${breakpoint} ${
                 cards.length > 1 ? "stack-card" : ""
-              } ${isThumbnail ? "member-card-small" : ""}`}
+              }`}
               onClick={() => {
-                if (!isThumbnail) {
-                  showDialog({
-                    dialogComponent: <MNViewMemberCardDetails cards={cards} />,
-                    hideCloseBtn: true,
-                  });
-                }
+                showDialog({
+                  dialogComponent: <MNViewMemberCardDetails cards={cards} />,
+                  hideCloseBtn: true,
+                });
               }}
             >
               <IonImg className="mdeflex-img-bg" src={mediflexCard} />

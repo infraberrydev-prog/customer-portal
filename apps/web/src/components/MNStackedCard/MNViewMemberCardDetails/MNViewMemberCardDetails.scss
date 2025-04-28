@@ -304,10 +304,37 @@ ion-modal:has(.mn-card-details-container) {
 }
 
 .mn-medicard-thumbnail-card {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  .mn-site-logo {
-    width: 100%;
+
+  .mn-thumbnail-sitelogo-placeholder {
+    position: absolute;
+    width: 15px;
+    height: 10px;
+    left: 2px;
+    top: 0px;
+  }
+  .mn-thumbnail-sitelogo-watermark {
+    position: absolute;
+    margin: auto;
+    width: 30px;
+    height: 20px;
+    opacity: 0.1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  &.active-thumbnail {
+    .mn-thumbnail-sitelogo-placeholder {
+      width: 20px;
+      height: 10px;
+    }
+    .mn-thumbnail-sitelogo-watermark {
+      width: 50px;
+    }
   }
 }
