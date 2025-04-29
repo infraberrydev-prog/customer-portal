@@ -34,21 +34,21 @@ export const DEFAULT_REGEX_SEARCH_VALIDATION = /^[A-Za-z0-9 ñÑ,.'&-]+$/;
 export const DEFAULT_PATTERN = (fieldName: string) => ({
   pattern: {
     value: DEFAULT_REGEX_VALIDATION, // (?!.*\s{2,}) prevent two or more consecutive spaces
-    message: `Invalid ${fieldName}`,
+    message: `Invalid ${fieldName.toLocaleLowerCase()}`,
   },
 });
 
 export const SUFFIX_EXTN_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[IVJRSivjrs.,]+$/,
-    message: `Invalid ${fieldName}`,
+    message: `Invalid ${fieldName.toLocaleLowerCase()}`,
   },
 });
 
 export const ID_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^[A-Za-z0-9-]{1,13}$/,
-    message: `Invalid ${fieldName}`,
+    message: `Invalid ${fieldName.toLocaleLowerCase()}`,
   },
 });
 
@@ -64,6 +64,6 @@ export const currencyRangeValidator =
 export const DEFAULT_NAME_PATTERN = (fieldName: string) => ({
   pattern: {
     value: /^(?!\s*$)(?!.*\s{2,})(N\/A|[A-Za-zÑñ0-9.,'\- ]+)$/, // (?!.*\s{2,}) prevent two or more consecutive spaces
-    message: `Invalid ${fieldName}`,
+    message: `Invalid ${fieldName.toLocaleLowerCase()}`,
   },
 });
