@@ -4,7 +4,7 @@
   // max-width: 393px;
   height: 160px;
   // min-height: 225px;
-  padding: 0px 15px 10px;
+  padding: 10px 15px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -94,11 +94,12 @@
         max-width: 93px;
         max-height: 50px;
       }
-    }
-    ion-img::part(image) {
-      width: 100%;
-      max-width: 220px;
-      max-height: 50px;
+      &::part(image) {
+        width: 100%;
+        max-width: 120px;
+        max-height: 32px;
+        object-fit: contain;
+      }
     }
   }
 
