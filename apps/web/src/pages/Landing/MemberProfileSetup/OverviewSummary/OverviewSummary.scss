@@ -1,0 +1,87 @@
+.step-five-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  padding-top: 40px;
+  height: 100%;
+  .row-item,
+  .row-item-empty {
+    width: 100%;
+    min-width: 138px;
+    max-width: 300px;
+    &.row-item.emergency-address {
+      max-width: 600px;
+      .mn-key-value.mn-elipsis {
+        text-wrap: wrap;
+      }
+    }
+    &.full {
+      max-width: unset;
+    }
+    .mn-key-text {
+      font-size: 1rem;
+      margin: 0.5rem 0 0.1rem 0;
+    }
+    .mn-key-value {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: rgb(0, 0, 0);
+    }
+  }
+  &.mobile {
+    padding: 16px;
+    .confirm-details-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .confirm-description {
+      font-size: 16px;
+    }
+    .confirm-description {
+      font-size: 16px;
+    }
+    .row-item {
+      gap: 0;
+    }
+    .mn-key-text {
+      font-size: 12px;
+      margin: 0;
+    }
+    .mn-key-value {
+      font-size: 14px;
+    }
+  }
+  .content-details-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1rem;
+  }
+}
+
+.face-bio-gradient {
+  padding: 4px;
+  border-radius: 50%;
+  display: inline-block;
+  background: #24ce91;
+  background: -webkit-linear-gradient(#24ce91, #52a1ff, #509ffd, #3e8bed);
+  background: -o-linear-gradient(#24ce91, #52a1ff, #509ffd, #3e8bed);
+  background: -moz-linear-gradient(#24ce91, #52a1ff, #509ffd, #3e8bed);
+  background: linear-gradient(#24ce91, #52a1ff, #509ffd, #3e8bed);
+  margin: var(--spacing-5xl, 30px);
+}
+
+.face-bio-photo::part(image) {
+  object-fit: cover;
+  object-position: center;
+  height: 200px;
+  width: 200px;
+  border-radius: 50%;
+}
+
+.e-signature-photo {
+  max-width: 150px;
+  height: 65px;
+  object-fit: contain;
+}
