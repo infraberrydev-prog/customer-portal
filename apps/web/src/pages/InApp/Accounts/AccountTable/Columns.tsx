@@ -12,8 +12,6 @@ import {
 } from "../../../../components/Table/MNDataTable/MNDataTable";
 import { MobileCustomColumnDef } from "components/Table/MNMobileDataTable/MNMobileDataTable";
 import { IAccountsColumn } from "../Accounts";
-import ROUTES_URL from "routes/constants/routes";
-import { Link } from "react-router-dom";
 import { ellipsisVertical } from "ionicons/icons";
 import { useMNDialogStore as DialogStore } from "components/MNDialog/store";
 import AccountReactivateDeactivateDialog from "../AccountReactivateDeactivateDialog/AccountReactivateDeactivateDialog";
@@ -25,9 +23,7 @@ export const TransactionsColumns: CustomColumnDef<IAccountsColumn>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<IAccountsColumn>) => (
       <div>
-        <Link className="mn-link-style" to={ROUTES_URL.accounts.accountDetails}>
-          <IonLabel>{row.original.name}</IonLabel>
-        </Link>
+        <IonLabel>{row.original.name}</IonLabel>
       </div>
     ),
   },
@@ -144,9 +140,7 @@ export const TransactionsMobileColumns: MobileCustomColumnDef<IAccountsColumn>[]
       hideLabel: true,
       Cell: ({ row }) => (
         <div className="mn-mobile-data-header-menu">
-          <Link className="mn-link-style" to={ROUTES_URL.accounts.accountDetails}>
-            <IonLabel>{row.name}</IonLabel>
-          </Link>
+          <IonLabel>{row.name}</IonLabel>
         </div>
       ),
       Actions: ({ row }) => {

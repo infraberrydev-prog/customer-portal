@@ -289,3 +289,9 @@ export interface ViewKppDependentInformation
   dependent_first_choice_provider_location_name: string;
   dependent_second_choice_provider_location_name: string;
 }
+
+export interface MemberProfileDisplay {
+  currentStep: number;
+  isCompleted: boolean;
+  memberProfile: iMemberDetails;
+}
