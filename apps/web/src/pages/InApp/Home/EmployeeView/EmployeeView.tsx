@@ -9,9 +9,12 @@ import { useBreakpoint } from "../../../../utils/global";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
-import MemberCard from "./MemberCard/MemberCard";
+// import MemberCard from "./MemberCard/MemberCard";
+import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
+import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { useMemo } from "react";
-
+import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 const HOME_OPTIONS = [
   {
     title: "View Your Verified IDs",
@@ -28,6 +31,17 @@ const HOME_OPTIONS = [
     url: ROUTES_URL.profile.index,
   },
 ];
+
+const STACKED_CARDS = [
+  {
+    type: "MemberCard",
+  },
+  {
+    type: "OtherCard",
+    frontSrc: philHealthIdFront,
+    backSrc: philHealthIdBack,
+  },
+] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
   const { authUser, userKppProfile } = useAuthStore();
@@ -49,8 +63,10 @@ const EmployeeView = () => {
           </IonLabel>
         </div>
         <div className="card-container">
-          <MemberCard />
-          <div className="employee-options mn-card secondary mn-bd-color">
+          <div className="card-stacks-container">
+            <MNStackedCard cards={STACKED_CARDS} />
+          </div>
+          <div className="employee-options secondary mn-bd-color">
             {HOME_OPTIONS.map((option, index) => (
               <div className="employee-option" key={index}>
                 <IonLabel

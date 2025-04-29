@@ -174,6 +174,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                 <div className="mn-no-input-chck">
                   <IonCheckbox
                     className="mn-no-checkbox"
+                    mode="md"
                     checked={noInputValue}
                     onIonChange={() => setNoInputValue((prev) => !prev)}
                   />

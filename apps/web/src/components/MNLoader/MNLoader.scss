@@ -1,0 +1,25 @@
+.mn-loader {
+  --background: transparent;
+  --spinner-color: white;
+  --backdrop-opacity: 0.7;
+  ion-backdrop {
+    background-color: var(--ion-color-medium);
+    // display: unset; //! do not remove this, this will fix the issue with toast interfering with loading backdrop
+  }
+  .loading-wrapper {
+    display: flex;
+    flex-direction: column;
+    box-shadow: unset;
+
+    ion-spinner {
+      height: 25dvw;
+      width: 25dvw;
+    }
+
+    .loading-content {
+      text-align: center;
+      color: white;
+      text-transform: uppercase;
+    }
+  }
+}

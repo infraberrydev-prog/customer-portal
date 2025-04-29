@@ -1,0 +1,174 @@
+.mediflex-card-content {
+  position: relative;
+  width: 280px;
+  // max-width: 393px;
+  height: 160px;
+  // min-height: 225px;
+  padding: 0px 15px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: #e6effa !important;
+  background: linear-gradient(
+      122.45deg,
+      rgba(192, 202, 205, 0.765) 7.19%,
+      #e6eef1 47.94%,
+      #d5dfe27e 67.83%,
+      #fff 95.65%
+    ),
+    radial-gradient(
+      38.95% 44.81% at 75.38% 57.71%,
+      rgba(217, 224, 226, 0.5) 0%,
+      rgba(255, 255, 255, 0.5) 70%
+    );
+
+  box-shadow: 0px 3.27px 3.27px 0px #00000026;
+
+  border: 0.9px solid #60656d;
+
+  .member-name {
+    color: #21272a;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .member-id-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 2;
+    .member-id-name {
+      color: #21272a;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .member-id-org-name {
+      color: #21272a;
+      font-size: 9.31px;
+      font-weight: 500;
+    }
+  }
+
+  .member-id {
+    color: #666668;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .mdeflex-img-bg {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: -1.27px -1.27px 0.55px 0px #0000001a inset,
+      1.27px 1.37px 0.55px 0px #ffffff66 inset;
+  }
+
+  .mdeflex-img-bg-logo {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    height: 100%;
+    width: 100%;
+    max-width: 340px;
+    max-height: 150px;
+    opacity: 0.1;
+  }
+
+  .mdeflex-img-company-container {
+    z-index: 2;
+    .mdeflex-img-company {
+      z-index: 2;
+      &.placeholder {
+        width: 100%;
+        max-width: 93px;
+        max-height: 50px;
+      }
+    }
+    ion-img::part(image) {
+      width: 100%;
+      max-width: 220px;
+      max-height: 50px;
+    }
+  }
+
+  .mdeflex-img-company-watermark {
+    position: absolute;
+    margin: auto;
+    // padding: 1rem 1.5rem;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    height: 90%;
+    width: 80%;
+    opacity: 0.15;
+    &.mniDefault {
+      opacity: 1;
+    }
+  }
+
+  .qr-container {
+    display: flex;
+    justify-content: end;
+    .mdeflex-img-qr {
+      padding: 3px;
+      border-radius: 2px;
+      background-color: #fff;
+      width: 51px;
+      height: 51px;
+    }
+  }
+  &.mobile,
+  &.tablet {
+    &.stack-card:nth-child(1) {
+      top: 70px;
+    }
+  }
+
+  &.stack-card:nth-child(1) {
+    position: absolute;
+    top: 50px;
+    z-index: 1;
+  }
+
+  &.stack-card:nth-child(2) {
+    position: absolute;
+    top: 75px;
+    z-index: 2;
+  }
+
+  &.stack-card:nth-child(3) {
+    position: absolute;
+    top: 100px;
+    z-index: 3;
+  }
+
+  &.stack-card:nth-child(4) {
+    position: absolute;
+    top: 125px;
+    z-index: 4;
+  }
+}
+.mdeflex-other-card {
+  position: relative;
+  width: 280px;
+  height: 160px;
+  border-radius: 11px;
+  border: 1.5px solid #d6d7d8;
+
+  &::part(image) {
+    object-fit: fill;
+  }
+}
