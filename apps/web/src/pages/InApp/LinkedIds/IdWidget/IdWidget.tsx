@@ -7,7 +7,6 @@ import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
 import { addOutline } from "ionicons/icons";
-import ShareInfoConsentDialog from "pages/InApp/MemberManagement/ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
@@ -28,6 +27,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { checkConsent } from "services/auth";
 import { AxiosError } from "axios";
 import { ConsentModuleType } from "../../../../types/Global/global";
+import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 
 interface IdWidgetProps {
   title?: string;

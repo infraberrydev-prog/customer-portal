@@ -135,7 +135,10 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
                 if (isEmpty(value) && rules && rules?.required) {
                   setError(name, {
                     type: "required",
-                    message: "This field is required.",
+                    message:
+                      rules && rules.required && !isEmpty(rules.required)
+                        ? String(rules.required) ?? ""
+                        : "This field is required.",
                   });
                 }
               }}
@@ -156,7 +159,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
                 })}
             </IonSelect>
             {hasErrors && (
-              <span className="mn-select-error-helper danger">
+              <span className="mn-select-error-helper">
                 {errors[name] && (errors[name]?.message as string)
                   ? (errors[name]?.message as string)
                   : "Input invalid"}

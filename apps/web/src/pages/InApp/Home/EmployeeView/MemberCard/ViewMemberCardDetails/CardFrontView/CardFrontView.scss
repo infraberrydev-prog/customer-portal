@@ -1,4 +1,3 @@
-
 .vmc-details-body {
   display: flex;
   flex-direction: column;
@@ -18,7 +17,8 @@
     margin-bottom: 5px;
   }
 
-  .fields {
+  .cf-fields {
+    width: 100%;
     margin-bottom: 5px;
     .col-6 {
       width: 50%;

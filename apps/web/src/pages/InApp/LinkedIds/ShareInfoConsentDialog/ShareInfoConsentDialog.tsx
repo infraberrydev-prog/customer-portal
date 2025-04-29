@@ -8,8 +8,6 @@ import {
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
 import { acceptConsent } from "services/auth";
 import { getApiErrorMsg } from "utils/global";
@@ -34,7 +32,6 @@ const ShareInfoConsentDialog = ({
   const { hideDialog } = useMNDialogStore();
   // const { setAuthUser } = useAuthStore();
 
-  const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iConsentForm>({
     reValidateMode: "onChange",
@@ -58,9 +55,9 @@ const ShareInfoConsentDialog = ({
         isAccepted: watchCheckTerms,
       });
 
-      onClickAgreeRoute
-        ? onClickAgreeRoute()
-        : goTo(ROUTES_URL.memberManagement.addMember); // make konsulta profile as default;
+      if (onClickAgreeRoute) {
+        onClickAgreeRoute();
+      }
       hideDialog();
     } catch (error) {
       console.log("error -- ", error);

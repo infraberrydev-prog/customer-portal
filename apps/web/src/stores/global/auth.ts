@@ -1,7 +1,5 @@
 import { persist } from "zustand/middleware";
 import { createWithEqualityFn } from "zustand/traditional";
-import { PAGE_VIEW_CONFIG } from "../../types/Global/constants";
-import { PageView } from "../../types/Global/global";
 import {
   AuthToken,
   AuthUser,
@@ -17,9 +15,6 @@ export interface State {
 
   userKppProfile: null | ViewKppInformation;
   setUserKppProfile: (userKppProfile: null | ViewKppInformation) => void;
-
-  pageView: PageView;
-  setPageView: (pageView: PageView) => void;
 
   //TODO: transfer this in Permission somewhere... once API okay
   userAllowedUrls: string[];
@@ -37,9 +32,6 @@ export const useAuthStore = createWithEqualityFn<
       authUser: null,
       setAuthUser: (authUser) => set({ authUser }),
 
-      pageView: PAGE_VIEW_CONFIG.employee,
-      setPageView: (pageView: PageView) => set({ pageView }),
-
       authToken: null,
       setAuthToken: (authToken: null | AuthToken) => set({ authToken }),
 
@@ -52,7 +44,6 @@ export const useAuthStore = createWithEqualityFn<
           authUser: null,
           userKppProfile: null,
           authToken: null,
-          pageView: PAGE_VIEW_CONFIG.employee,
           userAllowedUrls: [],
         }),
 

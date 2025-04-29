@@ -18,6 +18,8 @@ interface iConsentForm {
   chkPolicy: boolean;
 }
 
+const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
+
 const ConsentDialog = () => {
   const { hideDialog } = useMNDialogStore();
   // const { setAuthUser } = useAuthStore();
@@ -60,9 +62,21 @@ const ConsentDialog = () => {
           <FormProvider {...useFormMethods}>
             <div className="chk-lbl-ctnr">
               <MNFormCheckbox {...chkTermsField} />
-              <a className="text-terms-policy">Terms & Condition</a>
+              <a
+                className="text-terms-policy"
+                href={`${MAIN_WEB_URL}terms-and-conditions`}
+                target="_blank"
+              >
+                Terms & Condition
+              </a>
               and
-              <a className="text-terms-policy">Privacy Policy</a>
+              <a
+                className="text-terms-policy"
+                href={`${MAIN_WEB_URL}privacy-policy`}
+                target="_blank"
+              >
+                Privacy Policy
+              </a>
             </div>
           </FormProvider>
         </div>

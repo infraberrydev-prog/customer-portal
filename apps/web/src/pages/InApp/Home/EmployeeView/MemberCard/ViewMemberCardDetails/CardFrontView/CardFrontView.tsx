@@ -42,7 +42,7 @@ const CardFrontView = () => {
   return (
     <div className="vmc-details-body">
       <IonLabel className="vmc-details-title">Personal Information</IonLabel>
-      <div className="mn-flex wrap fields">
+      <div className="cf-fields mn-flex wrap">
         <div className="col-6">
           <KeyValuePair keyText="Gender" value={memberData.gender} />
         </div>
@@ -54,14 +54,16 @@ const CardFrontView = () => {
         </div>
       </div>
 
-      <div className="mn-flex wrap fields">
+      <div className="mn-flex wrap">
         <KeyValuePair
           keyText="Street Address"
-          value={memberData.streetAddress}
+          // value={memberData.streetAddress}
+          className="cf-fields"
+          value="Street Address Street Address Street Address Street Address Street Address Street Address"
         />
       </div>
 
-      <div className="mn-flex wrap fields">
+      <div className="cf-fields mn-flex wrap">
         <div className="col-6">
           <KeyValuePair keyText="Barangay" value={memberData.barangay} />
         </div>
@@ -73,7 +75,7 @@ const CardFrontView = () => {
         </div>
       </div>
 
-      <div className="mn-flex wrap fields">
+      <div className="cf-fields mn-flex wrap">
         <div className="col-6">
           <KeyValuePair keyText="Province" value={memberData.province} />
         </div>
@@ -82,7 +84,7 @@ const CardFrontView = () => {
         </div>
       </div>
 
-      <div className="mn-flex wrap fields">
+      <div className="cf-fields mn-flex wrap">
         <div className="col-6">
           <KeyValuePair
             keyText="Email Address"

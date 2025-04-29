@@ -1,9 +1,8 @@
 .vmc-details-body {
-
   &.large-margin-top {
     margin-top: 30px;
   }
-  .fields {
+  .cf-fields {
     .no-ellipsis {
       .mn-ellipsis {
         text-wrap: auto;
@@ -14,7 +13,7 @@
   .sign-back-cntr {
     .e-signature-cntr {
       .e-sign-label {
-        color: #A3A7AB;
+        color: #a3a7ab;
         font-weight: 400;
         font-size: 12px;
       }
@@ -25,7 +24,7 @@
       }
 
       .e-sign-name {
-        color: #1F2328;
+        color: #1f2328;
         font-size: 14px;
         font-weight: 400;
       }

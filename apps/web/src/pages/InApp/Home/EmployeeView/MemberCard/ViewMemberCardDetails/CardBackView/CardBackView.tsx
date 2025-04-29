@@ -19,7 +19,7 @@ const CardBackView = () => {
           <IonLabel className="vmc-details-title">
             Employment Information
           </IonLabel>
-          <div className="mn-flex wrap fields">
+          <div className="cf-fields mn-flex wrap">
             <div className="col-6">
               <KeyValuePair
                 keyText="Employee Number"
@@ -33,16 +33,16 @@ const CardBackView = () => {
               />
             </div>
           </div>
-          <div className="mn-flex wrap fields">
+          <div className="cf-fields mn-flex wrap">
             <KeyValuePair keyText="Hire Date" value={memberData.dateHired} />
           </div>
-          <div className="mn-flex wrap fields">
+          <div className="cf-fields mn-flex wrap">
             <KeyValuePair
               keyText="Organization Contact Number"
               value={String(formatContactNumber(memberData.orgContactNumber))}
             />
           </div>
-          <div className="mn-flex wrap fields">
+          <div className="cf-fields mn-flex wrap">
             <KeyValuePair
               className="no-ellipsis"
               keyText="Organization Address"
@@ -73,17 +73,17 @@ const CardBackView = () => {
         <IonLabel className="vmc-details-title">
           In case of emergency, please notify:
         </IonLabel>
-        <div className="mn-flex wrap fields">
+        <div className="cf-fields mn-flex wrap">
           <KeyValuePair keyText="Full Name" value={memberData.emergencyName} />
         </div>
-        <div className="mn-flex wrap fields">
+        <div className="cf-fields mn-flex wrap">
           <KeyValuePair
             keyText="Address"
             className="no-ellipsis"
             value={memberData.emergencyAddress}
           />
         </div>
-        <div className="mn-flex wrap fields">
+        <div className="cf-fields mn-flex wrap">
           <KeyValuePair
             keyText="Mobile Number"
             value={memberData.emergencyMobileNumber}
