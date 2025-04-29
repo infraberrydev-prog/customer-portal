@@ -10,8 +10,10 @@ import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider
 import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
 import { VERIFY_IDS_CONFIG } from "types/Global/constants";
-import QRCode from "react-qr-code";
+// import QRCode from "react-qr-code";
+import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
+import Logo from "assets/logo.svg";
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const CardFrontView = () => {
@@ -33,7 +35,7 @@ const CardFrontView = () => {
     <>
       <div className="mn-vmc-details-body">
         <div className="mn-vmc-qr-card">
-          <QRCode
+          {/* <QRCode
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
               .replace(":id", memberData.id)}`}
@@ -41,6 +43,15 @@ const CardFrontView = () => {
             size={144}
             style={{ height: "auto", maxWidth: "100%" }}
             viewBox={`0 0 144 144`}
+          /> */}
+          <QRCode
+            value={`${APP_URL}${ROUTES_URL.member.certificate
+              .replace(/^\//, "")
+              .replace(":id", memberData.id)}`}
+            logoImage={Logo}
+            logoWidth={50}
+            logoHeight={10}
+            logoPadding={2}
           />
         </div>
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
@@ -125,16 +136,13 @@ const CardFrontView = () => {
           <div className="col-6">
             <KeyValuePair
               keyText="Organization Name"
-              value={authUser?.employmentInformation.account.name || '--'}
+              value={authUser?.employmentInformation.account.name || "--"}
             />
           </div>
         </div>
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair
-              keyText="Dependents"
-              value={'Johnny S. Dela Cruz'}
-            />
+            <KeyValuePair keyText="Dependents" value={"Johnny S. Dela Cruz"} />
           </div>
         </div>
       </div>
