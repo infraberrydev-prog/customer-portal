@@ -1,20 +1,16 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import isEmpty from "lodash/isEmpty";
-// import QRCode from "react-qr-code";
 import "./MNStackedCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useBreakpoint } from "utils/global";
-// import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
-// import { validIdsType } from "types/Global/constants";
 import { Fragment } from "react";
 
-// const APP_URL = import.meta.env.VITE_APP_URL;
 type CardTypes = "MemberCard" | "OtherCard" 
 export interface iMNStackedCardDetails {
   type: CardTypes;

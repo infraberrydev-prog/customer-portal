@@ -1,5 +1,4 @@
 import { useState, Fragment, useEffect } from "react";
-// import QRCode from "react-qr-code";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import {
   eyeOffOutline,
@@ -15,18 +14,15 @@ import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-// import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import {
-  //MNStackedCard,
   iMNStackedCardDetails,
 } from "../MNStackedCard";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
-// const APP_URL = import.meta.env.VITE_APP_URL;
 
 interface iViewMemberCardDetails {
   cards: iMNStackedCardDetails[];
@@ -140,18 +136,6 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                 </IonLabel>
               </div>
             </div>
-            {/* <div className="mn-vmc-member-card-cta">
-            <MNButton onClick={() => setShowFrontView(!showFrontView)}>{`Show ${
-              !showFrontView ? "Front" : "Back"
-            } ID`}</MNButton>
-            <MNButton
-              onClick={hideDialog}
-              fill="outline"
-              className={`mn-vmc-member-card-cta-close `}
-            >
-              Close ID
-            </MNButton>
-          </div> */}
           </div>
         </div>
       ) : (
