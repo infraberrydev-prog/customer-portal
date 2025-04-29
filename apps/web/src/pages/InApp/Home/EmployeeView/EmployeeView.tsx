@@ -14,7 +14,7 @@ import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { useMemo } from "react";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
-
+import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 const HOME_OPTIONS = [
   {
     title: "View Your Verified IDs",
@@ -37,11 +37,11 @@ const STACKED_CARDS = [
     type: "MemberCard",
   },
   {
-    type: "others",
+    type: "OtherCard",
     frontSrc: philHealthIdFront,
     backSrc: philHealthIdBack,
   },
-];
+] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
   const { authUser, userKppProfile } = useAuthStore();

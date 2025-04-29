@@ -15,9 +15,9 @@ import { includes } from "lodash";
 import { Fragment } from "react";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
-
+type CardTypes = "MemberCard" | "OtherCard" 
 export interface iMNStackedCardDetails {
-  type: string;
+  type: CardTypes;
   frontSrc?: string;
   backSrc?: string;
 }
