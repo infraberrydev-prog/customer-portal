@@ -1,0 +1,38 @@
+.modal-cancel-content {
+  background-color: white;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  justify-content: center;
+  color: #000;
+  width: 100%;
+  max-width: 35rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+  .alert-circle-background {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    margin: 0.5rem 0.5rem 0.5rem 40%;
+    background-color: #fffbe6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(50%);
+  }
+
+  .alert-circle {
+    --color: #e8c205;
+    z-index: 10;
+  }
+
+  .modal-cancel-header-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .modal-cancel-header-description {
+    margin: 0.75rem 1rem 1.25rem 1rem;
+    text-align: center;
+  }
+}

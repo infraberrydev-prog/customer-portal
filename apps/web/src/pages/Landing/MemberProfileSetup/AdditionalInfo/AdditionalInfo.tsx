@@ -184,7 +184,7 @@ const AdditionalInfo = () => {
     //         queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
     //       });
     //       setAdditionalInfoDetails(data);
-    //       setCurrentSteps(RENDER_PAGE.stepFive);
+    setCurrentSteps(RENDER_PAGE.stepFour);
     //     }
     //     setFormLoading(false);
     //   }
@@ -250,7 +250,7 @@ const AdditionalInfo = () => {
     !isEmpty(watchForms.motherMiddleName) &&
     watchForms.personalEmail;
 
-  if (currentSteps !== RENDER_PAGE.stepFour) return;
+  if (currentSteps !== RENDER_PAGE.stepThree) return;
   return (
     <div className={`step-2-card ${breakpoint}`}>
       <div className="form-title-desc dark">
@@ -291,6 +291,7 @@ const AdditionalInfo = () => {
           </MNButton>
           <MNButton
             fill="outline"
+            color="primary"
             onClick={() => setCurrentSteps(RENDER_PAGE.stepThree)}
             isFormComponent
           >

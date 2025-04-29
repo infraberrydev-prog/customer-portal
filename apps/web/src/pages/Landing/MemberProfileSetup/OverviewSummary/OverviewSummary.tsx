@@ -3,19 +3,22 @@ import "./OverviewSummary.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMemberProfileSetupStore } from "../store";
 import { useBreakpoint } from "utils/global";
-// import { useMNStepperStore } from "../../../../components/MNStepper/useMNStepperStore";
+// import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 // import { RENDER_PAGE } from "../config";
-// import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-// import ROUTES_URL from "../../../../routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+// import ROUTES_URL from "routes/constants/routes";
 import { useMemo } from "react";
 import { shallow } from "zustand/shallow";
 // import { AxiosError } from "axios";
-// import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
-// import { useFormsStore } from "../../../../stores/global/forms";
-// import { submitConfirmedProfile } from "../../../../services/members";
-// import { queryClient } from "../../../../routes/RouterQuery";
+// import { showToast } from "components/MNToastMessage/MNToastMessage";
+// import { useFormsStore } from "stores/global/forms";
+// import { submitConfirmedProfile } from "services/members";
+// import { queryClient } from "routes/RouterQuery";
 import { formatContactNumber } from "utils/lib/common";
-import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValuePair";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { RENDER_PAGE } from "../config";
+import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
+import ROUTES_URL from "../../../../routes/constants/routes";
 // import { useCompletedSetupStore } from "../../CompletedSetup/store";
 
 const OverviewSummary = () => {
@@ -34,16 +37,9 @@ const OverviewSummary = () => {
   //   shallow
   // );
   // const { setFormLoading } = useFormsStore();
-  // const { currentSteps, setCurrentSteps } = useMNStepperStore();
-  // const { goTo } = useNavigateAnimation();
+  const { currentSteps, setCurrentSteps } = useMNStepperStore();
+  const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
-
-  const faceBioPhoto = useMemo(() => {
-    return (
-      memberProfileDetails &&
-      memberProfileDetails.memberProfile.biometrics.faceBiometricsUrl
-    );
-  }, [memberProfileDetails]);
 
   const eSigPhoto = useMemo(() => {
     return (
@@ -66,7 +62,7 @@ const OverviewSummary = () => {
     //         queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
     //       });
     //       setCompletedMemberProfileDetails(memberProfileDetails);
-    //       goTo(ROUTES_URL.memberProfileSetup.completedSetup);
+    goTo(ROUTES_URL.account.completedSetup);
     //     }
     //   }
     // } catch (error) {
@@ -79,27 +75,16 @@ const OverviewSummary = () => {
     // }
   };
   console.log("STEP 5, overview -- ", memberProfileDetails);
-  // if (
-  //   currentSteps !== RENDER_PAGE.stepFive &&
-  //   memberProfileDetails &&
-  //   faceBioPhoto &&
-  //   eSigPhoto
-  // )
-  //   return;
+  if (currentSteps !== RENDER_PAGE.stepFour) return;
   return (
     <div className={`step-five-container ${breakpoint}`}>
       <div className="mn-flex column item-center">
-        <IonLabel className="welcome-header-title">
-          Member Profile Setup Overview
-        </IonLabel>
-        <IonLabel className="confirm-description">
-          Confirm your information.
-        </IonLabel>
-        {faceBioPhoto && (
-          <div className="face-bio-gradient">
-            <IonImg src={faceBioPhoto} className="face-bio-photo" />
-          </div>
-        )}
+        <div className="form-title-desc dark">
+          <IonLabel className="form-title">
+            Member Profile Setup Overview
+          </IonLabel>
+          <IonLabel className="form-desc">Confirm your information.</IonLabel>
+        </div>
       </div>
       <div className="content-details-container">
         <div>
@@ -224,14 +209,15 @@ const OverviewSummary = () => {
           />
         </div>
       </div>
-      <div className="confirm-btn">
+      <div className="mn-flex column gap-8">
         <MNButton onClick={handleConfirm} isFormComponent>
           Confirm
         </MNButton>
         <MNButton
           fill="outline"
+          color="primary"
           onClick={() => {
-            // setCurrentSteps(RENDER_PAGE.stepFour);
+            setCurrentSteps(RENDER_PAGE.stepThree);
           }}
           isFormComponent
         >

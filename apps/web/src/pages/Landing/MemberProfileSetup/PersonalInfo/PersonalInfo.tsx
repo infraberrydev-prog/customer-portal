@@ -4,20 +4,20 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import StepOneConfirm from "./StepOneConfirm/StepOneConfirm";
-// import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-// import ROUTES_URL from "../../../../routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 import { RENDER_PAGE } from "../config";
-import { useFormsStore } from "../../../../stores/global/forms";
-// import { confirmMemberData } from "../../../../services/members";
+import { useFormsStore } from "stores/global/forms";
+// import { confirmMemberData } from "services/members";
 // import { useMemberProfileSetupStore } from "../store";
 // import { shallow } from "zustand/shallow";
-// import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+// import { showToast } from "components/MNToastMessage/MNToastMessage";
 // import { AxiosError } from "axios";
-// import { queryClient } from "../../../../routes/RouterQuery";
+// import { queryClient } from "routes/RouterQuery";
 
 const PersonalInfo = () => {
   const breakpoint = useBreakpoint();
-  // const { goTo } = useNavigateAnimation();
+  const { goTo } = useNavigateAnimation();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { formLoading, setFormLoading } = useFormsStore();
   // const { memberProfileDetails } = useMemberProfileSetupStore((store) => {
@@ -67,8 +67,9 @@ const PersonalInfo = () => {
             </MNButton>
             <MNButton
               fill="outline"
+              color="primary"
               onClick={() => {
-                // goTo(ROUTES_URL.memberProfileSetup.cancelSetup);
+                goTo(ROUTES_URL.account.cancelSetup);
               }}
               disabled={formLoading}
             >

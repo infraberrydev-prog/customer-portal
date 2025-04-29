@@ -103,7 +103,7 @@ const ESigInfo = () => {
     //           queryClient.invalidateQueries({
     //             queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
     //           });
-    //           setCurrentSteps(RENDER_PAGE.stepFour);
+    setCurrentSteps(RENDER_PAGE.stepThree);
     //         }
     //       }
     //       setFormLoading(false);
@@ -119,7 +119,7 @@ const ESigInfo = () => {
     // }
   };
 
-  if (currentSteps !== RENDER_PAGE.stepThree) return;
+  if (currentSteps !== RENDER_PAGE.stepTwo) return;
   return (
     <div className={`step-4-card ${breakpoint}`}>
       <div className="form-title-desc dark">
@@ -165,7 +165,12 @@ const ESigInfo = () => {
           <MNButton onClick={handleSubmitESignature}>Next</MNButton>
         )}
         {isEmpty(eSigPhoto) ? (
-          <MNButton fill="outline" onClick={handleRetry} disabled={!allowRetry}>
+          <MNButton
+            fill="outline"
+            onClick={handleRetry}
+            disabled={!allowRetry}
+            color="primary"
+          >
             Retry <IonIcon className="retry-icon" src={refresh} />
           </MNButton>
         ) : (
@@ -175,6 +180,7 @@ const ESigInfo = () => {
         {!isEmpty(eSigPhoto) && (
           <MNButton
             fill="outline"
+            color="primary"
             onClick={() => {
               setCurrentSteps(RENDER_PAGE.stepTwo);
             }}
