@@ -292,7 +292,7 @@ const AdditionalInfo = () => {
           <MNButton
             fill="outline"
             color="primary"
-            onClick={() => setCurrentSteps(RENDER_PAGE.stepThree)}
+            onClick={() => setCurrentSteps(RENDER_PAGE.stepTwo)}
             isFormComponent
           >
             Previous
