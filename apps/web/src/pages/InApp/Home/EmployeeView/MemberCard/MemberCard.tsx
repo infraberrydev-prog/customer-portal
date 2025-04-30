@@ -9,7 +9,7 @@ import { useBreakpoint } from "../../../../../utils/global";
 // import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "./provider";
-import { MNIWatermark, SiteLogo } from "../../../../../assets";
+import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
@@ -43,7 +43,7 @@ const MemberCard = () => {
         {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
           <IonImg className="mdeflex-img-company" src={memberData.logoUrl} />
         ) : (
-          <SiteLogo className="mdeflex-img-company placeholder" />
+          <CardLogo className="mdeflex-img-company placeholder" />
         )}
       </div>
 
@@ -67,7 +67,7 @@ const MemberCard = () => {
             src={memberData.logoUrl}
           />
         ) : (
-          <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+          <CardLogo className="mdeflex-img-company-watermark placeholder" />
         )}
       </div>
 

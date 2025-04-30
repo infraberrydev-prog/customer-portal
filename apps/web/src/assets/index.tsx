@@ -40,6 +40,7 @@ import VerifiedIcon from "./verified-icon.svg?react";
 import MediflexSmallLogo from "./mediflex-small-logo.svg?react";
 import MediflexWatermark from "./medilfex-watermark.svg?react";
 import VerifiedGreenIcon from "./verified-icon-green.svg?react";
+import CardLogo from "./card-logo-default.svg?react";
 
 import HeartIcon from "./heart.svg?react";
 import ProductsIcon from "./products.svg?react";
@@ -121,4 +122,5 @@ export {
   MediflexWatermark,
   VerifiedGreenIcon,
   CareTechLogo,
+  CardLogo,
 };

@@ -2,10 +2,14 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1647px;
+  max-width: 80dvw;
   height: 100%;
   min-height: calc(100vh - 132px);
   padding: 24px;
+  &.mobile, 
+  &.tablet {
+    max-width: fit-content;
+  }
 
   .mm-linked-ids-header {
     display: flex;

@@ -1,5 +1,5 @@
-import { memo, useMemo, useEffect } from "react";
 import "./IdWidget.scss";
+import { memo, useMemo, useEffect } from "react";
 import { IonIcon, IonImg, IonLabel, IonButton } from "@ionic/react";
 import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
@@ -34,6 +34,7 @@ import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
+import { CardLogo } from "assets/index";
 
 interface IdWidgetProps {
   title?: string;
@@ -68,24 +69,52 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handlePrevPage,
   } = useMNPagination();
 
-  console.log("authUser: ", authUser);
-
-  useEffect(() => {
-    if (memberLinkedIds && memberLinkedIds.length >= 1) {
-      handleSetTotalRows(memberLinkedIds.length);
-      handleSetTotalPages(Math.ceil(memberLinkedIds.length / 3));
-      if (idWidgetType === "verified") {
-        handleSetTotalRows(memberLinkedIds.length + 1);
-      handleSetTotalPages(Math.ceil((memberLinkedIds.length + 1) / 3));
-      }
+  const includeMemberCardInIds = (): iMemberLinkedId[] => {
+    // const hasVerifiedPhilHealthId = memberLinkedIds?.some(
+    //   (id) =>
+    //     id.type === VERIFY_IDS_CONFIG.philHealthId.id &&
+    //     id.isVerified === true
+    // );
+  
+    if (idWidgetType === "verified" && memberData?.cardNumber) {
+      const memberCardAsLinkedId: iMemberLinkedId = {
+        idNo: memberData.cardNumber,
+        type: "memberCard",
+        description: memberData.employmentCompany,
+        isVerified: true,
+        frontIdUrl: "",
+        backIdUrl: "",
+        dateVerified: memberData.dateIssued,
+        dateCreated: memberData.dateIssued,
+      };
+      return [memberCardAsLinkedId, ...(memberLinkedIds || [])];
     }
-  }, [memberLinkedIds, handleSetTotalRows, handleSetTotalPages]);
+    return memberLinkedIds || [];
+  };
+
+  // useEffect(() => {
+  //   if (memberLinkedIds && memberLinkedIds.length >= 1) {
+  //     handleSetTotalRows(memberLinkedIds.length);
+  //     handleSetTotalPages(Math.ceil(memberLinkedIds.length / 3));
+  //     if (idWidgetType === "verified") {
+  //       handleSetTotalRows(memberLinkedIds.length + 1);
+  //     handleSetTotalPages(Math.ceil((memberLinkedIds.length + 1) / 3));
+  //     }
+  //   }
+  // }, [memberLinkedIds, handleSetTotalRows, handleSetTotalPages]);
+
+  const allLinkedIds = useMemo(() => includeMemberCardInIds(), [memberLinkedIds, memberData, idWidgetType]);
 
   const paginatedMemberLinkedIds = useMemo(() => {
-    if (memberLinkedIds && !isEmpty(memberLinkedIds)) {
-      return memberLinkedIds.slice((page - 1) * 3, (page * 3));
+    return allLinkedIds.slice((page - 1) * 3, page * 3);
+  }, [page, allLinkedIds]);
+
+  useEffect(() => {
+    if (allLinkedIds.length) {
+      handleSetTotalRows(allLinkedIds.length);
+      handleSetTotalPages(Math.ceil(allLinkedIds.length / 3));
     }
-  }, [page, memberLinkedIds]);
+  }, [allLinkedIds, handleSetTotalRows, handleSetTotalPages]);
 
   const maskNumber = (text: string) => {
     return text.replace(
@@ -97,48 +126,60 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const handleTabClick = (index: number) => {
     setRenderPage(index);
   };
-// Reusable for dependent ID
-  const memberCardContent = ({ idcard }: { idcard: typeof memberData }) => (
-    <div className="ids-container">
-      <div className={`mn-flex gap-16 ${breakpoint}`}>
-        <div className="id-photo"> <MemberCard /> </div>
-        <div
-          className="mn-card card-padding-16 mn-flex column gap-16"
-          key={`${idcard.id}`}
-        >
-          <div className={`id-logo-verified-container ${breakpoint}`}>
-            <div className="id-contents">
-              <div className="mn-flex row gap-16">
-                <div className="id-type-label"> {idcard.employmentCompany} </div>
-                <div className="mn-flex gap-8">
-                  <IonImg className="mm-view-img" src={idcard.logoUrl} />
-                  <div className="id-verified-cntnr">
-                    Verified
-                    <VerifiedIcon className="verified-icon" />
-                  </div>
-                </div>
-              </div>
-    
-              <div className={`mn-flex wrap ${breakpoint}`}>
-                <MNKeyValuePair
-                  keyText={"Account Number"}
-                  value={idcard.employeeNumber}
-                />
-                <MNKeyValuePair
-                  keyText={"Card Number"}
-                  value={maskNumber(idcard.cardNumber)}
-                />
-                <MNKeyValuePair
-                  keyText="Date Verified"
-                  value={dayjs(idcard.dateIssued || "").format(DEFAULT_DATE_FORMAT)}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
+  const hasUnverifiedPHI = memberLinkedIds?.some(
+    (id) =>
+      id.type === VERIFY_IDS_CONFIG.philHealthId.id &&
+      !id.isVerified
   );
+
+  console.log("unverified phi: ", hasUnverifiedPHI);
+
+  //console.log("PhilHealth Config ID: ", VERIFY_IDS_CONFIG.philHealthId.id);
+  //console.log("memberLinkedIds: ", memberLinkedIds);
+
+// Reusable for dependent ID
+  // const memberCardContent = ({ idcard }: { idcard: typeof memberData }) => (
+  //   <div className="ids-container">
+  //     <div className={`mn-flex gap-16 ${breakpoint}`}>
+  //       <div className="id-photo"> <MemberCard /> </div>
+  //       <div
+  //         className="mn-card card-padding-16 mn-flex column gap-16"
+  //         key={`${idcard.id}`}
+  //       >
+  //         <div className={`id-logo-verified-container ${breakpoint}`}>
+  //           <div className="id-contents">
+  //             <div className="mn-flex row gap-16">
+  //               <div className="id-type-label"> {idcard.employmentCompany} </div>
+  //               <div className="mn-flex gap-8">
+  //                 <IonImg className="mm-view-img" src={idcard.logoUrl} />
+  //                 <div className="id-verified-cntnr">
+  //                   Verified
+  //                   <VerifiedIcon className="verified-icon" />
+  //                 </div>
+  //               </div>
+  //             </div>
+    
+  //             <div className={`mn-flex wrap ${breakpoint}`}>
+  //               <MNKeyValuePair
+  //                 keyText={"Account Number"}
+  //                 value={idcard.employeeNumber}
+  //               />
+  //               <MNKeyValuePair
+  //                 keyText={"Card Number"}
+  //                 value={maskNumber(idcard.cardNumber)}
+  //               />
+  //               <MNKeyValuePair
+  //                 keyText="Date Verified"
+  //                 value={dayjs(idcard.dateIssued || "").format(DEFAULT_DATE_FORMAT)}
+  //               />
+  //             </div>
+  //           </div>
+  //         </div>
+  //       </div>
+  //     </div>
+  //   </div>
+  // );
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -264,11 +305,20 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   </>
                 </MNButton>
               )}
+              {idWidgetType === "verified" && hasUnverifiedPHI && (
+                <MNButton
+                  className="no-ids-btn"
+                  fill="outline"
+                  color="primary"
+                  onClick={() => { handleClickAddID({ module: "verifyid" }); }}
+                >
+                  <IonIcon src={addOutline} />
+                  Verify an ID
+                </MNButton>
+              )}
             </div>
           </div>
-          {/* Member Card separate display from mapping of memberLinkedIds */}
-          {(memberData.cardNumber.length > 1) && idWidgetType === "verified" ? memberCardContent({idcard: memberData}) : <></>}
-          
+
           {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
             paginatedMemberLinkedIds.map((linkedId, index) => {
               const mapLogo = getIdUrlByType(linkedId.type);
@@ -293,93 +343,126 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     });
                   },
                 },
-              ];
+              ]
 
               return (
-                <div className="ids-container" key={`${linkedId.idNo}_${index}`}>
-                  <div className={`mn-flex gap-16 ${breakpoint}`}> 
+                <div className={`ids-container ${breakpoint}`} key={`${linkedId.idNo}_${index}`}>
+                  <div className="mn-flex row gap-16"> 
                     <div className="id-photo">  {/* ID Photo Front */}
-                      {linkedId.frontIdUrl &&
-                        !isEmpty(linkedId.frontIdUrl) && (
-                          <IonImg className="mm-id" src={linkedId.frontIdUrl || ""} />
-                        )}
+                      <div className="id-photo-container">
+                        {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber ?
+                          <MemberCard/> :
+                          <>
+                          {linkedId.frontIdUrl &&
+                            !isEmpty(linkedId.frontIdUrl) && (
+                              <IonImg className="mm-id" src={linkedId.frontIdUrl || ""} />
+                            )}
+                          </>
+                        }
+                      </div>
                     </div>
-                  <div className="mn-card card-padding-16 mn-flex column gap-16">
-                    <div className={`id-logo-verified-container ${breakpoint}`}>
-                      <div className="id-contents"> {/* ID Contents, i.e Company Name, Logo, Verification Status, Card Number, etc. */}
+                    <div className="mn-card card-padding-16 mn-flex column gap-16">
+                      <div className={`id-logo-verified-container ${breakpoint}`}>
+                        <div className="id-contents"> {/* ID Contents, i.e Company Name, Logo, Verification Status, Card Number, etc. */}
                         <div className="mn-flex row gap-16">
-                          <div className="id-type-label"> {linkedId.description} </div>
-                          {(mapLogo || linkedId.isVerified) && (
-                            <>
-                              <div className="mn-flex gap-8">
-                                {mapLogo && (
-                                  <IonImg className="mm-view-img" src={mapLogo} />
-                                )}
+                            {(mapLogo || linkedId.isVerified) && (
+                              <div className="id-card-verified">
+                                <div className="id-type-label"> {linkedId.description} </div>
+                                <div className="mn-flex gap-8">
+                                  {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber && linkedId.type === "memberCard" ?
+                                    (
+                                      <CardLogo />
+                                    ) : mapLogo ? (
+                                      <IonImg className="mm-view-img" src={mapLogo} />
+                                    ) : (
+                                      <IonImg className="mm-view-img" src={linkedId.type} /> 
+                                  )}
+                                  {linkedId.isVerified && (
+                                    <div className="id-verified-cntnr">
+                                      Verified
+                                      <VerifiedIcon className="verified-icon" />
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            )} 
+                            {/* Edit/Delete kebab button for Other ID */}
+                            {idWidgetType === "other" && (
+                              <div className="id-card-linked">
+                                <div className="id-type-label"> {linkedId.description} </div>
+                                <MNActionCell btnActionItems={btns} /> 
+                              </div>
+                            )}
+                          </div>     
+                          {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber ? 
+                            (
+                              <div className={`mn-flex row ${breakpoint}`}>
+                                <MNKeyValuePair
+                                  keyText={"Account Number"}
+                                  value={memberData.employeeNumber}
+                                />
+                                <MNKeyValuePair
+                                  keyText={"Card Number"}
+                                  value={maskNumber(linkedId.idNo)}
+                                />
+                                <MNKeyValuePair
+                                  keyText="Date Verified"
+                                  value={dayjs(linkedId.dateVerified || "").format(DEFAULT_DATE_FORMAT)}
+                                />
+                              </div>
+                            ) : (
+                              <div className={`mn-flex column wrap ${breakpoint}`}>
+                                <MNKeyValuePair
+                                  keyText={
+                                    linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                                      ? "Philhealth Number"
+                                      : "ID Number"
+                                  }
+                                  value={
+                                    linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
+                                      ? formatPhicNumber(linkedId.idNo)
+                                      : linkedId.idNo
+                                  }
+                                />
                                 {linkedId.isVerified && (
-                                  <div className="id-verified-cntnr">
-                                    Verified
-                                    <VerifiedIcon className="verified-icon" />
+                                  <MNKeyValuePair
+                                    keyText="Date Verified"
+                                    value={dayjs(linkedId?.dateVerified || "").format(
+                                      DEFAULT_DATE_FORMAT
+                                    )}
+                                  />
+                                )}
+                              
+                                {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
+                                  <div className="mn-flex column gap-8">
+                                    <div className="id-card-photo-display">ID Photos</div>
+                                    <div className="mn-flex gap-8">
+                                      {linkedId.frontIdUrl &&
+                                        !isEmpty(linkedId.frontIdUrl) && (
+                                          <MNThumbnailPhotoPreview
+                                            image={linkedId.frontIdUrl || ""}
+                                            title={linkedId.description}
+                                            className="profile-image-thumbnails"
+                                          />
+                                        )}
+                                      {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
+                                        <MNThumbnailPhotoPreview
+                                          image={linkedId.backIdUrl || ""}
+                                          title={linkedId.description}
+                                          className="profile-image-thumbnails"
+                                        />
+                                      )}
+                                    </div>
                                   </div>
                                 )}
                               </div>
-                            </>
-                          )} 
-                        </div>     
-                        {/* Edit/Delete kebab button for Other ID */}
-                        {idWidgetType === "other" && (
-                          <MNActionCell btnActionItems={btns} /> 
-                        )}
-
-                        <div className={`mn-flex wrap ${breakpoint}`}>
-                          <MNKeyValuePair
-                            keyText={
-                              linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
-                                ? "Philhealth Number"
-                                : "ID Number"
-                            }
-                            value={
-                              linkedId.type === VERIFY_IDS_CONFIG.philHealthId.id
-                                ? formatPhicNumber(linkedId.idNo)
-                                : linkedId.idNo
-                            }
-                          />
-                          {linkedId.isVerified && (
-                            <MNKeyValuePair
-                              keyText="Date Verified"
-                              value={dayjs(linkedId?.dateVerified || "").format(
-                                DEFAULT_DATE_FORMAT
-                              )}
-                            />
-                          )}
-                        
-                          {(linkedId?.frontIdUrl || linkedId?.backIdUrl) && (
-                            <div className="mn-flex column gap-8">
-                              <div className="profile-details-subtitle">ID Photos</div>
-                              <div className="mn-flex gap-8">
-                                {linkedId.frontIdUrl &&
-                                  !isEmpty(linkedId.frontIdUrl) && (
-                                    <MNThumbnailPhotoPreview
-                                      image={linkedId.frontIdUrl || ""}
-                                      title={linkedId.description}
-                                      className="profile-image-thumbnails"
-                                    />
-                                  )}
-                                {linkedId.backIdUrl && !isEmpty(linkedId.backIdUrl) && (
-                                  <MNThumbnailPhotoPreview
-                                    image={linkedId.backIdUrl || ""}
-                                    title={linkedId.description}
-                                    className="profile-image-thumbnails"
-                                  />
-                                )}
-                              </div>
-                            </div>
-                          )}
+                            )
+                          }
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
               );
             })
           ) : (

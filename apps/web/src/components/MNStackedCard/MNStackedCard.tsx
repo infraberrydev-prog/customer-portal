@@ -40,7 +40,7 @@ const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
   };
 
   return (
-    <>
+    <div className={`stacked-cards ${breakpoint}`}>
       {cards.map((card, index) => (
         <Fragment key={index}>
           {card.type === "MemberCard" ? (
@@ -122,7 +122,7 @@ const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
           )}
         </Fragment>
       ))}
-    </>
+    </div>
   );
 };
 

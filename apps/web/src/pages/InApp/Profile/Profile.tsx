@@ -10,7 +10,6 @@ import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 
 const Profile = () => {
   const breakpoint = useBreakpoint();
-
   const { authUser } = useAuthStore();
 
   return (

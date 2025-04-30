@@ -57,9 +57,9 @@ const CardFrontView = () => {
       <div className="mn-flex wrap">
         <KeyValuePair
           keyText="Street Address"
-          // value={memberData.streetAddress}
+          value={memberData.streetAddress}
           className="cf-fields"
-          value="Street Address Street Address Street Address Street Address Street Address Street Address"
+          //value="Street Address Street Address Street Address Street Address Street Address Street Address"
         />
       </div>
 

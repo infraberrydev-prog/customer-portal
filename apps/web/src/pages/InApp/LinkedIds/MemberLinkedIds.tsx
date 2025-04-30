@@ -39,7 +39,6 @@ const MemberLinkedIds = () => {
     allLinkIds,
     (ids: iMemberLinkedId) => ids.isVerified
   );
-  console.log("auth User: ", authUser);
 
   return (
     <MNPageNavAnimation>
