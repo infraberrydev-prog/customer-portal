@@ -9,6 +9,10 @@ import LoginCredentials from "pages/Landing/LoginCredentials/LoginCredentials";
 import SiteStates from "../pages/SiteStates";
 import NotFound from "../pages/SiteStates/NotFound/NotFound";
 import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
+import Verification from "../pages/Landing/Verification/Verification";
+import MemberProfileSetup from "../pages/Landing/MemberProfileSetup/MemberProfileSetup";
+import CancelSetup from "../pages/Landing/CancelSetup/CancelSetup";
+import CompletedSetup from "../pages/Landing/CompletedSetup/CompletedSetup";
 
 const PublicRoutes = () => {
   return [
@@ -18,6 +22,14 @@ const PublicRoutes = () => {
         {
           element: <LogIn />,
           path: ROUTES_URL.logIn,
+        },
+        {
+          element: <Verification />,
+          path: ROUTES_URL.account.verify,
+        },
+        {
+          element: <MemberProfileSetup />,
+          path: ROUTES_URL.account.setup,
         },
         {
           element: <ForgotPassword />,
@@ -34,9 +46,18 @@ const PublicRoutes = () => {
         {
           element: <ResetPassword type="setup" />,
           path: ROUTES_URL.setPassword,
-        },             {
+        },
+        {
           path: ROUTES_URL.member.certificate,
           element: <MemberCertificate />,
+        },
+        {
+          path: ROUTES_URL.account.cancelSetup,
+          element: <CancelSetup />,
+        },
+        {
+          path: ROUTES_URL.account.completedSetup,
+          element: <CompletedSetup />,
         },
       ],
     },

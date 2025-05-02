@@ -1,0 +1,156 @@
+$circle-size: 2.25rem;
+$default-color: #f2f3f4;
+$active-color: #13adea;
+
+.mn-stepper {
+  align-items: center;
+  margin: 1.2rem 1rem 0.5rem 1rem;
+
+  .mn-stepper-component {
+    display: flex;
+    gap: 0.75rem;
+
+    .mn-stepper-container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+
+      .mn-stepper-progress-bar {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        width: 100%;
+        position: relative;
+
+        .circle-container {
+          position: relative;
+          cursor: pointer;
+
+          .circle-complete {
+            color: $active-color;
+            --ionicon-font-size: 1rem;
+            --ionicon-stroke-width: 60px;
+          }
+
+          .active-overlay-circle {
+            width: 3rem;
+            height: 3rem;
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(19, 173, 234, 0.2);
+            z-index: -1;
+          }
+
+          .circle,
+          .circle.active,
+          .circle.completed {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: $circle-size;
+            height: $circle-size;
+            border-radius: 50%;
+            background-color: $default-color;
+            z-index: 10;
+            &.active {
+              background-color: #e6effa;
+            }
+          }
+
+          .inner-circle {
+            position: relative;
+            width: 0.7rem;
+            height: 0.7rem;
+            border-radius: 50%;
+            background-color: #c8c9c9;
+            z-index: 20;
+            &.active {
+              background-color: $active-color;
+            }
+          }
+        }
+
+        .line-container {
+          display: flex;
+          justify-content: center;
+
+          .line {
+            height: 0.2rem;
+            width: 100%;
+            top: 50%;
+            left: 50%;
+            background-color: $default-color;
+            position: absolute;
+            transition: all 0.3s ease;
+            z-index: 0;
+            &.active {
+              background-color: $active-color;
+            }
+          }
+        }
+      }
+
+      .mn-stepper-label {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0.7rem 0 0 0;
+
+        .mn-stepper-label-contents {
+          display: flex;
+          align-items: center;
+          flex-direction: column;
+
+          .mn-stepper-label-contents-title {
+            font-weight: 600;
+            color: #000000;
+          }
+
+          .mn-stepper-label-contents-description {
+            color: #555;
+            margin: -0.1rem 0 0 0;
+          }
+        }
+      }
+    }
+  }
+
+  &.mobile,
+  &.tablet {
+    .mn-stepper-component {
+      .mn-stepper-container {
+        .mn-stepper-progress-bar {
+          .active-overlay-circle {
+            width: 4.5vw;
+            height: 4.5vw;
+          }
+
+          .circle,
+          .circle.active,
+          .circle.completed {
+            width: 3.5vw;
+            height: 3.5vw;
+
+            .inner-circle {
+              width: 1.1vw;
+              height: 1.1vw;
+            }
+          }
+
+          .line {
+            height: 0.11rem;
+            left: 60%;
+          }
+        }
+
+        .mn-stepper-label {
+          .mn-stepper-label-contents-title,
+          .mn-stepper-label-contents-description {
+            font-size: 1.6vw;
+          }
+        }
+      }
+    }
+  }
+}
