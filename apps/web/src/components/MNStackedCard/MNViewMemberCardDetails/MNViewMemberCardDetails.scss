@@ -311,3 +311,9 @@ ion-modal:has(.mn-card-details-container) {
     width: 100%;
   }
 }
+
+.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: default;
+}

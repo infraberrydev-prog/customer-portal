@@ -22,10 +22,13 @@ import { DEFAULT_DATE_FORMAT } from "../../../../../utils/lib/validations";
 // import MNPagination from "components/MNPagination/MNPagination";
 import { useMemo } from "react";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
+import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
+import { useMNDialogStore } from "components/MNDialog/store";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
+  const { showDialog } = useMNDialogStore();
 
   const maskNumber = (text: string) => {
     return text.replace(
@@ -36,6 +39,12 @@ const IdWidget = () => {
 
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
+
+  const cards = [
+    {
+      type: "MemberCard",
+    },
+  ]
 
   const handleClickAddID = () => {
     goTo(ROUTES_URL.memberLinkedIds.index);
@@ -55,7 +64,15 @@ const IdWidget = () => {
     if (authUser && !isEmpty(authUser?.profile?.cardInformation?.cardNumber)) {
       return (
         <div className={`id-widget-profile ${breakpoint}`}>
-          <div className="id-card-container">
+          <div 
+            className="id-card-container"
+            onClick={() => {
+              showDialog({
+                dialogComponent: <MNViewMemberCardDetails cards={cards}/>,
+                hideCloseBtn: true,
+              });
+            }}
+          >
             <MemberCard />
           </div>
           <div className="mn-card card-padding-16 mn-flex column gap-16">

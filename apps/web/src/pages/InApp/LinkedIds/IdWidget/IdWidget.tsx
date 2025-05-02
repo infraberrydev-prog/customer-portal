@@ -35,6 +35,7 @@ import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 import { CardLogo } from "assets/index";
+import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 
 interface IdWidgetProps {
   title?: string;
@@ -69,17 +70,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handlePrevPage,
   } = useMNPagination();
 
-  const includeMemberCardInIds = (): iMemberLinkedId[] => {
-    // const hasVerifiedPhilHealthId = memberLinkedIds?.some(
-    //   (id) =>
-    //     id.type === VERIFY_IDS_CONFIG.philHealthId.id &&
-    //     id.isVerified === true
-    // );
-  
+  const includeMemberCardInIds = (): iMemberLinkedId[] => {  
     if (idWidgetType === "verified" && memberData?.cardNumber) {
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
-        type: "memberCard",
+        type: "MemberCard",
         description: memberData.employmentCompany,
         isVerified: true,
         frontIdUrl: "",
@@ -92,29 +87,40 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     return memberLinkedIds || [];
   };
 
-  // useEffect(() => {
-  //   if (memberLinkedIds && memberLinkedIds.length >= 1) {
-  //     handleSetTotalRows(memberLinkedIds.length);
-  //     handleSetTotalPages(Math.ceil(memberLinkedIds.length / 3));
-  //     if (idWidgetType === "verified") {
-  //       handleSetTotalRows(memberLinkedIds.length + 1);
-  //     handleSetTotalPages(Math.ceil((memberLinkedIds.length + 1) / 3));
-  //     }
-  //   }
-  // }, [memberLinkedIds, handleSetTotalRows, handleSetTotalPages]);
-
   const allLinkedIds = useMemo(() => includeMemberCardInIds(), [memberLinkedIds, memberData, idWidgetType]);
 
   const paginatedMemberLinkedIds = useMemo(() => {
     return allLinkedIds.slice((page - 1) * 3, page * 3);
   }, [page, allLinkedIds]);
 
+  const cards = useMemo(() => {
+    if (idWidgetType === "verified") {
+      return allLinkedIds.map((id) => ({
+        type: id.type,
+        frontSrc: id.frontIdUrl || "",
+        backSrc: id.backIdUrl || "",
+      }));
+    } else if (idWidgetType === "other") {
+      return allLinkedIds
+        .filter((id) => !id.isVerified)
+        .map((id) => ({
+          type: "others",
+          frontSrc: id.frontIdUrl || "",
+          backSrc: id.backIdUrl || "",
+        }));
+    } else if (idWidgetType === "dependent") {
+      return []; // or return dependent-specific card format if any
+    }
+    return [];
+  }, [allLinkedIds, idWidgetType]);
+
   useEffect(() => {
+    console.log("cards: ", cards);
     if (allLinkedIds.length) {
       handleSetTotalRows(allLinkedIds.length);
       handleSetTotalPages(Math.ceil(allLinkedIds.length / 3));
     }
-  }, [allLinkedIds, handleSetTotalRows, handleSetTotalPages]);
+  }, [allLinkedIds, handleSetTotalRows, handleSetTotalPages, cards]);
 
   const maskNumber = (text: string) => {
     return text.replace(
@@ -132,54 +138,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       id.type === VERIFY_IDS_CONFIG.philHealthId.id &&
       !id.isVerified
   );
-
-  console.log("unverified phi: ", hasUnverifiedPHI);
-
-  //console.log("PhilHealth Config ID: ", VERIFY_IDS_CONFIG.philHealthId.id);
-  //console.log("memberLinkedIds: ", memberLinkedIds);
-
-// Reusable for dependent ID
-  // const memberCardContent = ({ idcard }: { idcard: typeof memberData }) => (
-  //   <div className="ids-container">
-  //     <div className={`mn-flex gap-16 ${breakpoint}`}>
-  //       <div className="id-photo"> <MemberCard /> </div>
-  //       <div
-  //         className="mn-card card-padding-16 mn-flex column gap-16"
-  //         key={`${idcard.id}`}
-  //       >
-  //         <div className={`id-logo-verified-container ${breakpoint}`}>
-  //           <div className="id-contents">
-  //             <div className="mn-flex row gap-16">
-  //               <div className="id-type-label"> {idcard.employmentCompany} </div>
-  //               <div className="mn-flex gap-8">
-  //                 <IonImg className="mm-view-img" src={idcard.logoUrl} />
-  //                 <div className="id-verified-cntnr">
-  //                   Verified
-  //                   <VerifiedIcon className="verified-icon" />
-  //                 </div>
-  //               </div>
-  //             </div>
-    
-  //             <div className={`mn-flex wrap ${breakpoint}`}>
-  //               <MNKeyValuePair
-  //                 keyText={"Account Number"}
-  //                 value={idcard.employeeNumber}
-  //               />
-  //               <MNKeyValuePair
-  //                 keyText={"Card Number"}
-  //                 value={maskNumber(idcard.cardNumber)}
-  //               />
-  //               <MNKeyValuePair
-  //                 keyText="Date Verified"
-  //                 value={dayjs(idcard.dateIssued || "").format(DEFAULT_DATE_FORMAT)}
-  //               />
-  //             </div>
-  //           </div>
-  //         </div>
-  //       </div>
-  //     </div>
-  //   </div>
-  // );
 
   const handleRedirect = () => {
     return idWidgetType === "verified"
@@ -348,7 +306,15 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               return (
                 <div className={`ids-container ${breakpoint}`} key={`${linkedId.idNo}_${index}`}>
                   <div className="mn-flex row gap-16"> 
-                    <div className="id-photo">  {/* ID Photo Front */}
+                    <div 
+                      className="id-photo"
+                      onClick={() => {
+                        showDialog({
+                          dialogComponent: <MNViewMemberCardDetails cards={cards}/>,
+                          hideCloseBtn: true,
+                        });
+                      }}
+                    >  {/* ID Photo Front */}
                       <div className="id-photo-container">
                         {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber ?
                           <MemberCard/> :
@@ -369,7 +335,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               <div className="id-card-verified">
                                 <div className="id-type-label"> {linkedId.description} </div>
                                 <div className="mn-flex gap-8">
-                                  {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber && linkedId.type === "memberCard" ?
+                                  {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber && linkedId.type === "MemberCard" ?
                                     (
                                       <CardLogo />
                                     ) : mapLogo ? (

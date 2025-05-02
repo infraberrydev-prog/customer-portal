@@ -11,7 +11,7 @@ import {
 } from "ionicons/icons";
 import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { CardLogo, MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -22,7 +22,6 @@ import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import //MNStackedCard, 
 { iMNStackedCardDetails } from "../MNStackedCard";
-import { SiteLogo } from "assets/index";
 
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
@@ -64,7 +63,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
       />
       <IonIcon
         src={chevronForward}
-        className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""}`}
+        className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""} ${!(cards.length > 1) ? "disabled" : ""}`}
         onClick={() => {
           setSelectedThumbnail(
             selectedThumbnail < cards.length
@@ -73,7 +72,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
           );
         }}
       />
-      {selectedThumbnail === 1 ? (
+      {cards[selectedThumbnail - 1].type === "MemberCard" ? (
         <div className={`mn-card-details-container ${breakpoint}`}>
           <div className={`mn-vmc-details-main-bg `}>
             <div className="mn-vmc-details-cntr">
@@ -177,7 +176,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
 
       <IonIcon
         src={chevronBack}
-        className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""}`}
+        className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""} ${!(cards.length > 1) ? "disabled" : ""}`}
         onClick={() => {
           setSelectedThumbnail(
             selectedThumbnail >= cards.length ? selectedThumbnail - 1 : 1
@@ -201,7 +200,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                 }}
               >
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
-                <SiteLogo className="mn-site-logo" />
+                <CardLogo className="mn-site-logo" />
               </div>
             ) : (
               <IonImg

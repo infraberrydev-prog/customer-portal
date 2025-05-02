@@ -3,19 +3,20 @@ import isEmpty from "lodash/isEmpty";
 // import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
-import { useMNDialogStore } from "components/MNDialog/store";
-import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
+// import { useMNDialogStore } from "components/MNDialog/store";
+// import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
 // import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "./provider";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
+//import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
 const MemberCard = () => {
-  const { showDialog } = useMNDialogStore();
+  // const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
@@ -30,12 +31,12 @@ const MemberCard = () => {
   return (
     <div
       className={`mediflex-card-content ${breakpoint}`}
-      onClick={() => {
-        showDialog({
-          dialogComponent: <ViewMemberCardDetails />,
-          hideCloseBtn: true,
-        });
-      }}
+      // onClick={() => {
+      //   showDialog({
+      //     dialogComponent: <ViewMemberCardDetails />,
+      //     hideCloseBtn: true,
+      //   });
+      // }}
     >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
 

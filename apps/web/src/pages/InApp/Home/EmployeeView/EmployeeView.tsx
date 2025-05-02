@@ -10,8 +10,8 @@ import { useBreakpoint } from "../../../../utils/global";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
 // import MemberCard from "./MemberCard/MemberCard";
-import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
-import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
+// import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
+// import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { useMemo } from "react";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 
@@ -32,17 +32,6 @@ const HOME_OPTIONS = [
   },
 ];
 
-const STACKED_CARDS = [
-  {
-    type: "MemberCard",
-  },
-  {
-    type: "others",
-    frontSrc: philHealthIdFront,
-    backSrc: philHealthIdBack,
-  },
-];
-
 const EmployeeView = () => {
   const { authUser, userKppProfile } = useAuthStore();
   const { goTo } = useNavigateAnimation();
@@ -50,6 +39,17 @@ const EmployeeView = () => {
   const kppSignUp = useMemo(() => {
     if (!userKppProfile) return <NonMemberView />;
   }, [userKppProfile]);
+
+  const STACKED_CARDS = [
+    {
+      type: "MemberCard",
+    },
+    {
+      type: "others",
+      frontSrc: String(authUser?.verifyIds[0]?.frontIdUrl || ""),
+      backSrc: String(authUser?.verifyIds[0]?.backIdUrl || ""),
+    },
+  ];
 
   return (
     <div className={`employee-home ${breakpoint}`}>
