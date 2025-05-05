@@ -20,7 +20,6 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
   mode = "month",
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const selectedLabel = options.find((o) => o.value === value)?.label;
@@ -72,18 +71,21 @@ const CustomSelect: React.FC<CustomSelectProps> = ({
 
       <div className="custom-select-display">
         {selectedLabel || <span className="placeholder">{placeholder}</span>}
-        <IonIcon icon={chevronDown} color="primary" />
+        <IonIcon
+          icon={chevronDown}
+          color="primary"
+          className="custom-select-icon"
+        />
       </div>
 
       {isOpen && (
         <div className={`custom-select-dropdown ${mode}`}>
-          {options.map((option, index) => (
+          {options.map((option) => (
             <div
               key={option.value}
               className={`custom-select-option ${
-                option.value === value ? "selected" : ""
-              } ${highlightedIndex === index ? "highlighted" : ""}`}
-              onMouseEnter={() => setHighlightedIndex(index)}
+                option.disabled && "disabled"
+              } ${option.value === value ? "selected" : ""}`}
               onClick={() => handleSelect(option)}
             >
               {option.label}
