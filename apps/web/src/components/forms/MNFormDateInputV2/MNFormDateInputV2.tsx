@@ -14,6 +14,7 @@ import "react-day-picker/style.css";
 import "./MNFormDateInputV2.scss";
 import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import { useFormsStore } from "../../../stores/global/forms";
+import CustomSelect from "./CustomSelect/CustomSelect";
 
 // Enable strict format parsing in dayjs
 dayjs.extend(customParseFormat);
@@ -229,6 +230,28 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
                     disabled={{
                       ...(min && { before: min }),
                       ...(max && { after: max }),
+                    }}
+                    components={{
+                      YearsDropdown: ({ options, onChange, value }) => {
+                        return (
+                          <CustomSelect
+                            options={options ? options : []}
+                            value={value}
+                            onChange={onChange}
+                            mode="year"
+                          />
+                        );
+                      },
+                      MonthsDropdown: ({ options, onChange, value }) => {
+                        return (
+                          <CustomSelect
+                            options={options ? options : []}
+                            value={value}
+                            onChange={onChange}
+                            mode="month"
+                          />
+                        );
+                      },
                     }}
                     captionLayout="dropdown"
                     selected={selectedDate}

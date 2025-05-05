@@ -1,0 +1,73 @@
+.custom-select-container {
+  border-radius: 4px;
+  padding: 8px;
+  width: 75px;
+  position: relative;
+  cursor: pointer;
+
+  &:focus {
+    outline: none;
+    border-color: #888;
+  }
+
+  &.month {
+    width: 100px;
+  }
+
+  &.year {
+    width: 75px;
+  }
+}
+
+.custom-select-display {
+  font-size: 14px;
+  color: #333;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  align-items: center;
+}
+
+.placeholder {
+  color: #aaa;
+}
+
+.custom-select-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 160px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  background-color: white;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &.month {
+    width: 100px;
+  }
+
+  &.year {
+    width: 75px;
+  }
+}
+
+.custom-select-option {
+  padding: 8px;
+  font-size: 14px;
+  cursor: pointer;
+
+  &.selected {
+    background-color: #f0f0f0;
+    font-weight: bold;
+  }
+
+  &.highlighted {
+    background-color: #e0e0e0;
+  }
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
