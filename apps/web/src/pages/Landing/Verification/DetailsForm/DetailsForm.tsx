@@ -8,10 +8,6 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import {
-  MNFormDateInput,
-  MNFormDateInputProps,
-} from "components/forms/MNFormDateInput/MNFormDateInput";
 import { GENDER_CONFIG } from "types/Global/constants";
 import dayjs from "dayjs";
 import {
@@ -41,6 +37,10 @@ import {
   MNFormCheckbox,
   MNFormCheckboxProps,
 } from "../../../../components/forms/MNFormCheckbox/MNFormCheckbox";
+import {
+  MNFormDateInputV2,
+  MNFormDateInputV2Props,
+} from "../../../../components/forms/MNFormDateInputV2/MNFormDateInputV2";
 
 export interface iDetailsForm {
   firstName: string;
@@ -152,21 +152,18 @@ const DetailsForm = () => {
     },
     showRequiredMarker: true,
   };
-  const max21yrsOldDate = dayjs()
-    .subtract(18, "year")
-    .format(DEFAULT_DATE_FORMAT);
+  const max21yrsOldDate = new Date(
+    dayjs().subtract(18, "year").format(DEFAULT_DATE_FORMAT)
+  );
 
-  const dateOfBirthField: MNFormDateInputProps = {
+  const dateOfBirthField: MNFormDateInputV2Props = {
     label: "Date of Birth",
     name: "dateOfBirth",
-    title: "Date of Birth",
-    presentation: "date",
     max: max21yrsOldDate,
     rules: {
       required: "This field is required.",
     },
     showRequiredMarker: true,
-    dropdownDirection: "up",
   };
   const { authUser } = useAuthStore();
   console.log("authUser --- ", authUser);
@@ -243,7 +240,7 @@ const DetailsForm = () => {
           </div>
           <div className="field-row">
             <MNFormSelectInput {...genderField} isFormComponent />
-            <MNFormDateInput {...dateOfBirthField} isFormComponent />
+            <MNFormDateInputV2 {...dateOfBirthField} isFormComponent />
           </div>
         </div>
         <div className="verify-consent-ctnr">
