@@ -51,7 +51,7 @@ const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
               onClick={() => {
                 if (!isThumbnail) {
                   showDialog({
-                    dialogComponent: <MNViewMemberCardDetails cards={cards} />,
+                    dialogComponent: <MNViewMemberCardDetails cards={cards} data={memberData}/>,
                     hideCloseBtn: true,
                   });
                 }

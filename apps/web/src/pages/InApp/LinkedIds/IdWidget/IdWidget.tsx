@@ -31,7 +31,7 @@ import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDi
 import { useIdWidgetStore } from "./useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "./config";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useMemberData, useDependentData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 import { CardLogo } from "assets/index";
@@ -59,6 +59,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   );
   const { renderPage, setRenderPage } = useIdWidgetStore();
   const memberData = useMemberData();
+  const dependentData = useDependentData();
   const {
     page,
     handleSetTotalPages,
@@ -69,6 +70,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
+  
 
   const includeMemberCardInIds = (): iMemberLinkedId[] => {  
     if (idWidgetType === "verified" && memberData?.cardNumber) {
@@ -83,6 +85,19 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         dateCreated: memberData.dateIssued,
       };
       return [memberCardAsLinkedId, ...(memberLinkedIds || [])];
+    }
+    if (idWidgetType === "dependent") {
+      const dependentCardAsLinkedId: iMemberLinkedId = {
+        idNo: dependentData.cardNumber,
+        type: "DependentCard",
+        description: "FX Manufacturing",
+        isVerified: true,
+        frontIdUrl: "",
+        backIdUrl: "",
+        dateVerified: dependentData.dateIssued,
+        dateCreated: dependentData.dateIssued,
+      };
+      return [dependentCardAsLinkedId, ...(memberLinkedIds || [])];
     }
     return memberLinkedIds || [];
   };
@@ -109,7 +124,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
           backSrc: id.backIdUrl || "",
         }));
     } else if (idWidgetType === "dependent") {
-      return []; // or return dependent-specific card format if any
+      return allLinkedIds.map((id) => ({
+        type: id.type,
+        frontSrc: id.frontIdUrl || "",
+        backSrc: id.backIdUrl || "",
+      }));
     }
     return [];
   }, [allLinkedIds, idWidgetType]);
@@ -302,6 +321,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   },
                 },
               ]
+              const dependentbtns = [
+                {
+                  label: "Copy Digital ID Link",
+                  onClickFn: () => {
+                    // TODO: add URL -- PHILG-3179
+                  },
+                },
+              ]
 
               return (
                 <div className={`ids-container ${breakpoint}`} key={`${linkedId.idNo}_${index}`}>
@@ -309,15 +336,18 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     <div 
                       className="id-photo"
                       onClick={() => {
+                        const displayData = idWidgetType === "verified" ? memberData : dependentData;
                         showDialog({
-                          dialogComponent: <MNViewMemberCardDetails cards={cards}/>,
+                          dialogComponent: <MNViewMemberCardDetails cards={cards} data={displayData}/>,
                           hideCloseBtn: true,
                         });
                       }}
                     >  {/* ID Photo Front */}
                       <div className="id-photo-container">
-                        {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber ?
-                          <MemberCard/> :
+                        {(idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber) || 
+                         (idWidgetType === "dependent") ?
+                          idWidgetType=== "verified" ? 
+                            <MemberCard data={memberData}/> : <MemberCard data={dependentData}/> :
                           <>
                           {linkedId.frontIdUrl &&
                             !isEmpty(linkedId.frontIdUrl) && (
@@ -330,8 +360,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     <div className="mn-card card-padding-16 mn-flex column gap-16">
                       <div className={`id-logo-verified-container ${breakpoint}`}>
                         <div className="id-contents"> {/* ID Contents, i.e Company Name, Logo, Verification Status, Card Number, etc. */}
-                        <div className="mn-flex row gap-16">
-                            {(mapLogo || linkedId.isVerified) && (
+                          <div className="mn-flex row gap-16">
+                            {(mapLogo || linkedId.isVerified) && idWidgetType === "verified" && (
                               <div className="id-card-verified">
                                 <div className="id-type-label"> {linkedId.description} </div>
                                 <div className="mn-flex gap-8">
@@ -351,7 +381,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                   )}
                                 </div>
                               </div>
-                            )} 
+                            )}
                             {/* Edit/Delete kebab button for Other ID */}
                             {idWidgetType === "other" && (
                               <div className="id-card-linked">
@@ -359,13 +389,39 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                 <MNActionCell btnActionItems={btns} /> 
                               </div>
                             )}
+                            {/* Copy ID Link kebab button for Dependent ID */}
+                            {idWidgetType === "dependent" && (
+                              <div className="id-card-linked">
+                                <div className="mn-flex wrap gap-8">
+                                  <div className="id-type-label"> {linkedId.description} </div>
+                                  <div className="mn-flex gap-8">
+                                    {linkedId.type === "DependentCard" ?
+                                      (
+                                        <CardLogo />
+                                      ) : mapLogo ? (
+                                        <IonImg className="mm-view-img" src={mapLogo} />
+                                      ) : (
+                                        <IonImg className="mm-view-img" src={linkedId.type} /> 
+                                    )}
+                                    {linkedId.isVerified && (
+                                      <div className="id-verified-cntnr">
+                                        Verified
+                                        <VerifiedIcon className="verified-icon" />
+                                      </div>
+                                    )}
+                                  </div>
+                                </div>
+                                <MNActionCell btnActionItems={dependentbtns} /> 
+                              </div>
+                            )}
                           </div>     
-                          {idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber ? 
+                          {(idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber) || 
+                           (idWidgetType === "dependent") ? 
                             (
                               <div className={`mn-flex row ${breakpoint}`}>
                                 <MNKeyValuePair
                                   keyText={"Account Number"}
-                                  value={memberData.employeeNumber}
+                                  value={idWidgetType === "verified" ? memberData.employeeNumber : dependentData.employeeNumber}
                                 />
                                 <MNKeyValuePair
                                   keyText={"Card Number"}
@@ -464,7 +520,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
             </div>
           )}
         </div>
-        {!isEmpty(memberLinkedIds) ? 
+        {!isEmpty(allLinkedIds) ? 
           <MNPagination
             totalRows={totalRows}
             currentPage={page ?? 1}

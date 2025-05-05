@@ -24,10 +24,12 @@ import { useMemo } from "react";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
+  const memberData = useMemberData();
   const { showDialog } = useMNDialogStore();
 
   const maskNumber = (text: string) => {
@@ -68,12 +70,12 @@ const IdWidget = () => {
             className="id-card-container"
             onClick={() => {
               showDialog({
-                dialogComponent: <MNViewMemberCardDetails cards={cards}/>,
+                dialogComponent: <MNViewMemberCardDetails cards={cards} data={memberData}/>,
                 hideCloseBtn: true,
               });
             }}
           >
-            <MemberCard />
+            <MemberCard data={memberData}/>
           </div>
           <div className="mn-card card-padding-16 mn-flex column gap-16">
             <div className={`id-logo-verified-container ${breakpoint}`}>
@@ -93,15 +95,15 @@ const IdWidget = () => {
             <div className="id-card-contents">
               <MNKeyValuePair
                 keyText={"Account Number"}
-                value={authUser?.employmentInformation?.employeeId}
+                value={memberData?.employeeNumber}
               />
               <MNKeyValuePair
                 keyText={"Card Number"}
-                value={maskNumber(authUser?.profile?.cardInformation?.cardNumber || "")}
+                value={maskNumber(memberData?.cardNumber || "")}
               />
               <MNKeyValuePair
                 keyText="Date Verified"
-                value={dayjs(authUser?.profile?.cardInformation?.dateIssued).format(DEFAULT_DATE_FORMAT)}
+                value={dayjs(memberData?.dateIssued).format(DEFAULT_DATE_FORMAT)}
               />
             </div>
           </div>

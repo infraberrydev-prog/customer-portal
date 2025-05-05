@@ -2,32 +2,32 @@ import { IonImg, IonLabel } from "@ionic/react";
 import find from "lodash/find";
 import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
-//import eSignature from "assets/genericPNG/e-sig.png";
+// import eSignature from "assets/genericPNG/e-sig.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 // import QRCode from "assets/genericPNG/MediflexQR.png";
 import { VerifiedIcon } from "assets/index";
 //import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { /*useMemberData,*/ MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 // import { formatContactNumber } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
 import { VERIFY_IDS_CONFIG } from "types/Global/constants";
 import QRCode from "react-qr-code";
 import ROUTES_URL from "routes/constants/routes";
+
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = () => {
-  //  const { authUser } = useAuthStore();
-  const memberData = useMemberData();
+const CardFrontView = ({ data } : { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
-  const isVerifiedIds = memberData.verifiedIds.length != 0;
+  //const memberData = useMemberData();
+  const isVerifiedIds = data.verifiedIds.length != 0;
   const isVerifiedPhic =
     isVerifiedIds &&
     !isEmpty(
       find(
-        memberData.verifiedIds,
+        data.verifiedIds,
         (id: iMemberLinkedId) =>
           id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
       )
@@ -41,7 +41,7 @@ const CardFrontView = () => {
           <QRCode
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
-              .replace(":id", memberData.id)}`}
+              .replace(":id", data.id)}`}
             className="summary-qr-code"
             size={144}
             style={{ height: "auto", maxWidth: "100%" }}
@@ -51,12 +51,12 @@ const CardFrontView = () => {
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Gender" value={memberData.gender} />
+            <KeyValuePair keyText="Gender" value={data.gender} />
           </div>
           <div className="col-6">
             <KeyValuePair
               keyText="Date of Birth"
-              value={memberData.dateOfBirth}
+              value={data.dateOfBirth}
             />
           </div>
         </div>
@@ -105,7 +105,7 @@ const CardFrontView = () => {
       </div> */}
         <div className="verification-cntr">
           <div className="e-signature-cntr">
-            <IonImg className="e-sign-photo" src={memberData.eSign} />
+            <IonImg className="e-sign-photo" src={data.eSign} />
 
             <div className="e-sign-label">E-signature of Member</div>
           </div>
