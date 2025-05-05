@@ -17,12 +17,16 @@ import { useMemberDetailsProvider } from "./provider";
 import { useMNLoaderStore } from "../../../components/MNLoader/store";
 import { GenderType } from "../../../types/Global/constants";
 import { useVerifyProfileStore } from "../Verification/store";
+import PersonalInfo from "./PersonalInfo/PersonalInfo";
+import ESigInfo from "./ESigInfo/ESigInfo";
+import AdditionalInfo from "./AdditionalInfo/AdditionalInfo";
+import OverviewSummary from "./OverviewSummary/OverviewSummary";
 
 const stepComponents = {
-  [RENDER_PAGE.stepOne]: () => <div>STEP 1</div>,
-  [RENDER_PAGE.stepTwo]: () => <div>STEP 2</div>,
-  [RENDER_PAGE.stepThree]: () => <div>STEP 3</div>,
-  [RENDER_PAGE.stepFour]: () => <div>STEP 4</div>,
+  [RENDER_PAGE.stepOne]: PersonalInfo,
+  [RENDER_PAGE.stepTwo]: ESigInfo,
+  [RENDER_PAGE.stepThree]: AdditionalInfo,
+  [RENDER_PAGE.stepFour]: OverviewSummary,
 };
 const stepKey = Object.keys(STEPPER_HEADER) as (keyof typeof STEPPER_HEADER)[];
 
@@ -108,8 +112,8 @@ const MemberProfileSetup = () => {
   console.log("isMNLoading -- ", isMNLoading);
   return (
     <MNPageNavAnimation>
-      <div className="mn-bg-pattern" />
-      <div className={`in-app-main-screen ${breakpoint}`}>
+      <div className={`public-profile-screen ${breakpoint}`}>
+        <div className="mn-bg-pattern" />
         <div className="setup-profile-contents mn-card secondary">
           {/* TODO: Enable this once API is ready */}
           {/* {!isMNLoading && memberProfileDetails && ( */}

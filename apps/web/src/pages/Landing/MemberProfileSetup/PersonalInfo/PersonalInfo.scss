@@ -1,0 +1,35 @@
+.step-1-card {
+  width: 100%;
+  .confirm-container {
+    padding: 32px;
+  }
+  &.mobile {
+    .confirm-container {
+      padding: 32px 16px;
+    }
+  }
+}
+
+.form-title-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 8px;
+  text-align: center;
+  .form-title {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 40px;
+  }
+  .form-desc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 22.4px;
+  }
+  .form-cancel-desc {
+    text-align: center;
+    color: #1f2328;
+    font-size: 1rem;
+    margin: 0.75rem 1rem 2rem 1rem;
+  }
+}

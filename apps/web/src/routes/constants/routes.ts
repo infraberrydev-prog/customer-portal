@@ -50,6 +50,8 @@ const ROUTES_URL = {
   account: {
     verify: "/account/verify",
     setup: "/account/profile-setup",
+    cancelSetup: "/account/cancel-setup",
+    completedSetup: "/account/completed-setup",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

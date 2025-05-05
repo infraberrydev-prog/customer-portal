@@ -11,6 +11,8 @@ import NotFound from "../pages/SiteStates/NotFound/NotFound";
 import MemberCertificate from "pages/Landing/MemberCertificate/MemberCertificate";
 import Verification from "../pages/Landing/Verification/Verification";
 import MemberProfileSetup from "../pages/Landing/MemberProfileSetup/MemberProfileSetup";
+import CancelSetup from "../pages/Landing/CancelSetup/CancelSetup";
+import CompletedSetup from "../pages/Landing/CompletedSetup/CompletedSetup";
 
 const PublicRoutes = () => {
   return [
@@ -48,6 +50,14 @@ const PublicRoutes = () => {
         {
           path: ROUTES_URL.member.certificate,
           element: <MemberCertificate />,
+        },
+        {
+          path: ROUTES_URL.account.cancelSetup,
+          element: <CancelSetup />,
+        },
+        {
+          path: ROUTES_URL.account.completedSetup,
+          element: <CompletedSetup />,
         },
       ],
     },

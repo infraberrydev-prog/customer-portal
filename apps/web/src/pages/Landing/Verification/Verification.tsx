@@ -66,16 +66,15 @@ const Verification = () => {
             className="swiperVerifyConfirm"
             ref={swiper}
             noSwiping={true}
-            autoHeight={true}
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
           >
             <SwiperSlide>
-              <DetailsForm />
+              {RENDER_PAGE.verify === renderPage && <DetailsForm />}
             </SwiperSlide>
             <SwiperSlide>
-              <ConfirmIdentity />
+              {RENDER_PAGE.confirm === renderPage && <ConfirmIdentity />}
             </SwiperSlide>
           </Swiper>
         </div>
