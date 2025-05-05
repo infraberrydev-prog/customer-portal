@@ -298,6 +298,7 @@ ion-modal:has(.mn-card-details-container) {
 .mn-card-image-content {
   border: 3px solid #d6d7d8;
   border-radius: 22px;
+  overflow: hidden;
 }
 .mn-card-thumbnail-cta {
   margin-top: 10px;
