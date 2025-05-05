@@ -1,0 +1,117 @@
+.mn-date-picker {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ion-color-medium);
+  .mn-input-label {
+    font-weight: 400;
+    line-height: 20px;
+    font-size: 16px;
+    align-self: flex-start;
+    .required {
+      color: var(--ion-color-danger);
+      margin-left: 4px;
+    }
+
+    &.isSmallDevice {
+      font-size: 12px;
+      margin-bottom: 4px;
+      line-height: 16px;
+    }
+  }
+
+  .mn-form-v2-picker-input {
+    // margin-bottom: 16px;
+    height: 100%;
+    min-height: 44px !important;
+    --background: white;
+    --border-radius: 10px !important;
+    --highlight-color-focused: rgba(82, 160, 255, 0.555);
+    font-size: 15px;
+    color: #1f2328;
+    &.isSmallDevice {
+      // min-height: 36px !important; // remove this for small devices
+    }
+    &.has-focus {
+      border-radius: 10px;
+      box-shadow: 0px 0px 0px 4px #c4e9ff97 !important;
+      transition: box-shadow 200ms ease-out;
+    }
+    &.ion-invalid {
+      margin-bottom: 16px;
+      transition: all 100ms ease-out;
+    }
+
+    .mn-label-slot-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .mn-v2-calendar-icon {
+        cursor: pointer;
+        height: 100%;
+        width: 24px;
+      }
+    }
+    .input-bottom {
+      position: absolute;
+      width: 100%;
+      padding: 0px;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 16px;
+      margin-top: 4px;
+      .error-text {
+        position: absolute;
+      }
+    }
+  }
+  // note: workaround label slots has no events, using start slots forcing the component to hydrate causing ui to flicker due to re-render
+  ion-input {
+    .label-text-wrapper {
+      pointer-events: unset !important;
+      cursor: pointer !important;
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+  }
+
+  .mn-v2-picker {
+    position: absolute;
+    z-index: 9999 !important;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    padding: 10px;
+    margin-top: 4px;
+    display: flex;
+    justify-content: center;
+    &.absolute {
+      position: absolute;
+    }
+
+    &.unset {
+      position: unset;
+    }
+
+    .rdp {
+      width: 100%;
+      margin: 0;
+    }
+    .rdp-chevron {
+      fill: var(--ion-color-primary);
+    }
+    .rdp-selected {
+      background-color: #00adee;
+      border-color: #00adee;
+      color: #fff;
+      border-radius: 8px;
+      button {
+        border: none;
+      }
+    }
+  }
+}
