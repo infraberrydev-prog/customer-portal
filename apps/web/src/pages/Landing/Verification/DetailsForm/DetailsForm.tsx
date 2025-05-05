@@ -1,6 +1,7 @@
 import { IonLabel } from "@ionic/react";
 import "./DetailsForm.scss";
 import {
+  DEFAULT_NO_VALUE,
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
@@ -8,7 +9,7 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { GENDER_CONFIG } from "types/Global/constants";
+import { GENDER_CONFIG, GenderType } from "types/Global/constants";
 import dayjs from "dayjs";
 import {
   DEFAULT_DATE_FORMAT,
@@ -41,6 +42,7 @@ import {
   MNFormDateInputV2,
   MNFormDateInputV2Props,
 } from "../../../../components/forms/MNFormDateInputV2/MNFormDateInputV2";
+import { verifyMembers } from "../../../../services/members";
 
 export interface iDetailsForm {
   firstName: string;
@@ -57,11 +59,15 @@ const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
 const DetailsForm = () => {
   const { setFormLoading } = useFormsStore();
   const { goTo } = useNavigateAnimation();
-  const { setRenderPage } = useVerifyProfileStore((store) => {
-    return {
-      setRenderPage: store.setRenderPage,
-    };
-  }, shallow);
+  const { setRenderPage, setInitialProfileDetails } = useVerifyProfileStore(
+    (store) => {
+      return {
+        setRenderPage: store.setRenderPage,
+        setInitialProfileDetails: store.setInitialProfileDetails,
+      };
+    },
+    shallow
+  );
   const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iDetailsForm>({
@@ -169,26 +175,35 @@ const DetailsForm = () => {
   console.log("authUser --- ", authUser);
   const [errorMsg, setErrorMsg] = useState<null | string>(null);
   const onSubmit: SubmitHandler<iDetailsForm> = async (data) => {
-    // TODO: API Integration here
+    console.log(DEFAULT_NO_VALUE.replace("/", ""));
     try {
       setFormLoading(true);
       setErrorMsg(null);
-      console.log("data ---- ", data);
-      // if (
-      //   response &&
-      //   response.status &&
-      //   response.status.success &&
-      //   response.data.memberProfile
-      // ) {
-      //   setFormLoading(false);
-      //   setInitialProfileDetails({
-      //     isCompleted: response.data.isCompleted,
-      //     currentStep: response.data.currentStep,
-      //     memberProfile: response.data.memberProfile,
-      //   });
-      setRenderPage(RENDER_PAGE.confirm);
-      setFormLoading(false);
-      // }
+      const payload = {
+        firstName: data.firstName,
+        middleName:
+          data.middleName && data.middleName === DEFAULT_NO_VALUE
+            ? DEFAULT_NO_VALUE.replace("/", "")
+            : data.middleName
+            ? data.middleName
+            : DEFAULT_NO_VALUE.replace("/", ""),
+        lastName: data.lastName,
+        suffix: data.extensionName ?? "",
+        gender: data.gender.value as GenderType,
+        dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
+      };
+      console.log(payload);
+      const response = await verifyMembers(payload);
+      console.log("GET member -- response -- ", response);
+      if (response && response.status && response.data) {
+        setFormLoading(false);
+        setInitialProfileDetails({
+          isCompleted: response.data.isCompleted,
+          currentStep: response.data.currentStep,
+          memberProfile: response.data.memberProfile,
+        });
+        setRenderPage(RENDER_PAGE.confirm);
+      }
     } catch (error) {
       console.log("onSubmit -- ", error);
       setFormLoading(false);

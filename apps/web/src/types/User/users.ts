@@ -18,6 +18,14 @@ export interface iMemberDetails {
   roles: UserRole[];
 }
 
+export interface iVerifyMemberDetails {
+  memberProfile: iMemberDetails;
+  currentStep: number;
+  isConfirmed: boolean;
+  isCompleted: boolean;
+  isVerified: boolean;
+}
+
 export interface iMemberProfile {
   id: string;
   status: MemberStatusType;
