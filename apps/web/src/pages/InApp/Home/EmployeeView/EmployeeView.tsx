@@ -78,16 +78,7 @@ const EmployeeView = () => {
 
   useEffect(() => {
     if (data?.data.length) {
-      data?.data.map((item) => {
-        setStackCards([
-          ...stackCards,
-          {
-            type: "OtherCard",
-            backSrc: item.backIdUrl,
-            frontSrc: item.frontIdUrl,
-          },
-        ]);
-      });
+      setStackCards(stackCards);
     }
   }, [data]);
 

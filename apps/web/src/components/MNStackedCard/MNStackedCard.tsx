@@ -11,7 +11,7 @@ import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
 
-type CardTypes = "MemberCard" | "OtherCard" 
+type CardTypes = "MemberCard" | "OtherCard";
 export interface iMNStackedCardDetails {
   type: CardTypes;
   frontSrc?: string;
@@ -105,13 +105,15 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                 </IonLabel>
               </div>
             </div>
-          ) : (
+          ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
             <IonImg
               className={`mdeflex-other-card ${
                 cards.length > 1 ? "stack-card" : ""
               }`}
               src={card.frontSrc}
             />
+          ) : (
+            <></>
           )}
         </Fragment>
       ))}
