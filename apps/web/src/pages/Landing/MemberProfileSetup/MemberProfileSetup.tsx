@@ -109,7 +109,7 @@ const MemberProfileSetup = () => {
     <MNPageNavAnimation>
       <div
         className={`public-profile-screen ${breakpoint} ${
-          isMNLoading && !memberProfileDetails ? "loading" : ""
+          !memberProfileDetails ? "loading" : ""
         }`}
       >
         <div className="mn-bg-pattern" />
