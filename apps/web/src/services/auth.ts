@@ -209,7 +209,6 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     productCode: APP_PRODUCT_CODE,
     email,
   };
-  console.log("email --- get member profile --- ", email);
   const url = `${USER_API_URL}/users/get-member-profile`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({
@@ -263,7 +262,6 @@ export const acceptConsent = async ({
   const url = `${USER_API_URL}/consent/accept-consent`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
-  console.log("response: ", response);
   return response.data;
 };
 
@@ -277,6 +275,5 @@ export const checkConsent = async ({
   const url = `${USER_API_URL}/consent/check-consent/${module}/${memberId}`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doGet({ url, headers });
-  console.log("check consent response: ", response);
   return response.data;
 };

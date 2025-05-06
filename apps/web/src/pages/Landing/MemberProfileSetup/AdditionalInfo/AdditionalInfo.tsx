@@ -127,7 +127,6 @@ const AdditionalInfo = () => {
             const respEmailValidate = await validateUserEmailExists({
               email: value,
             });
-            console.log("respEmailValidate ---- ", respEmailValidate);
             if (
               respEmailValidate.data.isExists &&
               respEmailValidate.data.status.success
@@ -161,7 +160,6 @@ const AdditionalInfo = () => {
   };
 
   const onSubmit: SubmitHandler<iAdditionalDetailsForm> = async (data) => {
-    console.log(data);
     try {
       setFormLoading(true);
       if (

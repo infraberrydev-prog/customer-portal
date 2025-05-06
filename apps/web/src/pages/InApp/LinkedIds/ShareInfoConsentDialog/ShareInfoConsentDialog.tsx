@@ -48,7 +48,6 @@ const ShareInfoConsentDialog = ({
   };
 
   const onSubmit: SubmitHandler<iConsentForm> = async (data) => {
-    console.log("consent -- ", data);
     if (!data.chkTerms) return;
     try {
       await acceptConsent({

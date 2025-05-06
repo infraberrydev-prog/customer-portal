@@ -20,7 +20,8 @@ import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
   const { handleFetchUser } = useInitAuthUser();
-  const { emailAddress, renderPage, setRenderPage } = useLoginCredentialsStore();
+  const { emailAddress, renderPage, setRenderPage } =
+    useLoginCredentialsStore();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const [isVerifyError, setIsVerifyError] = useState(false);
   const swiper = useRef<SwiperRef>(null);
@@ -51,7 +52,6 @@ const LoginCredentials = () => {
         email: emailAddress,
         otp: otpCode,
       });
-      console.log("response -------- ", response);
       if (response && response.access && response.member) {
         handleFetchUser({
           email: response.member.workEmail
@@ -59,7 +59,6 @@ const LoginCredentials = () => {
             : response.member.personalEmail
             ? response.member.personalEmail
             : "",
-          id: response.member.externalId,
           token: response.access,
         });
       }

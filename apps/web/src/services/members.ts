@@ -110,7 +110,6 @@ export const saveBio = async ({
     type: bioType,
     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
   };
-  console.log("DATA in API: save-bio-url --- ", data);
   const url = `${USER_API_URL}/users/save-bio-url`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
@@ -167,7 +166,6 @@ export const submitConfirmedProfile = async ({
     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
     isCompleted: true,
   };
-  console.log("DATA in API: submit-member-profile --- ", data);
   const url = `${USER_API_URL}/users/submit-member-profile`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });

@@ -28,10 +28,7 @@ const ConfirmIdentity = () => {
 
   const handleConfirmIdentity = async () => {
     setIsMNLoading(true);
-    console.log(
-      "initial profile details confirm identity: ",
-      initialProfileDetails
-    );
+
     if (initialProfileDetails) {
       try {
         const response = await confirmMemberIdentity({

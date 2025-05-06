@@ -71,7 +71,6 @@ const OverviewSummary = () => {
       setFormLoading(false);
     }
   };
-  console.log("STEP 5, overview -- ", memberProfileDetails);
   if (currentSteps !== RENDER_PAGE.stepFour) return;
   return (
     <div className={`step-five-container ${breakpoint}`}>

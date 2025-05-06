@@ -17,7 +17,7 @@ import dayjs from "dayjs";
 
 const DependentsTable = () => {
   const breakpoint = useBreakpoint();
-  const { dataTable, handleSetTableData, page } = useMNTableUtil();
+  const { dataTable, handleSetTableData } = useMNTableUtil();
   const [authUser] = useAuthStore((state) => [state.authUser], shallow);
 
   const { data: respKppProfile } = useQuery({
@@ -44,8 +44,6 @@ const DependentsTable = () => {
         : [];
     handleSetTableData(dependents as []);
   }, [respKppProfile]);
-
-  console.log("dataTable, page --- ", dataTable, page, respKppProfile);
 
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (

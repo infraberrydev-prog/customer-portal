@@ -59,7 +59,6 @@ const ESigInfo = () => {
   }, [memberProfileDetails, memberProfileDetails?.memberProfile]);
 
   const handleSubmitESignature = async () => {
-    console.log("eSigPhoto --- ", eSigPhoto);
     if (
       memberProfileDetails &&
       !isEmpty(memberProfileDetails) &&
@@ -97,7 +96,6 @@ const ESigInfo = () => {
             prefix: `${KIOSK_S3_PREFIX.eSigPhoto}/${memberProfileDetails?.memberProfile.profile.id}`,
           });
 
-          console.log("awsUploadPhotoToS3 - API - response ----- ", response);
           if (response && response.fileUrl) {
             const saveResp = await saveBio({
               memberExternalID: memberProfileDetails.memberProfile.profile.id,
@@ -105,7 +103,6 @@ const ESigInfo = () => {
               bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
               photoUrl: response.fileUrl,
             });
-            console.log("saveBio - API - saveResp --- ", saveResp);
             if (saveResp && saveResp.status.success && saveResp.data) {
               queryClient.invalidateQueries({
                 queryKey: ["GET_MEMBER_PROFILE_DETAILS"],

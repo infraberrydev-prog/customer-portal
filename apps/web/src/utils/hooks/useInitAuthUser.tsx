@@ -79,7 +79,6 @@ export const useInitAuthUser = () => {
         const isAdmin = find(userRoles, (role) =>
           includes(ALLOWED_ADMIN_ROLES_ID, role.id)
         );
-        console.log(isAdmin, isWorkEmail, isNotAllowedYet);
         if ((isAdmin && isWorkEmail) || isNotAllowedYet) {
           showToast("info", {
             message:
@@ -118,16 +117,13 @@ export const useInitAuthUser = () => {
 
   const handleFetchUser = ({
     email,
-    id,
     token,
   }: {
     email: string;
-    id?: string;
     token?: AuthToken;
   }) => {
     setUserEmail(email);
     setAuthToken(token ? token : null);
-    console.log(id);
     // todo: enable this if konsulta feature is needed
     // if (id && token) {
     //   refetchKPPProfile();

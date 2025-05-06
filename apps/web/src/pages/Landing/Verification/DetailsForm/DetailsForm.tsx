@@ -27,7 +27,6 @@ import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "stores/global/forms";
 import { AxiosError } from "axios";
-import { useAuthStore } from "stores/global/auth";
 import { useMemo, useState } from "react";
 import MNNotifCard from "components/MNNotifCard/MNNotifCard";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
@@ -171,11 +170,8 @@ const DetailsForm = () => {
     },
     showRequiredMarker: true,
   };
-  const { authUser } = useAuthStore();
-  console.log("authUser --- ", authUser);
   const [errorMsg, setErrorMsg] = useState<null | string>(null);
   const onSubmit: SubmitHandler<iDetailsForm> = async (data) => {
-    console.log(DEFAULT_NO_VALUE.replace("/", ""));
     try {
       setFormLoading(true);
       setErrorMsg(null);
@@ -192,9 +188,7 @@ const DetailsForm = () => {
         gender: data.gender.value as GenderType,
         dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
       };
-      console.log(payload);
       const response = await verifyMembers(payload);
-      console.log("GET member -- response -- ", response);
       if (response && response.status && response.data) {
         setFormLoading(false);
         setInitialProfileDetails({

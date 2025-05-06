@@ -60,11 +60,9 @@ export const useMemberDetailsProvider = ({
             : (gender as GenderType),
         dateOfBirth,
       });
-      console.log(firstName, middleName, lastName, suffix, gender, dateOfBirth);
-      console.log("resp -- ", resp);
+
       setMemberProfileDetails(resp ? { ...resp.data } : null);
       return resp;
-      return null;
     },
     refetchOnWindowFocus: false,
     retry: 1,
