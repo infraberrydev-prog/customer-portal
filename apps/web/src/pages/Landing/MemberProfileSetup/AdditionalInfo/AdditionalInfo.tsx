@@ -2,14 +2,14 @@ import "./AdditionalInfo.scss";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_NAME_PATTERN,
 } from "utils/lib/validations";
 import {
-  // DEFAULT_NO_VALUE,
+  DEFAULT_NO_VALUE,
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
@@ -17,23 +17,23 @@ import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import { useMemberProfileSetupStore } from "../store";
 import { RENDER_PAGE } from "../config";
 import { useEffect } from "react";
-// import { AxiosError } from "axios";
-// import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
-// import { useFormsStore } from "../../../../stores/global/forms";
+import { AxiosError } from "axios";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { useFormsStore } from "../../../../stores/global/forms";
 import { shallow } from "zustand/shallow";
-// import {
-//   saveAdditionalInfo,
-//   validateUserEmailExists,
-// } from "../../../../services/members";
-// import { queryClient } from "../../../../routes/RouterQuery";
-import { isEmpty } from "lodash";
+import {
+  saveAdditionalInfo,
+  validateUserEmailExists,
+} from "../../../../services/members";
+import { queryClient } from "../../../../routes/RouterQuery";
+import { isEmpty, isNull } from "lodash";
 import {
   emailValidateChars,
   emailValidation,
 } from "../../../../utils/lib/common";
-// import { parsedNoValueField } from "../../../../components/forms/MNFormInput/util";
+import { parsedNoValueField } from "../../../../components/forms/MNFormInput/util";
 
-export interface iDetailsForm {
+export interface iAdditionalDetailsForm {
   motherFirstName: string;
   motherLastName: string;
   motherMiddleName?: string;
@@ -44,10 +44,10 @@ export interface iDetailsForm {
 const AdditionalInfo = () => {
   const breakpoint = useBreakpoint();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
-  // const { setFormLoading } = useFormsStore();
+  const { setFormLoading } = useFormsStore();
   const {
-    // additionalInfoDetails,
-    // setAdditionalInfoDetails,
+    additionalInfoDetails,
+    setAdditionalInfoDetails,
     memberProfileDetails,
   } = useMemberProfileSetupStore((store) => {
     return {
@@ -57,12 +57,12 @@ const AdditionalInfo = () => {
     };
   }, shallow);
 
-  const useFormMethods = useForm<iDetailsForm>({
+  const useFormMethods = useForm<iAdditionalDetailsForm>({
     mode: "all",
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, formState, watch } = useFormMethods;
+  const { handleSubmit, formState, watch, resetField } = useFormMethods;
 
   const motherFirstNameField: MNFormInputProps = {
     label: "Mother's Maiden First Name",
@@ -119,28 +119,28 @@ const AdditionalInfo = () => {
       ...DEFAULT_MIN_MAX,
       pattern: emailValidation(),
       validate: async (value: string) => {
-        // if (
-        //   emailValidateChars(value) === true &&
-        //   formState.defaultValues?.personalEmail !== value
-        // ) {
-        //   try {
-        //     const respEmailValidate = await validateUserEmailExists({
-        //       email: value,
-        //     });
-        //     console.log("respEmailValidate ---- ", respEmailValidate);
-        //     if (
-        //       respEmailValidate.data.isExists &&
-        //       respEmailValidate.data.status.success
-        //     ) {
-        //       return respEmailValidate.data.status.message;
-        //     }
-        //   } catch (error) {
-        //     // silent error - api returns not found
-        //     console.log(error);
-        //   }
-        // } else {
-        return emailValidateChars(value);
-        // }
+        if (
+          emailValidateChars(value) === true &&
+          formState.defaultValues?.personalEmail !== value
+        ) {
+          try {
+            const respEmailValidate = await validateUserEmailExists({
+              email: value,
+            });
+            console.log("respEmailValidate ---- ", respEmailValidate);
+            if (
+              respEmailValidate.data.isExists &&
+              respEmailValidate.data.status.success
+            ) {
+              return respEmailValidate.data.status.message;
+            }
+          } catch (error) {
+            // silent error - api returns not found
+            console.log(error);
+          }
+        } else {
+          return emailValidateChars(value);
+        }
       },
     },
     showRequiredMarker: true,
@@ -160,86 +160,86 @@ const AdditionalInfo = () => {
     showRequiredMarker: true,
   };
 
-  const onSubmit: SubmitHandler<iDetailsForm> = async (data) => {
+  const onSubmit: SubmitHandler<iAdditionalDetailsForm> = async (data) => {
     console.log(data);
-    // try {
-    //   setFormLoading(true);
-    //   if (
-    //     memberProfileDetails &&
-    //     memberProfileDetails.memberProfile.profile &&
-    //     memberProfileDetails.memberProfile.profile.personal
-    //   ) {
-    //     const payload = {
-    //       memberExternalID: memberProfileDetails.memberProfile.profile.id,
-    //       currentStepNumber: RENDER_PAGE.stepFour,
-    //       motherMaidenFirstName: data.motherFirstName,
-    //       motherMaidenMiddleName: data.motherMiddleName,
-    //       motherMaidenLastName: data.motherLastName,
-    //       personalEmailAddress: data.personalEmail,
-    //       personalMobileNumber: data.mobileNumber,
-    //     };
-    //     const response = await saveAdditionalInfo(payload);
-    //     if (response && response.status.success) {
-    //       queryClient.invalidateQueries({
-    //         queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
-    //       });
-    //       setAdditionalInfoDetails(data);
-    setCurrentSteps(RENDER_PAGE.stepFour);
-    //     }
-    //     setFormLoading(false);
-    //   }
-    // } catch (error) {
-    //   console.log("handleSubmitESignature -- error -- ", error);
-    //   const errorMsg = getApiErrorMsg(error as AxiosError);
-    //   showToast("error", {
-    //     message: errorMsg,
-    //   });
-    //   setFormLoading(false);
-    // }
+    try {
+      setFormLoading(true);
+      if (
+        memberProfileDetails &&
+        memberProfileDetails.memberProfile.profile &&
+        memberProfileDetails.memberProfile.profile.personal
+      ) {
+        const payload = {
+          memberExternalID: memberProfileDetails.memberProfile.profile.id,
+          currentStepNumber: RENDER_PAGE.stepThree,
+          motherMaidenFirstName: data.motherFirstName,
+          motherMaidenMiddleName: data.motherMiddleName,
+          motherMaidenLastName: data.motherLastName,
+          personalEmailAddress: data.personalEmail,
+          personalMobileNumber: data.mobileNumber,
+        };
+        const response = await saveAdditionalInfo(payload);
+        if (response && response.status.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
+          });
+          setAdditionalInfoDetails(data);
+          setCurrentSteps(RENDER_PAGE.stepFour);
+        }
+        setFormLoading(false);
+      }
+    } catch (error) {
+      console.log("handleSubmitESignature -- error -- ", error);
+      const errorMsg = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: errorMsg,
+      });
+      setFormLoading(false);
+    }
   };
 
   useEffect(() => {
-    // resetField("motherFirstName", {
-    //   defaultValue:
-    //     memberProfileDetails &&
-    //     memberProfileDetails.memberProfile.profile.personal.motherFirstName
-    //       ? memberProfileDetails.memberProfile.profile.personal.motherFirstName
-    //       : additionalInfoDetails?.motherFirstName,
-    // });
-    // resetField("motherMiddleName", {
-    //   defaultValue: parsedNoValueField(
-    //     memberProfileDetails &&
-    //       !isNull(
-    //         memberProfileDetails?.memberProfile.profile.personal
-    //           .motherMiddleName
-    //       )
-    //       ? memberProfileDetails.memberProfile.profile.personal.motherMiddleName
-    //       : additionalInfoDetails?.motherMiddleName
-    //       ? additionalInfoDetails?.motherMiddleName
-    //       : DEFAULT_NO_VALUE
-    //   ),
-    // });
-    // resetField("motherLastName", {
-    //   defaultValue:
-    //     memberProfileDetails &&
-    //     memberProfileDetails.memberProfile.profile.personal.motherLastName
-    //       ? memberProfileDetails.memberProfile.profile.personal.motherLastName
-    //       : additionalInfoDetails?.motherLastName,
-    // });
-    // resetField("personalEmail", {
-    //   defaultValue:
-    //     memberProfileDetails &&
-    //     memberProfileDetails.memberProfile.profile.personal.email
-    //       ? memberProfileDetails.memberProfile.profile.personal.email
-    //       : additionalInfoDetails?.personalEmail,
-    // });
-    // resetField("mobileNumber", {
-    //   defaultValue:
-    //     memberProfileDetails &&
-    //     memberProfileDetails.memberProfile.profile.personal.contactNumber
-    //       ? memberProfileDetails.memberProfile.profile.personal.contactNumber
-    //       : additionalInfoDetails?.mobileNumber,
-    // });
+    resetField("motherFirstName", {
+      defaultValue:
+        memberProfileDetails &&
+        memberProfileDetails.memberProfile.profile.personal.motherFirstName
+          ? memberProfileDetails.memberProfile.profile.personal.motherFirstName
+          : additionalInfoDetails?.motherFirstName,
+    });
+    resetField("motherMiddleName", {
+      defaultValue: parsedNoValueField(
+        memberProfileDetails &&
+          !isNull(
+            memberProfileDetails?.memberProfile.profile.personal
+              .motherMiddleName
+          )
+          ? memberProfileDetails.memberProfile.profile.personal.motherMiddleName
+          : additionalInfoDetails?.motherMiddleName
+          ? additionalInfoDetails?.motherMiddleName
+          : DEFAULT_NO_VALUE
+      ),
+    });
+    resetField("motherLastName", {
+      defaultValue:
+        memberProfileDetails &&
+        memberProfileDetails.memberProfile.profile.personal.motherLastName
+          ? memberProfileDetails.memberProfile.profile.personal.motherLastName
+          : additionalInfoDetails?.motherLastName,
+    });
+    resetField("personalEmail", {
+      defaultValue:
+        memberProfileDetails &&
+        memberProfileDetails.memberProfile.profile.personal.email
+          ? memberProfileDetails.memberProfile.profile.personal.email
+          : additionalInfoDetails?.personalEmail,
+    });
+    resetField("mobileNumber", {
+      defaultValue:
+        memberProfileDetails &&
+        memberProfileDetails.memberProfile.profile.personal.contactNumber
+          ? memberProfileDetails.memberProfile.profile.personal.contactNumber
+          : additionalInfoDetails?.mobileNumber,
+    });
   }, [memberProfileDetails, memberProfileDetails?.memberProfile]);
 
   const watchForms = watch();

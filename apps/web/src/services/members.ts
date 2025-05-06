@@ -1,7 +1,7 @@
 import { doPost, getRequestHeaders } from "../api/api";
 import { iApiResponse } from "../types/Global/global";
 import { iVerifyMemberDetails } from "../types/User/users";
-import { GenderType } from "../types/Global/constants";
+import { GenderType, MemberBioType } from "../types/Global/constants";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -39,23 +39,21 @@ export const verifyMembers = async ({
   return apiData;
 };
 
-// export const validateUserEmailExists = async ({ email }: { email: string }) => {
-//   const data = {
-//     email,
-//   };
-//   const encryptedData = mnEncrypt(data);
-//   const url = `${KIOSK_API_URL}/is-registered`;
-//   const headers = await getRequestHeaders();
-//   const response = await doPost({ url, headers, encryptedData });
-//   const decryptedResponse = mnDecrypt(response.data.encryptedResponse);
-//   return { data: decryptedResponse } as iApiResponse<{
-//     status: {
-//       success: boolean;
-//       message: string;
-//     };
-//     isExists: boolean;
-//   }>;
-// };
+export const validateUserEmailExists = async ({ email }: { email: string }) => {
+  const data = {
+    email,
+  };
+  const url = `${USER_API_URL}/users/is-registered`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+  return { data: response.data } as iApiResponse<{
+    status: {
+      success: boolean;
+      message: string;
+    };
+    isExists: boolean;
+  }>;
+};
 
 export const confirmMemberIdentity = async ({
   memberExternalID,
@@ -76,113 +74,105 @@ export const confirmMemberIdentity = async ({
   return apiData;
 };
 
-// export const confirmMemberData = async ({
-//   memberExternalID,
-//   currentStepNumber,
-// }: {
-//   memberExternalID: string;
-//   currentStepNumber: number;
-// }) => {
-//   const data = {
-//     memberExternalID,
-//     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
-//   };
-//   const url = `${KIOSK_API_URL}/confirm-member-data`;
-//   const headers = await getRequestHeaders();
-//   const encryptedData = mnEncrypt(data);
-//   const response = await doPost({ url, headers, encryptedData });
-//   const decryptedResponse = mnDecrypt(
-//     response.data.encryptedResponse
-//   ) as iApiResponse<unknown>;
-//   return decryptedResponse;
-// };
+export const confirmMemberData = async ({
+  memberExternalID,
+  currentStepNumber,
+}: {
+  memberExternalID: string;
+  currentStepNumber: number;
+}) => {
+  const data = {
+    memberExternalID,
+    currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
+  };
+  const url = `${USER_API_URL}/users/confirm-member-data`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
 
-// export const saveBio = async ({
-//   memberExternalID,
-//   currentStepNumber,
-//   bioType,
-//   photoUrl,
-// }: {
-//   memberExternalID: string;
-//   currentStepNumber: number;
-//   bioType: MemberBioType;
-//   photoUrl: string;
-// }) => {
-//   const data = {
-//     memberExternalID,
-//     url: photoUrl,
-//     type: bioType,
-//     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
-//   };
-//   console.log("DATA in API: save-bio-url --- ", data);
-//   const url = `${KIOSK_API_URL}/save-bio-url`;
-//   const headers = await getRequestHeaders();
-//   const encryptedData = mnEncrypt(data);
-//   const response = await doPost({ url, headers, encryptedData });
-//   const decryptedResponse = mnDecrypt(
-//     response.data.encryptedResponse
-//   ) as iApiResponse<unknown>;
-//   return decryptedResponse;
-// };
+  const apiData = response.data as iApiResponse<iVerifyMemberDetails>;
+  return apiData;
+};
 
-// export const saveAdditionalInfo = async ({
-//   memberExternalID,
-//   currentStepNumber,
-//   motherMaidenFirstName,
-//   motherMaidenMiddleName,
-//   motherMaidenLastName,
-//   personalEmailAddress,
-//   personalMobileNumber,
-// }: {
-//   memberExternalID: string;
-//   currentStepNumber: number;
-//   motherMaidenFirstName: string;
-//   motherMaidenMiddleName?: string;
-//   motherMaidenLastName: string;
-//   personalEmailAddress: string;
-//   personalMobileNumber: string;
-// }) => {
-//   const data = {
-//     memberExternalID,
-//     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
-//     motherMaidenFirstName,
-//     motherMaidenMiddleName: motherMaidenMiddleName
-//       ? motherMaidenMiddleName
-//       : null,
-//     motherMaidenLastName,
-//     personalEmailAddress,
-//     personalMobileNumber,
-//   };
-//   console.log("DATA in API: save-kiosk-additional-info --- ", data);
-//   const url = `${KIOSK_API_URL}/save-kiosk-additional-info`;
-//   const headers = await getRequestHeaders();
-//   const encryptedData = mnEncrypt(data);
-//   const response = await doPost({ url, headers, encryptedData });
-//   const decryptedResponse = mnDecrypt(
-//     response.data.encryptedResponse
-//   ) as iApiResponse<unknown>;
-//   return decryptedResponse;
-// };
+export const saveBio = async ({
+  memberExternalID,
+  currentStepNumber,
+  bioType,
+  photoUrl,
+}: {
+  memberExternalID: string;
+  currentStepNumber: number;
+  bioType: MemberBioType;
+  photoUrl: string;
+}) => {
+  const data = {
+    memberExternalID,
+    url: photoUrl,
+    type: bioType,
+    currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
+  };
+  console.log("DATA in API: save-bio-url --- ", data);
+  const url = `${USER_API_URL}/users/save-bio-url`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
 
-// export const submitConfirmedProfile = async ({
-//   memberExternalID,
-//   currentStepNumber,
-// }: {
-//   memberExternalID: string;
-//   currentStepNumber: number;
-// }) => {
-//   const data = {
-//     memberExternalID,
-//     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
-//     isCompleted: true,
-//   };
-//   console.log("DATA in API: submit-member-profile --- ", data);
-//   const url = `${KIOSK_API_URL}/submit-member-profile`;
-//   const headers = await getRequestHeaders();
-//   const encryptedData = mnEncrypt(data);
-//   const response = await doPost({ url, headers, encryptedData });
-//   const decryptedResponse = mnDecrypt(
-//     response.data.encryptedResponse
-//   ) as iApiResponse<unknown>;
-//   return decryptedResponse;
-// };
+  const apiData = response.data as iApiResponse<iVerifyMemberDetails>;
+  return apiData;
+};
+
+export const saveAdditionalInfo = async ({
+  memberExternalID,
+  currentStepNumber,
+  motherMaidenFirstName,
+  motherMaidenMiddleName,
+  motherMaidenLastName,
+  personalEmailAddress,
+  personalMobileNumber,
+}: {
+  memberExternalID: string;
+  currentStepNumber: number;
+  motherMaidenFirstName: string;
+  motherMaidenMiddleName?: string;
+  motherMaidenLastName: string;
+  personalEmailAddress: string;
+  personalMobileNumber: string;
+}) => {
+  const data = {
+    memberExternalID,
+    currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
+    motherMaidenFirstName,
+    motherMaidenMiddleName: motherMaidenMiddleName
+      ? motherMaidenMiddleName
+      : null,
+    motherMaidenLastName,
+    personalEmailAddress,
+    personalMobileNumber,
+  };
+  console.log("DATA in API: save-kiosk-additional-info --- ", data);
+  const url = `${USER_API_URL}/users/save-kiosk-additional-info`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  const apiData = response.data as iApiResponse<iVerifyMemberDetails>;
+  return apiData;
+};
+
+export const submitConfirmedProfile = async ({
+  memberExternalID,
+  currentStepNumber,
+}: {
+  memberExternalID: string;
+  currentStepNumber: number;
+}) => {
+  const data = {
+    memberExternalID,
+    currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
+    isCompleted: true,
+  };
+  console.log("DATA in API: submit-member-profile --- ", data);
+  const url = `${USER_API_URL}/users/submit-member-profile`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  const apiData = response.data as iApiResponse<iVerifyMemberDetails>;
+  return apiData;
+};

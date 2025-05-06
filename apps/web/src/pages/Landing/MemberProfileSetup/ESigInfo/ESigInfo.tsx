@@ -7,25 +7,23 @@ import { refresh } from "ionicons/icons";
 import { RENDER_PAGE } from "../config";
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import { useMemberProfileSetupStore } from "../store";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { shallow } from "zustand/shallow";
 import isEmpty from "lodash/isEmpty";
-// import { useFormsStore } from "stores/global/forms";
-// import { useAuthStore } from "stores/global/auth";
-// import { awsUploadPhotoToS3 } from "utils/lib/common";
-// import {
-//   KIOSK_S3_PREFIX,
-//   MEMBER_BIO_TYPE_CONFIG,
-// } from "../../../../types/Global/constants";
-// import { saveBio } from "../../../../services/members";
-// import { AxiosError } from "axios";
-// import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
-// import { queryClient } from "../../../../routes/RouterQuery";
+import { useFormsStore } from "stores/global/forms";
+import { awsUploadPhotoToS3 } from "utils/lib/common";
+import {
+  KIOSK_S3_PREFIX,
+  MEMBER_BIO_TYPE_CONFIG,
+} from "../../../../types/Global/constants";
+import { saveBio } from "../../../../services/members";
+import { AxiosError } from "axios";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { queryClient } from "../../../../routes/RouterQuery";
 
 const ESigInfo = () => {
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
-  // const { setFormLoading } = useFormsStore();
-  // const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
   const { eSigPhoto, setESigPhoto, memberProfileDetails } =
     useMemberProfileSetupStore((store) => {
       return {
@@ -62,61 +60,70 @@ const ESigInfo = () => {
 
   const handleSubmitESignature = async () => {
     console.log("eSigPhoto --- ", eSigPhoto);
-    // if (
-    //   memberProfileDetails &&
-    //   !isEmpty(memberProfileDetails) &&
-    //   memberProfileDetails?.memberProfile.biometrics.eSignatureUrl
-    // ) {
-    //   // todo: edgeCase -- optimize should be steps only
-    //   const saveResp = await saveBio({
-    //     memberExternalID: memberProfileDetails.memberProfile.profile.id,
-    //     currentStepNumber: RENDER_PAGE.stepThree,
-    //     bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
-    //     photoUrl: memberProfileDetails?.memberProfile.biometrics.eSignatureUrl,
-    //   });
-    //   if (saveResp && saveResp.status.success) {
-    //     setCurrentSteps(RENDER_PAGE.stepFour);
-    //   }
-    // } else {
-    //   setFormLoading(true);
-    //   try {
-    //     if (signatureRef.current && memberProfileDetails) {
-    //       const signature = signatureRef.current.getTrimmedCanvas().toDataURL();
-    //       const response = await awsUploadPhotoToS3({
-    //         base64Image: signature,
-    //         fileName: `${
-    //           memberProfileDetails.memberProfile.profile.id
-    //         }_${new Date().toISOString()}`,
-    //         prefix: `${KIOSK_S3_PREFIX.eSigPhoto}/${authUser?.account.id}`,
-    //       });
+    if (
+      memberProfileDetails &&
+      !isEmpty(memberProfileDetails) &&
+      memberProfileDetails?.memberProfile.biometrics.eSignatureUrl
+    ) {
+      try {
+        // todo: edgeCase -- optimize should be steps only
+        const saveResp = await saveBio({
+          memberExternalID: memberProfileDetails.memberProfile.profile.id,
+          currentStepNumber: RENDER_PAGE.stepTwo,
+          bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
+          photoUrl:
+            memberProfileDetails?.memberProfile.biometrics.eSignatureUrl,
+        });
+        if (saveResp && saveResp.status.success) {
+          setCurrentSteps(RENDER_PAGE.stepThree);
+        }
+      } catch (error) {
+        console.log("handleSubmitESignature -- error -- ", error);
+        const errorMsg = getApiErrorMsg(error as AxiosError);
+        showToast("error", {
+          message: errorMsg,
+        });
+      }
+    } else {
+      setFormLoading(true);
+      try {
+        if (signatureRef.current && memberProfileDetails) {
+          const signature = signatureRef.current.getTrimmedCanvas().toDataURL();
+          const response = await awsUploadPhotoToS3({
+            base64Image: signature,
+            fileName: `${
+              memberProfileDetails.memberProfile.profile.id
+            }_${new Date().toISOString()}`,
+            prefix: `${KIOSK_S3_PREFIX.eSigPhoto}/${memberProfileDetails?.memberProfile.profile.id}`,
+          });
 
-    //       console.log("awsUploadPhotoToS3 - API - response ----- ", response);
-    //       if (response && response.fileUrl) {
-    //         const saveResp = await saveBio({
-    //           memberExternalID: memberProfileDetails.memberProfile.profile.id,
-    //           currentStepNumber: RENDER_PAGE.stepThree,
-    //           bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
-    //           photoUrl: response.fileUrl,
-    //         });
-    //         console.log("saveBio - API - saveResp --- ", saveResp);
-    //         if (saveResp && saveResp.status.success && saveResp.data) {
-    //           queryClient.invalidateQueries({
-    //             queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
-    //           });
-    setCurrentSteps(RENDER_PAGE.stepThree);
-    //         }
-    //       }
-    //       setFormLoading(false);
-    //     }
-    //   } catch (error) {
-    //     console.log("handleSubmitESignature -- error -- ", error);
-    //     const errorMsg = getApiErrorMsg(error as AxiosError);
-    //     showToast("error", {
-    //       message: errorMsg,
-    //     });
-    //     setFormLoading(false);
-    //   }
-    // }
+          console.log("awsUploadPhotoToS3 - API - response ----- ", response);
+          if (response && response.fileUrl) {
+            const saveResp = await saveBio({
+              memberExternalID: memberProfileDetails.memberProfile.profile.id,
+              currentStepNumber: RENDER_PAGE.stepTwo,
+              bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
+              photoUrl: response.fileUrl,
+            });
+            console.log("saveBio - API - saveResp --- ", saveResp);
+            if (saveResp && saveResp.status.success && saveResp.data) {
+              queryClient.invalidateQueries({
+                queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
+              });
+              setCurrentSteps(RENDER_PAGE.stepThree);
+            }
+          }
+          setFormLoading(false);
+        }
+      } catch (error) {
+        console.log("handleSubmitESignature -- error -- ", error);
+        const errorMsg = getApiErrorMsg(error as AxiosError);
+        showToast("error", {
+          message: errorMsg,
+        });
+        setFormLoading(false);
+      }
+    }
   };
 
   if (currentSteps !== RENDER_PAGE.stepTwo) return;

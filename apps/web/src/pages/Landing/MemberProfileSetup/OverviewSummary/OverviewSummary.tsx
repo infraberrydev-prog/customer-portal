@@ -2,24 +2,21 @@ import { IonImg, IonLabel } from "@ionic/react";
 import "./OverviewSummary.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMemberProfileSetupStore } from "../store";
-import { useBreakpoint } from "utils/global";
-// import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
-// import { RENDER_PAGE } from "../config";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
+import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
+import { RENDER_PAGE } from "../config";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-// import ROUTES_URL from "routes/constants/routes";
+import ROUTES_URL from "routes/constants/routes";
 import { useMemo } from "react";
 import { shallow } from "zustand/shallow";
-// import { AxiosError } from "axios";
-// import { showToast } from "components/MNToastMessage/MNToastMessage";
-// import { useFormsStore } from "stores/global/forms";
-// import { submitConfirmedProfile } from "services/members";
-// import { queryClient } from "routes/RouterQuery";
+import { AxiosError } from "axios";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useFormsStore } from "stores/global/forms";
+import { submitConfirmedProfile } from "services/members";
+import { queryClient } from "routes/RouterQuery";
 import { formatContactNumber } from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import { RENDER_PAGE } from "../config";
-import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
-import ROUTES_URL from "../../../../routes/constants/routes";
-// import { useCompletedSetupStore } from "../../CompletedSetup/store";
+import { useCompletedSetupStore } from "../../CompletedSetup/store";
 
 const OverviewSummary = () => {
   const { memberProfileDetails } = useMemberProfileSetupStore((store) => {
@@ -27,16 +24,16 @@ const OverviewSummary = () => {
       memberProfileDetails: store.memberProfileDetails,
     };
   }, shallow);
-  // const { setCompletedMemberProfileDetails } = useCompletedSetupStore(
-  //   (store) => {
-  //     return {
-  //       setCompletedMemberProfileDetails:
-  //         store.setCompletedMemberProfileDetails,
-  //     };
-  //   },
-  //   shallow
-  // );
-  // const { setFormLoading } = useFormsStore();
+  const { setCompletedMemberProfileDetails } = useCompletedSetupStore(
+    (store) => {
+      return {
+        setCompletedMemberProfileDetails:
+          store.setCompletedMemberProfileDetails,
+      };
+    },
+    shallow
+  );
+  const { setFormLoading } = useFormsStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
@@ -49,30 +46,30 @@ const OverviewSummary = () => {
   }, [memberProfileDetails]);
 
   const handleConfirm = async () => {
-    // try {
-    //   if (memberProfileDetails) {
-    //     setFormLoading(true);
-    //     const response = await submitConfirmedProfile({
-    //       memberExternalID: memberProfileDetails.memberProfile.profile.id ?? "",
-    //       currentStepNumber: RENDER_PAGE.stepFive,
-    //     });
-    //     if (response && response.status.success) {
-    //       setFormLoading(false);
-    //       queryClient.invalidateQueries({
-    //         queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
-    //       });
-    //       setCompletedMemberProfileDetails(memberProfileDetails);
-    goTo(ROUTES_URL.account.completedSetup);
-    //     }
-    //   }
-    // } catch (error) {
-    //   console.log("handleSubmitFaceBio -- error -- ", error);
-    //   const errorMsg = getApiErrorMsg(error as AxiosError);
-    //   showToast("error", {
-    //     message: errorMsg,
-    //   });
-    //   setFormLoading(false);
-    // }
+    try {
+      if (memberProfileDetails) {
+        setFormLoading(true);
+        const response = await submitConfirmedProfile({
+          memberExternalID: memberProfileDetails.memberProfile.profile.id ?? "",
+          currentStepNumber: RENDER_PAGE.stepFour,
+        });
+        if (response && response.status.success) {
+          setFormLoading(false);
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
+          });
+          setCompletedMemberProfileDetails(memberProfileDetails);
+          goTo(ROUTES_URL.account.completedSetup);
+        }
+      }
+    } catch (error) {
+      console.log("handleSubmitFaceBio -- error -- ", error);
+      const errorMsg = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: errorMsg,
+      });
+      setFormLoading(false);
+    }
   };
   console.log("STEP 5, overview -- ", memberProfileDetails);
   if (currentSteps !== RENDER_PAGE.stepFour) return;

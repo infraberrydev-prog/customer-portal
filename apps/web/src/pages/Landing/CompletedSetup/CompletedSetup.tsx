@@ -36,12 +36,8 @@ const CompletedSetup = () => {
       completedMemberProfileDetails &&
       completedMemberProfileDetails.memberProfile.biometrics.faceBiometricsUrl
     );
-  }, [
-    completedMemberProfileDetails,
-    completedMemberProfileDetails?.memberProfile.biometrics,
-  ]);
-  // todo: enable once API is ready
-  // if (!completedMemberProfileDetails) return;
+  }, [completedMemberProfileDetails]);
+  if (!completedMemberProfileDetails) return;
   return (
     <MNPageNavAnimation>
       <div className="mn-bg-pattern" />
