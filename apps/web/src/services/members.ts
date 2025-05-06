@@ -147,8 +147,7 @@ export const saveAdditionalInfo = async ({
     personalEmailAddress,
     personalMobileNumber,
   };
-  console.log("DATA in API: save-kiosk-additional-info --- ", data);
-  const url = `${USER_API_URL}/users/save-kiosk-additional-info`;
+  const url = `${USER_API_URL}/users/save-member-additional-info`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
