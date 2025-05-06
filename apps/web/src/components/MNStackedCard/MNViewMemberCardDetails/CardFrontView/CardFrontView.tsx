@@ -16,7 +16,7 @@ import Logo from "assets/logo.svg";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = ({ data } : { data: MemberDataForm }) => {
+const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   //const memberData = useMemberData();
   const isVerifiedIds = data.verifiedIds.length != 0;
@@ -51,10 +51,7 @@ const CardFrontView = ({ data } : { data: MemberDataForm }) => {
             <KeyValuePair keyText="Gender" value={data.gender} />
           </div>
           <div className="col-6">
-            <KeyValuePair
-              keyText="Date of Birth"
-              value={data.dateOfBirth}
-            />
+            <KeyValuePair keyText="Date of Birth" value={data.dateOfBirth} />
           </div>
         </div>
         <div className="verification-cntr">
