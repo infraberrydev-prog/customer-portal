@@ -35,17 +35,6 @@ const HOME_OPTIONS = [
   },
 ];
 
-// const STACKED_CARDS = [
-//   {
-//     type: "MemberCard",
-//   },
-//   {
-//     type: "OtherCard",
-//     frontSrc: philHealthIdFront,
-//     backSrc: philHealthIdBack,
-//   },
-// ] as iMNStackedCardDetails[];
-
 const EmployeeView = () => {
   const { authUser, userKppProfile } = useAuthStore();
   const { goTo } = useNavigateAnimation();

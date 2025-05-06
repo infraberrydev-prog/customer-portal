@@ -3,21 +3,22 @@ import isEmpty from "lodash/isEmpty";
 // import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
-import { useMNDialogStore } from "components/MNDialog/store";
-import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
+// import { useMNDialogStore } from "components/MNDialog/store";
+// import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
 // import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "./provider";
-import { MNIWatermark, SiteLogo } from "../../../../../assets";
+// import { useMemberData } from "./provider";
+import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
+import { MemberDataForm } from "./provider";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
-const MemberCard = () => {
-  const { showDialog } = useMNDialogStore();
+const MemberCard = ({ data }: { data: MemberDataForm }) => {
+  // const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
-  const memberData = useMemberData();
+  // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
 
   const maskNumber = (text: string) => {
@@ -30,20 +31,20 @@ const MemberCard = () => {
   return (
     <div
       className={`mediflex-card-content ${breakpoint}`}
-      onClick={() => {
-        showDialog({
-          dialogComponent: <ViewMemberCardDetails />,
-          hideCloseBtn: true,
-        });
-      }}
+      // onClick={() => {
+      //   showDialog({
+      //     dialogComponent: <ViewMemberCardDetails />,
+      //     hideCloseBtn: true,
+      //   });
+      // }}
     >
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
 
       <div className="mdeflex-img-company-container">
-        {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
-          <IonImg className="mdeflex-img-company" src={memberData.logoUrl} />
+        {data.logoUrl && !isEmpty(data.logoUrl) ? (
+          <IonImg className="mdeflex-img-company" src={data.logoUrl} />
         ) : (
-          <SiteLogo className="mdeflex-img-company placeholder" />
+          <CardLogo className="mdeflex-img-company placeholder" />
         )}
       </div>
 
@@ -55,32 +56,32 @@ const MemberCard = () => {
           "medilink"
         ) ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-        ) : memberData.watermarkLogoUrl &&
-          !isEmpty(memberData.watermarkLogoUrl) ? (
+        ) : data.watermarkLogoUrl &&
+          !isEmpty(data.watermarkLogoUrl) ? (
           <IonImg
             className="mdeflex-img-company-watermark"
-            src={memberData.watermarkLogoUrl}
+            src={data.watermarkLogoUrl}
           />
-        ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+        ) : data.logoUrl && !isEmpty(data.logoUrl) ? (
           <IonImg
             className="mdeflex-img-company-watermark"
-            src={memberData.logoUrl}
+            src={data.logoUrl}
           />
         ) : (
-          <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+          <CardLogo className="mdeflex-img-company-watermark placeholder" />
         )}
       </div>
 
       <div className="member-id-card-info">
         <IonLabel className="member-id">
-          {maskNumber(memberData.cardNumber)}
+          {maskNumber(data.cardNumber)}
         </IonLabel>
         <IonLabel className="member-id-name">
-          {memberData.firstName}{" "}
+          {data.firstName}{" "}
           {`${
-            memberData.middleName ? `${memberData.middleName?.charAt(0)}.` : ""
+            data.middleName ? `${data.middleName?.charAt(0)}.` : ""
           }`}{" "}
-          {memberData.lastName}
+          {data.lastName}
         </IonLabel>
       </div>
       {/* <div className="qr-container">

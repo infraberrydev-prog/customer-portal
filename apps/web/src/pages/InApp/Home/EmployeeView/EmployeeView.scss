@@ -65,6 +65,9 @@
     border: 1px solid #d6d7d8;
     background-color: #e6effa;
     border-radius: 16px;
+    border: 1px solid #d6d7d8;
+    background-color: #e6effa;
+    border-radius: 16px;
     display: flex;
     // gap: 20px;
     height: 240px;
@@ -72,10 +75,11 @@
 
     .card-stacks-container {
       position: relative;
-      width: 30%;
+      width: 35%;
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 0 1rem 1rem 1rem;
     }
   }
 }

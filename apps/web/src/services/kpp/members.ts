@@ -54,10 +54,23 @@ interface iMemberDependentProps {
   lastDateUpdated: "2025-01-15T06:28:46.702Z",
 };*/
 export const getMemberDependents = async ({
-  params,
-}: iMemberDependentProps) => {
-  console.info(params);
-  const response = await axios.get(`${API_URL}dummyMemberDependents.json`);
+  principalExternalId,
+  pageNumber,
+  displayPerPage,
+}: {
+  principalExternalId: string,
+  pageNumber: number,
+  displayPerPage: number,
+}) => {
+  const data = {
+    principalExternalId,
+    pageNumber,
+    displayPerPage,
+  };
+  const url = `${USER_API_URL}/users/get-member-dependent-ids`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
+
   return response.data;
 };
 

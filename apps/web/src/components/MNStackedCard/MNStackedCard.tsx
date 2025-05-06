@@ -11,7 +11,7 @@ import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
 
-type CardTypes = "MemberCard" | "OtherCard";
+type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
   type: CardTypes;
   frontSrc?: string;
@@ -35,7 +35,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
   };
 
   return (
-    <>
+    <div className={`stacked-cards ${breakpoint}`}>
       {cards.map((card, index) => (
         <Fragment key={index}>
           {card.type === "MemberCard" ? (
@@ -45,7 +45,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
               }`}
               onClick={() => {
                 showDialog({
-                  dialogComponent: <MNViewMemberCardDetails cards={cards} />,
+                  dialogComponent: <MNViewMemberCardDetails cards={cards} data={memberData}/>,
                   hideCloseBtn: true,
                 });
               }}
@@ -117,7 +117,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
           )}
         </Fragment>
       ))}
-    </>
+    </div>
   );
 };
 

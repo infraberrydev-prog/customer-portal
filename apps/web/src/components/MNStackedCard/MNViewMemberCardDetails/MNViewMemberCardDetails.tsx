@@ -7,31 +7,30 @@ import {
   chevronBack,
   closeOutline,
   repeatOutline,
+  personCircleOutline,
 } from "ionicons/icons";
 import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { CardLogo, MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { iMNStackedCardDetails } from "../MNStackedCard";
-import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
-import { SiteLogo } from "assets/index";
 import { isEmpty } from "lodash";
 
-interface iViewMemberCardDetails {
-  cards: iMNStackedCardDetails[];
-}
-const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
-  const { authUser } = useAuthStore();
+const MNViewMemberCardDetails = ({ 
+  cards, 
+  data,
+}:{ 
+  cards: iMNStackedCardDetails[], 
+  data: MemberDataForm,
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
   const [selectedThumbnail, setSelectedThumbnail] = useState(1);
-  const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
 
@@ -49,20 +48,18 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
 
   useEffect(() => {
     console.info(selectedThumbnail);
-  }, [selectedThumbnail]);
+  }, [selectedThumbnail, cards]);
   console.log("cards --- ", cards);
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
         src={closeOutline}
-        className={`mn-close-card ${
-          selectedThumbnail > 1 ? "other-card-close" : ""
-        }`}
+        className={`mn-close-card ${selectedThumbnail > 1 ? "other-card-close" : ""}`}
         onClick={hideDialog}
       />
       <IonIcon
         src={chevronBack}
-        className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""}`}
+        className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""} ${!(cards.length > 1) ? "disabled" : ""}`}
         onClick={() => {
           if (cards.length > 1) {
             setSelectedThumbnail(
@@ -71,42 +68,52 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
           }
         }}
       />
-      {selectedThumbnail === 1 ? (
+      {cards[selectedThumbnail - 1] &&
+       cards[selectedThumbnail - 1].type === "MemberCard" || 
+       cards[selectedThumbnail - 1].type === "DependentCard" ? (
         <div className={`mn-card-details-container ${breakpoint}`}>
           <div className={`mn-vmc-details-main-bg `}>
             <div className="mn-vmc-details-cntr">
               <div className={`mn-vmc-bg-pattern`} />
               <div className="mn-vmc-details-header">
-                {authUser && authUser.employmentInformation.account.logoUrl && (
+                {data && data?.logoUrl && (
                   <IonImg
                     className="mn-vmc-img-company"
-                    src={authUser.employmentInformation.account.logoUrl}
+                    src={data.logoUrl}
                   />
                 )}
                 <div className="mn-vmc-card-info-content">
                   <div className="photo-cntr">
+                  {data.faceUrl ? (
                     <IonImg
                       className="mn-vmc-img-photo"
-                      src={memberData.faceUrl}
+                      src={data.faceUrl}
                     />
+                  ) : (
+                    <IonIcon
+                      icon={personCircleOutline}
+                      className="mn-vmc-img-photo"
+                      style={{ color: "#DCDEE2" }}
+                    />
+                  )}
                     <MediflexWatermark className="mn-vmc-watermark" />
                   </div>
                   <div className="mn-vmc-card-info">
                     <div className="mn-vmc-personal-card-info">
                       <IonLabel className="mn-vmc-member-name">
-                        {memberData.firstName}{" "}
+                        {data.firstName}{" "}
                         {`${
-                          memberData.middleName
-                            ? `${memberData.middleName?.charAt(0)}.`
+                          data.middleName
+                            ? `${data.middleName?.charAt(0)}.`
                             : ""
                         }`}{" "}
-                        {memberData.lastName}
+                        {data.lastName}
                       </IonLabel>
                       <IonLabel className="mn-vmc-member-id">
                         <span>
                           {isVisible
-                            ? memberData.cardNumber
-                            : maskNumber(memberData.cardNumber)}
+                            ? data.cardNumber
+                            : maskNumber(data.cardNumber)}
                         </span>
 
                         <IonIcon
@@ -123,13 +130,13 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                 </div>
               </div>
 
-              <CardFrontView />
+              <CardFrontView data={data} />
 
               <div className="mn-vmc-details-footer">
                 <MediflexSmallLogo className="verified-icon" />
                 <IonLabel className="mn-vmc-member-id-label">
                   <span className="mn-vmc-label">Date Issued</span>
-                  {`${dayjs(memberData.dateIssued).format(
+                  {`${dayjs(data.dateIssued).format(
                     DEFAULT_DATE_FORMAT
                   )}`}
                 </IonLabel>
@@ -163,7 +170,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
 
       <IonIcon
         src={chevronForward}
-        className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""}`}
+        className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""} ${!(cards.length > 1) ? "disabled" : ""}`}
         onClick={() => {
           if (cards.length > 1) {
             setSelectedThumbnail(
@@ -181,7 +188,8 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
       >
         {cards.map((card, index) => (
           <Fragment key={index}>
-            {card.type === "MemberCard" ? (
+            {card.type === "MemberCard" ||
+             card.type === "DependentCard" ? (
               <div
                 className={`mn-medicard-thumbnail-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
@@ -190,9 +198,8 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                   setSelectedThumbnail(index + 1);
                 }}
               >
-                <IonImg src={genericThumbnail} />
-                <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
-                <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
+                {/* <MNStackedCard cards={[card]} isThumbnail/> */}
+                <CardLogo className="mn-site-logo" />
               </div>
             ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
               <IonImg

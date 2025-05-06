@@ -59,6 +59,7 @@ const CardFrontView = () => {
           keyText="Street Address"
           value={memberData.streetAddress}
           className="cf-fields"
+          //value="Street Address Street Address Street Address Street Address Street Address Street Address"
         />
       </div>
 

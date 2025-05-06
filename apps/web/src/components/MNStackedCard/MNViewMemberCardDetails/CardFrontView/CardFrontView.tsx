@@ -6,25 +6,25 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import philSysPng from "assets/genericPNG/philSys.png";
 import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
 import { VerifiedIcon } from "assets/index";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
 import { VERIFY_IDS_CONFIG } from "types/Global/constants";
-// import QRCode from "react-qr-code";
 import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
+
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = () => {
-  const memberData = useMemberData();
+const CardFrontView = ({ data } : { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
-  const isVerifiedIds = memberData.verifiedIds.length != 0;
+  //const memberData = useMemberData();
+  const isVerifiedIds = data.verifiedIds.length != 0;
   const isVerifiedPhic =
     isVerifiedIds &&
     !isEmpty(
       find(
-        memberData.verifiedIds,
+        data.verifiedIds,
         (id: iMemberLinkedId) =>
           id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
       )
@@ -35,19 +35,10 @@ const CardFrontView = () => {
     <>
       <div className="mn-vmc-details-body">
         <div className="mn-vmc-qr-card">
-          {/* <QRCode
-            value={`${APP_URL}${ROUTES_URL.member.certificate
-              .replace(/^\//, "")
-              .replace(":id", memberData.id)}`}
-            className="summary-qr-code"
-            size={144}
-            style={{ height: "auto", maxWidth: "100%" }}
-            viewBox={`0 0 144 144`}
-          /> */}
           <QRCode
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
-              .replace(":id", memberData.id)}`}
+              .replace(":id", data.id)}`}
             logoImage={Logo}
             logoWidth={50}
             logoHeight={10}
@@ -57,21 +48,22 @@ const CardFrontView = () => {
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Gender" value={memberData.gender} />
+            <KeyValuePair keyText="Gender" value={data.gender} />
           </div>
           <div className="col-6">
             <KeyValuePair
               keyText="Date of Birth"
-              value={memberData.dateOfBirth}
+              value={data.dateOfBirth}
             />
           </div>
         </div>
         <div className="verification-cntr">
-          <div className="e-signature-cntr">
-            <IonImg className="e-sign-photo" src={memberData.eSign} />
-
-            <div className="e-sign-label">E-signature of Member</div>
-          </div>
+          {!isEmpty(data.eSign) && (
+            <div className="e-signature-cntr">
+              <IonImg className="e-sign-photo" src={data.eSign} />
+              <div className="e-sign-label">E-signature of Member</div>
+            </div>
+          )}
           <div className="verify-images">
             {isVerifiedNatId && (
               <div className="verified-card">
