@@ -1,5 +1,5 @@
 import "./IdWidget.scss";
-import { memo, useMemo, useEffect } from "react";
+import { memo, useMemo, useEffect, useState } from "react";
 import { IonIcon, IonImg, IonLabel, IonButton } from "@ionic/react";
 import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
@@ -36,6 +36,8 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
+import { getMemberDependents } from "services/kpp/members";
+import { getApiErrorMsg } from "utils/global";
 
 interface IdWidgetProps {
   title?: string;
@@ -70,12 +72,30 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
-  
+  const [dependentLinkedIds, setDependentLinkedIds] = useState<iMemberLinkedId[]>([]);
+  const getDependents = async () => {
+    try {
+      const response = await getMemberDependents({
+        principalExternalId: authUser?.profile?.id || "",
+        pageNumber: 1,
+        displayPerPage: 10,
+      });
+      console.log("dependent IDs list: ", response);
+      setDependentLinkedIds(response.data.linkedIds);
+    } catch (error) {
+      console.log("error -- ", error);
+      const respError = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: respError,
+      });
+    }
+  }
 
   const includeMemberCardInIds = (): iMemberLinkedId[] => {  
     if (idWidgetType === "verified" && memberData?.cardNumber) {
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
+        accountNumber: memberData.employeeNumber,
         type: "MemberCard",
         description: memberData.employmentCompany,
         isVerified: true,
@@ -87,17 +107,19 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       return [memberCardAsLinkedId, ...(memberLinkedIds || [])];
     }
     if (idWidgetType === "dependent") {
-      const dependentCardAsLinkedId: iMemberLinkedId = {
-        idNo: dependentData.cardNumber,
+      const dependentCardAsLinkedId: iMemberLinkedId[] = dependentLinkedIds.map(id => ({
+        idNo: id.idNo,
+        accountNumber: id.accountNumber,
         type: "DependentCard",
         description: "FX Manufacturing",
         isVerified: true,
         frontIdUrl: "",
         backIdUrl: "",
-        dateVerified: dependentData.dateIssued,
-        dateCreated: dependentData.dateIssued,
-      };
-      return [dependentCardAsLinkedId, ...(memberLinkedIds || [])];
+        dateVerified: id.dateVerified || "",
+        dateCreated: id.dateVerified || "",
+      }));
+      console.log("dependent ids: ", dependentCardAsLinkedId);
+      return [...dependentCardAsLinkedId, ...(memberLinkedIds || [])];
     }
     return memberLinkedIds || [];
   };
@@ -134,12 +156,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   }, [allLinkedIds, idWidgetType]);
 
   useEffect(() => {
-    console.log("cards: ", cards);
     if (allLinkedIds.length) {
       handleSetTotalRows(allLinkedIds.length);
       handleSetTotalPages(Math.ceil(allLinkedIds.length / 3));
     }
-  }, [allLinkedIds, handleSetTotalRows, handleSetTotalPages, cards]);
+    if (idWidgetType === "dependent" && authUser?.profile?.id) {
+      getDependents();
+    }
+  }, [allLinkedIds, handleSetTotalRows, handleSetTotalPages, idWidgetType]);
 
   const maskNumber = (text: string) => {
     return text.replace(
@@ -240,7 +264,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               <IonButton
                 fill={"clear"}
                 className={`tab-btn ${renderPage === RENDER_PAGE_IDS.dependent ? "active" : "not-active"}`}
-                onClick={() => handleTabClick(RENDER_PAGE_IDS.dependent)}
+                onClick={() => {
+                  handleTabClick(RENDER_PAGE_IDS.dependent);
+                }}
               >
                 Dependent IDs
               </IonButton>
@@ -421,7 +447,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               <div className={`mn-flex row ${breakpoint}`}>
                                 <MNKeyValuePair
                                   keyText={"Account Number"}
-                                  value={idWidgetType === "verified" ? memberData.employeeNumber : dependentData.employeeNumber}
+                                  value={linkedId.accountNumber}
                                 />
                                 <MNKeyValuePair
                                   keyText={"Card Number"}
@@ -494,29 +520,33 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               <IonLabel className="no-ids-label">
                 {idWidgetType === "verified"
                   ? "No verified IDs yet."
-                  : idWidgetType === "other" || idWidgetType === "dependent"
+                  : idWidgetType === "other"
                   ? "No linked IDs yet."
+                  : idWidgetType === "dependent"
+                  ? "No Linked Dependents ID"
                   : "No IDs yet."}
               </IonLabel>
 
-              <MNButton
-                className="no-ids-btn"
-                fill="outline"
-                color="primary"
-                onClick={() => {
-                  handleClickAddID({ module: "verifyid" });
-                }}
-                children={
-                  <>
-                    <IonIcon src={addOutline} />
-                    {idWidgetType === "verified"
-                      ? "Verify an ID"
-                      : idWidgetType === "other" || idWidgetType === "dependent"
-                      ? "Link an ID"
-                      : "Add an ID"}
-                  </>
-                }
-              />
+              {(idWidgetType === "verified" || idWidgetType === "other") && (
+                <MNButton
+                  className="no-ids-btn"
+                  fill="outline"
+                  color="primary"
+                  onClick={() => {
+                    handleClickAddID({ module: "verifyid" });
+                  }}
+                  children={
+                    <>
+                      <IonIcon src={addOutline} />
+                      {idWidgetType === "verified"
+                        ? "Verify an ID"
+                        : idWidgetType === "other" || idWidgetType === "dependent"
+                        ? "Link an ID"
+                        : "Add an ID"}
+                    </>
+                  }
+                />
+              )}
             </div>
           )}
         </div>

@@ -94,6 +94,7 @@ export interface iMemberLinkedId {
   type: string;
   description: string;
   idNo: string;
+  accountNumber: string;
   frontIdUrl: string | null;
   backIdUrl: string | null;
   dateVerified: string | null;

@@ -101,6 +101,11 @@
                     width: 100%;
                     align-items: center;
                     justify-content: space-between;
+                    .mn-action-cell-dropdown-menu {
+                      .mn-action-cell-dropdown-item {
+                        width: 190px;
+                      }
+                    }
                   }
                   .id-type-label {
                     font-size: 12px;

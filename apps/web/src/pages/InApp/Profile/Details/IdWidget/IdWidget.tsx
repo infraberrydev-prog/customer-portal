@@ -121,7 +121,7 @@ const IdWidget = () => {
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="mn-flex column gap-16">
         <div className="id-title-btn-cntnr">
-          <div className="profile-details-subtitle">Verified IDs</div>
+          <div className="profile-details-subtitle">Linked IDs</div>
           <MNButton
             className="add-new-id-btn"
             fill="outline"
