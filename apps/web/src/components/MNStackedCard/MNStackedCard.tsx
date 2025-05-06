@@ -1,32 +1,27 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import isEmpty from "lodash/isEmpty";
-// import QRCode from "react-qr-code";
 import "./MNStackedCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useBreakpoint } from "utils/global";
-// import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
-// import { validIdsType } from "types/Global/constants";
 import { Fragment } from "react";
 
-// const APP_URL = import.meta.env.VITE_APP_URL;
-
+type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
-  type: string;
+  type: CardTypes;
   frontSrc?: string;
   backSrc?: string;
 }
 interface iMNStackedCard {
   cards: iMNStackedCardDetails[];
-  isThumbnail?: boolean;
 }
 
-const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
+const MNStackedCard = ({ cards }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
   const memberData = useMemberData();
@@ -47,14 +42,12 @@ const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
             <div
               className={`mediflex-card-content ${breakpoint} ${
                 cards.length > 1 ? "stack-card" : ""
-              } ${isThumbnail ? "member-card-small" : ""}`}
+              }`}
               onClick={() => {
-                if (!isThumbnail) {
-                  showDialog({
-                    dialogComponent: <MNViewMemberCardDetails cards={cards} data={memberData}/>,
-                    hideCloseBtn: true,
-                  });
-                }
+                showDialog({
+                  dialogComponent: <MNViewMemberCardDetails cards={cards} data={memberData}/>,
+                  hideCloseBtn: true,
+                });
               }}
             >
               <IonImg className="mdeflex-img-bg" src={mediflexCard} />
@@ -112,13 +105,15 @@ const MNStackedCard = ({ cards, isThumbnail }: iMNStackedCard) => {
                 </IonLabel>
               </div>
             </div>
-          ) : (
+          ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
             <IonImg
               className={`mdeflex-other-card ${
                 cards.length > 1 ? "stack-card" : ""
               }`}
               src={card.frontSrc}
             />
+          ) : (
+            <></>
           )}
         </Fragment>
       ))}

@@ -26,6 +26,7 @@ import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDe
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
+type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 const IdWidget = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
@@ -44,7 +45,7 @@ const IdWidget = () => {
 
   const cards = [
     {
-      type: "MemberCard",
+      type: "MemberCard" as CardTypes,
     },
   ]
 

@@ -91,6 +91,7 @@
   justify-content: center;
   row-gap: 24px;
   width: 100%;
-  height: 110vh;
+  height: auto;
+  min-height: unset;
   padding-bottom: 50px;
 }

@@ -1,4 +1,4 @@
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonSpinner } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./EmployeeView.scss";
 import HomeBanner from "./HomeBanner/HomeBanner";
@@ -12,8 +12,11 @@ import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberVi
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { useQuery } from "@tanstack/react-query";
+import { getMemberLinkIdList } from "services/memberManagement";
 
 const HOME_OPTIONS = [
   {
@@ -40,16 +43,33 @@ const EmployeeView = () => {
     if (!userKppProfile) return <NonMemberView />;
   }, [userKppProfile]);
 
-  const STACKED_CARDS = [
+  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>([
     {
       type: "MemberCard",
     },
-    {
-      type: "others",
-      frontSrc: String(authUser?.verifyIds[0]?.frontIdUrl || ""),
-      backSrc: String(authUser?.verifyIds[0]?.backIdUrl || ""),
+  ]);
+
+  const { isLoading, data } = useQuery({
+    queryKey: ["GET_MEMBER_LINK_ID_LIST"],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMemberLinkIdList({
+        memberExternalId: id || "",
+        pageNumber: 1,
+        displayPerPage: 10,
+      });
+
+      return resp;
     },
-  ];
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
+  useEffect(() => {
+    if (data?.data.length) {
+      setStackCards(stackCards);
+    }
+  }, [data]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -64,7 +84,11 @@ const EmployeeView = () => {
         </div>
         <div className="card-container">
           <div className="card-stacks-container">
-            <MNStackedCard cards={STACKED_CARDS} />
+            {isLoading ? (
+              <IonSpinner name="crescent"></IonSpinner>
+            ) : (
+              <MNStackedCard cards={stackCards} />
+            )}
           </div>
           <div className="employee-options secondary mn-bd-color">
             {HOME_OPTIONS.map((option, index) => (

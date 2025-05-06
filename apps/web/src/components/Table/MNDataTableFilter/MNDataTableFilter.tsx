@@ -7,15 +7,16 @@ import { MNButton } from "components/MNButton/MNButton";
 import { IonSelect, IonSelectOption, IonLabel } from "@ionic/react";
 import { SortUpDownArrowIcon, FillterIcon } from "assets/index";
 import "./MNDataTableFilter.scss";
-import {
-  MNFormDateInput,
-  MNFormDateInputProps,
-} from "components/forms/MNFormDateInput/MNFormDateInput";
+
 import {
   MNFormCheckbox,
   MNFormCheckboxProps,
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { iFormSearchDropdownProps } from "../../../types/Global/global";
+import {
+  MNFormDateInputV2,
+  MNFormDateInputV2Props,
+} from "../../forms/MNFormDateInputV2/MNFormDateInputV2";
 
 const DEFAULT_SORT_OPTIONS = [
   {
@@ -74,22 +75,19 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
   const [openFilter, setOpenFilter] = useState(false);
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
-  
-  const dateFromField: MNFormDateInputProps = {
+
+  const dateFromField: MNFormDateInputV2Props = {
     label: "Date From",
     name: "dateFrom",
-    title: "Date From",
-    presentation: "date",
   };
-
-  const dateToField: MNFormDateInputProps = {
+  const dateToField: MNFormDateInputV2Props = {
     label: "Date To",
     name: "dateTo",
-    title: "Date To",
-    presentation: "date",
   };
 
-  const checkedValues = Object.keys(watch()).filter((key) => watch()[key] && key!=="dateTo" && key!=="dateFrom");
+  const checkedValues = Object.keys(watch()).filter(
+    (key) => watch()[key] && key !== "dateTo" && key !== "dateFrom"
+  );
   const datefrom = watch("dateFrom");
   const dateto = watch("dateTo");
 
@@ -156,52 +154,59 @@ const MNDataTableFilter: FC<iMNDataTableFilter> = ({
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-  
+
   const filterValues = getValues() && pickBy(getValues(), identity);
-  
+
   const isApplyButtonDisabled = () => {
     const hasCheckboxes = checkedValues.length > 0;
     const hasDateFrom = !!datefrom;
     const hasDateTo = !!dateto;
 
     if (hasCheckboxes && !hasDateFrom && !hasDateTo) return false;
-    if ((hasCheckboxes && !hasDateFrom && hasDateTo) ||
-        (hasCheckboxes && hasDateFrom && !hasDateTo) || 
-        (!hasCheckboxes && !hasDateFrom && hasDateTo) ||
-        (!hasCheckboxes && hasDateFrom && !hasDateTo)) return true;
-    if ((hasDateFrom && hasDateTo) || (hasCheckboxes && hasDateFrom && hasDateTo)) return false;
+    if (
+      (hasCheckboxes && !hasDateFrom && hasDateTo) ||
+      (hasCheckboxes && hasDateFrom && !hasDateTo) ||
+      (!hasCheckboxes && !hasDateFrom && hasDateTo) ||
+      (!hasCheckboxes && hasDateFrom && !hasDateTo)
+    )
+      return true;
+    if (
+      (hasDateFrom && hasDateTo) ||
+      (hasCheckboxes && hasDateFrom && hasDateTo)
+    )
+      return false;
     return true;
   };
 
-  const renderForm = useMemo(() => {  
+  const renderForm = useMemo(() => {
     return (
       <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
           <div className="filter-content-header">Filter by</div>
-          <div className="mn-dt-list-ctn">
-            <div className="mn-flex item-center gap-16 mn-inputs-ctnr">
-              <MNFormDateInput
-                className="user-info-inputs"
-                {...dateFromField}
-              />
-            </div>
-            <div className="mn-flex item-center gap-16 mn-inputs-ctnr">
-              <MNFormDateInput className="user-info-inputs" {...dateToField} />
-            </div>
-            <div className="mn-flex gap-16 column">
-              {categoryChkBoxList?.map((catItem, i) => (
-                <Fragment key={i}>
-                  <div className="filter-content-header">
-                    {catItem.categoryFilterLabel}
-                  </div>
-                  <div className="filter-checkbox-list" key={elemId}>
-                    {catItem.categoriesCheck?.map((chkbox, x) => (
-                      <MNFormCheckbox key={x} {...chkbox} />
-                    ))}
-                  </div>
-                </Fragment>
-              ))}
-            </div>
+
+          <div className="mn-flex column item-center gap-16 mn-date-ctnr">
+            <MNFormDateInputV2
+              className="mn-filter-datev2-input"
+              {...dateFromField}
+            />
+            <MNFormDateInputV2
+              className="mn-filter-datev2-input"
+              {...dateToField}
+            />
+          </div>
+          <div className="mn-flex gap-16 column">
+            {categoryChkBoxList?.map((catItem, i) => (
+              <Fragment key={i}>
+                <div className="filter-content-header">
+                  {catItem.categoryFilterLabel}
+                </div>
+                <div className="filter-checkbox-list" key={elemId}>
+                  {catItem.categoriesCheck?.map((chkbox, x) => (
+                    <MNFormCheckbox key={x} {...chkbox} />
+                  ))}
+                </div>
+              </Fragment>
+            ))}
           </div>
         </FormProvider>
         <div className="filter-action-btns">

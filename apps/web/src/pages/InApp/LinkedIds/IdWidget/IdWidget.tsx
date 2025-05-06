@@ -36,7 +36,9 @@ import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { getMemberDependents } from "services/kpp/members";
 import { useQuery } from "@tanstack/react-query";
+import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 
+type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
   title?: string;
   idWidgetType?: "verified" | "dependent" | "other";
@@ -113,7 +115,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         dateVerified: id.dateVerified || "",
         dateCreated: id.dateVerified || "",
       }));
-      console.log("dependent ids: ", dependentCardAsLinkedId);
       return [...dependentCardAsLinkedId, ...(memberLinkedIds || [])];
     }
     return memberLinkedIds || [];
@@ -125,10 +126,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     return allLinkedIds.slice((page - 1) * 3, page * 3);
   }, [page, allLinkedIds]);
 
-  const cards = useMemo(() => {
+  const cards: iMNStackedCardDetails[] = useMemo(() => {
     if (idWidgetType === "verified") {
       return allLinkedIds.map((id) => ({
-        type: id.type,
+        type: id.type as CardTypes,
         frontSrc: id.frontIdUrl || "",
         backSrc: id.backIdUrl || "",
       }));
@@ -136,13 +137,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       return allLinkedIds
         .filter((id) => !id.isVerified)
         .map((id) => ({
-          type: "others",
+          type: "OtherCard" as CardTypes,
           frontSrc: id.frontIdUrl || "",
           backSrc: id.backIdUrl || "",
         }));
     } else if (idWidgetType === "dependent") {
       return allLinkedIds.map((id) => ({
-        type: id.type,
+        type: id.type as CardTypes,
         frontSrc: id.frontIdUrl || "",
         backSrc: id.backIdUrl || "",
       }));
@@ -235,8 +236,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     }
     hideDialog();
   };
-
-  console.log("breakpoint --- ", breakpoint);
 
   return (
     <div className={`id-widget ${breakpoint}`}>
@@ -335,7 +334,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                       }}
                     >  {/* ID Photo Front */}
                       <div className="id-photo-container">
-                        {(idWidgetType === "verified" && linkedId.idNo === memberData.cardNumber) || 
+                        {(idWidgetType === "verified" && linkedId.type === "MemberCard") || 
                          (idWidgetType === "dependent") ?
                           idWidgetType=== "verified" ? 
                             <MemberCard data={memberData}/> : <MemberCard data={dependentData}/> :
