@@ -18,11 +18,10 @@ import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import {
-  iMNStackedCardDetails,
-} from "../MNStackedCard";
+import { iMNStackedCardDetails } from "../MNStackedCard";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
+import { isEmpty } from "lodash";
 
 interface iViewMemberCardDetails {
   cards: iMNStackedCardDetails[];
@@ -51,7 +50,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
   useEffect(() => {
     console.info(selectedThumbnail);
   }, [selectedThumbnail]);
-
+  console.log("cards --- ", cards);
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -62,14 +61,14 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
         onClick={hideDialog}
       />
       <IonIcon
-        src={chevronForward}
+        src={chevronBack}
         className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""}`}
         onClick={() => {
-          setSelectedThumbnail(
-            selectedThumbnail < cards.length
-              ? selectedThumbnail + 1
-              : cards.length
-          );
+          if (cards.length > 1) {
+            setSelectedThumbnail(
+              selectedThumbnail >= cards.length ? selectedThumbnail - 1 : 1
+            );
+          }
         }}
       />
       {selectedThumbnail === 1 ? (
@@ -163,12 +162,16 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
       )}
 
       <IonIcon
-        src={chevronBack}
+        src={chevronForward}
         className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""}`}
         onClick={() => {
-          setSelectedThumbnail(
-            selectedThumbnail >= cards.length ? selectedThumbnail - 1 : 1
-          );
+          if (cards.length > 1) {
+            setSelectedThumbnail(
+              selectedThumbnail < cards.length
+                ? selectedThumbnail + 1
+                : cards.length
+            );
+          }
         }}
       />
       <div
@@ -191,7 +194,7 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                 <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
                 <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
               </div>
-            ) : (
+            ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
               <IonImg
                 className={`mn-mdeflex-other-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
@@ -201,6 +204,8 @@ const MNViewMemberCardDetails = ({ cards }: iViewMemberCardDetails) => {
                   setSelectedThumbnail(index + 1);
                 }}
               />
+            ) : (
+              <></>
             )}
           </Fragment>
         ))}

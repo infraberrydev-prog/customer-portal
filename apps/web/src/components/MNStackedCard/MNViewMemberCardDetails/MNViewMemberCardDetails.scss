@@ -63,12 +63,12 @@
 }
 .mn-next-card {
   top: 0px;
-  left: 0px;
+  right: 0px;
   bottom: 0px;
 }
 .mn-prev-card {
   top: 0px;
-  right: 0px;
+  left: 0px;
   bottom: 0px;
 }
 .mn-vmc-details-main-bg {
@@ -298,6 +298,7 @@ ion-modal:has(.mn-card-details-container) {
 .mn-card-image-content {
   border: 3px solid #d6d7d8;
   border-radius: 22px;
+  overflow: hidden;
 }
 .mn-card-thumbnail-cta {
   margin-top: 10px;

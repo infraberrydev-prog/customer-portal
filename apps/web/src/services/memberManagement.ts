@@ -95,6 +95,17 @@ interface iLinkedIdResponse {
   backIdUrl: string;
 }
 
+interface iLinkedIdListResponse {
+  type: string;
+  description: string;
+  idNo: string;
+  frontIdUrl?: string;
+  backIdUrl?: string;
+  dateVerified: string | null;
+  dateCreated: string;
+  isVerified: boolean;
+}
+
 export const verifyMemberPin = async ({
   externalId,
   philhealthId,
@@ -279,4 +290,45 @@ export const deleteMembers = async ({
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
   return apiData;
+};
+
+
+export const getMemberLinkIdList = async ({
+  memberExternalId,
+  pageNumber,
+  displayPerPage,
+}: {
+  memberExternalId: string;
+  pageNumber: number;
+  displayPerPage: number;
+}) => {
+  const data = {
+    memberExternalId,
+    pageNumber,
+    displayPerPage,
+  };
+  const url = `${USER_API_URL}/users/get-member-linked-ids`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iLinkedIdListResponse[]>;
+  return { ...apiData, data: response.data.data.linkedIds as iLinkedIdListResponse[] };
+};
+
+export const getMemberIndependentInformation = async ({
+  memberExternalId,
+}: {
+  memberExternalId: string;
+}) => {
+  const url = `${USER_API_URL}/users/get-dependent-information/${memberExternalId}`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doGet({
+    url,
+    headers
+  });
+  const apiData = response.data as iApiResponse<iLinkedIdListResponse[]>;
+  return { ...apiData, data: response.data.data.linkedIds as iLinkedIdListResponse[] };
 };

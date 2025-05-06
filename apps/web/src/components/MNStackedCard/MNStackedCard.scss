@@ -168,6 +168,7 @@
   height: 160px;
   border-radius: 11px;
   border: 1.5px solid #d6d7d8;
+  overflow: hidden;
 
   &::part(image) {
     object-fit: fill;
