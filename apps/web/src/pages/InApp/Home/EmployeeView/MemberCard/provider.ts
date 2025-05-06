@@ -2,44 +2,42 @@ import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
 
 export interface MemberDataForm {
-  faceUrl: string,
-  id: string,
-  firstName: string,
-  middleName: string,
-  lastName: string,
-  cardNumber: string,
-  gender: string,
-  dateOfBirth: string,
-  streetAddress: string,
-  barangay: string,
-  cityMunicipality: string,
-  province: string,
-  zipCode: string,
-  emailAddress: string,
-  mobileNumber: string,
-  eSign: string,
-  employmentCompany: string,
-  employeeNumber: string,
-  employeePosition: string,
-  dateHired: string,
-  employmentType: string,
-  orgContactNumber: string,
-  orgAddress: string,
-  authorizedESig: string,
-  authorizedSignatory: string,
-  logoUrl: string,
-  watermarkLogoUrl: string,
-  emergencyName: string,
-  emergencyAddress: string,
-  emergencyMobileNumber: string,
-  verifiedIds: iMemberLinkedId[],
-  dateIssued: string,
+  faceUrl: string;
+  id: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  cardNumber: string;
+  gender: string;
+  dateOfBirth: string;
+  streetAddress: string;
+  barangay: string;
+  cityMunicipality: string;
+  province: string;
+  zipCode: string;
+  emailAddress: string;
+  mobileNumber: string;
+  eSign: string;
+  employmentCompany: string;
+  employeeNumber: string;
+  employeePosition: string;
+  dateHired: string;
+  employmentType: string;
+  orgContactNumber: string;
+  orgAddress: string;
+  authorizedESig: string;
+  authorizedSignatory: string;
+  logoUrl: string;
+  watermarkLogoUrl: string;
+  emergencyName: string;
+  emergencyAddress: string;
+  emergencyMobileNumber: string;
+  verifiedIds: iMemberLinkedId[];
+  dateIssued: string;
 }
 
-export const useMemberData = (): MemberDataForm => {
-  const { authUser, userKppProfile } = useAuthStore();
-  console.log("authUser: ", authUser);
-  console.log("userKppProfile: ", userKppProfile);
+export const useMemberData = () => {
+  const { authUser } = useAuthStore();
 
   return {
     faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
@@ -92,7 +90,7 @@ export const useMemberData = (): MemberDataForm => {
 };
 
 export const useDependentData = (): MemberDataForm => {
-  const { authUser, /*userKppProfile*/ } = useAuthStore();
+  const { authUser /*userKppProfile*/ } = useAuthStore();
 
   return {
     faceUrl: "",
@@ -115,7 +113,7 @@ export const useDependentData = (): MemberDataForm => {
     employeeNumber: "",
     employeePosition: "",
     dateHired: "",
-    employmentType:  "",
+    employmentType: "",
     orgContactNumber: "",
     orgAddress: "",
     authorizedESig: "",

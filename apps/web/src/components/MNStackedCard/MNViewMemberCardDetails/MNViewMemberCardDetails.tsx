@@ -1,4 +1,4 @@
-import { useState, Fragment, useEffect } from "react";
+import { useState, Fragment } from "react";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import {
   eyeOffOutline,
@@ -21,12 +21,12 @@ import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
 
-const MNViewMemberCardDetails = ({ 
-  cards, 
+const MNViewMemberCardDetails = ({
+  cards,
   data,
-}:{ 
-  cards: iMNStackedCardDetails[], 
-  data: MemberDataForm,
+}: {
+  cards: iMNStackedCardDetails[];
+  data: MemberDataForm;
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
@@ -46,20 +46,20 @@ const MNViewMemberCardDetails = ({
     );
   };
 
-  useEffect(() => {
-    console.info(selectedThumbnail);
-  }, [selectedThumbnail, cards]);
-  console.log("cards --- ", cards);
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
         src={closeOutline}
-        className={`mn-close-card ${selectedThumbnail > 1 ? "other-card-close" : ""}`}
+        className={`mn-close-card ${
+          selectedThumbnail > 1 ? "other-card-close" : ""
+        }`}
         onClick={hideDialog}
       />
       <IonIcon
         src={chevronBack}
-        className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""} ${!(cards.length > 1) ? "disabled" : ""}`}
+        className={`mn-prev-card ${selectedThumbnail > 1 ? "other-card" : ""} ${
+          !(cards.length > 1) ? "disabled" : ""
+        }`}
         onClick={() => {
           if (cards.length > 1) {
             setSelectedThumbnail(
@@ -68,34 +68,28 @@ const MNViewMemberCardDetails = ({
           }
         }}
       />
-      {cards[selectedThumbnail - 1] &&
-       cards[selectedThumbnail - 1].type === "MemberCard" || 
-       cards[selectedThumbnail - 1].type === "DependentCard" ? (
+      {(cards[selectedThumbnail - 1] &&
+        cards[selectedThumbnail - 1].type === "MemberCard") ||
+      cards[selectedThumbnail - 1].type === "DependentCard" ? (
         <div className={`mn-card-details-container ${breakpoint}`}>
           <div className={`mn-vmc-details-main-bg `}>
             <div className="mn-vmc-details-cntr">
               <div className={`mn-vmc-bg-pattern`} />
               <div className="mn-vmc-details-header">
                 {data && data?.logoUrl && (
-                  <IonImg
-                    className="mn-vmc-img-company"
-                    src={data.logoUrl}
-                  />
+                  <IonImg className="mn-vmc-img-company" src={data.logoUrl} />
                 )}
                 <div className="mn-vmc-card-info-content">
                   <div className="photo-cntr">
-                  {data.faceUrl ? (
-                    <IonImg
-                      className="mn-vmc-img-photo"
-                      src={data.faceUrl}
-                    />
-                  ) : (
-                    <IonIcon
-                      icon={personCircleOutline}
-                      className="mn-vmc-img-photo"
-                      style={{ color: "#DCDEE2" }}
-                    />
-                  )}
+                    {data.faceUrl ? (
+                      <IonImg className="mn-vmc-img-photo" src={data.faceUrl} />
+                    ) : (
+                      <IonIcon
+                        icon={personCircleOutline}
+                        className="mn-vmc-img-photo"
+                        style={{ color: "#DCDEE2" }}
+                      />
+                    )}
                     <MediflexWatermark className="mn-vmc-watermark" />
                   </div>
                   <div className="mn-vmc-card-info">
@@ -136,9 +130,7 @@ const MNViewMemberCardDetails = ({
                 <MediflexSmallLogo className="verified-icon" />
                 <IonLabel className="mn-vmc-member-id-label">
                   <span className="mn-vmc-label">Date Issued</span>
-                  {`${dayjs(data.dateIssued).format(
-                    DEFAULT_DATE_FORMAT
-                  )}`}
+                  {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
                 </IonLabel>
               </div>
             </div>
@@ -170,7 +162,9 @@ const MNViewMemberCardDetails = ({
 
       <IonIcon
         src={chevronForward}
-        className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""} ${!(cards.length > 1) ? "disabled" : ""}`}
+        className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""} ${
+          !(cards.length > 1) ? "disabled" : ""
+        }`}
         onClick={() => {
           if (cards.length > 1) {
             setSelectedThumbnail(
@@ -188,8 +182,7 @@ const MNViewMemberCardDetails = ({
       >
         {cards.map((card, index) => (
           <Fragment key={index}>
-            {card.type === "MemberCard" ||
-             card.type === "DependentCard" ? (
+            {card.type === "MemberCard" || card.type === "DependentCard" ? (
               <div
                 className={`mn-medicard-thumbnail-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
