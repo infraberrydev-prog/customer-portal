@@ -7,38 +7,94 @@
     width: 180px;
   }
 }
-.id-logo-verified-container {
-  display: flex;
-  align-items: center;
-  gap: 16px;
 
-  .id-type-label {
-    font-size: 12px;
-    font-size: 16px;
-    font-weight: 600;
+.id-widget-profile {
+  display: flex;
+  flex-direction: row;
+  column-gap: 1.5rem;
+  min-height: 150px;
+  .id-card-container {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
   }
-  .id-verified-cntnr {
+  .id-logo-verified-container {
     display: flex;
     align-items: center;
-    gap: 4px;
-    color: var(--ion-color-primary);
-  }
-
-  &.mobile,
-  &.tablet {
-    justify-content: space-between;
-    // .id-type-label {
-    //   font-size: 11px;
-    // }
+    gap: 16px;
+    .id-type-label {
+      font-size: 12px;
+      font-size: 16px;
+      font-weight: 600;
+    }
     .id-verified-cntnr {
-      font-size: 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--ion-color-primary);
+    }
+  }
+  .mn-card {
+    width: 100%;
+    .id-card-contents {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      .mn-key-pair-container {
+        width: 12dvw;
+      }
+    }
+  }
+  &.mobile {
+    flex-direction: column;
+    row-gap: 1.5rem;
+    align-items: center;
+    .id-logo-verified-container {
+      //justify-content: space-between;
+      .id-verified-cntnr {
+        font-size: 11px;
+      }
+    }
+    .mn-card {
+      width: 100%;
+      .id-card-contents {
+        display: flex;
+        flex-direction: column;
+        .mn-key-pair-container {
+          width: 100%;
+        }
+      }
     }
   }
 }
 
-.profile-image-thumbnails {
-  .mn-thumbnail-img {
-    border: 2px solid #dcdee2;
-    border-radius: 2px;
+.no-ids {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  .no-ids-image {
+    width: 100px;
+    height: 100px;
+  }
+  .no-ids-label {
+    color: var(--colors-text-disabled, #a3a7ab);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .no-ids-btn {
+    width: 200px;
+  }
+  &.mobile {
+    .no-ids-label {
+      font-size: 16px;
+    }
+    .no-ids-btn {
+      width: 100%;
+    }
+  }
+  svg.mediflex-img-company.placeholder {
+    width: 30px;
   }
 }

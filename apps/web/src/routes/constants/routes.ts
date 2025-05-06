@@ -40,16 +40,18 @@ const ROUTES_URL = {
     editAnId: "/member-linked-ids/edit",
     verifyAnId: "/member-linked-ids/verify",
   },
-  accounts: {
-    index: "/accounts",
-    accountDetails: "/accounts/id",
-  },
   authentication: {
     index: "/authentication",
   },
   member: {
     index: "/sign-up/member/kpp",
     certificate: "/member-certificate/:id",
+  },
+  account: {
+    verify: "/account/verify",
+    setup: "/account/profile-setup",
+    cancelSetup: "/account/cancel-setup",
+    completedSetup: "/account/completed-setup",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

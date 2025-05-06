@@ -1,26 +1,27 @@
 import { useState } from "react";
-import QRCode from "react-qr-code";
+// import QRCode from "react-qr-code";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import { eyeOffOutline, eyeOutline } from "ionicons/icons";
 import "./ViewMemberCardDetails.scss";
-import { MNButton } from "components/MNButton/MNButton";
+// import { MNButton } from "components/MNButton/MNButton";
 import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
-import CardBackView from "./CardBackView/CardBackView";
+// import CardBackView from "./CardBackView/CardBackView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import ROUTES_URL from "routes/constants/routes";
+// import ROUTES_URL from "routes/constants/routes";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "../provider";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../../../utils/lib/validations";
+import { closeOutline } from "ionicons/icons";
 
-const APP_URL = import.meta.env.VITE_APP_URL;
+//const APP_URL = import.meta.env.VITE_APP_URL;
 
 const ViewMemberCardDetails = () => {
   const { authUser } = useAuthStore();
   const [isVisible, setIsVisible] = useState(false);
-  const [showFrontView, setShowFrontView] = useState(true);
+  const [showFrontView] = useState(true);
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
@@ -39,13 +40,13 @@ const ViewMemberCardDetails = () => {
 
   return (
     <div className={`card-details-container ${breakpoint}`}>
+      <IonIcon
+        src={closeOutline}
+        className="mn-close-card"
+        onClick={hideDialog}
+      />
       <div className={`vmc-details-main-bg `}>
         <div className="vmc-details-cntr">
-          <div
-            className={`vmc-bg-pattern ${
-              !showFrontView && "bg-position-bottom"
-            }`}
-          />
           <div className="vmc-details-header">
             {authUser && authUser.employmentInformation.account.logoUrl && (
               <IonImg
@@ -56,11 +57,11 @@ const ViewMemberCardDetails = () => {
             {showFrontView && (
               <div className="vmc-card-info-content">
                 <div className="photo-cntr">
-                  <IonImg className="vmc-img-photo" src={memberData.faceUrl} />
+                  <IonImg className="vmc-img-photo" src={String(memberData.faceUrl || "")} />
                   <MediflexWatermark className="vmc-watermark" />
                 </div>
                 <div className="vmc-card-info">
-                  <div className="vmc-qr-card">
+                  {/* <div className="vmc-qr-card">
                     <QRCode
                       value={`${APP_URL}${ROUTES_URL.member.certificate
                         .replace(/^\//, "")
@@ -70,13 +71,13 @@ const ViewMemberCardDetails = () => {
                       style={{ height: "auto", maxWidth: "100%" }}
                       viewBox={`0 0 90 90`}
                     />
-                  </div>
+                  </div> */}
                   <div className="vmc-personal-card-info">
                     <IonLabel className="vmc-member-name">
                       {memberData.firstName}{" "}
                       {`${
-                        memberData.middleName
-                          ? `${memberData.middleName?.charAt(0)}.`
+                        memberData?.middleName
+                          ? `${memberData?.middleName?.charAt(0)}.`
                           : ""
                       }`}{" "}
                       {memberData.lastName}
@@ -85,7 +86,7 @@ const ViewMemberCardDetails = () => {
                       <span>
                         {isVisible
                           ? memberData.cardNumber
-                          : maskNumber(memberData.cardNumber)}
+                          : maskNumber(memberData.cardNumber || "")}
                       </span>
 
                       <IonIcon
@@ -103,7 +104,7 @@ const ViewMemberCardDetails = () => {
             )}
           </div>
 
-          {showFrontView ? <CardFrontView /> : <CardBackView />}
+          {showFrontView && (<CardFrontView />)}
 
           <div className="vmc-details-footer">
             <MediflexSmallLogo className="verified-icon" />
@@ -112,18 +113,6 @@ const ViewMemberCardDetails = () => {
               {`${dayjs(memberData.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
             </IonLabel>
           </div>
-        </div>
-        <div className="vmc-member-card-cta">
-          <MNButton onClick={() => setShowFrontView(!showFrontView)}>{`Show ${
-            !showFrontView ? "Front" : "Back"
-          } ID`}</MNButton>
-          <MNButton
-            onClick={hideDialog}
-            fill="outline"
-            className={`vmc-member-card-cta-close `}
-          >
-            Close ID
-          </MNButton>
         </div>
       </div>
     </div>

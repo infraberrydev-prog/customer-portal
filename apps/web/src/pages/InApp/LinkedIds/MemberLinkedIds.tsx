@@ -7,10 +7,30 @@ import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { iMemberLinkedId } from "../../../types/User/users";
 import { compact, concat, filter } from "lodash";
+import { useRef, useEffect } from "react";
+import { useIdWidgetStore } from "./IdWidget/useIdWidgetStore";
+import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import { RENDER_PAGE_IDS } from "./IdWidget/config";
+import { IonButton } from "@ionic/react";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+  const { renderPage, setRenderPage } = useIdWidgetStore();
+  const swiper = useRef<SwiperRef>(null);
+
+  useEffect(() => {
+    if (swiper && swiper.current && swiper.current.swiper) {
+      swiper.current.swiper.slideTo(renderPage);
+    }
+  }, [renderPage, swiper]);
+
+  useEffect(() => {
+    return () => {
+      setRenderPage(RENDER_PAGE_IDS.verified);
+    };
+  }, []);
 
   const allLinkIds = compact(
     concat(authUser?.verifyIds, authUser?.linkedIds) || []
@@ -21,24 +41,77 @@ const MemberLinkedIds = () => {
     (ids: iMemberLinkedId) => ids.isVerified
   );
 
-  console.log("auth User: ", authUser);
+  const handleTabClick = (index: number) => {
+    setRenderPage(index);
+  };
 
   return (
     <MNPageNavAnimation>
       <div className={`mm-linked-ids-page ${breakpoint}`}>
         <MNBackButton label="Back" />
-        <div className="mm-linked-ids-header">Your Linked IDs</div>
+        {/*<div className="mm-linked-ids-header">Your Linked IDs</div>*/}
         <div className="mm-linked-ids-container">
-          <IdWidget
-            title="Verified IDs"
-            idWidgetType="verified"
-            memberLinkedIds={filterVerifiedIds}
-          />
-          <IdWidget
-            title="Other IDs"
-            idWidgetType="other"
-            memberLinkedIds={authUser?.linkedIds}
-          />
+          <div className="mm-linked-ids-container-swiper">
+            <div className="mm-linked-ids-tabs"> {/* Tabs header and buttons */}
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.verified ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.verified)}
+              >
+                Verified IDs
+              </IonButton>
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.dependent ? "active" : "not-active"}`}
+                onClick={() => {
+                  handleTabClick(RENDER_PAGE_IDS.dependent);
+                }}
+              >
+                Dependent IDs
+              </IonButton>
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.other ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.other)}
+              >
+                Other IDs
+              </IonButton>
+            </div>
+            <Swiper
+              className="SwiperIds"
+              ref={swiper}
+              autoHeight={true}
+              height={100}
+              noSwiping={true}
+              allowTouchMove={false}
+              slidesPerView={1}
+              initialSlide={renderPage}
+            >
+              <SwiperSlide>
+                <IdWidget
+                  title="Verified IDs"
+                  idWidgetType="verified"
+                  memberLinkedIds={filterVerifiedIds}
+                />
+              </SwiperSlide>
+
+              <SwiperSlide>
+                <IdWidget
+                  title="Dependent IDs"
+                  idWidgetType="dependent"
+                  memberLinkedIds={[]}
+                />
+              </SwiperSlide>
+
+              <SwiperSlide>
+                <IdWidget
+                  title="Other IDs"
+                  idWidgetType="other"
+                  memberLinkedIds={authUser?.linkedIds}
+                />
+              </SwiperSlide>
+            </Swiper>
+          </div>
         </div>
       </div>
     </MNPageNavAnimation>

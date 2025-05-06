@@ -1,4 +1,4 @@
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonSpinner } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./EmployeeView.scss";
 import HomeBanner from "./HomeBanner/HomeBanner";
@@ -9,8 +9,14 @@ import { useBreakpoint } from "../../../../utils/global";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
-import MemberCard from "./MemberCard/MemberCard";
-import { useMemo } from "react";
+// import MemberCard from "./MemberCard/MemberCard";
+// import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
+// import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
+import { useEffect, useMemo, useState } from "react";
+import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { useQuery } from "@tanstack/react-query";
+import { getMemberLinkIdList } from "services/memberManagement";
 
 const HOME_OPTIONS = [
   {
@@ -37,6 +43,34 @@ const EmployeeView = () => {
     if (!userKppProfile) return <NonMemberView />;
   }, [userKppProfile]);
 
+  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>([
+    {
+      type: "MemberCard",
+    },
+  ]);
+
+  const { isLoading, data } = useQuery({
+    queryKey: ["GET_MEMBER_LINK_ID_LIST"],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMemberLinkIdList({
+        memberExternalId: id || "",
+        pageNumber: 1,
+        displayPerPage: 10,
+      });
+
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
+  useEffect(() => {
+    if (data?.data.length) {
+      setStackCards(stackCards);
+    }
+  }, [data]);
+
   return (
     <div className={`employee-home ${breakpoint}`}>
       <div className="employee-welcome-options">
@@ -49,8 +83,14 @@ const EmployeeView = () => {
           </IonLabel>
         </div>
         <div className="card-container">
-          <MemberCard />
-          <div className="employee-options mn-card secondary mn-bd-color">
+          <div className="card-stacks-container">
+            {isLoading ? (
+              <IonSpinner name="crescent"></IonSpinner>
+            ) : (
+              <MNStackedCard cards={stackCards} />
+            )}
+          </div>
+          <div className="employee-options secondary mn-bd-color">
             {HOME_OPTIONS.map((option, index) => (
               <div className="employee-option" key={index}>
                 <IonLabel

@@ -94,6 +94,7 @@ export interface iMemberLinkedId {
   type: string;
   description: string;
   idNo: string;
+  accountNumber: string;
   frontIdUrl: string | null;
   backIdUrl: string | null;
   dateVerified: string | null;
@@ -288,4 +289,10 @@ export interface ViewKppDependentInformation
   dependent_previous_provider_location_name?: string;
   dependent_first_choice_provider_location_name: string;
   dependent_second_choice_provider_location_name: string;
+}
+
+export interface MemberProfileDisplay {
+  currentStep: number;
+  isCompleted: boolean;
+  memberProfile: iMemberDetails;
 }

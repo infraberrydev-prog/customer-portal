@@ -270,3 +270,11 @@ export const numberFieldParser = (numericString: string) => {
     ? parseFloat(numericString.replace(/,/g, ""))
     : 0;
 };
+
+export const formatContactNumber = (contactNumber: string) => {
+  if (!contactNumber) return;
+
+  return contactNumber.startsWith("0")
+    ? `+63${contactNumber.slice(1)}`
+    : `+63${contactNumber}`;
+};
