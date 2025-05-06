@@ -12,6 +12,7 @@ import { useIdWidgetStore } from "./IdWidget/useIdWidgetStore";
 import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { RENDER_PAGE_IDS } from "./IdWidget/config";
+import { IonButton } from "@ionic/react";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
@@ -40,6 +41,10 @@ const MemberLinkedIds = () => {
     (ids: iMemberLinkedId) => ids.isVerified
   );
 
+  const handleTabClick = (index: number) => {
+    setRenderPage(index);
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`mm-linked-ids-page ${breakpoint}`}>
@@ -47,7 +52,31 @@ const MemberLinkedIds = () => {
         {/*<div className="mm-linked-ids-header">Your Linked IDs</div>*/}
         <div className="mm-linked-ids-container">
           <div className="mm-linked-ids-container-swiper">
-            
+            <div className="mm-linked-ids-tabs"> {/* Tabs header and buttons */}
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.verified ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.verified)}
+              >
+                Verified IDs
+              </IonButton>
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.dependent ? "active" : "not-active"}`}
+                onClick={() => {
+                  handleTabClick(RENDER_PAGE_IDS.dependent);
+                }}
+              >
+                Dependent IDs
+              </IonButton>
+              <IonButton
+                fill={"clear"}
+                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.other ? "active" : "not-active"}`}
+                onClick={() => handleTabClick(RENDER_PAGE_IDS.other)}
+              >
+                Other IDs
+              </IonButton>
+            </div>
             <Swiper
               className="SwiperIds"
               ref={swiper}

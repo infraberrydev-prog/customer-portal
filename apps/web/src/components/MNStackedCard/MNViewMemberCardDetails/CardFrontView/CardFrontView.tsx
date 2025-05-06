@@ -104,11 +104,12 @@ const CardFrontView = ({ data } : { data: MemberDataForm }) => {
         </div>
       </div> */}
         <div className="verification-cntr">
-          <div className="e-signature-cntr">
-            <IonImg className="e-sign-photo" src={data.eSign} />
-
-            <div className="e-sign-label">E-signature of Member</div>
-          </div>
+          {!isEmpty(data.eSign) && (
+            <div className="e-signature-cntr">
+              <IonImg className="e-sign-photo" src={data.eSign} />
+              <div className="e-sign-label">E-signature of Member</div>
+            </div>
+          )}
           <div className="verify-images">
             {isVerifiedNatId && (
               <div className="verified-card">

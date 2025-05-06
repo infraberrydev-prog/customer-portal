@@ -1,31 +1,13 @@
 .id-widget {
   margin-right: 20dvw;
-  padding-bottom: 3rem;
   width: 100%;
   .mn-flex.column.gap-8.mn-card.card-padding-24 {
+    padding-top: 0;
     .mn-flex.column.gap-16 {
       width: 100%;
       .header-container {
         display: flex;
-        flex-direction: column;
-        .mm-linked-ids-tabs {
-          display: flex;
-          justify-content: center;
-          gap: 0.5rem;
-          .tab-btn {
-            text-transform: none;
-            font-weight: 600;
-            margin-bottom: 10px;
-            &.active {
-              background-color: #E6EFFA;
-              border-radius: 5px;
-            }
-            &.not-active {
-              color: #60656D;
-            }
-          }
-        }
-        
+        flex-direction: column;        
         .header-container-row {
           display: flex;
           flex-direction: row;
@@ -79,6 +61,7 @@
             }
           }
           .mn-card.card-padding-16.mn-flex.column.gap-16 {
+            border: solid 1px #D6D7D8;
             .id-logo-verified-container {
               width: 100%;
               display: flex;
@@ -147,6 +130,9 @@
         }
       }
     }
+    .mn-pagination {
+      padding-top: 20px;
+    }
   }
   &.mobile,
   &.tablet {
@@ -185,6 +171,11 @@
               justify-content: center;
               height: auto;
               width: 100%;
+              .id-photo-container {
+                .mediflex-card-content {
+                  min-height: 180px;
+                }
+              }
             }
             .mn-card.card-padding-16.mn-flex.column.gap-16 {
               .id-logo-verified-container {
@@ -202,42 +193,6 @@
                   }
                 }          
               }    
-            }
-          }
-        }
-      }
-    }
-  }
-  &.mobile {
-    .mn-flex.column.gap-8.mn-card.card-padding-24 {
-      .mn-flex.column.gap-16 {
-        .ids-container {
-          .mn-flex.gap-16 {
-            .id-photo {
-              .id-photo-container {
-                .mediflex-card-content {
-                  min-height: 45dvw;
-                  max-height: 50dvw;
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  &.tablet {
-    .mn-flex.column.gap-8.mn-card.card-padding-24 {
-      .mn-flex.column.gap-16 {
-        .ids-container {
-          .mn-flex.gap-16 {
-            .id-photo {
-              .id-photo-container {
-                .mediflex-card-content {
-                  min-height: 20dvw;
-                  max-height: 22dvw;
-                }
-              }
             }
           }
         }

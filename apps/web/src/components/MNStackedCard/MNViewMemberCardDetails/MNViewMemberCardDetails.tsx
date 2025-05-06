@@ -8,6 +8,7 @@ import {
   chevronBack,
   closeOutline,
   repeatOutline,
+  personCircleOutline,
 } from "ionicons/icons";
 import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
@@ -93,10 +94,18 @@ const MNViewMemberCardDetails = ({
                 )}
                 <div className="mn-vmc-card-info-content">
                   <div className="photo-cntr">
+                  {data.faceUrl ? (
                     <IonImg
                       className="mn-vmc-img-photo"
                       src={data.faceUrl}
                     />
+                  ) : (
+                    <IonIcon
+                      icon={personCircleOutline}
+                      className="mn-vmc-img-photo"
+                      style={{ color: "#DCDEE2" }}
+                    />
+                  )}
                     <MediflexWatermark className="mn-vmc-watermark" />
                   </div>
                   <div className="mn-vmc-card-info">
