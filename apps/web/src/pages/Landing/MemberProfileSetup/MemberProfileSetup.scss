@@ -1,3 +1,10 @@
+.pub-profile-setup-container {
+  height: 100%;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 680px;
+}
+
 .setup-profile-contents {
   display: flex;
   justify-content: center;
@@ -7,6 +14,8 @@
   align-self: center;
   overflow: hidden;
   z-index: 9999;
+  position: relative;
+  background-color: white;
   .setup-profile-header {
     color: #1f2328;
     font-size: 24px;
@@ -36,7 +45,7 @@
   justify-content: center;
   overflow: hidden;
   padding: 24px;
-  height: 100vh;
+
   &.mobile,
   &.tablet {
     height: 100%;

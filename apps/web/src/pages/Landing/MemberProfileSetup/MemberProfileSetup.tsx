@@ -105,43 +105,43 @@ const MemberProfileSetup = () => {
     setIsMNLoading(loadingMemberProfile);
   }, [loadingMemberProfile]);
 
-  useEffect(() => {
-    return () => {
-      setIsMNLoading(false);
-    };
-  }, []);
-  console.log("isMNLoading -- ", isMNLoading);
   return (
     <MNPageNavAnimation>
-      <div className={`public-profile-screen ${breakpoint}`}>
+      <div
+        className={`public-profile-screen ${breakpoint} ${
+          isMNLoading && !memberProfileDetails ? "loading" : ""
+        }`}
+      >
         <div className="mn-bg-pattern" />
-        {!isMNLoading && memberProfileDetails && (
-          <div className="setup-profile-contents mn-card secondary">
-            <>
-              <MNStepper stepHeader={STEPPER_HEADER} />
-              <Swiper
-                className="swiper-setup-profile"
-                ref={swiper}
-                noSwiping={true}
-                allowTouchMove={false}
-                slidesPerView={1}
-                initialSlide={RENDER_PAGE.stepOne}
-                onSwiper={(instance) => setSwiperInstance(instance)}
-              >
-                {stepKey.map((step, stepIndex) => {
-                  const StepComponent = stepComponents[RENDER_PAGE[step]];
-                  return (
-                    <SwiperSlide key={stepIndex} virtualIndex={stepIndex}>
-                      {stepIndex === currentSteps && StepComponent && (
-                        <StepComponent />
-                      )}
-                    </SwiperSlide>
-                  );
-                })}
-              </Swiper>
-            </>
-          </div>
-        )}
+        <div className="pub-profile-setup-container">
+          {!isMNLoading && memberProfileDetails && (
+            <div className="setup-profile-contents mn-card secondary">
+              <>
+                <MNStepper stepHeader={STEPPER_HEADER} />
+                <Swiper
+                  className="swiper-setup-profile"
+                  ref={swiper}
+                  noSwiping={true}
+                  allowTouchMove={false}
+                  slidesPerView={1}
+                  initialSlide={RENDER_PAGE.stepOne}
+                  onSwiper={(instance) => setSwiperInstance(instance)}
+                >
+                  {stepKey.map((step, stepIndex) => {
+                    const StepComponent = stepComponents[RENDER_PAGE[step]];
+                    return (
+                      <SwiperSlide key={stepIndex} virtualIndex={stepIndex}>
+                        {stepIndex === currentSteps && StepComponent && (
+                          <StepComponent />
+                        )}
+                      </SwiperSlide>
+                    );
+                  })}
+                </Swiper>
+              </>
+            </div>
+          )}
+        </div>
       </div>
       <MNLoader />
     </MNPageNavAnimation>
