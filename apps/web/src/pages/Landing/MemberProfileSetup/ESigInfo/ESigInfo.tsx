@@ -186,7 +186,7 @@ const ESigInfo = () => {
             fill="outline"
             color="primary"
             onClick={() => {
-              setCurrentSteps(RENDER_PAGE.stepTwo);
+              setCurrentSteps(RENDER_PAGE.stepOne);
             }}
           >
             Previous
