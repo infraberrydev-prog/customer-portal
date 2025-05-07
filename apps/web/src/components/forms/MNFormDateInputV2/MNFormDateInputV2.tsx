@@ -119,6 +119,7 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
   const validationRules: RegisterOptions = {
     ...rules,
     validate: (value) => {
+      if (!value && isEmpty(value)) return;
       const parsed = parsePossibleDate(value);
       if (!parsed.isValid()) return "Invalid date format";
 
