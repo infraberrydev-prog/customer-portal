@@ -43,9 +43,9 @@ const MemberCard: FC<iDependentMemberCardProps> = ({ dependentData }) => {
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
-        {/* TODO: Fetch watermarkLogoUrl and logoUrl once BE is done. */}
+        {/* TODO: Fetch watermarkLogoUrl OR logoUrl once BE is done. */}
         <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-        <CardLogo className="mdeflex-img-company-watermark placeholder" />
+        {/* <CardLogo className="mdeflex-img-company-watermark placeholder" /> */}
       </div>
       <div className="member-id-card-info">
         <IonLabel className="member-id">

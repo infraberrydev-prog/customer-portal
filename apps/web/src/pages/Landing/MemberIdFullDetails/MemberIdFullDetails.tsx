@@ -83,7 +83,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
             <IonLabel className="title-label">Digital ID Details</IonLabel>
             <div className={`id-content ${breakpoint}`}>
               <div className={`mn-vmc-details-main-bg `}>
-                <div className="mn-vmc-details-cntr">
+                <div className="mn-vmc-details-cntr id-details-content-container">
                   <div className={`mn-vmc-bg-pattern`} />
                   <div className="mn-vmc-details-header">
                     {/* TODO: Fetch dependentData?.logoUrl */}

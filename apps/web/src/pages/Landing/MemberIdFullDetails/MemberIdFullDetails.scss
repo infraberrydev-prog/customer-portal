@@ -27,14 +27,12 @@
 
 .full-details-screen {
   width: 100%;
-  height: calc(100% - 140px);
   display: flex;
   align-items: center;
   justify-content: center;
   .full-details-screen-ctnr {
     padding: 32px;
     width: 100%;
-    max-width: 680px;
   }
   &.mobile, &.tablet {
     .full-details-screen-ctnr {
@@ -87,4 +85,8 @@
   --border-color: #d6d7d8;
   --border-width: 1px;
   color: #383f49;
+}
+
+.id-details-content-container {
+  min-width: 320px;
 }
