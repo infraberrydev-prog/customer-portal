@@ -30,7 +30,7 @@ const MemberCard: FC<iDependentMemberCardProps> = ({ dependentData }) => {
   };
 
   return (
-    <div className={`mediflex-card-content ${breakpoint}`}>
+    <div className={`member-card-content ${breakpoint}`}>
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
       <div className="mdeflex-img-company-container">
         {/* TODO: Fetch logoUrl once BE is done. */}

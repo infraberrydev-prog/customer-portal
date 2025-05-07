@@ -1,9 +1,28 @@
 .full-details-container {
   padding: 20px;
-  max-width: 450px;
+  max-width: 400px;
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
+}
+
+.digital-id-container {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  .title-label{
+    font-weight: 700;
+  }
+}
+
+.id-details {
+  margin-top: 20px;
+}
+
+.id-content {
+  margin: 0 auto;
 }
 
 .full-details-screen {

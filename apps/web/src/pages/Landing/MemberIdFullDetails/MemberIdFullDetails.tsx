@@ -73,15 +73,15 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     <div className="full-details-container">
       {isVerified ? (
         <>
-          <div>
-            <IonLabel>Digital ID</IonLabel>
+          <div className="digital-id-container">
+            <IonLabel className="title-label">Digital ID</IonLabel>
             {dependentData && (
               <MemberCard dependentData={dependentData?.dependentData} />
             )}
           </div>
-          <div>
-            <IonLabel>Digital ID Details</IonLabel>
-            <div className={`mn-card-details-container ${breakpoint}`}>
+          <div className="digital-id-container id-details">
+            <IonLabel className="title-label">Digital ID Details</IonLabel>
+            <div className={`id-content ${breakpoint}`}>
               <div className={`mn-vmc-details-main-bg `}>
                 <div className="mn-vmc-details-cntr">
                   <div className={`mn-vmc-bg-pattern`} />

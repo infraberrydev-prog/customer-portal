@@ -1,7 +1,7 @@
-.mediflex-card-content {
+.member-card-content {
   position: relative;
-  width: 100%;
-  min-height: 150px;
+  min-width: 327px;
+  min-height: 188px;
   padding: 24px 25px 17px;
   display: flex;
   flex-direction: column;
@@ -9,6 +9,7 @@
   cursor: pointer;
   overflow: hidden;
   border-radius: 20px;
+  margin: 0 auto;
   background: linear-gradient(
       122.45deg,
       rgba(192, 202, 205, 0.765) 7.19%,
