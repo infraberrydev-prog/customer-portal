@@ -164,7 +164,7 @@ export const submitConfirmedProfile = async ({
   const data = {
     memberExternalID,
     currentStepNumber: currentStepNumber + 1, // todo: refactor - Steps at client starts at 0
-    isCompleted: true,
+    isVerified: true,
   };
   const url = `${USER_API_URL}/users/submit-member-profile`;
   const headers = await getRequestHeaders();
