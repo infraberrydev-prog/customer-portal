@@ -7,7 +7,7 @@
       width: 100%;
       .header-container {
         display: flex;
-        flex-direction: column;        
+        flex-direction: column;
         .header-container-row {
           display: flex;
           flex-direction: row;
@@ -51,8 +51,15 @@
             min-width: 250px;
             .id-photo-container {
               width: 100%;
+              height: 150px;
+              border-radius: 10px;
+              overflow: hidden;
               min-width: 200px;
               max-width: 300px;
+              .mm-id {
+                object-fit: fill;
+                height: 100%;
+              }
               .mediflex-card-content {
                 width: 100%;
                 min-height: 150px;
@@ -61,12 +68,12 @@
             }
           }
           .mn-card.card-padding-16.mn-flex.column.gap-16 {
-            border: solid 1px #D6D7D8;
+            border: solid 1px #d6d7d8;
             .id-logo-verified-container {
               width: 100%;
               display: flex;
               align-items: center;
-              gap: 16px;  
+              gap: 16px;
               .id-contents {
                 display: flex;
                 flex-direction: column;
@@ -77,8 +84,8 @@
                   .id-card-verified,
                   .id-card-linked {
                     display: flex;
-                    flex-direction: row;   
-                    column-gap: 10px;               
+                    flex-direction: row;
+                    column-gap: 10px;
                   }
                   .id-card-linked {
                     width: 100%;
@@ -114,18 +121,18 @@
                       font-weight: 600;
                       color: var(--colors-text-primary, #000000);
                     }
-                    .mn-flex.gap-8 { 
+                    .mn-flex.gap-8 {
                       .profile-image-thumbnails {
                         .mn-thumbnail-img {
-                          border: 2px solid #DCDEE2;
+                          border: 2px solid #dcdee2;
                           border-radius: 2px;
                         }
                       }
                     }
                   }
                 }
-              }          
-            }    
+              }
+            }
           }
         }
       }
@@ -157,7 +164,7 @@
             font-size: 12px;
           }
         }
-      
+
         .ids-container {
           .mn-flex.row.gap-16 {
             flex-direction: column;
@@ -172,6 +179,8 @@
               height: auto;
               width: 100%;
               .id-photo-container {
+                height: 100%;
+                max-height: 200px;
                 .mediflex-card-content {
                   min-height: 180px;
                 }
@@ -185,14 +194,14 @@
                     font-size: 11px;
                   }
                 }
-                .id-contents {           
+                .id-contents {
                   .mn-flex.wrap,
                   .mn-flex.row {
                     display: flex;
                     flex-direction: column;
                   }
-                }          
-              }    
+                }
+              }
             }
           }
         }
@@ -211,7 +220,7 @@
     height: 100px;
   }
   .no-ids-label {
-    color: var(--colors-text-disabled, #A3A7AB);
+    color: var(--colors-text-disabled, #a3a7ab);
     font-size: 20px;
     font-weight: 600;
     text-align: center;
@@ -228,4 +237,3 @@
     }
   }
 }
-

@@ -28,6 +28,9 @@
 
   border: 1px solid #60656d;
 
+  &.widget {
+    padding: 16px;
+  }
   .member-name {
     color: #21272a;
     font-weight: 700;
@@ -83,6 +86,7 @@
     z-index: 2;
     .mdeflex-img-company {
       z-index: 2;
+      width: 64px;
       &.placeholder {
         width: 100%;
         max-width: 100px;
