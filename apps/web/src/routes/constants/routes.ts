@@ -62,6 +62,7 @@ const ROUTES_URL = {
   setPassword: "/set-password/:token",
   logInOtp: "/login/otp",
   notFound: "/404",
+  idFullDetails: "/id-full-details/:dependentToken/:dependentExternalId",
 };
 
 export default ROUTES_URL;

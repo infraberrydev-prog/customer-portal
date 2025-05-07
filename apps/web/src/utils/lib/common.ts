@@ -278,3 +278,7 @@ export const formatContactNumber = (contactNumber: string) => {
     ? `+63${contactNumber.slice(1)}`
     : `+63${contactNumber}`;
 };
+
+export const copyToClipboard = (text: string) => {
+  navigator.clipboard.writeText(text);
+};
