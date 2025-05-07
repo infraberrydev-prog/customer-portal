@@ -38,8 +38,7 @@ const ConsentDialog = () => {
     className: "consent-chkbox ion-no-padding ion-no-margin",
   };
 
-  const onSubmit: SubmitHandler<iConsentForm> = (data) => {
-    console.log("consent -- ", data);
+  const onSubmit: SubmitHandler<iConsentForm> = () => {
     goTo(ROUTES_URL.home.index); // make kunsulta profile as default
     hideDialog();
   };

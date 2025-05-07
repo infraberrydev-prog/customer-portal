@@ -43,7 +43,10 @@ const CancelSetup = () => {
                 <MNButton
                   color="primary"
                   onClick={() => {
-                    showDialog({ dialogComponent: <CancelDialog /> });
+                    showDialog({
+                      dialogComponent: <CancelDialog />,
+                      hideCloseBtn: true,
+                    });
                   }}
                 >
                   Cancel Profile setup

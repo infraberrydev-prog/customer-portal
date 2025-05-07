@@ -33,7 +33,10 @@ const MemberLinkedIds = () => {
   }, []);
 
   const allLinkIds = compact(
-    concat(authUser?.verifyIds, authUser?.linkedIds) || []
+    filter(
+      concat(authUser?.verifyIds, authUser?.linkedIds) || [],
+      (ids: iMemberLinkedId) => !ids.isVerified
+    )
   );
 
   const filterVerifiedIds = filter(
@@ -52,17 +55,27 @@ const MemberLinkedIds = () => {
         {/*<div className="mm-linked-ids-header">Your Linked IDs</div>*/}
         <div className="mm-linked-ids-container">
           <div className="mm-linked-ids-container-swiper">
-            <div className="mm-linked-ids-tabs"> {/* Tabs header and buttons */}
+            <div className="mm-linked-ids-tabs">
+              {" "}
+              {/* Tabs header and buttons */}
               <IonButton
                 fill={"clear"}
-                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.verified ? "active" : "not-active"}`}
+                className={`tab-btn ${
+                  renderPage === RENDER_PAGE_IDS.verified
+                    ? "active"
+                    : "not-active"
+                }`}
                 onClick={() => handleTabClick(RENDER_PAGE_IDS.verified)}
               >
                 Verified IDs
               </IonButton>
               <IonButton
                 fill={"clear"}
-                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.dependent ? "active" : "not-active"}`}
+                className={`tab-btn ${
+                  renderPage === RENDER_PAGE_IDS.dependent
+                    ? "active"
+                    : "not-active"
+                }`}
                 onClick={() => {
                   handleTabClick(RENDER_PAGE_IDS.dependent);
                 }}
@@ -71,7 +84,9 @@ const MemberLinkedIds = () => {
               </IonButton>
               <IonButton
                 fill={"clear"}
-                className={`tab-btn ${renderPage === RENDER_PAGE_IDS.other ? "active" : "not-active"}`}
+                className={`tab-btn ${
+                  renderPage === RENDER_PAGE_IDS.other ? "active" : "not-active"
+                }`}
                 onClick={() => handleTabClick(RENDER_PAGE_IDS.other)}
               >
                 Other IDs
@@ -91,7 +106,7 @@ const MemberLinkedIds = () => {
                 <IdWidget
                   title="Verified IDs"
                   idWidgetType="verified"
-                  memberLinkedIds={filterVerifiedIds}
+                  memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
                 />
               </SwiperSlide>
 
@@ -107,7 +122,7 @@ const MemberLinkedIds = () => {
                 <IdWidget
                   title="Other IDs"
                   idWidgetType="other"
-                  memberLinkedIds={authUser?.linkedIds}
+                  memberLinkedIds={allLinkIds as iMemberLinkedId[]}
                 />
               </SwiperSlide>
             </Swiper>
