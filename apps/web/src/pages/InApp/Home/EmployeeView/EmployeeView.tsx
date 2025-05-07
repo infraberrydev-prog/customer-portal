@@ -2,7 +2,7 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./EmployeeView.scss";
 import HomeBanner from "./HomeBanner/HomeBanner";
-import { startCase } from "lodash";
+import { concat, isEmpty, startCase } from "lodash";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
@@ -66,8 +66,21 @@ const EmployeeView = () => {
   });
 
   useEffect(() => {
+    console.log("stackCards --- ", stackCards, data);
     if (data?.data.length) {
-      setStackCards(stackCards);
+      const otherCards =
+        data && !isEmpty(data?.data)
+          ? (data.data.map((card) => {
+              return {
+                type: "OtherCard",
+                frontSrc: card.frontIdUrl ? card.frontIdUrl : "",
+                backSrc: card.backIdUrl ? card.backIdUrl : "",
+              };
+            }) as iMNStackedCardDetails[])
+          : [];
+      console.log("otherCards --- ", otherCards);
+      const allCards = concat(stackCards, otherCards);
+      setStackCards(allCards);
     }
   }, [data]);
 

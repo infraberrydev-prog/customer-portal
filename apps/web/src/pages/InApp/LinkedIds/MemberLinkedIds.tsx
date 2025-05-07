@@ -33,7 +33,10 @@ const MemberLinkedIds = () => {
   }, []);
 
   const allLinkIds = compact(
-    concat(authUser?.verifyIds, authUser?.linkedIds) || []
+    filter(
+      concat(authUser?.verifyIds, authUser?.linkedIds) || [],
+      (ids: iMemberLinkedId) => !ids.isVerified
+    )
   );
 
   const filterVerifiedIds = filter(
@@ -103,7 +106,7 @@ const MemberLinkedIds = () => {
                 <IdWidget
                   title="Verified IDs"
                   idWidgetType="verified"
-                  memberLinkedIds={filterVerifiedIds}
+                  memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
                 />
               </SwiperSlide>
 
@@ -119,7 +122,7 @@ const MemberLinkedIds = () => {
                 <IdWidget
                   title="Other IDs"
                   idWidgetType="other"
-                  memberLinkedIds={authUser?.linkedIds}
+                  memberLinkedIds={allLinkIds as iMemberLinkedId[]}
                 />
               </SwiperSlide>
             </Swiper>

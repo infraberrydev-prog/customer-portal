@@ -1,18 +1,34 @@
 .stacked-cards {
-  .mediflex-card-content {
-    position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  &.stacked {
+    position: absolute;
+    top: 25%;
+  }
+  .mediflex-card-content,
+  .mdeflex-other-card {
+    position: absolute;
     width: 280px;
-    // max-width: 393px;
     height: 160px;
-    // min-height: 225px;
-    padding: 10px 15px 10px;
+    border-radius: 11px;
+    transition: top 0.3s ease, z-index 0.3s ease;
+
+    &.stack-card {
+      top: 0; // You can optionally add spacing via JS
+    }
+  }
+
+  .mediflex-card-content {
+    padding: 10px 15px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    cursor: pointer;
     overflow: hidden;
-    border-radius: 20px;
-    background-color: #e6effa !important;
+    z-index: 9999;
+    background: #e6eef1 !important;
     background: linear-gradient(
         122.45deg,
         rgba(192, 202, 205, 0.765) 7.19%,
@@ -25,27 +41,22 @@
         rgba(217, 224, 226, 0.5) 0%,
         rgba(255, 255, 255, 0.5) 70%
       );
-
     box-shadow: 0px 3.27px 3.27px 0px #00000026;
-
     border: 0.9px solid #60656d;
-
-    .member-name {
-      color: #21272a;
-      font-weight: 700;
-      font-size: 24px;
-    }
+    border-radius: 20px;
 
     .member-id-card-info {
       display: flex;
       flex-direction: column;
       gap: 10px;
       z-index: 2;
+
       .member-id-name {
         color: #21272a;
         font-size: 13px;
         font-weight: 700;
       }
+
       .member-id-org-name {
         color: #21272a;
         font-size: 9.31px;
@@ -71,34 +82,10 @@
         1.27px 1.37px 0.55px 0px #ffffff66 inset;
     }
 
-    .mdeflex-img-bg-logo {
-      position: absolute;
-      z-index: 0;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      margin: auto;
-      height: 100%;
-      width: 100%;
-      max-width: 340px;
-      max-height: 150px;
-      opacity: 0.1;
-    }
-
     .mdeflex-img-company-container {
       z-index: 2;
-      .mdeflex-img-company {
-        z-index: 2;
-        &.placeholder {
-          width: 100%;
-          max-width: 93px;
-          max-height: 50px;
-        }
-      }
-      ion-img::part(image) {
-        width: 100%;
-        max-width: 220px;
+      .mdeflex-img-company.placeholder {
+        max-width: 93px;
         max-height: 50px;
       }
     }
@@ -106,7 +93,6 @@
     .mdeflex-img-company-watermark {
       position: absolute;
       margin: auto;
-      // padding: 1rem 1.5rem;
       z-index: 1;
       top: 0;
       left: 0;
@@ -115,105 +101,15 @@
       height: 90%;
       width: 80%;
       opacity: 0.15;
+
       &.mniDefault {
         opacity: 1;
       }
     }
-
-    .qr-container {
-      display: flex;
-      justify-content: end;
-      .mdeflex-img-qr {
-        padding: 3px;
-        border-radius: 2px;
-        background-color: #fff;
-        width: 51px;
-        height: 51px;
-      }
-    }
-    &.mobile,
-    &.tablet {
-      &.stack-card:nth-child(1) {
-        top: 60px;
-      }
-    }
-
-    &.stack-card:nth-child(1) {
-      position: absolute;
-      top: 40px;
-      z-index: 1;
-    }
-
-    &.stack-card:nth-child(2) {
-      position: absolute;
-      top: 65px;
-      z-index: 2;
-    }
-
-    &.stack-card:nth-child(3) {
-      position: absolute;
-      top: 90px;
-      z-index: 3;
-    }
-
-    &.stack-card:nth-child(4) {
-      position: absolute;
-      top: 115px;
-      z-index: 4;
-    }
-
-    &.member-card-small {
-      width: 78px;
-      height: 46px;
-      padding: 2px;
-      border-radius: 2px;
-      border: 0.5px;
-      .mdeflex-img-bg {
-        box-shadow: none;
-      }
-      .mdeflex-img-company-container {
-        margin-top: -10px;
-        .mdeflex-img-company {
-          &.placeholder {
-            max-width: 25px;
-            max-height: 5px;
-          }
-        }
-        ion-img::part(image) {
-          width: 100%;
-          max-width: 220px;
-          max-height: 5px;
-        }
-      }
-      .member-id-card-info {
-        gap: 4px;
-        z-index: 2;
-        .member-id-name {
-          color: #21272a;
-          font-size: 3px;
-          font-weight: 700;
-        }
-        .member-id-org-name {
-          color: #21272a;
-          font-size: 2px;
-          font-weight: 500;
-        }
-      }
-
-      .member-id {
-        color: #666668;
-        font-size: 4px;
-        font-weight: 600;
-      }
-    }
   }
-  .mdeflex-other-card {
-    position: relative;
-    width: 280px;
-    height: 160px;
-    border-radius: 11px;
-    border: 1.5px solid #d6d7d8;
 
+  .mdeflex-other-card {
+    border: 1.5px solid #d6d7d8;
     &::part(image) {
       object-fit: fill;
     }
