@@ -7,7 +7,8 @@
 
   &.mobile,
   &.tablet {
-    width: 385px;
+    width: 100%;
+    max-width: 385px;
 
     .mn-close-card {
       position: initial;
@@ -24,6 +25,11 @@
       max-height: 80vh;
       display: flex;
       justify-content: center;
+    }
+    .mn-card-thumbnail {
+      max-width: 307px;
+      width: 100%;
+      overflow: auto;
     }
   }
 }

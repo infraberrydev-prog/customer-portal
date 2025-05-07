@@ -41,104 +41,108 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
   });
 
   return (
-    <div
-      className={`stacked-cards ${breakpoint} ${cards.length > 1 && "stacked"}`}
-    >
-      {sortedCards.map((card, index) => {
-        const stackIndex = cards.length - 1 - index;
-        const zIndex = index + 1;
-        const topOffset = stackIndex * -15;
+    <div className="all-stacked-cards-container">
+      <div
+        className={`stacked-cards ${breakpoint} ${
+          cards.length > 1 && "stacked"
+        }`}
+      >
+        {sortedCards.map((card, index) => {
+          const stackIndex = cards.length - 1 - index;
+          const zIndex = index + 1;
+          const topOffset = stackIndex * -15;
 
-        const commonStyle = {
-          zIndex,
-          top: `${topOffset}px`,
-        };
+          const commonStyle = {
+            zIndex,
+            top: `${topOffset}px`,
+          };
 
-        return (
-          <Fragment key={index}>
-            {card.type === "MemberCard" ? (
-              <div
-                className={`mediflex-card-content ${breakpoint} ${
-                  cards.length > 1 ? "stack-card" : ""
-                }`}
-                {...(cards.length > 1 && { style: commonStyle })}
-                onClick={() => {
-                  showDialog({
-                    dialogComponent: (
-                      <MNViewMemberCardDetails
-                        cards={cards}
-                        data={memberData}
+          return (
+            <Fragment key={index}>
+              {card.type === "MemberCard" ? (
+                <div
+                  className={`mediflex-card-content ${breakpoint} ${
+                    cards.length > 1 ? "stack-card" : ""
+                  }`}
+                  {...(cards.length > 1 && { style: commonStyle })}
+                  onClick={() => {
+                    showDialog({
+                      dialogComponent: (
+                        <MNViewMemberCardDetails
+                          cards={cards}
+                          data={memberData}
+                        />
+                      ),
+                      hideCloseBtn: true,
+                    });
+                  }}
+                >
+                  <IonImg className="mdeflex-img-bg" src={mediflexCard} />
+
+                  <div className="mdeflex-img-company-container">
+                    {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+                      <IonImg
+                        className="mdeflex-img-company"
+                        src={memberData.logoUrl}
                       />
-                    ),
-                    hideCloseBtn: true,
-                  });
-                }}
-              >
-                <IonImg className="mdeflex-img-bg" src={mediflexCard} />
+                    ) : (
+                      <SiteLogo className="mdeflex-img-company placeholder" />
+                    )}
+                  </div>
 
-                <div className="mdeflex-img-company-container">
-                  {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
-                    <IonImg
-                      className="mdeflex-img-company"
-                      src={memberData.logoUrl}
-                    />
-                  ) : (
-                    <SiteLogo className="mdeflex-img-company placeholder" />
-                  )}
-                </div>
+                  <div className="mdeflex-img-company-container-watermark">
+                    {authUser &&
+                    authUser.employmentInformation.account &&
+                    includes(
+                      authUser.employmentInformation.account.name.toLowerCase(),
+                      "medilink"
+                    ) ? (
+                      <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
+                    ) : memberData.watermarkLogoUrl &&
+                      !isEmpty(memberData.watermarkLogoUrl) ? (
+                      <IonImg
+                        className="mdeflex-img-company-watermark"
+                        src={memberData.watermarkLogoUrl}
+                      />
+                    ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+                      <IonImg
+                        className="mdeflex-img-company-watermark"
+                        src={memberData.logoUrl}
+                      />
+                    ) : (
+                      <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                    )}
+                  </div>
 
-                <div className="mdeflex-img-company-container-watermark">
-                  {authUser &&
-                  authUser.employmentInformation.account &&
-                  includes(
-                    authUser.employmentInformation.account.name.toLowerCase(),
-                    "medilink"
-                  ) ? (
-                    <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-                  ) : memberData.watermarkLogoUrl &&
-                    !isEmpty(memberData.watermarkLogoUrl) ? (
-                    <IonImg
-                      className="mdeflex-img-company-watermark"
-                      src={memberData.watermarkLogoUrl}
-                    />
-                  ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
-                    <IonImg
-                      className="mdeflex-img-company-watermark"
-                      src={memberData.logoUrl}
-                    />
-                  ) : (
-                    <SiteLogo className="mdeflex-img-company-watermark placeholder" />
-                  )}
+                  <div className="member-id-card-info">
+                    <IonLabel className="member-id">
+                      {maskNumber(memberData.cardNumber)}
+                    </IonLabel>
+                    <IonLabel className="member-id-name">
+                      {memberData.firstName}{" "}
+                      {memberData.middleName
+                        ? `${memberData.middleName?.charAt(0)}.`
+                        : ""}{" "}
+                      {memberData.lastName}
+                    </IonLabel>
+                    <IonLabel className="member-id-org-name">
+                      {authUser?.employmentInformation.account.name}{" "}
+                    </IonLabel>
+                  </div>
                 </div>
-
-                <div className="member-id-card-info">
-                  <IonLabel className="member-id">
-                    {maskNumber(memberData.cardNumber)}
-                  </IonLabel>
-                  <IonLabel className="member-id-name">
-                    {memberData.firstName}{" "}
-                    {memberData.middleName
-                      ? `${memberData.middleName?.charAt(0)}.`
-                      : ""}{" "}
-                    {memberData.lastName}
-                  </IonLabel>
-                  <IonLabel className="member-id-org-name">
-                    {authUser?.employmentInformation.account.name}{" "}
-                  </IonLabel>
-                </div>
-              </div>
-            ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
-              <IonImg
-                className={`mdeflex-other-card ${
-                  cards.length > 1 ? "stack-card" : ""
-                }`}
-                style={commonStyle}
-                src={card.frontSrc}
-              />
-            ) : null}
-          </Fragment>
-        );
-      })}
+              ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
+                <IonImg
+                  className={`mdeflex-other-card ${
+                    cards.length > 1 ? "stack-card" : ""
+                  }`}
+                  style={commonStyle}
+                  src={card.frontSrc}
+                />
+              ) : null}
+            </Fragment>
+          );
+        })}
+      </div>
     </div>
   );
 };
