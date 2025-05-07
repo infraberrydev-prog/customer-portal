@@ -33,15 +33,17 @@ const MemberLinkedIds = () => {
   }, []);
 
   const allLinkIds = compact(
-    filter(
-      concat(authUser?.verifyIds, authUser?.linkedIds) || [],
-      (ids: iMemberLinkedId) => !ids.isVerified
-    )
+    concat(authUser?.verifyIds, authUser?.linkedIds) || []
   );
 
   const filterVerifiedIds = filter(
     allLinkIds,
     (ids: iMemberLinkedId) => ids.isVerified
+  );
+
+  const filterLinkedIds = filter(
+    allLinkIds,
+    (ids: iMemberLinkedId) => !ids.isVerified
   );
 
   const handleTabClick = (index: number) => {
@@ -122,7 +124,7 @@ const MemberLinkedIds = () => {
                 <IdWidget
                   title="Other IDs"
                   idWidgetType="other"
-                  memberLinkedIds={allLinkIds as iMemberLinkedId[]}
+                  memberLinkedIds={filterLinkedIds as iMemberLinkedId[]}
                 />
               </SwiperSlide>
             </Swiper>

@@ -108,6 +108,7 @@ export interface iMemberLinkedId {
   dateVerified: string | null;
   dateCreated: string;
   isVerified: boolean;
+  externalId?: string;
 }
 
 export interface iAddress {

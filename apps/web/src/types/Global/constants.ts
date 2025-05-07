@@ -187,7 +187,8 @@ export type validIdsType =
   | "SSS"
   | "UID"
   | "VID"
-  | "HMO";
+  | "HMO"
+  | "PHI";
 
 export const VALID_IDS_CONFIG: Record<
   validIdsType,
@@ -247,6 +248,10 @@ export const VALID_IDS_CONFIG: Record<
   VID: {
     id: "VID",
     name: "Voter's ID",
+  },
+  PHI: {
+    id: "PHI",
+    name: "PhilHealth",
   },
 };
 

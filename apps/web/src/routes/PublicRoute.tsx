@@ -13,6 +13,7 @@ import Verification from "../pages/Landing/Verification/Verification";
 import MemberProfileSetup from "../pages/Landing/MemberProfileSetup/MemberProfileSetup";
 import CancelSetup from "../pages/Landing/CancelSetup/CancelSetup";
 import CompletedSetup from "../pages/Landing/CompletedSetup/CompletedSetup";
+import MemberIdFullDetails from "pages/Landing/MemberIdFullDetails/MemberIdFullDetails";
 
 const PublicRoutes = () => {
   return [
@@ -60,6 +61,10 @@ const PublicRoutes = () => {
           element: <CompletedSetup />,
         },
       ],
+    },
+    {
+      path: ROUTES_URL.idFullDetails,
+      element: <MemberIdFullDetails />,
     },
     { path: "/", element: <Navigate to={ROUTES_URL.logIn} replace /> },
     {

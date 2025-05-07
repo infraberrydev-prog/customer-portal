@@ -16,7 +16,10 @@ import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { compact, filter, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
-import { formatPhicNumber } from "../../../../utils/lib/common";
+import {
+  copyToClipboard,
+  formatPhicNumber,
+} from "../../../../utils/lib/common";
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import { memberDeleteLinkedId } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
@@ -38,8 +41,9 @@ import MNPagination from "components/MNPagination/MNPagination";
 import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { getMemberDependents } from "services/kpp/members";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { dependentIdGenerateToken } from "services/dependentId";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -121,6 +125,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
           backIdUrl: "",
           dateVerified: id.dateVerified || "",
           dateCreated: id.dateVerified || "",
+          externalId: id.externalId || "",
         })
       );
       return [...dependentCardAsLinkedId, ...(memberLinkedIds || [])];
@@ -169,8 +174,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     }
   }, [allLinkedIds]);
 
-  const maskNumber = (text: string) => {
-    return text.replace(
+  const maskNumber = (text?: string) => {
+    return text?.replace(
       /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
       "**** **** **** "
     );
@@ -245,6 +250,24 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     }
     hideDialog();
   };
+
+  const copyGeneratedURL = useMutation({
+    mutationFn: (externalId: string) =>
+      dependentIdGenerateToken({ dependentExternalId: externalId }),
+    onSuccess: (generatedTokenData, externalId) => {
+      const baseUrl = import.meta.env.VITE_APP_URL;
+      const url = `${baseUrl}${ROUTES_URL.idFullDetails
+        .replace(/^\//, "")
+        .replace(":dependentToken", generatedTokenData.dependent_token)
+        .replace(":dependentExternalId", externalId)}`;
+
+      copyToClipboard(url);
+      console.log("Dependent Digital ID URL copied:", url);
+    },
+    onError: (err) => {
+      console.error("Failed to generate token:", err);
+    },
+  });
 
   return (
     <div className={`id-widget ${breakpoint}`}>
@@ -329,7 +352,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                 {
                   label: "Copy Digital ID Link",
                   onClickFn: () => {
-                    // TODO: add URL -- PHILG-3179
+                    if (linkedId?.externalId) {
+                      copyGeneratedURL.mutate(linkedId.externalId);
+                    } else {
+                      console.warn("No external ID found");
+                    }
                   },
                 },
               ];
