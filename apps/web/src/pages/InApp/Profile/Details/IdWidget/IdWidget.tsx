@@ -47,7 +47,7 @@ const IdWidget = () => {
     {
       type: "MemberCard" as CardTypes,
     },
-  ]
+  ];
 
   const handleClickAddID = () => {
     goTo(ROUTES_URL.memberLinkedIds.index);
@@ -67,25 +67,35 @@ const IdWidget = () => {
     if (authUser && !isEmpty(authUser?.profile?.cardInformation?.cardNumber)) {
       return (
         <div className={`id-widget-profile ${breakpoint}`}>
-          <div 
+          <div
             className="id-card-container"
             onClick={() => {
               showDialog({
-                dialogComponent: <MNViewMemberCardDetails cards={cards} data={memberData}/>,
+                dialogComponent: (
+                  <MNViewMemberCardDetails cards={cards} data={memberData} />
+                ),
                 hideCloseBtn: true,
               });
             }}
           >
-            <MemberCard data={memberData}/>
+            <MemberCard data={memberData} mode="widget" />
           </div>
           <div className="mn-card card-padding-16 mn-flex column gap-16">
             <div className={`id-logo-verified-container ${breakpoint}`}>
-              <div className="id-type-label">{authUser?.employmentInformation?.account?.name}</div>
-              <div className="mn-flex gap-8">
-                {authUser && !isEmpty(authUser?.employmentInformation?.account?.logoUrl) ? (
-                  <IonImg className="mdeflex-img-company" src={String(authUser?.employmentInformation?.account?.logoUrl)} />
+              <div className="id-type-label">
+                {authUser?.employmentInformation?.account?.name}
+              </div>
+              <div className="mn-flex gap-8 item-center">
+                {authUser &&
+                !isEmpty(authUser?.employmentInformation?.account?.logoUrl) ? (
+                  <IonImg
+                    className="widget-mdeflex-img-company"
+                    src={String(
+                      authUser?.employmentInformation?.account?.logoUrl
+                    )}
+                  />
                 ) : (
-                  <CardLogo className="mdeflex-img-company placeholder" />
+                  <CardLogo className="widget-mdeflex-img-company placeholder" />
                 )}
                 <div className="id-verified-cntnr">
                   Verified
@@ -104,7 +114,9 @@ const IdWidget = () => {
               />
               <MNKeyValuePair
                 keyText="Date Verified"
-                value={dayjs(memberData?.dateIssued).format(DEFAULT_DATE_FORMAT)}
+                value={dayjs(memberData?.dateIssued).format(
+                  DEFAULT_DATE_FORMAT
+                )}
               />
             </div>
           </div>
@@ -114,7 +126,7 @@ const IdWidget = () => {
       <div className={`no-ids ${breakpoint}`}>
         {<NoIDsIcon className="no-ids-image" />}
         <IonLabel className="no-ids-label">No linked IDs yet.</IonLabel>
-      </div>
+      </div>;
     }
   }, []);
 

@@ -15,7 +15,13 @@ import { MemberDataForm } from "./provider";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
-const MemberCard = ({ data }: { data: MemberDataForm }) => {
+const MemberCard = ({
+  data,
+  mode,
+}: {
+  data: MemberDataForm;
+  mode?: "widget";
+}) => {
   // const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
   // const memberData = useMemberData();
@@ -30,7 +36,7 @@ const MemberCard = ({ data }: { data: MemberDataForm }) => {
 
   return (
     <div
-      className={`mediflex-card-content ${breakpoint}`}
+      className={`mediflex-card-content ${breakpoint} ${mode}`}
       // onClick={() => {
       //   showDialog({
       //     dialogComponent: <ViewMemberCardDetails />,
@@ -56,8 +62,7 @@ const MemberCard = ({ data }: { data: MemberDataForm }) => {
           "medilink"
         ) ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-        ) : data.watermarkLogoUrl &&
-          !isEmpty(data.watermarkLogoUrl) ? (
+        ) : data.watermarkLogoUrl && !isEmpty(data.watermarkLogoUrl) ? (
           <IonImg
             className="mdeflex-img-company-watermark"
             src={data.watermarkLogoUrl}
@@ -73,14 +78,10 @@ const MemberCard = ({ data }: { data: MemberDataForm }) => {
       </div>
 
       <div className="member-id-card-info">
-        <IonLabel className="member-id">
-          {maskNumber(data.cardNumber)}
-        </IonLabel>
+        <IonLabel className="member-id">{maskNumber(data.cardNumber)}</IonLabel>
         <IonLabel className="member-id-name">
           {data.firstName}{" "}
-          {`${
-            data.middleName ? `${data.middleName?.charAt(0)}.` : ""
-          }`}{" "}
+          {`${data.middleName ? `${data.middleName?.charAt(0)}.` : ""}`}{" "}
           {data.lastName}
         </IonLabel>
       </div>

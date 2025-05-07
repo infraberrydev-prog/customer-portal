@@ -365,9 +365,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                           linkedId.type === "MemberCard") ||
                         idWidgetType === "dependent" ? (
                           idWidgetType === "verified" ? (
-                            <MemberCard data={memberData} />
+                            <MemberCard data={memberData} mode="widget" />
                           ) : (
-                            <MemberCard data={dependentData} />
+                            <MemberCard data={dependentData} mode="widget" />
                           )
                         ) : (
                           <>
