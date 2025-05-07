@@ -11,6 +11,7 @@ import { useBreakpoint } from "../../../../utils/global";
 import { useMNLoaderStore } from "components/MNLoader/store";
 import { useVerifyProfileStore } from "../store";
 import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValuePair";
+import { confirmMemberIdentity } from "../../../../services/members";
 
 const ConfirmIdentity = () => {
   const breakpoint = useBreakpoint();
@@ -27,22 +28,21 @@ const ConfirmIdentity = () => {
 
   const handleConfirmIdentity = async () => {
     setIsMNLoading(true);
-    // TODO: API Integration here
-    //console.log("initial profile details confirm identity: ", initialProfileDetails);
-    // if (initialProfileDetails) {
-    //   try {
-    //     const response = await confirmMemberIdentity({
-    //       memberExternalID: initialProfileDetails.memberProfile.profile.id,
-    //       isConfirmed: true,
-    //     });
-    //     if (response && response.status.success) {
-    setIsMNLoading(false);
-    goTo(ROUTES_URL.account.setup);
-    // }
-    // } catch (error) {
-    // console.log("confirm Identify - Error: ", error);
-    // }
-    // }
+
+    if (initialProfileDetails) {
+      try {
+        const response = await confirmMemberIdentity({
+          memberExternalID: initialProfileDetails.memberProfile.profile.id,
+          isConfirmed: true,
+        });
+        if (response && response.status.success) {
+          setIsMNLoading(false);
+          goTo(ROUTES_URL.account.setup);
+        }
+      } catch (error) {
+        console.log("confirm Identify - Error: ", error);
+      }
+    }
   };
 
   return (

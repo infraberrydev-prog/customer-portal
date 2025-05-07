@@ -13,7 +13,6 @@ const MemberQRDetails = () => {
     (store) => [store.authUser, store.userKppProfile],
     shallow
   );
-  console.log("user kpp profile: ", userKppProfile);
   return (
     <div className={`member-qr-details ${breakpoint}`}>
       <div className="member-qr-details-header"> Member Information </div>

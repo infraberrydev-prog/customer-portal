@@ -96,7 +96,6 @@ const ContactInformation = () => {
         };
       }),
       onSearch: async (query: string) => {
-        console.log(query);
         // Simulate an API call
         return new Promise((resolve) =>
           setTimeout(() => {

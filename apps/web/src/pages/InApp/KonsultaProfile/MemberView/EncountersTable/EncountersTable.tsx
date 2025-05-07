@@ -50,13 +50,11 @@ const availmentType = [
 ] as iCategoryType[];
 
 const EncountersTable = () => {
-  const { setSelectedFilters, setSelectedSort } =
-    useEncountersStore();
+  const { setSelectedFilters, setSelectedSort } = useEncountersStore();
   const breakpoint = useBreakpoint();
   const {
     dataTable,
     handleSetTableData,
-    page,
     handleLoadMoreData,
     handleSetSearchValue,
     searchValue,
@@ -80,7 +78,6 @@ const EncountersTable = () => {
   const isMobile = breakpoint === "mobile";
 
   const filter = useMemo(() => {
-
     // // static only just to execute search function (remove this whole condition for API integration)
     if (!isEmpty(searchValue)) {
       // temporary no data
@@ -94,8 +91,6 @@ const EncountersTable = () => {
       searchValue,
     };
   }, [searchValue, dummyData]);
-
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
 
   useEffect(() => {
     console.log("Selected Rows:", selectedRows);

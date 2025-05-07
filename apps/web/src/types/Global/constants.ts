@@ -7,6 +7,11 @@ export const PAGE_VIEW_CONFIG = {
   employee: "employee",
 } satisfies { [x: string]: PageView };
 
+export const KIOSK_S3_PREFIX = {
+  faceBioPhoto: "faceBioPhoto",
+  eSigPhoto: "eSigPhoto",
+};
+
 export type GenderType = "M" | "F";
 
 export type CivilStatusType = "S" | "M" | "W" | "A" | "D";
@@ -21,9 +26,19 @@ export type KppMemberType = "MEMBER" | "DEPENDENT";
 
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
+export type MemberBioType = "F" | "E";
+
 export const CUSTOMER_PORTAL_S3_PREFIX = {
   batchUploadLogs: "batchUploadLogs",
   linkedIds: "linkedIds",
+};
+
+export const MEMBER_BIO_TYPE_CONFIG: Record<
+  "faceBio" | "eSign",
+  MemberBioType
+> = {
+  faceBio: "F",
+  eSign: "E",
 };
 
 // Member Status Map

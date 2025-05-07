@@ -1,11 +1,8 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
 import { MemberProfileDisplay } from "../../../types/User/users";
+import { iAdditionalDetailsForm } from "./AdditionalInfo/AdditionalInfo";
 
-// todo: remove this once API is ready
-interface iDetailsForm {
-  value: string;
-}
 export interface State {
   renderPage: number;
   setRenderPage: (renderPage: number) => void;
@@ -21,8 +18,8 @@ export interface State {
   eSigPhoto: null | string;
   setESigPhoto: (eSigPhoto: null | string) => void;
 
-  additionalInfoDetails: iDetailsForm | null;
-  setAdditionalInfoDetails: (data: iDetailsForm | null) => void;
+  additionalInfoDetails: iAdditionalDetailsForm | null;
+  setAdditionalInfoDetails: (data: iAdditionalDetailsForm | null) => void;
 
   cleanUpSetup: () => void;
 }
@@ -44,7 +41,7 @@ export const useMemberProfileSetupStore = createWithEqualityFn<State>(
     setESigPhoto: (eSigPhoto: null | string) => set({ eSigPhoto }),
 
     additionalInfoDetails: null,
-    setAdditionalInfoDetails: (data: iDetailsForm | null) =>
+    setAdditionalInfoDetails: (data: iAdditionalDetailsForm | null) =>
       set({ additionalInfoDetails: data }),
 
     cleanUpSetup: () => {
