@@ -22,6 +22,7 @@ import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
+import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 
 const MNViewMemberCardDetails = ({
   cards,
@@ -35,6 +36,7 @@ const MNViewMemberCardDetails = ({
   const [selectedThumbnail, setSelectedThumbnail] = useState(1);
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -85,8 +87,11 @@ const MNViewMemberCardDetails = ({
                 )}
                 <div className="mn-vmc-card-info-content">
                   <div className="photo-cntr">
-                    {data.faceUrl ? (
-                      <IonImg className="mn-vmc-img-photo" src={data.faceUrl} />
+                    {memberAccountDetails?.faceUrl ? (
+                      <IonImg
+                        className="mn-vmc-img-photo"
+                        src={memberAccountDetails?.faceUrl}
+                      />
                     ) : (
                       <IonIcon
                         icon={personCircleOutline}
@@ -110,8 +115,10 @@ const MNViewMemberCardDetails = ({
                       <IonLabel className="mn-vmc-member-id">
                         <span>
                           {isVisible
-                            ? data.cardNumber
-                            : maskNumber(data.cardNumber)}
+                            ? memberAccountDetails?.card_number
+                            : maskNumber(
+                                memberAccountDetails?.card_number || ""
+                              )}
                         </span>
 
                         <IonIcon

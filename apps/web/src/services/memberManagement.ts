@@ -105,7 +105,7 @@ interface iLinkedIdListResponse {
   dateCreated: string;
   isVerified: boolean;
 }
-interface iMemberAccountDetailsResponse {
+export interface iMemberAccountDetailsResponse {
   name: string,
   card_number: string,
   account_number: string,
@@ -352,6 +352,6 @@ export const getMemberAccountDetails = async ({
     headers,
     data
   });
-  const apiData = response.data as iApiResponse<iMemberAccountDetailsResponse[]>;
-  return { ...apiData, data: response.data.data as iMemberAccountDetailsResponse[] };
+  const apiData = response.data as iApiResponse<iMemberAccountDetailsResponse>;
+  return { ...apiData, data: response.data.data as iMemberAccountDetailsResponse };
 };
