@@ -331,38 +331,43 @@ const StepOneConfirm = () => {
           </div>
         </div>
       </div>
-      <div className="details-section">
-        <div className="details-section-title">Emergency Contact Details</div>
-        <div className="details-section-content">
-          <div className="address-details-container">
-            <div className="mn-flex gap-8 address-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Full Name"
-                value={
-                  memberProfileDetails?.memberProfile.emergencyContact.name
-                }
-              />
+      {memberProfileDetails &&
+        memberProfileDetails?.memberProfile.emergencyContact && (
+          <div className="details-section">
+            <div className="details-section-title">
+              Emergency Contact Details
             </div>
-            <div className="mn-flex gap-8 address-row"></div>
-            <MNKeyValuePair
-              className="row-item emergency-address"
-              keyText="Address"
-              value={
-                memberProfileDetails?.memberProfile.emergencyContact.address
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Mobile Number"
-              value={formatContactNumber(
-                memberProfileDetails?.memberProfile.emergencyContact
-                  .contactNumber ?? ""
-              )}
-            />
+            <div className="details-section-content">
+              <div className="address-details-container">
+                <div className="mn-flex gap-8 address-row">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Full Name"
+                    value={
+                      memberProfileDetails?.memberProfile.emergencyContact.name
+                    }
+                  />
+                </div>
+                <div className="mn-flex gap-8 address-row"></div>
+                <MNKeyValuePair
+                  className="row-item emergency-address"
+                  keyText="Address"
+                  value={
+                    memberProfileDetails?.memberProfile.emergencyContact.address
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Mobile Number"
+                  value={formatContactNumber(
+                    memberProfileDetails?.memberProfile.emergencyContact
+                      .contactNumber ?? ""
+                  )}
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        )}
     </div>
   );
 };

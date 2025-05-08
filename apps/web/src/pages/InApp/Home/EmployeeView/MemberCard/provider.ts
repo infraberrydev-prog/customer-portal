@@ -81,9 +81,9 @@ export const useMemberData = () => {
     logoUrl: authUser?.employmentInformation.account.logoUrl || "",
     watermarkLogoUrl:
       authUser?.employmentInformation.account.watermarkLogoUrl || "",
-    emergencyName: authUser?.emergencyContact.name || "",
-    emergencyAddress: authUser?.emergencyContact.address || "",
-    emergencyMobileNumber: authUser?.emergencyContact.contactNumber || "",
+    emergencyName: authUser?.emergencyContact?.name || "",
+    emergencyAddress: authUser?.emergencyContact?.address || "",
+    emergencyMobileNumber: authUser?.emergencyContact?.contactNumber || "",
     verifiedIds: authUser?.verifyIds || [],
     dateIssued: authUser?.profile.cardInformation.dateIssued || "",
   };

@@ -1,35 +1,20 @@
 import { IonImg, IonLabel } from "@ionic/react";
-import find from "lodash/find";
 import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
-import philSysPng from "assets/genericPNG/philSys.png";
-import philHealthLogo from "assets/genericPNG/phil-health-logo.png";
-import { VerifiedIcon } from "assets/index";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useAuthStore } from "stores/global/auth";
-import { iMemberLinkedId } from "types/User/users";
-import { VERIFY_IDS_CONFIG } from "types/Global/constants";
 import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
+import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
   //const memberData = useMemberData();
-  const isVerifiedIds = data.verifiedIds.length != 0;
-  const isVerifiedPhic =
-    isVerifiedIds &&
-    !isEmpty(
-      find(
-        data.verifiedIds,
-        (id: iMemberLinkedId) =>
-          id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
-      )
-    );
-  const isVerifiedNatId = false;
 
   return (
     <>
@@ -48,77 +33,84 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Gender" value={data.gender} />
+            <KeyValuePair
+              keyText="Gender"
+              value={memberAccountDetails?.gender || "--"}
+            />
           </div>
           <div className="col-6">
-            <KeyValuePair keyText="Date of Birth" value={data.dateOfBirth} />
+            <KeyValuePair
+              keyText="Date of Birth"
+              value={memberAccountDetails?.dateOfBirth || "--"}
+            />
           </div>
         </div>
         <div className="verification-cntr">
-          {!isEmpty(data.eSign) && (
+          {!isEmpty(memberAccountDetails?.signature) && (
             <div className="e-signature-cntr">
-              <IonImg className="e-sign-photo" src={data.eSign} />
+              <IonImg
+                className="e-sign-photo"
+                src={memberAccountDetails?.signature}
+              />
               <div className="e-sign-label">E-signature of Member</div>
             </div>
           )}
-          <div className="verify-images">
-            {isVerifiedNatId && (
-              <div className="verified-card">
-                <IonImg className="verified-card-view-img" src={philSysPng} />
-                <VerifiedIcon className="verified-icon" />
-              </div>
-            )}
-            {isVerifiedPhic && (
-              <div className="verified-card">
-                <IonImg
-                  className="verified-card-view-img"
-                  src={philHealthLogo}
-                />
-                <VerifiedIcon className="verified-icon" />
-              </div>
-            )}
-            {/* 
-          <div className="verified-card">
-            <IonImg className="verified-card-view-qr" src={QRCode} />
-          </div> */}
-          </div>
         </div>
       </div>
       <div className="mn-vmc-details-body">
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Account Number"
-            value={"AA-09768905-70799-07"}
+            value={memberAccountDetails?.account_number?.toString() || "--"}
           />
         </div>
 
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Coverage Start Date" value={"05-JAN-2025"} />
-          </div>
-          <div className="col-6">
-            <KeyValuePair keyText="Coverage End Date" value={"05-JAN-2026"} />
-          </div>
-        </div>
-
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <KeyValuePair keyText="Plan Type" value={"Standard"} />
+            <KeyValuePair
+              keyText="Coverage Start Date"
+              value={memberAccountDetails?.coverage_start_date || "--"}
+            />
           </div>
           <div className="col-6">
             <KeyValuePair
-              keyText="Maximum Coverage Limit"
-              value={"₱ 250,000.00"}
+              keyText="Coverage End Date"
+              value={memberAccountDetails?.coverage_start_date || "--"}
             />
           </div>
         </div>
 
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Account Type" value={"Primary"} />
+            <KeyValuePair
+              keyText="Plan Type"
+              value={memberAccountDetails?.plan_type || "--"}
+            />
           </div>
           <div className="col-6">
-            <KeyValuePair keyText="Hire Date" value={"05-JUL-2024"} />
+            <KeyValuePair
+              keyText="Maximum Coverage Limit"
+              value={
+                memberAccountDetails?.max_coverage_limit
+                  ? `₱ ${memberAccountDetails?.max_coverage_limit}`
+                  : "--"
+              }
+            />
+          </div>
+        </div>
+
+        <div className="mn-flex wrap fields">
+          <div className="col-6">
+            <KeyValuePair
+              keyText="Account Type"
+              value={memberAccountDetails?.account_type || "--"}
+            />
+          </div>
+          <div className="col-6">
+            <KeyValuePair
+              keyText="Hire Date"
+              value={authUser?.employmentInformation?.dateHired || "--"}
+            />
           </div>
         </div>
         <div className="mn-flex wrap fields">
@@ -131,7 +123,16 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
         </div>
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Dependents" value={"Johnny S. Dela Cruz"} />
+            <IonLabel className="dependents-label">Dependents</IonLabel>
+            {!isEmpty(memberAccountDetails?.dependent_names) ? (
+              <>
+                {memberAccountDetails?.dependent_names.map((name, index) => (
+                  <KeyValuePair keyText="" value={`${name}`} key={index} />
+                ))}
+              </>
+            ) : (
+              <div>--</div>
+            )}
           </div>
         </div>
       </div>

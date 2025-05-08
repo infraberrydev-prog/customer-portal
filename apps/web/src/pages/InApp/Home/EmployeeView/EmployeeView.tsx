@@ -2,7 +2,7 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./EmployeeView.scss";
 import HomeBanner from "./HomeBanner/HomeBanner";
-import { compact, concat, isEmpty, startCase } from "lodash";
+import { compact, isEmpty, startCase } from "lodash";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
@@ -16,7 +16,11 @@ import { useEffect, useState } from "react";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
-import { getMemberLinkIdList } from "services/memberManagement";
+import {
+  getMemberLinkIdList,
+  getMemberAccountDetails,
+} from "services/memberManagement";
+import { useMemberAccountDetailsStore } from "./store";
 
 const HOME_OPTIONS = [
   {
@@ -35,22 +39,26 @@ const HOME_OPTIONS = [
   },
 ];
 
+const DEFAULT_CARD = [
+  {
+    type: "MemberCard",
+  },
+] as iMNStackedCardDetails[];
+
 const EmployeeView = () => {
   const { authUser } = useAuthStore();
+  const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
 
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>([
-    {
-      type: "MemberCard",
-    },
-  ]);
+  const [stackCards, setStackCards] =
+    useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const { isLoading, data } = useQuery({
-    queryKey: ["GET_MEMBER_LINK_ID_LIST"],
+    queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
     queryFn: async () => {
       const id = authUser?.profile?.id;
       const resp = await getMemberLinkIdList({
@@ -64,6 +72,21 @@ const EmployeeView = () => {
     refetchOnWindowFocus: false,
     retry: 1,
   });
+
+  const { isLoading: memberDetailsLoading, data: memberAccountDetails } =
+    useQuery({
+      queryKey: ["GET_MEMBER_ACCOUNT_DETAILS"],
+      queryFn: async () => {
+        const id = authUser?.profile?.id;
+        const resp = await getMemberAccountDetails({
+          externalId: id || "",
+        });
+
+        return resp;
+      },
+      refetchOnWindowFocus: false,
+      retry: 1,
+    });
 
   useEffect(() => {
     console.log("stackCards --- ", stackCards, data);
@@ -83,11 +106,26 @@ const EmployeeView = () => {
               })
             ) as iMNStackedCardDetails[])
           : [];
-      console.log("otherCards --- ", otherCards);
-      const allCards = concat(stackCards, otherCards);
-      setStackCards(allCards);
+
+      //prevent duplicates one the user added new or delete an ID
+      setStackCards([
+        {
+          type: "MemberCard",
+        },
+        ...otherCards,
+      ]);
     }
-  }, [data]);
+  }, [data, authUser]);
+
+  useEffect(() => {
+    return () => {
+      setStackCards(DEFAULT_CARD);
+    };
+  }, []);
+
+  useEffect(() => {
+    setMemberAccountDetails(memberAccountDetails?.data || null);
+  }, [memberAccountDetails]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -102,7 +140,7 @@ const EmployeeView = () => {
         </div>
         <div className="card-container">
           <div className="card-stacks-container">
-            {isLoading ? (
+            {isLoading && memberDetailsLoading ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
               <MNStackedCard cards={stackCards} />

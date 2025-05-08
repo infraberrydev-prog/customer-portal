@@ -35,15 +35,7 @@ const MemberCard = ({
   };
 
   return (
-    <div
-      className={`mediflex-card-content ${breakpoint} ${mode}`}
-      // onClick={() => {
-      //   showDialog({
-      //     dialogComponent: <ViewMemberCardDetails />,
-      //     hideCloseBtn: true,
-      //   });
-      // }}
-    >
+    <div className={`mediflex-card-content ${breakpoint} ${mode}`}>
       <IonImg className="mdeflex-img-bg" src={mediflexCard} />
 
       <div className="mdeflex-img-company-container">
