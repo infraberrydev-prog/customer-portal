@@ -23,11 +23,20 @@ export interface iAccountsPayorDetails {
   accountNumber: null | string | number;
   coverageStartDate: string;
   coverageEndDate: string;
-  planType: string; // ask BE what are the expected types? create a constants/enum here
+  planType: string;
   maximumCoverageLimit: string;
-  accountType: string; // ask BE what are the expected types? create a constants/enum here
+  accountType: "Principal" | "Dependent";
   relationship: iGenericLookUpObj;
-  dependents: string[];
+  dependents: iDependentsDetails[];
+}
+
+export interface iDependentsDetails {
+  id?: string;
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
+  suffix?: string;
+  relationship?: iGenericLookUpObj;
 }
 
 export interface iVerifyMemberDetails {
@@ -178,7 +187,7 @@ export interface MemberDetails {
 export type KppMemberType = "MEMBER" | "DEPENDENT";
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
-export interface AuthUser extends iMemberDetails {}
+export interface AuthUser extends iMemberDetails { }
 
 export interface AuthToken {
   token: string;

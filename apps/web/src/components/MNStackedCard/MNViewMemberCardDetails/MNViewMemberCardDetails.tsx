@@ -11,7 +11,7 @@ import {
 } from "ionicons/icons";
 import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { CardLogo, MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -20,6 +20,9 @@ import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
+import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
+import { SiteLogo } from "assets/index";
+import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 
 const MNViewMemberCardDetails = ({
   cards,
@@ -33,6 +36,7 @@ const MNViewMemberCardDetails = ({
   const [selectedThumbnail, setSelectedThumbnail] = useState(1);
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -66,6 +70,8 @@ const MNViewMemberCardDetails = ({
               selectedThumbnail >= cards.length ? selectedThumbnail - 1 : 1
             );
           }
+
+          if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
       {(cards[selectedThumbnail - 1] &&
@@ -81,8 +87,11 @@ const MNViewMemberCardDetails = ({
                 )}
                 <div className="mn-vmc-card-info-content">
                   <div className="photo-cntr">
-                    {data.faceUrl ? (
-                      <IonImg className="mn-vmc-img-photo" src={data.faceUrl} />
+                    {memberAccountDetails?.faceUrl ? (
+                      <IonImg
+                        className="mn-vmc-img-photo"
+                        src={memberAccountDetails?.faceUrl}
+                      />
                     ) : (
                       <IonIcon
                         icon={personCircleOutline}
@@ -106,8 +115,10 @@ const MNViewMemberCardDetails = ({
                       <IonLabel className="mn-vmc-member-id">
                         <span>
                           {isVisible
-                            ? data.cardNumber
-                            : maskNumber(data.cardNumber)}
+                            ? memberAccountDetails?.card_number
+                            : maskNumber(
+                                memberAccountDetails?.card_number || ""
+                              )}
                         </span>
 
                         <IonIcon
@@ -148,15 +159,14 @@ const MNViewMemberCardDetails = ({
             title={"image"}
             onClick={() => {}}
           />
-          {cards[selectedThumbnail - 1].backSrc && (
-            <MNButton
-              onClick={() => setShowFrontView(!showFrontView)}
-              className="mn-card-thumbnail-cta"
-            >
-              <IonIcon src={repeatOutline} />
-              &nbsp; Flip ID
-            </MNButton>
-          )}
+          <div className="mn-card-thumbnail-cta">
+            {cards[selectedThumbnail - 1].backSrc && (
+              <MNButton onClick={() => setShowFrontView(!showFrontView)}>
+                <IonIcon src={repeatOutline} />
+                &nbsp; Flip ID
+              </MNButton>
+            )}
+          </div>
         </div>
       )}
 
@@ -173,6 +183,8 @@ const MNViewMemberCardDetails = ({
                 : cards.length
             );
           }
+
+          if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
       <div
@@ -192,7 +204,10 @@ const MNViewMemberCardDetails = ({
                 }}
               >
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
-                <CardLogo className="mn-site-logo" />
+                {/* <CardLogo className="mn-site-logo" /> */}
+                <IonImg src={genericThumbnail} />
+                <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
+                <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
               </div>
             ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
               <IonImg
