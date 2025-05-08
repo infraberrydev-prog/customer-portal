@@ -16,7 +16,7 @@ import { useEffect, useState } from "react";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
-import { getMemberLinkIdList } from "services/memberManagement";
+import { getMemberLinkIdList, getMemberAccountDetails } from "services/memberManagement";
 
 const HOME_OPTIONS = [
   {
@@ -67,6 +67,22 @@ const EmployeeView = () => {
     refetchOnWindowFocus: false,
     retry: 1,
   });
+
+  const { data: memberDetails } = useQuery({
+    queryKey: ["GET_MEMBER_ACCOUNT_DETAILS"],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMemberAccountDetails({
+        externalId: id || ""
+      });
+
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
+  console.info(memberDetails)
 
   useEffect(() => {
     console.log("stackCards --- ", stackCards, data);
