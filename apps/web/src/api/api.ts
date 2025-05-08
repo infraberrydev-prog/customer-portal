@@ -57,7 +57,7 @@ export const doGet = ({
 }: {
   url: string;
   headers: AxiosRequestHeaders;
-  params?: iServicePayload;
+  params?: iServicePayload | Record<string, string>;
 }) => {
   return axios.get(url, {
     headers: headers,

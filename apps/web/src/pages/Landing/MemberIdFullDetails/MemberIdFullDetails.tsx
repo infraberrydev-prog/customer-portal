@@ -4,6 +4,7 @@ import MemberIdVerification from "./MemberIdVerification";
 import {
   IonContent,
   IonIcon,
+  IonImg,
   IonLabel,
   IonPage,
   IonSpinner,
@@ -22,6 +23,9 @@ import {
 import { useMNDisplayError } from "../../../utils/hooks/useMNDisplayError";
 import { showToast } from "../../../components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
+import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
+import dayjs from "dayjs";
+import { isEmpty } from "lodash";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -30,9 +34,8 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   const { dependentToken } = useParams();
   const [isVerified, setIsVerified] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [dependentData, setDependentData] = useState<iDependentMemberCardProps>(
-    {} as iDependentMemberCardProps
-  );
+  const [dependentData, setDependentData] =
+    useState<iDependentMemberCardProps | null>(null);
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -69,7 +72,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
       dependentIdValidateBirthday(dobCode, String(dependentToken)),
     onSuccess: (data) => {
       console.log("DOB validation success:", data);
-      setDependentData({ dependentData: data });
+      setDependentData(data);
       setIsVerified(true);
     },
     onError: (error) => {
@@ -87,6 +90,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   });
 
   const renderCardDetails = useMemo(() => {
+    console.log("dependentData ---- ", dependentData);
     return (
       <>
         {isLoading && (
@@ -104,9 +108,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                   <div className="digital-id-container">
                     <IonLabel className="title-label">Digital ID</IonLabel>
                     {dependentData && (
-                      <MemberCard
-                        dependentData={dependentData?.dependentData}
-                      />
+                      <MemberCard dependentData={dependentData} />
                     )}
                   </div>
                   <div className="digital-id-container id-details">
@@ -119,50 +121,42 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                           <div className={`mn-vmc-bg-pattern`} />
                           <div className="mn-vmc-details-header">
                             {/* TODO: Fetch dependentData?.logoUrl */}
-                            {/* {data && data?.logoUrl && (
-              <IonImg
-                className="mn-vmc-img-company"
-                src={dependentData?.dependentData?.logoUrl}
-              />
-            )} */}
-                            <CardLogo className="mdeflex-img-company placeholder" />
+                            {dependentData && dependentData?.logoUrl ? (
+                              <IonImg
+                                className="dependents-vmc-img-company"
+                                src={dependentData?.logoUrl}
+                              />
+                            ) : (
+                              <CardLogo className="mdeflex-img-company placeholder" />
+                            )}
                             <div className="mn-vmc-card-info-content">
                               <div className="photo-cntr">
                                 {/* TODO: Fetch dependentData?.faceUrl */}
-                                {/* {dependentData?.dependentData?.faceUrl ? (
-                  <IonImg
-                    className="mn-vmc-img-photo"
-                    src={dependentData?.dependentData?.faceUrl}
-                  />
-                ) : (
-                  <IonIcon
-                    icon={personCircleOutline}
-                    className="mn-vmc-img-photo"
-                    style={{ color: "#DCDEE2" }}
-                  />
-                )} */}
-                                <IonIcon
-                                  icon={personCircleOutline}
-                                  className="mn-vmc-img-photo"
-                                  style={{ color: "#DCDEE2" }}
-                                />
+                                {dependentData?.faceUrl ? (
+                                  <IonImg
+                                    className="mn-vmc-img-photo"
+                                    src={dependentData?.faceUrl}
+                                  />
+                                ) : (
+                                  <IonIcon
+                                    icon={personCircleOutline}
+                                    className="mn-vmc-img-photo"
+                                    style={{ color: "#DCDEE2" }}
+                                  />
+                                )}
                                 <MediflexWatermark className="mn-vmc-watermark" />
                               </div>
                               <div className="mn-vmc-card-info">
                                 <div className="mn-vmc-personal-card-info">
                                   <IonLabel className="mn-vmc-member-name">
-                                    {dependentData?.dependentData?.name}
+                                    {dependentData?.name}
                                   </IonLabel>
                                   <IonLabel className="mn-vmc-member-id">
                                     <span>
                                       {isVisible
-                                        ? dependentData?.dependentData
-                                            ?.card_number
+                                        ? dependentData?.card_number
                                         : maskNumber(
-                                            String(
-                                              dependentData?.dependentData
-                                                ?.card_number
-                                            )
+                                            String(dependentData?.card_number)
                                           )}
                                     </span>
 
@@ -186,10 +180,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             <div className="mn-flex wrap fields">
                               <KeyValuePair
                                 keyText="Account Number"
-                                value={
-                                  dependentData?.dependentData
-                                    ?.account_number || "N/A"
-                                }
+                                value={dependentData?.account_number || "N/A"}
                               />
                             </div>
 
@@ -198,8 +189,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Coverage Start Date"
                                   value={
-                                    dependentData?.dependentData
-                                      ?.coverage_start_date || "N/A"
+                                    dependentData?.coverage_start_date || "N/A"
                                   }
                                 />
                               </div>
@@ -207,8 +197,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Coverage End Date"
                                   value={
-                                    dependentData?.dependentData
-                                      ?.coverage_end_date || "N/A"
+                                    dependentData?.coverage_end_date || "N/A"
                                   }
                                 />
                               </div>
@@ -218,18 +207,14 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Plan Type"
-                                  value={
-                                    dependentData?.dependentData?.plan_type ||
-                                    "N/A"
-                                  }
+                                  value={dependentData?.plan_type || "N/A"}
                                 />
                               </div>
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Maximum Coverage Limit"
                                   value={
-                                    dependentData?.dependentData
-                                      ?.max_coverage_limit || "N/A"
+                                    dependentData?.max_coverage_limit || "N/A"
                                   }
                                 />
                               </div>
@@ -239,19 +224,13 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Account Type"
-                                  value={
-                                    dependentData?.dependentData
-                                      ?.account_type || "N/A"
-                                  }
+                                  value={dependentData?.account_type || "N/A"}
                                 />
                               </div>
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Relationship"
-                                  value={
-                                    dependentData?.dependentData
-                                      ?.relationship || "N/A"
-                                  }
+                                  value={dependentData?.relationship || "N/A"}
                                 />
                               </div>
                             </div>
@@ -261,9 +240,14 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             <MediflexSmallLogo className="verified-icon" />
                             <IonLabel className="mn-vmc-member-id-label">
                               <span className="mn-vmc-label">Date Issued</span>
-                              {/* TODO: Fetch dateIssue once BE is complete */}
-                              {/* {`${dayjs(dependentData?.dependentData?.dateIssued).format(DEFAULT_DATE_FORMAT)}`} */}
-                              01-01-2025
+                              {`${
+                                dependentData &&
+                                !isEmpty(dependentData?.dateIssued)
+                                  ? dayjs(dependentData?.dateIssued).format(
+                                      DEFAULT_DATE_FORMAT
+                                    )
+                                  : "-"
+                              }`}
                             </IonLabel>
                           </div>
                         </div>
@@ -284,7 +268,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
         )}
       </>
     );
-  }, [isLoading, isError, error, isVerified, dependentData]);
+  }, [isLoading, isError, error, isVerified, dependentData, isVisible]);
 
   return (
     <IonPage className="landing-page">
