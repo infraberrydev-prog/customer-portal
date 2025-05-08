@@ -2,7 +2,10 @@ import "./StepOneConfirm.scss";
 import { useBreakpoint } from "utils/global";
 import { useMemberProfileSetupStore } from "../../store";
 import { shallow } from "zustand/shallow";
-import { formatContactNumber } from "../../../../../utils/lib/common";
+import {
+  formatContactNumber,
+  formatCurrency,
+} from "../../../../../utils/lib/common";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
 
 const StepOneConfirm = () => {
@@ -106,55 +109,126 @@ const StepOneConfirm = () => {
           </div>
         </div>
       </div>
-      <div className="details-section">
-        <div className="details-section-title"> Employement Information </div>
-        <div className="details-section-content">
-          <div className="mn-flex gap-8 confirm-identity-column">
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Employee ID"
-              value={
-                memberProfileDetails?.memberProfile.employmentInformation
-                  .employeeId
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Hire Date"
-              value={
-                memberProfileDetails?.memberProfile.employmentInformation
-                  .dateHired
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Work Contact Number"
-              value={formatContactNumber(
-                memberProfileDetails?.memberProfile.employmentInformation
-                  .workMobileNumber ?? ""
-              )}
-            />
+      {memberProfileDetails &&
+        memberProfileDetails?.memberProfile.employmentInformation && (
+          <div className="details-section">
+            <div className="details-section-title">
+              {" "}
+              Employement Information{" "}
+            </div>
+            <div className="details-section-content">
+              <div className="mn-flex gap-8 confirm-identity-column">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Employee ID"
+                  value={
+                    memberProfileDetails?.memberProfile.employmentInformation
+                      .employeeId
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Hire Date"
+                  value={
+                    memberProfileDetails?.memberProfile.employmentInformation
+                      .dateHired
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Work Contact Number"
+                  value={formatContactNumber(
+                    memberProfileDetails?.memberProfile.employmentInformation
+                      .workMobileNumber ?? ""
+                  )}
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-column">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Position"
+                  value={
+                    memberProfileDetails?.memberProfile.employmentInformation
+                      .position
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Work Email Address"
+                  value={
+                    memberProfileDetails?.memberProfile.employmentInformation
+                      .workEmailAddress
+                  }
+                />
+              </div>
+            </div>
           </div>
-          <div className="mn-flex gap-8 confirm-identity-column">
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Position"
-              value={
-                memberProfileDetails?.memberProfile.employmentInformation
-                  .position
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Work Email Address"
-              value={
-                memberProfileDetails?.memberProfile.employmentInformation
-                  .workEmailAddress
-              }
-            />
+        )}
+
+      {memberProfileDetails &&
+        memberProfileDetails?.memberProfile.accountDetails &&
+        memberProfileDetails?.memberProfile.accountDetails.accountNumber && (
+          <div className="details-section">
+            <div className="details-section-title">Account Details</div>
+            <div className="mn-flex column gap-8">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Account Number"
+                value={
+                  memberProfileDetails?.memberProfile.accountDetails
+                    ?.accountNumber
+                    ? memberProfileDetails?.memberProfile.accountDetails?.accountNumber?.toString()
+                    : ""
+                }
+              />
+              <div className="mn-flex gap-8">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Account Type"
+                  value={
+                    memberProfileDetails?.memberProfile.accountDetails
+                      ?.accountType
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Coverage Start Date"
+                  value={formatContactNumber(
+                    memberProfileDetails?.memberProfile.accountDetails
+                      ?.coverageStartDate ?? ""
+                  )}
+                />
+              </div>
+              <div className="mn-flex gap-8">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Coverage End Date"
+                  value={
+                    memberProfileDetails?.memberProfile.accountDetails
+                      ?.coverageEndDate
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Plan Type"
+                  value={
+                    memberProfileDetails?.memberProfile.accountDetails?.planType
+                  }
+                />
+              </div>
+              <div className="mn-flex gap-8">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Maximum Coverage Limit"
+                  value={formatCurrency(
+                    memberProfileDetails?.memberProfile.accountDetails
+                      ?.maximumCoverageLimit
+                  )}
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
+        )}
       <div className="details-section">
         <div className="details-section-title"> Current Address </div>
         <div className="details-section-content">

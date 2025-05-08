@@ -8,11 +8,11 @@ import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimati
 import { useBreakpoint } from "../../../../utils/global";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
-import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
+// import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
@@ -36,12 +36,12 @@ const HOME_OPTIONS = [
 ];
 
 const EmployeeView = () => {
-  const { authUser, userKppProfile } = useAuthStore();
+  const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
-  const kppSignUp = useMemo(() => {
-    if (!userKppProfile) return <NonMemberView />;
-  }, [userKppProfile]);
+  // const kppSignUp = useMemo(() => {
+  //   if (!userKppProfile) return <NonMemberView />;
+  // }, [userKppProfile]);
 
   const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>([
     {
@@ -126,7 +126,7 @@ const EmployeeView = () => {
         </div>
         <div className="mn-flex column gap-16">
           <HomeBanner />
-          {kppSignUp}
+          {/* {kppSignUp} */}
         </div>
 
         {/* <HealthGoalsWidget />

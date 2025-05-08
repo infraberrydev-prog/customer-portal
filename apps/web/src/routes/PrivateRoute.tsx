@@ -12,7 +12,7 @@ import Home from "../pages/InApp/Home/Home";
 // import HealthConfiguration from "pages/InApp/HealthConfiguration/HealthConfiguration";
 // import HealthConfigForm from "pages/InApp/HealthConfiguration/HealthConfigForm/HealthConfigForm";
 // import DisbursementBreakdown from "pages/InApp/HealthCredits/HrView/DisbursementBreakdown/DisbursementBreakdown";
-import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
+// import KonsultaProfile from "pages/InApp/KonsultaProfile/KonsultaProfile";
 import MemberKppSignUp from "pages/Landing/MemberKppSignUp/MemberKppSignUp";
 import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
@@ -33,15 +33,15 @@ const PrivateRoutes = () => {
             },
           ],
         },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.konsultaProfile.index,
-              element: <KonsultaProfile />,
-            },
-          ],
-        },
+        // {
+        //   element: <Outlet />, // accessPermision
+        //   children: [
+        //     {
+        //       path: ROUTES_URL.konsultaProfile.index,
+        //       element: <KonsultaProfile />,
+        //     },
+        //   ],
+        // },
         // {
         //   element: <Outlet />, // accessPermision
         //   children: [
