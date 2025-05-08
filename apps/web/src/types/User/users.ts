@@ -10,7 +10,7 @@ import { UserRoleType } from "../Global/roles";
 export interface iMemberDetails {
   address: iMemberAddresses;
   biometrics: iMemberbiometrics;
-  emergencyContact: iMemberEmergencyContact;
+  emergencyContact: iMemberEmergencyContact | null;
   employmentInformation: iMemberEmployment;
   linkedIds: iMemberLinkedId[];
   verifyIds: iMemberLinkedId[];
