@@ -35,6 +35,12 @@ const HOME_OPTIONS = [
   },
 ];
 
+const DEFAULT_CARD = [
+  {
+    type: "MemberCard",
+  },
+] as iMNStackedCardDetails[];
+
 const EmployeeView = () => {
   const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
@@ -43,14 +49,11 @@ const EmployeeView = () => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
 
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>([
-    {
-      type: "MemberCard",
-    },
-  ]);
+  const [stackCards, setStackCards] =
+    useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const { isLoading, data } = useQuery({
-    queryKey: ["GET_MEMBER_LINK_ID_LIST"],
+    queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
     queryFn: async () => {
       const id = authUser?.profile?.id;
       const resp = await getMemberLinkIdList({
@@ -87,7 +90,13 @@ const EmployeeView = () => {
       const allCards = concat(stackCards, otherCards);
       setStackCards(allCards);
     }
-  }, [data]);
+  }, [data, authUser]);
+
+  useEffect(() => {
+    return () => {
+      setStackCards(DEFAULT_CARD);
+    };
+  }, []);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
