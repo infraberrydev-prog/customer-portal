@@ -4,6 +4,7 @@
   justify-content: center;
   align-items: center;
   width: 660px;
+  min-height: 600px;
 
   &.mobile,
   &.tablet {
@@ -19,6 +20,10 @@
         margin-left: auto;
         margin-right: 0px;
       }
+    }
+
+    .other-card {
+      top: 200px;
     }
 
     .mn-card-details-container {
@@ -62,7 +67,7 @@
   margin: auto;
 
   &.other-card {
-    top: 150px;
+    top: 170px;
     margin: unset;
   }
 }
@@ -315,15 +320,43 @@ ion-modal:has(.mn-card-details-container) {
   overflow: hidden;
 }
 .mn-card-thumbnail-cta {
-  margin-top: 10px;
+  padding-top: 10px;
+  min-height: 60px;
 }
 
 .mn-medicard-thumbnail-card {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  .mn-site-logo {
-    width: 100%;
+
+  .mn-thumbnail-sitelogo-placeholder {
+    position: absolute;
+    width: 15px;
+    height: 10px;
+    left: 2px;
+    top: 0px;
+  }
+  .mn-thumbnail-sitelogo-watermark {
+    position: absolute;
+    margin: auto;
+    width: 30px;
+    height: 20px;
+    opacity: 0.1;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  &.active-thumbnail {
+    .mn-thumbnail-sitelogo-placeholder {
+      width: 20px;
+      height: 10px;
+    }
+    .mn-thumbnail-sitelogo-watermark {
+      width: 50px;
+    }
   }
 }
 
@@ -331,4 +364,10 @@ ion-modal:has(.mn-card-details-container) {
   opacity: 0.4;
   pointer-events: none;
   cursor: default;
+}
+
+.mn-card-image-container {
+  max-width: 430px;
+  min-width: 360px;
+  min-height: 260px;
 }
