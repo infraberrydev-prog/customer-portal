@@ -39,6 +39,7 @@ import {
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
 import { useMemo } from "react";
+import ROUTES_URL from "../../../../routes/constants/routes";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -220,7 +221,7 @@ const LinkAnId = () => {
   return (
     <MNPageNavAnimation>
       <div className={`link-id-details-page ${breakpoint}`}>
-        <MNBackButton label="Back" />
+        <MNBackButton label="Back" backUrl={ROUTES_URL.memberLinkedIds.index} />
         <div className="link-id-details-header">
           <IonLabel>Link an ID</IonLabel>
           <IonIcon

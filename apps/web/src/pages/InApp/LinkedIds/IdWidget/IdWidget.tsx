@@ -14,7 +14,7 @@ import { iMemberLinkedId } from "../../../../types/User/users";
 import { getIdUrlByType } from "../../Profile/config";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
-import { compact, filter, isEmpty } from "lodash";
+import { compact, filter, find, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
 import {
   copyToClipboard,
@@ -181,8 +181,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     );
   };
 
-  const hasUnverifiedPHI = memberLinkedIds?.some(
-    (id) => id.type === VERIFY_IDS_CONFIG.philHealthId.id && !id.isVerified
+  const isPhilHealthVerified = !isEmpty(
+    find(
+      memberLinkedIds,
+      (id) => id.type === VERIFY_IDS_CONFIG.philHealthId.id && id.isVerified
+    )
   );
 
   const handleRedirect = () => {
@@ -312,7 +315,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                 <MNButton
                   className="add-ids-btn"
                   fill="outline"
-                  disabled={hasUnverifiedPHI}
+                  disabled={isPhilHealthVerified}
                   color="primary"
                   onClick={() => {
                     handleClickAddID({ module: "verifyid" });
