@@ -60,6 +60,11 @@
     .confirm-action-btns {
       flex-direction: column;
     }
+    .confirm-details-row {
+      .row-item {
+        width: 50%;
+      }
+    }
   }
 }
 

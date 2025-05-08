@@ -16,6 +16,18 @@ export interface iMemberDetails {
   verifyIds: iMemberLinkedId[];
   profile: iMemberProfile;
   roles: UserRole[];
+  accountDetails: null | iAccountsPayorDetails;
+}
+
+export interface iAccountsPayorDetails {
+  accountNumber: null | string | number;
+  coverageStartDate: string;
+  coverageEndDate: string;
+  planType: string; // ask BE what are the expected types? create a constants/enum here
+  maximumCoverageLimit: string;
+  accountType: string; // ask BE what are the expected types? create a constants/enum here
+  relationship: iGenericLookUpObj;
+  dependents: string[];
 }
 
 export interface iVerifyMemberDetails {
