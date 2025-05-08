@@ -82,7 +82,7 @@ const IdWidget = () => {
           </div>
           <div className="mn-card card-padding-16 mn-flex column gap-16">
             <div className={`id-logo-verified-container ${breakpoint}`}>
-              <div className="id-type-label">
+              <div className="id-type-label mn-ellipsis">
                 {authUser?.employmentInformation?.account?.name}
               </div>
               <div className="mn-flex gap-8 item-center">

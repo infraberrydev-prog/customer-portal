@@ -40,7 +40,7 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   const isMobile = breakpoint !== "laptop";
 
   const userRole = useMemo(() => {
-    return authUser && authUser.roles ? authUser?.roles[0].name : "";
+    return authUser && authUser.roles ? "Member" : ""; // todo: note: used to be "employee" but now ask to be "member" -> BE needs to adjust this authUser?.roles[0].name
   }, [authUser]);
   const userName =
     authUser && authUser.profile.personal
@@ -124,9 +124,7 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
               >
                 {userName}
               </IonLabel>
-              <div className={`mn-header-user-role ${userRole}`}>
-                {userRole}
-              </div>
+              <div className={`mn-header-user-role employee`}>{userRole}</div>
             </div>
           )}
           <IonIcon

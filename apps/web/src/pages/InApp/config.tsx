@@ -5,7 +5,7 @@ import {
   HomeIcon,
   // ProductsIcon,
   // WalletIcon,
-  TablerStethoscope,
+  // TablerStethoscope,
 } from "../../assets";
 import ROUTES_URL from "../../routes/constants/routes";
 
@@ -36,12 +36,12 @@ export const EMPLOYEE_NAV_ITEMS = [
     text: "Home",
     icon: <HomeIcon />,
   },
-  {
-    url: ROUTES_URL.konsultaProfile.index,
-    text: "PhilHealth Konsulta",
-    icon: <TablerStethoscope />,
-    disabled: true,
-  },
+  // {
+  //   url: ROUTES_URL.konsultaProfile.index,
+  //   text: "PhilHealth Konsulta",
+  //   icon: <TablerStethoscope />,
+  //   disabled: true,
+  // },
   // {
   //   url: ROUTES_URL.healthCredits.index,
   //   text: "Health Credits",

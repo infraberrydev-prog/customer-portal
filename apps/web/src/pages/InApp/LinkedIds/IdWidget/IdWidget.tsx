@@ -262,10 +262,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         .replace(":dependentExternalId", externalId)}`;
 
       copyToClipboard(url);
+      showToast("success", { message: "Digital ID Link Copied" });
       console.log("Dependent Digital ID URL copied:", url);
     },
     onError: (err) => {
       console.error("Failed to generate token:", err);
+      showToast("error", { message: "Unable to copy link, please try again" });
     },
   });
 
@@ -420,7 +422,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             {(mapLogo || linkedId.isVerified) &&
                               idWidgetType === "verified" && (
                                 <div className="id-card-verified">
-                                  <div className="id-type-label">
+                                  <div className="id-type-label mn-ellipsis">
                                     {" "}
                                     {linkedId.description}{" "}
                                   </div>
