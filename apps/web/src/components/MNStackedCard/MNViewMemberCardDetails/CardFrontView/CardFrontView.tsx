@@ -88,37 +88,56 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Account Number"
-            value={"AA-09768905-70799-07"}
+            value={authUser?.accountDetails?.accountNumber?.toString() || "--"}
           />
         </div>
 
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Coverage Start Date" value={"05-JAN-2025"} />
-          </div>
-          <div className="col-6">
-            <KeyValuePair keyText="Coverage End Date" value={"05-JAN-2026"} />
-          </div>
-        </div>
-
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <KeyValuePair keyText="Plan Type" value={"Standard"} />
+            <KeyValuePair
+              keyText="Coverage Start Date"
+              value={authUser?.accountDetails?.coverageStartDate || "--"}
+            />
           </div>
           <div className="col-6">
             <KeyValuePair
-              keyText="Maximum Coverage Limit"
-              value={"₱ 250,000.00"}
+              keyText="Coverage End Date"
+              value={authUser?.accountDetails?.coverageEndDate || "--"}
             />
           </div>
         </div>
 
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Account Type" value={"Primary"} />
+            <KeyValuePair
+              keyText="Plan Type"
+              value={authUser?.accountDetails?.planType || "--"}
+            />
           </div>
           <div className="col-6">
-            <KeyValuePair keyText="Hire Date" value={"05-JUL-2024"} />
+            <KeyValuePair
+              keyText="Maximum Coverage Limit"
+              value={
+                authUser?.accountDetails?.maximumCoverageLimit
+                  ? `₱ ${authUser?.accountDetails?.maximumCoverageLimit}`
+                  : "--"
+              }
+            />
+          </div>
+        </div>
+
+        <div className="mn-flex wrap fields">
+          <div className="col-6">
+            <KeyValuePair
+              keyText="Account Type"
+              value={authUser?.accountDetails?.accountType || "--"}
+            />
+          </div>
+          <div className="col-6">
+            <KeyValuePair
+              keyText="Hire Date"
+              value={authUser?.employmentInformation?.dateHired || "--"}
+            />
           </div>
         </div>
         <div className="mn-flex wrap fields">
@@ -131,7 +150,19 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
         </div>
         <div className="mn-flex wrap fields">
           <div className="col-6">
-            <KeyValuePair keyText="Dependents" value={"Johnny S. Dela Cruz"} />
+            <IonLabel className="dependents-label">Dependents</IonLabel>
+            {!isEmpty(authUser?.accountDetails?.dependents) ? (
+              <>
+                {authUser?.accountDetails?.dependents.map((dependent) => (
+                  <KeyValuePair
+                    keyText=""
+                    value={`${dependent.firstName} ${dependent.lastName}`}
+                  />
+                ))}
+              </>
+            ) : (
+              <div>--</div>
+            )}
           </div>
         </div>
       </div>
