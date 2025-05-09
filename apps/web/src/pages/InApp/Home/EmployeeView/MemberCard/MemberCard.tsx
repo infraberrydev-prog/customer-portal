@@ -28,10 +28,9 @@ const MemberCard = ({
   const breakpoint = useBreakpoint();
 
   const maskNumber = (text: string) => {
-    return text.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
+    return text && !isEmpty(text)
+      ? text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ")
+      : "";
   };
 
   return (
