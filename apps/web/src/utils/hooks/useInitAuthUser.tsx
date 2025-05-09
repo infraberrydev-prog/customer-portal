@@ -37,7 +37,7 @@ export const useInitAuthUser = () => {
     queryFn: async () => {
       const authUserEmail =
         authUser && !isEmpty(authUser)
-          ? authUser.employmentInformation.workEmailAddress
+          ? authUser.profile.personal.email
           : userEmail;
       if (!authUserEmail) return null;
       const resp = await getUserProfile({ email: authUserEmail });
