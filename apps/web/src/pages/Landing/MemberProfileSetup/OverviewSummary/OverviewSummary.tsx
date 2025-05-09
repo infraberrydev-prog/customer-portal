@@ -146,7 +146,7 @@ const OverviewSummary = () => {
             keyText="Employee Number"
             value={
               memberProfileDetails?.memberProfile.employmentInformation
-                .employeeId
+                ?.employeeId ?? ""
             }
           />
         </div>

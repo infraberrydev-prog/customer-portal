@@ -118,7 +118,7 @@ const ConfirmIdentity = () => {
             value={
               initialProfileDetails?.memberProfile
                 ? initialProfileDetails?.memberProfile.employmentInformation
-                    .employeeId
+                    ?.employeeId
                 : "N/A"
             }
           />
