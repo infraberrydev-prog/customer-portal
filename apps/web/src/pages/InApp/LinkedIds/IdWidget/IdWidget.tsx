@@ -16,10 +16,7 @@ import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { compact, filter, find, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
-import {
-  copyToClipboard,
-  formatPhicNumber,
-} from "../../../../utils/lib/common";
+import { formatPhicNumber } from "../../../../utils/lib/common";
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import { memberDeleteLinkedId } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
@@ -32,18 +29,13 @@ import { AxiosError } from "axios";
 import { ConsentModuleType } from "../../../../types/Global/global";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
-import {
-  useMemberData,
-  useDependentData,
-} from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
-import { getMemberDependents } from "services/kpp/members";
-import { useMutation, useQuery } from "@tanstack/react-query";
+
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
-import { dependentIdGenerateToken } from "services/dependentId";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -68,7 +60,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   );
 
   const memberData = useMemberData();
-  const dependentData = useDependentData();
   const {
     page,
     handleSetTotalPages,
@@ -79,24 +70,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
-
-  const { data: dependentDataResp } = useQuery({
-    queryKey: ["GET_MEMBER_DEPENDENTS", authUser?.profile?.id],
-    enabled: !!authUser?.profile?.id && idWidgetType === "dependent",
-    queryFn: async () => {
-      const response = await getMemberDependents({
-        principalExternalId: authUser?.profile?.id ?? "",
-        pageNumber: 1,
-        displayPerPage: 10,
-      });
-      return response?.data?.linkedIds ?? [];
-    },
-    retry: 1,
-  });
-  const dependentLinkedIds = useMemo(
-    () => dependentDataResp || [],
-    [dependentDataResp]
-  );
 
   const includeMemberCardInIds = (): iMemberLinkedId[] => {
     if (idWidgetType === "verified" && memberData?.cardNumber) {
@@ -113,23 +86,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       };
       return [memberCardAsLinkedId, ...(memberLinkedIds || [])];
     }
-    if (idWidgetType === "dependent") {
-      const dependentCardAsLinkedId: iMemberLinkedId[] = dependentLinkedIds.map(
-        (id: iMemberLinkedId) => ({
-          idNo: id.idNo,
-          accountNumber: id.accountNumber,
-          type: "DependentCard",
-          description: "FX Manufacturing",
-          isVerified: true,
-          frontIdUrl: "",
-          backIdUrl: "",
-          dateVerified: id.dateVerified || "",
-          dateCreated: id.dateVerified || "",
-          externalId: id.externalId || "",
-        })
-      );
-      return [...dependentCardAsLinkedId, ...(memberLinkedIds || [])];
-    }
+
     return memberLinkedIds || [];
   };
 
@@ -254,26 +211,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     hideDialog();
   };
 
-  const copyGeneratedURL = useMutation({
-    mutationFn: (externalId: string) =>
-      dependentIdGenerateToken({ dependentExternalId: externalId }),
-    onSuccess: (generatedTokenData, externalId) => {
-      const baseUrl = import.meta.env.VITE_APP_URL;
-      const url = `${baseUrl}${ROUTES_URL.idFullDetails
-        .replace(/^\//, "")
-        .replace(":dependentToken", generatedTokenData.dependent_token)
-        .replace(":dependentExternalId", externalId)}`;
-
-      copyToClipboard(url);
-      showToast("success", { message: "Digital ID Link Copied" });
-      console.log("Dependent Digital ID URL copied:", url);
-    },
-    onError: (err) => {
-      console.error("Failed to generate token:", err);
-      showToast("error", { message: "Unable to copy link, please try again" });
-    },
-  });
-
   return (
     <div className={`id-widget ${breakpoint}`}>
       <div className="mn-flex column gap-8 mn-card card-padding-24">
@@ -353,18 +290,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   },
                 },
               ];
-              const dependentbtns = [
-                {
-                  label: "Copy Digital ID Link",
-                  onClickFn: () => {
-                    if (linkedId?.externalId) {
-                      copyGeneratedURL.mutate(linkedId.externalId);
-                    } else {
-                      console.warn("No external ID found");
-                    }
-                  },
-                },
-              ];
 
               return (
                 <div
@@ -375,15 +300,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     <div
                       className="id-photo"
                       onClick={() => {
-                        const displayData =
-                          idWidgetType === "verified"
-                            ? memberData
-                            : dependentData;
                         showDialog({
                           dialogComponent: (
                             <MNViewMemberCardDetails
                               cards={cards}
-                              data={displayData}
+                              data={memberData}
                             />
                           ),
                           hideCloseBtn: true,
@@ -395,12 +316,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                       <div className="id-photo-container">
                         {(idWidgetType === "verified" &&
                           linkedId.type === "MemberCard") ||
-                        idWidgetType === "dependent" ? (
-                          idWidgetType === "verified" ? (
-                            <MemberCard data={memberData} mode="widget" />
-                          ) : (
-                            <MemberCard data={dependentData} mode="widget" />
-                          )
+                        idWidgetType === "verified" ? (
+                          <MemberCard data={memberData} mode="widget" />
                         ) : (
                           <>
                             {linkedId.frontIdUrl &&
@@ -462,39 +379,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                   {linkedId.description}{" "}
                                 </div>
                                 <MNActionCell btnActionItems={btns} />
-                              </div>
-                            )}
-                            {/* Copy ID Link kebab button for Dependent ID */}
-                            {idWidgetType === "dependent" && (
-                              <div className="id-card-linked">
-                                <div className="mn-flex wrap gap-8">
-                                  <div className="id-type-label">
-                                    {" "}
-                                    {linkedId.description}{" "}
-                                  </div>
-                                  <div className="mn-flex gap-8">
-                                    {linkedId.type === "DependentCard" ? (
-                                      <CardLogo />
-                                    ) : mapLogo ? (
-                                      <IonImg
-                                        className="mm-view-img"
-                                        src={mapLogo}
-                                      />
-                                    ) : (
-                                      <IonImg
-                                        className="mm-view-img"
-                                        src={linkedId.type}
-                                      />
-                                    )}
-                                    {linkedId.isVerified && (
-                                      <div className="id-verified-cntnr">
-                                        Verified
-                                        <VerifiedIcon className="verified-icon" />
-                                      </div>
-                                    )}
-                                  </div>
-                                </div>
-                                <MNActionCell btnActionItems={dependentbtns} />
                               </div>
                             )}
                           </div>

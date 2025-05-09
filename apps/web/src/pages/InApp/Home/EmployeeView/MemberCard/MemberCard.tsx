@@ -19,7 +19,7 @@ const MemberCard = ({
   data,
   mode,
 }: {
-  data: MemberDataForm;
+  data: Partial<MemberDataForm>;
   mode?: "widget";
 }) => {
   // const { showDialog } = useMNDialogStore();
@@ -69,7 +69,9 @@ const MemberCard = ({
       </div>
 
       <div className="member-id-card-info">
-        <IonLabel className="member-id">{maskNumber(data.cardNumber)}</IonLabel>
+        <IonLabel className="member-id">
+          {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
+        </IonLabel>
         <IonLabel className="member-id-name">
           {data.firstName}{" "}
           {`${data.middleName ? `${data.middleName?.charAt(0)}.` : ""}`}{" "}

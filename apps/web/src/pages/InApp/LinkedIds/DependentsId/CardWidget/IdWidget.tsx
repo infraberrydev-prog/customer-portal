@@ -1,0 +1,168 @@
+import "./IdWidget.scss";
+import { memo } from "react";
+import { IonLabel } from "@ionic/react";
+import { VerifiedIcon } from "assets/index";
+import { useBreakpoint } from "utils/global";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { useMNDialogStore } from "components/MNDialog/store";
+import ROUTES_URL from "routes/constants/routes";
+import { iDependentId } from "types/User/users";
+import { copyToClipboard } from "utils/lib/common";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useMutation } from "@tanstack/react-query";
+import { dependentIdGenerateToken } from "services/dependentId";
+import MemberCard from "../../../Home/EmployeeView/MemberCard/MemberCard";
+import { DEFAULT_DATE_FORMAT } from "../../../../../utils/lib/validations";
+import dayjs from "dayjs";
+import MNActionCell from "../../../../../components/Table/MNActionCell/MNActionCell";
+import { isEmpty } from "lodash";
+import { useAuthStore } from "../../../../../stores/global/auth";
+import DependentCardDetails, {
+  iDependentCardThumbnail,
+} from "../DependentCardDetails/DependentCardDetails";
+
+interface IdWidgetProps {
+  cards: iDependentId[];
+}
+
+const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
+  const breakpoint = useBreakpoint();
+  const { showDialog } = useMNDialogStore();
+
+  const { authUser } = useAuthStore();
+
+  const maskNumber = (text?: string) => {
+    return text?.replace(
+      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
+      "**** **** **** "
+    );
+  };
+
+  const copyGeneratedURL = useMutation({
+    mutationFn: (externalId: string) =>
+      dependentIdGenerateToken({ dependentExternalId: externalId }),
+    onSuccess: (generatedTokenData, externalId) => {
+      const baseUrl = import.meta.env.VITE_APP_URL;
+      const url = `${baseUrl}${ROUTES_URL.idFullDetails
+        .replace(/^\//, "")
+        .replace(":dependentToken", generatedTokenData.dependent_token)
+        .replace(":dependentExternalId", externalId)}`;
+
+      copyToClipboard(url);
+      showToast("success", { message: "Digital ID Link Copied" });
+      console.log("Dependent Digital ID URL copied:", url);
+    },
+    onError: (err) => {
+      console.error("Failed to generate token:", err);
+      showToast("error", { message: "Unable to copy link, please try again" });
+    },
+  });
+
+  const handleClickDetails = (selectedIndex: number) => {
+    showDialog({
+      dialogComponent: (
+        <DependentCardDetails
+          cards={
+            cards.map((card) => {
+              return {
+                frontSrc: card.frontIdUrl ?? "",
+                type: "DependentCard",
+                externalId: card.externalId ?? "",
+              };
+            }) as iDependentCardThumbnail[]
+          }
+          selectedIndex={selectedIndex + 1}
+        />
+      ),
+      hideCloseBtn: true,
+    });
+  };
+
+  return (
+    <div className={`dependents-id-widget ${breakpoint}`}>
+      {cards.map((card, index) => {
+        return (
+          <div className="dependent-card-widget" key={index}>
+            <div
+              className="dependent-card-container"
+              onClick={() => {
+                if (card.externalId) {
+                  handleClickDetails(index);
+                }
+              }}
+            >
+              <MemberCard
+                data={{
+                  firstName: card?.firstName,
+                  lastName: card?.lastName,
+                  middleName: card?.middleName,
+                  cardNumber: card?.idNo,
+                  logoUrl:
+                    authUser?.employmentInformation.account.logoUrl ?? "",
+                  watermarkLogoUrl:
+                    authUser?.employmentInformation.account.watermarkLogoUrl ??
+                    "",
+                }}
+                mode="widget"
+              />
+            </div>
+            <div className="dependent-widget">
+              <div className="di-label-logo-btn-cntnr">
+                <IonLabel>
+                  {card.description && !isEmpty(card.description)
+                    ? card.description
+                    : authUser?.employmentInformation.account.name}
+                </IonLabel>
+                {card.dateVerified && (
+                  <div className="di-verified">
+                    Verified
+                    <VerifiedIcon className="verified-icon" />
+                  </div>
+                )}
+
+                <MNActionCell
+                  className="side-acn-btn"
+                  btnActionItems={[
+                    {
+                      label: "Copy Digital ID Link",
+                      className: "side-dropdown-item",
+                      onClickFn: () => {
+                        if (card?.externalId) {
+                          copyGeneratedURL.mutate(card.externalId);
+                        } else {
+                          console.warn("No external ID found");
+                        }
+                      },
+                    },
+                  ]}
+                />
+              </div>
+              <div className="di-details-contents">
+                <MNKeyValuePair
+                  keyText={"Account Number"}
+                  value={card.accountNumber}
+                />
+                <MNKeyValuePair
+                  keyText={"Card Number"}
+                  value={maskNumber(card.idNo)}
+                />
+                <MNKeyValuePair
+                  keyText="Date Verified"
+                  value={
+                    card.dateVerified
+                      ? dayjs(card.dateVerified || "").format(
+                          DEFAULT_DATE_FORMAT
+                        )
+                      : "-"
+                  }
+                />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+export default memo(IdWidget);

@@ -132,6 +132,12 @@ export interface iMemberLinkedId {
   externalId?: string;
 }
 
+export interface iDependentId extends iMemberLinkedId {
+  firstName: string;
+  lastName: string;
+  middleName: string;
+}
+
 export interface iAddress {
   streetAddress: string;
   province: iGenericLookUpObj;
@@ -187,7 +193,7 @@ export interface MemberDetails {
 export type KppMemberType = "MEMBER" | "DEPENDENT";
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
-export interface AuthUser extends iMemberDetails { }
+export interface AuthUser extends iMemberDetails {}
 
 export interface AuthToken {
   token: string;
