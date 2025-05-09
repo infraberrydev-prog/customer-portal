@@ -120,10 +120,10 @@ const DependentCardDetails = ({
           <div className="mn-vmc-details-cntr">
             <div className={`mn-vmc-bg-pattern`} />
             <div className="mn-vmc-details-header">
-              {authUser?.employmentInformation.account.logoUrl && (
+              {authUser?.account.logoUrl && (
                 <IonImg
                   className="mn-vmc-img-company"
-                  src={authUser?.employmentInformation.account.logoUrl}
+                  src={authUser?.account.logoUrl}
                 />
               )}
               <div className="mn-vmc-card-info-content">
@@ -217,20 +217,18 @@ const DependentCardDetails = ({
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
                 {/* <CardLogo className="mn-site-logo" /> */}
                 <IonImg src={genericThumbnail} />
-                {authUser?.employmentInformation.account.logoUrl ? (
+                {authUser?.account.logoUrl ? (
                   <IonImg
                     className="mn-thumbnail-sitelogo-placeholder"
-                    src={authUser?.employmentInformation.account.logoUrl}
+                    src={authUser?.account.logoUrl}
                   />
                 ) : (
                   <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
                 )}
-                {authUser?.employmentInformation.account.watermarkLogoUrl ? (
+                {authUser?.account.watermarkLogoUrl ? (
                   <IonImg
                     className="mn-thumbnail-sitelogo-watermark"
-                    src={
-                      authUser?.employmentInformation.account.watermarkLogoUrl
-                    }
+                    src={authUser?.account.watermarkLogoUrl}
                   />
                 ) : (
                   <SiteLogo className="mn-thumbnail-sitelogo-watermark" />

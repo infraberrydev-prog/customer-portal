@@ -97,11 +97,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   lastName: card?.lastName,
                   middleName: card?.middleName,
                   cardNumber: card?.idNo,
-                  logoUrl:
-                    authUser?.employmentInformation.account.logoUrl ?? "",
-                  watermarkLogoUrl:
-                    authUser?.employmentInformation.account.watermarkLogoUrl ??
-                    "",
+                  logoUrl: authUser?.account.logoUrl ?? "",
+                  watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
                 }}
                 mode="widget"
               />
@@ -111,7 +108,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                 <IonLabel>
                   {card.description && !isEmpty(card.description)
                     ? card.description
-                    : authUser?.employmentInformation.account.name}
+                    : authUser?.account.name}
                 </IonLabel>
                 {card.dateVerified && (
                   <div className="di-verified">

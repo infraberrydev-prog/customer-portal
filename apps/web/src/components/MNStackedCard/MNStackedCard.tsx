@@ -93,9 +93,9 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
 
                   <div className="mdeflex-img-company-container-watermark">
                     {authUser &&
-                    authUser.employmentInformation.account &&
+                    authUser.account &&
                     includes(
-                      authUser.employmentInformation.account.name.toLowerCase(),
+                      authUser.account.name.toLowerCase(),
                       "medilink"
                     ) ? (
                       <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
@@ -127,7 +127,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       {memberData.lastName}
                     </IonLabel>
                     <IonLabel className="member-id-org-name">
-                      {authUser?.employmentInformation.account.name}{" "}
+                      {authUser?.account.name}{" "}
                     </IonLabel>
                   </div>
                 </div>

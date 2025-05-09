@@ -47,11 +47,8 @@ const MemberCard = ({
 
       <div className="mdeflex-img-company-container-watermark">
         {authUser &&
-        authUser.employmentInformation.account && // TODO HARD CODED - refactor this PHILG-2677, BE will return a watermark logo url
-        includes(
-          authUser.employmentInformation.account.name.toLowerCase(),
-          "medilink"
-        ) ? (
+        authUser.account && // TODO HARD CODED - refactor this PHILG-2677, BE will return a watermark logo url
+        includes(authUser.account.name.toLowerCase(), "medilink") ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
         ) : data.watermarkLogoUrl && !isEmpty(data.watermarkLogoUrl) ? (
           <IonImg

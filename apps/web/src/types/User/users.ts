@@ -17,6 +17,7 @@ export interface iMemberDetails {
   profile: iMemberProfile;
   roles: UserRole[];
   accountDetails: null | iAccountsPayorDetails;
+  account: iAccountInformation;
 }
 
 export interface iAccountsPayorDetails {
@@ -93,7 +94,6 @@ export interface iMemberEmployment {
   workMobileNumber: string;
   tinNumber: string;
   grossMonthlySalary: string;
-  account: iAccountInformation;
 }
 
 export interface iAccountInformation {

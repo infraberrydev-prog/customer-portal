@@ -18,8 +18,9 @@ const Profile = () => {
         <div className="profile-details-header">Profile</div>
         <div className="profile-details-container">
           <ProfileInfoWidget />
-          {authUser?.employmentInformation.account.type.code ===
-            MEMBER_ACCOUNT_TYPE_CONFIG.C.id && <EmploymentInfoWidget />}
+          {authUser?.account.type.code === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
+            <EmploymentInfoWidget />
+          )}
           <AddressWidget />
           <IdWidget />
         </div>
