@@ -27,13 +27,15 @@ import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/stor
 const MNViewMemberCardDetails = ({
   cards,
   data,
+  index,
 }: {
   cards: iMNStackedCardDetails[];
   data: MemberDataForm;
+  index?: number;
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
-  const [selectedThumbnail, setSelectedThumbnail] = useState(1);
+  const [selectedThumbnail, setSelectedThumbnail] = useState(index ?? 1);
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
@@ -74,9 +76,8 @@ const MNViewMemberCardDetails = ({
           if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
-      {(cards[selectedThumbnail - 1] &&
-        cards[selectedThumbnail - 1].type === "MemberCard") ||
-      cards[selectedThumbnail - 1].type === "DependentCard" ? (
+      {cards[selectedThumbnail - 1] &&
+      cards[selectedThumbnail - 1].type === "MemberCard" ? (
         <div className={`mn-card-details-container ${breakpoint}`}>
           <div className={`mn-vmc-details-main-bg `}>
             <div className="mn-vmc-details-cntr">

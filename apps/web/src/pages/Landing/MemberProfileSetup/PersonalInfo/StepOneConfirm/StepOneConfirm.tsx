@@ -193,10 +193,10 @@ const StepOneConfirm = () => {
                 <MNKeyValuePair
                   className="row-item"
                   keyText="Coverage Start Date"
-                  value={formatContactNumber(
+                  value={
                     memberProfileDetails?.memberProfile.accountDetails
-                      ?.coverageStartDate ?? ""
-                  )}
+                      ?.coverageStartDate
+                  }
                 />
               </div>
               <div className="mn-flex gap-8">

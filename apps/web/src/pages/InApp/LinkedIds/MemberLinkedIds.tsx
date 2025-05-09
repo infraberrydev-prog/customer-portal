@@ -13,6 +13,7 @@ import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { RENDER_PAGE_IDS } from "./IdWidget/config";
 import { IonButton } from "@ionic/react";
+import DependentsId from "./DependentsId/DependentsId";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
@@ -97,35 +98,32 @@ const MemberLinkedIds = () => {
             <Swiper
               className="SwiperIds"
               ref={swiper}
-              autoHeight={true}
-              height={100}
               noSwiping={true}
               allowTouchMove={false}
               slidesPerView={1}
               initialSlide={renderPage}
             >
               <SwiperSlide>
-                <IdWidget
-                  title="Verified IDs"
-                  idWidgetType="verified"
-                  memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
-                />
+                {renderPage === RENDER_PAGE_IDS.verified && (
+                  <IdWidget
+                    title="Verified IDs"
+                    idWidgetType="verified"
+                    memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
+                  />
+                )}
               </SwiperSlide>
 
               <SwiperSlide>
-                <IdWidget
-                  title="Dependent IDs"
-                  idWidgetType="dependent"
-                  memberLinkedIds={[]}
-                />
+                {renderPage === RENDER_PAGE_IDS.dependent && <DependentsId />}
               </SwiperSlide>
-
               <SwiperSlide>
-                <IdWidget
-                  title="Other IDs"
-                  idWidgetType="other"
-                  memberLinkedIds={filterLinkedIds as iMemberLinkedId[]}
-                />
+                {renderPage === RENDER_PAGE_IDS.other && (
+                  <IdWidget
+                    title="Other IDs"
+                    idWidgetType="other"
+                    memberLinkedIds={filterLinkedIds as iMemberLinkedId[]}
+                  />
+                )}
               </SwiperSlide>
             </Swiper>
           </div>

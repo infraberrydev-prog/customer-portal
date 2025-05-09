@@ -9,14 +9,20 @@ export interface iActionCellItem {
   label: string;
   onClickFn: (data?: Row<object>) => void;
   disabled?: boolean;
+  className?: string;
 }
 
 interface iMNActionCell {
   btnActionItems: iActionCellItem[];
   disabled?: boolean;
+  className?: string;
 }
 
-const MNActionCell: FC<iMNActionCell> = ({ btnActionItems, disabled }) => {
+const MNActionCell: FC<iMNActionCell> = ({
+  btnActionItems,
+  disabled,
+  className,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const { contentRef } = usePageStore();
   const dropdownRef = useRef(null);
@@ -67,7 +73,7 @@ const MNActionCell: FC<iMNActionCell> = ({ btnActionItems, disabled }) => {
   }, [contentRef]);
 
   return (
-    <div className="mn-action-cell-dropdown" ref={dropdownRef}>
+    <div className={`mn-action-cell-dropdown ${className}`} ref={dropdownRef}>
       <IonButton
         fill="clear"
         color="medium"
@@ -77,13 +83,13 @@ const MNActionCell: FC<iMNActionCell> = ({ btnActionItems, disabled }) => {
         <IonIcon src={ellipsisVertical} />
       </IonButton>
       {isOpen && (
-        <div className="mn-action-cell-dropdown-menu">
+        <div className={`mn-action-cell-dropdown-menu`}>
           {btnActionItems.map((dropdownItem, index) => {
             return (
               <button
                 className={`mn-action-cell-dropdown-item ${
-                  dropdownItem.disabled && "disabled"
-                }`}
+                  dropdownItem.className
+                } ${dropdownItem.disabled && "disabled"}`}
                 disabled={dropdownItem.disabled}
                 key={index}
                 onClick={() => {

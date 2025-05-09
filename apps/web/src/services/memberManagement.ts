@@ -106,23 +106,23 @@ interface iLinkedIdListResponse {
   isVerified: boolean;
 }
 export interface iMemberAccountDetailsResponse {
-  name: string,
-  card_number: string,
-  account_number: string,
-  account_name: string,
-  coverage_start_date: string,
-  coverage_end_date: string,
-  plan_type: string, // need to verify the types on BE
-  max_coverage_limit: number,
-  account_type: string,// need to verify the types on BE
-  relationship: string,
-  dateIssued: string,
-  faceUrl: string,
-  gender: string,
-  dateOfBirth: string,
-  dependent_names: string[],
-  legalAge: boolean,
-  signature: string
+  name: string;
+  card_number: string;
+  account_number: string;
+  account_name: string;
+  coverage_start_date: string;
+  coverage_end_date: string;
+  plan_type: string; // need to verify the types on BE
+  max_coverage_limit: number;
+  account_type: string; // need to verify the types on BE
+  relationship: string;
+  dateIssued: string;
+  faceUrl: string;
+  gender: string;
+  dateOfBirth: string;
+  dependent_names: string[];
+  legalAge: boolean;
+  signature: string;
 }
 
 export const verifyMemberPin = async ({
@@ -311,7 +311,6 @@ export const deleteMembers = async ({
   return apiData;
 };
 
-
 export const getMemberLinkIdList = async ({
   memberExternalId,
   pageNumber,
@@ -334,7 +333,10 @@ export const getMemberLinkIdList = async ({
     data,
   });
   const apiData = response.data as iApiResponse<iLinkedIdListResponse[]>;
-  return { ...apiData, data: response.data.data.linkedIds as iLinkedIdListResponse[] };
+  return {
+    ...apiData,
+    data: response.data.data.linkedIds as iLinkedIdListResponse[],
+  };
 };
 
 export const getMemberAccountDetails = async ({
@@ -350,8 +352,8 @@ export const getMemberAccountDetails = async ({
   const response = await doPost({
     url,
     headers,
-    data
+    data,
   });
   const apiData = response.data as iApiResponse<iMemberAccountDetailsResponse>;
-  return { ...apiData, data: response.data.data as iMemberAccountDetailsResponse };
+  return apiData;
 };
