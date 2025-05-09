@@ -75,8 +75,8 @@ const StepOneConfirm = () => {
               className="row-item"
               keyText="Place of Birth - Country"
               value={
-                memberProfileDetails?.memberProfile.profile.placeOfBirth.country
-                  .description
+                memberProfileDetails?.memberProfile.profile.placeOfBirth
+                  ?.country.description
               }
             />
             <MNKeyValuePair
@@ -84,7 +84,7 @@ const StepOneConfirm = () => {
               keyText="Place of Birth - Municipality / City"
               value={
                 memberProfileDetails?.memberProfile.profile.placeOfBirth
-                  .cityMunicipality.description
+                  ?.cityMunicipality.description
               }
             />
           </div>
@@ -123,7 +123,7 @@ const StepOneConfirm = () => {
               keyText="Place of Birth - Province"
               value={
                 memberProfileDetails?.memberProfile.profile.placeOfBirth
-                  .province.description
+                  ?.province.description
               }
             />
           </div>
