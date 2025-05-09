@@ -114,9 +114,9 @@ export interface iMemberAddresses {
   permanentAddress: iAddress;
 }
 export interface iMemberEmergencyContact {
-  name: string;
-  address: string;
-  contactNumber: string;
+  name: string | null;
+  address: string | null;
+  contactNumber: string | null;
 }
 
 export interface iMemberLinkedId {
