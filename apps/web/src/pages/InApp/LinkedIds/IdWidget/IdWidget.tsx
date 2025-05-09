@@ -101,13 +101,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 
   const cards: iMNStackedCardDetails[] = useMemo(() => {
     if (idWidgetType === "verified") {
-      return allLinkedIds.map((id) => ({
+      return paginatedMemberLinkedIds.map((id) => ({
         type: id.type as CardTypes,
         frontSrc: id.frontIdUrl || "",
         backSrc: id.backIdUrl || "",
       }));
     } else if (idWidgetType === "other") {
-      return allLinkedIds
+      return paginatedMemberLinkedIds
         .filter((id) => !id.isVerified)
         .map((id) => ({
           type: "OtherCard" as CardTypes,
@@ -115,14 +115,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({
           backSrc: id.backIdUrl || "",
         }));
     } else if (idWidgetType === "dependent") {
-      return allLinkedIds.map((id) => ({
+      return paginatedMemberLinkedIds.map((id) => ({
         type: id.type as CardTypes,
         frontSrc: id.frontIdUrl || "",
         backSrc: id.backIdUrl || "",
       }));
     }
     return [];
-  }, [allLinkedIds, idWidgetType]);
+  }, [paginatedMemberLinkedIds, idWidgetType]);
 
   useEffect(() => {
     if (allLinkedIds.length) {
@@ -300,11 +300,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     <div
                       className="id-photo"
                       onClick={() => {
+                        console.log(paginatedMemberLinkedIds);
                         showDialog({
                           dialogComponent: (
                             <MNViewMemberCardDetails
                               cards={cards}
                               data={memberData}
+                              index={index + 1}
                             />
                           ),
                           hideCloseBtn: true,

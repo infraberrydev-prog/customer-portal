@@ -16,6 +16,7 @@ export interface iMNStackedCardDetails {
   type: CardTypes;
   frontSrc?: string;
   backSrc?: string;
+  idNumber?: string;
 }
 interface iMNStackedCard {
   cards: iMNStackedCardDetails[];

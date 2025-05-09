@@ -7,6 +7,7 @@
   &.mobile {
     .dependent-card-container {
       width: 100%;
+      max-width: 280px;
     }
 
     .dependent-card-widget {
