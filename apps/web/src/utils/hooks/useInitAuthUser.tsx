@@ -76,11 +76,11 @@ export const useInitAuthUser = () => {
         const isWorkEmail =
           respUserDetails.data.employmentInformation &&
           emailAddress ===
-            respUserDetails.data.employmentInformation.workEmailAddress &&
+            respUserDetails.data.employmentInformation?.workEmailAddress &&
           !isEmpty(
-            respUserDetails.data.employmentInformation.workEmailAddress
+            respUserDetails.data.employmentInformation?.workEmailAddress
           ) &&
-          respUserDetails.data.employmentInformation.workEmailAddress;
+          respUserDetails.data.employmentInformation?.workEmailAddress;
         const isAdmin = find(userRoles, (role) =>
           includes(ALLOWED_ADMIN_ROLES_ID, role.id)
         );

@@ -58,9 +58,9 @@ export const useMemberData = () => {
     mobileNumber: authUser?.profile.personal.contactNumber || "",
     eSign: authUser?.biometrics.eSignatureUrl || "",
     employmentCompany: authUser?.account?.name || "",
-    employeeNumber: authUser?.employmentInformation.employeeId || "",
-    employeePosition: authUser?.employmentInformation.position || "",
-    dateHired: authUser?.employmentInformation.dateHired || "",
+    employeeNumber: authUser?.employmentInformation?.employeeId || "",
+    employeePosition: authUser?.employmentInformation?.position || "",
+    dateHired: authUser?.employmentInformation?.dateHired || "",
     employmentType: authUser?.account.type.code || "",
     orgContactNumber: authUser?.account.orgContactNumber || "",
     orgAddress: [
