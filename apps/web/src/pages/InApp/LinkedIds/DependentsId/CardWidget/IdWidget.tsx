@@ -105,17 +105,19 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
             </div>
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
-                <IonLabel>
-                  {card.description && !isEmpty(card.description)
-                    ? card.description
-                    : authUser?.account.name}
-                </IonLabel>
-                {card.dateVerified && (
-                  <div className="di-verified">
-                    Verified
-                    <VerifiedIcon className="verified-icon" />
-                  </div>
-                )}
+                <div className="di-label-logo">
+                  <IonLabel>
+                    {card.description && !isEmpty(card.description)
+                      ? card.description
+                      : authUser?.account.name}
+                  </IonLabel>
+                  {card.dateVerified && (
+                    <div className="di-verified">
+                      Verified
+                      <VerifiedIcon className="verified-icon" />
+                    </div>
+                  )}
+                </div>
 
                 <MNActionCell
                   className="side-acn-btn"
