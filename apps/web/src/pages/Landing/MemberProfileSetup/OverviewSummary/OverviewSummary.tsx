@@ -135,6 +135,22 @@ const OverviewSummary = () => {
             }
           />
         </div>
+        <div className="mn-flex gap-8 confirm-details-row">
+          <MNKeyValuePair
+            className="row-item"
+            keyText="Organization Name"
+            value={ 
+              memberProfileDetails?.memberProfile.employmentInformation.account.name
+            }
+          />
+          <MNKeyValuePair
+            className="row-item"
+            keyText="Employee Number"
+            value={ 
+              memberProfileDetails?.memberProfile.employmentInformation.employeeId
+            }
+          />
+        </div>
       </div>
       <div className="content-details-container">
         <div>
@@ -159,7 +175,7 @@ const OverviewSummary = () => {
             )}
           />
         </div>
-        <div className="mn-flex gap-8 confirm-details-row">
+        <div className="mn-flex gap-8 confirm-details-row e-sig">
           <div className="row-item">
             {eSigPhoto && (
               <IonImg src={eSigPhoto} className="e-signature-photo" />
