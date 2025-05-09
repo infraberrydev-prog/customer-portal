@@ -34,7 +34,7 @@ const CompletedSetup = () => {
   const faceBioPhoto = useMemo(() => {
     return (
       completedMemberProfileDetails &&
-      completedMemberProfileDetails.memberProfile.biometrics.faceBiometricsUrl
+      completedMemberProfileDetails.memberProfile.biometrics?.faceBiometricsUrl
     );
   }, [completedMemberProfileDetails]);
   if (!completedMemberProfileDetails) return;

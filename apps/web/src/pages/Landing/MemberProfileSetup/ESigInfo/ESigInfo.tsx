@@ -50,10 +50,10 @@ const ESigInfo = () => {
     if (
       memberProfileDetails &&
       !isEmpty(memberProfileDetails) &&
-      memberProfileDetails?.memberProfile.biometrics.eSignatureUrl
+      memberProfileDetails?.memberProfile.biometrics?.eSignatureUrl
     ) {
       setESigPhoto(
-        memberProfileDetails?.memberProfile.biometrics.eSignatureUrl
+        memberProfileDetails?.memberProfile.biometrics?.eSignatureUrl
       );
     }
   }, [memberProfileDetails, memberProfileDetails?.memberProfile]);
@@ -62,7 +62,7 @@ const ESigInfo = () => {
     if (
       memberProfileDetails &&
       !isEmpty(memberProfileDetails) &&
-      memberProfileDetails?.memberProfile.biometrics.eSignatureUrl
+      memberProfileDetails?.memberProfile.biometrics?.eSignatureUrl
     ) {
       try {
         // todo: edgeCase -- optimize should be steps only
@@ -71,7 +71,7 @@ const ESigInfo = () => {
           currentStepNumber: RENDER_PAGE.stepTwo,
           bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
           photoUrl:
-            memberProfileDetails?.memberProfile.biometrics.eSignatureUrl,
+            memberProfileDetails?.memberProfile.biometrics?.eSignatureUrl,
         });
         if (saveResp && saveResp.status.success) {
           setCurrentSteps(RENDER_PAGE.stepThree);

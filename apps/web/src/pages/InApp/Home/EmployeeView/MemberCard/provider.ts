@@ -40,7 +40,7 @@ export const useMemberData = () => {
   const { authUser } = useAuthStore();
 
   return {
-    faceUrl: authUser?.biometrics.faceBiometricsUrl || "",
+    faceUrl: authUser?.biometrics?.faceBiometricsUrl || "",
     id: authUser?.profile.id || "",
     firstName: authUser?.profile.personal.firstName || "",
     middleName: authUser?.profile.personal.middleName || "",
@@ -48,15 +48,15 @@ export const useMemberData = () => {
     cardNumber: authUser?.profile.cardInformation.cardNumber || "",
     gender: authUser?.profile.personal.gender.description || "",
     dateOfBirth: authUser?.profile.personal.dateOfBirth || "",
-    streetAddress: authUser?.address.currentAddress.streetAddress || "",
-    barangay: authUser?.address.currentAddress.barangay.description || "",
+    streetAddress: authUser?.address?.currentAddress?.streetAddress || "",
+    barangay: authUser?.address?.currentAddress?.barangay.description || "",
     cityMunicipality:
-      authUser?.address.currentAddress.cityMunicipality.description || "",
-    province: authUser?.address.currentAddress.province.description || "",
-    zipCode: authUser?.address.currentAddress.zipCode || "",
+      authUser?.address?.currentAddress?.cityMunicipality.description || "",
+    province: authUser?.address?.currentAddress?.province.description || "",
+    zipCode: authUser?.address?.currentAddress?.zipCode || "",
     emailAddress: authUser?.profile.personal.email || "",
     mobileNumber: authUser?.profile.personal.contactNumber || "",
-    eSign: authUser?.biometrics.eSignatureUrl || "",
+    eSign: authUser?.biometrics?.eSignatureUrl || "",
     employmentCompany: authUser?.account?.name || "",
     employeeNumber: authUser?.employmentInformation?.employeeId || "",
     employeePosition: authUser?.employmentInformation?.position || "",

@@ -23,7 +23,7 @@ const ContactInformation = () => {
             text="Street Address"
             value={
               authUser
-                ? authUser.address.currentAddress.streetAddress
+                ? authUser.address?.currentAddress?.streetAddress
                 : signUpFormValues?.streetAddress ?? ""
             }
           />
@@ -31,7 +31,7 @@ const ContactInformation = () => {
             text="Province"
             value={
               authUser
-                ? authUser.address.currentAddress.province.description
+                ? authUser.address?.currentAddress?.province.description
                 : signUpFormValues &&
                   typeof signUpFormValues.province === "object"
                 ? (signUpFormValues?.province as iFormSearchDropdownProps).label
@@ -42,7 +42,7 @@ const ContactInformation = () => {
             text="Municipality / City"
             value={
               authUser
-                ? authUser.address.currentAddress.cityMunicipality.description
+                ? authUser.address?.currentAddress?.cityMunicipality.description
                 : signUpFormValues &&
                   typeof signUpFormValues.municipalityCity === "object"
                 ? (
@@ -55,7 +55,7 @@ const ContactInformation = () => {
             text="ZIP Code"
             value={
               authUser
-                ? authUser.address.currentAddress.zipCode
+                ? authUser.address?.currentAddress?.zipCode
                 : signUpFormValues?.zipCode ?? ""
             }
           />
