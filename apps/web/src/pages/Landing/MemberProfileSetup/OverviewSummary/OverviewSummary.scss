@@ -57,8 +57,20 @@
   .content-details-container {
     display: flex;
     flex-direction: column;
-    padding: 0 1rem 2rem 1rem;
+    padding: 0 1rem 1.5rem 1rem;
     row-gap: 8px;
+    .mn-flex.gap-8.confirm-details-row.e-sig {
+      align-items: center;
+      justify-content: center;
+      padding-top: 0.5rem;
+      .row-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+      }
+    }
   }
 }
 

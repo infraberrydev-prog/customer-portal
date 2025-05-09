@@ -175,7 +175,7 @@ const OverviewSummary = () => {
             )}
           />
         </div>
-        <div className="mn-flex gap-8 confirm-details-row">
+        <div className="mn-flex gap-8 confirm-details-row e-sig">
           <div className="row-item">
             {eSigPhoto && (
               <IonImg src={eSigPhoto} className="e-signature-photo" />
