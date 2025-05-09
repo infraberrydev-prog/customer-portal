@@ -235,7 +235,7 @@ const StepOneConfirm = () => {
               className="row-item full"
               keyText="Street Address"
               value={
-                memberProfileDetails?.memberProfile.address.currentAddress
+                memberProfileDetails?.memberProfile.address?.currentAddress
                   .streetAddress
               }
             />
@@ -244,7 +244,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Province"
                 value={
-                  memberProfileDetails?.memberProfile.address.currentAddress
+                  memberProfileDetails?.memberProfile.address?.currentAddress
                     .province.description
                 }
               />
@@ -252,7 +252,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Municipality / City"
                 value={
-                  memberProfileDetails?.memberProfile.address.currentAddress
+                  memberProfileDetails?.memberProfile.address?.currentAddress
                     .cityMunicipality.description
                 }
               />
@@ -262,7 +262,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Barangay"
                 value={
-                  memberProfileDetails?.memberProfile.address.currentAddress
+                  memberProfileDetails?.memberProfile.address?.currentAddress
                     .barangay.description
                 }
               />
@@ -270,7 +270,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Zip Code"
                 value={
-                  memberProfileDetails?.memberProfile.address.currentAddress
+                  memberProfileDetails?.memberProfile.address?.currentAddress
                     .zipCode
                 }
               />
@@ -286,7 +286,7 @@ const StepOneConfirm = () => {
               className="row-item full"
               keyText="Street Address"
               value={
-                memberProfileDetails?.memberProfile.address.permanentAddress
+                memberProfileDetails?.memberProfile.address?.permanentAddress
                   .streetAddress
               }
             />
@@ -295,7 +295,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Province"
                 value={
-                  memberProfileDetails?.memberProfile.address.permanentAddress
+                  memberProfileDetails?.memberProfile.address?.permanentAddress
                     .province.description
                 }
               />
@@ -303,7 +303,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Municipality / City"
                 value={
-                  memberProfileDetails?.memberProfile.address.permanentAddress
+                  memberProfileDetails?.memberProfile.address?.permanentAddress
                     .cityMunicipality.description
                 }
               />
@@ -313,7 +313,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Barangay"
                 value={
-                  memberProfileDetails?.memberProfile.address.permanentAddress
+                  memberProfileDetails?.memberProfile.address?.permanentAddress
                     .barangay.description
                 }
               />
@@ -321,7 +321,7 @@ const StepOneConfirm = () => {
                 className="row-item"
                 keyText="Zip Code"
                 value={
-                  memberProfileDetails?.memberProfile.address.permanentAddress
+                  memberProfileDetails?.memberProfile.address?.permanentAddress
                     .zipCode
                 }
               />

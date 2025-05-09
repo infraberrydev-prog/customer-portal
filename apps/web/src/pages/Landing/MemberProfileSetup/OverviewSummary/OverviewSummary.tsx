@@ -41,7 +41,7 @@ const OverviewSummary = () => {
   const eSigPhoto = useMemo(() => {
     return (
       memberProfileDetails &&
-      memberProfileDetails.memberProfile.biometrics.eSignatureUrl
+      memberProfileDetails.memberProfile.biometrics?.eSignatureUrl
     );
   }, [memberProfileDetails]);
 
