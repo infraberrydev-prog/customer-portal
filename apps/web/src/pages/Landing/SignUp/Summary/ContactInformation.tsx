@@ -67,7 +67,7 @@ const ContactInformation = () => {
               authUser
                 ? authUser.profile.personal.email
                   ? authUser.profile.personal.email
-                  : authUser.employmentInformation.workEmailAddress
+                  : authUser.profile.personal.email ?? ""
                 : signUpFormValues?.emailAddress ?? ""
             }
             className="longContact"
