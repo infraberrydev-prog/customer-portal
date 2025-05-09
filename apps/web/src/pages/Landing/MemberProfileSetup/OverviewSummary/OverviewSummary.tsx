@@ -139,15 +139,14 @@ const OverviewSummary = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Organization Name"
-            value={ 
-              memberProfileDetails?.memberProfile.employmentInformation.account.name
-            }
+            value={memberProfileDetails?.memberProfile.account.name}
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Employee Number"
-            value={ 
-              memberProfileDetails?.memberProfile.employmentInformation.employeeId
+            value={
+              memberProfileDetails?.memberProfile.employmentInformation
+                .employeeId
             }
           />
         </div>

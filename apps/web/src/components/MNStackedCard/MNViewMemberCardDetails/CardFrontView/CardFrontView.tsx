@@ -117,7 +117,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Organization Name"
-              value={authUser?.employmentInformation.account.name || "--"}
+              value={authUser?.account.name || "--"}
             />
           </div>
         </div>

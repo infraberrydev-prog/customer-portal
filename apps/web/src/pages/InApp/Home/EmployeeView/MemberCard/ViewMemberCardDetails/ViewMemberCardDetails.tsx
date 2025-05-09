@@ -48,16 +48,19 @@ const ViewMemberCardDetails = () => {
       <div className={`vmc-details-main-bg `}>
         <div className="vmc-details-cntr">
           <div className="vmc-details-header">
-            {authUser && authUser.employmentInformation.account.logoUrl && (
+            {authUser && authUser.account.logoUrl && (
               <IonImg
                 className="vmc-img-company"
-                src={authUser.employmentInformation.account.logoUrl}
+                src={authUser.account.logoUrl}
               />
             )}
             {showFrontView && (
               <div className="vmc-card-info-content">
                 <div className="photo-cntr">
-                  <IonImg className="vmc-img-photo" src={String(memberData.faceUrl || "")} />
+                  <IonImg
+                    className="vmc-img-photo"
+                    src={String(memberData.faceUrl || "")}
+                  />
                   <MediflexWatermark className="vmc-watermark" />
                 </div>
                 <div className="vmc-card-info">
@@ -104,7 +107,7 @@ const ViewMemberCardDetails = () => {
             )}
           </div>
 
-          {showFrontView && (<CardFrontView />)}
+          {showFrontView && <CardFrontView />}
 
           <div className="vmc-details-footer">
             <MediflexSmallLogo className="verified-icon" />

@@ -57,30 +57,23 @@ export const useMemberData = () => {
     emailAddress: authUser?.profile.personal.email || "",
     mobileNumber: authUser?.profile.personal.contactNumber || "",
     eSign: authUser?.biometrics.eSignatureUrl || "",
-    employmentCompany: authUser?.employmentInformation?.account?.name || "",
+    employmentCompany: authUser?.account?.name || "",
     employeeNumber: authUser?.employmentInformation.employeeId || "",
     employeePosition: authUser?.employmentInformation.position || "",
     dateHired: authUser?.employmentInformation.dateHired || "",
-    employmentType: authUser?.employmentInformation.account.type.code || "",
-    orgContactNumber:
-      authUser?.employmentInformation.account.orgContactNumber || "",
+    employmentType: authUser?.account.type.code || "",
+    orgContactNumber: authUser?.account.orgContactNumber || "",
     orgAddress: [
-      authUser?.employmentInformation.account.orgAddress.streetAddress || "",
-      authUser?.employmentInformation.account.orgAddress.barangay.description ||
-        "",
-      authUser?.employmentInformation.account.orgAddress.cityMunicipality
-        .description || "",
-      authUser?.employmentInformation.account.orgAddress.province.description ||
-        "",
-      authUser?.employmentInformation.account.orgAddress.zipCode || "",
+      authUser?.account.orgAddress.streetAddress || "",
+      authUser?.account.orgAddress.barangay.description || "",
+      authUser?.account.orgAddress.cityMunicipality.description || "",
+      authUser?.account.orgAddress.province.description || "",
+      authUser?.account.orgAddress.zipCode || "",
     ].join(", "),
-    authorizedESig:
-      authUser?.employmentInformation.account.authorizedESignUrl || "",
-    authorizedSignatory:
-      authUser?.employmentInformation.account.authorizedSignatory || "",
-    logoUrl: authUser?.employmentInformation.account.logoUrl || "",
-    watermarkLogoUrl:
-      authUser?.employmentInformation.account.watermarkLogoUrl || "",
+    authorizedESig: authUser?.account.authorizedESignUrl || "",
+    authorizedSignatory: authUser?.account.authorizedSignatory || "",
+    logoUrl: authUser?.account.logoUrl || "",
+    watermarkLogoUrl: authUser?.account.watermarkLogoUrl || "",
     emergencyName: authUser?.emergencyContact?.name || "",
     emergencyAddress: authUser?.emergencyContact?.address || "",
     emergencyMobileNumber: authUser?.emergencyContact?.contactNumber || "",

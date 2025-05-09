@@ -83,16 +83,13 @@ const IdWidget = () => {
           <div className="mn-card card-padding-16 mn-flex column gap-16">
             <div className={`id-logo-verified-container ${breakpoint}`}>
               <div className="id-type-label mn-ellipsis">
-                {authUser?.employmentInformation?.account?.name}
+                {authUser?.account?.name}
               </div>
               <div className="mn-flex gap-8 item-center">
-                {authUser &&
-                !isEmpty(authUser?.employmentInformation?.account?.logoUrl) ? (
+                {authUser && !isEmpty(authUser?.account?.logoUrl) ? (
                   <IonImg
                     className="widget-mdeflex-img-company"
-                    src={String(
-                      authUser?.employmentInformation?.account?.logoUrl
-                    )}
+                    src={String(authUser?.account?.logoUrl)}
                   />
                 ) : (
                   <CardLogo className="widget-mdeflex-img-company placeholder" />

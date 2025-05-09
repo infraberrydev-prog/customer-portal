@@ -110,10 +110,7 @@ const ConfirmIdentity = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Organization Name"
-            value={
-              initialProfileDetails?.memberProfile.employmentInformation.account
-                .name || "N/A"
-            }
+            value={initialProfileDetails?.memberProfile.account.name || "N/A"}
           />
           <MNKeyValuePair
             className="row-item"
