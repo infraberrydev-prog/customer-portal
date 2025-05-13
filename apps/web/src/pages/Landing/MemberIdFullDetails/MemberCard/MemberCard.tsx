@@ -7,6 +7,7 @@ import { isEmpty } from "lodash";
 
 export interface iDependentMemberCardProps {
   account_number: string;
+  account_name: string;
   account_type: string;
   card_number: string;
   coverage_end_date: string;
@@ -61,6 +62,9 @@ const MemberCard = ({
           {maskNumber(String(dependentData?.card_number))}
         </IonLabel>
         <IonLabel className="member-id-name">{dependentData?.name}</IonLabel>
+        <IonLabel className="member-id-name">
+          {dependentData?.account_name}
+        </IonLabel>
       </div>
     </div>
   );

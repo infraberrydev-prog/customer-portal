@@ -26,6 +26,7 @@ import { AxiosError } from "axios";
 import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
+import { formatCurrency } from "../../../utils/lib/common";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -214,7 +215,10 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Maximum Coverage Limit"
                                   value={
-                                    dependentData?.max_coverage_limit || "N/A"
+                                    formatCurrency(
+                                      dependentData?.max_coverage_limit.toString() ??
+                                        ""
+                                    ) || "N/A"
                                   }
                                 />
                               </div>

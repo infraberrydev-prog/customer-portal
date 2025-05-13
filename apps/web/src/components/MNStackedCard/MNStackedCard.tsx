@@ -116,16 +116,19 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                   </div>
 
                   <div className="member-id-card-info">
-                    <IonLabel className="member-id">
-                      {maskNumber(memberData.cardNumber)}
-                    </IonLabel>
-                    <IonLabel className="member-id-name">
-                      {memberData.firstName}{" "}
-                      {memberData.middleName
-                        ? `${memberData.middleName?.charAt(0)}.`
-                        : ""}{" "}
-                      {memberData.lastName}
-                    </IonLabel>
+                    <div className="id-card-number-name-cntnr">
+                      <IonLabel className="member-id">
+                        {maskNumber(memberData.cardNumber)}
+                      </IonLabel>
+                      <IonLabel className="member-id-name">
+                        {memberData.firstName}{" "}
+                        {memberData.middleName
+                          ? `${memberData.middleName?.charAt(0)}.`
+                          : ""}{" "}
+                        {memberData.lastName}
+                      </IonLabel>
+                    </div>
+
                     <IonLabel className="member-id-org-name">
                       {authUser?.account.name}{" "}
                     </IonLabel>

@@ -131,7 +131,7 @@ const MNViewMemberCardDetails = ({
                         />
                       </IonLabel>
                       <IonLabel className="mn-vmc-member-id-label">
-                        Mediflex ID
+                        Card Number
                       </IonLabel>
                     </div>
                   </div>

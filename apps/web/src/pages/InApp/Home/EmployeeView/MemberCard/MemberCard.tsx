@@ -66,13 +66,18 @@ const MemberCard = ({
       </div>
 
       <div className="member-id-card-info">
-        <IonLabel className="member-id">
-          {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
-        </IonLabel>
-        <IonLabel className="member-id-name">
-          {data.firstName}{" "}
-          {`${data.middleName ? `${data.middleName?.charAt(0)}.` : ""}`}{" "}
-          {data.lastName}
+        <div className="id-card-number-name-cntnr">
+          <IonLabel className="member-id">
+            {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
+          </IonLabel>
+          <IonLabel className="member-id-name">
+            {data.firstName}{" "}
+            {`${data.middleName ? `${data.middleName?.charAt(0)}.` : ""}`}{" "}
+            {data.lastName}
+          </IonLabel>
+        </div>
+        <IonLabel className="member-id-company-name">
+          {data && data.employmentCompany ? data.employmentCompany : ""}
         </IonLabel>
       </div>
       {/* <div className="qr-container">
