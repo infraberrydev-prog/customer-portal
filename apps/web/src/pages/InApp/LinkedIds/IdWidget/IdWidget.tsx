@@ -32,7 +32,7 @@ import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
-import { CardLogo } from "assets/index";
+// import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
@@ -316,9 +316,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                       {" "}
                       {/* ID Photo Front */}
                       <div className="id-photo-container">
-                        {(idWidgetType === "verified" &&
-                          linkedId.type === "MemberCard") ||
-                        idWidgetType === "verified" ? (
+                        {idWidgetType === "verified" &&
+                        linkedId.type === "MemberCard" ? (
                           <MemberCard data={memberData} mode="widget" />
                         ) : (
                           <>
@@ -352,7 +351,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                     {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (
-                                      <CardLogo />
+                                      // <CardLogo />
+                                      <></>
                                     ) : mapLogo ? (
                                       <IonImg
                                         className="mm-view-img"
@@ -388,10 +388,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
                             <div className={`mn-flex row ${breakpoint}`}>
-                              <MNKeyValuePair
-                                keyText={"Account Number"}
-                                value={linkedId.accountNumber}
-                              />
+                              {linkedId.accountNumber &&
+                                !isEmpty(linkedId.accountNumber) && (
+                                  <MNKeyValuePair
+                                    keyText={"Account Number"}
+                                    value={linkedId.accountNumber}
+                                  />
+                                )}
                               <MNKeyValuePair
                                 keyText={"Card Number"}
                                 value={maskNumber(linkedId.idNo)}

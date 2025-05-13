@@ -36,6 +36,15 @@
         }
       }
     }
+    .login-warning {
+      .warning-icon {
+        height: 35px;
+        width: 35px;
+      }
+      .warning-login-msg {
+        font-size: 13px;
+      }
+    }
   }
 }
 .login-verify-cntnr {

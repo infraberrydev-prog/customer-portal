@@ -7,6 +7,7 @@ import {
   formatCurrency,
 } from "../../../../../utils/lib/common";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
+import { isEmpty } from "lodash";
 
 const StepOneConfirm = () => {
   const breakpoint = useBreakpoint();
@@ -227,108 +228,124 @@ const StepOneConfirm = () => {
             </div>
           </div>
         )}
-      <div className="details-section">
-        <div className="details-section-title"> Current Address </div>
-        <div className="details-section-content">
-          <div className="address-details-container">
-            <MNKeyValuePair
-              className="row-item full"
-              keyText="Street Address"
-              value={
-                memberProfileDetails?.memberProfile.address?.currentAddress
-                  .streetAddress
-              }
-            />
-            <div className="mn-flex gap-8 address-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Province"
-                value={
-                  memberProfileDetails?.memberProfile.address?.currentAddress
-                    .province.description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Municipality / City"
-                value={
-                  memberProfileDetails?.memberProfile.address?.currentAddress
-                    .cityMunicipality.description
-                }
-              />
-            </div>
-            <div className="mn-flex gap-8 address-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Barangay"
-                value={
-                  memberProfileDetails?.memberProfile.address?.currentAddress
-                    .barangay.description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Zip Code"
-                value={
-                  memberProfileDetails?.memberProfile.address?.currentAddress
-                    .zipCode
-                }
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="details-section">
-        <div className="details-section-title"> Permanent Address </div>
-        <div className="details-section-content">
-          <div className="address-details-container">
-            <MNKeyValuePair
-              className="row-item full"
-              keyText="Street Address"
-              value={
-                memberProfileDetails?.memberProfile.address?.permanentAddress
-                  .streetAddress
-              }
-            />
-            <div className="mn-flex gap-8 address-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Province"
-                value={
-                  memberProfileDetails?.memberProfile.address?.permanentAddress
-                    .province.description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Municipality / City"
-                value={
-                  memberProfileDetails?.memberProfile.address?.permanentAddress
-                    .cityMunicipality.description
-                }
-              />
-            </div>
-            <div className="mn-flex gap-8 address-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Barangay"
-                value={
-                  memberProfileDetails?.memberProfile.address?.permanentAddress
-                    .barangay.description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Zip Code"
-                value={
-                  memberProfileDetails?.memberProfile.address?.permanentAddress
-                    .zipCode
-                }
-              />
+
+      {memberProfileDetails?.memberProfile.address &&
+        memberProfileDetails?.memberProfile.address?.currentAddress &&
+        !isEmpty(
+          memberProfileDetails?.memberProfile.address?.currentAddress?.province
+            .code
+        ) && (
+          <div className="details-section">
+            <div className="details-section-title"> Current Address </div>
+            <div className="details-section-content">
+              <div className="address-details-container">
+                <MNKeyValuePair
+                  className="row-item full"
+                  keyText="Street Address"
+                  value={
+                    memberProfileDetails?.memberProfile.address?.currentAddress
+                      .streetAddress
+                  }
+                />
+                <div className="mn-flex gap-8 address-row">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Province"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.currentAddress.province.description
+                    }
+                  />
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Municipality / City"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.currentAddress.cityMunicipality.description
+                    }
+                  />
+                </div>
+                <div className="mn-flex gap-8 address-row">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Barangay"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.currentAddress.barangay.description
+                    }
+                  />
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Zip Code"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.currentAddress.zipCode
+                    }
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </div>
+        )}
+
+      {memberProfileDetails?.memberProfile.address &&
+        memberProfileDetails?.memberProfile.address?.permanentAddress &&
+        !isEmpty(
+          memberProfileDetails?.memberProfile.address?.permanentAddress
+            ?.province.code
+        ) && (
+          <div className="details-section">
+            <div className="details-section-title"> Permanent Address </div>
+            <div className="details-section-content">
+              <div className="address-details-container">
+                <MNKeyValuePair
+                  className="row-item full"
+                  keyText="Street Address"
+                  value={
+                    memberProfileDetails?.memberProfile.address
+                      ?.permanentAddress.streetAddress
+                  }
+                />
+                <div className="mn-flex gap-8 address-row">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Province"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.permanentAddress.province.description
+                    }
+                  />
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Municipality / City"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.permanentAddress.cityMunicipality.description
+                    }
+                  />
+                </div>
+                <div className="mn-flex gap-8 address-row">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Barangay"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.permanentAddress.barangay.description
+                    }
+                  />
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Zip Code"
+                    value={
+                      memberProfileDetails?.memberProfile.address
+                        ?.permanentAddress.zipCode
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       {hasEmergencyContactDetails && (
         <div className="details-section">
           <div className="details-section-title">Emergency Contact Details</div>
