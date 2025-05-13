@@ -32,7 +32,7 @@ import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
-import { CardLogo } from "assets/index";
+// import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
@@ -351,7 +351,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                     {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (
-                                      <CardLogo />
+                                      // <CardLogo />
+                                      <></>
                                     ) : mapLogo ? (
                                       <IonImg
                                         className="mm-view-img"
