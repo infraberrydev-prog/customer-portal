@@ -142,7 +142,7 @@ const LoginForm = () => {
             Log in
           </MNButton>
           <div className="mn-policies-container text-center dark">
-            Can't log in?
+            Can't access your account?
             <span
               className="highlight-text"
               onClick={() => {
