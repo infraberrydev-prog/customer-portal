@@ -12,6 +12,7 @@ import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
 import { useEffect, useMemo } from "react";
 import { NoIDsIcon } from "../../../../assets";
 import { useBreakpoint } from "../../../../utils/global";
+import { iDepedentLinkedId } from "../../../../types/User/users";
 
 const DependentsId = () => {
   const { authUser } = useAuthStore();
@@ -37,7 +38,7 @@ const DependentsId = () => {
         pageNumber: 1,
         displayPerPage: 10,
       });
-      return response?.data?.linkedIds ?? [];
+      return response?.data?.linkedIds ?? ([] as iDepedentLinkedId[]);
     },
     retry: 1,
   });

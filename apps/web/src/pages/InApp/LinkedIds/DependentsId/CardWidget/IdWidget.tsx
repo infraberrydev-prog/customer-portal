@@ -92,6 +92,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   cardNumber: card?.idNo,
                   logoUrl: authUser?.account.logoUrl ?? "",
                   watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
+                  employmentCompany:
+                    card && card?.accountName
+                      ? card?.accountName
+                      : authUser && authUser?.account && authUser?.account.name
+                      ? authUser?.account.name
+                      : "",
                 }}
                 mode="widget"
               />

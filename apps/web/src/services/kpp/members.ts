@@ -58,9 +58,9 @@ export const getMemberDependents = async ({
   pageNumber,
   displayPerPage,
 }: {
-  principalExternalId: string,
-  pageNumber: number,
-  displayPerPage: number,
+  principalExternalId: string;
+  pageNumber: number;
+  displayPerPage: number;
 }) => {
   const data = {
     principalExternalId,

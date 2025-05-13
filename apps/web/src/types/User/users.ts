@@ -137,6 +137,7 @@ export interface iDependentId extends iMemberLinkedId {
   firstName: string;
   lastName: string;
   middleName: string;
+  accountName: string;
 }
 
 export interface iAddress {
@@ -332,4 +333,15 @@ export interface MemberProfileDisplay {
   currentStep: number;
   isCompleted: boolean;
   memberProfile: iMemberDetails;
+}
+
+export interface iDepedentLinkedId {
+  accountNumber: string;
+  dateVerified: string;
+  externalId: string;
+  firstName: string;
+  idNo: string;
+  lastName: string;
+  middleName: string;
+  accountName: string;
 }
