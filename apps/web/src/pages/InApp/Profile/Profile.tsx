@@ -3,14 +3,25 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import { useBreakpoint } from "../../../utils/global";
 import AddressWidget from "./Details/AddressWidget/AddressWidget";
 import ProfileInfoWidget from "./Details/ProfileInfoWidget/ProfileInfoWidget";
-import IdWidget from "./Details/IdWidget/IdWidget";
 import EmploymentInfoWidget from "./Details/EmploymentInfoWidget/EmploymentInfoWidget";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 import { useAuthStore } from "../../../stores/global/auth";
+import IdWidget from "../LinkedIds/IdWidget/IdWidget";
+import { compact, concat, filter } from "lodash";
+import { iMemberLinkedId } from "../../../types/User/users";
 
 const Profile = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
+
+  const allLinkIds = compact(
+    concat(authUser?.verifyIds, authUser?.linkedIds) || []
+  );
+
+  const filterVerifiedIds = filter(
+    allLinkIds,
+    (ids: iMemberLinkedId) => ids.isVerified
+  );
 
   return (
     <MNPageNavAnimation>
@@ -21,7 +32,12 @@ const Profile = () => {
           {authUser?.account.type.code === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
             authUser?.employmentInformation && <EmploymentInfoWidget />}
           <AddressWidget />
-          <IdWidget />
+          <IdWidget
+            title="Linked IDs"
+            idWidgetType="verified"
+            memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
+            hideActionBtn={true}
+          />
         </div>
       </div>
     </MNPageNavAnimation>

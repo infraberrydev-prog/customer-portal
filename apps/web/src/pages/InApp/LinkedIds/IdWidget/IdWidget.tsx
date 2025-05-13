@@ -42,12 +42,14 @@ interface IdWidgetProps {
   title?: string;
   idWidgetType?: "verified" | "dependent" | "other";
   memberLinkedIds?: iMemberLinkedId[];
+  hideActionBtn?: boolean;
 }
 
 const IdWidget: React.FC<IdWidgetProps> = ({
   title,
   idWidgetType,
   memberLinkedIds,
+  hideActionBtn,
 }) => {
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -216,7 +218,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
               {" "}
               {/* Tab Title */}
               <div className="profile-details-subtitle">
-                {idWidgetType === "verified"
+                {idWidgetType === "verified" && isEmpty(title)
                   ? "Verified IDs"
                   : idWidgetType === "dependent"
                   ? "Dependent IDs"
@@ -244,7 +246,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     </>
                   </MNButton>
                 )}
-              {idWidgetType === "verified" && (
+              {idWidgetType === "verified" && !hideActionBtn && (
                 <MNButton
                   className="add-ids-btn"
                   fill="outline"
