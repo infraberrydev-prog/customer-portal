@@ -85,9 +85,9 @@ const MNViewMemberCardDetails = ({
             <div className="mn-vmc-details-cntr">
               <div className={`mn-vmc-bg-pattern`} />
               <div className="mn-vmc-details-header">
-                {data && data?.logoUrl && (
+                {/* {data && data?.logoUrl && (
                   <IonImg className="mn-vmc-img-company" src={data.logoUrl} />
-                )}
+                )} */}
                 <div className="mn-vmc-card-info-content">
                   <div className="photo-cntr">
                     {memberAccountDetails?.faceUrl ? (

@@ -11,7 +11,7 @@ import {
 } from "@ionic/react";
 import MemberCard, { iDependentMemberCardProps } from "./MemberCard/MemberCard";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { CardLogo, MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
 import { eyeOffOutline, eyeOutline, personCircleOutline } from "ionicons/icons";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { useParams } from "react-router-dom";
@@ -122,14 +122,14 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                           <div className={`mn-vmc-bg-pattern`} />
                           <div className="mn-vmc-details-header">
                             {/* TODO: Fetch dependentData?.logoUrl */}
-                            {dependentData && dependentData?.logoUrl ? (
+                            {/* {dependentData && dependentData?.logoUrl ? (
                               <IonImg
                                 className="dependents-vmc-img-company"
                                 src={dependentData?.logoUrl}
                               />
                             ) : (
                               <CardLogo className="mdeflex-img-company placeholder" />
-                            )}
+                            )} */}
                             <div className="mn-vmc-card-info-content">
                               <div className="photo-cntr">
                                 {/* TODO: Fetch dependentData?.faceUrl */}

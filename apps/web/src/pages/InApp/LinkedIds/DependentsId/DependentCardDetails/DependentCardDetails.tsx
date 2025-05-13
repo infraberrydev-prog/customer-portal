@@ -120,12 +120,12 @@ const DependentCardDetails = ({
           <div className="mn-vmc-details-cntr">
             <div className={`mn-vmc-bg-pattern`} />
             <div className="mn-vmc-details-header">
-              {authUser?.account.logoUrl && (
+              {/* {authUser?.account.logoUrl && (
                 <IonImg
                   className="mn-vmc-img-company"
                   src={authUser?.account.logoUrl}
                 />
-              )}
+              )} */}
               <div className="mn-vmc-card-info-content">
                 <div className="photo-cntr">
                   {data?.data?.faceUrl ? (
