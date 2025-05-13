@@ -340,7 +340,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             {(mapLogo || linkedId.isVerified) &&
                               idWidgetType === "verified" && (
                                 <div className="id-card-verified">
-                                  <div className="id-type-label mn-ellipsis">
+                                  <div className="id-type-label">
                                     {" "}
                                     {linkedId.description}{" "}
                                   </div>

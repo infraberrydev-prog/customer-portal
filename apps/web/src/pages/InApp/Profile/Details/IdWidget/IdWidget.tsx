@@ -1,6 +1,6 @@
 import "./IdWidget.scss";
-import { IonIcon, IonImg, IonLabel } from "@ionic/react";
-import { NoIDsIcon, VerifiedIcon, CardLogo } from "assets/index";
+import { IonIcon, IonLabel } from "@ionic/react";
+import { NoIDsIcon, VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "../../../../../utils/global";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
 // import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
@@ -76,18 +76,20 @@ const IdWidget = () => {
           </div>
           <div className="mn-card card-padding-16 mn-flex column gap-16">
             <div className={`id-logo-verified-container ${breakpoint}`}>
-              <div className="id-type-label mn-ellipsis">
-                {authUser?.account?.name}
+              <div className="id-type-label">
+                {authUser?.accountDetails && authUser?.accountDetails.payor
+                  ? authUser?.accountDetails?.payor.description
+                  : authUser?.account?.name}
               </div>
               <div className="mn-flex gap-8 item-center">
-                {authUser && !isEmpty(authUser?.account?.logoUrl) ? (
+                {/* {authUser && !isEmpty(authUser?.account?.logoUrl) ? (
                   <IonImg
                     className="widget-mdeflex-img-company"
                     src={String(authUser?.account?.logoUrl)}
                   />
                 ) : (
                   <CardLogo className="widget-mdeflex-img-company placeholder" />
-                )}
+                )} */}
                 <div className="id-verified-cntnr">
                   Verified
                   <VerifiedIcon className="verified-icon" />
