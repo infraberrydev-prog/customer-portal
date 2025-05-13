@@ -2,14 +2,14 @@ import { IonImg, IonLabel } from "@ionic/react";
 import "./CardBackView.scss";
 //import eSignature from "assets/genericPNG/e-sign-back.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
-//import { useAuthStore } from "stores/global/auth";
+import { useAuthStore } from "stores/global/auth";
 import { useMemberData } from "../../../../pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { formatContactNumber } from "../../../../utils/global";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "types/Global/constants";
 import { isEmpty } from "lodash";
 
 const CardBackView = () => {
-  //const { authUser } = useAuthStore();
+  const { authUser } = useAuthStore();
   const memberData = useMemberData();
 
   return (
@@ -70,33 +70,37 @@ const CardBackView = () => {
           </div>
         </div>
       )}
-      <div className="mn-vmc-details-body">
-        <IonLabel className="vmc-details-title">
-          In case of emergency, please notify:
-        </IonLabel>
+      {authUser &&
+        authUser.emergencyContact &&
+        !isEmpty(memberData.emergencyMobileNumber) && (
+          <div className="mn-vmc-details-body">
+            <IonLabel className="vmc-details-title">
+              In case of emergency, please notify:
+            </IonLabel>
 
-        <div className="mn-flex wrap fields">
-          <KeyValuePair
-            keyText="Full Name"
-            value={memberData.emergencyName || "--"}
-          />
-        </div>
+            <div className="mn-flex wrap fields">
+              <KeyValuePair
+                keyText="Full Name"
+                value={memberData.emergencyName || "--"}
+              />
+            </div>
 
-        <div className="mn-flex wrap fields">
-          <KeyValuePair
-            keyText="Address"
-            className="no-ellipsis"
-            value={memberData.emergencyAddress}
-          />
-        </div>
+            <div className="mn-flex wrap fields">
+              <KeyValuePair
+                keyText="Address"
+                className="no-ellipsis"
+                value={memberData.emergencyAddress}
+              />
+            </div>
 
-        <div className="mn-flex wrap fields">
-          <KeyValuePair
-            keyText="Mobile Number"
-            value={memberData.emergencyMobileNumber}
-          />
-        </div>
-      </div>
+            <div className="mn-flex wrap fields">
+              <KeyValuePair
+                keyText="Mobile Number"
+                value={memberData.emergencyMobileNumber}
+              />
+            </div>
+          </div>
+        )}
     </>
   );
 };

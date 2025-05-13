@@ -145,17 +145,18 @@ const MNViewMemberCardDetails = ({
                   </IonLabel>
                 </div>
               </div>
-              {data?.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
-                <MNButton
-                  className="member-card-flip-btn ion-no-margin"
-                  onClick={() =>
-                    setFlipMemberCardFrontView(!flipMemberCardFrontView)
-                  }
-                >
-                  <IonIcon src={repeatOutline} />
-                  &nbsp; Flip ID
-                </MNButton>
-              )}
+              {data?.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
+                authUser?.employmentInformation && (
+                  <MNButton
+                    className="member-card-flip-btn ion-no-margin"
+                    onClick={() =>
+                      setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                    }
+                  >
+                    <IonIcon src={repeatOutline} />
+                    &nbsp; Flip ID
+                  </MNButton>
+                )}
             </div>
           </div>
         ) : (
