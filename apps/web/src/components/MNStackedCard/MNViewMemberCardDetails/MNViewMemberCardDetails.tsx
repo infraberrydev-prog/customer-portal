@@ -24,6 +24,9 @@ import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useAuthStore } from "../../../stores/global/auth";
+import { maskNumber } from "../../../utils/lib/common";
+import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
+import CardBackView from "./CardBackView/CardBackView";
 
 const MNViewMemberCardDetails = ({
   cards,
@@ -36,6 +39,7 @@ const MNViewMemberCardDetails = ({
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
+  const [flipMemberCardFrontView, setFlipMemberCardFrontView] = useState(true);
   const [selectedThumbnail, setSelectedThumbnail] = useState(index ?? 1);
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
@@ -44,14 +48,6 @@ const MNViewMemberCardDetails = ({
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
-  };
-
-  // Function to mask all but the last 4 digits
-  const maskNumber = (text: string) => {
-    return text.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
   };
 
   return (
@@ -80,76 +76,124 @@ const MNViewMemberCardDetails = ({
       />
       {cards[selectedThumbnail - 1] &&
       cards[selectedThumbnail - 1].type === "MemberCard" ? (
-        <div className={`mn-card-details-container ${breakpoint}`}>
-          <div className={`mn-vmc-details-main-bg `}>
-            <div className="mn-vmc-details-cntr">
-              <div className={`mn-vmc-bg-pattern`} />
-              <div className="mn-vmc-details-header">
-                {/* {data && data?.logoUrl && (
+        flipMemberCardFrontView ? (
+          <div className={`mn-card-details-container ${breakpoint}`}>
+            <div className={`mn-vmc-details-main-bg `}>
+              <div className="mn-vmc-details-cntr">
+                <div className={`mn-vmc-bg-pattern`} />
+                <div className="mn-vmc-details-header">
+                  {/* {data && data?.logoUrl && (
                   <IonImg className="mn-vmc-img-company" src={data.logoUrl} />
                 )} */}
-                <div className="mn-vmc-card-info-content">
-                  <div className="photo-cntr">
-                    {memberAccountDetails?.faceUrl ? (
-                      <IonImg
-                        className="mn-vmc-img-photo"
-                        src={memberAccountDetails?.faceUrl}
-                      />
-                    ) : (
-                      <IonIcon
-                        icon={personCircleOutline}
-                        className="mn-vmc-img-photo"
-                        style={{ color: "#DCDEE2" }}
-                      />
-                    )}
-                    <MediflexWatermark className="mn-vmc-watermark" />
-                  </div>
-                  <div className="mn-vmc-card-info">
-                    <div className="mn-vmc-personal-card-info">
-                      <IonLabel className="mn-vmc-member-name">
-                        {data.firstName}{" "}
-                        {`${
-                          data.middleName
-                            ? `${data.middleName?.charAt(0)}.`
-                            : ""
-                        }`}{" "}
-                        {data.lastName}
-                      </IonLabel>
-                      <IonLabel className="mn-vmc-member-id">
-                        <span>
-                          {isVisible
-                            ? memberAccountDetails?.card_number
-                            : maskNumber(
-                                memberAccountDetails?.card_number || ""
-                              )}
-                        </span>
-
-                        <IonIcon
-                          className="mn-vmc-member-eye-icon"
-                          onClick={toggleVisibility}
-                          icon={isVisible ? eyeOutline : eyeOffOutline}
+                  <div className="mn-vmc-card-info-content">
+                    <div className="photo-cntr">
+                      {memberAccountDetails?.faceUrl ? (
+                        <IonImg
+                          className="mn-vmc-img-photo"
+                          src={memberAccountDetails?.faceUrl}
                         />
-                      </IonLabel>
-                      <IonLabel className="mn-vmc-member-id-label">
-                        Card Number
-                      </IonLabel>
+                      ) : (
+                        <IonIcon
+                          icon={personCircleOutline}
+                          className="mn-vmc-img-photo"
+                          style={{ color: "#DCDEE2" }}
+                        />
+                      )}
+                      <MediflexWatermark className="mn-vmc-watermark" />
+                    </div>
+                    <div className="mn-vmc-card-info">
+                      <div className="mn-vmc-personal-card-info">
+                        <IonLabel className="mn-vmc-member-name">
+                          {data.firstName}{" "}
+                          {`${
+                            data.middleName
+                              ? `${data.middleName?.charAt(0)}.`
+                              : ""
+                          }`}{" "}
+                          {data.lastName}
+                        </IonLabel>
+                        <IonLabel className="mn-vmc-member-id">
+                          <span>
+                            {isVisible
+                              ? memberAccountDetails?.card_number
+                              : maskNumber(
+                                  memberAccountDetails?.card_number || ""
+                                )}
+                          </span>
+
+                          <IonIcon
+                            className="mn-vmc-member-eye-icon"
+                            onClick={toggleVisibility}
+                            icon={isVisible ? eyeOutline : eyeOffOutline}
+                          />
+                        </IonLabel>
+                        <IonLabel className="mn-vmc-member-id-label">
+                          Card Number
+                        </IonLabel>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <CardFrontView data={data} />
+                {flipMemberCardFrontView && <CardFrontView data={data} />}
 
-              <div className="mn-vmc-details-footer">
-                <MediflexSmallLogo className="verified-icon" />
-                <IonLabel className="mn-vmc-member-id-label">
-                  <span className="mn-vmc-label">Date Issued</span>
-                  {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
-                </IonLabel>
+                <div className="mn-vmc-details-footer">
+                  <MediflexSmallLogo className="verified-icon" />
+                  <IonLabel className="mn-vmc-member-id-label">
+                    <span className="mn-vmc-label">Date Issued</span>
+                    {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
+                  </IonLabel>
+                </div>
               </div>
+              {data?.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
+                <MNButton
+                  className="member-card-flip-btn ion-no-margin"
+                  onClick={() =>
+                    setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                  }
+                >
+                  <IonIcon src={repeatOutline} />
+                  &nbsp; Flip ID
+                </MNButton>
+              )}
             </div>
           </div>
-        </div>
+        ) : (
+          // BACK VIEW
+          <>
+            <div className={`mn-card-details-container ${breakpoint}`}>
+              <div className={`mn-vmc-details-main-bg `}>
+                <div className="mn-vmc-details-cntr">
+                  <div className={`mn-vmc-bg-pattern`} />
+                  <div className="mn-vmc-details-header">
+                    {/* {data && data?.logoUrl && (
+                  <IonImg className="mn-vmc-img-company" src={data.logoUrl} />
+                )} */}
+                  </div>
+
+                  <CardBackView />
+
+                  <div className="mn-vmc-details-footer">
+                    <MediflexSmallLogo className="verified-icon" />
+                    <IonLabel className="mn-vmc-member-id-label">
+                      <span className="mn-vmc-label">Date Issued</span>
+                      {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
+                    </IonLabel>
+                  </div>
+                </div>
+                <MNButton
+                  className="member-card-flip-btn ion-no-margin"
+                  onClick={() =>
+                    setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                  }
+                >
+                  <IonIcon src={repeatOutline} />
+                  &nbsp; Flip ID
+                </MNButton>
+              </div>
+            </div>
+          </>
+        )
       ) : (
         <div className={`mn-card-image-container ${breakpoint}`}>
           <IonImg

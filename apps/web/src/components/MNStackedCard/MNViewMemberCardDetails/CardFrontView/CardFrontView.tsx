@@ -58,87 +58,180 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           )}
         </div>
       </div>
-      <div className="mn-vmc-details-body">
-        <div className="mn-flex wrap fields">
-          <KeyValuePair
-            keyText="Account Number"
-            value={memberAccountDetails?.account_number?.toString() || "--"}
-          />
-        </div>
+      {/* {authUser && authUser.employmentInformation && (
+        <div className="mn-vmc-details-body">
+          <IonLabel className="mn-vmc-details-title">
+            Employment Information
+          </IonLabel>
+          <div className="mn-flex wrap fields">
+            <KeyValuePair
+              keyText="Account Number"
+              value={memberAccountDetails?.account_number?.toString() || "--"}
+            />
+          </div>
 
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Coverage Start Date"
-              value={memberAccountDetails?.coverage_start_date || "--"}
-            />
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Coverage Start Date"
+                value={memberAccountDetails?.coverage_start_date || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Coverage End Date"
+                value={memberAccountDetails?.coverage_end_date || "--"}
+              />
+            </div>
           </div>
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Coverage End Date"
-              value={memberAccountDetails?.coverage_end_date || "--"}
-            />
-          </div>
-        </div>
 
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Plan Type"
-              value={memberAccountDetails?.plan_type || "--"}
-            />
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Plan Type"
+                value={memberAccountDetails?.plan_type || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Maximum Coverage Limit"
+                value={
+                  memberAccountDetails?.max_coverage_limit
+                    ? `${formatCurrency(
+                        memberAccountDetails?.max_coverage_limit.toString() ??
+                          ""
+                      )}`
+                    : "--"
+                }
+              />
+            </div>
           </div>
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Maximum Coverage Limit"
-              value={
-                memberAccountDetails?.max_coverage_limit
-                  ? `${formatCurrency(
-                      memberAccountDetails?.max_coverage_limit.toString() ?? ""
-                    )}`
-                  : "--"
-              }
-            />
-          </div>
-        </div>
 
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Account Type"
-              value={memberAccountDetails?.account_type || "--"}
-            />
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Account Type"
+                value={memberAccountDetails?.account_type || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Hire Date"
+                value={authUser?.employmentInformation?.dateHired || "--"}
+              />
+            </div>
           </div>
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Hire Date"
-              value={authUser?.employmentInformation?.dateHired || "--"}
-            />
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Organization Name"
+                value={authUser?.account.name || "--"}
+              />
+            </div>
+          </div>
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <IonLabel className="dependents-label">Dependents</IonLabel>
+              {!isEmpty(memberAccountDetails?.dependent_names) ? (
+                <>
+                  {memberAccountDetails?.dependent_names.map((name, index) => (
+                    <KeyValuePair keyText="" value={`${name}`} key={index} />
+                  ))}
+                </>
+              ) : (
+                <div>--</div>
+              )}
+            </div>
           </div>
         </div>
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
+      )} */}
+      {memberAccountDetails && (
+        <div className="mn-vmc-details-body">
+          <IonLabel className="mn-vmc-details-title">
+            Benefits Information
+          </IonLabel>
+          <div className="mn-flex wrap fields">
             <KeyValuePair
-              keyText="Organization Name"
-              value={authUser?.account.name || "--"}
+              keyText="Account Number"
+              value={memberAccountDetails?.account_number?.toString() || "--"}
             />
           </div>
-        </div>
-        <div className="mn-flex wrap fields">
-          <div className="col-6">
-            <IonLabel className="dependents-label">Dependents</IonLabel>
-            {!isEmpty(memberAccountDetails?.dependent_names) ? (
-              <>
-                {memberAccountDetails?.dependent_names.map((name, index) => (
-                  <KeyValuePair keyText="" value={`${name}`} key={index} />
-                ))}
-              </>
-            ) : (
-              <div>--</div>
-            )}
+
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Coverage Start Date"
+                value={memberAccountDetails?.coverage_start_date || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Coverage End Date"
+                value={memberAccountDetails?.coverage_end_date || "--"}
+              />
+            </div>
+          </div>
+
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Plan Type"
+                value={memberAccountDetails?.plan_type || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Maximum Coverage Limit"
+                value={
+                  memberAccountDetails?.max_coverage_limit
+                    ? `${formatCurrency(
+                        memberAccountDetails?.max_coverage_limit.toString() ??
+                          ""
+                      )}`
+                    : "--"
+                }
+              />
+            </div>
+          </div>
+
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Account Type"
+                value={memberAccountDetails?.account_type || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Hire Date"
+                value={authUser?.employmentInformation?.dateHired || "--"}
+              />
+            </div>
+          </div>
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Organization Name"
+                value={authUser?.account.name || "--"}
+              />
+            </div>
+          </div>
+          <div className="mn-flex wrap fields">
+            <div className="col-6">
+              <IonLabel className="dependents-label">Dependents</IonLabel>
+              {!isEmpty(memberAccountDetails?.dependent_names) ? (
+                <>
+                  {memberAccountDetails?.dependent_names.map((name, index) => (
+                    <KeyValuePair keyText="" value={`${name}`} key={index} />
+                  ))}
+                </>
+              ) : (
+                <div>--</div>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   );
 };

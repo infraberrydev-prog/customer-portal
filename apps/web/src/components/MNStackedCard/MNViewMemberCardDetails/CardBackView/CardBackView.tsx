@@ -3,10 +3,10 @@ import "./CardBackView.scss";
 //import eSignature from "assets/genericPNG/e-sign-back.png";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 //import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "../../provider";
-import { formatContactNumber } from "../../../../../../../utils/global";
-import { isEmpty } from "lodash";
+import { useMemberData } from "../../../../pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { formatContactNumber } from "../../../../utils/global";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "types/Global/constants";
+import { isEmpty } from "lodash";
 
 const CardBackView = () => {
   //const { authUser } = useAuthStore();
@@ -15,40 +15,41 @@ const CardBackView = () => {
   return (
     <>
       {memberData?.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
-        <div className="vmc-details-body large-margin-top">
-          <IonLabel className="vmc-details-title">
+        <div className="mn-vmc-details-body">
+          <IonLabel className="mn-vmc-details-title">
             Employment Information
           </IonLabel>
-          <div className="cf-fields mn-flex wrap">
+
+          <div className="mn-flex wrap fields">
             <div className="col-6">
               <KeyValuePair
                 keyText="Employee Number"
-                value={memberData.employeeNumber}
+                value={memberData?.employeeNumber || "--"}
               />
             </div>
             <div className="col-6">
               <KeyValuePair
                 keyText="Position"
-                value={memberData.employeePosition}
+                value={memberData?.employeePosition || "--"}
               />
             </div>
           </div>
-          <div className="cf-fields mn-flex wrap">
-            <KeyValuePair keyText="Hire Date" value={memberData.dateHired} />
-          </div>
-          <div className="cf-fields mn-flex wrap">
+
+          <div className="mn-flex wrap fields">
             <KeyValuePair
               keyText="Organization Contact Number"
-              value={String(formatContactNumber(memberData.orgContactNumber))}
+              value={formatContactNumber(memberData?.orgContactNumber) || "--"}
             />
           </div>
-          <div className="cf-fields mn-flex wrap">
+
+          <div className="mn-flex wrap fields">
             <KeyValuePair
               className="no-ellipsis"
               keyText="Organization Address"
-              value={memberData.orgAddress}
+              value={memberData?.orgAddress || "--"}
             />
           </div>
+
           <div className="sign-back-cntr">
             <div className="e-signature-cntr">
               <div className="e-sign-label">Authorized Signatory</div>
@@ -69,21 +70,27 @@ const CardBackView = () => {
           </div>
         </div>
       )}
-      <div className="vmc-details-body">
+      <div className="mn-vmc-details-body">
         <IonLabel className="vmc-details-title">
           In case of emergency, please notify:
         </IonLabel>
-        <div className="cf-fields mn-flex wrap">
-          <KeyValuePair keyText="Full Name" value={memberData.emergencyName} />
+
+        <div className="mn-flex wrap fields">
+          <KeyValuePair
+            keyText="Full Name"
+            value={memberData.emergencyName || "--"}
+          />
         </div>
-        <div className="cf-fields mn-flex wrap">
+
+        <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Address"
             className="no-ellipsis"
             value={memberData.emergencyAddress}
           />
         </div>
-        <div className="cf-fields mn-flex wrap">
+
+        <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Mobile Number"
             value={memberData.emergencyMobileNumber}
