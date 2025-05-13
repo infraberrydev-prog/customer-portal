@@ -109,6 +109,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel>
                     {card.description && !isEmpty(card.description)
                       ? card.description
+                      : authUser &&
+                        authUser?.accountDetails &&
+                        authUser?.accountDetails?.payor
+                      ? authUser?.accountDetails?.payor?.description
                       : authUser?.account.name}
                   </IonLabel>
                   {card.dateVerified && (

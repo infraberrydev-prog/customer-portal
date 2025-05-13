@@ -29,6 +29,7 @@ export interface iAccountsPayorDetails {
   accountType: "Principal" | "Dependent";
   relationship: iGenericLookUpObj;
   dependents: iDependentsDetails[];
+  payor?: iGenericLookUpObj<string>;
 }
 
 export interface iDependentsDetails {

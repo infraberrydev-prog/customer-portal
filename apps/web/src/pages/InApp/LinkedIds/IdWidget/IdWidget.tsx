@@ -75,9 +75,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     if (idWidgetType === "verified" && memberData?.cardNumber) {
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
-        accountNumber: memberData.employeeNumber,
+        accountNumber: memberData.accountNumber.toString() ?? "",
         type: "MemberCard",
-        description: memberData.employmentCompany,
+        description:
+          memberData.payor && !isEmpty(memberData.payor)
+            ? memberData.payor
+            : memberData.employmentCompany,
         isVerified: true,
         frontIdUrl: "",
         backIdUrl: "",
@@ -267,6 +270,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 
           {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
             paginatedMemberLinkedIds.map((linkedId, index) => {
+              console.log("linkedId -- ", linkedId);
               const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
