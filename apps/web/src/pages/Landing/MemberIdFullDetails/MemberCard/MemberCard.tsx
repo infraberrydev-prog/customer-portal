@@ -57,12 +57,16 @@ const MemberCard = ({
           <CardLogo className="mdeflex-img-company-watermark placeholder" />
         )}
       </div>
-      <div className="member-id-card-info">
-        <IonLabel className="member-id">
-          {maskNumber(String(dependentData?.card_number))}
-        </IonLabel>
-        <IonLabel className="member-id-name">{dependentData?.name}</IonLabel>
-        <IonLabel className="member-id-name">
+      <div className="copy-member-id-card-info">
+        <div className="copy-member-cntnr">
+          <IonLabel className="copy-member-id">
+            {maskNumber(String(dependentData?.card_number))}
+          </IonLabel>
+          <IonLabel className="copy-member-id-name dependent-name">
+            {dependentData?.name}
+          </IonLabel>
+        </div>
+        <IonLabel className="copy-member-id-name mn-ellipsis">
           {dependentData?.account_name}
         </IonLabel>
       </div>

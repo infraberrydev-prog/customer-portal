@@ -33,19 +33,28 @@
     font-size: 24px;
   }
 
-  .member-id-card-info {
+  .copy-member-id-card-info {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     z-index: 2;
-    .member-id-name {
+    .copy-member-cntnr {
+      display: flex;
+      flex-direction: column;
+    }
+    .copy-member-id-name {
       color: #21272a;
-      font-size: 14px;
+      font-size: 10px;
       font-weight: 700;
+      width: 100%;
+      max-width: 200px;
+      &.dependent-name {
+        font-size: 12px;
+      }
     }
   }
 
-  .member-id {
+  .copy-member-id {
     color: #666668;
     font-size: 16px;
     font-weight: 600;
