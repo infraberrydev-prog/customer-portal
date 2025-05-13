@@ -40,19 +40,30 @@
   .member-id-card-info {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     z-index: 2;
-    .member-id-name {
+    .id-card-number-name-cntnr {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+      .member-id {
+        color: #666668;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .member-id-name {
+        color: #21272a;
+        font-size: 12px;
+        font-weight: 700;
+      }
+    }
+
+    .member-id-company-name {
       color: #21272a;
-      font-size: 14px;
+      font-size: 8px;
       font-weight: 700;
     }
-  }
-
-  .member-id {
-    color: #666668;
-    font-size: 16px;
-    font-weight: 600;
   }
 
   .mdeflex-img-bg {

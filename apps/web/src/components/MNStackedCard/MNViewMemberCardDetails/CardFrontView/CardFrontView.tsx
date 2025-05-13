@@ -8,6 +8,7 @@ import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
+import { formatCurrency } from "../../../../utils/lib/common";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -75,7 +76,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Coverage End Date"
-              value={memberAccountDetails?.coverage_start_date || "--"}
+              value={memberAccountDetails?.coverage_end_date || "--"}
             />
           </div>
         </div>
@@ -92,7 +93,9 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               keyText="Maximum Coverage Limit"
               value={
                 memberAccountDetails?.max_coverage_limit
-                  ? `₱ ${memberAccountDetails?.max_coverage_limit}`
+                  ? `${formatCurrency(
+                      memberAccountDetails?.max_coverage_limit.toString() ?? ""
+                    )}`
                   : "--"
               }
             />

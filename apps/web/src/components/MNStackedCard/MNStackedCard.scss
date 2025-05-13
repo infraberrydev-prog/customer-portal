@@ -64,7 +64,11 @@
       flex-direction: column;
       gap: 10px;
       z-index: 2;
-
+      .id-card-number-name-cntnr {
+        display: flex;
+        flex-direction: column;
+        gap: 0px;
+      }
       .member-id-name {
         color: #21272a;
         font-size: 13px;
@@ -73,8 +77,8 @@
 
       .member-id-org-name {
         color: #21272a;
-        font-size: 9.31px;
-        font-weight: 500;
+        font-size: 8px;
+        font-weight: 700;
       }
     }
 

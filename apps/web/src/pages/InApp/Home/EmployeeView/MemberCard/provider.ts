@@ -34,6 +34,8 @@ export interface MemberDataForm {
   emergencyMobileNumber: string;
   verifiedIds: iMemberLinkedId[];
   dateIssued: string;
+  payor?: string;
+  accountNumber: string;
 }
 
 export const useMemberData = () => {
@@ -79,5 +81,13 @@ export const useMemberData = () => {
     emergencyMobileNumber: authUser?.emergencyContact?.contactNumber || "",
     verifiedIds: authUser?.verifyIds || [],
     dateIssued: authUser?.profile.cardInformation.dateIssued || "",
+    payor:
+      authUser?.accountDetails && authUser?.accountDetails?.payor
+        ? authUser?.accountDetails?.payor?.description
+        : "",
+    accountNumber:
+      authUser?.accountDetails && authUser?.accountDetails.accountNumber
+        ? authUser?.accountDetails?.accountNumber.toString()
+        : "",
   };
 };

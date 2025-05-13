@@ -16,7 +16,7 @@ import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { compact, filter, find, isEmpty } from "lodash";
 import { VERIFY_IDS_CONFIG } from "../../../../types/Global/constants";
-import { formatPhicNumber } from "../../../../utils/lib/common";
+import { formatPhicNumber, maskNumber } from "../../../../utils/lib/common";
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import { memberDeleteLinkedId } from "services/memberManagement";
 import { useAuthStore } from "stores/global/auth";
@@ -75,9 +75,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     if (idWidgetType === "verified" && memberData?.cardNumber) {
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
-        accountNumber: memberData.employeeNumber,
+        accountNumber: memberData.accountNumber.toString() ?? "",
         type: "MemberCard",
-        description: memberData.employmentCompany,
+        description:
+          memberData.payor && !isEmpty(memberData.payor)
+            ? memberData.payor
+            : memberData.employmentCompany,
         isVerified: true,
         frontIdUrl: "",
         backIdUrl: "",
@@ -130,13 +133,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       handleSetTotalPages(Math.ceil(allLinkedIds.length / 3));
     }
   }, [allLinkedIds]);
-
-  const maskNumber = (text?: string) => {
-    return text?.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
-  };
 
   const isPhilHealthVerified = !isEmpty(
     find(
@@ -267,6 +263,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 
           {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
             paginatedMemberLinkedIds.map((linkedId, index) => {
+              console.log("linkedId -- ", linkedId);
               const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
@@ -392,7 +389,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                 !isEmpty(linkedId.accountNumber) && (
                                   <MNKeyValuePair
                                     keyText={"Account Number"}
-                                    value={linkedId.accountNumber}
+                                    value={maskNumber(linkedId.accountNumber)}
                                   />
                                 )}
                               <MNKeyValuePair

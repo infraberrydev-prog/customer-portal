@@ -50,7 +50,7 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Coverage End Date"
-              value={data?.coverage_start_date || "--"}
+              value={data?.coverage_end_date || "--"}
             />
           </div>
         </div>

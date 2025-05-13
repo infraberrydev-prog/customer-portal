@@ -48,7 +48,7 @@ const ProfileInfoWidget = () => {
                   </IonLabel>
                 </span>
               </div>
-              <div className="id-num-label">Mediflex ID:</div>
+              <div className="id-num-label">Card Number:</div>
               <div className="id-num-value">
                 {isStatusActive
                   ? formatCardNumber(
