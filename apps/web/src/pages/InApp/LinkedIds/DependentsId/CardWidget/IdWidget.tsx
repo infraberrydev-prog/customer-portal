@@ -143,7 +143,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
               <div className="di-details-contents">
                 <MNKeyValuePair
                   keyText={"Account Number"}
-                  value={card.accountNumber}
+                  value={maskNumber(card.accountNumber)}
                 />
                 <MNKeyValuePair
                   keyText={"Card Number"}
