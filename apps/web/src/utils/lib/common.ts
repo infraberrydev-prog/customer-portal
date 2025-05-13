@@ -282,3 +282,15 @@ export const formatContactNumber = (contactNumber: string) => {
 export const copyToClipboard = (text: string) => {
   navigator.clipboard.writeText(text);
 };
+
+export const maskNumber = (text?: string): string => {
+  if (!text) return "";
+
+  const digits = text.replace(/\D/g, ""); // Only digits
+  if (digits.length < 4) return text; // Not enough digits to mask
+
+  const masked = "*".repeat(digits.length - 4) + digits.slice(-4);
+
+  // Return in grouped format (optional): default 4-digit blocks
+  return masked.replace(/(.{4})/g, "$1 ").trim();
+};

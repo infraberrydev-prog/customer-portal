@@ -25,6 +25,7 @@ import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { maskNumber } from "../../../../../utils/lib/common";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 const IdWidget = () => {
@@ -32,13 +33,6 @@ const IdWidget = () => {
   const { authUser } = useAuthStore();
   const memberData = useMemberData();
   const { showDialog } = useMNDialogStore();
-
-  const maskNumber = (text: string) => {
-    return text.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
-  };
 
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -103,7 +97,7 @@ const IdWidget = () => {
             <div className="id-card-contents">
               <MNKeyValuePair
                 keyText={"Account Number"}
-                value={memberData?.employeeNumber}
+                value={maskNumber(memberData?.accountNumber)}
               />
               <MNKeyValuePair
                 keyText={"Card Number"}
