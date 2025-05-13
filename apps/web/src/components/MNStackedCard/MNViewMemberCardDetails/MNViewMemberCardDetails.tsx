@@ -23,6 +23,7 @@ import { isEmpty } from "lodash";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
+import { useAuthStore } from "../../../stores/global/auth";
 
 const MNViewMemberCardDetails = ({
   cards,
@@ -36,6 +37,7 @@ const MNViewMemberCardDetails = ({
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
   const [selectedThumbnail, setSelectedThumbnail] = useState(index ?? 1);
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
@@ -207,8 +209,22 @@ const MNViewMemberCardDetails = ({
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
                 {/* <CardLogo className="mn-site-logo" /> */}
                 <IonImg src={genericThumbnail} />
-                <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
-                <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
+                {authUser && authUser.account?.logoUrl ? (
+                  <IonImg
+                    className="mn-thumbnail-sitelogo-placeholder"
+                    src={authUser.account?.logoUrl}
+                  />
+                ) : (
+                  <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
+                )}
+                {authUser && authUser.account.watermarkLogoUrl ? (
+                  <IonImg
+                    className="mn-thumbnail-sitelogo-watermark"
+                    src={authUser.account?.watermarkLogoUrl}
+                  />
+                ) : (
+                  <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
+                )}
               </div>
             ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
               <IonImg

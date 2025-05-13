@@ -316,9 +316,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                       {" "}
                       {/* ID Photo Front */}
                       <div className="id-photo-container">
-                        {(idWidgetType === "verified" &&
-                          linkedId.type === "MemberCard") ||
-                        idWidgetType === "verified" ? (
+                        {idWidgetType === "verified" &&
+                        linkedId.type === "MemberCard" ? (
                           <MemberCard data={memberData} mode="widget" />
                         ) : (
                           <>
