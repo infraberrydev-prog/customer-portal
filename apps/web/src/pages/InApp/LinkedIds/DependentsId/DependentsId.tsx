@@ -63,7 +63,7 @@ const DependentsId = () => {
 
   return (
     <div className="di-slide-container">
-      <IonLabel className="di-title">Dependents Ids</IonLabel>
+      <IonLabel className="di-title">Dependent IDs</IonLabel>
       {isLoading ? (
         <div className="di-loading-spinner">
           <IonSpinner color={"primary"} />

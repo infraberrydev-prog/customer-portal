@@ -193,6 +193,8 @@ const DetailsForm = () => {
         setFormLoading(false);
         setInitialProfileDetails({
           isCompleted: response.data.isCompleted,
+          isVerified: response.data.isVerified,
+          isConfirmed: response.data.isConfirmed,
           currentStep: response.data.currentStep,
           memberProfile: response.data.memberProfile,
         });

@@ -34,7 +34,13 @@ const CardBackView = () => {
               />
             </div>
           </div>
-
+          <div className="mn-flex wrap fields">
+            <KeyValuePair
+              className="no-ellipsis"
+              keyText="Organization Address"
+              value={memberData?.dateHired.toUpperCase() || "--"}
+            />
+          </div>
           <div className="mn-flex wrap fields">
             <KeyValuePair
               keyText="Organization Contact Number"
@@ -96,7 +102,13 @@ const CardBackView = () => {
             <div className="mn-flex wrap fields">
               <KeyValuePair
                 keyText="Mobile Number"
-                value={memberData.emergencyMobileNumber}
+                value={
+                  memberData && !isEmpty(memberData.emergencyMobileNumber)
+                    ? formatContactNumber(
+                        memberData.emergencyMobileNumber ?? ""
+                      ) ?? "-"
+                    : "-"
+                }
               />
             </div>
           </div>

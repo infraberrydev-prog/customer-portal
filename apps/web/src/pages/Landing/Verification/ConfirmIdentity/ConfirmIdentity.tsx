@@ -12,6 +12,8 @@ import { useMNLoaderStore } from "components/MNLoader/store";
 import { useVerifyProfileStore } from "../store";
 import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValuePair";
 import { confirmMemberIdentity } from "../../../../services/members";
+import { includes, isEmpty } from "lodash";
+import { MEMBER_STATUS_MAP } from "../../../../types/Global/constants";
 
 const ConfirmIdentity = () => {
   const breakpoint = useBreakpoint();
@@ -45,6 +47,29 @@ const ConfirmIdentity = () => {
     }
   };
 
+  const isContinueSetup =
+    initialProfileDetails &&
+    initialProfileDetails.isConfirmed &&
+    initialProfileDetails.isVerified &&
+    isEmpty(initialProfileDetails.memberProfile.biometrics?.faceBiometricsUrl);
+
+  const isCompletedSetup =
+    initialProfileDetails &&
+    ((includes(
+      [MEMBER_STATUS_MAP.A.code, MEMBER_STATUS_MAP.E.code],
+      initialProfileDetails.memberProfile.profile.status
+    ) &&
+      !isEmpty(
+        initialProfileDetails.memberProfile.biometrics?.faceBiometricsUrl
+      )) ||
+      initialProfileDetails.isCompleted);
+
+  console.log(
+    "isContinueSetup ------ ",
+    isContinueSetup,
+    initialProfileDetails
+  );
+
   return (
     <div className={`confirm-container ${breakpoint}`}>
       <div className="mn-flex column item-center">
@@ -52,14 +77,25 @@ const ConfirmIdentity = () => {
           Confirm Your Identity
         </IonLabel>
         <IonLabel className="mn-text description">Is this you?</IonLabel>
-        {initialProfileDetails && initialProfileDetails.isCompleted && (
+        {isCompletedSetup && (
           <div className="confirm-alert">
             <div className="confirm-alert-icon">
               <IonIcon icon={informationCircleOutline} size="large" />
             </div>
             <IonLabel className="confirm-alert-text">
-              It looks like you have already completed your employee profile
-              setup. If you have any concerns, please contact the HR department.
+              It looks like you've already completed your profile setup. If you
+              have any questions or concerns, please contact the support team.
+            </IonLabel>
+          </div>
+        )}
+
+        {isContinueSetup && (
+          <div className="confirm-alert gray-notice">
+            <IonLabel className="confirm-alert-text">
+              You've already set up your member profile and verified your
+              account. This additional step simply involves capturing your
+              <b>{` Facial Biometrics `}</b> via <b>{` kiosk `}</b> as
+              additional data in your member profile.
             </IonLabel>
           </div>
         )}
@@ -124,7 +160,7 @@ const ConfirmIdentity = () => {
           />
         </div>
       </div>
-      {initialProfileDetails && initialProfileDetails.isCompleted ? (
+      {isCompletedSetup || isContinueSetup ? (
         <MNButton
           onClick={() => {
             clearInitialDetails();
