@@ -51,7 +51,7 @@ const MNViewMemberCardDetails = ({
   };
 
   return (
-    <div className={`mn-card-parent-container ${breakpoint}`}>
+    <div className={`mn-main-card-parent-container ${breakpoint}`}>
       <IonIcon
         src={closeOutline}
         className={`mn-close-card ${
@@ -77,14 +77,20 @@ const MNViewMemberCardDetails = ({
       {cards[selectedThumbnail - 1] &&
       cards[selectedThumbnail - 1].type === "MemberCard" ? (
         flipMemberCardFrontView ? (
-          <div className={`mn-card-details-container ${breakpoint}`}>
+          <div className={`mn-main-card-details-container ${breakpoint}`}>
             <div className={`mn-vmc-details-main-bg `}>
-              <div className="mn-vmc-details-cntr">
+              <div className="mn-main-vmc-details-cntr">
                 <div className={`mn-vmc-bg-pattern`} />
                 <div className="mn-vmc-details-header">
-                  {/* {data && data?.logoUrl && (
-                  <IonImg className="mn-vmc-img-company" src={data.logoUrl} />
-                )} */}
+                  {data &&
+                    data?.logoUrl &&
+                    data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
+                    authUser?.employmentInformation && (
+                      <IonImg
+                        className="mn-vmc-img-company"
+                        src={data.logoUrl}
+                      />
+                    )}
                   <div className="mn-vmc-card-info-content">
                     <div className="photo-cntr">
                       {memberAccountDetails?.faceUrl ? (
@@ -162,14 +168,20 @@ const MNViewMemberCardDetails = ({
         ) : (
           // BACK VIEW
           <>
-            <div className={`mn-card-details-container ${breakpoint}`}>
+            <div className={`mn-main-card-details-container ${breakpoint}`}>
               <div className={`mn-vmc-details-main-bg `}>
-                <div className="mn-vmc-details-cntr">
+                <div className="mn-main-vmc-details-cntr">
                   <div className={`mn-vmc-bg-pattern`} />
                   <div className="mn-vmc-details-header">
-                    {/* {data && data?.logoUrl && (
-                  <IonImg className="mn-vmc-img-company" src={data.logoUrl} />
-                )} */}
+                    {data &&
+                      data?.logoUrl &&
+                      data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
+                      authUser?.employmentInformation && (
+                        <IonImg
+                          className="mn-vmc-img-company"
+                          src={data.logoUrl}
+                        />
+                      )}
                   </div>
 
                   <CardBackView />
@@ -236,7 +248,7 @@ const MNViewMemberCardDetails = ({
         }}
       />
       <div
-        className={`mn-card-thumbnail  ${
+        className={`mn-card-thumbnail ${
           selectedThumbnail > 1 ? "other-card-thumbnail" : ""
         }`}
       >
@@ -246,7 +258,7 @@ const MNViewMemberCardDetails = ({
               <div
                 className={`mn-medicard-thumbnail-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
-                }`}
+                } ${cards.length >= 5 && "smallest"}`}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
                 }}
@@ -275,7 +287,7 @@ const MNViewMemberCardDetails = ({
               <IonImg
                 className={`mn-mdeflex-other-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
-                }`}
+                } ${cards.length >= 5 && "smallest"}`}
                 src={card.frontSrc}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);

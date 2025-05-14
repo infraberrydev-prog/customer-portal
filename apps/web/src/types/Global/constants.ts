@@ -1,5 +1,5 @@
 import { DependentStatus, DependentType } from "../User/users";
-import { PageView } from "./global";
+import { iGenericLookUpObj, PageView } from "./global";
 
 // we chose mapped object because the display texts might change
 export const PAGE_VIEW_CONFIG = {
@@ -65,13 +65,14 @@ export const MEMBER_ACCOUNT_TYPE_CONFIG: Record<
 };
 
 // Member Status Map
-export const MEMBER_STATUS_MAP: Record<MemberStatusType, string> = {
-  VP: "Verified Person",
-  E: "Enrolled",
-  A: "Active",
-  I: "Inactive",
-  D: "Deactivated",
+export const MEMBER_STATUS_MAP: Record<MemberStatusType, iGenericLookUpObj> = {
+  VP: { code: "VP", description: "Verified Person" },
+  E: { code: "E", description: "Enrolled" },
+  A: { code: "A", description: "Active" },
+  D: { code: "D", description: "Deactivated" },
+  I: { code: "I", description: "Inactive" },
 };
+
 export const MEMBER_STATUS_CONFIG: Record<
   MemberStatusType,
   {

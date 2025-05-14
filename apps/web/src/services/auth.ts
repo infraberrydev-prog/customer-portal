@@ -235,7 +235,7 @@ export const updateUserProfile = async (userData: UpdateUserMediflex) => {
 
 export const validateUserEmailExists = async ({ email }: { email: string }) => {
   const data = {
-    email,
+    email: email.toLowerCase(),
   };
   const url = `${USER_API_URL}/users/is-registered`;
   const headers = await getRequestHeaders();

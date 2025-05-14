@@ -28,14 +28,21 @@
 
 .confirm-alert {
   display: flex;
-  padding: var(--spacing-xl, 16px);
+  padding: 16px;
   align-items: flex-start;
-  gap: var(--spacing-xl, 16px);
+  gap: 16px;
   align-self: stretch;
-  border-radius: var(--border-radius-sm, 8px);
-  border: 1px solid var(--colors-bg-warning-bold-pressed, #b59704);
-  background: var(--colors-bg-warning-pressed, #ffec8c);
+  border-radius: 8px;
+  border: 1px solid #b59704;
+  background: #ffec8c;
   margin-top: 32px;
+  &.gray-notice {
+    border: none;
+    background: #f2f4f8;
+    .confirm-alert-text {
+      color: var(--ion-color-dark);
+    }
+  }
 }
 
 .confirm-alert-text {

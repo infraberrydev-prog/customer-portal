@@ -123,6 +123,7 @@ export interface iMemberAccountDetailsResponse {
   dependent_names: string[];
   legalAge: boolean;
   signature: string;
+  dateHired?: string;
 }
 
 export const verifyMemberPin = async ({
