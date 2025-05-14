@@ -4,12 +4,15 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { SuccessStarsIcon } from "assets/index";
 import "./MemberLinkIdSuccessDialog.scss";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import { RENDER_PAGE_IDS } from "../IdWidget/config";
+import { useIdWidgetStore } from "../IdWidget/useIdWidgetStore";
 
 const MemberLinkIdSuccessDialog = ({ idType, idNumber }: { idType?: string, idNumber?: string }) => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-
+  const { setRenderPage } = useIdWidgetStore();
 
   return (
     <div className={`health-config-confirmation-dialog ${breakpoint}`}>
@@ -29,7 +32,8 @@ const MemberLinkIdSuccessDialog = ({ idType, idNumber }: { idType?: string, idNu
           className="mn-health-config-btn"
           onClick={() => {
             hideDialog();
-            goTo(-1);
+            setRenderPage(RENDER_PAGE_IDS.other);
+            goTo(ROUTES_URL.memberLinkedIds.index);
           }}
         >
           Close

@@ -27,12 +27,6 @@ const MemberLinkedIds = () => {
     }
   }, [renderPage, swiper]);
 
-  useEffect(() => {
-    return () => {
-      setRenderPage(RENDER_PAGE_IDS.verified);
-    };
-  }, []);
-
   const allLinkIds = compact(
     concat(authUser?.verifyIds, authUser?.linkedIds) || []
   );

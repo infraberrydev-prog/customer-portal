@@ -24,7 +24,7 @@ import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useAuthStore } from "../../../stores/global/auth";
-import { maskNumber } from "../../../utils/lib/common";
+import { maskNumber, formatCardNumber } from "../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 import CardBackView from "./CardBackView/CardBackView";
 
@@ -115,10 +115,11 @@ const MNViewMemberCardDetails = ({
                         <IonLabel className="mn-vmc-member-id">
                           <span>
                             {isVisible
-                              ? memberAccountDetails?.card_number
-                              : maskNumber(
-                                  memberAccountDetails?.card_number || ""
-                                )}
+                              ? formatCardNumber(
+                                memberAccountDetails?.card_number || ""
+                              ) : maskNumber(
+                                memberAccountDetails?.card_number || ""
+                              )}
                           </span>
 
                           <IonIcon
