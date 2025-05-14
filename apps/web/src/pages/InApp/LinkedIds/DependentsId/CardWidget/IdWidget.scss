@@ -17,16 +17,33 @@
         align-items: center;
         margin-left: -2rem;
         .mediflex-card-content {
-          min-height: 180px;
-          max-height: 185px;
-          min-width: 300px;
-          max-width: 310px;
+          min-height: 175px;
+          max-height: 180px;
+          min-width: 16.5rem;
+          max-width: 17rem;
         }
       }
       .dependent-widget {
         width: 100%;
         .di-details-contents {
           flex-direction: column;
+        }
+      }
+    }
+  }
+  &.mobile {
+    .dependent-card-widget {
+      .dependent-card-container {
+        margin-left: -0.75rem;
+      }
+    }
+  }
+  &.tablet {
+    .dependent-card-widget {
+      .dependent-card-container {
+        .mediflex-card-content {
+          min-width:  290px;
+          max-width: 300px;
         }
       }
     }
