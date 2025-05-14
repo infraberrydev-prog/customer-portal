@@ -262,7 +262,7 @@ const DetailsForm = () => {
                 <IonLabel className="verify-consent-text">
                   By providing your personal information, you consent to its
                   collection, use, processing, and storage in accordance with
-                  the provisions of the Data Privacy Act of 2012 and the
+                  the provisions of the <b>Data Privacy Act of 2012</b> and the
                   platform’s{" "}
                   <a
                     className="text-terms-policy"

@@ -61,10 +61,7 @@ const PersonalInfo = () => {
         </div>
         <>
           <StepOneConfirm />
-          <div className="mn-flex column gap-8">
-            <MNButton onClick={handleConfirmMyData} isFormComponent>
-              Yes, my data is correct
-            </MNButton>
+          <div className="mn-flex row gap-8">
             <MNButton
               fill="outline"
               color="primary"
@@ -74,6 +71,9 @@ const PersonalInfo = () => {
               disabled={formLoading}
             >
               No, some of the data is incorrect
+            </MNButton>
+            <MNButton onClick={handleConfirmMyData} isFormComponent>
+              Yes, my data is correct
             </MNButton>
           </div>
         </>
