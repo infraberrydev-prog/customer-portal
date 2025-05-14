@@ -143,7 +143,7 @@ export const saveAdditionalInfo = async ({
       ? motherMaidenMiddleName
       : null,
     motherMaidenLastName,
-    personalEmailAddress,
+    personalEmailAddress: personalEmailAddress.toLowerCase(),
     personalMobileNumber,
   };
   const url = `${USER_API_URL}/users/save-member-additional-info`;

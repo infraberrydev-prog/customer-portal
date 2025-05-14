@@ -173,7 +173,7 @@ const AdditionalInfo = () => {
           motherMaidenFirstName: data.motherFirstName,
           motherMaidenMiddleName: data.motherMiddleName,
           motherMaidenLastName: data.motherLastName,
-          personalEmailAddress: data.personalEmail,
+          personalEmailAddress: data.personalEmail.toLowerCase(),
           personalMobileNumber: data.mobileNumber,
         };
         const response = await saveAdditionalInfo(payload);
