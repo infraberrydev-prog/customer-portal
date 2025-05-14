@@ -332,6 +332,8 @@ export interface ViewKppDependentInformation
 export interface MemberProfileDisplay {
   currentStep: number;
   isCompleted: boolean;
+  isConfirmed: boolean;
+  isVerified: boolean;
   memberProfile: iMemberDetails;
 }
 
