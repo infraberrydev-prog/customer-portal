@@ -1,4 +1,4 @@
-.mn-card-parent-container {
+.mn-main-card-parent-container {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -9,8 +9,6 @@
   &.mobile,
   &.tablet {
     width: 100%;
-    max-width: 385px;
-
     .mn-close-card {
       position: initial;
       margin-right: 20px;
@@ -21,31 +19,47 @@
         margin-right: 0px;
       }
     }
-
+    .mn-vmc-details-main-bg {
+      width: 345px;
+    }
     .other-card {
       top: 200px;
     }
 
-    .mn-card-details-container {
+    .mn-main-card-details-container {
       max-height: 80vh;
       display: flex;
       justify-content: center;
+      width: 100%;
     }
     .mn-card-thumbnail {
       max-width: 307px;
       width: 100%;
       overflow: auto;
+      .mn-medicard-thumbnail-card {
+        &.smallest {
+          height: 25px;
+          .mn-thumbnail-sitelogo-placeholder {
+            width: 15px;
+          }
+        }
+      }
+      .mn-mdeflex-other-card {
+        &.smallest {
+          height: 25px;
+        }
+      }
     }
   }
 }
-.mn-card-details-container {
+.mn-main-card-details-container {
   overflow: auto;
   height: 100%;
   max-height: 90vh;
   width: 345px;
   // max-width: 345px;
 }
-.mn-dialog:has(.mn-card-parent-container) {
+.mn-dialog:has(.mn-main-card-parent-container) {
   --border-radius: 0px;
   --background: trasparent;
   --box-shadow: none;
@@ -85,31 +99,21 @@
   bottom: 0px;
 }
 
-.mobile {
-  .mn-vmc-details-main-bg {
-    width: fit-content;
-  }
-}
-
 .member-card-flip-btn {
   margin-top: 16px !important;
 }
 .mn-vmc-details-main-bg {
   background: transparent;
-
-  .mn-vmc-details-cntr {
+  .mn-main-vmc-details-cntr {
     position: relative;
-    background: rgb(229, 232, 237);
     background: linear-gradient(
       180deg,
       rgba(229, 232, 237, 1) 0%,
       rgba(242, 244, 248, 1) 20%
     );
-    // border-bottom-right-radius: 12px;
-    // border-bottom-left-radius: 12px;
     border-radius: 12px;
     padding: 24px 15px 15px 15px;
-
+    width: 100%;
     .mn-vmc-bg-pattern {
       z-index: 0;
       left: 0;
@@ -313,7 +317,7 @@
     margin-top: 100px;
   }
 }
-ion-modal:has(.mn-card-details-container) {
+ion-modal:has(.mn-main-card-details-container) {
   --background: trasparent;
   --box-shadow: none;
 }

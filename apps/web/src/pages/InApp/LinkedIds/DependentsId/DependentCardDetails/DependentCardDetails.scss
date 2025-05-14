@@ -25,7 +25,9 @@
     .other-card {
       top: 200px;
     }
-
+    .mn-vmc-details-main-bg {
+      width: 345px;
+    }
     .mn-card-details-container {
       max-height: 80vh;
       display: flex;
@@ -85,11 +87,6 @@
   bottom: 0px;
 }
 
-.mobile {
-  .mn-vmc-details-main-bg {
-    width: fit-content;
-  }
-}
 .mn-vmc-details-main-bg {
   background: transparent;
 
