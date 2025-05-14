@@ -65,9 +65,9 @@ const MNViewMemberCardDetails = ({
           !(cards.length > 1) ? "disabled" : ""
         }`}
         onClick={() => {
-          if (cards.length > 1) {
+          if (cards.length > 1 && selectedThumbnail > 1) {
             setSelectedThumbnail(
-              selectedThumbnail >= cards.length ? selectedThumbnail - 1 : 1
+              selectedThumbnail > 1 ? selectedThumbnail - 1 : 1
             );
           }
 
