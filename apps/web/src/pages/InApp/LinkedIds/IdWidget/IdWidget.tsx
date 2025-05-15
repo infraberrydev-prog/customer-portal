@@ -265,6 +265,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 
           {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
             paginatedMemberLinkedIds.map((linkedId, index) => {
+            console.log("linked Id: ", linkedId);
               const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
@@ -389,7 +390,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                           {(idWidgetType === "verified" &&
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
-                            <div className={`mn-flex row ${breakpoint}`}>
+                            <div className={`mn-flex row gap-16 ${breakpoint}`}>
                               <MNKeyValuePair
                                 keyText={"Account Number"}
                                 value={!isEmpty(linkedId.accountNumber) ? maskNumber(linkedId.accountNumber) : "-"}
@@ -407,7 +408,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             </div>
                           ) : (
                             <div
-                              className={`mn-flex column wrap ${breakpoint}`}
+                              className={`mn-flex row gap-16 ${breakpoint}`}
                             >
                               <MNKeyValuePair
                                 keyText={

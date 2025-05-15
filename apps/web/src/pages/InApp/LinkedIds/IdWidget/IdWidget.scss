@@ -23,17 +23,26 @@
       .ids-container {
         display: flex;
         row-gap: 20px;
-        .mn-flex.row,
-        .mn-flex.column.wrap {
+        .mn-flex.row.gap-16 {
           .mn-key-pair-container {
             display: flex;
             column-gap: 10px;
             width: 100%;
-            max-width: 200px;
+            max-width: 250px;
           }
         }
-        .mn-flex.column.wrap {
+        .mn-flex.row.gap-16 {
+          .mn-key-pair-container {
+            display: flex;
+            column-gap: 10px;
+            width: 100%;
+            max-width: 250px;
+          }
           .mn-flex.column.gap-8 {
+            display: flex;
+            column-gap: 10px;
+            width: 100%;
+            max-width: 250px;
             .id-card-photo-display {
               color: #60656d;
               font-size: 14px;

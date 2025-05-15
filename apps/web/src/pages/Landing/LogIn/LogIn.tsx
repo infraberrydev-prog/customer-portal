@@ -78,7 +78,7 @@ const LogIn = () => {
       setIsVerifyError(true);
     }
   };
-console.log("breakpoint: ", breakpoint);
+
   return (
     <MNPageNavAnimation>
       <div className={`login-page-content ${breakpoint}`}>
