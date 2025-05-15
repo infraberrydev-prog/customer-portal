@@ -62,7 +62,8 @@
     .member-id-card-info {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 2px;
+      margin-bottom: 3px;
       z-index: 2;
       .id-card-number-name-cntnr {
         display: flex;
@@ -86,6 +87,7 @@
       color: #666668;
       font-size: 14px;
       font-weight: 600;
+      margin-bottom: 8px;
     }
 
     .mdeflex-img-bg {
@@ -116,9 +118,9 @@
       left: 0;
       bottom: 0;
       right: 0;
-      height: 90%;
-      width: 80%;
-      opacity: 0.15;
+      height: 100%;
+      width: 85%;
+      opacity: 0.1;
 
       &.mniDefault {
         opacity: 1;

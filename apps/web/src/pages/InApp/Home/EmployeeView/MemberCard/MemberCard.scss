@@ -40,7 +40,8 @@
   .member-id-card-info {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 2px;
+    margin-bottom: 3px;
     z-index: 2;
     .id-card-number-name-cntnr {
       display: flex;
@@ -50,6 +51,7 @@
         color: #666668;
         font-size: 14px;
         font-weight: 600;
+        margin-bottom: 4px;
       }
 
       .member-id-name {
@@ -114,14 +116,15 @@
 
   .mdeflex-img-company-watermark {
     position: absolute;
-    margin: 1rem;
-    padding: 1rem 1.5rem;
+    margin: auto;
     z-index: 1;
     top: 0;
     left: 0;
-    height: 90%;
-    width: 90%;
-    opacity: 0.15;
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    width: 82%;
+    opacity: 0.1;
     &.mniDefault {
       opacity: 1;
     }
