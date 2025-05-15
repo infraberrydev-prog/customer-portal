@@ -25,7 +25,7 @@ import { MNButton } from "../../../components/MNButton/MNButton";
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const { renderPage, setRenderPage, emailAddress } = useLoginStore();
+  const { renderPage, setRenderPage, emailAddress, notVerified } = useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
@@ -50,6 +50,8 @@ const LogIn = () => {
       goTo(ROUTES_URL.home.index);
     }
   }, [authUser]);
+
+  useEffect(() => {}, [notVerified]);
 
   const handleSubmit = async (otpCode: string) => {
     setIsVerifyError(false);
@@ -76,7 +78,7 @@ const LogIn = () => {
       setIsVerifyError(true);
     }
   };
-
+console.log("breakpoint: ", breakpoint);
   return (
     <MNPageNavAnimation>
       <div className={`login-page-content ${breakpoint}`}>
@@ -94,7 +96,7 @@ const LogIn = () => {
           >
             <SwiperSlide>
               <div className="login-verify-card-cntnr">
-                <div className="login-verify-cntnr mn-card secondary mn-border-color">
+                <div className={`login-verify-cntnr mn-card secondary mn-border-color ${ notVerified ? "notVerified" : ""}`}>
                   <LoginForm />
                   <div className="mn-divider vertical padded" />
                   <div className="verify-contents">
