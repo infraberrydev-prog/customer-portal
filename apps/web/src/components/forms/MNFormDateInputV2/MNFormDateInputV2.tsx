@@ -15,6 +15,7 @@ import "./MNFormDateInputV2.scss";
 import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import { useFormsStore } from "../../../stores/global/forms";
 import CustomSelect from "./CustomSelect/CustomSelect";
+import { useWindowSize } from "react-use";
 
 // Enable strict format parsing in dayjs
 dayjs.extend(customParseFormat);
@@ -71,7 +72,8 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
     clearErrors,
   } = useFormContext();
   const formLoading = useFormsStore((state) => state.formLoading);
-
+  const { height } = useWindowSize();
+  const isSmallDevice = height <= 667;
   const [typedValue, setTypedValue] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement>(null);
@@ -177,7 +179,7 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
 
         return (
           <div
-            className={`mn-date-picker ${className || ""}`}
+            className={`mn-date-picker ${isSmallDevice && "isSmallDevice"} ${className || ""}`}
             ref={datePickerRef}
           >
             {label && (
@@ -193,7 +195,7 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
               autocomplete="new-password"
               mode="md"
               maxlength={10}
-              placeholder="DD-MM-YYYY"
+              placeholder="DD-MMM-YYYY"
               readonly={isFormComponent && formLoading}
               className={`mn-form-v2-picker-input ${
                 errors[name] ? "ion-invalid" : ""
@@ -201,13 +203,13 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
               value={typedValue}
               onIonInput={(e) => {
                 if (disabled) return;
+                const inputVal = (e.target.value || "") as string;
                 clearErrors(name);
-                const inputVal = e.target.value || "";
                 setTypedValue(formatPartialDateInput(inputVal as string));
               }}
               onIonBlur={handleBlur}
               onKeyDown={(event: React.KeyboardEvent) => {
-                if (event.key === "Backspace") setTypedValue("");
+                // if (event.key === "Backspace") setTypedValue("");
                 if (event.key === " ") event.preventDefault();
               }}
               disabled={disabled}

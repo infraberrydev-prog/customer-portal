@@ -132,7 +132,7 @@ const StepOneConfirm = () => {
       </div>
       {hasEmploymentInfo && (
         <div className="details-section">
-          <div className="details-section-title"> Employement Information </div>
+          <div className="details-section-title"> Employment Information </div>
           <div className="details-section-content">
             <div className="mn-flex gap-8 confirm-identity-column">
               <MNKeyValuePair

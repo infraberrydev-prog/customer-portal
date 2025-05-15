@@ -277,7 +277,15 @@ const AdditionalInfo = () => {
             <MNFormInput {...mobileField} />
           </div>
         </div>
-        <div className="mn-flex column gap-8">
+        <div className="mn-flex row gap-8">
+          <MNButton
+            fill="outline"
+            color="primary"
+            onClick={() => setCurrentSteps(RENDER_PAGE.stepTwo)}
+            isFormComponent
+          >
+            Previous
+          </MNButton>
           <MNButton
             disabled={!isEmpty(formState.errors) || !isValid}
             onClick={() => {
@@ -286,14 +294,6 @@ const AdditionalInfo = () => {
             isFormComponent
           >
             Next
-          </MNButton>
-          <MNButton
-            fill="outline"
-            color="primary"
-            onClick={() => setCurrentSteps(RENDER_PAGE.stepTwo)}
-            isFormComponent
-          >
-            Previous
           </MNButton>
         </div>
       </FormProvider>

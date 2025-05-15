@@ -160,14 +160,7 @@ const ESigInfo = () => {
           You have already added your e-signature.
         </IonLabel>
       )}
-      <div className="mn-flex column gap-8">
-        {!eSigPhoto ? (
-          <MNButton onClick={handleSubmitESignature} disabled={!signatureReady}>
-            Confirm
-          </MNButton>
-        ) : (
-          <MNButton onClick={handleSubmitESignature}>Next</MNButton>
-        )}
+      <div className="mn-flex row gap-8">
         {isEmpty(eSigPhoto) ? (
           <MNButton
             fill="outline"
@@ -180,7 +173,6 @@ const ESigInfo = () => {
         ) : (
           <></>
         )}
-
         {!isEmpty(eSigPhoto) && (
           <MNButton
             fill="outline"
@@ -191,6 +183,13 @@ const ESigInfo = () => {
           >
             Previous
           </MNButton>
+        )}
+        {!eSigPhoto ? (
+          <MNButton onClick={handleSubmitESignature} disabled={!signatureReady}>
+            Confirm
+          </MNButton>
+        ) : (
+          <MNButton onClick={handleSubmitESignature}>Next</MNButton>
         )}
       </div>
     </div>

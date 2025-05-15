@@ -9,17 +9,16 @@
   .mn-input-label {
     font-weight: 400;
     line-height: 20px;
-    font-size: 16px;
+    font-size: 14px;
     align-self: flex-start;
-    .required {
-      color: var(--ion-color-danger);
-      margin-left: 4px;
-    }
-
-    &.isSmallDevice {
+    .isSmallDevice {
       font-size: 12px;
       margin-bottom: 4px;
       line-height: 16px;
+    }
+    .required {
+      color: var(--ion-color-danger);
+      margin-left: 4px;
     }
   }
 
