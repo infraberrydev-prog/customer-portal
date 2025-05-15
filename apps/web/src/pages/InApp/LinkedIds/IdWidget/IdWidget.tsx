@@ -265,7 +265,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 
           {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
             paginatedMemberLinkedIds.map((linkedId, index) => {
-              console.log("linkedId -- ", linkedId);
               const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
@@ -343,8 +342,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               idWidgetType === "verified" && (
                                 <div className="id-card-verified">
                                   <div className="id-type-label">
+                                    {/* Added this to fix "PhilHealth ID" due to linkedId.description being only "PhilHealth"*/}
                                     {" "}
-                                    {linkedId.description}{" "}
+                                    {linkedId.description === "PhilHealth" 
+                                    ? `${linkedId.description} ID` 
+                                    : linkedId.description}
+                                    {" "}
                                   </div>
                                   <div className="mn-flex gap-8">
                                     {idWidgetType === "verified" &&
@@ -387,13 +390,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
                             <div className={`mn-flex row ${breakpoint}`}>
-                              {linkedId.accountNumber &&
-                                !isEmpty(linkedId.accountNumber) && (
-                                  <MNKeyValuePair
-                                    keyText={"Account Number"}
-                                    value={maskNumber(linkedId.accountNumber)}
-                                  />
-                                )}
+                              <MNKeyValuePair
+                                keyText={"Account Number"}
+                                value={!isEmpty(linkedId.accountNumber) ? maskNumber(linkedId.accountNumber) : "-"}
+                              />
                               <MNKeyValuePair
                                 keyText={"Card Number"}
                                 value={maskNumber(linkedId.idNo)}
@@ -428,6 +428,15 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                   keyText="Date Verified"
                                   value={dayjs(
                                     linkedId?.dateVerified || ""
+                                  ).format(DEFAULT_DATE_FORMAT)}
+                                />
+                              )}
+
+                              {!linkedId.isVerified && (
+                                <MNKeyValuePair
+                                  keyText="Date Added"
+                                  value={dayjs(
+                                    linkedId?.dateCreated || ""
                                   ).format(DEFAULT_DATE_FORMAT)}
                                 />
                               )}

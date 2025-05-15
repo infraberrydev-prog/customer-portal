@@ -111,16 +111,14 @@ const ConfirmIdentity = () => {
             className="row-item"
             keyText="First Name"
             value={
-              initialProfileDetails?.memberProfile.profile.personal.firstName ||
-              "N/A"
+              initialProfileDetails?.memberProfile.profile.personal.firstName
             }
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Last Name"
             value={
-              initialProfileDetails?.memberProfile.profile.personal.lastName ||
-              "N/A"
+              initialProfileDetails?.memberProfile.profile.personal.lastName
             }
           />
         </div>
@@ -129,16 +127,14 @@ const ConfirmIdentity = () => {
             className="row-item"
             keyText="Middle Name"
             value={
-              initialProfileDetails?.memberProfile.profile.personal
-                .middleName || "N/A"
+              initialProfileDetails?.memberProfile.profile.personal.middleName
             }
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Extension / Suffix"
             value={
-              initialProfileDetails?.memberProfile.profile.personal.suffix ||
-              "N/A"
+              initialProfileDetails?.memberProfile.profile.personal.suffix
             }
           />
         </div>
@@ -146,18 +142,18 @@ const ConfirmIdentity = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Organization Name"
-            value={initialProfileDetails?.memberProfile.account.name || "N/A"}
-          />
-          <MNKeyValuePair
-            className="row-item"
-            keyText="Employee Number"
             value={
-              initialProfileDetails?.memberProfile
-                ? initialProfileDetails?.memberProfile.employmentInformation
-                    ?.employeeId
-                : "N/A"
+              initialProfileDetails?.memberProfile.account.name
             }
           />
+          {initialProfileDetails?.memberProfile?.account?.type?.code === "C" ?
+            <MNKeyValuePair
+              className="row-item"
+              keyText="Employee Number"
+              value={
+                initialProfileDetails?.memberProfile.employmentInformation?.employeeId
+              }
+            /> : <></> }
         </div>
       </div>
       {isCompletedSetup || isContinueSetup ? (

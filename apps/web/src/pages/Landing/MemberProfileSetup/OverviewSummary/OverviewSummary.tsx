@@ -220,10 +220,7 @@ const OverviewSummary = () => {
           />
         </div>
       </div>
-      <div className="mn-flex column gap-8">
-        <MNButton onClick={handleConfirm} isFormComponent>
-          Confirm
-        </MNButton>
+      <div className="mn-flex row gap-8">
         <MNButton
           fill="outline"
           color="primary"
@@ -233,6 +230,9 @@ const OverviewSummary = () => {
           isFormComponent
         >
           Previous
+        </MNButton>
+        <MNButton onClick={handleConfirm} isFormComponent>
+          Confirm
         </MNButton>
       </div>
     </div>
