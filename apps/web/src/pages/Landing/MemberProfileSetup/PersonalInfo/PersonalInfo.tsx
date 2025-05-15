@@ -56,7 +56,7 @@ const PersonalInfo = () => {
     <div className={`step-1-card ${breakpoint}`}>
       <div className="confirm-container step-one">
         <div className="form-title-desc dark">
-          <IonLabel className="form-title">Member Profile Setup</IonLabel>
+          <IonLabel className="form-title"> Member Profile Setup </IonLabel>
           <IonLabel className="form-desc"> Is your data correct? </IonLabel>
         </div>
         <>
