@@ -50,7 +50,7 @@ const DependentsId = () => {
       handleSetTotalRows(dependentDataResp.length);
       handleSetTotalPages(Math.ceil(dependentDataResp.length / 3));
     }
-  }, [dependentDataResp]);
+  }, [dependentDataResp, breakpoint]);
 
   if (renderPage !== RENDER_PAGE_IDS.dependent) return;
 
@@ -62,7 +62,7 @@ const DependentsId = () => {
   }, [page, dependentDataResp]);
 
   return (
-    <div className="di-slide-container">
+    <div className={`di-slide-container ${breakpoint}`}>
       <IonLabel className="di-title">Dependent IDs</IonLabel>
       {isLoading ? (
         <div className="di-loading-spinner">
