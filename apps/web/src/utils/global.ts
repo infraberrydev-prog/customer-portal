@@ -77,9 +77,21 @@ export const stopTokenExpiryCheck = () => {
 export const formatContactNumber = (contactNumber: string) => {
   if (!contactNumber) return;
 
-  return contactNumber.startsWith("0")
-    ? `+63${contactNumber.slice(1)}`
-    : `+63${contactNumber}`;
+  const normalized = contactNumber.replace(/[\s\-()]/g, "");
+
+  if (normalized.startsWith("+63")) {
+    return normalized;
+  }
+
+  if (normalized.startsWith("0")) {
+    return `+63${normalized.slice(1)}`;
+  }
+
+  if (normalized.startsWith("63")) {
+    return `+${normalized}`;
+  }
+
+  return `+63${normalized}`;
 };
 
 export const formatCardNumber = (cardNumber: string) => {

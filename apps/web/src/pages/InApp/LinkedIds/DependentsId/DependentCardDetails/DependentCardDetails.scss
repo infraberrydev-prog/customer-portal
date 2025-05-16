@@ -213,17 +213,19 @@
       flex-direction: column;
       .e-signature-cntr {
         display: flex;
-        justify-content: center;
+        justify-content: flex-end;
         flex-direction: column;
         margin-bottom: 10px;
-
+        position: relative;
         align-items: center;
+        height: 50px;
         .e-sign-photo {
-          width: 45px;
-          margin-top: 10px;
-          // margin-bottom: -15px;
+          width: 100px;
+          position: absolute;
+          top: 50%;
         }
         .e-sign-label {
+          position: relative;
           color: #666668;
           font-weight: 400;
           font-size: 12px;

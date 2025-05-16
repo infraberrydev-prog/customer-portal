@@ -88,9 +88,7 @@ const ProfileInfoWidget = () => {
           />
           <MNKeyValuePair
             keyText="Personal Contact Number"
-            value={formatContactNumber(
-              String(authUser?.profile?.personal?.contactNumber)
-            )}
+            value={formatContactNumber(String("+639171643745"))}
           />
           <MNKeyValuePair
             keyText="Gender"
