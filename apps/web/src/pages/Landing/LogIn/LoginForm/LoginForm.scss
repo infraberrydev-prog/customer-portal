@@ -6,6 +6,50 @@
   height: 100%;
   gap: 26px;
   justify-content: center;
+  padding: 0 16px;
+  min-height: 350px;
+  &.notVerified {
+    .form-title-desc.dark {
+      .login-warning {
+        width: 100%;
+        min-height: 64px;
+        transition: opacity 0.3s ease;
+        &.tablet {
+          .warning-icon {
+            height: 32px;
+            width: 32px;
+          }
+          .warning-msg {
+            font-size: 16px;
+          }
+        }
+        &.mobile {
+          .warning-icon {
+            height: 40px;
+            width: 40px;
+          }
+          .warning-msg {
+            font-size: 14px;
+          }
+        }
+        .warning-icon {
+          height: 48px;
+          width: 48px;
+        }
+        .warning-msg {
+          padding: 10px 16px;
+          background-color: #fae6e6;
+          color: #c90000;
+          border: solid 1px #c90000;
+          border-radius: 10px;
+          font-size: 14px;
+          .warning-login-msg {
+            text-align: left;
+          }
+        }
+      }
+    }
+  }
   .form-title-desc {
     display: flex;
     flex-direction: column;
@@ -39,23 +83,10 @@
         line-height: 19.6px;
       }
     }
-  }
-}
-
-.login-warning {
-  .warning-icon {
-    height: 30px;
-    width: 30px;
-  }
-  .warning-msg {
-    padding: 10px;
-    background-color: #fae6e6;
-    color: #c90000;
-    border: solid 1px #c90000;
-    border-radius: 10px;
-    font-size: 12px;
-    .warning-login-msg {
-      text-align: left;
+    .mn-policies-container.text-center.dark {
+      .highlight-text {
+        color: #13ADEA;
+      }
     }
   }
 }

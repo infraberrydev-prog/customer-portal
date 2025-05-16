@@ -6,12 +6,15 @@ export interface State {
   setRenderPage: (renderPage: number) => void;
 
   emailAddress: string;
-  emailAddressDisplay: string,
+  emailAddressDisplay: string;
   password: string;
   setEmailAddress: (emailAddress: string) => void;
   setEmailAddressDisplay: (emailAddressDisplay: string) => void;
   setPassword: (password: string) => void;
   resetLoginStore: () => void;
+
+  notVerified: boolean;
+  setNotVerified: (notVerified: boolean) => void;
 }
 
 export const useLoginStore = createWithEqualityFn<State>((set) => ({
@@ -29,4 +32,7 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
     emailAddressDisplay: "",
     password: "",
   }),
+
+  notVerified: false,
+  setNotVerified: (notVerified: boolean) => set({ notVerified }),
 }));

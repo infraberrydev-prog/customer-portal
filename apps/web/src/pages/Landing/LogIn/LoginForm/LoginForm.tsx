@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useMemo } from "react";
 import "./LoginForm.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
@@ -22,6 +22,7 @@ import {
 } from "../../../../utils/lib/validations";
 import { alertCircleOutline } from "ionicons/icons";
 import { IonIcon, IonLabel } from "@ionic/react";
+import { useBreakpoint } from "../../../../utils/global";
 
 interface iLogInForm {
   emailAddress: string;
@@ -29,7 +30,7 @@ interface iLogInForm {
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setRenderPage, setEmailAddress, setEmailAddressDisplay } =
+  const { setRenderPage, setEmailAddress, setEmailAddressDisplay, notVerified, setNotVerified } =
     useLoginStore();
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
@@ -39,8 +40,7 @@ const LoginForm = () => {
     },
   });
   const { handleSubmit, watch } = useFormMethods;
-  const [notVerified, setNotverified] = useState<boolean>(false);
-  // const breakpoint = useBreakpoint();
+  const breakpoint = useBreakpoint();
 
   const emailField: MNFormInputProps = {
     label: "Email Address",
@@ -97,14 +97,14 @@ const LoginForm = () => {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("error Login -- ", errorResp);
       setFormLoading(false);
-      setNotverified(true);
+      setNotVerified(true);
     }
   };
 
   const errorBanner = useMemo(() => {
     return notVerified ? (
-      <div className="login-warning">
-        <div className="warning-msg mn-flex row item-center gap-8">
+      <div className={`login-warning ${breakpoint}`}>
+        <div className="warning-msg mn-flex row item-center gap-16">
           <IonIcon
             src={alertCircleOutline}
             color="danger"
@@ -120,10 +120,10 @@ const LoginForm = () => {
     ) : (
       <></>
     );
-  }, [notVerified]);
+  }, [notVerified, breakpoint]);
 
   return (
-    <div className="login-form-contents">
+    <div className={`login-form-contents ${notVerified ? "notVerified" : ""}`}>
       <div className="form-title-desc dark">
         <div className="form-title">{`Login`}</div>
         <div className="form-desc">Enter your credentials to continue</div>
