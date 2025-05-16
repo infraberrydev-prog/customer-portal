@@ -294,11 +294,3 @@ export const maskNumber = (text?: string): string => {
   // Return in grouped format (optional): default 4-digit blocks
   return masked.replace(/(.{4})/g, "$1 ").trim();
 };
-
-export const formatCardNumber = (text?: string): string => {
-  if (!text) return "";
-
-  const digits = String(text || "").replace(/\D/g, "");
-  if (digits.length < 4) return digits;
-  return digits.replace(/(.{4})/g, "$1 ").trim();
-};
