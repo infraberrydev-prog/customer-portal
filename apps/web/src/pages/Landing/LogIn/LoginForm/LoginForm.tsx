@@ -126,7 +126,7 @@ const LoginForm = () => {
     <div className={`login-form-contents ${notVerified ? "notVerified" : ""}`}>
       <div className="form-title-desc dark">
         <div className="form-title">{`Login`}</div>
-        <div className="form-desc">Enter your credentials to continue</div>
+        <div className="form-desc"> Enter your credentials to continue. </div>
         {errorBanner}
       </div>
       <div className="form-fields">
