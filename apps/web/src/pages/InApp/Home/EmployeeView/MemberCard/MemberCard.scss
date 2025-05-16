@@ -102,14 +102,17 @@
       width: 64px;
       &.placeholder {
         width: 100%;
-        max-width: 100px;
-        max-height: 50px;
+        max-width: 120px;
+        max-height: 32px;
+        object-fit: contain;
+        object-position: left;
       }
       &::part(image) {
         width: 100%;
         max-width: 120px;
         max-height: 32px;
         object-fit: contain;
+        object-position: left;
       }
     }
   }
