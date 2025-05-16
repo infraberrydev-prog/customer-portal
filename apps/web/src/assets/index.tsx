@@ -62,6 +62,10 @@ import TaguigLogo from "./locationLogos/taguig.svg?react";
 import CareTechLogo from "./kpp/caretech-logo.svg?react";
 import MNIWatermark from "./mniWatermark.svg?react";
 
+import IdCard from "./identity-card-icon.svg?react";
+import DependentCard from "./dependent-id-card-icon.svg?react";
+import Profile from "./profile-icon.svg?react";
+
 export {
   MNIWatermark,
   SiteLogo,
@@ -123,4 +127,7 @@ export {
   VerifiedGreenIcon,
   CareTechLogo,
   CardLogo,
+  IdCard,
+  DependentCard,
+  Profile,
 };

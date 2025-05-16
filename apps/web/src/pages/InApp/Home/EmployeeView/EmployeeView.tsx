@@ -21,23 +21,49 @@ import {
   getMemberAccountDetails,
 } from "services/memberManagement";
 import { useMemberAccountDetailsStore } from "./store";
+import { IdCard, DependentCard, Profile } from "assets/index";
+import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
+import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 
 const HOME_OPTIONS = [
   {
     title: "View Your Verified IDs",
     url: ROUTES_URL.memberLinkedIds.index,
+    logo: IdCard,
   },
   {
-    title: "View Your \n\n Linked IDs",
+    title: "View Your Others IDs",
     // message: "Explore our range of products and services",
     url: ROUTES_URL.memberLinkedIds.index,
+    logo: DependentCard,
   },
   {
-    title: "View Your \n\n Profile",
+    title: "View Your Profile",
     // message: "Update your personal information",
     url: ROUTES_URL.profile.index,
+    logo: Profile,
   },
 ];
+
+const HOME_OPTIONS_PAYOR = [
+  {
+    title: "View Your Verified IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: IdCard,
+  },
+  {
+    title: "View Your Dependents IDs",
+    // message: "Explore our range of products and services",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: DependentCard,
+  },
+  {
+    title: "View Your Profile",
+    // message: "Update your personal information",
+    url: ROUTES_URL.profile.index,
+    logo: Profile,
+  },
+]
 
 const DEFAULT_CARD = [
   {
@@ -50,6 +76,8 @@ const EmployeeView = () => {
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
+  const { setRenderPage } = useIdWidgetStore();
+  const isPayor = isEmpty(authUser?.employmentInformation);
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
@@ -147,14 +175,23 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {HOME_OPTIONS.map((option, index) => (
+            {(isPayor ? HOME_OPTIONS_PAYOR : HOME_OPTIONS).map((option, index) => (
               <div className="employee-option" key={index}>
                 <IonLabel
                   className="home-option-title"
                   onClick={() => {
+                    if (index == 0) {
+                      setRenderPage(RENDER_PAGE_IDS.verified);
+                    }
+                    if (index == 1) {
+                      setRenderPage(isPayor ? 
+                        RENDER_PAGE_IDS.dependent : 
+                        RENDER_PAGE_IDS.other);
+                    }                    
                     goTo(option.url);
                   }}
                 >
+                  <option.logo/>
                   {option.title}
                 </IonLabel>
                 {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}

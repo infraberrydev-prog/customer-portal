@@ -40,17 +40,17 @@ const MemberCertificate = () => {
                 <div className="mc-row name">
                   <KeyValuePair
                     keyText="Full Name"
-                    value={memberData?.memberDetails?.name || ""}
+                    value={memberData?.memberDetails?.name || "-"}
                   />
                 </div>
                 <div className="mc-row">
                   <KeyValuePair
                     keyText="Gender"
-                    value={memberData?.memberDetails?.gender || ""}
+                    value={memberData?.memberDetails?.gender || "-"}
                   />
                   <KeyValuePair
                     keyText="Date of Birth"
-                    value={memberData?.memberDetails?.dateOfBirth || ""}
+                    value={memberData?.memberDetails?.dateOfBirth || "-"}
                   />
                 </div>
               </div>
@@ -65,33 +65,33 @@ const MemberCertificate = () => {
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Updated Email Address</div>
                   <div>
-                    {memberData?.memberDetails?.updatedEmailAddress && (
-                      <VerifiedGreenIcon />
-                    )}
+                    {memberData?.memberDetails?.updatedEmailAddress ?
+                      (<VerifiedGreenIcon />) : <>{"-"}</>
+                    }
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Updated Mobile Number</div>
                   <div>
-                    {memberData?.memberDetails?.updatedMobileNumber && (
-                      <VerifiedGreenIcon />
-                    )}
+                    {memberData?.memberDetails?.updatedMobileNumber ? 
+                      (<VerifiedGreenIcon />) : <>{"-"}</>
+                    }
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Facial Recognition</div>
                   <div>
-                    {memberData?.memberDetails?.hasFaceBio && (
-                      <VerifiedGreenIcon />
-                    )}
+                    {memberData?.memberDetails?.hasFaceBio ? 
+                      (<VerifiedGreenIcon />) : <strong>{"-"}</strong>
+                    }
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">E-signature</div>
                   <div>
-                    {memberData?.memberDetails?.hasEsignature && (
-                      <VerifiedGreenIcon />
-                    )}
+                    {memberData?.memberDetails?.hasEsignature ? 
+                      (<VerifiedGreenIcon />) : <>{"-"}</>
+                    }
                   </div>
                 </div>
               </div>

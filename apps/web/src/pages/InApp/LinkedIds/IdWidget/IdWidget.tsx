@@ -80,7 +80,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         accountNumber: memberData.accountNumber.toString() ?? "",
         type: "MemberCard",
         description:
-          memberData.payor && !isEmpty(memberData.payor)
+          memberData.payor && isEmpty(authUser?.employmentInformation)
             ? memberData.payor
             : memberData.employmentCompany,
         isVerified: true,
