@@ -107,37 +107,38 @@ const MNViewMemberCardDetails = ({
                       )}
                       <MediflexWatermark className="mn-vmc-watermark" />
                     </div>
-                    <div className="mn-vmc-card-info">
-                      <div className="mn-vmc-personal-card-info">
-                        <IonLabel className="mn-vmc-member-name">
-                          {data.firstName}{" "}
-                          {`${
-                            data.middleName
-                              ? `${data.middleName?.charAt(0)}.`
-                              : ""
-                          }`}{" "}
-                          {data.lastName}
-                        </IonLabel>
-                        <IonLabel className="mn-vmc-member-id">
-                          <span>
-                            {isVisible
-                              ? formatCardNumber(
+                  </div>
+                  <div className="mn-vmc-card-info">
+                    <div className="mn-vmc-personal-card-info">
+                      <IonLabel className="mn-vmc-member-name">
+                        {data.firstName}{" "}
+                        {`${
+                          data.middleName
+                            ? `${data.middleName?.charAt(0)}.`
+                            : ""
+                        }`}{" "}
+                        {data.lastName}
+                      </IonLabel>
+                      <IonLabel className="mn-vmc-member-id">
+                        <span>
+                          {isVisible
+                            ? formatCardNumber(
                                 memberAccountDetails?.card_number || ""
-                              ) : maskNumber(
+                              )
+                            : maskNumber(
                                 memberAccountDetails?.card_number || ""
                               )}
-                          </span>
+                        </span>
 
-                          <IonIcon
-                            className="mn-vmc-member-eye-icon"
-                            onClick={toggleVisibility}
-                            icon={isVisible ? eyeOutline : eyeOffOutline}
-                          />
-                        </IonLabel>
-                        <IonLabel className="mn-vmc-member-id-label">
-                          Card Number
-                        </IonLabel>
-                      </div>
+                        <IonIcon
+                          className="mn-vmc-member-eye-icon"
+                          onClick={toggleVisibility}
+                          icon={isVisible ? eyeOutline : eyeOffOutline}
+                        />
+                      </IonLabel>
+                      <IonLabel className="mn-vmc-member-id-label">
+                        Card Number
+                      </IonLabel>
                     </div>
                   </div>
                 </div>

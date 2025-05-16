@@ -142,28 +142,28 @@ const DependentCardDetails = ({
                   )}
                   <MediflexWatermark className="mn-vmc-watermark" />
                 </div>
-                <div className="mn-vmc-card-info">
-                  <div className="mn-vmc-personal-card-info">
-                    <IonLabel className="mn-vmc-member-name">
-                      {data?.data.name}
-                    </IonLabel>
-                    <IonLabel className="mn-vmc-member-id">
-                      <span>
-                        {isVisible
-                          ? data?.data?.card_number
-                          : maskNumber(data?.data?.card_number || "")}
-                      </span>
+              </div>
+              <div className="mn-vmc-card-info">
+                <div className="mn-vmc-personal-card-info">
+                  <IonLabel className="mn-vmc-member-name">
+                    {data?.data.name}
+                  </IonLabel>
+                  <IonLabel className="mn-vmc-member-id">
+                    <span>
+                      {isVisible
+                        ? data?.data?.card_number
+                        : maskNumber(data?.data?.card_number || "")}
+                    </span>
 
-                      <IonIcon
-                        className="mn-vmc-member-eye-icon"
-                        onClick={toggleVisibility}
-                        icon={isVisible ? eyeOutline : eyeOffOutline}
-                      />
-                    </IonLabel>
-                    <IonLabel className="mn-vmc-member-id-label">
-                      Card Number
-                    </IonLabel>
-                  </div>
+                    <IonIcon
+                      className="mn-vmc-member-eye-icon"
+                      onClick={toggleVisibility}
+                      icon={isVisible ? eyeOutline : eyeOffOutline}
+                    />
+                  </IonLabel>
+                  <IonLabel className="mn-vmc-member-id-label">
+                    Card Number
+                  </IonLabel>
                 </div>
               </div>
             </div>
