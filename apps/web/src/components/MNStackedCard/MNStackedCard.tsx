@@ -10,6 +10,7 @@ import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
+import { maskNumber } from "../../utils/lib/common";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
@@ -27,13 +28,6 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
   const { authUser } = useAuthStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-
-  const maskNumber = (text: string) => {
-    return text.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
-  };
 
   const sortedCards = [...cards].sort((a, b) => {
     if (a.type === "MemberCard") return 1;

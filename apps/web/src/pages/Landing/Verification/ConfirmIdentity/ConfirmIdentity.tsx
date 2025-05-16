@@ -83,8 +83,8 @@ const ConfirmIdentity = () => {
               <IonIcon icon={informationCircleOutline} size="large" />
             </div>
             <IonLabel className="confirm-alert-text">
-              It looks like you've already completed your profile setup. If you
-              have any questions or concerns, please contact the support team.
+              It looks like you have already completed your profile setup. If you
+              have any concerns, please contact the HR department.
             </IonLabel>
           </div>
         )}
