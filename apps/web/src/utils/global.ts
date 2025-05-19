@@ -4,9 +4,9 @@ import { createBreakpoint } from "react-use";
 import { iFormSearchDropdownProps } from "../types/Global/global";
 
 export const useBreakpoint = createBreakpoint({
-  mobile: 350,
+  mobile: 340,
   laptop: 1025,
-  tablet: 768,
+  tablet: 415,
 });
 
 export const DEFAULT_COUNTRY_CODE = "PH";
