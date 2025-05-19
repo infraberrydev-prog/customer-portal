@@ -413,7 +413,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                 keyText={
                                   linkedId.type ===
                                   VERIFY_IDS_CONFIG.philHealthId.id
-                                    ? "Philhealth Number"
+                                    ? "Card Number"
                                     : "ID Number"
                                 }
                                 value={
