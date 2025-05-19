@@ -9,22 +9,18 @@
   overflow: hidden;
   &.mobile {
     position: relative;
-    height: calc(100vh + 10vh);
-    padding-top: 40px;
-    margin: auto;
+    margin: 4rem 0 0 0;
     .login-verify-cntnr {
       flex-direction: column;
       height: 100%;
-      padding-top: calc(0.75rem + 20px);
     }
   }
   &.tablet {
-    height: calc(100vh + 120px);
-    padding: 0px 16px 0px 16px;
+    height: 100vh;
+    margin: 3rem 0 0 0;
     .login-verify-cntnr {
       flex-direction: column;
       height: 100%;
-      padding-top: 4rem;
       .mn-divider {
         margin: 4px 0px;
       }
@@ -32,17 +28,24 @@
   }
   &.mobile,
   &.tablet {
-    .login-verify-cntnr {
-      flex-direction: column;
-      //height: 100%;
-      &.mn-card.secondary.mn-border-color {
-        &.notVerified {
-          height: auto;
+    height: 100vh;
+    padding: 24px;
+    .login-verify-card-cntnr {
+      padding-top: 5rem;
+      .login-verify-cntnr {
+        flex-direction: column;
+        &.mn-card.secondary.mn-border-color {
+          &.notVerified {
+            height: auto;
+          }
         }
-      }
-      .mn-divider {
-        height: 1px;
-        width: 100%;
+        .login-form-contents {
+          padding: 20px 16px;
+        }
+        .mn-divider {
+          height: 1px;
+          width: 100%;
+        }
       }
     }
     .verify-contents {
@@ -102,6 +105,7 @@
           font-size: 28px;
           font-weight: 800;
           line-height: 38px;
+          text-align: center;
         }
         .verify-content-desc {
           font-size: 16px;
