@@ -63,10 +63,13 @@ const MNStepper: React.FC<StepperProps> = ({ stepHeader, enableStepClick }) => {
                     {" "}
                     Step {stepIndex + 1}{" "}
                   </div>
-                  <div className="mn-stepper-label-contents-description">
-                    {" "}
-                    {stepHeader[stepContent]}{" "}
-                  </div>
+                  { breakpoint != "mobile" ? 
+                    <div className="mn-stepper-label-contents-description">
+                      {" "}
+                      {stepHeader[stepContent]}{" "}
+                    </div>
+                    : <></>
+                  }
                 </div>
               </div>
             </div>
