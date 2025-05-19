@@ -6,7 +6,7 @@ import { iFormSearchDropdownProps } from "../types/Global/global";
 export const useBreakpoint = createBreakpoint({
   mobile: 340,
   laptop: 1025,
-  tablet: 415,
+  tablet: 431,
 });
 
 export const DEFAULT_COUNTRY_CODE = "PH";
