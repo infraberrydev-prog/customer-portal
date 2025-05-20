@@ -37,6 +37,7 @@ const Profile = () => {
             idWidgetType="verified"
             memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
             hideActionBtn={true}
+            showButtonViewIds
           />
         </div>
       </div>

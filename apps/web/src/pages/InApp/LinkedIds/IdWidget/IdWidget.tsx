@@ -43,6 +43,7 @@ interface IdWidgetProps {
   idWidgetType?: "verified" | "dependent" | "other";
   memberLinkedIds?: iMemberLinkedId[];
   hideActionBtn?: boolean;
+  showButtonViewIds?: boolean;
 }
 
 const IdWidget: React.FC<IdWidgetProps> = ({
@@ -50,6 +51,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   idWidgetType,
   memberLinkedIds,
   hideActionBtn,
+  showButtonViewIds,
 }) => {
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -260,6 +262,18 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   Verify an ID
                 </MNButton>
               )}
+              {showButtonViewIds && (
+                <MNButton
+                  className="add-ids-btn"
+                  fill="outline"
+                  color="primary"
+                  onClick={() => {
+                    goTo(ROUTES_URL.memberLinkedIds.index);
+                  }}
+                >
+                  View Your Linked IDs
+                </MNButton>
+              )}
             </div>
           </div>
 
@@ -342,12 +356,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               idWidgetType === "verified" && (
                                 <div className="id-card-verified">
                                   <div className="id-type-label">
-                                    {/* Added this to fix "PhilHealth ID" due to linkedId.description being only "PhilHealth"*/}
-                                    {" "}
-                                    {linkedId.description === "PhilHealth" 
-                                    ? `${linkedId.description} ID` 
-                                    : linkedId.description}
-                                    {" "}
+                                    {/* Added this to fix "PhilHealth ID" due to linkedId.description being only "PhilHealth"*/}{" "}
+                                    {linkedId.description === "PhilHealth"
+                                      ? `${linkedId.description} ID`
+                                      : linkedId.description}{" "}
                                   </div>
                                   <div className="mn-flex gap-8">
                                     {idWidgetType === "verified" &&
@@ -392,7 +404,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             <div className={`mn-flex row gap-16 ${breakpoint}`}>
                               <MNKeyValuePair
                                 keyText={"Account Number"}
-                                value={!isEmpty(linkedId.accountNumber) ? maskNumber(linkedId.accountNumber) : "-"}
+                                value={
+                                  !isEmpty(linkedId.accountNumber)
+                                    ? maskNumber(linkedId.accountNumber)
+                                    : "-"
+                                }
                               />
                               <MNKeyValuePair
                                 keyText={"Card Number"}
@@ -406,9 +422,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               />
                             </div>
                           ) : (
-                            <div
-                              className={`mn-flex row gap-16 ${breakpoint}`}
-                            >
+                            <div className={`mn-flex row gap-16 ${breakpoint}`}>
                               <MNKeyValuePair
                                 keyText={
                                   linkedId.type ===
