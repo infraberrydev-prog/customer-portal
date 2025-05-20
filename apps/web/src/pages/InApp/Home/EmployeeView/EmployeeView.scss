@@ -105,6 +105,7 @@
         align-items: flex-start;
         row-gap: 24px;
         width: 100%;
+        border-radius: 0px;
       }
       .card-container {
         flex-direction: column;
@@ -117,10 +118,10 @@
           .home-option-title {
             display: flex;
             flex-direction: row;
-            justify-content: center;
+            justify-content: left;
             align-items: center;
             column-gap: 8px;
-            font-size: 20px;
+            font-size: 18px;
             line-height: 28px;
             width: 100%;
           }
