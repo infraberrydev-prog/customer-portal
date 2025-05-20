@@ -125,19 +125,19 @@ $active-color: #13adea;
       .mn-stepper-container {
         .mn-stepper-progress-bar {
           .active-overlay-circle {
-            width: 8vw;
-            height: 8vw;
+            width: 2.75rem;
+            height: 2.75rem;
           }
 
           .circle,
           .circle.active,
           .circle.completed {
-            width: 7.5vw;
-            height: 7.5vw;
+            width: 2rem;
+            height: 2rem;
 
             .inner-circle {
-              width: 2.5vw;
-              height: 2.5vw;
+              width: 0.6rem;
+              height: 0.6rem;
             }
           }
 
@@ -148,7 +148,7 @@ $active-color: #13adea;
         }
 
         .mn-stepper-label {
-          font-size: 3vw;
+          font-size: 16px;
           .mn-stepper-label-contents-description {
             align-items: center;
             font-size: 2.5vw;
