@@ -28,10 +28,9 @@
   }
   &.mobile,
   &.tablet {
-    height: 100vh;
+    // height: 100vh;
     padding: 24px;
     .login-verify-card-cntnr {
-      padding-top: 5rem;
       .login-verify-cntnr {
         flex-direction: column;
         &.mn-card.secondary.mn-border-color {
@@ -52,9 +51,16 @@
       margin-top: 0px;
       padding-top: 0px;
       margin-bottom: 30px;
+      .verify-content-title {
+        font-size: 26px !important;
+      }
+      .verify-content-desc {
+        font-size: 14px !important;
+      }
     }
     .login-form-container {
       row-gap: 24px;
+      height: 100%;
       .login-form-logo {
         height: 32px;
         width: 244px;
@@ -143,6 +149,4 @@
   justify-content: center;
   row-gap: 24px;
   width: 100%;
-  height: 110vh;
-  padding-bottom: 50px;
 }
