@@ -93,6 +93,7 @@ const LoginForm = () => {
         setRenderPage(RENDER_PAGE.otp);
       }
       setFormLoading(false);
+      setNotVerified(false);
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("error Login -- ", errorResp);
