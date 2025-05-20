@@ -44,6 +44,7 @@ interface IdWidgetProps {
   memberLinkedIds?: iMemberLinkedId[];
   hideActionBtn?: boolean;
   showButtonViewIds?: boolean;
+  showPagination?: boolean;
 }
 
 const IdWidget: React.FC<IdWidgetProps> = ({
@@ -52,6 +53,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   memberLinkedIds,
   hideActionBtn,
   showButtonViewIds,
+  showPagination = true,
 }) => {
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -527,7 +529,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
             </div>
           )}
         </div>
-        {!isEmpty(allLinkedIds) ? (
+        {!isEmpty(allLinkedIds) && showPagination ? (
           <MNPagination
             totalRows={totalRows}
             currentPage={page ?? 1}

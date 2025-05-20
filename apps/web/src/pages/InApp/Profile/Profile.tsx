@@ -38,6 +38,7 @@ const Profile = () => {
             memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
             hideActionBtn={true}
             showButtonViewIds
+            showPagination={false}
           />
         </div>
       </div>
