@@ -269,7 +269,7 @@ const DetailsForm = () => {
                     href={`${MAIN_WEB_URL}terms-and-conditions`}
                     target="_blank"
                   >
-                    Terms & Condition
+                    <b>Terms & Condition</b>
                   </a>{" "}
                   and{" "}
                   <a
@@ -277,7 +277,7 @@ const DetailsForm = () => {
                     href={`${MAIN_WEB_URL}privacy-policy`}
                     target="_blank"
                   >
-                    Data Privacy Policy
+                    <b>Data Privacy Policy</b>
                   </a>
                   .
                 </IonLabel>

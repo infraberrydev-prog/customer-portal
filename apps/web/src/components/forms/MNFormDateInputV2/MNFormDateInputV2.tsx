@@ -179,11 +179,11 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
 
         return (
           <div
-            className={`mn-date-picker ${isSmallDevice && "isSmallDevice"} ${className || ""}`}
+            className={`mn-date-picker ${className || ""}`}
             ref={datePickerRef}
           >
             {label && (
-              <IonLabel className="mn-input-label">
+              <IonLabel className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}>
                 {label}
                 {showRequiredMarker && <span className="required">*</span>}
               </IonLabel>
