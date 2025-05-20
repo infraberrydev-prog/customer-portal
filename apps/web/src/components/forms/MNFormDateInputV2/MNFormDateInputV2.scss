@@ -11,7 +11,7 @@
     line-height: 20px;
     font-size: 14px;
     align-self: flex-start;
-    .isSmallDevice {
+    &.isSmallDevice {
       font-size: 12px;
       margin-bottom: 4px;
       line-height: 16px;
@@ -31,9 +31,9 @@
     --highlight-color-focused: rgba(82, 160, 255, 0.555);
     font-size: 15px;
     color: #1f2328;
-    &.isSmallDevice {
-      // min-height: 36px !important; // remove this for small devices
-    }
+    // &.isSmallDevice {
+    //   // min-height: 36px !important; // remove this for small devices
+    // }
     &.has-focus {
       border-radius: 10px;
       box-shadow: 0px 0px 0px 4px #c4e9ff97 !important;

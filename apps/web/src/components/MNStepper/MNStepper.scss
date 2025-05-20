@@ -149,10 +149,6 @@ $active-color: #13adea;
 
         .mn-stepper-label {
           font-size: 16px;
-          .mn-stepper-label-contents-description {
-            align-items: center;
-            font-size: 2.5vw;
-          }
         }
       }
     }
@@ -188,9 +184,11 @@ $active-color: #13adea;
         }
 
         .mn-stepper-label {
-          .mn-stepper-label-contents-title,
+          .mn-stepper-label-contents-title {
+            font-size: 16px;
+          }
           .mn-stepper-label-contents-description {
-            font-size: 1.75vw;
+            font-size: 12px;
           }
         }
       }

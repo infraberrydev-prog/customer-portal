@@ -32,11 +32,12 @@
   display: flex;
   align-items: center;
   gap: 4px;
+  justify-content: center;
   .mn-no-checkbox {
     &::part(container) {
-      height: 12px;
-      width: 12px;
-      --border-color: var(--ion-color-dark);
+      height: 11px;
+      width: 11px;
+      --border-color: var(--ion-color-step-300, var(--ion-background-color-step-300, #b3b3b3));
       --border-width: 1px;
       --background-checked: var(--ion-color-dark);
       --border-color-checked: var(--ion-color-primary);
@@ -47,6 +48,7 @@
   .mn-no-check-label {
     font-size: 10px;
     color: #1f2328;
+    margin-right: 1.5px;
   }
 }
 .mn-input-label {
@@ -78,9 +80,9 @@
   --highlight-color-focused: rgba(82, 160, 255, 0.555);
   font-size: 15px;
   color: #1f2328;
-  &.isSmallDevice {
-    // min-height: 36px !important; // remove this for small devices
-  }
+  // &.isSmallDevice {
+  //   // min-height: 36px !important; // remove this for small devices
+  // }
   &.has-focus {
     border-radius: 10px;
     box-shadow: 0px 0px 0px 4px #c4e9ff97 !important;
