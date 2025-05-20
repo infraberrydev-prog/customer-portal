@@ -8,6 +8,11 @@
   align-self: center;
   text-align: center;
   height: 100%;
+  .mn-flex.column.item-center {
+    .mn-text.title {
+      font-size: 36px;
+    }
+  }
   .mn-notif-container {
     align-items: left;
     text-align: left;
@@ -43,6 +48,18 @@
       width: 100%;
       background-color: #f6f7f7;
     }
+    // .mn-input-cta.ion-invalid {
+    //   .mn-label-check-cntr {
+    //     .mn-input-label {
+    //       font-size: 24px;
+    //     }
+    //     .mn-no-input-chck {
+    //       .mn-no-check-label {
+    //         font-size: 16px;
+    //       }
+    //     }
+    //   }
+    // }
   }
 }
 
@@ -91,7 +108,8 @@
 }
 
 .details-container {
-  &.mobile {
+  &.mobile,
+  &.tablet {
     padding: 32px 16px;
     .fields-container {
       .field-row {

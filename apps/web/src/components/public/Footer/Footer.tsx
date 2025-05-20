@@ -191,20 +191,18 @@ const Footer = () => {
             Health Content
           </span>
           <span
-            className="footer-link disabled"
-            // todo: enable once content ready
-            // onClick={() => {
-            //   window.location.href = ROUTES_URL.landing.termsAndConditions;
-            // }}
+            className="footer-link"
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.termsAndConditions;
+            }}
           >
             Terms and Conditions
           </span>
           <span
-            className="footer-link disabled"
-            // todo: enable once content ready
-            // onClick={() => {
-            //   window.location.href = ROUTES_URL.landing.privacyPolicy;
-            // }}
+            className="footer-link"
+            onClick={() => {
+              window.location.href = ROUTES_URL.landing.privacyPolicy;
+            }}
           >
             Privacy Policy
           </span>
