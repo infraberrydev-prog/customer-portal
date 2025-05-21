@@ -14,7 +14,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useFormsStore } from "stores/global/forms";
 import { submitConfirmedProfile } from "services/members";
 import { queryClient } from "routes/RouterQuery";
-import { formatContactNumber } from "utils/lib/common";
+import { formatContactNumber, formatToTitleCase } from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useCompletedSetupStore } from "../../CompletedSetup/store";
 
@@ -92,25 +92,25 @@ const OverviewSummary = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="First Name"
-            value={
+            value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal.firstName
-            }
+            )}
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Last Name"
-            value={
+            value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal.lastName
-            }
+            )}
           />
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
             className="row-item"
             keyText="Middle Name"
-            value={
+            value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal.middleName
-            }
+            )}
           />
           <MNKeyValuePair
             className="row-item"
@@ -195,28 +195,28 @@ const OverviewSummary = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="First Name"
-            value={
+            value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal
-                .motherFirstName ?? ""
-            }
+                .motherFirstName
+            )}
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Last Name"
-            value={
+            value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal
-                .motherLastName ?? ""
-            }
+                .motherLastName
+            )}
           />
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
             className="row-item"
             keyText="Middle Name"
-            value={
+            value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal
-                .motherMiddleName ?? ""
-            }
+                .motherMiddleName
+            )}
           />
         </div>
       </div>
