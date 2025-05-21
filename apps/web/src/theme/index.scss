@@ -151,6 +151,9 @@ ion-content::part(scroll) {
   &.gap-16 {
     gap: 16px;
   }
+  &.w-full {
+    width: 100%;
+  }
 }
 
 .primary {

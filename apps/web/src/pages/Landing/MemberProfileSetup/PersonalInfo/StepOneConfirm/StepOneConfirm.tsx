@@ -172,8 +172,8 @@ const StepOneConfirm = () => {
         memberProfileDetails?.memberProfile.accountDetails.accountNumber && (
           <div className="details-section">
             <div className="details-section-title">Account Details</div>
-            <div className="details-section-content">
-              <div className="mn-flex gap-8 confirm-identity-column">
+            <div className="details-section-content account">
+              <div className="mn-flex column gap-8 w-full">
                 <MNKeyValuePair
                   className="row-item"
                   keyText="Account Number"
@@ -184,47 +184,52 @@ const StepOneConfirm = () => {
                       : ""
                   }
                 />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Account Type"
-                  value={
-                    memberProfileDetails?.memberProfile.accountDetails
-                      ?.accountType
-                  }
-                />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Maximum Coverage Limit"
-                  value={formatCurrency(
-                    memberProfileDetails?.memberProfile.accountDetails
-                      ?.maximumCoverageLimit
-                  )}
-                />
-              </div>
-              <div className="mn-flex gap-8 confirm-identity-column">
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Coverage Start Date"
-                  value={
-                    memberProfileDetails?.memberProfile.accountDetails
-                      ?.coverageStartDate
-                  }
-                />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Coverage End Date"
-                  value={
-                    memberProfileDetails?.memberProfile.accountDetails
-                      ?.coverageEndDate
-                  }
-                />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Plan Type"
-                  value={
-                    memberProfileDetails?.memberProfile.accountDetails?.planType
-                  }
-                />
+                <div className="mn-flex gap-8 w-full">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Account Type"
+                    value={
+                      memberProfileDetails?.memberProfile.accountDetails
+                        ?.accountType
+                    }
+                  />
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Coverage Start Date"
+                    value={
+                      memberProfileDetails?.memberProfile.accountDetails
+                        ?.coverageStartDate ?? ""
+                    }
+                  />
+                </div>
+                <div className="mn-flex gap-8 w-full">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Coverage End Date"
+                    value={
+                      memberProfileDetails?.memberProfile.accountDetails
+                        ?.coverageEndDate
+                    }
+                  />
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Plan Type"
+                    value={
+                      memberProfileDetails?.memberProfile.accountDetails
+                        ?.planType
+                    }
+                  />
+                </div>
+                <div className="mn-flex gap-8 w-full">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Maximum Coverage Limit"
+                    value={formatCurrency(
+                      memberProfileDetails?.memberProfile.accountDetails
+                        ?.maximumCoverageLimit
+                    )}
+                  />
+                </div>
               </div>
             </div>
           </div>
