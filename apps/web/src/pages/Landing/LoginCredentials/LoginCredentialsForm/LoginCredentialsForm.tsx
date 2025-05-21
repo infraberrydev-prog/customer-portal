@@ -1,5 +1,5 @@
 import "./LoginCredentialsForm.scss";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel, IonIcon } from "@ionic/react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -271,6 +271,12 @@ const LoginCredentialsForm = () => {
       <></>
     );
   }, [notVerified]);
+
+  useEffect(() => {
+    return () => {
+      setNotVerified(false);
+    };
+  }, []);
 
   return (
     <div
