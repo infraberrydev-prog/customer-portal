@@ -14,6 +14,7 @@ import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValue
 import { confirmMemberIdentity } from "../../../../services/members";
 import { includes, isEmpty } from "lodash";
 import { MEMBER_STATUS_MAP } from "../../../../types/Global/constants";
+import { formatToTitleCase } from "utils/lib/common";
 
 const ConfirmIdentity = () => {
   const breakpoint = useBreakpoint();
@@ -83,8 +84,8 @@ const ConfirmIdentity = () => {
               <IonIcon icon={informationCircleOutline} size="large" />
             </div>
             <IonLabel className="confirm-alert-text">
-              It looks like you have already completed your profile setup. If you
-              have any concerns, please contact the HR department.
+              It looks like you have already completed your profile setup. If
+              you have any concerns, please contact the HR department.
             </IonLabel>
           </div>
         )}
@@ -110,50 +111,50 @@ const ConfirmIdentity = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="First Name"
-            value={
+            value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.firstName
-            }
+            )}
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Last Name"
-            value={
+            value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.lastName
-            }
+            )}
           />
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
             className="row-item"
             keyText="Middle Name"
-            value={
+            value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.middleName
-            }
+            )}
           />
           <MNKeyValuePair
             className="row-item"
             keyText="Extension / Suffix"
-            value={
-              initialProfileDetails?.memberProfile.profile.personal.suffix
-            }
+            value={initialProfileDetails?.memberProfile.profile.personal.suffix}
           />
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
             className="row-item"
             keyText="Organization Name"
-            value={
-              initialProfileDetails?.memberProfile.account.name
-            }
+            value={initialProfileDetails?.memberProfile.account.name}
           />
-          {initialProfileDetails?.memberProfile?.account?.type?.code === "C" ?
+          {initialProfileDetails?.memberProfile?.account?.type?.code === "C" ? (
             <MNKeyValuePair
               className="row-item"
               keyText="Employee Number"
               value={
-                initialProfileDetails?.memberProfile.employmentInformation?.employeeId
+                initialProfileDetails?.memberProfile.employmentInformation
+                  ?.employeeId
               }
-            /> : <></> }
+            />
+          ) : (
+            <></>
+          )}
         </div>
       </div>
       {isCompletedSetup || isContinueSetup ? (
