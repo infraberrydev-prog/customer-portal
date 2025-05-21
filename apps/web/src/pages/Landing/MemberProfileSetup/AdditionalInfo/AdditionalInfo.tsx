@@ -272,7 +272,7 @@ const AdditionalInfo = () => {
           <div className="fields-title">
             <IonLabel> Member Contact Details </IonLabel>
           </div>
-          <div className="fields-container">
+          <div className="fields-container member-contact-details">
             <MNFormInput {...emailField} />
             <MNFormInput {...mobileField} />
           </div>
