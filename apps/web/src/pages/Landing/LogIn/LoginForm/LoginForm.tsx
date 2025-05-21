@@ -1,4 +1,4 @@
-import { memo, useMemo } from "react";
+import { memo, useEffect, useMemo } from "react";
 import "./LoginForm.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
@@ -30,8 +30,13 @@ interface iLogInForm {
 
 const LoginForm = () => {
   const { goTo } = useNavigateAnimation();
-  const { setRenderPage, setEmailAddress, setEmailAddressDisplay, notVerified, setNotVerified } =
-    useLoginStore();
+  const {
+    setRenderPage,
+    setEmailAddress,
+    setEmailAddressDisplay,
+    notVerified,
+    setNotVerified,
+  } = useLoginStore();
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -122,6 +127,12 @@ const LoginForm = () => {
       <></>
     );
   }, [notVerified, breakpoint]);
+
+  useEffect(() => {
+    return () => {
+      setNotVerified(false);
+    };
+  }, []);
 
   return (
     <div className={`login-form-contents ${notVerified ? "notVerified" : ""}`}>
