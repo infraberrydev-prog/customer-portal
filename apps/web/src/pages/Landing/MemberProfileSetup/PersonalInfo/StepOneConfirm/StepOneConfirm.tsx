@@ -5,6 +5,7 @@ import { shallow } from "zustand/shallow";
 import {
   formatContactNumber,
   formatCurrency,
+  formatToTitleCase,
 } from "../../../../../utils/lib/common";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
 import { isEmpty } from "lodash";
@@ -45,16 +46,16 @@ const StepOneConfirm = () => {
             <MNKeyValuePair
               className="row-item"
               keyText="First Name"
-              value={
+              value={formatToTitleCase(
                 memberProfileDetails?.memberProfile.profile.personal.firstName
-              }
+              )}
             />
             <MNKeyValuePair
               className="row-item"
               keyText="Middle Name"
-              value={
+              value={formatToTitleCase(
                 memberProfileDetails?.memberProfile.profile.personal.middleName
-              }
+              )}
             />
             <MNKeyValuePair
               className="row-item"
@@ -93,9 +94,9 @@ const StepOneConfirm = () => {
             <MNKeyValuePair
               className="row-item"
               keyText="Last Name"
-              value={
+              value={formatToTitleCase(
                 memberProfileDetails?.memberProfile.profile.personal.lastName
-              }
+              )}
             />
             <MNKeyValuePair
               className="row-item"
@@ -242,10 +243,10 @@ const StepOneConfirm = () => {
                 <MNKeyValuePair
                   className="row-item full"
                   keyText="Street Address"
-                  value={
+                  value={formatToTitleCase(
                     memberProfileDetails?.memberProfile.address?.currentAddress
                       .streetAddress
-                  }
+                  )}
                 />
                 <div className="mn-flex gap-8 address-row">
                   <MNKeyValuePair
@@ -355,14 +356,14 @@ const StepOneConfirm = () => {
                 <MNKeyValuePair
                   className="row-item"
                   keyText="Full Name"
-                  value={name ?? ""}
+                  value={formatToTitleCase(name)}
                 />
               </div>
               <div className="mn-flex gap-8 address-row"></div>
               <MNKeyValuePair
                 className="row-item emergency-address"
                 keyText="Address"
-                value={address ?? ""}
+                value={formatToTitleCase(address)}
               />
               <MNKeyValuePair
                 className="row-item"
