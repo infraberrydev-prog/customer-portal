@@ -64,3 +64,11 @@
     }
   }
 }
+
+.member-contact-details {
+  .mn-tel-contact-number {
+    &::before {
+      top: 10px;
+    }
+  }
+}
