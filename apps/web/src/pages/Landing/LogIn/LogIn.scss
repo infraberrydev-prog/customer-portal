@@ -28,7 +28,6 @@
   }
   &.mobile,
   &.tablet {
-    // height: 100vh;
     padding: 24px;
     .login-verify-card-cntnr {
       .login-verify-cntnr {
@@ -149,4 +148,5 @@
   justify-content: center;
   row-gap: 24px;
   width: 100%;
+  height: 100%;
 }
