@@ -15,6 +15,9 @@
     .details-section-content {
       display: flex;
       flex-direction: row;
+      &.account {
+        width: 614px;
+      }
       .address-details-container {
         display: flex;
         flex-direction: column;
@@ -64,6 +67,9 @@
         margin-bottom: 8px;
       }
       .details-section-content {
+        &.account {
+          width: 100%;
+        }
         .row-item {
           .mn-key-text {
             font-size: 12px;
