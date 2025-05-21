@@ -294,3 +294,15 @@ export const maskNumber = (text?: string): string => {
   // Return in grouped format (optional): default 4-digit blocks
   return masked.replace(/(.{4})/g, "$1 ").trim();
 };
+
+export function formatToTitleCase(text: string | null | undefined): string {
+  if (!text || typeof text !== "string") {
+    return "N/A";
+  }
+
+  return text
+    .toLowerCase()
+    .split(" ")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
