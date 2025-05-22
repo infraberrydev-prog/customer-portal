@@ -10,6 +10,9 @@ import {
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
 import { isEmpty } from "lodash";
 
+import { IonCheckbox } from "@ionic/react";
+import { iAddress } from "types/User/users";
+
 const StepOneConfirm = () => {
   const breakpoint = useBreakpoint();
   const [memberProfileDetails] = useMemberProfileSetupStore(
@@ -37,6 +40,17 @@ const StepOneConfirm = () => {
   const hasEmploymentInfo =
     employeeId || dateHired || workMobileNumber || position || workEmailAddress;
 
+  const isSameAddress = (current: iAddress, permanent: iAddress): boolean => {
+    if (!current || !permanent) return false;
+
+    return (
+      current.streetAddress === permanent.streetAddress &&
+      current.province?.code === permanent.province?.code &&
+      current.cityMunicipality?.code === permanent.cityMunicipality?.code &&
+      current.barangay?.code === permanent.barangay?.code &&
+      current.zipCode === permanent.zipCode
+    );
+  };
   return (
     <div className={`step-one-confirm ${breakpoint}`}>
       <div className="details-section">
@@ -303,52 +317,69 @@ const StepOneConfirm = () => {
           <div className="details-section">
             <div className="details-section-title"> Permanent Address </div>
             <div className="details-section-content">
-              <div className="address-details-container">
-                <MNKeyValuePair
-                  className="row-item full"
-                  keyText="Street Address"
-                  value={
-                    memberProfileDetails?.memberProfile.address
-                      ?.permanentAddress.streetAddress
-                  }
-                />
-                <div className="mn-flex gap-8 address-row">
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Province"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.permanentAddress.province.description
-                    }
-                  />
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Municipality / City"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.permanentAddress.cityMunicipality.description
-                    }
-                  />
+              {isSameAddress(
+                memberProfileDetails?.memberProfile.address.currentAddress,
+                memberProfileDetails?.memberProfile.address.permanentAddress
+              ) ? (
+                <div className="address-same">
+                  <IonCheckbox
+                    className="mn-checkbox"
+                    mode="md"
+                    checked={true}
+                    disabled={true}
+                    role="mn-checkbox"
+                    labelPlacement="end"
+                  />{" "}
+                  Same as current address
                 </div>
-                <div className="mn-flex gap-8 address-row">
+              ) : (
+                <div className="address-details-container">
                   <MNKeyValuePair
-                    className="row-item"
-                    keyText="Barangay"
+                    className="row-item full"
+                    keyText="Street Address"
                     value={
                       memberProfileDetails?.memberProfile.address
-                        ?.permanentAddress.barangay.description
+                        ?.permanentAddress.streetAddress
                     }
                   />
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Zip Code"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.permanentAddress.zipCode
-                    }
-                  />
+                  <div className="mn-flex gap-8 address-row">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Province"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.permanentAddress.province.description
+                      }
+                    />
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Municipality / City"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.permanentAddress.cityMunicipality.description
+                      }
+                    />
+                  </div>
+                  <div className="mn-flex gap-8 address-row">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Barangay"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.permanentAddress.barangay.description
+                      }
+                    />
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Zip Code"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.permanentAddress.zipCode
+                      }
+                    />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         )}
