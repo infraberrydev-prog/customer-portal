@@ -91,7 +91,12 @@
   align-items: flex-start;
   column-gap: 0px;
   ion-checkbox {
-    padding-top: 0 !important;
+    padding-top: 1.5px !important;
+    &::part(container) {
+      height: 14px;
+      width: 14px;
+      margin-top: 1px;
+    }
   }
   .verify-consent-chkbox {
     font-size: 14px;
@@ -104,6 +109,14 @@
     line-height: 20px;
     text-decoration: none;
     cursor: pointer;
+  }
+}
+
+.mn-flex.column.gap-8 {
+  ion-label {
+    .mn-redirect-link {
+      color: #52A1FF;
+    }
   }
 }
 
