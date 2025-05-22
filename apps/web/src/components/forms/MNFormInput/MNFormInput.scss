@@ -34,9 +34,10 @@
   gap: 4px;
   justify-content: center;
   .mn-no-checkbox {
+    margin-top: -1px;
     &::part(container) {
-      height: 11px;
-      width: 11px;
+      height: 14px;
+      width: 14px;
       --border-color: var(--ion-color-step-300, var(--ion-background-color-step-300, #b3b3b3));
       --border-width: 1px;
       --background-checked: var(--ion-color-dark);
@@ -46,7 +47,7 @@
     }
   }
   .mn-no-check-label {
-    font-size: 10px;
+    font-size: 11px;
     color: #1f2328;
     margin-right: 1.5px;
   }

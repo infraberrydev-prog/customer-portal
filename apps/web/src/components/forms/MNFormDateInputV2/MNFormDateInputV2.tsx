@@ -209,7 +209,14 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
               }}
               onIonBlur={handleBlur}
               onKeyDown={(event: React.KeyboardEvent) => {
-                // if (event.key === "Backspace") setTypedValue("");
+                if (event.key === "Backspace") {
+                  event.preventDefault();
+                  setTypedValue((prev) => {
+                    const chars = prev.split("");
+                    chars.pop();
+                    return chars.join("");
+                  });
+                }
                 if (event.key === " ") event.preventDefault();
               }}
               disabled={disabled}
