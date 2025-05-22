@@ -56,92 +56,102 @@ const StepOneConfirm = () => {
       <div className="details-section">
         <div className="details-section-title"> Member Information </div>
         <div className="details-section-content">
-          <div className="mn-flex gap-8 confirm-identity-column">
-            <MNKeyValuePair
-              className="row-item"
-              keyText="First Name"
-              value={formatToTitleCase(
-                memberProfileDetails?.memberProfile.profile.personal.firstName
-              )}
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Middle Name"
-              value={formatToTitleCase(
-                memberProfileDetails?.memberProfile.profile.personal.middleName
-              )}
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Gender"
-              value={
-                memberProfileDetails?.memberProfile.profile.personal.gender
-                  .description
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Civil Status"
-              value={
-                memberProfileDetails?.memberProfile.profile.personal.civilStatus
-                  .description
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Place of Birth - Country"
-              value={
-                memberProfileDetails?.memberProfile.profile.placeOfBirth
-                  ?.country.description
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Place of Birth - Municipality / City"
-              value={
-                memberProfileDetails?.memberProfile.profile.placeOfBirth
-                  ?.cityMunicipality.description
-              }
-            />
-          </div>
-          <div className="mn-flex gap-8 confirm-identity-column">
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Last Name"
-              value={formatToTitleCase(
-                memberProfileDetails?.memberProfile.profile.personal.lastName
-              )}
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Extension / Suffix"
-              value={
-                memberProfileDetails?.memberProfile.profile.personal.suffix
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Date of Birth"
-              value={
-                memberProfileDetails?.memberProfile.profile.personal.dateOfBirth
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Nationality"
-              value={
-                memberProfileDetails?.memberProfile.profile.nationality
-                  .description
-              }
-            />
-            <MNKeyValuePair
-              className="row-item"
-              keyText="Place of Birth - Province"
-              value={
-                memberProfileDetails?.memberProfile.profile.placeOfBirth
-                  ?.province.description
-              }
-            />
+          <div className="mn-flex gap-8 column">
+            <div className="mn-flex gap-8 confirm-identity-row column">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="First Name"
+                value={formatToTitleCase(
+                  memberProfileDetails?.memberProfile.profile.personal.firstName
+                )}
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Last Name"
+                value={formatToTitleCase(
+                  memberProfileDetails?.memberProfile.profile.personal.lastName
+                )}
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Middle Name"
+                value={formatToTitleCase(
+                  memberProfileDetails?.memberProfile.profile.personal.middleName
+                )}
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Extension / Suffix"
+                value={
+                  memberProfileDetails?.memberProfile.profile.personal.suffix
+                }
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Gender"
+                value={
+                  memberProfileDetails?.memberProfile.profile.personal.gender
+                    .description
+                }
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Date of Birth"
+                value={
+                  memberProfileDetails?.memberProfile.profile.personal.dateOfBirth
+                }
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Civil Status"
+                value={
+                  memberProfileDetails?.memberProfile.profile.personal.civilStatus
+                    .description
+                }
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Nationality"
+                value={
+                  memberProfileDetails?.memberProfile.profile.nationality
+                    .description
+                }
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row column">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Place of Birth - Country"
+                value={
+                  memberProfileDetails?.memberProfile.profile.placeOfBirth
+                    ?.country.description
+                }
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Place of Birth - Province"
+                value={
+                  memberProfileDetails?.memberProfile.profile.placeOfBirth
+                    ?.province.description
+                }
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Place of Birth - Municipality / City"
+                value={
+                  memberProfileDetails?.memberProfile.profile.placeOfBirth
+                    ?.cityMunicipality.description
+                }
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -267,7 +277,7 @@ const StepOneConfirm = () => {
                       .streetAddress
                   )}
                 />
-                <div className="mn-flex gap-8 address-row">
+                <div className="mn-flex gap-8 address-row column">
                   <MNKeyValuePair
                     className="row-item"
                     keyText="Province"
