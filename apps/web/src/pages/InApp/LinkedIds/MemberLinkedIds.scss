@@ -10,6 +10,19 @@
   &.tablet {
     max-width: fit-content;
     padding: 16px;
+    .mm-linked-ids-container {
+      .mm-linked-ids-container-swiper {
+        .mm-linked-ids-tabs {
+          display: flex;
+          padding: 0 8px;
+          flex-wrap: wrap;
+          .tab-btn {
+            flex-wrap: nowrap;
+            margin-bottom: 0;
+          }
+        }
+      }
+    }
   }
 
   // .mm-linked-ids-header {
