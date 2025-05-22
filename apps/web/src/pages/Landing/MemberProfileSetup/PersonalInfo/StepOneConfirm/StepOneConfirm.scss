@@ -39,7 +39,13 @@
         flex-direction: column;
         width: 100%;
       }
-
+      .mn-flex.gap-8.column {
+        width: 100%;
+        .confirm-identity-row{
+          flex-direction: row;
+          
+        }
+      }
       .confirm-identity-column {
         width: 50%;
         flex-direction: column;
@@ -80,19 +86,36 @@
     .details-section {
       .details-section-title {
         font-size: 16px;
-        margin-bottom: 8px;
+        margin-bottom: 16px;
       }
       .details-section-content {
         &.account {
           width: 100%;
         }
+        .mn-flex.gap-8.column {
+          row-gap: 8px;
+          .mn-flex.gap-8.confirm-identity-row {
+            &.column {
+              display: flex;
+              flex-direction: column;
+            }
+          }
+        }
+        .address-details-container {
+          .mn-flex.gap-8.address-row {
+            &.column {
+              flex-direction: column;
+            }
+          }
+        }
         .row-item {
+          gap: 8px;
           .mn-key-text {
-            font-size: 12px;
+            font-size: 16px;
             margin: 0;
           }
           .mn-key-value {
-            font-size: 14px;
+            font-size: 16px;
           }
         }
       }
