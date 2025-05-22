@@ -35,7 +35,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
           <IonLabel className="otp-title">Account Verification</IonLabel>
           <div className="subtext-email">
             <IonLabel className="subtext">
-              Verify your account by entering the code we sent to
+              Verify your account by entering the code we sent via Email:
             </IonLabel>
             <IonLabel className="email">
               {maskEmail(emailAddressDisplay) ?? "-"}

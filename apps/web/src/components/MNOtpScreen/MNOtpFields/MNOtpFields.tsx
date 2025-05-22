@@ -10,7 +10,7 @@ import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 import { generateOtpSend } from "../../../services/auth";
 import { showToast } from "../../MNToastMessage/MNToastMessage";
-import { getApiErrorMsg } from "../../../utils/global";
+import { getApiErrorMsg, useBreakpoint } from "../../../utils/global";
 import { AxiosError } from "axios";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
@@ -30,7 +30,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const { renderPage } = useLoginStore();
   const { isCooldown, setIsCooldown, timeLeft, setTimeLeft } =
     useCountdownTimer({ cooldownTime: OTP_COOLDOWN });
-
+  const breakpoint = useBreakpoint();
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
   const [error, setError] = useState(false);
@@ -85,7 +85,11 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
 
   const renderOtpBox = useMemo(() => {
     return (
-      <div className={`otp-fields-box ${isSmallDevice && "isSmallDevice"}`}>
+      <div
+        className={`otp-fields-box ${breakpoint} ${
+          isSmallDevice && "isSmallDevice"
+        }`}
+      >
         <IonButton
           className={`otp-box ${!isEmpty(otpCode[0]) && "hasValue"} ${
             error && "error"
@@ -154,7 +158,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
         </IonButton>
       </div>
     );
-  }, [otpCode, error]);
+  }, [otpCode, error, breakpoint, isSmallDevice]);
 
   return (
     <div className="otp-fields">
