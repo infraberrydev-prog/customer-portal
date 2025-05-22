@@ -9,7 +9,7 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
     <>
       <div className="mn-vmc-details-body">
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
-        <div className="mn-flex wrap fields">
+        <div className="mn-flex fields">
           <div className="col-6">
             <KeyValuePair keyText="Gender" value={data?.gender || "--"} />
           </div>
@@ -33,14 +33,14 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
         <IonLabel className="mn-vmc-details-title">
           Benefits Information
         </IonLabel>
-        <div className="mn-flex wrap fields">
+        <div className="mn-flex fields">
           <KeyValuePair
             keyText="Account Number"
             value={data?.account_number?.toString() || "--"}
           />
         </div>
 
-        <div className="mn-flex wrap fields">
+        <div className="mn-flex fields">
           <div className="col-6">
             <KeyValuePair
               keyText="Coverage Start Date"
@@ -55,7 +55,7 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
           </div>
         </div>
 
-        <div className="mn-flex wrap fields">
+        <div className="mn-flex fields">
           <div className="col-6">
             <KeyValuePair keyText="Plan Type" value={data?.plan_type || "--"} />
           </div>
@@ -71,7 +71,7 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
           </div>
         </div>
 
-        <div className="mn-flex wrap fields">
+        <div className="mn-flex fields">
           <div className="col-6">
             <KeyValuePair
               keyText="Account Type"

@@ -56,6 +56,7 @@
       .home-option-title {
         width: 120px;
         font-weight: 700;
+        gap: 8px;
         cursor: pointer;
         color: var(--ion-color-primary-link);
         text-align: center;
@@ -116,13 +117,14 @@
 
         .employee-option {
           width: 100%;
+          padding-left: 16px;
           .home-option-title {
             display: flex;
             flex-direction: row;
             justify-content: left;
             align-items: center;
             column-gap: 8px;
-            font-size: 18px;
+            font-size: 16px;
             line-height: 28px;
             width: 100%;
           }
