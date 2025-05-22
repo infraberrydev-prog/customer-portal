@@ -135,15 +135,20 @@
   }
 }
 
-.mn-tel-contact-number input {
-  padding-left: 27px !important;
-}
-
-.mn-tel-contact-number::before {
-  content: "+63";
-  position: absolute;
-  top: 11px;
-  left: 16px;
-  z-index: 999;
+.prefix-slot {
+  padding-right: 1px;
   color: #a3a7ab;
 }
+
+// .mn-tel-contact-number input {
+//   padding-left: 27px !important;
+// }
+
+// .mn-tel-contact-number::before {
+//   content: "+63";
+//   position: absolute;
+//   top: 11px;
+//   left: 16px;
+//   z-index: 999;
+//   color: #a3a7ab;
+// }
