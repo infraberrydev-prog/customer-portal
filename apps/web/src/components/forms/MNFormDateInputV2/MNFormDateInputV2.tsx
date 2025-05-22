@@ -183,7 +183,9 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
             ref={datePickerRef}
           >
             {label && (
-              <IonLabel className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}>
+              <IonLabel
+                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
+              >
                 {label}
                 {showRequiredMarker && <span className="required">*</span>}
               </IonLabel>
@@ -208,6 +210,11 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
                 setTypedValue(formatPartialDateInput(inputVal as string));
               }}
               onIonBlur={handleBlur}
+              onFocus={() => {
+                if (typedValue && !isEmpty(typedValue)) {
+                  setTypedValue(dayjs(typedValue).format("DD-MM-YYYY"));
+                }
+              }}
               onKeyDown={(event: React.KeyboardEvent) => {
                 if (event.key === "Backspace") {
                   event.preventDefault();
