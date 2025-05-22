@@ -1,0 +1,27 @@
+.address-widget-container {
+  &.mobile,
+  &.tablet {
+    .profile-details-permanent-address {
+      flex-direction: column;
+    }
+  }
+  .profile-details-permanent-address {
+    display: flex;
+    gap: 20px;
+    .address-same {
+      display: flex;
+      opacity: 1;
+      color: #383f49;
+      font-size: 16px;
+      align-items: center;
+      gap: 8px;
+    }
+    .mn-checkbox {
+      --background-checked: #d6d7d8;
+      --border-color-checked: #d6d7d8;
+      --checkbox-background-checked: #f6f7f7;
+      --checkmark-color: #a3a7ab;
+      --border-radius: 5px;
+    }
+  }
+}

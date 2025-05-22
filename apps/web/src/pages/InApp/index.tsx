@@ -22,7 +22,7 @@ interface iInApp {
 
 const InApp: FC<iInApp> = ({ children }) => {
   const breakpoint = useBreakpoint();
-  const isMobile = breakpoint === "mobile";
+  const isMobile = breakpoint !== "laptop";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();

@@ -169,7 +169,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             />
           </div>
 
-          <div className="mn-flex wrap fields">
+          <div className="mn-flex fields">
             <div className="col-6">
               <KeyValuePair
                 keyText="Coverage Start Date"
@@ -189,7 +189,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             </div>
           </div>
 
-          <div className="mn-flex wrap fields">
+          <div className="mn-flex fields">
             <div className="col-6">
               <KeyValuePair
                 keyText="Plan Type"
@@ -211,32 +211,21 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             </div>
           </div>
 
-          <div className="mn-flex wrap fields">
+          <div className="mn-flex fields">
             <div className="col-6">
               <KeyValuePair
                 keyText="Account Type"
                 value={memberAccountDetails?.account_type || "--"}
               />
             </div>
-            <div className="col-6">
-              <KeyValuePair
-                keyText="Hire Date"
-                value={
-                  memberAccountDetails?.dateHired &&
-                  !isEmpty(memberAccountDetails?.dateHired)
-                    ? memberAccountDetails?.dateHired
-                    : "--"
-                }
-              />
-            </div>
           </div>
-          <div className="mn-flex wrap fields">
+          <div className="mn-flex fields">
             <KeyValuePair
               keyText="Organization Name"
               value={authUser?.account.name || "--"}
             />
           </div>
-          <div className="mn-flex wrap fields">
+          <div className="mn-flex fields">
             <div className="col-6">
               <IonLabel className="dependents-label">Dependents</IonLabel>
               {!isEmpty(memberAccountDetails?.dependent_names) ? (

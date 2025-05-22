@@ -15,6 +15,22 @@
     .details-section-content {
       display: flex;
       flex-direction: row;
+      .address-same {
+        display: flex;
+        opacity: 1;
+        color: #383f49;
+        font-size: 15px;
+        align-items: center;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .mn-checkbox {
+        --background-checked: #d6d7d8;
+        --border-color-checked: #d6d7d8;
+        --checkbox-background-checked: #f6f7f7;
+        --checkmark-color: #a3a7ab;
+        --border-radius: 5px;
+      }
       &.account {
         width: 614px;
       }

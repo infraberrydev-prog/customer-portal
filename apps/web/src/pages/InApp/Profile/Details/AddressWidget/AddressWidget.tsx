@@ -1,11 +1,32 @@
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
+import { IonCheckbox } from "@ionic/react";
+import { iAddress } from "types/User/users";
+import { useBreakpoint } from "utils/global";
+import "./AddressWidget.scss";
 
 const AddressWidget = () => {
+  const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
 
+  const isSameAddress = (
+    current: iAddress | undefined,
+    permanent: iAddress | undefined
+  ): boolean => {
+    if (!current || !permanent) return false;
+
+    return (
+      current.streetAddress === permanent.streetAddress &&
+      current.province?.code === permanent.province?.code &&
+      current.cityMunicipality?.code === permanent.cityMunicipality?.code &&
+      current.barangay?.code === permanent.barangay?.code &&
+      current.zipCode === permanent.zipCode
+    );
+  };
   return (
-    <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
+    <div
+      className={`mn-flex column gap-8 mn-card card-padding-24 address-widget-container ${breakpoint}`}
+    >
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Current Address</div>
         <div className="mn-flex between wrap gap-8">
@@ -35,34 +56,60 @@ const AddressWidget = () => {
           />
         </div>
 
-        <div className="profile-details-subtitle">Permanent Address</div>
-
-        <div className="mn-flex between wrap gap-8">
-          <MNKeyValuePair
-            keyText="Street Address"
-            value={authUser?.address?.permanentAddress?.streetAddress}
-          />
-          <MNKeyValuePair
-            keyText="Province"
-            value={authUser?.address?.permanentAddress?.province?.description}
-          />
-          <MNKeyValuePair
-            keyText="Municipality / City"
-            value={
-              authUser?.address?.permanentAddress?.cityMunicipality?.description
-            }
-          />
-          <MNKeyValuePair
-            keyText="Barangay"
-            value={authUser?.address?.permanentAddress?.barangay?.description}
-          />
-        </div>
-        <div className="mn-flex between wrap gap-8">
-          <MNKeyValuePair
-            keyText="ZIP Code"
-            value={authUser?.address?.permanentAddress?.zipCode}
-          />
-        </div>
+        {isSameAddress(
+          authUser?.address?.currentAddress,
+          authUser?.address?.permanentAddress
+        ) ? (
+          <div className="profile-details-permanent-address">
+            <div className="profile-details-subtitle">Permanent Address</div>
+            <div className="address-same">
+              <IonCheckbox
+                className="mn-checkbox"
+                mode="md"
+                checked={true}
+                disabled={true}
+                role="mn-checkbox"
+                labelPlacement="end"
+              />{" "}
+              Same as current address
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="profile-details-subtitle">Permanent Address</div>
+            <div className="mn-flex between wrap gap-8">
+              <MNKeyValuePair
+                keyText="Street Address"
+                value={authUser?.address?.permanentAddress?.streetAddress}
+              />
+              <MNKeyValuePair
+                keyText="Province"
+                value={
+                  authUser?.address?.permanentAddress?.province?.description
+                }
+              />
+              <MNKeyValuePair
+                keyText="Municipality / City"
+                value={
+                  authUser?.address?.permanentAddress?.cityMunicipality
+                    ?.description
+                }
+              />
+              <MNKeyValuePair
+                keyText="Barangay"
+                value={
+                  authUser?.address?.permanentAddress?.barangay?.description
+                }
+              />
+            </div>
+            <div className="mn-flex between wrap gap-8">
+              <MNKeyValuePair
+                keyText="ZIP Code"
+                value={authUser?.address?.permanentAddress?.zipCode}
+              />
+            </div>
+          </>
+        )}
       </div>
 
       <p className="mm-view-note">

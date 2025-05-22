@@ -207,6 +207,7 @@ const ContactInformation = () => {
     name: "contactNumber",
     label: "Contact Number",
     type: "tel",
+    prefix: "+63",
     rules: {
       required: "This field is required",
       minLength: {

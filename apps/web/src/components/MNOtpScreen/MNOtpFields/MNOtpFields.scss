@@ -12,8 +12,16 @@
   column-gap: 8px;
   position: relative;
   z-index: 1;
-  &.isSmallDevice {
-    column-gap: 4px;
+  &.mobile {
+    column-gap: 14px;
+    .otp-box {
+      min-height: 56px;
+      width: 38px;
+      --border-radius: 8px;
+    }
+    &.isSmallDevice {
+      column-gap: 10px;
+    }
   }
   .otp-box {
     min-height: 46px;
