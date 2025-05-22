@@ -3,16 +3,30 @@
   max-width: 500px;
   height: 100%;
   padding: 24px;
-  &.mobile, &.tablet {
+  &.mobile, 
+  &.tablet {
     padding: 16px;
+    .share-info-consent-title {
+      text-align: center;
+      font-weight: 700;
+    }
     .chk-lbl-ctnr {
-      .share-info-consent-chkbox {
-        font-size: 10px;
-        line-height: 15px;
+      display: flex;
+      .terms-policy {
+        .text-terms-policy {          
+          font-size: 14px;
+          line-height: 19px;
+        }
       }
-      .text-terms-policy {
-        font-size: 12px;
-        line-height: 19px;
+    }
+  }
+  &.mobile {
+    .chk-lbl-ctnr {
+      .mn-checkbox-content.share-info-consent-chkbox {
+        .mn-chk-label-container ion-checkbox {
+          margin-top: -1px;
+          padding-top: 0px;
+        }
       }
     }
   }
@@ -44,29 +58,25 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-}
-
-.chk-lbl-ctnr {
-  display: flex;
-  align-items: center;
-  column-gap: 4px;
-  .share-info-consent-chkbox {
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-
-    .mn-check-label  {
-      &.isSmallDevice {
-        font-size: 14px;
+  .chk-lbl-ctnr {
+    display: flex;
+    align-items: center;
+    column-gap: 4px;    
+    .mn-checkbox-content.share-info-consent-chkbox {
+      .mn-chk-label-container ion-checkbox{
+        padding-top: 11px;
       }
     }
-  }
-  .text-terms-policy {
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 24px;
-    text-decoration: none;
-    cursor: pointer;
+    .terms-policy {
+      font-size: 16px;
+      .text-terms-policy {
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        color: #13ADEA;
+      }
+    }
   }
 }
 
