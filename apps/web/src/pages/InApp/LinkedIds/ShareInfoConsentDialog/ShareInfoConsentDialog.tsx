@@ -42,7 +42,7 @@ const ShareInfoConsentDialog = ({
   const { handleSubmit, watch } = useFormMethods;
 
   const chkTermsField: MNFormCheckboxProps = {
-    label: `I agree to the `,
+    label: "",
     name: "chkTerms",
     className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
   };
@@ -98,21 +98,24 @@ const ShareInfoConsentDialog = ({
           <FormProvider {...useFormMethods}>
             <div className="chk-lbl-ctnr">
               <MNFormCheckbox {...chkTermsField} />
-              <a
-                className="text-terms-policy"
-                href={`${MAIN_WEB_URL}terms-and-conditions`}
-                target="_blank"
-              >
-                Terms & Condition
-              </a>
-              and
-              <a
-                className="text-terms-policy"
-                href={`${MAIN_WEB_URL}privacy-policy`}
-                target="_blank"
-              >
-                Privacy Policy
-              </a>
+              <div className="terms-policy">
+                I agree to the{" "}
+                <a
+                  className="text-terms-policy"
+                  href={`${MAIN_WEB_URL}terms-and-conditions`}
+                  target="_blank"
+                >
+                  Terms & Conditions
+                </a>{" "}
+                and{" "}
+                <a
+                  className="text-terms-policy"
+                  href={`${MAIN_WEB_URL}privacy-policy`}
+                  target="_blank"
+                >
+                  Privacy Policy
+                </a>
+              </div>
             </div>
           </FormProvider>
         </div>
