@@ -149,6 +149,7 @@ const AdditionalInfo = () => {
     label: "Personal Mobile Number",
     name: "mobileNumber",
     type: "tel",
+    prefix: "+63",
     rules: {
       required: "This field is required",
       minLength: {

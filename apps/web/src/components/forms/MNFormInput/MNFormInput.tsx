@@ -189,7 +189,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
               autocomplete="new-password"
               placeholder={
                 type === "tel"
-                  ? " XXX XXX XXXX"
+                  ? "XXX XXX XXXX"
                   : props.placeholder
                   ? props.placeholder
                   : ""

@@ -38,7 +38,10 @@
     &::part(container) {
       height: 14px;
       width: 14px;
-      --border-color: var(--ion-color-step-300, var(--ion-background-color-step-300, #b3b3b3));
+      --border-color: var(
+        --ion-color-step-300,
+        var(--ion-background-color-step-300, #b3b3b3)
+      );
       --border-width: 1px;
       --background-checked: var(--ion-color-dark);
       --border-color-checked: var(--ion-color-primary);
@@ -136,15 +139,7 @@
   }
 }
 
-.mn-tel-contact-number input {
-  padding-left: 27px !important;
-}
-
-.mn-tel-contact-number::before {
-  content: "+63";
-  position: absolute;
-  top: 11px;
-  left: 16px;
-  z-index: 999;
+.prefix-slot {
   color: #a3a7ab;
+  padding-right: 1px;
 }
