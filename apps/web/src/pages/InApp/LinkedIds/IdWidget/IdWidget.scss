@@ -109,6 +109,8 @@
                     font-size: 12px;
                     font-size: 16px;
                     font-weight: 600;
+                    height: 42px;
+                    overflow: auto;
                   }
                   .mn-flex.gap-8 {
                     .id-verified-cntnr {
@@ -116,6 +118,7 @@
                       align-items: center;
                       gap: 4px;
                       color: var(--ion-color-primary);
+                      font-size: 14px;
                     }
                   }
                 }
@@ -208,10 +211,13 @@
                   }
                 }
                 .id-contents {
-                  .id-type-label {
-                    width: 100%;
-                    max-width: 200px;
+                  .id-card-verified {
+                    .id-type-label {
+                      height: 24px;
+                      overflow: auto;
+                    }
                   }
+
                   .mn-flex.wrap,
                   .mn-flex.row {
                     display: flex;

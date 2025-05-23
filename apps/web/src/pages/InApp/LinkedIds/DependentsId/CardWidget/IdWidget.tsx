@@ -105,7 +105,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
-                  <IonLabel>
+                  <IonLabel className="di-id-label">
                     {card.description &&
                     !isEmpty(authUser?.employmentInformation)
                       ? card.description
