@@ -1,3 +1,4 @@
+import "./EmploymentInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { formatTINnumber } from "../../../../../utils/lib/common";
@@ -27,7 +28,7 @@ const EmploymentInfoWidget = () => {
           <MNKeyValuePair keyText="" value={" "} />
         </div>
 
-        <div className="mn-flex between wrap gap-8">
+        <div className="mn-flex between wrap gap-8 email">
           <MNKeyValuePair
             keyText="Work Email Address"
             value={authUser?.employmentInformation?.workEmailAddress}

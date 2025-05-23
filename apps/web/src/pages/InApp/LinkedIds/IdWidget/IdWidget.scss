@@ -94,6 +94,7 @@
                     column-gap: 10px;
                     width: 100%;
                     flex: 1 1 100%;
+                    align-items: baseline;
                   }
                   .id-card-linked {
                     width: 100%;
@@ -109,10 +110,14 @@
                     font-size: 12px;
                     font-size: 16px;
                     font-weight: 600;
-                    height: 42px;
+                    //height: 42px;
                     overflow: auto;
                   }
                   .mn-flex.gap-8 {
+                    .mm-view-img {
+                      min-width: 3rem;
+                      max-width: 4rem;
+                    }
                     .id-verified-cntnr {
                       display: flex;
                       align-items: center;
@@ -215,6 +220,7 @@
                     .id-type-label {
                       height: 24px;
                       overflow: auto;
+                      min-width: 100px;
                     }
                   }
 

@@ -265,7 +265,7 @@ const AdditionalInfo = () => {
           </div>
           <div className="fields-container">
             <MNFormInput {...motherFirstNameField} />
-            <MNFormInput {...motherMiddleNameField} />
+            <span className="mother-middle-name"><MNFormInput {...motherMiddleNameField} /></span>
             <MNFormInput {...motherLastNameField} />
           </div>
         </div>
