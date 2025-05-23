@@ -79,7 +79,7 @@ const ProfileInfoWidget = () => {
           />
         </div>
 
-        <div className="mn-flex between wrap gap-8">
+        <div className="mn-flex between wrap gap-8 email">
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={String(authUser?.profile?.personal?.email)}

@@ -34,8 +34,9 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 // import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
-
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { useIdWidgetStore } from "./useIdWidgetStore";
+import { RENDER_PAGE_IDS } from "./config";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -76,6 +77,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
+  const { setRenderPage } = useIdWidgetStore();
 
   const includeMemberCardInIds = (): iMemberLinkedId[] => {
     if (idWidgetType === "verified" && memberData?.cardNumber) {
@@ -270,6 +272,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   fill="outline"
                   color="primary"
                   onClick={() => {
+                    setRenderPage(RENDER_PAGE_IDS.verified);
                     goTo(ROUTES_URL.memberLinkedIds.index);
                   }}
                 >
@@ -364,6 +367,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                       : linkedId.description}{" "}
                                   </div>
                                   <div className="mn-flex gap-8">
+                                    {linkedId.description === "PhilHealth" && mapLogo && (
+                                      <IonImg
+                                        className="mm-view-img"
+                                        src={mapLogo}
+                                      />
+                                    )}
                                     {/* {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (

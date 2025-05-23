@@ -35,6 +35,9 @@
       .di-id-label {
         width: 61%;
       }
+      .di-id-label {
+        width: 61%;
+      }
     }
   }
   &.tablet {
@@ -55,7 +58,6 @@
     height: 100%;
     .dependent-card-container {
       // width: 248px;
-      // height: 150px;
       flex-shrink: 0;
       width: 100%;
       min-width: 200px;
@@ -98,7 +100,7 @@
           .di-id-label {
             text-wrap: wrap;
             overflow: auto;
-            height: 42px;
+            //height: 42px;
           }
           .di-verified {
             display: flex;

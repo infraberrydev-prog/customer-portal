@@ -59,3 +59,16 @@
     }
   }
 }
+
+.mn-flex.column.gap-16 {
+  .mn-flex.between.wrap.gap-8 {
+    &.email {
+      .mn-key-pair-container {
+        .mn-key-value.mn-ellipsis {
+          text-wrap: wrap;
+          overflow: auto;
+        }
+      }
+    }
+  }
+}
