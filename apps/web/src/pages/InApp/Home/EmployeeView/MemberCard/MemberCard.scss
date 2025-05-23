@@ -153,3 +153,39 @@
   //   padding: 4.5% 6%;
   // }
 }
+
+.copy-member-id-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 3px;
+  z-index: 2;
+
+  .copy-member-cntnr {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    width: 100%;
+
+    .copy-member-id {
+      color: #666668;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .copy-member-id-name {
+      color: #21272a;
+      font-size: 12px;
+      font-weight: 700;
+      max-height: 20px;
+      min-width: 100%;
+
+      &.dependent-name {
+        width: 100%;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+    }
+  }
+}
