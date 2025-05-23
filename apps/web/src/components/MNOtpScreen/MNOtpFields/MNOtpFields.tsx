@@ -41,6 +41,9 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
     // check if the rendered page is OTP page, since this component is loaded together with login page we have to reset timer
     if (renderPage === RENDER_PAGE.otp) {
       setIsCooldown(true);
+      setTimeout(() => {
+        inputOtpCodeRef.current?.setFocus();
+      }, 100);
     }
 
     return () => {
