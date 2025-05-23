@@ -50,6 +50,19 @@
         .native-input.sc-ion-input-md {
           font-size: 12px;
         }
+        .mn-no-input-chck {
+          .mn-no-checkbox {
+            margin-top: 1px;
+            &::part(container) {
+              height: 11px;
+              width: 11px;
+            }
+          }
+          .mn-no-check-label {
+            font-size: 9px;
+            margin-right: 1.5px;
+          }
+        }
       }
     }
     .confirm-btn,

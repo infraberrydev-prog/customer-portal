@@ -105,8 +105,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
-                  <IonLabel>
-                    {card.description && !isEmpty(authUser?.employmentInformation)
+                  <IonLabel className="di-id-label">
+                    {card.description &&
+                    !isEmpty(authUser?.employmentInformation)
                       ? card.description
                       : authUser &&
                         authUser?.accountDetails &&
@@ -140,10 +141,20 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                 />
               </div>
               <div className="di-details-contents">
-                <MNKeyValuePair
-                  keyText={"Account Number"}
-                  value={card.accountName ? maskNumber(card.accountNumber) : "-"}
-                />
+                {card.accountName &&
+                  card.accountNumber &&
+                  !isEmpty(card.accountNumber) && (
+                    <MNKeyValuePair
+                      keyText={"Account Number"}
+                      value={
+                        card.accountName &&
+                        card.accountNumber &&
+                        !isEmpty(card.accountNumber)
+                          ? maskNumber(card.accountNumber)
+                          : "-"
+                      }
+                    />
+                  )}
                 <MNKeyValuePair
                   keyText={"Card Number"}
                   value={maskNumber(card.idNo)}

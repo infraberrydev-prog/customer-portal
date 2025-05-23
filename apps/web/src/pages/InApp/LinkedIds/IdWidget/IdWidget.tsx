@@ -364,7 +364,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                       : linkedId.description}{" "}
                                   </div>
                                   <div className="mn-flex gap-8">
-                                    {idWidgetType === "verified" &&
+                                    {/* {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (
                                       // <CardLogo />
@@ -379,7 +379,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                         className="mm-view-img"
                                         src={linkedId.type}
                                       />
-                                    )}
+                                    )} */}
                                     {linkedId.isVerified && (
                                       <div className="id-verified-cntnr">
                                         Verified
@@ -404,14 +404,17 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
                             <div className={`mn-flex row gap-16 ${breakpoint}`}>
-                              <MNKeyValuePair
-                                keyText={"Account Number"}
-                                value={
-                                  !isEmpty(linkedId.accountNumber)
-                                    ? maskNumber(linkedId.accountNumber)
-                                    : "-"
-                                }
-                              />
+                              {linkedId.accountNumber &&
+                                !isEmpty(linkedId.accountNumber) && (
+                                  <MNKeyValuePair
+                                    keyText={"Account Number"}
+                                    value={
+                                      !isEmpty(linkedId.accountNumber)
+                                        ? maskNumber(linkedId.accountNumber)
+                                        : "-"
+                                    }
+                                  />
+                                )}
                               <MNKeyValuePair
                                 keyText={"Card Number"}
                                 value={maskNumber(linkedId.idNo)}

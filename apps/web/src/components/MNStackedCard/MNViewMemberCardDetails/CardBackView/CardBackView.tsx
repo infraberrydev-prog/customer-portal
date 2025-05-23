@@ -48,9 +48,9 @@ const CardBackView = () => {
             />
           </div>
 
-          <div className="mn-flex wrap fields">
+          <div className="backcard-address-container mn-flex wrap fields">
             <KeyValuePair
-              className="no-ellipsis"
+              className="backcard-address no-ellipsis"
               keyText="Organization Address"
               value={memberData?.orgAddress || "--"}
             />
@@ -91,10 +91,10 @@ const CardBackView = () => {
               />
             </div>
 
-            <div className="mn-flex wrap fields">
+            <div className="backcard-address-container mn-flex wrap fields">
               <KeyValuePair
                 keyText="Address"
-                className="no-ellipsis"
+                className="backcard-address no-ellipsis"
                 value={memberData.emergencyAddress}
               />
             </div>
