@@ -42,11 +42,9 @@ const ProfileInfoWidget = () => {
                       : ""
                   }`}
                 </span>
-                <span>
-                  <IonLabel className={`mn-status-container ${accountStatus}`}>
-                    {startCase(accountStatus)}
-                  </IonLabel>
-                </span>
+                <IonLabel className={`mn-status-container ${accountStatus}`}>
+                  {startCase(accountStatus)}
+                </IonLabel>
               </div>
               <div className="id-num-label">Card Number:</div>
               <div className="id-num-value">
