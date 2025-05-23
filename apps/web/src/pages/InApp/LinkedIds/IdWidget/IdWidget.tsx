@@ -284,7 +284,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
 
           {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
             paginatedMemberLinkedIds.map((linkedId, index) => {
-              console.log("linkedId: ", linkedId);
               const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
