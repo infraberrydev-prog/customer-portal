@@ -52,8 +52,7 @@ const CardBackView = () => {
             <KeyValuePair
               className="backcard-address no-ellipsis"
               keyText="Organization Address"
-              // value={memberData?.orgAddress || "--"}
-              value="7890 Bayani St., Anabu I-C, City of Imus, Cavite,"
+              value={memberData?.orgAddress || "--"}
             />
           </div>
 
