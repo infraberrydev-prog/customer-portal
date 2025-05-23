@@ -404,14 +404,17 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
                             <div className={`mn-flex row gap-16 ${breakpoint}`}>
-                              <MNKeyValuePair
-                                keyText={"Account Number"}
-                                value={
-                                  !isEmpty(linkedId.accountNumber)
-                                    ? maskNumber(linkedId.accountNumber)
-                                    : "-"
-                                }
-                              />
+                              {linkedId.accountNumber &&
+                                !isEmpty(linkedId.accountNumber) && (
+                                  <MNKeyValuePair
+                                    keyText={"Account Number"}
+                                    value={
+                                      !isEmpty(linkedId.accountNumber)
+                                        ? maskNumber(linkedId.accountNumber)
+                                        : "-"
+                                    }
+                                  />
+                                )}
                               <MNKeyValuePair
                                 keyText={"Card Number"}
                                 value={maskNumber(linkedId.idNo)}
