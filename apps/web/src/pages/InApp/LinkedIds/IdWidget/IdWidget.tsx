@@ -364,7 +364,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                       : linkedId.description}{" "}
                                   </div>
                                   <div className="mn-flex gap-8">
-                                    {idWidgetType === "verified" &&
+                                    {/* {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (
                                       // <CardLogo />
@@ -379,7 +379,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                         className="mm-view-img"
                                         src={linkedId.type}
                                       />
-                                    )}
+                                    )} */}
                                     {linkedId.isVerified && (
                                       <div className="id-verified-cntnr">
                                         Verified

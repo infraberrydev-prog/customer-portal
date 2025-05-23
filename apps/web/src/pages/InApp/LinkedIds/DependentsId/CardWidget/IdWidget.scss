@@ -36,13 +36,16 @@
       .dependent-card-container {
         margin-left: -0.75rem;
       }
+      .di-id-label {
+        width: 61%;
+      }
     }
   }
   &.tablet {
     .dependent-card-widget {
       .dependent-card-container {
         .mediflex-card-content {
-          min-width:  290px;
+          min-width: 290px;
           max-width: 300px;
         }
       }
@@ -90,19 +93,24 @@
         gap: 8px;
         align-items: center;
         .di-label-logo {
-          width: 75%;
+          width: 90%;
           display: flex;
           gap: 8px;
           flex-wrap: wrap;
           align-items: center;
-          // .di-label-card {
-          // }
+
+          .di-id-label {
+            text-wrap: wrap;
+            overflow: auto;
+            height: 42px;
+          }
           .di-verified {
             display: flex;
             gap: 8px;
             color: #13adea;
             font-weight: 600;
             align-items: center;
+            font-size: 14px;
           }
         }
 
