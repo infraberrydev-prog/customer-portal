@@ -367,12 +367,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                       : linkedId.description}{" "}
                                   </div>
                                   <div className="mn-flex gap-8">
-                                    {linkedId.description === "PhilHealth" && mapLogo && (
-                                      <IonImg
-                                        className="mm-view-img"
-                                        src={mapLogo}
-                                      />
-                                    )}
+                                    {linkedId.description === "PhilHealth" &&
+                                      mapLogo && (
+                                        <IonImg
+                                          className="mm-view-img"
+                                          src={mapLogo}
+                                        />
+                                      )}
                                     {/* {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (
