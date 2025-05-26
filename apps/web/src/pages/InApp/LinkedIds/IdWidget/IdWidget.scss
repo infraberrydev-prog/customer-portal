@@ -217,9 +217,10 @@
                 }
                 .id-contents {
                   .id-card-verified {
+                    column-gap: 2px !important;
                     .id-type-label {
-                      height: 24px;
-                      overflow: auto;
+                      // height: 24px;
+                      // overflow: auto;
                       min-width: 100px;
                     }
                   }
