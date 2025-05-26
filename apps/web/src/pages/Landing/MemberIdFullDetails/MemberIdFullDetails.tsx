@@ -49,12 +49,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     );
   };
 
-  const {
-    data: respValidateData,
-    isError,
-    isLoading,
-    error,
-  } = useQuery({
+  const { isError, isLoading, error } = useQuery({
     queryKey: ["VALIDATE_VIEW_TOKEN", dependentToken],
     queryFn: async () => {
       if (!dependentToken) return;
@@ -66,13 +61,10 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     retry: 1,
   });
 
-  console.log("respValidateData --- ", respValidateData, isError);
-
   const birthdayValidationMutation = useMutation({
     mutationFn: (dobCode: string) =>
       dependentIdValidateBirthday(dobCode, String(dependentToken)),
     onSuccess: (data) => {
-      console.log("DOB validation success:", data);
       setDependentData(data);
       setIsVerified(true);
     },
@@ -91,7 +83,6 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   });
 
   const renderCardDetails = useMemo(() => {
-    console.log("dependentData ---- ", dependentData);
     return (
       <>
         {isLoading && (
@@ -262,7 +253,6 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
               ) : (
                 <MemberIdVerification
                   handleSubmitOTP={(dobCode) => {
-                    console.log("dobCode", dobCode);
                     birthdayValidationMutation.mutate(dobCode);
                   }}
                 />
