@@ -14,6 +14,7 @@ export interface iFormSearchDropdownProps {
   label: string;
   key?: string;
   imgUrl?: string;
+  disabled?: boolean;
 }
 
 export interface iApiResponse<T = unknown> {

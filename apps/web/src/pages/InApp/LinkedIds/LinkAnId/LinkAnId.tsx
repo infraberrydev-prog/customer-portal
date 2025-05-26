@@ -29,7 +29,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { awsUploadPhotoToS3, fileToBase64 } from "../../../../utils/lib/common";
 import { useAuthStore } from "../../../../stores/global/auth";
 import { memberLinkNewId } from "../../../../services/memberManagement";
-import { isEmpty } from "lodash";
+import { find, isEmpty } from "lodash";
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { useFormsStore } from "../../../../stores/global/forms";
 import { AxiosError } from "axios";
@@ -40,6 +40,7 @@ import {
 } from "../../../../utils/lib/validations";
 import { useMemo } from "react";
 import ROUTES_URL from "../../../../routes/constants/routes";
+import { iMemberLinkedId } from "../../../../types/User/users";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -62,6 +63,16 @@ const LinkAnId = () => {
     reValidateMode: "onChange",
   });
 
+  const findPhicId =
+    authUser && authUser.verifyIds && !isEmpty(authUser.verifyIds)
+      ? find(
+          authUser.verifyIds,
+          (verifiedId: iMemberLinkedId) =>
+            verifiedId.type === VALID_IDS_CONFIG.PHI.id && verifiedId.isVerified
+        )
+      : [];
+  const isPhicVerified = !isEmpty(findPhicId);
+
   const { handleSubmit, watch } = useFormMethods;
 
   const selectIdField: MNFormSelectInputProps = {
@@ -76,6 +87,7 @@ const LinkAnId = () => {
         value: value.id,
         key: key,
         label: value.name,
+        disabled: isPhicVerified && value.id === VALID_IDS_CONFIG.PHI.id,
       };
     }),
     rules: {
