@@ -39,6 +39,9 @@
         width: 61%;
       }
     }
+    .di-label-logo {
+      gap: 2px !important;
+    }
   }
   &.tablet {
     .dependent-card-widget {
@@ -89,7 +92,7 @@
         width: 100%;
         justify-content: space-between;
         gap: 8px;
-        align-items: center;
+        align-items: baseline;
         .di-label-logo {
           width: 90%;
           display: flex;
