@@ -105,4 +105,14 @@
 
 .id-details-content-container {
   min-width: 320px;
+
+  .mn-vmc-details-body {
+    .fields {
+      margin-bottom: 5px;
+
+      .col-6 {
+        width: 50%;
+      }
+    }
+  }
 }

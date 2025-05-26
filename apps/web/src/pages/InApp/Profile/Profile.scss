@@ -14,7 +14,9 @@
   &.mobile,
   &.tablet {
     padding: 16px;
-
+    .id-name {
+      flex-direction: column;
+    }
     .id-name-label {
       max-width: 300px;
       text-align: center;
@@ -55,6 +57,6 @@
   }
 
   .mm-view-note {
-    color: #A3A7AB;
+    color: #a3a7ab;
   }
 }

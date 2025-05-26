@@ -22,6 +22,7 @@ import { useFormsStore } from "../../../stores/global/forms";
 import { useMaskito } from "@maskito/react";
 import { MaskitoOptions, maskitoTransform } from "@maskito/core";
 import { get } from "lodash";
+import { useBreakpoint } from "utils/global";
 
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
@@ -98,7 +99,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
 
   const [showPassword, setShowPassword] = useState(false);
   const [noInputValue, setNoInputValue] = useState(false);
-
+  const breakpoint = useBreakpoint();
   const hasErrors = !!get(errors, name);
 
   const errorMessage = !isEmpty(get(errors, `${name}.message`))
@@ -242,7 +243,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                 </div>
               )}
               {prefix && (
-                <div slot="start" className="prefix-slot">
+                <div slot="start" className={`prefix-slot ${breakpoint}`}>
                   <span>{prefix}</span>
                 </div>
               )}

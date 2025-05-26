@@ -21,11 +21,14 @@ import { AxiosError } from "axios";
 import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
 import { MNButton } from "../../../components/MNButton/MNButton";
+import { useVerifyProfileStore } from "../Verification/store";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const { renderPage, setRenderPage, emailAddress, notVerified } = useLoginStore();
+  const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
+  const { renderPage, setRenderPage, emailAddress, notVerified } =
+    useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
@@ -42,6 +45,8 @@ const LogIn = () => {
   useEffect(() => {
     return () => {
       setRenderPage(RENDER_PAGE.login);
+      clearInitialDetails();
+      resetConfirmDetails();
     };
   }, []);
 
@@ -96,7 +101,11 @@ const LogIn = () => {
           >
             <SwiperSlide>
               <div className="login-verify-card-cntnr">
-                <div className={`login-verify-cntnr mn-card secondary mn-border-color ${ notVerified ? "notVerified" : ""}`}>
+                <div
+                  className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                    notVerified ? "notVerified" : ""
+                  }`}
+                >
                   <LoginForm />
                   <div className="mn-divider vertical padded" />
                   <div className="verify-contents">

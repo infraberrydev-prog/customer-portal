@@ -34,8 +34,9 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 // import { CardLogo } from "assets/index";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
-
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { useIdWidgetStore } from "./useIdWidgetStore";
+import { RENDER_PAGE_IDS } from "./config";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -76,6 +77,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
+  const { setRenderPage } = useIdWidgetStore();
 
   const includeMemberCardInIds = (): iMemberLinkedId[] => {
     if (idWidgetType === "verified" && memberData?.cardNumber) {
@@ -270,6 +272,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   fill="outline"
                   color="primary"
                   onClick={() => {
+                    setRenderPage(RENDER_PAGE_IDS.verified);
                     goTo(ROUTES_URL.memberLinkedIds.index);
                   }}
                 >
@@ -364,7 +367,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                       : linkedId.description}{" "}
                                   </div>
                                   <div className="mn-flex gap-8">
-                                    {idWidgetType === "verified" &&
+                                    {linkedId.description === "PhilHealth" && mapLogo && (
+                                      <IonImg
+                                        className="mm-view-img"
+                                        src={mapLogo}
+                                      />
+                                    )}
+                                    {/* {idWidgetType === "verified" &&
                                     linkedId.idNo === memberData.cardNumber &&
                                     linkedId.type === "MemberCard" ? (
                                       // <CardLogo />
@@ -379,7 +388,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                         className="mm-view-img"
                                         src={linkedId.type}
                                       />
-                                    )}
+                                    )} */}
                                     {linkedId.isVerified && (
                                       <div className="id-verified-cntnr">
                                         Verified
@@ -404,14 +413,17 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
                             <div className={`mn-flex row gap-16 ${breakpoint}`}>
-                              <MNKeyValuePair
-                                keyText={"Account Number"}
-                                value={
-                                  !isEmpty(linkedId.accountNumber)
-                                    ? maskNumber(linkedId.accountNumber)
-                                    : "-"
-                                }
-                              />
+                              {linkedId.accountNumber &&
+                                !isEmpty(linkedId.accountNumber) && (
+                                  <MNKeyValuePair
+                                    keyText={"Account Number"}
+                                    value={
+                                      !isEmpty(linkedId.accountNumber)
+                                        ? maskNumber(linkedId.accountNumber)
+                                        : "-"
+                                    }
+                                  />
+                                )}
                               <MNKeyValuePair
                                 keyText={"Card Number"}
                                 value={maskNumber(linkedId.idNo)}

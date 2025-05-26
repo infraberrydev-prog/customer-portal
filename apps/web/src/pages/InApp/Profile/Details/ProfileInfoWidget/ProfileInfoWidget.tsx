@@ -42,11 +42,9 @@ const ProfileInfoWidget = () => {
                       : ""
                   }`}
                 </span>
-                <span>
-                  <IonLabel className={`mn-status-container ${accountStatus}`}>
-                    {startCase(accountStatus)}
-                  </IonLabel>
-                </span>
+                <IonLabel className={`mn-status-container ${accountStatus}`}>
+                  {startCase(accountStatus)}
+                </IonLabel>
               </div>
               <div className="id-num-label">Card Number:</div>
               <div className="id-num-value">
@@ -81,14 +79,16 @@ const ProfileInfoWidget = () => {
           />
         </div>
 
-        <div className="mn-flex between wrap gap-8">
+        <div className="mn-flex between wrap gap-8 email">
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={String(authUser?.profile?.personal?.email)}
           />
           <MNKeyValuePair
             keyText="Personal Contact Number"
-            value={formatContactNumber(String("+639171643745"))}
+            value={formatContactNumber(
+              String(authUser?.profile?.personal?.contactNumber)
+            )}
           />
           <MNKeyValuePair
             keyText="Gender"
