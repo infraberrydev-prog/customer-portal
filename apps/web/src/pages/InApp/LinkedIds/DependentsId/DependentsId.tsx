@@ -43,8 +43,6 @@ const DependentsId = () => {
     retry: 1,
   });
 
-  console.log("dependentDataResp ---- ", dependentDataResp);
-
   useEffect(() => {
     if (dependentDataResp && dependentDataResp.length) {
       handleSetTotalRows(dependentDataResp.length);
