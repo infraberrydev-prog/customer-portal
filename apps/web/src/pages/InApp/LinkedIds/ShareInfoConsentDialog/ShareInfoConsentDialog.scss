@@ -12,12 +12,11 @@
     }
     .chk-lbl-ctnr {
       display: flex;
-      .terms-policy {
-        .text-terms-policy {          
-          font-size: 14px;
-          line-height: 19px;
-        }
-      }
+      // .terms-policy {
+      //   .text-terms-policy {
+      //     //line-height: 19px;
+      //   }
+      // }
     }
   }
   &.mobile {
