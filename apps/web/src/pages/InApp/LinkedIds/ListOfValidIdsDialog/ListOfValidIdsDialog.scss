@@ -1,69 +1,70 @@
 .list-of-valid-ids-dialog {
   padding: 24px;
-  &.mobile, &.tablet {
+  &.mobile, 
+  &.tablet {
     padding: 16px;
     .list-of-valid-ids-text {
       min-width: 300px;
-  }
-}
-}
-.list-of-valid-ids-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-.list-of-valid-ids-title {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 28px;
-}
-.list-of-valid-ids-text {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 24px;
-  text-align: left;
-  min-width: 500px;
-
-  div {
-    margin-bottom: 10px;
-  }
-}
-
-.list-of-valid-ids-chk-ctnr {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.chk-lbl-ctnr {
-  display: flex;
-  align-items: center;
-  column-gap: 4px;
-  .list-of-valid-ids-chkbox {
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-
-    .mn-check-label  {
-      &.isSmallDevice {
-        font-size: 14px;
-      }
     }
   }
-  .text-terms-policy {
+  .list-of-valid-ids-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .list-of-valid-ids-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+  }
+  .list-of-valid-ids-text {
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 400;
     line-height: 24px;
-    cursor: pointer;
+    text-align: left;
+    min-width: 500px;
+
+    div {
+      margin-bottom: 10px;
+    }
   }
 }
 
-.list-of-valid-ids-action-btns {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 8px;
-  margin-top: 16px;
-}
+// .list-of-valid-ids-chk-ctnr {
+//   display: flex;
+//   flex-direction: column;
+//   width: 100%;
+// }
+
+// .chk-lbl-ctnr {
+//   display: flex;
+//   align-items: center;
+//   column-gap: 4px;
+//   .list-of-valid-ids-chkbox {
+//     font-size: 14px;
+//     font-weight: 500;
+//     line-height: 20px;
+
+//     .mn-check-label  {
+//       &.isSmallDevice {
+//         font-size: 14px;
+//       }
+//     }
+//   }
+//   .text-terms-policy {
+//     font-size: 16px;
+//     font-weight: 500;
+//     line-height: 24px;
+//     cursor: pointer;
+//   }
+// }
+
+// .list-of-valid-ids-action-btns {
+//   display: flex;
+//   align-items: center;
+//   width: 100%;
+//   gap: 8px;
+//   margin-top: 16px;
+// }
