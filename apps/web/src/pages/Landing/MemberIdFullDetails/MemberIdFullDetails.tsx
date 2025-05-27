@@ -117,27 +117,27 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                       Digital ID Details
                     </IonLabel>
                     <div className={`id-content ${breakpoint}`}>
-                      <div className={`mn-vmc-details-main-bg `}>
+                      <div className={`mn-vmc-details-main-bg`}>
                         <div className="mn-vmc-details-cntr id-details-content-container">
                           <div className={`mn-vmc-bg-pattern`} />
                           <div className="mn-vmc-details-header">
+                            <div className="photo-cntr">
+                              {/* TODO: Fetch dependentData?.faceUrl */}
+                              {dependentData?.faceUrl ? (
+                                <IonImg
+                                  className="mn-vmc-img-photo"
+                                  src={dependentData?.faceUrl}
+                                />
+                              ) : (
+                                <IonIcon
+                                  icon={personCircleOutline}
+                                  className="mn-vmc-img-photo"
+                                  style={{ color: "#DCDEE2" }}
+                                />
+                              )}
+                              <MediflexWatermark className="mn-vmc-watermark" />
+                            </div>
                             <div className="mn-vmc-card-info-content">
-                              <div className="photo-cntr">
-                                {/* TODO: Fetch dependentData?.faceUrl */}
-                                {dependentData?.faceUrl ? (
-                                  <IonImg
-                                    className="mn-vmc-img-photo"
-                                    src={dependentData?.faceUrl}
-                                  />
-                                ) : (
-                                  <IonIcon
-                                    icon={personCircleOutline}
-                                    className="mn-vmc-img-photo"
-                                    style={{ color: "#DCDEE2" }}
-                                  />
-                                )}
-                                <MediflexWatermark className="mn-vmc-watermark" />
-                              </div>
                               <div className="mn-vmc-card-info">
                                 <div className="mn-vmc-personal-card-info">
                                   <IonLabel className="mn-full-vmc-member-name">
