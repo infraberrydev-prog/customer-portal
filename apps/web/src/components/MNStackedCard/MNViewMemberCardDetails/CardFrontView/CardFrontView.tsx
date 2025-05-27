@@ -37,7 +37,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-details-title">
               Personal Information
             </IonLabel>
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   keyText="Gender"
@@ -60,7 +60,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               />
             </div>
 
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   className="no-ellipsis"
@@ -83,7 +83,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               </div>
             </div>
 
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   className="no-ellipsis"
@@ -97,7 +97,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               <div className="col-6">
                 <KeyValuePair
                   className="no-ellipsis"
-                  keyText="Municipality / City"
+                  keyText="Zip Code"
                   value={authUser?.address?.currentAddress?.zipCode || "-"}
                 />
               </div>
@@ -139,7 +139,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-details-title">
               Member Information
             </IonLabel>
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   keyText="Gender"

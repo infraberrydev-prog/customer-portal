@@ -1,6 +1,6 @@
 .member-card-content {
   position: relative;
-  min-width: 327px;
+  min-width: 345px;
   min-height: 188px;
   padding: 16px 20px;
   display: flex;
@@ -8,8 +8,9 @@
   justify-content: space-between;
   cursor: pointer;
   overflow: hidden;
+  display: flex;
+  align-self: center;
   border-radius: 20px;
-  margin: 0 auto;
   background: linear-gradient(
       122.45deg,
       rgba(192, 202, 205, 0.765) 7.19%,
