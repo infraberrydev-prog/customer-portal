@@ -67,6 +67,7 @@ import DependentCard from "./dependent-id-card-icon.svg?react";
 import Profile from "./profile-icon.svg?react";
 
 import UploadCloud from "./upload-cloud-icon.svg?react";
+import TrashIcon from "./trash-icon.svg?react";
 
 export {
   MNIWatermark,
@@ -133,4 +134,5 @@ export {
   DependentCard,
   Profile,
   UploadCloud,
+  TrashIcon,
 };

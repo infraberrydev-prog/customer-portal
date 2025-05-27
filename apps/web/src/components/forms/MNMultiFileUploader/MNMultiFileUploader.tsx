@@ -7,12 +7,12 @@ import {
   IonText,
   IonProgressBar,
 } from "@ionic/react";
-import { add, documentOutline, trashOutline } from "ionicons/icons";
+import { add, documentOutline } from "ionicons/icons";
 import { useFormsStore } from "../../../stores/global/forms";
 
 import "./MNMultiFileUploader.scss";
 import { MNButton } from "../../MNButton/MNButton";
-import { UploadCloud } from "assets/index";
+import { TrashIcon, UploadCloud } from "assets/index";
 
 export interface UploadedFile {
   id: string;
@@ -149,7 +149,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
             {label && (
               <IonLabel className="mn-uploader-label">{label}</IonLabel>
             )}
-            <div className={`mn-multi-file ${className}`}>
+            <div className={`mn-multi-file ${className} gap-8`}>
               <input
                 type="file"
                 multiple
@@ -192,6 +192,9 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
             </div>
             {uploadedFiles.length > 0 && (
               <IonList className="mn-flex column gap-8">
+                <IonLabel className="mn-uploader-label">
+                  Uploaded files here (max. 20 files)
+                </IonLabel>
                 {uploadedFiles.map((file) => (
                   <div className="mn-file-card" key={file.id}>
                     <div className="mn-file-icon-ctnr">
@@ -212,7 +215,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                           fill="clear"
                           onClick={() => handleRemoveFile(file.id, onChange)}
                         >
-                          <IonIcon src={trashOutline} />
+                          <TrashIcon />
                         </MNButton>
                       </div>
                       {file.progress < 100 && (
