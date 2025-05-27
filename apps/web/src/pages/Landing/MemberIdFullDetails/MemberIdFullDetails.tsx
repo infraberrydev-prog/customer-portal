@@ -121,15 +121,6 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                         <div className="mn-vmc-details-cntr id-details-content-container">
                           <div className={`mn-vmc-bg-pattern`} />
                           <div className="mn-vmc-details-header">
-                            {/* TODO: Fetch dependentData?.logoUrl */}
-                            {/* {dependentData && dependentData?.logoUrl ? (
-                              <IonImg
-                                className="dependents-vmc-img-company"
-                                src={dependentData?.logoUrl}
-                              />
-                            ) : (
-                              <CardLogo className="mdeflex-img-company placeholder" />
-                            )} */}
                             <div className="mn-vmc-card-info-content">
                               <div className="photo-cntr">
                                 {/* TODO: Fetch dependentData?.faceUrl */}
@@ -149,7 +140,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               </div>
                               <div className="mn-vmc-card-info">
                                 <div className="mn-vmc-personal-card-info">
-                                  <IonLabel className="mn-vmc-member-name">
+                                  <IonLabel className="mn-full-vmc-member-name">
                                     {dependentData?.name}
                                   </IonLabel>
                                   <IonLabel className="mn-vmc-member-id">
@@ -178,6 +169,9 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                           </div>
 
                           <div className="mn-vmc-details-body">
+                            <IonLabel className="mn-vmc-label bold">
+                              Benefits Information
+                            </IonLabel>
                             <div className="mn-flex wrap fields">
                               <KeyValuePair
                                 keyText="Account Number"
