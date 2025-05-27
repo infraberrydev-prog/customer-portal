@@ -39,6 +39,206 @@
   margin: 0 auto;
 }
 
+.mn-vmc-details-main-bg {
+  background: transparent;
+
+  .mn-vmc-details-cntr {
+    position: relative;
+    background: rgb(229, 232, 237);
+    background: linear-gradient(
+      180deg,
+      rgba(229, 232, 237, 1) 0%,
+      rgba(242, 244, 248, 1) 20%
+    );
+    // border-bottom-right-radius: 12px;
+    // border-bottom-left-radius: 12px;
+    border-radius: 12px;
+    padding: 24px 15px 15px 15px;
+
+    .mn-vmc-bg-pattern {
+      z-index: 0;
+      left: 0;
+      top: 0;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.8;
+      background-repeat: no-repeat;
+      background-image: url("/src/assets/company-id-bg-pattern.png");
+    }
+
+    .mn-vmc-details-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      .mn-vmc-img-company {
+        z-index: 1;
+        height: 40px;
+        width: 100%;
+        max-width: 200px;
+        object-fit: contain;
+      }
+      .mn-vmc-card-info-content {
+        z-index: 1;
+
+        .photo-cntr {
+          display: flex;
+          justify-content: center;
+          position: relative;
+
+          .mn-vmc-img-photo {
+            width: 120px;
+            height: 120px;
+            // border: 2px solid #E4E0D8;
+            box-shadow: 0px 10px 10px #d9d9d9;
+            border-radius: 60px;
+            overflow: hidden;
+            object-fit: cover;
+            object-position: center;
+          }
+
+          .mn-vmc-watermark {
+            position: absolute;
+            left: 65%;
+            bottom: 10px;
+            width: 70px;
+            height: 70px;
+          }
+        }
+      }
+      .mn-vmc-card-info {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+
+        .mn-vmc-qr-card {
+          background-color: #fff;
+          border-radius: 10px;
+          padding: 5px;
+          width: 100px;
+          height: 86px;
+        }
+        .mn-vmc-personal-card-info {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          // max-width: 164px;
+        }
+
+        .mn-full-vmc-member-name {
+          z-index: 1;
+          color: #21272a;
+          font-weight: 700;
+          font-size: 20px;
+          text-align: center;
+          width: 285px;
+          overflow: auto;
+          text-wrap: wrap;
+          max-height: 42px;
+        }
+
+        .mn-vmc-member-id {
+          z-index: 1;
+          color: #666668;
+          font-size: 16px;
+          font-weight: 600;
+
+          display: flex;
+          align-items: center;
+          gap: 10px;
+
+          .mn-vmc-member-eye-icon {
+            cursor: pointer;
+          }
+        }
+
+        .mn-vmc-member-id-label {
+          color: #acadb0;
+          font-weight: 400;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .verification-cntr {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      .e-signature-cntr {
+        display: flex;
+        justify-content: flex-end;
+        flex-direction: column;
+        margin-bottom: 10px;
+        position: relative;
+        align-items: center;
+        height: 50px;
+        .e-sign-photo {
+          width: 100px;
+          position: absolute;
+          top: 20%;
+        }
+        .e-sign-label {
+          position: relative;
+          color: #666668;
+          font-weight: 400;
+          font-size: 12px;
+        }
+      }
+
+      .verify-images {
+        display: flex;
+        justify-content: space-evenly;
+        gap: 10px;
+        width: 100%;
+        .verified-card {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          .verified-card-view-img {
+            width: 55px;
+          }
+          .verified-card-view-qr {
+            width: 46px;
+          }
+
+          .verified-icon {
+            width: 12px;
+          }
+        }
+      }
+    }
+
+    .mn-vmc-details-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+
+      .mn-vmc-member-id-label {
+        font-weight: 400;
+        font-size: 10px;
+
+        .mn-vmc-label {
+          color: #a3a7ab;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+  .mn-vmc-member-card-cta {
+    margin-top: 20px;
+    padding: 2px;
+
+    .mn-vmc-member-card-cta-close {
+      --background: #f6f7f7;
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
 .full-details-screen {
   width: 100%;
   display: flex;
