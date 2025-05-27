@@ -66,6 +66,8 @@ import IdCard from "./identity-card-icon.svg?react";
 import DependentCard from "./dependent-id-card-icon.svg?react";
 import Profile from "./profile-icon.svg?react";
 
+import UploadCloud from "./upload-cloud-icon.svg?react";
+
 export {
   MNIWatermark,
   SiteLogo,
@@ -130,4 +132,5 @@ export {
   IdCard,
   DependentCard,
   Profile,
+  UploadCloud,
 };
