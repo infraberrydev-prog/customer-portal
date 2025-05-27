@@ -1,0 +1,32 @@
+.mn-accordion-wrapper-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .mn-accordion-wrapper-item {
+    border-top: 1px solid #e3e4e5;
+    border-bottom: 1px solid #e3e4e5;
+    border-left: 1px solid #e3e4e5;
+    border-right: 1px solid #e3e4e5;
+    border-radius: 8px;
+    // max-width: 912px;
+    &.active {
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+    }
+  }
+  .mn-accordion-children {
+    padding: 24px;
+  }
+  
+  .mn-accordion-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+  }
+  .mn-accordion-children {
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #e3e4e5;
+  }
+  
