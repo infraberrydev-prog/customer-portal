@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import {
   IonIcon,
@@ -102,6 +102,10 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     }
   };
 
+  useEffect(() => {
+    console.log(uploadedFiles.length);
+  }, [uploadedFiles.length]);
+
   return (
     <Controller
       name={name}
@@ -173,7 +177,10 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                 </div>
                 <MNButton
                   className="mn-multi-file-upload-btn"
-                  disabled={isFormComponent && formLoading}
+                  disabled={
+                    (isFormComponent && formLoading) ||
+                    uploadedFiles.length >= 20
+                  }
                   onClick={() => {
                     if (uploadInputRef.current) {
                       uploadInputRef.current.click();
