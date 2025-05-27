@@ -23,11 +23,15 @@ import { shallow } from "zustand/shallow";
 import { MNButton } from "../../../components/MNButton/MNButton";
 import { useVerifyProfileStore } from "../Verification/store";
 import { isEmpty } from "lodash";
+import { iGenericLookUpObj } from "../../../types/Global/global";
+import { getAppConfig } from "../../../services/payors";
+import { useAppSettingsStore } from "../../../stores/global/appSettings";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
+  const { setAppSettings } = useAppSettingsStore();
   const { renderPage, setRenderPage, emailAddress, notVerified } =
     useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
@@ -62,6 +66,23 @@ const LogIn = () => {
 
   useEffect(() => {}, [notVerified]);
 
+  const setAppConfigSettings = async (payor: iGenericLookUpObj<string>) => {
+    try {
+      const configResp = await getAppConfig({ payorCode: payor.code });
+      if (
+        configResp &&
+        configResp.status.success &&
+        !isEmpty(configResp.data)
+      ) {
+        setAppSettings(configResp.data);
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      console.log("App Config Error, Unable to load settings - ", errorResp);
+    }
+  };
+
   const handleSubmit = async (otpCode: string) => {
     setIsVerifyError(false);
     try {
@@ -84,6 +105,7 @@ const LogIn = () => {
           !isEmpty(response.member.payor.code)
         ) {
           setAuthUserPayor(response.member.payor);
+          setAppConfigSettings(response.member.payor);
         }
       }
     } catch (error) {

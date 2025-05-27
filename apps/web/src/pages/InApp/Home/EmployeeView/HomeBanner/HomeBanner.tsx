@@ -12,16 +12,29 @@ import mobileHomeBanner from "assets/banners/mobileHomeBanner.png";
 // import { MNButton } from "components/MNButton/MNButton";
 
 import { useBreakpoint } from "utils/global";
+import { useAppSettingsStore } from "../../../../../stores/global/appSettings";
+import { isEmpty } from "lodash";
 
 // import { PHILHEALTH_URL } from "../../config";
 
 const HomeBanner = () => {
   const breakpoint = useBreakpoint();
+  const { appSettings } = useAppSettingsStore();
   return (
     <div className={`home-banner ${breakpoint}`}>
       {breakpoint === "laptop" ? (
         <>
-          <IonImg className="home-banner-img" src={desktopHomeBanner1} />
+          <IonImg
+            className="home-banner-img"
+            src={
+              appSettings &&
+              appSettings.profileSettings &&
+              appSettings.profileSettings.webBannerUrl &&
+              !isEmpty(appSettings.profileSettings.webBannerUrl)
+                ? appSettings.profileSettings.webBannerUrl
+                : desktopHomeBanner1
+            }
+          />
 
           {/* <div className="hb-banner-cntr">
             <IonImg className="home-banner-img" src={smallHomeBanner2} />
@@ -42,7 +55,17 @@ const HomeBanner = () => {
         </>
       ) : (
         <>
-          <IonImg className="home-banner-img mobile" src={mobileHomeBanner} />
+          <IonImg
+            className="home-banner-img mobile"
+            src={
+              appSettings &&
+              appSettings.profileSettings &&
+              appSettings.profileSettings.mobileBannerUrl &&
+              !isEmpty(appSettings.profileSettings.mobileBannerUrl)
+                ? appSettings.profileSettings.mobileBannerUrl
+                : mobileHomeBanner
+            }
+          />
           {/* <div className="hb-banner-cntr">
             <IonImg
               className="home-banner-img mobile"
