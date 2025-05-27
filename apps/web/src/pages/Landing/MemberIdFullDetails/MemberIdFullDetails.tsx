@@ -169,6 +169,9 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                           </div>
 
                           <div className="mn-vmc-details-body">
+                            <IonLabel className="mn-vmc-label bold">
+                              Benefits Information
+                            </IonLabel>
                             <div className="mn-flex wrap fields">
                               <KeyValuePair
                                 keyText="Account Number"
