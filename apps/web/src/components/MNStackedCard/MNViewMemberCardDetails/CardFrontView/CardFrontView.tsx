@@ -10,6 +10,7 @@ import Logo from "assets/logo.svg";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { formatCurrency } from "../../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
+import { formatContactNumber } from "../../../../utils/global";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -36,7 +37,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-details-title">
               Personal Information
             </IonLabel>
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   keyText="Gender"
@@ -59,7 +60,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               />
             </div>
 
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   className="no-ellipsis"
@@ -82,7 +83,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               </div>
             </div>
 
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   className="no-ellipsis"
@@ -96,7 +97,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               <div className="col-6">
                 <KeyValuePair
                   className="no-ellipsis"
-                  keyText="Municipality / City"
+                  keyText="Zip Code"
                   value={authUser?.address?.currentAddress?.zipCode || "-"}
                 />
               </div>
@@ -105,8 +106,19 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <div className="mn-flex wrap fields">
               <KeyValuePair
                 className="no-ellipsis"
-                keyText="Street Address"
+                keyText="Email Address"
                 value={authUser?.profile?.personal?.email || "-"}
+              />
+            </div>
+            <div className="mn-flex wrap fields">
+              <KeyValuePair
+                className="no-ellipsis"
+                keyText="Mobile Number"
+                value={
+                  formatContactNumber(
+                    String(authUser?.profile?.personal?.contactNumber) ?? ""
+                  ) ?? "-"
+                }
               />
             </div>
 
@@ -127,7 +139,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-details-title">
               Member Information
             </IonLabel>
-            <div className="mn-flex wrap fields">
+            <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
                   keyText="Gender"

@@ -152,6 +152,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
                     <IonSelectOption
                       key={`select-option-${option.value}-${index}`}
                       value={option.value}
+                      disabled={option.disabled}
                     >
                       {option.label}
                     </IonSelectOption>
