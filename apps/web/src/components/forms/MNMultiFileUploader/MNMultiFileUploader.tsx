@@ -1,0 +1,251 @@
+import React, { useEffect, useRef, useState } from "react";
+import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
+import {
+  IonIcon,
+  IonList,
+  IonLabel,
+  IonText,
+  IonProgressBar,
+} from "@ionic/react";
+import { add, documentOutline } from "ionicons/icons";
+import { useFormsStore } from "../../../stores/global/forms";
+
+import "./MNMultiFileUploader.scss";
+import { MNButton } from "../../MNButton/MNButton";
+import { TrashIcon, UploadCloud } from "assets/index";
+
+export interface UploadedFile {
+  id: string;
+  name: string;
+  size: number;
+  file: File;
+  progress: number;
+}
+
+export interface MNMultiFileUploaderProps {
+  name: string;
+  className?: string;
+  rules?: RegisterOptions;
+  label?: string;
+  isFormComponent?: boolean;
+}
+
+const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
+const ALLOWED_FILE_SIZE = 1024;
+
+const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
+  const { control, clearErrors, setError } = useFormContext();
+
+  const uploadInputRef = useRef<HTMLInputElement | null>(null);
+
+  const formLoading = useFormsStore((state) => state.formLoading);
+  const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const { name, className, rules, label, isFormComponent, ...remainingProps } =
+    props;
+
+  //todo: enable this when need to show file size
+  // const formatFileSize = (size: number) => {
+  //   const fileSizeInKB = (size / 1024).toFixed(2);
+  //   return `${fileSizeInKB} KB`;
+  // };
+
+  const validateFiles = (files: FileList | null) => {
+    if (files) {
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (file.size > 1024 * ALLOWED_FILE_SIZE) {
+          return `Each file must be less than ${ALLOWED_FILE_SIZE / 1024}MB.`;
+        }
+        if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+          return "Only PNG, JPG, and PDF files are allowed.";
+        }
+      }
+    }
+    return true;
+  };
+
+  const handleFileUpload = (
+    file: UploadedFile,
+    onChange: (files: UploadedFile[]) => void
+  ) => {
+    // TODO: Temp - upload Progress should be API based. this is just a simulation
+    const intervalId = setInterval(() => {
+      setUploadedFiles((prevFiles) => {
+        const updatedFiles = prevFiles.map((f) =>
+          f.id === file.id
+            ? { ...f, progress: Math.min(f.progress + 25, 100) }
+            : f
+        );
+        if (file.progress >= 100) {
+          clearInterval(intervalId);
+          onChange(updatedFiles); // Update react-hook-form with the final list of uploaded files
+        }
+        return updatedFiles;
+      });
+    }, 500);
+  };
+
+  const handleRemoveFile = (
+    fileId: string,
+    onChange: (files: UploadedFile[]) => void
+  ) => {
+    const updatedFiles = uploadedFiles.filter((file) => file.id !== fileId);
+    setUploadedFiles(updatedFiles);
+    onChange(updatedFiles); // Update form state to remove the file from submission
+    clearErrors(name);
+
+    // Clear file input value to allow re-upload of the same file
+    if (uploadInputRef.current) {
+      uploadInputRef.current.value = "";
+    }
+  };
+
+  useEffect(() => {
+    console.log(uploadedFiles.length);
+  }, [uploadedFiles.length]);
+
+  return (
+    <Controller
+      name={name}
+      control={control}
+      defaultValue={[]}
+      rules={rules}
+      render={({ field: { onChange } }) => {
+        const handleInputChange = (
+          event: React.ChangeEvent<HTMLInputElement>
+        ) => {
+          const files = event.target.files;
+          const validationError = validateFiles(files);
+
+          if (validationError === true) {
+            if (files) {
+              const newFiles = Array.from(files).map((file) => ({
+                id: `${file.name}-${Date.now()}`, // Unique ID using name and timestamp
+                name: file.name,
+                size: file.size,
+                file: file,
+                progress: 0,
+              }));
+              const updatedFiles = [...uploadedFiles, ...newFiles];
+              setUploadedFiles(updatedFiles);
+              onChange(updatedFiles); // Update react-hook-form with the new files
+              setErrorMessage(null);
+              clearErrors(name);
+
+              // Start uploading files
+              newFiles.forEach((file) => handleFileUpload(file, onChange));
+            }
+          } else {
+            setErrorMessage(validationError);
+            setError(name, { type: "manual", message: validationError });
+          }
+
+          // Clear file input value after each upload
+          if (uploadInputRef.current) {
+            uploadInputRef.current.value = "";
+          }
+        };
+
+        return (
+          <div>
+            {label && (
+              <IonLabel className="mn-uploader-label">{label}</IonLabel>
+            )}
+            <div className={`mn-multi-file ${className} gap-8`}>
+              <input
+                type="file"
+                multiple
+                id="file-upload"
+                ref={uploadInputRef}
+                hidden
+                onChange={handleInputChange}
+                {...remainingProps}
+              />
+              <div className="mn-flex column item-center gap-8">
+                <UploadCloud />
+                <div className="mn-flex column item-center gap-4">
+                  <IonLabel className="mn-helper-text">
+                    Accepted file types: <span className="bold">PDF</span>,{" "}
+                    <span className="bold">PNG</span>,{" "}
+                    <span className="bold">JPG</span>
+                  </IonLabel>
+                  <IonLabel className="mn-helper-text">
+                    (max. 25mb/file)
+                  </IonLabel>
+                </div>
+                <MNButton
+                  className="mn-multi-file-upload-btn"
+                  disabled={
+                    (isFormComponent && formLoading) ||
+                    uploadedFiles.length >= 20
+                  }
+                  onClick={() => {
+                    if (uploadInputRef.current) {
+                      uploadInputRef.current.click();
+                    }
+                  }}
+                >
+                  <IonIcon src={add} className="add-icon" size="large" />
+                  Add Files
+                </MNButton>
+              </div>
+              {errorMessage && (
+                <IonText className="ion-no-margin" color="danger">
+                  <span>{errorMessage}</span>
+                </IonText>
+              )}
+            </div>
+            {uploadedFiles.length > 0 && (
+              <IonList className="mn-flex column gap-8">
+                <IonLabel className="mn-uploader-label">
+                  Uploaded files here (max. 20 files)
+                </IonLabel>
+                {uploadedFiles.map((file) => (
+                  <div className="mn-file-card" key={file.id}>
+                    <div className="mn-file-icon-ctnr">
+                      <IonIcon
+                        className="upload-file-icon"
+                        icon={documentOutline}
+                      />
+                    </div>
+                    <div className="mn-file-name-progress">
+                      <div className="mn-file-close-btn">
+                        <IonLabel className="mn-file-name-label">
+                          {file.name}
+                          {/* <p>{formatFileSize(file.size)}</p> */}
+                        </IonLabel>
+                        <MNButton
+                          className="mn-close-btn ion-no-padding ion-no-margin"
+                          color="medium"
+                          fill="clear"
+                          onClick={() => handleRemoveFile(file.id, onChange)}
+                        >
+                          <TrashIcon />
+                        </MNButton>
+                      </div>
+                      {file.progress < 100 && (
+                        <div className="mn-progress-ctnr">
+                          <IonProgressBar
+                            className="bar"
+                            value={file.progress / 100}
+                          />
+                          <IonLabel className="percent">
+                            {file.progress}%
+                          </IonLabel>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </IonList>
+            )}
+          </div>
+        );
+      }}
+    />
+  );
+};
+
+export default MNMultiFileUploader;
