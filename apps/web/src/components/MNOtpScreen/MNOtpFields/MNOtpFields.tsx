@@ -25,33 +25,41 @@ interface iMNOtpFields {
 const MNOtpFields: React.FC<iMNOtpFields> = ({
   handleVerify,
   email,
-  isVerifyError, //  todo check this implementation, enhancement: create and move it to separate zustand store
+  isVerifyError,
 }) => {
   const { renderPage } = useLoginStore();
-  const { isCooldown, setIsCooldown, timeLeft, setTimeLeft } =
-    useCountdownTimer({ cooldownTime: OTP_COOLDOWN });
   const breakpoint = useBreakpoint();
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
   const [error, setError] = useState(false);
   const [otpCode, setOtpCode] = useState<string>("");
   const inputOtpCodeRef = useRef<HTMLIonInputElement>(null);
+  const { setFormLoading } = useFormsStore();
+
+  const { isCooldown, timeLeft, setIsCooldown } = useCountdownTimer({
+    cooldownTime: OTP_COOLDOWN,
+  });
 
   useEffect(() => {
-    // check if the rendered page is OTP page, since this component is loaded together with login page we have to reset timer
     if (renderPage === RENDER_PAGE.otp) {
-      setIsCooldown(true);
+      const storedCooldownEndTime = localStorage.getItem("cooldownEndTime");
+      const now = Math.floor(Date.now() / 1000);
+      if (
+        !storedCooldownEndTime ||
+        parseInt(storedCooldownEndTime, 10) <= now
+      ) {
+        const newEndTime = now + OTP_COOLDOWN;
+        localStorage.setItem("cooldownEndTime", newEndTime.toString());
+        setIsCooldown(true);
+      }
       setTimeout(() => {
         inputOtpCodeRef.current?.setFocus();
       }, 100);
     }
-
     return () => {
       setOtpCode("");
     };
-  }, [renderPage]);
-
-  const { setFormLoading } = useFormsStore();
+  }, [renderPage, setIsCooldown]);
 
   useEffect(() => {
     setError(false);
@@ -63,25 +71,20 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
 
   const handleSendOTP = async () => {
     setFormLoading(true);
-
     try {
-      const response = await generateOtpSend({
-        email,
-      });
+      const response = await generateOtpSend({ email });
       if (response && response.success) {
-        // Start cooldown
         const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
         localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
         setIsCooldown(true);
-        setTimeLeft(OTP_COOLDOWN);
       }
-      setFormLoading(false);
     } catch (error) {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
         message: errorResp,
       });
+    } finally {
       setFormLoading(false);
     }
   };
@@ -93,72 +96,18 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
           isSmallDevice && "isSmallDevice"
         }`}
       >
-        <IonButton
-          className={`otp-box ${!isEmpty(otpCode[0]) && "hasValue"} ${
-            error && "error"
-          } ion-no-margin ion-no-padding`}
-          fill="clear"
-          onClick={() => {
-            inputOtpCodeRef.current?.setFocus();
-          }}
-        >
-          {otpCode[0] ?? ""}
-        </IonButton>
-        <IonButton
-          className={`otp-box ${!isEmpty(otpCode[1]) && "hasValue"} ${
-            error && "error"
-          } ion-no-margin ion-no-padding`}
-          fill="clear"
-          onClick={() => {
-            inputOtpCodeRef.current?.setFocus();
-          }}
-        >
-          {otpCode[1] ?? ""}
-        </IonButton>
-        <IonButton
-          className={`otp-box ${!isEmpty(otpCode[2]) && "hasValue"} ${
-            error && "error"
-          } ion-no-margin ion-no-padding`}
-          fill="clear"
-          onClick={() => {
-            inputOtpCodeRef.current?.setFocus();
-          }}
-        >
-          {otpCode[2] ?? ""}
-        </IonButton>
-        <IonButton
-          className={`otp-box ${!isEmpty(otpCode[3]) && "hasValue"} ${
-            error && "error"
-          } ion-no-margin ion-no-padding`}
-          fill="clear"
-          onClick={() => {
-            inputOtpCodeRef.current?.setFocus();
-          }}
-        >
-          {otpCode[3] ?? ""}
-        </IonButton>
-        <IonButton
-          className={`otp-box ${!isEmpty(otpCode[4]) && "hasValue"} ${
-            error && "error"
-          } ion-no-margin ion-no-padding`}
-          fill="clear"
-          onClick={() => {
-            inputOtpCodeRef.current?.setFocus();
-          }}
-        >
-          {otpCode[4] ?? ""}
-        </IonButton>
-        <IonButton
-          className={`otp-box ${!isEmpty(otpCode[5]) && "hasValue"} ${
-            error && "error"
-          } ion-no-margin ion-no-padding`}
-          fill="clear"
-          onClick={() => {
-            inputOtpCodeRef.current?.setFocus();
-          }}
-        >
-          {otpCode[5] ?? ""}
-        </IonButton>
+        {[0, 1, 2, 3, 4, 5].map((index) => (
+          <IonButton
+            key={index}
+            className={`otp-box ${!isEmpty(otpCode[index]) && "hasValue"} ${
+              error && "error"
+            } ion-no-margin ion-no-padding`}
+            fill="clear"
+            onClick={() => inputOtpCodeRef.current?.setFocus()}
+          >
+            {otpCode[index] ?? ""}
+          </IonButton>
+        ))}
       </div>
     );
   }, [otpCode, error, breakpoint, isSmallDevice]);
@@ -167,7 +116,6 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
     <div className="otp-fields">
       <div className="otp-fields-ctnr">
         {renderOtpBox}
-        {/* todo check this implementation, enhancement: create and move it to separate zustand store */}
         {error && (
           <IonLabel className="mn-otp-error">
             Incorrect OTP. Please check and try again.
@@ -178,9 +126,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
           className="otp-input-field"
           hidden={true}
           maxlength={6}
-          onIonInput={(e) => {
-            setOtpCode(e.target.value as string);
-          }}
+          onIonInput={(e) => setOtpCode(e.target.value as string)}
         ></IonInput>
         <button
           className="otp-resend-btn"
@@ -199,9 +145,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
       <MNButton
         disabled={isEmpty(otpCode) || otpCode.length < 6}
         className="otp-verify-btn"
-        onClick={() => {
-          handleVerify(otpCode);
-        }}
+        onClick={() => handleVerify(otpCode)}
       >
         Verify
       </MNButton>
