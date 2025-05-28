@@ -1,6 +1,8 @@
+import ConfirmDetails from "./ConfirmDetails/ConfirmDetails";
+// import LoaRequestType from "./LoaRequestType/LoaRequestType";
+
 const LoaRequest = () => {
-  console.log("LoaRequest component mounted");
-  return <div>Loa</div>;
+  return( <div><ConfirmDetails/></div>);
 };
 
 export default LoaRequest;
