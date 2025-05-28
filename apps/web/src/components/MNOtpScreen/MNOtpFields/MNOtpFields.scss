@@ -26,6 +26,8 @@
   .otp-box {
     min-height: 46px;
     width: 46px;
+    border: 1px solid #c3c5c7;
+    border-radius: 10px;
     --background: #ffffff;
     --border-color: #c3c5c7;
     --border-radius: 10px;
@@ -40,8 +42,22 @@
     }
     &.error {
       --border-color: var(--ion-color-danger);
+      border-color: var(--ion-color-danger);
     }
   }
+  .otp-box {
+  --highlight-color-focused: transparent;
+  --border-color: #ccc; // or your custom border
+
+  &.sc-ion-input-ios-h,
+  &.sc-ion-input-md-h {
+    --highlight-color-focused: transparent;
+  }
+
+  &.ion-focused {
+    box-shadow: none !important;
+  }
+}
 }
 .otp-input-field {
   position: absolute;
