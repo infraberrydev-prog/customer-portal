@@ -18,6 +18,7 @@ import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
 import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
+import LoaRequest from "pages/InApp/LoaRequest/LoaRequest";
 
 const PrivateRoutes = () => {
   return [
@@ -159,6 +160,15 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.member.index,
               element: <MemberKppSignUp />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.loaRequest.request,
+              element: <LoaRequest />,
             },
           ],
         },

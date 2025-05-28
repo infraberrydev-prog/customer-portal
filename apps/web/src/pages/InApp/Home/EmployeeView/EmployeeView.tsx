@@ -63,6 +63,11 @@ const HOME_OPTIONS_PAYOR = [
     url: ROUTES_URL.profile.index,
     logo: Profile,
   },
+  {
+    title: "Request LOA",
+    url: ROUTES_URL.loaRequest.request,
+    logo: IdCard,
+  },
 ];
 
 const DEFAULT_CARD = [

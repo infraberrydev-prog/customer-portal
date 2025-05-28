@@ -53,6 +53,9 @@ const ROUTES_URL = {
     cancelSetup: "/account/cancel-setup",
     completedSetup: "/account/completed-setup",
   },
+  loaRequest: {
+    request: "/loa/request",
+  },
   notAllowed: "/403",
   signUp: "/sign-up",
   logIn: "/login",
