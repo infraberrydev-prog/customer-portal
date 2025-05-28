@@ -20,7 +20,7 @@ const CardBackView = () => {
             Employment Information
           </IonLabel>
 
-          <div className="mn-flex wrap fields">
+          <div className="mn-flex fields">
             <div className="col-6">
               <KeyValuePair
                 keyText="Employee Number"
