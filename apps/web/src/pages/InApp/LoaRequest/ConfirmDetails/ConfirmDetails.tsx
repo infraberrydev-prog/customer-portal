@@ -4,10 +4,12 @@ import "./ConfirmDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { dummyMemberDetails, iLoaMemberDetails, MEMBER_FIELDS } from "../dummy";
+import { useBreakpoint } from "utils/global";
 
 const ConfirmDetails = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const memberDetails: iLoaMemberDetails = dummyMemberDetails[0];
+  const breakpoint = useBreakpoint();
 
   const renderFields = () => {
     let currentIndex = 0;
@@ -50,7 +52,9 @@ const ConfirmDetails = () => {
   };
 
   return (
-    <div className="confirm-loa-details-container mn-flex column gap-32">
+    <div
+      className={`confirm-loa-details-container mn-flex column gap-32 ${breakpoint}`}
+    >
       <div className="confirm-details-form-title-desc dark">
         <IonLabel className="confirm-details-form-title mn-font-lg bold">
           {" "}

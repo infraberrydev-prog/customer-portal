@@ -3,6 +3,10 @@
   border-radius: 12px;
   height: 100%;
 
+  &.laptop {
+    padding: 24px;
+  }
+
   .mn-flex.gap-8.column {
     width: 100%;
   }

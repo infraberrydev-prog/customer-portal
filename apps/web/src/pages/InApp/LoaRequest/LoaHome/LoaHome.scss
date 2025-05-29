@@ -1,6 +1,10 @@
 .mm-loa-home {
   padding: 16px;
 
+  &.laptop {
+    padding: 24px;
+  }
+
   .custom-form-title {
     line-height: 38px;
   }

@@ -4,13 +4,17 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { LOA_TYPES } from "../dummy";
 import { useState } from "react";
+import { useBreakpoint } from "utils/global";
 
 const LoaRequestType = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const breakpoint = useBreakpoint();
 
   return (
-    <div className="loa-request-type-container mn-flex column gap-24">
+    <div
+      className={`loa-request-type-container mn-flex column gap-24 ${breakpoint}`}
+    >
       <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
         <IonLabel className="loa-request-type-form-title bold mn-font-lg">
           LOA Request

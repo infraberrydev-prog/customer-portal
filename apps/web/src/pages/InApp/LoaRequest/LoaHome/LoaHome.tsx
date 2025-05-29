@@ -3,6 +3,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import "./LoaHome.scss";
 import { useState } from "react";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
+import { useBreakpoint } from "utils/global";
 
 export interface Person {
   name: string;
@@ -27,9 +28,10 @@ export const Person: Person[] = [
 const LoaHome = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
+  const breakpoint = useBreakpoint();
 
   return (
-    <div className="mm-loa-home mn-flex column gap-24">
+    <div className={`mm-loa-home mn-flex column gap-24 ${breakpoint}`}>
       <div className="mn-flex column gap-8">
         <IonLabel className="custom-form-name mn-font-lg bold">
           LOA Request

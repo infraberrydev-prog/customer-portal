@@ -2,6 +2,9 @@
   padding: 16px;
   border-radius: 12px;
   gap: 24px;
+  &.laptop {
+    padding: 24px;
+  }
 }
 
 .mm-loa-home-button {
