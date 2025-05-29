@@ -30,6 +30,7 @@ const CardBackView = () => {
             <div className="col-6">
               <KeyValuePair
                 keyText="Position"
+                className="no-ellipsis"
                 value={memberData?.employeePosition || "--"}
               />
             </div>
@@ -37,7 +38,7 @@ const CardBackView = () => {
           <div className="mn-flex wrap fields">
             <KeyValuePair
               className="no-ellipsis"
-              keyText="Organization Address"
+              keyText="Hire Date"
               value={memberData?.dateHired.toUpperCase() || "--"}
             />
           </div>
