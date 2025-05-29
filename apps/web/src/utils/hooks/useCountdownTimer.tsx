@@ -1,10 +1,11 @@
+// hooks/useCountdownTimer.ts
 import { useEffect, useState } from "react";
 
-interface iCountdownTimer {
-  cooldownTime: number;
+interface CountdownTimerProps {
+  cooldownTime: number; // in seconds
 }
 
-export const useCountdownTimer = ({ cooldownTime }: iCountdownTimer) => {
+export const useCountdownTimer = ({ cooldownTime }: CountdownTimerProps) => {
   const [isCooldown, setIsCooldown] = useState(false);
   const [timeLeft, setTimeLeft] = useState(cooldownTime);
 
@@ -13,32 +14,41 @@ export const useCountdownTimer = ({ cooldownTime }: iCountdownTimer) => {
     if (storedCooldownEndTime) {
       const cooldownEndTime = parseInt(storedCooldownEndTime, 10);
       const currentTime = Math.floor(Date.now() / 1000);
-      if (cooldownEndTime > currentTime) {
+      const remainingTime = cooldownEndTime - currentTime;
+
+      if (remainingTime > 0) {
         setIsCooldown(true);
-        setTimeLeft(cooldownEndTime - currentTime);
+        setTimeLeft(remainingTime);
+      } else {
+        localStorage.removeItem("cooldownEndTime");
       }
     }
   }, []);
 
   useEffect(() => {
-    let timer: NodeJS.Timeout;
+    if (!isCooldown) return;
 
-    if (isCooldown) {
-      timer = setInterval(() => {
-        setTimeLeft((prevTime: number) => {
-          if (prevTime <= 1) {
-            clearInterval(timer);
-            setIsCooldown(false);
-            localStorage.removeItem("cooldownEndTime");
-            return cooldownTime;
-          }
-          return prevTime - 1;
-        });
-      }, 1000);
-    }
+    const interval = setInterval(() => {
+      const storedCooldownEndTime = localStorage.getItem("cooldownEndTime");
+      if (!storedCooldownEndTime) return;
 
-    return () => clearInterval(timer);
-  }, [isCooldown]);
+      const cooldownEndTime = parseInt(storedCooldownEndTime, 10);
+      const currentTime = Math.floor(Date.now() / 1000);
+      const remaining = cooldownEndTime - currentTime;
+
+      if (remaining <= 0) {
+        setIsCooldown(false);
+        setTimeLeft(cooldownTime);
+        localStorage.removeItem("cooldownEndTime");
+        clearInterval(interval);
+      } else {
+        setTimeLeft(remaining);
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isCooldown, cooldownTime]);
+
   return {
     isCooldown,
     timeLeft,

@@ -143,10 +143,23 @@
 }
 
 .prefix-slot {
-  color: #a3a7ab;
   padding-right: 1px;
+  color: #a3a7ab;
   font-size: 15px;
   &.mobile {
     font-size: 12px;
   }
 }
+
+// .mn-tel-contact-number input {
+//   padding-left: 27px !important;
+// }
+
+// .mn-tel-contact-number::before {
+//   content: "+63";
+//   position: absolute;
+//   top: 11px;
+//   left: 16px;
+//   z-index: 999;
+//   color: #a3a7ab;
+// }

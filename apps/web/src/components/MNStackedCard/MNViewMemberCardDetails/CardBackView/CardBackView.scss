@@ -10,7 +10,23 @@
     text-wrap: auto;
   }
 }
+.fields {
+  margin-bottom: 5px;
+  .col-6 {
+    width: 50%;
+  }
+  .mn-key-text {
+    color: #a3a7ab;
+    font-weight: 400;
+    font-size: 12px;
+  }
 
+  .mn-key-value {
+    color: #1f2328;
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
 .sign-back-cntr {
   .e-signature-cntr {
     .e-sign-label {
