@@ -69,32 +69,39 @@ export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
 
 export interface LoaType {
   title: string;
-  description: string;
+  value: string;
+  description?: string;
 }
 
 export const LOA_TYPES: LoaType[] = [
   {
     title: "Consultation (OP)",
+    value: "op_consult",
     description: "Consultation, etc.",
   },
   {
     title: "Laboratory / Diagnostics (OP)",
+    value: "op_lab",
     description: "Laboratory tests, etc.",
   },
   {
     title: "Inpatient (IP)",
+    value: "ip",
     description: "Surgery, room and board, etc.",
   },
   {
     title: "Optical",
+    value: "optical",
     description: "Eye examination, prescription glasses, etc.",
   },
   {
     title: "Maternity",
+    value: "maternity",
     description: "Pre-natal checkups, delivery, etc.",
   },
   {
     title: "Dental",
+    value: "dental",
     description: "Tooth extraction, cleaning, fillings, etc.",
   },
 ];

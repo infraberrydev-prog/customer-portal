@@ -1,0 +1,31 @@
+.mm-loa-home {
+  padding: 16px;
+
+  &.laptop {
+    padding: 24px;
+  }
+
+  .custom-form-title {
+    line-height: 38px;
+  }
+
+  .custom-form-desc {
+    line-height: 24px;
+  }
+
+  .mm-loa-home-button {
+    min-height: 80px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    &.selected {
+      --background: #e7f7fd;
+      --border-color: #13adea !important;
+    }
+
+    .button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+  }
+}

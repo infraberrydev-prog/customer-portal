@@ -1,5 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iLoaMemberDetails } from "./dummy";
+import { iLoaMemberDetails, LoaType } from "./dummy";
 
 export interface LoaRequestInfoType {
   hospitalName: string;
@@ -16,8 +16,8 @@ export interface State {
   confirmDetailsInfo: iLoaMemberDetails | null;
   setConfirmDetailsInfo: (summary: iLoaMemberDetails) => void;
 
-  loaRequestType: string | null;
-  setLoaRequestType: (summary: string) => void;
+  loaRequestType: LoaType | null;
+  setLoaRequestType: (summary: LoaType) => void;
 
   generateIsClicked: boolean;
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
