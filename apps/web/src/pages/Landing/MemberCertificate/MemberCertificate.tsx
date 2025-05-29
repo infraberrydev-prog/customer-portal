@@ -65,33 +65,41 @@ const MemberCertificate = () => {
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Updated Email Address</div>
                   <div>
-                    {memberData?.memberDetails?.updatedEmailAddress ?
-                      (<VerifiedGreenIcon />) : <>{"-"}</>
-                    }
+                    {memberData?.memberDetails?.updatedEmailAddress ? (
+                      <VerifiedGreenIcon />
+                    ) : (
+                      <>{"-"}</>
+                    )}
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Updated Mobile Number</div>
                   <div>
-                    {memberData?.memberDetails?.updatedMobileNumber ? 
-                      (<VerifiedGreenIcon />) : <>{"-"}</>
-                    }
+                    {memberData?.memberDetails?.updatedMobileNumber ? (
+                      <VerifiedGreenIcon />
+                    ) : (
+                      <>{"-"}</>
+                    )}
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">Facial Recognition</div>
                   <div>
-                    {memberData?.memberDetails?.hasFaceBio ? 
-                      (<VerifiedGreenIcon />) : <strong>{"-"}</strong>
-                    }
+                    {memberData?.memberDetails?.hasFaceBio ? (
+                      <VerifiedGreenIcon />
+                    ) : (
+                      <strong>{"-"}</strong>
+                    )}
                   </div>
                 </div>
                 <div className="member-details-verify-row">
                   <div className="member-card-label">E-signature</div>
                   <div>
-                    {memberData?.memberDetails?.hasEsignature ? 
-                      (<VerifiedGreenIcon />) : <>{"-"}</>
-                    }
+                    {memberData?.memberDetails?.hasEsignature ? (
+                      <VerifiedGreenIcon />
+                    ) : (
+                      <>{"-"}</>
+                    )}
                   </div>
                 </div>
               </div>
