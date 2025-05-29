@@ -29,7 +29,7 @@ const RequestSummaryParent = () => {
         <MNKeyValuePair
           className="row-item"
           keyText={"LOA Request Type"}
-          value={loaRequestType === null ? "" : loaRequestType}
+          value={loaRequestType?.title === null ? "" : loaRequestType?.title}
         />
       </div>
       <MemberInformation />

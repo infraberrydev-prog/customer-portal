@@ -8,16 +8,26 @@ import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 
 const LoaRequestType = () => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { currentStep, setCurrentStep, setTotalSteps } =
+    useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
   const { loaRequestType, setLoaRequestType } = useLoaRequestInfoStore();
 
   const handleNext = () => {
     if (selectedIndex !== null) {
-      setLoaRequestType(LOA_TYPES[selectedIndex].title);
-      setCurrentStep(currentStep + 1);
+      const selectedType = LOA_TYPES[selectedIndex];
+      setLoaRequestType({
+        value: selectedType.value,
+        title: selectedType.title,
+      });
+
+      if (LOA_TYPES[selectedIndex].value === "op_lab") {
+        setTotalSteps(5);
+      }
     }
+
+    setCurrentStep(currentStep + 1);
   };
 
   useEffect(() => {
