@@ -7,6 +7,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import { requirements } from "./config";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
 import { useForm, FormProvider } from "react-hook-form";
+import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 
 interface LoaUploadForm {
   documents: File[];
@@ -15,6 +16,7 @@ interface LoaUploadForm {
 const LoaUpload = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
+  const { setUploadedDocuments } = useLoaRequestInfoStore();
 
   const methods = useForm<LoaUploadForm>({
     mode: "onChange",
@@ -26,7 +28,9 @@ const LoaUpload = () => {
     formState: { isValid },
   } = methods;
 
-  const onNext = handleSubmit(() => {
+  const onNext = handleSubmit((data) => {
+    console.log(data, "--uploaded");
+    setUploadedDocuments({ documents: data.documents });
     setCurrentStep(currentStep + 1);
   });
 
