@@ -25,9 +25,10 @@
   }
 
   .fields {
+    width: 275px;
     margin-bottom: 5px;
     .col-6 {
-      width: 50%;
+      width: 50% !important;
     }
     .mn-key-text {
       color: #a3a7ab;

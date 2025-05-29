@@ -39,8 +39,8 @@ import {
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
 import { useMemo } from "react";
-import ROUTES_URL from "../../../../routes/constants/routes";
 import { iMemberLinkedId } from "../../../../types/User/users";
+import { useRouteAnimationStore } from "../../../../stores/navigation/animation";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -147,7 +147,8 @@ const LinkAnId = () => {
     },
   };
   const { setFormLoading } = useFormsStore();
-
+  const { prevUrl } = useRouteAnimationStore();
+  console.log("prevUrl -- ", prevUrl);
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
     setFormLoading(true);
     try {
@@ -233,7 +234,7 @@ const LinkAnId = () => {
   return (
     <MNPageNavAnimation>
       <div className={`link-id-details-page ${breakpoint}`}>
-        <MNBackButton label="Back" backUrl={ROUTES_URL.memberLinkedIds.index} />
+        <MNBackButton label="Back" />
         <div className="link-id-details-header">
           <IonLabel>Link an ID</IonLabel>
           <IonIcon
