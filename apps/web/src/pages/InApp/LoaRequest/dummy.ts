@@ -50,51 +50,71 @@ export const dummyMemberDetails: iLoaMemberDetails[] = [
 ];
 
 interface ConfirmMemberDetailsFieldConfig {
-    keyText: string;
-    field: keyof iLoaMemberDetails;
-    group?: 'special';
-  }
-  
-  export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
-    { keyText: "First Name", field: "firstName" },
-    { keyText: "Last Name", field: "lastName" },
-    { keyText: "Middle Name", field: "middleName", group: 'special' },
-    { keyText: "Extension / Suffix", field: "suffix", group: 'special' },
-    { keyText: "Account Type", field: "accountType" },
-    { keyText: "HMO Card Number", field: "cardNumber" },
-    { keyText: "Organization Name", field: "organizationName" },
-    { keyText: "Mobile Number", field: "mobileNumber" },
-    { keyText: "Email Address", field: "emailAddress" }
-  ];
+  keyText: string;
+  field: keyof iLoaMemberDetails;
+  group?: "special";
+}
+
+export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
+  { keyText: "First Name", field: "firstName" },
+  { keyText: "Last Name", field: "lastName" },
+  { keyText: "Middle Name", field: "middleName", group: "special" },
+  { keyText: "Extension / Suffix", field: "suffix", group: "special" },
+  { keyText: "Account Type", field: "accountType" },
+  { keyText: "HMO Card Number", field: "cardNumber" },
+  { keyText: "Organization Name", field: "organizationName" },
+  { keyText: "Mobile Number", field: "mobileNumber" },
+  { keyText: "Email Address", field: "emailAddress" },
+];
 
 export interface LoaType {
-    title: string;
-    description: string;
-  }
-  
-  export const LOA_TYPES: LoaType[] = [
-    {
-      title: "Consultation (OP)",
-      description: "Consultation, etc.",
-    },
-    {
-      title: "Laboratory / Diagnostics (OP)",
-      description: "Laboratory tests, etc.",
-    },
-    {
-      title: "Inpatient (IP)",
-      description: "Surgery, room and board, etc.",
-    },
-    {
-      title: "Optical",
-      description: "Eye examination, prescription glasses, etc.",
-    },
-    {
-      title: "Maternity",
-      description: "Pre-natal checkups, delivery, etc.",
-    },
-    {
-      title: "Dental",
-      description: "Tooth extraction, cleaning, fillings, etc.",
-    },
-  ];
+  title: string;
+  description: string;
+}
+
+export const LOA_TYPES: LoaType[] = [
+  {
+    title: "Consultation (OP)",
+    description: "Consultation, etc.",
+  },
+  {
+    title: "Laboratory / Diagnostics (OP)",
+    description: "Laboratory tests, etc.",
+  },
+  {
+    title: "Inpatient (IP)",
+    description: "Surgery, room and board, etc.",
+  },
+  {
+    title: "Optical",
+    description: "Eye examination, prescription glasses, etc.",
+  },
+  {
+    title: "Maternity",
+    description: "Pre-natal checkups, delivery, etc.",
+  },
+  {
+    title: "Dental",
+    description: "Tooth extraction, cleaning, fillings, etc.",
+  },
+];
+
+export const HOSPITAL_DUMMY = [
+  { id: 1, name: "Quezon City General Hospital" },
+  { id: 2, name: "Manila Doctors Hospital" },
+  { id: 3, name: "Makati Medical Center" },
+];
+
+export const SPECIALIZATION_DUMMY = [
+  { id: 1, name: "Internal Medicine" },
+  { id: 2, name: "Pedia" },
+  { id: 3, name: "Emergency" },
+  { id: 4, name: "Surgery" },
+];
+
+export const DOCTOR_DUMMY = [
+  { id: 1, name: "Dr. Jacob Trinidad" },
+  { id: 2, name: "Dr. Strange" },
+  { id: 3, name: "Dra. Vicki Belo" },
+  { id: 4, name: "Dr. Doom" },
+];

@@ -3,13 +3,26 @@ import "./LoaRequestType.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { LOA_TYPES } from "../dummy";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBreakpoint } from "utils/global";
+import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 
 const LoaRequestType = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
+  const { loaRequestType, setLoaRequestType } = useLoaRequestInfoStore();
+
+  const handleNext = () => {
+    if (selectedIndex !== null) {
+      setLoaRequestType(LOA_TYPES[selectedIndex].title);
+      setCurrentStep(currentStep + 1);
+    }
+  };
+
+  useEffect(() => {
+    console.log("loaRequestType--", loaRequestType);
+  }, [loaRequestType]);
 
   return (
     <div
@@ -28,13 +41,13 @@ const LoaRequestType = () => {
         {LOA_TYPES.map((loa, index) => (
           <MNButton
             key={index}
-            className={`mm-loa-home-button ${
+            className={` loa-request-type-mm-loa-home-button ${
               selectedIndex === index ? "selected" : ""
             }`}
             fill="outline"
             onClick={() => setSelectedIndex(index)}
           >
-            <div className="mn-flex column gap-4 button-content-wrapper align-left">
+            <div className="mn-flex column gap-4 loa-request-type-button-content-wrapper align-left">
               <IonLabel className="mn-text desc bold">{loa.title}</IonLabel>
               <IonLabel className="medium mn-key-text">
                 {loa.description}
@@ -50,7 +63,7 @@ const LoaRequestType = () => {
           color="primary"
           disabled={selectedIndex === null}
           onClick={() => {
-            setCurrentStep(currentStep + 1);
+            handleNext();
           }}
         >
           <IonLabel className="next-text">Next</IonLabel>
