@@ -72,12 +72,15 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
-  const { authUser } = useAuthStore();
+  const { authUser, authUserPayor } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const isPayor = isEmpty(authUser?.employmentInformation);
+  const isPayor =
+    isEmpty(authUser?.employmentInformation) &&
+    authUserPayor &&
+    !isEmpty(authUserPayor.code);
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);

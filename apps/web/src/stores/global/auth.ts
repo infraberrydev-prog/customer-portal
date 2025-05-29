@@ -5,6 +5,7 @@ import {
   AuthUser,
   ViewKppInformation,
 } from "../../types/User/users";
+import { iGenericLookUpObj } from "../../types/Global/global";
 
 export interface State {
   authUser: null | AuthUser;
@@ -12,6 +13,9 @@ export interface State {
 
   authToken: null | AuthToken;
   setAuthToken: (authToken: null | AuthToken) => void;
+
+  authUserPayor: null | iGenericLookUpObj<string>;
+  setAuthUserPayor: (authUserPayor: null | iGenericLookUpObj<string>) => void;
 
   userKppProfile: null | ViewKppInformation;
   setUserKppProfile: (userKppProfile: null | ViewKppInformation) => void;
@@ -31,6 +35,10 @@ export const useAuthStore = createWithEqualityFn<
     (set) => ({
       authUser: null,
       setAuthUser: (authUser) => set({ authUser }),
+
+      authUserPayor: null,
+      setAuthUserPayor: (authUserPayor: null | iGenericLookUpObj<string>) =>
+        set({ authUserPayor }),
 
       authToken: null,
       setAuthToken: (authToken: null | AuthToken) => set({ authToken }),
