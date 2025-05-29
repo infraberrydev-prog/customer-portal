@@ -1,0 +1,19 @@
+.consultation-request-type-container {
+  padding: 16px;
+//   border: 1px solid #d6d7d8;
+//   border-radius: 12px;
+  background-color: #ffffff;
+  gap: 24px;
+  height:100%;
+}
+
+.consultation-request-type-form-title-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: left;
+  row-gap: 8px;
+  .consultation-request-type-form-title {
+    line-height: 38px;
+    align-items: left;
+  }
+}

@@ -1,18 +1,149 @@
 import { IonLabel } from "@ionic/react";
 import "./ConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
+import { useEffect } from "react";
+import { iFormSearchDropdownProps } from "types/Global/global";
+import { FormProvider, useForm } from "react-hook-form";
+import {
+  MNFormDateInputV2,
+  MNFormDateInputV2Props,
+} from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
+import {
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import { HOSPITAL_DUMMY, SPECIALIZATION_DUMMY, DOCTOR_DUMMY } from "../dummy";
+// import { DEFAULT_MAX } from "utils/lib/validations";
+import {
+  MNFormTextArea,
+  MNFormTextAreaProps,
+} from "components/forms/MNFormTextArea/MNFormTextArea";
+import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
+export interface iLoaRequestForm {
+  hospitalName: iFormSearchDropdownProps;
+  specialization: iFormSearchDropdownProps;
+  requestingDoctor: iFormSearchDropdownProps;
+  dateOfAvailment: number;
+  chiefComplaint: string;
+}
 
 const ConsultationRequest = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { loaRequestInfo, setLoaRequestInfo } = useLoaRequestInfoStore();
+
+  const useFormMethods = useForm<iLoaRequestForm>({
+    mode: "all",
+    reValidateMode: "onChange",
+  });
+
+  const { watch } = useFormMethods;
+
+  const hospitalNameField: MNFormSelectInputProps = {
+    label: "Hospital Name",
+    name: "hospitalName",
+    type: "text",
+    placeholder: "Select Hospital",
+    selectOptions: Object.entries(HOSPITAL_DUMMY).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
+    rules: {
+      required: "Select Hospital",
+    },
+    showRequiredMarker: true,
+  };
+
+  const specializationField: MNFormSelectInputProps = {
+    label: "Specialization",
+    name: "specialization",
+    type: "text",
+    placeholder: "Select Specialization",
+    selectOptions: Object.entries(SPECIALIZATION_DUMMY).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
+    rules: {
+      required: "Select Specialization",
+    },
+    showRequiredMarker: true,
+  };
+
+  const requestingDoctorField: MNFormSelectInputProps = {
+    label: "Name of Requesting Doctor",
+    name: "requestingDoctor",
+    type: "text",
+    placeholder: "Select Doctor",
+    selectOptions: Object.entries(DOCTOR_DUMMY).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
+    // rules: {
+    //     required: "Select Doctor",
+    //   },
+    showRequiredMarker: false,
+    showOptionalMarker: true,
+  };
+
+  const dateOfAvailmentField: MNFormDateInputV2Props = {
+    label: "Date of Availment",
+    name: "dateOfAvailment",
+    rules: {
+      required: "This field is required.",
+    },
+    showRequiredMarker: true,
+  };
+
+  const chiefComplaintField: MNFormTextAreaProps = {
+    label: "Chief Complaint",
+    name: "chiefComplaint",
+    placeholder: "Enter Chief Complaint",
+    // maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+    },
+    showRequiredMarker: true,
+  };
+
+  const formValues = watch();
+  const isFormValid =
+    formValues.hospitalName &&
+    formValues.specialization &&
+    formValues.dateOfAvailment &&
+    formValues.chiefComplaint;
+
+  const handleNext = () => {
+    const formData = useFormMethods.getValues();
+    const loaRequestInfoData = {
+      hospitalName: formData.hospitalName.label,
+      specialization: formData.specialization.label,
+      requestingDoctor: formData.requestingDoctor?.label || null,
+      dateOfAvailment: formData.dateOfAvailment,
+      chiefComplaint: formData.chiefComplaint,
+    };
+    setLoaRequestInfo(loaRequestInfoData);
+
+    setCurrentStep(currentStep + 1);
+  };
+  useEffect(() => {
+    console.log("loaRequestInfo--", loaRequestInfo);
+  }, [loaRequestInfo]);
 
   return (
-    <div className="loa-request-type-container mn-flex column">
-      <MNProgressStepper />
-      <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
-        <IonLabel className="loa-request-type-form-title bold mn-font-lg">
-          LOA Consultation Request
+    <div className="consultation-request-type-container mn-flex column">
+      <div className="consultation-request-type-form-title-desc dark mn-flex gap-8 column">
+        <IonLabel className="consultation-request-type-form-title bold mn-font-lg">
+          {" "}
+          LOA Consultation Request{" "}
         </IonLabel>
         <IonLabel className="mn-text desc">
           {" "}
@@ -20,15 +151,24 @@ const ConsultationRequest = () => {
         </IonLabel>
       </div>
       <div className="mn-flex gap-16 column">
-        <IonLabel className="mn-text desc bold">Hospital Name</IonLabel>
+        <FormProvider {...useFormMethods}>
+          <div className="fields-container">
+            <MNFormSelectInput {...hospitalNameField} isFormComponent />
+            <MNFormSelectInput {...specializationField} isFormComponent />
+            <MNFormSelectInput {...requestingDoctorField} isFormComponent />
+            <MNFormDateInputV2 {...dateOfAvailmentField} isFormComponent />
+            <MNFormTextArea {...chiefComplaintField} isFormComponent />
+          </div>
+        </FormProvider>
       </div>
       <div className="mn-flex column gap-12">
         <MNButton
           className="button-next"
           fill="outline"
           color="primary"
+          disabled={!isFormValid}
           onClick={() => {
-            setCurrentStep(currentStep + 1);
+            handleNext();
           }}
         >
           <IonLabel className="next-text">Next</IonLabel>

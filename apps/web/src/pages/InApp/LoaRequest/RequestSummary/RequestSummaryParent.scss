@@ -1,0 +1,23 @@
+.request-summary-container {
+  padding: 16px;
+  border-radius: 12px;
+  height: 100%;
+
+  &.laptop {
+    padding: 24px;
+  }
+
+  .mn-flex.gap-8.column {
+    width: 100%;
+  }
+}
+
+.request-summary-form-title-desc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 8px;
+  .request-summary-form-title {
+    line-height: 38px;
+  }
+}

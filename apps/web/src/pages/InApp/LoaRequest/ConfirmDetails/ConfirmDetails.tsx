@@ -5,9 +5,13 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { dummyMemberDetails, iLoaMemberDetails, MEMBER_FIELDS } from "../dummy";
 import { useBreakpoint } from "utils/global";
+import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
+import { useEffect } from "react";
 
 const ConfirmDetails = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { confirmDetailsInfo, setConfirmDetailsInfo } =
+    useLoaRequestInfoStore();
   const memberDetails: iLoaMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
 
@@ -51,6 +55,16 @@ const ConfirmDetails = () => {
     }, []);
   };
 
+  const handleNext = () => {
+    setConfirmDetailsInfo(memberDetails);
+
+    setCurrentStep(currentStep + 1);
+  };
+
+  useEffect(() => {
+    console.log("confirmDetailsInfo--", confirmDetailsInfo);
+  }, [confirmDetailsInfo]);
+
   return (
     <div
       className={`confirm-loa-details-container mn-flex column gap-32 ${breakpoint}`}
@@ -74,7 +88,7 @@ const ConfirmDetails = () => {
           fill="outline"
           color="primary"
           onClick={() => {
-            setCurrentStep(currentStep + 1);
+            handleNext();
           }}
         >
           <IonLabel className="next-text">Next</IonLabel>
