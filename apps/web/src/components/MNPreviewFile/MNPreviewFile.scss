@@ -1,0 +1,59 @@
+.mn-file-preview {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border: 1px solid #E6E7E8;
+    border-radius: 8px;
+    background: #FFFFFF;
+  
+    .preview-container {
+      .mn-file-icon-ctnr {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #e6efea;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+  
+        .upload-file-icon {
+          color: #005826;
+          height: 20px;
+          width: 20px;
+        }
+      }
+    }
+  
+    .file-info {
+      flex: 1;
+      .file-name {
+        color: #21272A;
+        font-weight: 600;
+      }
+      .file-size {
+        color: #60656D;
+        font-size: 12px;
+      }
+    }
+  
+    .preview-button {
+      padding: 8px;
+      background: transparent;
+      color: #383F49;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      ion-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 20px;
+      }
+  
+  
+      &:hover {
+        background: #F4F5F6;
+      }
+    }
+}
