@@ -3,6 +3,9 @@
     padding: 16px;
     text-align: center;
     width: 100%;
+    &.laptop {
+        padding: 24px;
+      }
   
     .icon-container {
       width: 76px;

@@ -20,6 +20,7 @@ import {
   MNFormTextAreaProps,
 } from "components/forms/MNFormTextArea/MNFormTextArea";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
+import { useBreakpoint } from "utils/global";
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
   specialization: iFormSearchDropdownProps;
@@ -31,6 +32,7 @@ export interface iLoaRequestForm {
 const ConsultationRequest = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const { loaRequestInfo, setLoaRequestInfo } = useLoaRequestInfoStore();
+const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iLoaRequestForm>({
     mode: "all",
@@ -139,7 +141,7 @@ const ConsultationRequest = () => {
   }, [loaRequestInfo]);
 
   return (
-    <div className="consultation-request-type-container mn-flex column">
+    <div className={`consultation-request-type-container mn-flex column ${breakpoint}`}>
       <div className="consultation-request-type-form-title-desc dark mn-flex gap-8 column">
         <IonLabel className="consultation-request-type-form-title bold mn-font-lg">
           {" "}

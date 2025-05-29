@@ -5,6 +5,9 @@
   background-color: #ffffff;
   gap: 24px;
   height:100%;
+  &.laptop {
+    padding: 24px;
+  }
 }
 
 .consultation-request-type-form-title-desc {
