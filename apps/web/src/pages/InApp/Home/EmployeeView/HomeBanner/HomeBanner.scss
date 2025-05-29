@@ -21,6 +21,9 @@
     border-radius: 8px;
     object-position: top;
     width: 100%;
+    &.imgError {
+      visibility: hidden;
+    }
     &.long {
       width: 69%;
     }
@@ -30,6 +33,9 @@
     &.mobile {
       height: 100%;
       width: 100%;
+      &.imgError {
+        visibility: hidden;
+      }
     }
   }
 

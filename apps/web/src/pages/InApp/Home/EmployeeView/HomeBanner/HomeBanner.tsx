@@ -14,18 +14,25 @@ import mobileHomeBanner from "assets/banners/mobileHomeBanner.png";
 import { useBreakpoint } from "utils/global";
 import { useAppSettingsStore } from "../../../../../stores/global/appSettings";
 import { isEmpty } from "lodash";
+import { useState } from "react";
 
 // import { PHILHEALTH_URL } from "../../config";
 
 const HomeBanner = () => {
   const breakpoint = useBreakpoint();
   const { appSettings } = useAppSettingsStore();
+  const [imgError, setImgError] = useState(false);
+
+  console.log("imgError -- ", imgError);
   return (
     <div className={`home-banner ${breakpoint}`}>
       {breakpoint === "laptop" ? (
         <>
           <IonImg
-            className="home-banner-img"
+            className={`home-banner-img ${imgError && "imgError"}`}
+            onIonError={() => {
+              setImgError(true);
+            }}
             src={
               appSettings &&
               appSettings.profileSettings &&
@@ -56,7 +63,10 @@ const HomeBanner = () => {
       ) : (
         <>
           <IonImg
-            className="home-banner-img mobile"
+            className={`home-banner-img mobile  ${imgError && "imgError"}`}
+            onIonError={() => {
+              setImgError(true);
+            }}
             src={
               appSettings &&
               appSettings.profileSettings &&
