@@ -9,6 +9,10 @@ export interface LoaRequestInfoType {
   chiefComplaint: string;
 }
 
+export interface LoaDocuments {
+  documents: File[];
+}
+
 export interface State {
   loaRequestInfo: LoaRequestInfoType | null;
   setLoaRequestInfo: (summary: LoaRequestInfoType) => void;
@@ -21,6 +25,9 @@ export interface State {
 
   generateIsClicked: boolean;
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
+
+  uploadedDocuments: LoaDocuments | null;
+  setUploadedDocuments: (documents: LoaDocuments) => void;
 
   cleanUpStore: () => void;
 }
@@ -39,10 +46,13 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   setGenerateIsClicked: (generateIsClicked) =>
     set({ generateIsClicked: generateIsClicked }),
 
+  uploadedDocuments: null,
+  setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
+
   cleanUpStore: () =>
     set({
       loaRequestInfo: null,
-
+      uploadedDocuments: null,
       loaRequestType: null,
       confirmDetailsInfo: null,
       generateIsClicked: false,
