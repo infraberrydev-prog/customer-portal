@@ -1,24 +1,20 @@
 import { IonLabel } from "@ionic/react";
 import "./LoaRequestType.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useEffect } from "react";
 import { LOA_TYPES } from "../dummy";
+import { useState } from "react";
 
 const LoaRequestType = () => {
-  const { currentStep, setCurrentStep, setTotalSteps } =
-    useMNProgressStepperStore();
-  useEffect(() => {
-    setCurrentStep(2);
-    setTotalSteps(4);
-  }, []);
+  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   return (
-    <div className="loa-request-type-container mn-flex column">
-      <MNProgressStepper />
+    <div className="loa-request-type-container mn-flex column gap-24">
       <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
-        <IonLabel className="loa-request-type-form-title bold mn-font-lg"> LOA Request </IonLabel>
+        <IonLabel className="loa-request-type-form-title bold mn-font-lg">
+          LOA Request
+        </IonLabel>
         <IonLabel className="mn-text desc">
           {" "}
           Please select the type of claim for your reimbursement request{" "}
@@ -28,15 +24,14 @@ const LoaRequestType = () => {
         {LOA_TYPES.map((loa, index) => (
           <MNButton
             key={index}
-            className="button-container-loa"
+            className={`mm-loa-home-button ${
+              selectedIndex === index ? "selected" : ""
+            }`}
             fill="outline"
-            color="primary"
-            onClick={() => setCurrentStep(currentStep - 1)}
+            onClick={() => setSelectedIndex(index)}
           >
-            <div className="mn-flex column button-content-wrapper">
-              <IonLabel className="mn-text desc bold">
-                {loa.title}
-              </IonLabel>
+            <div className="mn-flex column gap-4 button-content-wrapper align-left">
+              <IonLabel className="mn-text desc bold">{loa.title}</IonLabel>
               <IonLabel className="medium mn-key-text">
                 {loa.description}
               </IonLabel>
@@ -49,6 +44,7 @@ const LoaRequestType = () => {
           className="button-next"
           fill="outline"
           color="primary"
+          disabled={selectedIndex === null}
           onClick={() => {
             setCurrentStep(currentStep + 1);
           }}

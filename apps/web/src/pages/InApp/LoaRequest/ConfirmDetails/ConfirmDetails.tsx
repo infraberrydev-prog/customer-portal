@@ -2,19 +2,12 @@ import { IonLabel } from "@ionic/react";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import "./ConfirmDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useEffect } from "react";
 import { dummyMemberDetails, iLoaMemberDetails, MEMBER_FIELDS } from "../dummy";
 
 const ConfirmDetails = () => {
-  const { currentStep, setCurrentStep, setTotalSteps } =
-    useMNProgressStepperStore();
+  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const memberDetails: iLoaMemberDetails = dummyMemberDetails[0];
-  useEffect(() => {
-    setCurrentStep(0);
-    setTotalSteps(4);
-  }, []);
 
   const renderFields = () => {
     let currentIndex = 0;
@@ -57,8 +50,7 @@ const ConfirmDetails = () => {
   };
 
   return (
-    <div className="confirm-details-container">
-      <MNProgressStepper />
+    <div className="confirm-loa-details-container mn-flex column gap-32">
       <div className="confirm-details-form-title-desc dark">
         <IonLabel className="confirm-details-form-title mn-font-lg bold">
           {" "}
@@ -70,7 +62,7 @@ const ConfirmDetails = () => {
         </IonLabel>
       </div>
 
-      <div className="mn-flex gap-8 column">{renderFields()}</div>
+      <div className="mn-flex gap-16 column">{renderFields()}</div>
 
       <div className="mn-flex column gap-12">
         <MNButton
