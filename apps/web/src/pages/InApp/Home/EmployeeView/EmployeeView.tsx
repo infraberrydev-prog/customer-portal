@@ -77,10 +77,7 @@ const EmployeeView = () => {
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const isPayor =
-    isEmpty(authUser?.employmentInformation) &&
-    authUserPayor &&
-    !isEmpty(authUserPayor.code);
+  const isPayor = authUserPayor && !isEmpty(authUserPayor.code);
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);

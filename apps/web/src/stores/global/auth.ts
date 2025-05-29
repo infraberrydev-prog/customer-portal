@@ -53,6 +53,7 @@ export const useAuthStore = createWithEqualityFn<
           userKppProfile: null,
           authToken: null,
           userAllowedUrls: [],
+          authUserPayor: null,
         }),
 
       userAllowedUrls: [],
