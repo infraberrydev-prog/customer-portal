@@ -35,7 +35,11 @@
       width: 100%;
     }
     .mn-card-image-container {
-      margin-top: 60px;
+      min-width: unset;
+      .id-img-flip-btn {
+        position: absolute;
+        bottom: 60px;
+      }
     }
     .mn-card-thumbnail {
       max-width: 307px;
@@ -71,7 +75,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 40px;
+    .img-id-flip-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      .id-img-flip-btn {
+        position: absolute;
+        bottom: -62px;
+      }
+    }
   }
   .mn-next-card,
   .mn-close-card,
@@ -383,6 +396,10 @@
     max-width: 440px;
     min-width: 360px;
     //min-height: 260px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 4px;
   }
 }
 

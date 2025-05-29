@@ -212,19 +212,22 @@ const MNViewMemberCardDetails = ({
         )
       ) : (
         <div className={`mn-card-image-container ${breakpoint}`}>
-          <IonImg
-            className="mn-card-image-content"
-            src={
-              cards[selectedThumbnail - 1][
-                showFrontView ? "frontSrc" : "backSrc"
-              ]
-            }
-            title={"image"}
-            onClick={() => {}}
-          />
-          <div className="mn-card-thumbnail-cta">
+          <div className="img-id-flip-container">
+            <IonImg
+              className="mn-card-image-content"
+              src={
+                cards[selectedThumbnail - 1][
+                  showFrontView ? "frontSrc" : "backSrc"
+                ]
+              }
+              title={"image"}
+              onClick={() => {}}
+            />
             {cards[selectedThumbnail - 1].backSrc && (
-              <MNButton onClick={() => setShowFrontView(!showFrontView)}>
+              <MNButton
+                onClick={() => setShowFrontView(!showFrontView)}
+                className="id-img-flip-btn"
+              >
                 <IonIcon src={repeatOutline} />
                 &nbsp; Flip ID
               </MNButton>
