@@ -105,7 +105,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
 
             <div className="mn-flex wrap fields">
               <KeyValuePair
-                className="no-ellipsis"
+                className="no-ellipsis fields"
                 keyText="Email Address"
                 value={authUser?.profile?.personal?.email || "-"}
               />
