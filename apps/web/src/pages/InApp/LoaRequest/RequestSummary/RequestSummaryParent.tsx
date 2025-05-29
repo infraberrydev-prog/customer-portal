@@ -6,6 +6,7 @@ import MemberInformation from "./MemberInformation/MemberInformation";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import UploadedDocuments from "./UploadedDocuments/UploadedDocuments";
 
 const RequestSummaryParent = () => {
   const { loaRequestType } = useLoaRequestInfoStore();
@@ -34,6 +35,7 @@ const RequestSummaryParent = () => {
       </div>
       <MemberInformation />
       <LoaRequestInformation />
+      {loaRequestType?.value === 'op_lab' && <UploadedDocuments />}
       <RequestSummaryButtons />
     </div>
   );
