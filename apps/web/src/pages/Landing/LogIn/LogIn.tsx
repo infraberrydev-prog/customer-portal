@@ -22,6 +22,7 @@ import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
 import { shallow } from "zustand/shallow";
 import { MNButton } from "../../../components/MNButton/MNButton";
 import { useVerifyProfileStore } from "../Verification/store";
+import { isEmpty } from "lodash";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -33,7 +34,10 @@ const LogIn = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   // const isFirstTimeLogin = true; // todo api integration here
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+  const [authUser, setAuthUserPayor] = useAuthStore(
+    (store) => [store.authUser, store.setAuthUserPayor],
+    shallow
+  );
   const [isVerifyError, setIsVerifyError] = useState(false);
 
   useEffect(() => {
@@ -74,6 +78,13 @@ const LogIn = () => {
             : "",
           token: response.access,
         });
+        if (
+          response.member &&
+          response.member.payor &&
+          !isEmpty(response.member.payor.code)
+        ) {
+          setAuthUserPayor(response.member.payor);
+        }
       }
     } catch (error) {
       console.log("error -- ", error);

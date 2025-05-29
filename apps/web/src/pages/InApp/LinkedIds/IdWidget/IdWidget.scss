@@ -94,7 +94,6 @@
                     column-gap: 10px;
                     width: 100%;
                     flex: 1 1 100%;
-                    align-items: baseline;
                   }
                   .id-card-linked {
                     width: 100%;
@@ -111,6 +110,7 @@
                     font-size: 16px;
                     font-weight: 600;
                     //height: 42px;
+                    align-self: center;
                     overflow: auto;
                   }
                   .mn-flex.gap-8 {
@@ -219,6 +219,7 @@
                   .id-card-verified {
                     column-gap: 2px !important;
                     .id-type-label {
+                      align-self: center;
                       // height: 24px;
                       // overflow: auto;
                       min-width: 100px;
