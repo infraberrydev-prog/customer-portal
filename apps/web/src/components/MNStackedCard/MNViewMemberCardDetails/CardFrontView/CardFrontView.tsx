@@ -230,12 +230,13 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 value={memberAccountDetails?.account_type || "--"}
               />
             </div>
-          </div>
-          <div className="mn-flex fields">
-            <KeyValuePair
-              keyText="Organization Name"
-              value={authUser?.account.name || "--"}
-            />
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Organization Name"
+                className="no-ellipsis"
+                value={authUser?.account.name || "--"}
+              />
+            </div>
           </div>
           <div className="mn-flex fields">
             <div className="col-6">
