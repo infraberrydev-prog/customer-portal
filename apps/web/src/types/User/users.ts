@@ -181,6 +181,18 @@ export interface UserDetails {
   lastDateUpdated: string;
 }
 
+export interface iAccountLogin
+  extends Omit<
+    iAccountInformation,
+    | "authorizedESignUrl"
+    | "authorizedSignatory"
+    | "authorizedSignatoryPosition"
+    | "logoUrl"
+    | "orgContactNumber"
+    | "orgAddress"
+    | "watermarkLogoUrl"
+  > {}
+
 export interface MemberDetails {
   externalId: string;
   firstName: string;
@@ -190,6 +202,8 @@ export interface MemberDetails {
   personalEmail: null | string;
   workEmail: string;
   roles: UserRole[];
+  account: iAccountLogin;
+  payor: iGenericLookUpObj<string>;
 }
 
 export type KppMemberType = "MEMBER" | "DEPENDENT";

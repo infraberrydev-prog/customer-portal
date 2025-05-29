@@ -24,6 +24,7 @@ const CardBackView = () => {
             <div className="col-6">
               <KeyValuePair
                 keyText="Employee Number"
+                className="no-ellipsis"
                 value={memberData?.employeeNumber || "--"}
               />
             </div>

@@ -10,7 +10,7 @@ import Logo from "assets/logo.svg";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { formatCurrency } from "../../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
-import { formatContactNumber } from "../../../../utils/global";
+import PersonalInfo from "./PersonalInfo";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -33,107 +33,9 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
         </div>
         {data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
         !isEmpty(authUser?.employmentInformation) ? (
-          <>
-            <IonLabel className="mn-vmc-details-title">
-              Personal Information
-            </IonLabel>
-            <div className="mn-flex fields">
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Gender"
-                  value={memberAccountDetails?.gender || "-"}
-                />
-              </div>
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Date of Birth"
-                  value={memberAccountDetails?.dateOfBirth || "-"}
-                />
-              </div>
-            </div>
-
-            <div className="mn-flex wrap fields">
-              <KeyValuePair
-                className="no-ellipsis"
-                keyText="Street Address"
-                value={authUser?.address?.currentAddress?.streetAddress || "-"}
-              />
-            </div>
-
-            <div className="mn-flex fields">
-              <div className="col-6">
-                <KeyValuePair
-                  className="no-ellipsis"
-                  keyText="Barangay"
-                  value={
-                    authUser?.address?.currentAddress?.barangay?.description ||
-                    "-"
-                  }
-                />
-              </div>
-              <div className="col-6">
-                <KeyValuePair
-                  className="no-ellipsis"
-                  keyText="Municipality / City"
-                  value={
-                    authUser?.address?.currentAddress?.cityMunicipality
-                      ?.description || "-"
-                  }
-                />
-              </div>
-            </div>
-
-            <div className="mn-flex fields">
-              <div className="col-6">
-                <KeyValuePair
-                  className="no-ellipsis"
-                  keyText="Province"
-                  value={
-                    authUser?.address?.currentAddress?.province?.description ||
-                    "-"
-                  }
-                />
-              </div>
-              <div className="col-6">
-                <KeyValuePair
-                  className="no-ellipsis"
-                  keyText="Zip Code"
-                  value={authUser?.address?.currentAddress?.zipCode || "-"}
-                />
-              </div>
-            </div>
-
-            <div className="mn-flex wrap fields">
-              <KeyValuePair
-                className="no-ellipsis"
-                keyText="Email Address"
-                value={authUser?.profile?.personal?.email || "-"}
-              />
-            </div>
-            <div className="mn-flex wrap fields">
-              <KeyValuePair
-                className="no-ellipsis"
-                keyText="Mobile Number"
-                value={
-                  formatContactNumber(
-                    String(authUser?.profile?.personal?.contactNumber) ?? ""
-                  ) ?? "-"
-                }
-              />
-            </div>
-
-            <div className="verification-cntr">
-              {!isEmpty(memberAccountDetails?.signature) && (
-                <div className="e-signature-cntr">
-                  <IonImg
-                    className="e-sign-photo"
-                    src={memberAccountDetails?.signature}
-                  />
-                  <div className="e-sign-label">E-signature of Member</div>
-                </div>
-              )}
-            </div>
-          </>
+          <PersonalInfo />
+        ) : data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.L.id ? (
+          <PersonalInfo />
         ) : (
           <>
             <IonLabel className="mn-vmc-details-title">
@@ -169,90 +71,100 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           </>
         )}
       </div>
-      {memberAccountDetails && isEmpty(authUser?.employmentInformation) && (
-        <div className="mn-vmc-details-body">
-          <IonLabel className="mn-vmc-details-title">
-            Benefits Information
-          </IonLabel>
-          <div className="mn-flex wrap fields">
-            <KeyValuePair
-              keyText="Account Number"
-              value={memberAccountDetails?.account_number?.toString() || "--"}
-            />
-          </div>
+      {memberAccountDetails &&
+        isEmpty(authUser?.employmentInformation) &&
+        authUser?.account.type.code !== MEMBER_ACCOUNT_TYPE_CONFIG.L.id && (
+          <div className="mn-vmc-details-body">
+            <IonLabel className="mn-vmc-details-title">
+              Benefits Information
+            </IonLabel>
+            <div className="mn-flex wrap fields">
+              <KeyValuePair
+                keyText="Account Number"
+                value={memberAccountDetails?.account_number?.toString() || "--"}
+              />
+            </div>
 
-          <div className="mn-flex fields">
-            <div className="col-6">
-              <KeyValuePair
-                keyText="Coverage Start Date"
-                value={
-                  memberAccountDetails?.coverage_start_date.toUpperCase() ||
-                  "--"
-                }
-              />
+            <div className="mn-flex fields">
+              <div className="col-6">
+                <KeyValuePair
+                  keyText="Coverage Start Date"
+                  value={
+                    memberAccountDetails?.coverage_start_date.toUpperCase() ||
+                    "--"
+                  }
+                />
+              </div>
+              <div className="col-6">
+                <KeyValuePair
+                  keyText="Coverage End Date"
+                  value={
+                    memberAccountDetails?.coverage_end_date.toUpperCase() ||
+                    "--"
+                  }
+                />
+              </div>
             </div>
-            <div className="col-6">
-              <KeyValuePair
-                keyText="Coverage End Date"
-                value={
-                  memberAccountDetails?.coverage_end_date.toUpperCase() || "--"
-                }
-              />
-            </div>
-          </div>
 
-          <div className="mn-flex fields">
-            <div className="col-6">
-              <KeyValuePair
-                keyText="Plan Type"
-                value={memberAccountDetails?.plan_type || "--"}
-              />
+            <div className="mn-flex fields">
+              <div className="col-6">
+                <KeyValuePair
+                  keyText="Plan Type"
+                  value={memberAccountDetails?.plan_type || "--"}
+                />
+              </div>
+              <div className="col-6">
+                <KeyValuePair
+                  keyText="Maximum Coverage Limit"
+                  value={
+                    memberAccountDetails?.max_coverage_limit
+                      ? `${formatCurrency(
+                          memberAccountDetails?.max_coverage_limit.toString() ??
+                            ""
+                        )}`
+                      : "--"
+                  }
+                />
+              </div>
             </div>
-            <div className="col-6">
-              <KeyValuePair
-                keyText="Maximum Coverage Limit"
-                value={
-                  memberAccountDetails?.max_coverage_limit
-                    ? `${formatCurrency(
-                        memberAccountDetails?.max_coverage_limit.toString() ??
-                          ""
-                      )}`
-                    : "--"
-                }
-              />
-            </div>
-          </div>
 
-          <div className="mn-flex fields">
-            <div className="col-6">
-              <KeyValuePair
-                keyText="Account Type"
-                value={memberAccountDetails?.account_type || "--"}
-              />
+            <div className="mn-flex fields">
+              <div className="col-6">
+                <KeyValuePair
+                  keyText="Account Type"
+                  value={memberAccountDetails?.account_type || "--"}
+                />
+              </div>
+              <div className="col-6">
+                <KeyValuePair
+                  keyText="Organization Name"
+                  className="no-ellipsis"
+                  value={authUser?.account.name || "--"}
+                />
+              </div>
+            </div>
+            <div className="mn-flex fields">
+              <div className="col-6">
+                <IonLabel className="dependents-label">Dependents</IonLabel>
+                {!isEmpty(memberAccountDetails?.dependent_names) ? (
+                  <>
+                    {memberAccountDetails?.dependent_names.map(
+                      (name, index) => (
+                        <KeyValuePair
+                          keyText=""
+                          value={`${name}`}
+                          key={index}
+                        />
+                      )
+                    )}
+                  </>
+                ) : (
+                  <div>--</div>
+                )}
+              </div>
             </div>
           </div>
-          <div className="mn-flex fields">
-            <KeyValuePair
-              keyText="Organization Name"
-              value={authUser?.account.name || "--"}
-            />
-          </div>
-          <div className="mn-flex fields">
-            <div className="col-6">
-              <IonLabel className="dependents-label">Dependents</IonLabel>
-              {!isEmpty(memberAccountDetails?.dependent_names) ? (
-                <>
-                  {memberAccountDetails?.dependent_names.map((name, index) => (
-                    <KeyValuePair keyText="" value={`${name}`} key={index} />
-                  ))}
-                </>
-              ) : (
-                <div>--</div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+        )}
     </>
   );
 };
