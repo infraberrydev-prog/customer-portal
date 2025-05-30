@@ -101,8 +101,10 @@ const LogIn = () => {
 
   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
   const urlHostname = window.location.hostname;
+  const hostNamePrefix =
+    urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
   const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
-  console.log("validSubDomain --- ", validSubDomain);
+  console.log("validSubDomain --- ", validSubDomain, hostNamePrefix);
 
   const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
     try {
@@ -177,7 +179,10 @@ const LogIn = () => {
                     notVerified ? "notVerified" : ""
                   }`}
                 >
-                  <LoginForm />
+                  <LoginForm
+                    validSubDomain={validSubDomain}
+                    hostNamePrefix={hostNamePrefix}
+                  />
                   <div className="mn-divider vertical padded" />
                   <div className="verify-contents">
                     <div className="verify-content-title-desc dark">

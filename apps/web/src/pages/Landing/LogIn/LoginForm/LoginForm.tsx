@@ -28,7 +28,13 @@ interface iLogInForm {
   emailAddress: string;
 }
 
-const LoginForm = () => {
+const LoginForm = ({
+  validSubDomain,
+  hostNamePrefix,
+}: {
+  validSubDomain: boolean;
+  hostNamePrefix: string | null;
+}) => {
   const { goTo } = useNavigateAnimation();
   const {
     setRenderPage,
@@ -93,6 +99,7 @@ const LoginForm = () => {
     try {
       const response = await loginUser({
         email: data.emailAddress,
+        ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
       });
       if (response && response.success) {
         setRenderPage(RENDER_PAGE.otp);
