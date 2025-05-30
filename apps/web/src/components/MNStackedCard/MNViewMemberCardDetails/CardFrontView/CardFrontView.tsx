@@ -144,7 +144,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               </div>
             </div>
             <div className="mn-flex fields">
-              <div className="col-6">
+              <div className="col-12">
                 <IonLabel className="dependents-label">Dependents</IonLabel>
                 {!isEmpty(memberAccountDetails?.dependent_names) ? (
                   <>
