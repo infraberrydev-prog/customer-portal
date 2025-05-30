@@ -26,6 +26,7 @@ import { isEmpty } from "lodash";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
+import { SUB_DOMAINS_SLUGS_CONFIG } from "../../../types/Global/constants";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -64,9 +65,46 @@ const LogIn = () => {
     }
   }, [authUser]);
 
-  useEffect(() => {}, [notVerified]);
+  // !note: uncomment below if testing in local machine to validate if subdomain is allowed or okay
+  // const testDomain = [
+  //   "https://dev-aia-customer.mediflex.ph",
+  //   "https://dev-bpi-aia-customer.mediflex.ph",
+  //   "https://dev-sunlife-grepa-financials-customer.mediflex.ph",
+  //   "https://dev-oona-customer.mediflex.ph",
+  //   "https://dev-customer.mediflex.ph",
+  //   "https://uat-aia-customer.mediflex.ph",
+  //   "https://uat-bpi-aia-customer.mediflex.ph",
+  //   "https://uat-sunlife-grepa-financials-customer.mediflex.ph",
+  //   "https://uat-oona-customer.mediflex.ph",
+  //   "https://uat-customer.mediflex.ph",
+  //   "https://aia-customer.mediflex.ph",
+  //   "https://bpi-aia-customer.mediflex.ph",
+  //   "https://sunlife-grepa-financials-customer.mediflex.ph",
+  //   "https://oona-customer.mediflex.ph",
+  //   "https://customer.mediflex.ph",
+  // ];
 
-  const setAppConfigSettings = async (payor: iGenericLookUpObj<string>) => {
+  // useEffect(() => {
+  //   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
+  //   console.log(keyValue);
+  //   const allowedSubdomains = testDomain.map((domain) => {
+  //     const subdomain = domain.split(".")[0]; // "dev-aia-customer"
+  //     const isValid = keyValue.some((slug) => subdomain.includes(slug));
+  //     return {
+  //       domain,
+  //       allowed: isValid,
+  //     };
+  //   });
+
+  //   console.log("allowedSubdomains ---- ", allowedSubdomains);
+  // }, []);
+
+  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
+  const urlHostname = window.location.hostname;
+  const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
+  console.log("validSubDomain --- ", validSubDomain);
+
+  const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
     try {
       const configResp = await getAppConfig({ payorCode: payor.code });
       if (
@@ -102,10 +140,11 @@ const LogIn = () => {
         if (
           response.member &&
           response.member.payor &&
-          !isEmpty(response.member.payor.code)
+          !isEmpty(response.member.payor.code) &&
+          validSubDomain
         ) {
           setAuthUserPayor(response.member.payor);
-          setAppConfigSettings(response.member.payor);
+          handleGetAppConfig(response.member.payor);
         }
       }
     } catch (error) {
