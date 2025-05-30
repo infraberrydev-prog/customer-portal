@@ -36,10 +36,8 @@ const MemberLinkedIds = () => {
     (ids: iMemberLinkedId) => ids.isVerified
   );
 
-  const filterLinkedIds = filter(
-    allLinkIds,
-    (ids: iMemberLinkedId) => !ids.isVerified
-  );
+  const filterLinkedIds =
+    authUser && authUser?.linkedIds ? authUser?.linkedIds : [];
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
