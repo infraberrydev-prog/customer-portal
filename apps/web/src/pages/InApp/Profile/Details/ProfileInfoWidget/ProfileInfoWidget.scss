@@ -29,9 +29,8 @@
 
     .id-name {
       display: flex;
-      gap: 10px;
       align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       justify-content: center;
       .mn-status-container {
         text-transform: capitalize;
