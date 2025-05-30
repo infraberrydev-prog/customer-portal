@@ -3,15 +3,18 @@ import React, { memo } from "react";
 import "./MNSideMenu.scss";
 import { useBreakpoint } from "../../utils/global";
 import { HeaderLogo } from "../../assets";
-import { IonButton, IonLabel } from "@ionic/react";
+import { IonButton, IonImg, IonLabel } from "@ionic/react";
 import { useLocation } from "react-router-dom";
 import { useNavigateAnimation } from "../../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "./store";
 import * as pjson from "../../../package.json";
+import { useAppSettingsStore } from "../../stores/global/appSettings";
+import { isEmpty } from "lodash";
 
 const MNSideMenu = () => {
   const { sideMenuItems } = useMNSideMenuStore();
   const breakpoint = useBreakpoint();
+  const { appSettings } = useAppSettingsStore();
   const location = useLocation();
   const { goTo } = useNavigateAnimation();
   const appEnv = import.meta.env.VITE_APP_MODE;
@@ -20,7 +23,17 @@ const MNSideMenu = () => {
     <div className="mn-sidemenu">
       <div className="mn-sidemenu-ctnr">
         <div className="mn-sidemenu-logo">
-          <HeaderLogo />
+          {appSettings &&
+          appSettings.profileSettings &&
+          appSettings.profileSettings.logoUrl &&
+          !isEmpty(appSettings.profileSettings.logoUrl) ? (
+            <IonImg
+              className="app-settings-logo"
+              src={appSettings.profileSettings.logoUrl}
+            />
+          ) : (
+            <HeaderLogo />
+          )}
         </div>
         <div className="nav-items">
           {sideMenuItems.map((navItem, index) => {

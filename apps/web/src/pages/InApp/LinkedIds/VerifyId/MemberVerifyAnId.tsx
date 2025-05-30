@@ -18,7 +18,7 @@ import {
 } from "components/forms/MNFormInput/MNFormInput";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import MNFormFileInput, {
   MNFormFileInputProps,
@@ -206,8 +206,6 @@ const MemberVerifyAnId = () => {
     },
   };
 
-  const [defaultVal, setDefaultVal] = useState<string | undefined>();
-
   useEffect(() => {
     if (authUser && selectedId.value === VERIFY_IDS_CONFIG.philHealthId.id) {
       const idDetails = find(
@@ -216,7 +214,6 @@ const MemberVerifyAnId = () => {
       );
 
       if (idDetails) {
-        setDefaultVal(formatPhicNumber(idDetails.idNo));
         resetField("idNumber", {
           defaultValue: formatPhicNumber(idDetails.idNo),
         });
@@ -260,11 +257,9 @@ const MemberVerifyAnId = () => {
                   included.
                 </div>
               )}
-
               <>
                 <div className="mn-flex">
                   <MNFormInput
-                    disabled={!isEmpty(defaultVal)}
                     className="mi-id-number-input"
                     {...idNumberField}
                     mask={{

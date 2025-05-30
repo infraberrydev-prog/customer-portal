@@ -188,8 +188,7 @@ export type validIdsType =
   | "SSS"
   | "UID"
   | "VID"
-  | "HMO"
-  | "PHI";
+  | "HMO";
 
 export const VALID_IDS_CONFIG: Record<
   validIdsType,
@@ -249,10 +248,6 @@ export const VALID_IDS_CONFIG: Record<
   VID: {
     id: "VID",
     name: "Voter's ID",
-  },
-  PHI: {
-    id: "PHI",
-    name: "PhilHealth",
   },
 };
 
@@ -401,3 +396,10 @@ export interface iStaticOptions {
   key: string;
   label: string;
 }
+
+export const SUB_DOMAINS_SLUGS_CONFIG = {
+  aia: "aia",
+  bpiAia: "bpi-aia",
+  oona: "oona",
+  slGrepa: "sunlife-grepa-financials",
+};

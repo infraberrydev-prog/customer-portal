@@ -23,11 +23,16 @@ import { shallow } from "zustand/shallow";
 import { MNButton } from "../../../components/MNButton/MNButton";
 import { useVerifyProfileStore } from "../Verification/store";
 import { isEmpty } from "lodash";
+import { iGenericLookUpObj } from "../../../types/Global/global";
+import { getAppConfig } from "../../../services/payors";
+import { useAppSettingsStore } from "../../../stores/global/appSettings";
+import { SUB_DOMAINS_SLUGS_CONFIG } from "../../../types/Global/constants";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
+  const { setAppSettings } = useAppSettingsStore();
   const { renderPage, setRenderPage, emailAddress, notVerified } =
     useLoginStore();
   const { handleFetchUser } = useInitAuthUser();
@@ -60,7 +65,63 @@ const LogIn = () => {
     }
   }, [authUser]);
 
-  useEffect(() => {}, [notVerified]);
+  // !note: uncomment below if testing in local machine to validate if subdomain is allowed or okay
+  // const testDomain = [
+  //   "https://dev-aia-customer.mediflex.ph",
+  //   "https://dev-bpi-aia-customer.mediflex.ph",
+  //   "https://dev-sunlife-grepa-financials-customer.mediflex.ph",
+  //   "https://dev-oona-customer.mediflex.ph",
+  //   "https://dev-customer.mediflex.ph",
+  //   "https://uat-aia-customer.mediflex.ph",
+  //   "https://uat-bpi-aia-customer.mediflex.ph",
+  //   "https://uat-sunlife-grepa-financials-customer.mediflex.ph",
+  //   "https://uat-oona-customer.mediflex.ph",
+  //   "https://uat-customer.mediflex.ph",
+  //   "https://aia-customer.mediflex.ph",
+  //   "https://bpi-aia-customer.mediflex.ph",
+  //   "https://sunlife-grepa-financials-customer.mediflex.ph",
+  //   "https://oona-customer.mediflex.ph",
+  //   "https://customer.mediflex.ph",
+  // ];
+
+  // useEffect(() => {
+  //   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
+  //   console.log(keyValue);
+  //   const allowedSubdomains = testDomain.map((domain) => {
+  //     const subdomain = domain.split(".")[0]; // "dev-aia-customer"
+  //     const isValid = keyValue.some((slug) => subdomain.includes(slug));
+  //     return {
+  //       domain,
+  //       allowed: isValid,
+  //     };
+  //   });
+
+  //   console.log("allowedSubdomains ---- ", allowedSubdomains);
+  // }, []);
+
+  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
+  const urlHostname = window.location.hostname;
+  const hostNamePrefix =
+    urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
+  const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
+  console.log("validSubDomain --- ", validSubDomain, hostNamePrefix);
+
+  const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
+    try {
+      const configResp = await getAppConfig({ payorCode: payor.code });
+      if (
+        configResp &&
+        configResp.status.success &&
+        !isEmpty(configResp.data)
+      ) {
+        setAppSettings(configResp.data);
+      }
+    } catch (error) {
+      console.log("error -- ", error);
+      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+      console.log("App Config Error, Unable to load settings - ", errorResp);
+    }
+  };
 
   const handleSubmit = async (otpCode: string) => {
     setIsVerifyError(false);
@@ -81,9 +142,11 @@ const LogIn = () => {
         if (
           response.member &&
           response.member.payor &&
-          !isEmpty(response.member.payor.code)
+          !isEmpty(response.member.payor.code) &&
+          validSubDomain
         ) {
           setAuthUserPayor(response.member.payor);
+          handleGetAppConfig(response.member.payor);
         }
       }
     } catch (error) {
@@ -116,7 +179,10 @@ const LogIn = () => {
                     notVerified ? "notVerified" : ""
                   }`}
                 >
-                  <LoginForm />
+                  <LoginForm
+                    validSubDomain={validSubDomain}
+                    hostNamePrefix={hostNamePrefix}
+                  />
                   <div className="mn-divider vertical padded" />
                   <div className="verify-contents">
                     <div className="verify-content-title-desc dark">

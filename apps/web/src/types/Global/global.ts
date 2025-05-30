@@ -73,3 +73,15 @@ export interface MNDeviceInfo {
   cpu: string; // CPU Architecture (arm64, x86)
   userAgent: string; // Full User-Agent String
 }
+
+export interface iAppConfigSettings {
+  subdomain: string;
+  code: string;
+  profileSettings: iConfigProfileSettings;
+}
+
+export interface iConfigProfileSettings {
+  logoUrl: string;
+  webBannerUrl: string;
+  mobileBannerUrl: string;
+}
