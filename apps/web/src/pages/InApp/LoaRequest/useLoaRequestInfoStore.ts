@@ -1,6 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iLoaMemberDetails, LoaType } from "./dummy";
-
 export interface LoaRequestInfoType {
   hospitalName: string;
   specialization: string;
@@ -29,6 +28,10 @@ export interface State {
   uploadedDocuments: LoaDocuments | null;
   setUploadedDocuments: (documents: LoaDocuments) => void;
 
+  //steps in loa
+  loaSteps: React.ComponentType[];
+  setLoaSteps: (steps: React.ComponentType[]) => void;
+
   cleanUpStore: () => void;
 }
 
@@ -49,6 +52,9 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   uploadedDocuments: null,
   setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
 
+  loaSteps: [],
+  setLoaSteps: (steps) => set({ loaSteps: steps }),
+
   cleanUpStore: () =>
     set({
       loaRequestInfo: null,
@@ -56,5 +62,6 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       loaRequestType: null,
       confirmDetailsInfo: null,
       generateIsClicked: false,
+      loaSteps: [],
     }),
 }));
