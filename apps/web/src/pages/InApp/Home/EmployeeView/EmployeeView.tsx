@@ -57,12 +57,12 @@ const HOME_OPTIONS_PAYOR = [
     url: ROUTES_URL.memberLinkedIds.index,
     logo: DependentCard,
   },
-  {
-    title: "View Your Profile",
-    // message: "Update your personal information",
-    url: ROUTES_URL.profile.index,
-    logo: Profile,
-  },
+  // {
+  //   title: "View Your Profile",
+  //   // message: "Update your personal information",
+  //   url: ROUTES_URL.profile.index,
+  //   logo: Profile,
+  // },
   {
     title: "Request LOA",
     url: ROUTES_URL.loaRequest.request,

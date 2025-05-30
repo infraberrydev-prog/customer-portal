@@ -3,36 +3,54 @@ import "./LoaRequestType.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { LOA_TYPES } from "../dummy";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
+import LoaUpload from "../LoaUpload/LoaUpload";
+import ConsultationRequest from "../ConsultationRequest/ConsultationRequest";
+import RequestSummaryParent from "../RequestSummary/RequestSummaryParent";
+import RequestSent from "../RequestSummary/RequestSent/RequestSent";
 
 const LoaRequestType = () => {
   const { currentStep, setCurrentStep, setTotalSteps } =
     useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
-  const { loaRequestType, setLoaRequestType } = useLoaRequestInfoStore();
+  const { setLoaRequestType, loaSteps, setLoaSteps } = useLoaRequestInfoStore();
 
   const handleNext = () => {
-    if (selectedIndex !== null) {
-      const selectedType = LOA_TYPES[selectedIndex];
-      setLoaRequestType({
-        value: selectedType.value,
-        title: selectedType.title,
-      });
-
-      if (LOA_TYPES[selectedIndex].value === "op_lab") {
-        setTotalSteps(5);
-      }
-    }
-
     setCurrentStep(currentStep + 1);
   };
 
-  useEffect(() => {
-    console.log("loaRequestType--", loaRequestType);
-  }, [loaRequestType]);
+  const handleSelectType = (index: number) => {
+    setSelectedIndex(index);
+    const selectedType = LOA_TYPES[index];
+    setLoaRequestType({
+      value: selectedType.value,
+      title: selectedType.title,
+    });
+
+    const baseSteps = loaSteps.slice(0, 3);
+
+    if (selectedType.value === "op_lab") {
+      setLoaSteps([
+        ...baseSteps,
+        LoaUpload,
+        ConsultationRequest,
+        RequestSummaryParent,
+        RequestSent,
+      ]);
+      setTotalSteps(5);
+    } else {
+      setLoaSteps([
+        ...baseSteps,
+        ConsultationRequest,
+        RequestSummaryParent,
+        RequestSent,
+      ]);
+      setTotalSteps(4);
+    }
+  };
 
   return (
     <div
@@ -55,7 +73,7 @@ const LoaRequestType = () => {
               selectedIndex === index ? "selected" : ""
             }`}
             fill="outline"
-            onClick={() => setSelectedIndex(index)}
+            onClick={() => handleSelectType(index)}
           >
             <div className="mn-flex column gap-4 loa-request-type-button-content-wrapper align-left">
               <IonLabel className="mn-text desc bold">{loa.title}</IonLabel>
