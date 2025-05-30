@@ -37,7 +37,6 @@ import {
 import { useEffect, useMemo } from "react";
 import { useMemberEditIdStore } from "./store";
 import { iFormSearchDropdownProps } from "types/Global/global";
-import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { shallow } from "zustand/shallow";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
@@ -259,7 +258,7 @@ const EditAnId = () => {
             message: "Successfully updated a Linked ID!",
           });
           setFormLoading(false);
-          goTo(ROUTES_URL.memberLinkedIds.index);
+          goTo(-1);
         }
       }
     } catch (error) {
