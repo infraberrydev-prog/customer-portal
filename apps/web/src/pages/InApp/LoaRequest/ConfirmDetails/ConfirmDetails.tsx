@@ -28,14 +28,16 @@ const ConfirmDetails = () => {
         acc.push(
           <div key="special-row" className="mn-flex gap-8 confirm-identity-row">
             <MNKeyValuePair
-              className="row-item"
+              className="row-item mn-flex gap-8"
               keyText={MEMBER_FIELDS[index].keyText}
               value={formatValue(memberDetails[MEMBER_FIELDS[index].field])}
+              useCustomStyle={true}
             />
             <MNKeyValuePair
-              className="row-item"
+              className="row-item mn-flex gap-8"
               keyText={MEMBER_FIELDS[index + 1].keyText}
               value={formatValue(memberDetails.suffix)}
+              useCustomStyle={true}
             />
           </div>
         );
@@ -44,9 +46,10 @@ const ConfirmDetails = () => {
         acc.push(
           <MNKeyValuePair
             key={index}
-            className="row-item"
+            className="row-item mn-flex gap-8"
             keyText={field.keyText}
             value={formatValue(memberDetails[field.field])}
+            useCustomStyle={true}
           />
         );
         currentIndex++;
@@ -74,7 +77,7 @@ const ConfirmDetails = () => {
           {" "}
           Confirm member details{" "}
         </IonLabel>
-        <IonLabel className="mn-text desc">
+        <IonLabel className="mn-text description">
           {" "}
           Please make sure that all details are correct{" "}
         </IonLabel>
@@ -84,8 +87,7 @@ const ConfirmDetails = () => {
 
       <div className="mn-flex column gap-12">
         <MNButton
-          className="button-next"
-          fill="outline"
+          size="medium"
           color="primary"
           onClick={() => {
             handleNext();
@@ -94,9 +96,9 @@ const ConfirmDetails = () => {
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="button-previous"
+          className="neutral"
           fill="outline"
-          color="primary"
+          size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
           }}

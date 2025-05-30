@@ -25,7 +25,8 @@ const RequestSent = () => {
       </div>
       <div className="mn-flex column gap-12 custom-width-request">
         <MNButton
-          // disabled={selectedIndex === null}
+          size="medium"
+          color="primary"
           onClick={() => {
             goTo(ROUTES_URL.home.index);
           }}
@@ -33,15 +34,13 @@ const RequestSent = () => {
           Go Back to Homepage
         </MNButton>
         <MNButton
-          // disabled={selectedIndex === null}
-        //   className="button-previous"
-        fill="outline"
-        color="primary"
+          fill="outline"
+          size="medium"
           onClick={() => {
             goTo(ROUTES_URL.notFound);
           }}
         >
-          <IonLabel className="dark">View Loa Requests</IonLabel>
+          <IonLabel className="primary">View LOA Requests</IonLabel>
         </MNButton>
       </div>
     </div>

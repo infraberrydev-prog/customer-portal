@@ -21,7 +21,14 @@ import {
   getMemberAccountDetails,
 } from "services/memberManagement";
 import { useMemberAccountDetailsStore } from "./store";
-import { IdCard, DependentCard, Profile } from "assets/index";
+import {
+  IdCard,
+  DependentCard,
+  Profile,
+  ReimbursementIcon,
+  LoaIcon,
+  LinkIdIcon,
+} from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 
@@ -45,17 +52,47 @@ const HOME_OPTIONS = [
   },
 ];
 
+// const HOME_OPTIONS_PAYOR = [
+//   {
+//     title: "View Your Verified IDs",
+//     url: ROUTES_URL.memberLinkedIds.index,
+//     logo: IdCard,
+//   },
+//   {
+//     title: "View Your Dependents IDs",
+//     // message: "Explore our range of products and services",
+//     url: ROUTES_URL.memberLinkedIds.index,
+//     logo: DependentCard,
+//   },
+//   // {
+//   //   title: "View Your Profile",
+//   //   // message: "Update your personal information",
+//   //   url: ROUTES_URL.profile.index,
+//   //   logo: Profile,
+//   // },
+//   {
+//     title: "Request LOA",
+//     url: ROUTES_URL.loaRequest.request,
+//     logo: IdCard,
+//   },
+// ];
+
 const HOME_OPTIONS_PAYOR = [
   {
-    title: "View Your Verified IDs",
+    title: "Request Reimbursement",
     url: ROUTES_URL.memberLinkedIds.index,
-    logo: IdCard,
+    logo: ReimbursementIcon,
   },
   {
-    title: "View Your Dependents IDs",
+    title: "Request LOA",
+    url: ROUTES_URL.loaRequest.request,
+    logo: LoaIcon,
+  },
+  {
+    title: "Link IDs",
     // message: "Explore our range of products and services",
     url: ROUTES_URL.memberLinkedIds.index,
-    logo: DependentCard,
+    logo: LinkIdIcon,
   },
   // {
   //   title: "View Your Profile",
@@ -63,12 +100,7 @@ const HOME_OPTIONS_PAYOR = [
   //   url: ROUTES_URL.profile.index,
   //   logo: Profile,
   // },
-  {
-    title: "Request LOA",
-    url: ROUTES_URL.loaRequest.request,
-    logo: IdCard,
-  },
-];
+]; //POC
 
 const DEFAULT_CARD = [
   {

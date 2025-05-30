@@ -124,6 +124,11 @@ ion-content::part(scroll) {
     line-height: 24px;
     letter-spacing: 0%;
   }
+  &.no-weight-16 {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0%;
+  }
   &.center {
     text-align: center;
   }
@@ -258,6 +263,12 @@ ion-content::part(scroll) {
 .mn-key-text {
   font-size: 14px;
   font-weight: 400;
+  line-height: 20px;
+  color: #60656d;
+}
+
+.mn-key-text-no-weight {
+  font-size: 14px;
   line-height: 20px;
   color: #60656d;
 }

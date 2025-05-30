@@ -1,21 +1,19 @@
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
+import "./RequestSummaryButtons.scss";
 
 const RequestSummaryButtons = () => {
-const{currentStep,setCurrentStep} = useMNProgressStepperStore();
+  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
 
   const handleNext = () => {
-    // setConfirmDetailsInfo(memberDetails);
-
     setCurrentStep(currentStep + 1);
   };
 
   return (
-    <div className="mn-flex column gap-12">
+    <div className="request-summary-buttons-container mn-flex column">
       <MNButton
-        className="button-next"
-        fill="outline"
+        size="medium"
         color="primary"
         onClick={() => {
           handleNext();
@@ -24,9 +22,9 @@ const{currentStep,setCurrentStep} = useMNProgressStepperStore();
         <IonLabel className="next-text">Submit</IonLabel>
       </MNButton>
       <MNButton
-        className="button-previous"
+        className="neutral"
         fill="outline"
-        color="primary"
+        size="medium"
         onClick={() => {
           setCurrentStep(currentStep - 1);
         }}
@@ -37,4 +35,4 @@ const{currentStep,setCurrentStep} = useMNProgressStepperStore();
   );
 };
 
-export default RequestSummaryButtons
+export default RequestSummaryButtons;

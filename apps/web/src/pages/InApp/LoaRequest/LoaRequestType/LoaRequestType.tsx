@@ -16,9 +16,16 @@ const LoaRequestType = () => {
     useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
-  const { setLoaRequestType, loaSteps, setLoaSteps } = useLoaRequestInfoStore();
+  const { loaRequestType, setLoaRequestType, loaSteps, setLoaSteps } =
+    useLoaRequestInfoStore();
 
   const handleNext = () => {
+    if (loaRequestType?.value === "op_lab") {
+      setTotalSteps(5);
+    } else {
+      setTotalSteps(4);
+    }
+
     setCurrentStep(currentStep + 1);
   };
 
@@ -40,7 +47,6 @@ const LoaRequestType = () => {
         RequestSummaryParent,
         RequestSent,
       ]);
-      setTotalSteps(5);
     } else {
       setLoaSteps([
         ...baseSteps,
@@ -48,7 +54,6 @@ const LoaRequestType = () => {
         RequestSummaryParent,
         RequestSent,
       ]);
-      setTotalSteps(4);
     }
   };
 
@@ -57,7 +62,7 @@ const LoaRequestType = () => {
       className={`loa-request-type-container mn-flex column gap-24 ${breakpoint}`}
     >
       <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
-        <IonLabel className="loa-request-type-form-title bold mn-font-lg">
+        <IonLabel className="loa-request-type-form-title mn-font-lg bold">
           LOA Request
         </IonLabel>
         <IonLabel className="mn-text desc">
@@ -65,7 +70,7 @@ const LoaRequestType = () => {
           Please select the type of claim for your reimbursement request{" "}
         </IonLabel>
       </div>
-      <div className="mn-flex gap-16 column">
+      <div className="mn-flex column gap-8">
         {LOA_TYPES.map((loa, index) => (
           <MNButton
             key={index}
@@ -76,8 +81,10 @@ const LoaRequestType = () => {
             onClick={() => handleSelectType(index)}
           >
             <div className="mn-flex column gap-4 loa-request-type-button-content-wrapper align-left">
-              <IonLabel className="mn-text desc bold">{loa.title}</IonLabel>
-              <IonLabel className="medium mn-key-text">
+              <IonLabel className="mn-text no-weight-16 bold">
+                {loa.title}
+              </IonLabel>
+              <IonLabel className="medium mn-key-text-no-weight">
                 {loa.description}
               </IonLabel>
             </div>
@@ -86,10 +93,8 @@ const LoaRequestType = () => {
       </div>
       <div className="mn-flex column gap-12">
         <MNButton
-          className="button-next"
-          fill="outline"
+          size="medium"
           color="primary"
-          disabled={selectedIndex === null}
           onClick={() => {
             handleNext();
           }}
@@ -97,9 +102,9 @@ const LoaRequestType = () => {
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="button-previous"
+          className="neutral"
           fill="outline"
-          color="primary"
+          size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
           }}

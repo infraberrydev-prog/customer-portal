@@ -6,6 +6,7 @@
   align-items: center;
   justify-content: center;
   color: var(--ion-color-medium);
+  gap: 4px;
   .mn-input-label {
     font-weight: 400;
     line-height: 20px;
@@ -20,6 +21,27 @@
       color: var(--ion-color-danger);
       margin-left: 4px;
     }
+  }
+  .mn-form-date-input-v2-label {
+    font-weight: 500;
+    line-height: 20px;
+    font-size: 14px;
+    align-self: flex-start;
+    color: #1f2328;
+    .required {
+      color: red;
+      margin-left: 4px;
+    }
+    &.isSmallDevice {
+      font-size: 12px;
+      margin-bottom: 4px;
+      line-height: 16px;
+    }
+    // .optional {
+    //   color: #a3a7ab;
+    //   margin-left: 4px;
+    //   font-style: italic;
+    // }
   }
 
   .mn-form-v2-picker-input {

@@ -52,8 +52,12 @@ const LoaHome = () => {
             onClick={() => setSelectedIndex(index)}
           >
             <div className="mn-flex column gap-4 button-content-wrapper align-left">
-              <IonLabel className="mn-text desc bold">{person.name}</IonLabel>
-              <IonLabel className="medium mn-key-text">{person.type}</IonLabel>
+              <IonLabel className="mn-text no-weight-16 bold">
+                {person.name}
+              </IonLabel>
+              <IonLabel className="medium mn-key-text-no-weight">
+                {person.type}
+              </IonLabel>
             </div>
           </MNButton>
         ))}

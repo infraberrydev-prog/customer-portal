@@ -68,6 +68,9 @@ import Profile from "./profile-icon.svg?react";
 
 import UploadCloud from "./upload-cloud-icon.svg?react";
 import TrashIcon from "./trash-icon.svg?react";
+import ReimbursementIcon from "./reimbursement-icon.svg?react";
+import LoaIcon from "./loa-icon.svg?react";
+import LinkIdIcon from "./link-id-icon.svg?react";
 
 export {
   MNIWatermark,
@@ -135,4 +138,7 @@ export {
   Profile,
   UploadCloud,
   TrashIcon,
+  ReimbursementIcon,
+  LoaIcon,
+  LinkIdIcon,
 };

@@ -1,7 +1,7 @@
 .loa-request-type-container {
   padding: 16px;
   border-radius: 12px;
-  gap: 24px;
+  margin-top: 8px;
   &.laptop {
     padding: 24px;
   }
@@ -25,8 +25,7 @@
 .loa-request-type-form-title-desc {
   display: flex;
   flex-direction: column;
-  align-items: left;
-  row-gap: 8px;
+  margin-top: 8px;
   .loa-request-type-form-title {
     line-height: 38px;
     align-items: left;

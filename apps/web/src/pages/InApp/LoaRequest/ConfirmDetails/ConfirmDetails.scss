@@ -1,7 +1,6 @@
 .confirm-loa-details-container {
   padding: 16px;
   border-radius: 12px;
-  height: 100%;
 
   &.laptop {
     padding: 24px;
@@ -12,14 +11,6 @@
   }
 }
 
-.button-next {
-  background-color: #00adee;
-  border-radius: 12px;
-}
-.button-previous {
-  border: 1px solid #d6d7d8 !important;
-  border-radius: 12px;
-}
 .next-text {
   color: #ffffff;
 }
@@ -30,7 +21,8 @@
 .confirm-details-form-title-desc {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  margin-top: 16px;
+  // align-items: center;
   row-gap: 8px;
   .confirm-details-form-title {
     line-height: 38px;
