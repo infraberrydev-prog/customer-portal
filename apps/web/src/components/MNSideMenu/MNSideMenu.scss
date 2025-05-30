@@ -8,7 +8,11 @@
   position: relative;
   background-color: #fff;
 }
-
+.app-settings-logo {
+  width: 200px;
+  object-fit: contain;
+  object-position: center;
+}
 .mn-sidemenu-ctnr {
   display: flex;
   flex-direction: column;

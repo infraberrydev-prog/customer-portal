@@ -15,6 +15,7 @@ import "./LogOutDialog.scss";
 import { logoutUser } from "services/auth";
 import { InfoBlueCircleIcon } from "../../../../assets";
 import { IonLabel } from "@ionic/react";
+import { useAppSettingsStore } from "../../../../stores/global/appSettings";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -24,10 +25,12 @@ const LogOutDialog = () => {
     (store) => [store.cleanUpAuth, store.authUser],
     shallow
   );
+  const { setAppSettings } = useAppSettingsStore();
 
   const completeLogout = () => {
     cleanUpAuth();
     stopTokenExpiryCheck();
+    setAppSettings(null);
     useAuthStore.persist.clearStorage();
     localStorage.removeItem("authUser");
     localStorage.clear();
