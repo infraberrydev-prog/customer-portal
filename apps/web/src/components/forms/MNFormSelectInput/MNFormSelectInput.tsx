@@ -36,6 +36,7 @@ export interface MNFormSelectInputProps
   showOptionalMarker?: boolean;
   isFormComponent?: boolean;
   formMode?: "editable";
+  useCustomLabel?: boolean;
 }
 
 /**
@@ -64,6 +65,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
     isFormComponent,
     labelIcon,
     formMode,
+    useCustomLabel = false,
   } = props;
 
   const {
@@ -91,13 +93,19 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
           <div className="mn-select-cta">
             {label && (
               <IonLabel
-                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
+                className={`${
+                  useCustomLabel
+                    ? `mn-form-select-input-label ${
+                        isSmallDevice ? "isSmallDevice" : ""
+                      }`
+                    : `mn-input-label ${isSmallDevice ? "isSmallDevice" : ""}`
+                }`}
               >
                 {label}
                 {rules !== undefined && showRequiredMarker ? (
                   <span className="required">*</span>
                 ) : showOptionalMarker ? (
-                  <span className="optional">(optional)</span>
+                  <span className="optional">(Optional)</span>
                 ) : (
                   <></>
                 )}

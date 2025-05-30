@@ -1,7 +1,8 @@
 .request-summary-container {
   padding: 16px;
   border-radius: 12px;
-  height: 100%;
+  margin-top: 16px;
+  gap: 12px;
 
   &.laptop {
     padding: 24px;
@@ -15,7 +16,7 @@
 .request-summary-form-title-desc {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   row-gap: 8px;
   .request-summary-form-title {
     line-height: 38px;

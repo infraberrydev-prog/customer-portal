@@ -66,8 +66,7 @@ const LoaUpload = () => {
 
         <div className="mn-flex column gap-12">
           <MNButton
-            className="button-next"
-            fill="outline"
+            size="medium"
             color="primary"
             disabled={!isValid}
             onClick={onNext}
@@ -75,9 +74,9 @@ const LoaUpload = () => {
             <IonLabel className="next-text">Next</IonLabel>
           </MNButton>
           <MNButton
-            className="button-previous"
+            className="neutral"
             fill="outline"
-            color="primary"
+            size="medium"
             onClick={() => {
               setCurrentStep(currentStep - 1);
             }}

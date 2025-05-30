@@ -32,7 +32,7 @@ export interface iLoaRequestForm {
 const ConsultationRequest = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const { loaRequestInfo, setLoaRequestInfo } = useLoaRequestInfoStore();
-const breakpoint = useBreakpoint();
+  const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iLoaRequestForm>({
     mode: "all",
@@ -141,13 +141,15 @@ const breakpoint = useBreakpoint();
   }, [loaRequestInfo]);
 
   return (
-    <div className={`consultation-request-type-container mn-flex column ${breakpoint}`}>
-      <div className="consultation-request-type-form-title-desc dark mn-flex gap-8 column">
+    <div
+      className={`consultation-request-type-container mn-flex column gap-24 ${breakpoint}`}
+    >
+      <div className="dark mn-flex gap-8 column">
         <IonLabel className="consultation-request-type-form-title bold mn-font-lg">
           {" "}
           LOA Consultation Request{" "}
         </IonLabel>
-        <IonLabel className="mn-text desc">
+        <IonLabel className="mn-text description">
           {" "}
           Please make sure that all details are correct{" "}
         </IonLabel>
@@ -155,18 +157,33 @@ const breakpoint = useBreakpoint();
       <div className="mn-flex gap-16 column">
         <FormProvider {...useFormMethods}>
           <div className="fields-container">
-            <MNFormSelectInput {...hospitalNameField} isFormComponent />
-            <MNFormSelectInput {...specializationField} isFormComponent />
-            <MNFormSelectInput {...requestingDoctorField} isFormComponent />
-            <MNFormDateInputV2 {...dateOfAvailmentField} isFormComponent />
+            <MNFormSelectInput
+              {...hospitalNameField}
+              isFormComponent
+              useCustomLabel={true}
+            />
+            <MNFormSelectInput
+              {...specializationField}
+              isFormComponent
+              useCustomLabel={true}
+            />
+            <MNFormSelectInput
+              {...requestingDoctorField}
+              isFormComponent
+              useCustomLabel={true}
+            />
+            <MNFormDateInputV2
+              {...dateOfAvailmentField}
+              isFormComponent
+              useCustomLabel={true}
+            />
             <MNFormTextArea {...chiefComplaintField} isFormComponent />
           </div>
         </FormProvider>
       </div>
       <div className="mn-flex column gap-12">
         <MNButton
-          className="button-next"
-          fill="outline"
+          size="medium"
           color="primary"
           disabled={!isFormValid}
           onClick={() => {
@@ -176,9 +193,9 @@ const breakpoint = useBreakpoint();
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="button-previous"
+          className="neutral"
           fill="outline"
-          color="primary"
+          size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
           }}

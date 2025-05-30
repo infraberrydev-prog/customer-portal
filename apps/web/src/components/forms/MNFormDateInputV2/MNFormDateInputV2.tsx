@@ -52,6 +52,7 @@ export interface MNFormDateInputV2Props {
   min?: Date;
   rules?: RegisterOptions;
   isFormComponent?: boolean;
+  useCustomLabel?: boolean;
 }
 
 export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
@@ -64,6 +65,7 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
   rules,
   name,
   isFormComponent = false,
+  useCustomLabel = false,
 }) => {
   const {
     control,
@@ -184,7 +186,11 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
           >
             {label && (
               <IonLabel
-                className={`mn-input-label ${isSmallDevice && "isSmallDevice"}`}
+                className={`${
+                  useCustomLabel
+                    ? "mn-form-date-input-v2-label"
+                    : `mn-input-label ${isSmallDevice && "isSmallDevice"}`
+                }`}
               >
                 {label}
                 {showRequiredMarker && <span className="required">*</span>}

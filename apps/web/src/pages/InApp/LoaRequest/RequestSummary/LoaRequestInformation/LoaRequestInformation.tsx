@@ -5,8 +5,7 @@ import dayjs from "dayjs";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 
 const LoaRequestInformation = () => {
-  const { loaRequestInfo } =
-    useLoaRequestInfoStore();
+  const { loaRequestInfo } = useLoaRequestInfoStore();
 
   const formatValue = (value: string | number | null | undefined): string => {
     if (value === null || value === undefined) return "";
@@ -24,29 +23,34 @@ const LoaRequestInformation = () => {
       { keyText: "Hospital Name", value: loaRequestInfo.hospitalName },
       { keyText: "Specialization", value: loaRequestInfo.specialization },
       { keyText: "Requesting Doctor", value: loaRequestInfo.requestingDoctor },
-      { keyText: "Date of Availment", value: temporaryFormatDate(loaRequestInfo.dateOfAvailment) },
-      { keyText: "Chief Complaint", value: loaRequestInfo.chiefComplaint }
+      {
+        keyText: "Date of Availment",
+        value: temporaryFormatDate(loaRequestInfo.dateOfAvailment),
+      },
+      { keyText: "Chief Complaint", value: loaRequestInfo.chiefComplaint },
     ];
 
     return loaFields.map((field, index) => (
       <MNKeyValuePair
         key={index}
-        className="row-item"
+        className="row-item mn-flex gap-8"
         keyText={field.keyText}
         value={formatValue(field.value)}
+        useCustomStyle={true}
       />
     ));
   };
 
-
   return (
+    <div className="mn-flex gap-16 column">
+      <MNAccordionWrapper title="LOA Request Information" defaultOpen={true}>
         <div className="mn-flex gap-16 column">
-        <MNAccordionWrapper title="LOA Request Information" defaultOpen={true}>
-        <div className="mn-flex gap-16 column">
-          {loaRequestInfo ? renderLoaRequestInfo() : "No request information available"}
+          {loaRequestInfo
+            ? renderLoaRequestInfo()
+            : "No request information available"}
         </div>
-        </MNAccordionWrapper>
-        </div>
+      </MNAccordionWrapper>
+    </div>
   );
 };
 
