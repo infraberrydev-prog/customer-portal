@@ -2,18 +2,20 @@ import { memo } from "react";
 
 import "./MNMobileSideMenu.scss";
 import { HeaderLogo } from "../../../assets";
-import { IonButton, IonContent, IonLabel, IonMenu } from "@ionic/react";
+import { IonButton, IonContent, IonImg, IonLabel, IonMenu } from "@ionic/react";
 import { useLocation } from "react-router-dom";
 import { useNavigateAnimation } from "../../../utils/hooks/useNavigateAnimation";
 import { useMNSideMenuStore } from "../store";
 import { menuController } from "@ionic/core/components";
 import * as pjson from "../../../../package.json";
+import { useAppSettingsStore } from "../../../stores/global/appSettings";
+import { isEmpty } from "lodash";
 
 const MNMobileSideMenu = () => {
   const { sideMenuItems } = useMNSideMenuStore();
   const location = useLocation();
   const { goTo } = useNavigateAnimation();
-
+  const { appSettings } = useAppSettingsStore();
   const handleCloseMenu = async () => {
     await menuController.close("mnMobileMenu");
   };
@@ -27,7 +29,17 @@ const MNMobileSideMenu = () => {
       <IonContent className="mn-mobile-menu-content ion-no-padding ion-no-margin">
         <div className="mn-mobile-sidemenu-ctnr">
           <div className="mn-mobile-sidemenu-logo">
-            <HeaderLogo />
+            {appSettings &&
+            appSettings.profileSettings &&
+            appSettings.profileSettings.logoUrl &&
+            !isEmpty(appSettings.profileSettings.logoUrl) ? (
+              <IonImg
+                className="app-settings-logo"
+                src={appSettings.profileSettings.logoUrl}
+              />
+            ) : (
+              <HeaderLogo />
+            )}
           </div>
           <div className="nav-items">
             {sideMenuItems.map((navItem, index) => {

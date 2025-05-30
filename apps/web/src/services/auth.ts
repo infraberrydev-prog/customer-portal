@@ -15,10 +15,17 @@ import {
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
-export const loginUser = async ({ email }: { email: string }) => {
+export const loginUser = async ({
+  email,
+  urlHostnameOrigin,
+}: {
+  email: string;
+  urlHostnameOrigin?: string | null;
+}) => {
   const data = {
     email,
     productCode: APP_PRODUCT_CODE,
+    ...(urlHostnameOrigin && { urlHostnameOrigin }),
   };
   const url = `${USER_API_URL}/auth/login`;
   const headers = await getRequestHeaders();

@@ -43,6 +43,12 @@ const MemberLinkedIds = () => {
     setRenderPage(index);
   };
 
+  const isDependentAccount =
+    authUser &&
+    authUser.accountDetails &&
+    authUser.accountDetails.payor &&
+    authUser.accountDetails.accountType === "Dependent";
+
   return (
     <MNPageNavAnimation>
       <div className={`mm-linked-ids-page ${breakpoint}`}>
@@ -64,19 +70,21 @@ const MemberLinkedIds = () => {
               >
                 Verified IDs
               </IonButton>
-              <IonButton
-                fill={"clear"}
-                className={`tab-btn ${
-                  renderPage === RENDER_PAGE_IDS.dependent
-                    ? "active"
-                    : "not-active"
-                }`}
-                onClick={() => {
-                  handleTabClick(RENDER_PAGE_IDS.dependent);
-                }}
-              >
-                Dependent IDs
-              </IonButton>
+              {!isDependentAccount && (
+                <IonButton
+                  fill={"clear"}
+                  className={`tab-btn ${
+                    renderPage === RENDER_PAGE_IDS.dependent
+                      ? "active"
+                      : "not-active"
+                  }`}
+                  onClick={() => {
+                    handleTabClick(RENDER_PAGE_IDS.dependent);
+                  }}
+                >
+                  Dependent IDs
+                </IonButton>
+              )}
               <IonButton
                 fill={"clear"}
                 className={`tab-btn ${
@@ -106,7 +114,8 @@ const MemberLinkedIds = () => {
               </SwiperSlide>
 
               <SwiperSlide>
-                {renderPage === RENDER_PAGE_IDS.dependent && <DependentsId />}
+                {renderPage === RENDER_PAGE_IDS.dependent &&
+                  !isDependentAccount && <DependentsId />}
               </SwiperSlide>
               <SwiperSlide>
                 {renderPage === RENDER_PAGE_IDS.other && (
