@@ -19,6 +19,7 @@ import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
 import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
 import LoaRequest from "pages/InApp/LoaRequest/LoaRequest";
+import ReimbursementRequest from "pages/InApp/ReimbursementRequest/ReimbursementRequest";
 
 const PrivateRoutes = () => {
   return [
@@ -169,6 +170,15 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.loaRequest.request,
               element: <LoaRequest />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.reimbursementRequest.request,
+              element: <ReimbursementRequest />,
             },
           ],
         },
