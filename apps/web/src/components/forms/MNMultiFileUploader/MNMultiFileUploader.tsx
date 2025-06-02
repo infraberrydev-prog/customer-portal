@@ -190,7 +190,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                     <span className="bold">JPG</span>
                   </IonLabel>
                   <IonLabel className="mn-helper-text">
-                    (max. 25mb/file)
+                    (max. 25mb / file)
                   </IonLabel>
                 </div>
                 <MNButton
