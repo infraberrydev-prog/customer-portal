@@ -4,7 +4,11 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import dayjs from "dayjs";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 
-const LoaRequestInformation = () => {
+interface LoaRequestInfoProp {
+  updateSwiperHeight?: () => void;
+}
+
+const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
   const { loaRequestInfo } = useLoaRequestInfoStore();
 
   const formatValue = (value: string | number | null | undefined): string => {
@@ -22,7 +26,10 @@ const LoaRequestInformation = () => {
     const loaFields = [
       { keyText: "Hospital Name", value: loaRequestInfo.hospitalName },
       { keyText: "Specialization", value: loaRequestInfo.specialization },
-      { keyText: "Requesting Doctor", value: loaRequestInfo.requestingDoctor },
+      {
+        keyText: "Requesting Doctor",
+        value: loaRequestInfo.requestingDoctor,
+      },
       {
         keyText: "Date of Availment",
         value: temporaryFormatDate(loaRequestInfo.dateOfAvailment),
@@ -43,7 +50,11 @@ const LoaRequestInformation = () => {
 
   return (
     <div className="mn-flex gap-16 column">
-      <MNAccordionWrapper title="LOA Request Information" defaultOpen={true}>
+      <MNAccordionWrapper
+        title="LOA Request Information"
+        defaultOpen={true}
+        updateSwiperHeight={updateSwiperHeight}
+      >
         <div className="mn-flex gap-16 column">
           {loaRequestInfo
             ? renderLoaRequestInfo()

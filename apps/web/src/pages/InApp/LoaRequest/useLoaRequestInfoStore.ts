@@ -12,6 +12,12 @@ export interface LoaDocuments {
   documents: File[];
 }
 
+interface StepComponentProps {
+  updateSwiperHeight?: () => void;
+}
+
+type StepComponent = React.ComponentType<StepComponentProps>;
+
 export interface State {
   loaRequestInfo: LoaRequestInfoType | null;
   setLoaRequestInfo: (summary: LoaRequestInfoType) => void;
@@ -29,8 +35,8 @@ export interface State {
   setUploadedDocuments: (documents: LoaDocuments) => void;
 
   //steps in loa
-  loaSteps: React.ComponentType[];
-  setLoaSteps: (steps: React.ComponentType[]) => void;
+  loaSteps: StepComponent[];
+  setLoaSteps: (steps: StepComponent[]) => void;
 
   cleanUpStore: () => void;
 }

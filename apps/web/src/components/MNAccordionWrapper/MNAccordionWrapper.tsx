@@ -13,12 +13,14 @@ interface iMNAccordionWrapper {
   title: string;
   children: React.ReactNode;
   defaultOpen?: boolean;
+  updateSwiperHeight?: () => void;
 }
 
 const MNAccordionWrapper: FC<iMNAccordionWrapper> = ({
   title,
   children,
   defaultOpen = false,
+  updateSwiperHeight,
 }) => {
   const accordionGroup = useRef<null | HTMLIonAccordionGroupElement>(null);
   const [isOpen, setIsOpen] = useState(defaultOpen);
@@ -29,11 +31,13 @@ const MNAccordionWrapper: FC<iMNAccordionWrapper> = ({
       mode="ios"
       animated={true}
       ref={accordionGroup}
-      value={isOpen ? "open" : undefined}>
+      value={isOpen ? "open" : undefined}
+    >
       <IonAccordion
         className="mn-accordion-wrapper secondary mn-border-color"
         toggleIcon=""
-        value="open">
+        value="open"
+      >
         <IonItem
           className={`mn-accordion-wrapper-item ${isOpen ? "active" : ""}`}
           lines="none"
@@ -41,7 +45,12 @@ const MNAccordionWrapper: FC<iMNAccordionWrapper> = ({
           detail={false}
           onClick={() => {
             setIsOpen(!isOpen);
-          }}>
+            // Update swiper height
+            setTimeout(() => {
+              updateSwiperHeight?.();
+            }, 100);
+          }}
+        >
           <IonLabel className="mn-accordion-title secondary">{title}</IonLabel>
           <IonIcon src={isOpen ? chevronUp : chevronDown} slot="end" />
         </IonItem>

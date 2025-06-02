@@ -3,7 +3,11 @@ import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 import { MEMBER_FIELDS } from "../../dummy";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 
-const MemberInformation = () => {
+interface MemberInformationProp {
+  updateSwiperHeight?: () => void;
+}
+
+const MemberInformation = ({ updateSwiperHeight }: MemberInformationProp) => {
   const { confirmDetailsInfo } = useLoaRequestInfoStore();
   const formatValue = (value: string | number | null | undefined): string => {
     if (value === null || value === undefined) return "";
@@ -53,7 +57,11 @@ const MemberInformation = () => {
   };
   return (
     <div className="mn-flex gap-16 column">
-      <MNAccordionWrapper title="Member Information" defaultOpen={true}>
+      <MNAccordionWrapper
+        title="Member Information"
+        defaultOpen={true}
+        updateSwiperHeight={updateSwiperHeight}
+      >
         <div className="mn-flex gap-16 column">
           {confirmDetailsInfo ? renderFields() : "No details available"}
         </div>

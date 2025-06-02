@@ -8,7 +8,11 @@ import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import UploadedDocuments from "./UploadedDocuments/UploadedDocuments";
 
-const RequestSummaryParent = () => {
+interface RequestSummaryProps {
+  updateSwiperHeight?: () => void;
+}
+
+const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
   const { loaRequestType } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
@@ -33,9 +37,11 @@ const RequestSummaryParent = () => {
           />
         </div>
       </div>
-      <MemberInformation />
-      <LoaRequestInformation />
-      {loaRequestType?.value === "op_lab" && <UploadedDocuments />}
+      <MemberInformation updateSwiperHeight={updateSwiperHeight} />
+      <LoaRequestInformation updateSwiperHeight={updateSwiperHeight} />
+      {loaRequestType?.value === "op_lab" && (
+        <UploadedDocuments updateSwiperHeight={updateSwiperHeight} />
+      )}
       <RequestSummaryButtons />
     </div>
   );
