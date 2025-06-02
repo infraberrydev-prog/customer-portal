@@ -13,7 +13,11 @@ interface LoaUploadForm {
   documents: File[];
 }
 
-const LoaUpload = () => {
+interface LoaUploadProps {
+  updateSwiperHeight?: () => void;
+}
+
+const LoaUpload = ({ updateSwiperHeight }: LoaUploadProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
   const { setUploadedDocuments } = useLoaRequestInfoStore();
@@ -43,7 +47,11 @@ const LoaUpload = () => {
           </IonLabel>
         </div>
         <div>
-          <MNAccordionWrapper title="Required documents" defaultOpen={true}>
+          <MNAccordionWrapper
+            title="Required documents"
+            defaultOpen={true}
+            updateSwiperHeight={updateSwiperHeight}
+          >
             <div className="mn-flex column gap-8">
               {requirements.lab.map((requirement, index) => (
                 <div key={index} className="mn-flex gap-8 align-center">
@@ -59,6 +67,7 @@ const LoaUpload = () => {
           name="documents"
           label="Upload file here:"
           isFormComponent
+          updateSwiperHeight={updateSwiperHeight}
           rules={{
             required: "Please upload required documents",
           }}

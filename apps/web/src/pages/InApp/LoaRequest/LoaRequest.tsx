@@ -36,39 +36,12 @@ const LoaRequest = () => {
     };
   }, []);
 
-  // //useEffect to check for dom changes and update height like opening accordion and uploading items
-  useEffect(() => {
-    if (swiperInstance && swiper.current) {
-      const observer = new MutationObserver(() => {
-        // Check if swiper instance is still valid before updating
-        if (swiperInstance.destroyed) {
-          observer.disconnect();
-          return;
-        }
-
-        try {
-          swiperInstance.updateAutoHeight();
-          swiperInstance.update();
-        } catch (error) {
-          console.warn("Error updating swiper:", error);
-        }
-      });
-
-      const swiperElement = swiper.current.swiper?.el;
-      if (swiperElement) {
-        observer.observe(swiperElement, {
-          childList: true,
-          subtree: true,
-          attributes: true,
-          attributeFilter: ["class", "style"],
-        });
-      }
-
-      return () => {
-        observer.disconnect();
-      };
+  // Function to update swiper height
+  const updateSwiperHeight = () => {
+    if (swiperInstance) {
+      swiperInstance.updateAutoHeight();
     }
-  }, [swiperInstance]);
+  };
 
   useEffect(() => {
     if (loaSteps.length === 0) {
@@ -79,10 +52,10 @@ const LoaRequest = () => {
   const swiperSlides = useMemo(() => {
     return loaSteps.map((StepComponent, stepIndex) => (
       <SwiperSlide key={stepIndex}>
-        <StepComponent />
+        <StepComponent updateSwiperHeight={updateSwiperHeight} />
       </SwiperSlide>
     ));
-  }, [loaSteps]);
+  }, [loaSteps, updateSwiperHeight]);
 
   return (
     <MNPageNavAnimation>
@@ -107,7 +80,7 @@ const LoaRequest = () => {
               // observer={true}
               // observeParents={true}
               // observeSlideChildren={true}
-              //observer doesnt work alternatively used useEffect
+              //observer doesnt work check updateSwiperHeight
               onSwiper={(instance) => setSwiperInstance(instance)}
             >
               {swiperSlides}

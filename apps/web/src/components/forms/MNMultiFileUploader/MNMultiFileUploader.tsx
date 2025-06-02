@@ -28,6 +28,7 @@ export interface MNMultiFileUploaderProps {
   rules?: RegisterOptions;
   label?: string;
   isFormComponent?: boolean;
+  updateSwiperHeight?: () => void;
 }
 
 const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
@@ -42,8 +43,15 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const { name, className, rules, label, isFormComponent, ...remainingProps } =
-    props;
+  const {
+    name,
+    className,
+    rules,
+    label,
+    isFormComponent,
+    updateSwiperHeight,
+    ...remainingProps
+  } = props;
 
   //todo: enable this when need to show file size
   // const formatFileSize = (size: number) => {
@@ -96,6 +104,11 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     onChange(updatedFiles); // Update form state to remove the file from submission
     clearErrors(name);
 
+    // Update swiper height when file is removed
+    setTimeout(() => {
+      updateSwiperHeight?.();
+    }, 300);
+
     // Clear file input value to allow re-upload of the same file
     if (uploadInputRef.current) {
       uploadInputRef.current.value = "";
@@ -133,6 +146,11 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
               onChange(updatedFiles); // Update react-hook-form with the new files
               setErrorMessage(null);
               clearErrors(name);
+
+              // Update swiper height when files are added
+              setTimeout(() => {
+                updateSwiperHeight?.();
+              }, 300);
 
               // Start uploading files
               newFiles.forEach((file) => handleFileUpload(file, onChange));
