@@ -14,6 +14,7 @@ interface iMNAccordionWrapper {
   children: React.ReactNode;
   defaultOpen?: boolean;
   updateSwiperHeight?: () => void;
+  classStyles?: string;
 }
 
 const MNAccordionWrapper: FC<iMNAccordionWrapper> = ({
@@ -21,13 +22,14 @@ const MNAccordionWrapper: FC<iMNAccordionWrapper> = ({
   children,
   defaultOpen = false,
   updateSwiperHeight,
+  classStyles,
 }) => {
   const accordionGroup = useRef<null | HTMLIonAccordionGroupElement>(null);
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
     <IonAccordionGroup
-      className="mn-accordion-wrapper-group"
+      className={`mn-accordion-wrapper-group ${classStyles}`}
       mode="ios"
       animated={true}
       ref={accordionGroup}

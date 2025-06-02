@@ -1,8 +1,12 @@
 .step-one-confirm {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   margin: 24px 0px;
+  .profile-setup-accordion {
+    .mn-accordion-children {
+      padding: 12px;
+    }
+  }
   .details-section {
     text-align: left;
     margin-bottom: 1rem;
@@ -41,9 +45,8 @@
       }
       .mn-flex.gap-8.column {
         width: 100%;
-        .confirm-identity-row{
+        .confirm-identity-row {
           flex-direction: row;
-          
         }
       }
       .confirm-identity-column {
