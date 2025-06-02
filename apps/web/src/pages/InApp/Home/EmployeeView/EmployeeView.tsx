@@ -25,9 +25,9 @@ import {
   IdCard,
   DependentCard,
   Profile,
-  ReimbursementIcon,
-  LoaIcon,
-  LinkIdIcon,
+  // ReimbursementIcon,
+  // LoaIcon,
+  // LinkIdIcon,
 } from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
@@ -52,56 +52,6 @@ const HOME_OPTIONS = [
   },
 ];
 
-// const HOME_OPTIONS_PAYOR = [
-//   {
-//     title: "View Your Verified IDs",
-//     url: ROUTES_URL.memberLinkedIds.index,
-//     logo: IdCard,
-//   },
-//   {
-//     title: "View Your Dependents IDs",
-//     // message: "Explore our range of products and services",
-//     url: ROUTES_URL.memberLinkedIds.index,
-//     logo: DependentCard,
-//   },
-//   // {
-//   //   title: "View Your Profile",
-//   //   // message: "Update your personal information",
-//   //   url: ROUTES_URL.profile.index,
-//   //   logo: Profile,
-//   // },
-//   {
-//     title: "Request LOA",
-//     url: ROUTES_URL.loaRequest.request,
-//     logo: IdCard,
-//   },
-// ];
-
-const HOME_OPTIONS_PAYOR = [
-  {
-    title: "Request Reimbursement",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: ReimbursementIcon,
-  },
-  {
-    title: "Request LOA",
-    url: ROUTES_URL.loaRequest.request,
-    logo: LoaIcon,
-  },
-  {
-    title: "Link IDs",
-    // message: "Explore our range of products and services",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: LinkIdIcon,
-  },
-  // {
-  //   title: "View Your Profile",
-  //   // message: "Update your personal information",
-  //   url: ROUTES_URL.profile.index,
-  //   logo: Profile,
-  // },
-]; //POC
-
 const DEFAULT_CARD = [
   {
     type: "MemberCard",
@@ -109,15 +59,55 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
-  const { authUser, authUserPayor } = useAuthStore();
+  const { authUser } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const isPayor = authUserPayor && !isEmpty(authUserPayor.code);
+  const isPayor =
+    authUser &&
+    authUser.accountDetails &&
+    authUser.accountDetails.accountNumber &&
+    authUser.accountDetails.payor;
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
+
+  const isDependentAccount =
+    authUser &&
+    authUser.accountDetails &&
+    authUser.accountDetails.payor &&
+    authUser.accountDetails.accountType === "Dependent";
+
+  const HOME_OPTIONS_PAYOR = [
+    {
+      title: "View Your Verified IDs",
+      url: ROUTES_URL.memberLinkedIds.index,
+      logo: IdCard,
+    },
+    ...(isDependentAccount
+      ? [
+          {
+            title: "View Your Others IDs",
+            // message: "Explore our range of products and services",
+            url: ROUTES_URL.memberLinkedIds.index,
+            logo: DependentCard,
+          },
+        ]
+      : [
+          {
+            title: "View Your Dependents IDs",
+            url: ROUTES_URL.memberLinkedIds.index,
+            logo: DependentCard,
+          },
+        ]),
+    {
+      title: "View Your Profile",
+      // message: "Update your personal information",
+      url: ROUTES_URL.profile.index,
+      logo: Profile,
+    },
+  ];
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
