@@ -10,10 +10,10 @@ const MNProgressStepper = () => {
     <div className="mn-progress-stepper mn-default-holder-container">
       <IonProgressBar
         className="mn-progress-bar"
-        value={(currentStep - 1) / (totalSteps - 1)}
+        value={(currentStep) / (totalSteps)}
       />
       <IonLabel className="mn-progress-stepper-label">
-        {`${currentStep}/${totalSteps}`}
+        {`${currentStep} / ${totalSteps}`}
       </IonLabel>
     </div>
   );

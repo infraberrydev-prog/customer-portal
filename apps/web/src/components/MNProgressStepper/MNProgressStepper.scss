@@ -1,8 +1,15 @@
-.mn-progress-stepper-label{
+.mn-progress-stepper {
+  .mn-progress-stepper-label {
     margin-left: 24px;
-}
+    width: 42px;
+  }
 
-.mn-progress-bar{
+  .mn-progress-bar{
     height: 8px;
     border-radius: 8px;
+  }
+
+  ion-progress-bar {
+    --background: #EFEFF0;
+  }
 }
