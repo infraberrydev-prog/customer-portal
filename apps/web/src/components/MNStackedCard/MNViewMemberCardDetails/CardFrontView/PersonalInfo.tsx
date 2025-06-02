@@ -28,7 +28,7 @@ const PersonalInfo = () => {
 
       <div className="mn-flex wrap fields">
         <KeyValuePair
-          className="no-ellipsis"
+          className="no-ellipsis fields"
           keyText="Street Address"
           value={authUser?.address?.currentAddress?.streetAddress || "-"}
         />
