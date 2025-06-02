@@ -7,6 +7,7 @@ import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import UploadedDocuments from "./UploadedDocuments/UploadedDocuments";
+import LOA_REQUEST_TYPES from "../config";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -39,7 +40,7 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
       </div>
       <MemberInformation updateSwiperHeight={updateSwiperHeight} />
       <LoaRequestInformation updateSwiperHeight={updateSwiperHeight} />
-      {loaRequestType?.value === "op_lab" && (
+      {loaRequestType?.value === LOA_REQUEST_TYPES.opLab.code && (
         <UploadedDocuments updateSwiperHeight={updateSwiperHeight} />
       )}
       <RequestSummaryButtons />

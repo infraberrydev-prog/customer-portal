@@ -10,6 +10,7 @@ import LoaUpload from "../LoaUpload/LoaUpload";
 import ConsultationRequest from "../ConsultationRequest/ConsultationRequest";
 import RequestSummaryParent from "../RequestSummary/RequestSummaryParent";
 import RequestSent from "../RequestSummary/RequestSent/RequestSent";
+import LOA_REQUEST_TYPES from "../config";
 
 const LoaRequestType = () => {
   const { currentStep, setCurrentStep, setTotalSteps } =
@@ -20,7 +21,7 @@ const LoaRequestType = () => {
     useLoaRequestInfoStore();
 
   const handleNext = () => {
-    if (loaRequestType?.value === "op_lab") {
+    if (loaRequestType?.value === LOA_REQUEST_TYPES.opLab.code) {
       setTotalSteps(5);
     } else {
       setTotalSteps(4);
@@ -39,7 +40,7 @@ const LoaRequestType = () => {
 
     const baseSteps = loaSteps.slice(0, 3);
 
-    if (selectedType.value === "op_lab") {
+    if (selectedType.value === LOA_REQUEST_TYPES.opLab.code) {
       setLoaSteps([
         ...baseSteps,
         LoaUpload,
