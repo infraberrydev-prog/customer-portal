@@ -1,6 +1,7 @@
 .confirm-reimbursement-bank-container {
   padding: 16px 24px;
-
+  height: auto;
+  
   &.laptop {
     padding: 24px 36px;
   }
@@ -29,41 +30,41 @@
     }
   }
 
-  .confirm-bank-details {
-    .mn-input-label {
-      font-size: 14px;
-    }
-  }
-
-  .confirm-bank-disclaimer {
-    font-size: 13px;
-  }
-
-  .confirm-bank-acknowledge {
-    .chk-lbl-ctnr {
-      display: flex;
-      column-gap: 4px;    
-      .mn-checkbox-content.share-info-consent-chkbox {
-        .mn-chk-label-container ion-checkbox {
-          padding-top: 2px;
-        }
-      }
-      .mn-checkbox-content.mn-checkbox-content {
-        .mn-checkbox::part(container) {
-          height: 16px;
-          width: 16px;
-        }
-      }
-      .terms-policy {
+    .confirm-bank-details {
+      .mn-input-label {
         font-size: 14px;
-        .text-terms-policy {
+      }
+    }
+
+    .confirm-bank-disclaimer {
+      font-size: 13px;
+    }
+
+    .confirm-bank-acknowledge {
+      .chk-lbl-ctnr {
+        display: flex;
+        column-gap: 4px;    
+        .mn-checkbox-content.share-info-consent-chkbox {
+          .mn-chk-label-container ion-checkbox {
+            padding-top: 2px;
+          }
+        }
+        .mn-checkbox-content.mn-checkbox-content {
+          .mn-checkbox::part(container) {
+            height: 16px;
+            width: 16px;
+          }
+        }
+        .terms-policy {
           font-size: 14px;
-          font-weight: 600;
-          text-decoration: none;
-          cursor: pointer;
-          color: #13ADEA;
+          .text-terms-policy {
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            color: #13ADEA;
+          }
         }
       }
     }
-  }
 }
