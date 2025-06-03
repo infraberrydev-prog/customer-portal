@@ -9,7 +9,7 @@ import {
   DEFAULT_NAME_PATTERN,
   DEFAULT_BANK_ID_MIN_MAX,
 } from "utils/lib/validations";
-import { isEqual } from "lodash";
+import { isEmpty, isEqual } from "lodash";
 import { MNButton } from "components/MNButton/MNButton";
 import { MNFormInputProps, MNFormInput } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormCheckboxProps, MNFormCheckbox } from "components/forms/MNFormCheckbox/MNFormCheckbox";
@@ -109,7 +109,7 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
   }, [setSearchBank, loadingBanks]);
 
   const handleNext = useFormMethods.handleSubmit((bankDetails) => {
-    if ( isEditing && !isEqual(bankDetails, reimbursementBankDetailsInfo)) {
+    if (!isEmpty(bankDetails) || !isEqual(bankDetails, reimbursementBankDetailsInfo)) {
       setReimbursementBankDetailsInfo(bankDetails);
     }
     setIsEditing(false);
