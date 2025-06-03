@@ -72,7 +72,10 @@ export const useInitAuthUser = () => {
       if (respUserDetails) {
         const userRoles = respUserDetails.data.roles;
         const userStatus = respUserDetails.data.profile.status;
-        const isNotAllowedYet = userStatus !== MEMBER_STATUS_CONFIG.A.id;
+        const allowedStatus = includes(
+          [MEMBER_STATUS_CONFIG.A.id, MEMBER_STATUS_CONFIG.E.id],
+          userStatus
+        );
         const isWorkEmail =
           respUserDetails.data.employmentInformation &&
           emailAddress ===
@@ -84,7 +87,7 @@ export const useInitAuthUser = () => {
         const isAdmin = find(userRoles, (role) =>
           includes(ALLOWED_ADMIN_ROLES_ID, role.id)
         );
-        if ((isAdmin && isWorkEmail) || isNotAllowedYet) {
+        if ((isAdmin && isWorkEmail) || !allowedStatus) {
           showToast("info", {
             message:
               "You'll be redirected to Management Portal. Please Try Again",
@@ -93,7 +96,7 @@ export const useInitAuthUser = () => {
           resetLoginStore();
           window.open(managementAppUrl);
         } else {
-          if (isNotAllowedYet) {
+          if (!allowedStatus) {
             showToast("error", { message: "Account is not yet activated" });
             setRenderPage(RENDER_PAGE.login);
             resetLoginStore();

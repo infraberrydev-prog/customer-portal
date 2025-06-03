@@ -144,24 +144,46 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               </div>
             </div>
             <div className="mn-flex fields">
-              <div className="col-12">
-                <IonLabel className="dependents-label">Dependents</IonLabel>
-                {!isEmpty(memberAccountDetails?.dependent_names) ? (
-                  <>
-                    {memberAccountDetails?.dependent_names.map(
-                      (name, index) => (
-                        <KeyValuePair
-                          keyText=""
-                          value={`${name}`}
-                          key={index}
-                        />
-                      )
+              {memberAccountDetails &&
+              memberAccountDetails.account_type === "Dependent" ? (
+                <>
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Principal Account"
+                      className="no-ellipsis"
+                      value={memberAccountDetails?.principalName || "--"}
+                    />
+                  </div>
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Relationship"
+                      className="no-ellipsis"
+                      value={memberAccountDetails?.relationship || "--"}
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div className="col-12">
+                    <IonLabel className="dependents-label">Dependents</IonLabel>
+                    {!isEmpty(memberAccountDetails?.dependent_names) ? (
+                      <>
+                        {memberAccountDetails?.dependent_names.map(
+                          (name, index) => (
+                            <KeyValuePair
+                              keyText=""
+                              value={`${name}`}
+                              key={index}
+                            />
+                          )
+                        )}
+                      </>
+                    ) : (
+                      <div>--</div>
                     )}
-                  </>
-                ) : (
-                  <div>--</div>
-                )}
-              </div>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         )}
