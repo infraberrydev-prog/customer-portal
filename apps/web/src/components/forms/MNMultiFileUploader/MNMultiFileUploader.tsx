@@ -20,6 +20,7 @@ export interface UploadedFile {
   size: number;
   file: File;
   progress: number;
+  url: string;
 }
 
 export interface MNMultiFileUploaderProps {
@@ -31,10 +32,12 @@ export interface MNMultiFileUploaderProps {
   updateSwiperHeight?: () => void;
   useCustomLabel?: boolean;
   showRequiredMarker?: boolean;
+  onUploadStart?: () => void;
+  onUploadComplete?: () => void;
 }
 
 const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
-const ALLOWED_FILE_SIZE = 1024;
+const ALLOWED_FILE_SIZE = 2 * 1024;
 
 const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
   const { control, clearErrors, setError } = useFormContext();
@@ -83,6 +86,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     onChange: (files: UploadedFile[]) => void
   ) => {
     // TODO: Temp - upload Progress should be API based. this is just a simulation
+    props.onUploadStart?.();
     const intervalId = setInterval(() => {
       setUploadedFiles((prevFiles) => {
         const updatedFiles = prevFiles.map((f) =>
@@ -90,10 +94,12 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
             ? { ...f, progress: Math.min(f.progress + 25, 100) }
             : f
         );
-        if (file.progress >= 100) {
+        const isComplete = updatedFiles.every(f => f.progress >= 100);
+        if (isComplete) {
           clearInterval(intervalId);
-          onChange(updatedFiles); // Update react-hook-form with the final list of uploaded files
+          props.onUploadComplete?.();
         }
+        onChange(updatedFiles); 
         return updatedFiles;
       });
     }, 500);
@@ -144,6 +150,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                 size: file.size,
                 file: file,
                 progress: 0,
+                url: URL.createObjectURL(file), // temporary solution before API integration to view file
               }));
               const updatedFiles = [...uploadedFiles, ...newFiles];
               setUploadedFiles(updatedFiles);
@@ -200,12 +207,13 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                 <UploadCloud />
                 <div className="mn-flex column item-center gap-4">
                   <IonLabel className="mn-helper-text">
-                    Accepted file types: <span className="bold">PDF</span>,{" "}
+                    Accepted file types:{" "}
+                    <span className="bold">PDF</span>,{" "}
                     <span className="bold">PNG</span>,{" "}
                     <span className="bold">JPG</span>
                   </IonLabel>
                   <IonLabel className="mn-helper-text">
-                    (max. 25mb / file)
+                    (max. 10mb of total files)
                   </IonLabel>
                 </div>
                 <MNButton

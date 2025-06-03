@@ -11,13 +11,24 @@ import MemberInfo from "../ReimbursementRequestSummary/MemberInfo/MemberInfo";
 
 const ReimbursementConfirmDetails = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { reimbursementRequestor, reimbursementConfirmDetailsInfo, setReimbursementConfirmDetailsInfo } =
+  const { reimbursementRequestor, reimbursementConfirmDetailsInfo, setReimbursementConfirmDetailsInfo, /*setReimbursementBankDetailsInfo*/ } =
     useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
 
   const handleNext = () => {
     setReimbursementConfirmDetailsInfo(memberDetails);
+    // NOTE: uncomment for testing view bank details
+    // setReimbursementBankDetailsInfo({
+    //   bankName: {
+    //     key: "bm",
+    //     label: "Banko Munisipyo",
+    //     value: 2,
+    //   },
+    //   accountNumber: "0123456789",
+    //   accountName: "Juan Cruz",
+    //   chkTerms: true,
+    // })
     setCurrentStep(currentStep + 1);
   };
 

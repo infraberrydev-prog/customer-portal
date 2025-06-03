@@ -65,7 +65,7 @@ interface ConfirmMemberDetailsFieldConfig {
   keyText: string;
   field: keyof iReimbursementMemberDetails;
   group?: "member" | "card";
-  row?: "yes";
+  row?: "yes" | "no";
 }
 
 export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
@@ -74,7 +74,7 @@ export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
   { keyText: "Middle Name", field: "middleName", group: "member" },
   { keyText: "Extension / Suffix", field: "suffix", group: "member", row: "yes" },
   { keyText: "Gender", field: "gender", group: "member", row: "yes" },
-  { keyText: "Date of Birth", field: "birthDate", group: "member" },
+  { keyText: "Date of Birth", field: "birthDate", group: "member"},
   { keyText: "Policy Number", field: "policyNumber", group: "card" },
   { keyText: "HMO Card Number", field: "cardNumber", group: "card" },
   { keyText: "Account Type", field: "accountType", group: "card" },
