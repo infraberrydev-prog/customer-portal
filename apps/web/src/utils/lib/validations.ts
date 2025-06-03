@@ -8,9 +8,30 @@ export const getMaxLengthValidationMsg = (length: number) => {
   return `Must not exceed ${length} character.`;
 };
 
+export const getMinLengthBankValidationMsg = (length: number) => {
+  return `Must be at least ${length} ${
+    length < 1 ? "character" : "characters"
+  }.`;
+};
+
+export const getMaxLengthBankValidationMsg = (length: number) => {
+  return `Must not exceed ${length} character.`;
+};
+
 export const DEFAULT_MAX = 80;
 
 export const DEFAULT_ID_MAX = 13;
+
+export const DEFAULT_BANK_ID_MIN_MAX = {
+  minLength: {
+    value: 10,
+    message: getMinLengthBankValidationMsg(10),
+  },
+  maxLength: {
+    value: 18,
+    message: getMaxLengthBankValidationMsg(18),
+  },
+};
 
 export const DEFAULT_MIN_MAX = {
   minLength: {

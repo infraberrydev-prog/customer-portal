@@ -56,6 +56,9 @@ const ROUTES_URL = {
   loaRequest: {
     request: "/loa/request",
   },
+  reimbursementRequest: {
+    request: "/reimbursement/request",
+  },
   notAllowed: "/403",
   signUp: "/sign-up",
   logIn: "/login",
