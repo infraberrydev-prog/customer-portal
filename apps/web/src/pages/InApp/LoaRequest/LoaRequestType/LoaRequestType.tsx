@@ -17,7 +17,7 @@ const LoaRequestType = () => {
     useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
-  const { loaRequestType, setLoaRequestType, loaSteps, setLoaSteps } =
+  const { confirmDetailsInfo,loaRequestType, setLoaRequestType, loaSteps, setLoaSteps } =
     useLoaRequestInfoStore();
 
   const handleNext = () => {
@@ -64,24 +64,29 @@ const LoaRequestType = () => {
     >
       <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
         <IonLabel className="loa-request-type-form-title mn-font-lg bold">
-          LOA Request
+          Request LOA
         </IonLabel>
-        <IonLabel className="mn-text desc">
+        <IonLabel className="mn-text description">
           {" "}
-          Please select the type of claim for your reimbursement request{" "}
+          Please select the type of claim for your LOA request{" "}
         </IonLabel>
       </div>
-      <div className="mn-flex column gap-8">
-        {LOA_TYPES.map((loa, index) => (
+      <div className="mn-flex column loa-request-type-custom-gap">
+      {LOA_TYPES.filter(loa => {
+          if (loa.value === 'maternity') {
+            return confirmDetailsInfo?.maternity === 'Y';
+          }
+          return true;
+        }).map((loa, index) => (
           <MNButton
             key={index}
-            className={` loa-request-type-mm-loa-home-button ${
+            className={`loa-request-type-mm-loa-home-button ${
               selectedIndex === index ? "selected" : ""
             }`}
             fill="outline"
             onClick={() => handleSelectType(index)}
           >
-            <div className="mn-flex column gap-4 loa-request-type-button-content-wrapper align-left">
+            <div className="mn-flex column loa-request-type-button-content-wrapper align-left">
               <IonLabel className="mn-text no-weight-16 bold">
                 {loa.title}
               </IonLabel>
@@ -92,7 +97,7 @@ const LoaRequestType = () => {
           </MNButton>
         ))}
       </div>
-      <div className="mn-flex column gap-12">
+      <div className="mn-flex column loa-request-type-custom-gap">
         <MNButton
           size="medium"
           color="primary"

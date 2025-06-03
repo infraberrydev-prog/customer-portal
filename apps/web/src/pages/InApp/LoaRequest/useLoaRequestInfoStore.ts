@@ -1,11 +1,13 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iLoaMemberDetails, LoaType } from "./dummy";
+import { iLoaMemberDetails, LoaType, Person } from "./dummy";
 export interface LoaRequestInfoType {
   hospitalName: string;
-  specialization: string;
-  requestingDoctor?: string | null;
+  specialization: string | null;
+  physician?: string | null;
   dateOfAvailment: number;
   chiefComplaint: string;
+  procedure?: string | null;
+  documents?: File[] | null;
 }
 
 export interface LoaDocuments {
@@ -19,6 +21,9 @@ interface StepComponentProps {
 type StepComponent = React.ComponentType<StepComponentProps>;
 
 export interface State {
+  requestorInfo: Person | null;
+  setRequestorInfo: (summary: Person) => void;
+
   loaRequestInfo: LoaRequestInfoType | null;
   setLoaRequestInfo: (summary: LoaRequestInfoType) => void;
 
@@ -42,6 +47,9 @@ export interface State {
 }
 
 export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
+  requestorInfo: null,
+  setRequestorInfo: (summary) => set({ requestorInfo: summary }),
+
   loaRequestInfo: null,
   setLoaRequestInfo: (summary) => set({ loaRequestInfo: summary }),
 
@@ -63,6 +71,7 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
 
   cleanUpStore: () =>
     set({
+      requestorInfo: null,
       loaRequestInfo: null,
       uploadedDocuments: null,
       loaRequestType: null,

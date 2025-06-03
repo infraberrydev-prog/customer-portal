@@ -14,43 +14,41 @@ const MemberInformation = ({ updateSwiperHeight }: MemberInformationProp) => {
     return String(value);
   };
 
-  const renderFields = () => {
-    let currentIndex = 0;
-
+  const renderMemberFields = () => {
     if (!confirmDetailsInfo) return null;
-
+  
     return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-      if (field.group === "special" && currentIndex === 2) {
-        acc.push(
-          <div key="special-row" className="mn-flex gap-8 confirm-identity-row">
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={MEMBER_FIELDS[index].keyText}
-              value={formatValue(
-                confirmDetailsInfo[MEMBER_FIELDS[index].field]
-              )}
-              useCustomStyle={true}
-            />
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={MEMBER_FIELDS[index + 1].keyText}
-              value={formatValue(confirmDetailsInfo.suffix)}
-              useCustomStyle={true}
-            />
-          </div>
-        );
-        currentIndex += 2;
+      if (field.group === "special") {
+        const nextField = MEMBER_FIELDS[index + 1];
+  
+        if (nextField?.group === "special") {
+          acc.push(
+            <div key={`special-row-${index}`} className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={field.keyText}
+                value={formatValue(confirmDetailsInfo[field.field])}
+                useCustomStyle={true}
+              />
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={nextField.keyText}
+                value={formatValue(confirmDetailsInfo[nextField.field])}
+                useCustomStyle={true}
+              />
+            </div>
+          );
+        }
       } else if (!field.group) {
         acc.push(
           <MNKeyValuePair
-            key={index}
+            key={`field-${index}`}
             className="row-item mn-flex gap-8"
             keyText={field.keyText}
             value={formatValue(confirmDetailsInfo[field.field])}
             useCustomStyle={true}
           />
         );
-        currentIndex++;
       }
       return acc;
     }, []);
@@ -63,7 +61,7 @@ const MemberInformation = ({ updateSwiperHeight }: MemberInformationProp) => {
         updateSwiperHeight={updateSwiperHeight}
       >
         <div className="mn-flex gap-16 column">
-          {confirmDetailsInfo ? renderFields() : "No details available"}
+          {confirmDetailsInfo ? renderMemberFields() : "No details available"}
         </div>
       </MNAccordionWrapper>
     </div>

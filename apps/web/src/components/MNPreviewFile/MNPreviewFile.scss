@@ -6,6 +6,9 @@
     border: 1px solid #E6E7E8;
     border-radius: 8px;
     background: #FFFFFF;
+    width: 100%; // Add this to ensure full width
+    min-width: 0; // Add this to prevent overflow
+    
   
     .preview-container {
       .mn-file-icon-ctnr {
@@ -27,9 +30,15 @@
   
     .file-info {
       flex: 1;
+      min-width: 0; // Add this to prevent text overflow
       .file-name {
-        color: #21272A;
-        font-weight: 600;
+        color: #1F2328;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
       .file-size {
         color: #60656D;
