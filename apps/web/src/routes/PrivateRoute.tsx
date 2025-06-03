@@ -20,6 +20,7 @@ import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
 import LoaRequest from "pages/InApp/LoaRequest/LoaRequest";
 import ReimbursementRequest from "pages/InApp/ReimbursementRequest/ReimbursementRequest";
+import ViewLoa from "pages/InApp/Loa/ViewLoa/ViewLoa";
 
 const PrivateRoutes = () => {
   return [
@@ -170,6 +171,11 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.loaRequest.request,
               element: <LoaRequest />,
+            },
+            {
+              path: ROUTES_URL.loaRequest.view,
+              // element: <ViewLoa />,
+              element: <ViewLoa />,
             },
           ],
         },
