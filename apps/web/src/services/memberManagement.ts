@@ -124,6 +124,7 @@ export interface iMemberAccountDetailsResponse {
   legalAge: boolean;
   signature: string;
   dateHired?: string;
+  principalName?: string;
 }
 
 export const verifyMemberPin = async ({

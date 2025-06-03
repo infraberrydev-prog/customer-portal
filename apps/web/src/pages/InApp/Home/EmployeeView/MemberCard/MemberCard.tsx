@@ -65,7 +65,7 @@ const MemberCard = ({
         )}
       </div>
 
-      <div className="member-id-card-info">
+      <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
           <IonLabel className="member-id">
             {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
