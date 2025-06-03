@@ -20,6 +20,7 @@
   .loa-request-type-button-content-wrapper {
     width: 100%;
     align-items: flex-start;
+    gap: 4px;
   }
 }
 .loa-request-type-form-title-desc {
@@ -28,6 +29,9 @@
   margin-top: 8px;
   .loa-request-type-form-title {
     line-height: 38px;
-    align-items: left;
   }
+}
+
+.loa-request-type-custom-gap{
+  gap: 4px;
 }

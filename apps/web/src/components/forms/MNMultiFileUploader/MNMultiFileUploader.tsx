@@ -29,6 +29,8 @@ export interface MNMultiFileUploaderProps {
   label?: string;
   isFormComponent?: boolean;
   updateSwiperHeight?: () => void;
+  useCustomLabel?: boolean;
+  showRequiredMarker?: boolean;
 }
 
 const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
@@ -50,6 +52,8 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     label,
     isFormComponent,
     updateSwiperHeight,
+    useCustomLabel,
+    showRequiredMarker,
     ...remainingProps
   } = props;
 
@@ -169,7 +173,18 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
         return (
           <div>
             {label && (
-              <IonLabel className="mn-uploader-label">{label}</IonLabel>
+              <IonLabel
+                className={`${
+                  useCustomLabel
+                    ? "mn-custom-uploader-label"
+                    : "mn-uploader-label"
+                }`}
+              >
+                {label}
+                {rules?.required && showRequiredMarker && (
+                <span className="required">*</span>
+              )}
+              </IonLabel>
             )}
             <div className={`mn-multi-file ${className} gap-8`}>
               <input
@@ -218,7 +233,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
             {uploadedFiles.length > 0 && (
               <IonList className="mn-flex column gap-8">
                 <IonLabel className="mn-uploader-label">
-                  Uploaded files here (max. 20 files)
+                  Uploaded files here (max. 20 files):
                 </IonLabel>
                 {uploadedFiles.map((file) => (
                   <div className="mn-file-card" key={file.id}>

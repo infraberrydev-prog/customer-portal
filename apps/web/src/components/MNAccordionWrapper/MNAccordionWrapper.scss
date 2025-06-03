@@ -16,14 +16,15 @@
   }
 }
 .mn-accordion-children {
-  padding: 24px;
+  padding: 16px;
 }
 
 .mn-accordion-title {
-  font-family: "Nunito", sans-serif !important;
-  font-size: 16px;
+  font-size: 16px !important;
   font-weight: 700;
-  line-height: 28px;
+  line-height: 24px;
+  font-family: Nunito !important;
+  color: #1F2328 !important;
 }
 .mn-accordion-children {
   border-radius: 0 0 8px 8px;

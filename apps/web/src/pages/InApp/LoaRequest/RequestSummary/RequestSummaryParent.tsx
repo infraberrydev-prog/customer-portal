@@ -6,8 +6,7 @@ import MemberInformation from "./MemberInformation/MemberInformation";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import UploadedDocuments from "./UploadedDocuments/UploadedDocuments";
-import LOA_REQUEST_TYPES from "../config";
+import CardInformation from "./CardInformation/CardInformation";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -30,19 +29,33 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
             Review your LOA request details and submit the request.{" "}
           </IonLabel>
         </div>
-        <div className="mn-flex gap-8 confirm-identity-row">
-          <MNKeyValuePair
-            className="row-item"
-            keyText={"LOA Request Type"}
-            value={loaRequestType?.title === null ? "" : loaRequestType?.title}
-          />
+        <div className="loa-request-details-container">
+          <div className="loa-request-details-container-title-section">
+            <IonLabel className="loa-request-details-container-title">
+              LOA Request Details
+            </IonLabel>
+          </div>
+          <div className="loa-request-details-container-content mn-flex column">
+            <MNKeyValuePair
+              className="custom-item"
+              keyText={"LOA Request Type"}
+              value={loaRequestType?.title === null ? "" : loaRequestType?.title}
+              useCustomStyle={true}
+            />
+            <MNKeyValuePair
+              className="custom-item"
+              keyText={"Selected Procedure"}
+              value={
+                loaRequestType?.title === null ? "" : loaRequestType?.title
+              }
+              useCustomStyle={true}
+            />
+          </div>
         </div>
       </div>
       <MemberInformation updateSwiperHeight={updateSwiperHeight} />
+      <CardInformation updateSwiperHeight={updateSwiperHeight} />
       <LoaRequestInformation updateSwiperHeight={updateSwiperHeight} />
-      {loaRequestType?.value === LOA_REQUEST_TYPES.opLab.code && (
-        <UploadedDocuments updateSwiperHeight={updateSwiperHeight} />
-      )}
       <RequestSummaryButtons />
     </div>
   );

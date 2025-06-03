@@ -1,47 +1,42 @@
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import "./LoaHome.scss";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useBreakpoint } from "utils/global";
-
-export interface Person {
-  name: string;
-  type: string;
-}
-
-export const Person: Person[] = [
-  {
-    name: "Irapohl Cruz",
-    type: "Principal",
-  },
-  {
-    name: "Kier Clarianes",
-    type: "Dependent",
-  },
-  {
-    name: "Ruel Reyes",
-    type: "Dependent (Minor)",
-  },
-];
+import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
+import { Person } from "../dummy";
 
 const LoaHome = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
+  const { requestorInfo, setRequestorInfo } = useLoaRequestInfoStore();
+
+  const handleNext = () => {
+    if (selectedIndex !== null) {
+      setRequestorInfo(Person[selectedIndex]);
+      setCurrentStep(1);
+      setTotalSteps(4);
+    }
+  };
+
+    useEffect(() => {
+    console.log(requestorInfo,'--aas')
+    }, [requestorInfo]);
 
   return (
     <div className={`mm-loa-home mn-flex column gap-24 ${breakpoint}`}>
       <div className="mn-flex column gap-8">
-        <IonLabel className="custom-form-name mn-font-lg bold">
-          LOA Request
+        <IonLabel className="custom-form-title mn-font-lg bold">
+          Request LOA
         </IonLabel>
-        <IonLabel className="mn-text type">
-          Who is this LOA Consultation for?
+        <IonLabel className="mn-text description">
+          Who is this LOA Consultation request for?
         </IonLabel>
       </div>
 
-      <div className="mn-flex gap-16 column">
+      <div className="mn-flex gap-8 column">
         {Person.map((person, index) => (
           <MNButton
             key={index}
@@ -55,9 +50,14 @@ const LoaHome = () => {
               <IonLabel className="mn-text no-weight-16 bold">
                 {person.name}
               </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight">
-                {person.type}
-              </IonLabel>
+              <div className="mn-flex row between w-full">
+                <IonLabel className="medium mn-key-text-no-weight">
+                  {person.type}
+                </IonLabel>
+                <IonLabel className="mn-text no-weight-16 bold">
+                  {person.plan}
+                </IonLabel>
+              </div>
             </div>
           </MNButton>
         ))}
@@ -65,8 +65,7 @@ const LoaHome = () => {
       <MNButton
         disabled={selectedIndex === null}
         onClick={() => {
-          setCurrentStep(1);
-          setTotalSteps(4);
+          handleNext();
         }}
       >
         Continue

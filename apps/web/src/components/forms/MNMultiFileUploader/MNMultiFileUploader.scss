@@ -3,8 +3,25 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
-  margin-bottom: 16px !important;
+  margin-bottom: 12px !important;
   display: block;
+  .required {
+    color: red;
+    margin-left: 4px; // Adds a small space before the asterisk, adjust as needed
+  }
+}
+
+.mn-custom-uploader-label{
+  color: #1f2328;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin-bottom: 12px !important;
+  display: block;
+  .required {
+    color: red;
+    margin-left: 4px; // Adds a small space before the asterisk, adjust as needed
+  }
 }
 
 .mn-multi-file {
@@ -16,6 +33,7 @@
   justify-content: center;
   padding: 32px;
   background-color: #f2f4f8;
+  margin-bottom: 24px;
 }
 
 .mn-multi-file-upload-btn {
@@ -88,3 +106,4 @@
     }
   }
 }
+
