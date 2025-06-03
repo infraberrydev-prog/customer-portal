@@ -14,8 +14,13 @@ export interface ReimbursementBankInfo {
   chkTerms: boolean;
 }
 
+// temporary solution before API integration to view file in new tab
+export interface FileWithUrl extends File {
+  url: string;
+}
 export interface ReimbursementDocuments {
-  documents: File[];
+  //documents: File[];
+  documents: FileWithUrl[];
 }
 
 export interface StepComponentProps {
