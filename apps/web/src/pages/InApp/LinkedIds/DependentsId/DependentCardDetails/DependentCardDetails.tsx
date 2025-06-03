@@ -24,25 +24,6 @@ import { useAuthStore } from "../../../../../stores/global/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getMemberAccountDetails } from "../../../../../services/memberManagement";
 
-export interface iDepdentCardDetails {
-  account_name: string;
-  account_number: string;
-  account_type: string;
-  card_number: string;
-  coverage_end_date: string;
-  coverage_start_date: string;
-  dateIssued: string;
-  dateOfBirth: string;
-  dependent_names: string[];
-  faceUrl: string;
-  gender: string;
-  legalAge: boolean;
-  max_coverage_limit: string | number;
-  name: string;
-  plan_type: string;
-  relationship: string;
-  signature: string;
-}
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
   externalId: string;
 }
@@ -151,8 +132,8 @@ const DependentCardDetails = ({
                   <IonLabel className="mn-vmc-member-id">
                     <span>
                       {isVisible
-                        ? data?.data?.card_number
-                        : maskNumber(data?.data?.card_number || "")}
+                        ? data?.data?.cardNumber
+                        : maskNumber(data?.data?.cardNumber || "")}
                     </span>
 
                     <IonIcon
