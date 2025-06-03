@@ -124,10 +124,10 @@ const MNViewMemberCardDetails = ({
                         <span>
                           {isVisible
                             ? formatCardNumber(
-                                memberAccountDetails?.card_number || ""
+                                memberAccountDetails?.cardNumber || ""
                               )
                             : maskNumber(
-                                memberAccountDetails?.card_number || ""
+                                memberAccountDetails?.cardNumber || ""
                               )}
                         </span>
 
