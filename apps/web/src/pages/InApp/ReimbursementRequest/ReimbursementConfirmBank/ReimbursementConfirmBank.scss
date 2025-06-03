@@ -1,6 +1,7 @@
 .confirm-reimbursement-bank-container {
   padding: 16px 24px;
-
+  height: auto;
+  
   &.laptop {
     padding: 24px 36px;
   }
@@ -28,7 +29,12 @@
       font-size: 16px;
     }
   }
-
+  
+  .confim-bank-edit a {
+    color: #13ADEA;
+    cursor: pointer;
+  }
+  
   .confirm-bank-details {
     .mn-input-label {
       font-size: 14px;
