@@ -2,6 +2,19 @@
   display: flex;
   align-items: center;
   width: 100%;
+
+  &.mobile,
+  &.tablet {
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+
+    .mn-pagination-showing {
+      width: 100%;
+      text-align: center;
+    }
+  }
+
   .mn-pagination-showing {
     color: #666668;
     font-weight: 700;
