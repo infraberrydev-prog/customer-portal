@@ -60,7 +60,7 @@ const HOME_OPTIONS_PAYOR = [
   },
   {
     title: "Request LOA",
-    url: ROUTES_URL.loaRequest.request,
+    url: ROUTES_URL.loa.request,
     logo: LoaIcon,
   },
   {

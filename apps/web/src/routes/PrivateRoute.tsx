@@ -170,11 +170,11 @@ const PrivateRoutes = () => {
           element: <Outlet />, // accessPermision
           children: [
             {
-              path: ROUTES_URL.loaRequest.request,
+              path: ROUTES_URL.loa.request,
               element: <LoaRequest />,
             },
             {
-              path: ROUTES_URL.loaRequest.view,
+              path: ROUTES_URL.loa.view,
               // element: <ViewLoa />,
               element: <ViewLoa />,
             },

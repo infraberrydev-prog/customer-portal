@@ -53,9 +53,9 @@ const ROUTES_URL = {
     cancelSetup: "/account/cancel-setup",
     completedSetup: "/account/completed-setup",
   },
-  loaRequest: {
+  loa: {
     request: "/loa/request",
-    view: "/loa/view-loa",
+    view: "/loa/view",
   },
   reimbursement: {
     request: "/reimbursement/request",
