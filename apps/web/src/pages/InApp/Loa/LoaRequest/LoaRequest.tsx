@@ -11,11 +11,13 @@ import { useLoaRequestInfoStore } from "./useLoaRequestInfoStore";
 import LoaHome from "./LoaHome/LoaHome";
 import ConfirmDetails from "./ConfirmDetails/ConfirmDetails";
 import LoaRequestType from "./LoaRequestType/LoaRequestType";
+import { useAuthStore } from "stores/global/auth";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
+  const { isDependentAccount } = useAuthStore();
   const swiper = useRef<SwiperRef>(null);
-  const { currentStep, setCurrentStep, totalSteps } =
+  const { currentStep, setCurrentStep, totalSteps, setTotalSteps } =
     useMNProgressStepperStore();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
@@ -36,6 +38,12 @@ const LoaRequest = () => {
     };
   }, []);
 
+  // useEffect(() => {
+  //     setCurrentStep(0); //todo: add clean up
+  //     cleanUpStore();
+
+  // }, []);
+
   // Function to update swiper height
   const updateSwiperHeight = () => {
     if (swiperInstance) {
@@ -46,6 +54,10 @@ const LoaRequest = () => {
   useEffect(() => {
     if (loaSteps.length === 0) {
       setLoaSteps(defaultSteps);
+      if (isDependentAccount) {
+        setCurrentStep(1);
+        setTotalSteps(4);
+      }
     }
   }, [defaultSteps, loaSteps]);
 
@@ -63,7 +75,8 @@ const LoaRequest = () => {
         <MNBackButton label="Back" />
         <div className="mm-loa-container">
           <div className="mm-loa-container-swiper">
-            {currentStep != 0 && currentStep <= totalSteps && (
+            {((isDependentAccount&& currentStep <= totalSteps) ||
+              (currentStep !== 0 && currentStep <= totalSteps)) && (
               <div className="mm-progress-stepper-wrapper">
                 <MNProgressStepper />
               </div>

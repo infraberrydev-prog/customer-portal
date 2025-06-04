@@ -13,13 +13,19 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
     header: "Member Name",
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaDetails>) => {
+
       return (
         <Link
-          className="mn-link-style"
-          to={ROUTES_URL.healthGoals.viewHealthGoal} //todo Change this to viewLoa details
-        >
-          <IonLabel>{row.original.memberName}</IonLabel>
-        </Link>
+        className="mn-link-style"
+        to={ROUTES_URL.loaRequest.viewDetails}
+        state={{
+          // requestType: row.original.claimType,
+          requestId: row.original.claimNumber,
+          status: row.original.status,
+        }}
+      >
+        <IonLabel>{row.original.memberName}</IonLabel>
+      </Link>
       );
     },
   },

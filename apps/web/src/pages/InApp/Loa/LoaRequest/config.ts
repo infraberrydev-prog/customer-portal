@@ -1,9 +1,9 @@
 import { iGenericLookUpObj } from "types/Global/global";
 
 const LOA_REQUEST_TYPES: Record<string, iGenericLookUpObj<string>> = {
-  opLab: {
-    code: "op_lab",
-    description: "OP Laboratory",
+  procedure: {
+    code: "procedure",
+    description: "Procedure",
   },
   consultation: {
     code: "op_consult",

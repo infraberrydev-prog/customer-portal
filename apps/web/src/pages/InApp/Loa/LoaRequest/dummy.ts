@@ -209,8 +209,16 @@ export const SPECIALIZATION_DUMMY = [
 
 export const PROCEDURE_DUMMY = [
   { id: 1, name: "Laboratory Tests" },
-  { id: 2, name: "Pedia Tests" },
-  { id: 3, name: "Mic Tests" },
+  { id: 2, name: "X-Ray" },
+  { id: 3, name: "MRI Scan" },
+  { id: 4, name: "CT Scan" },
+  { id: 5, name: "Ultrasound" },
+  { id: 6, name: "ECG" },
+  { id: 7, name: "Blood Chemistry" },
+  { id: 8, name: "2D Echo" },
+  { id: 9, name: "Endoscopy" },
+  { id: 10, name: "Colonoscopy" },
+  { id: 11, name: "Colonoscopypaste" },
 ];
 
 export const PHYSICIAN_DUMMY = [
@@ -219,3 +227,60 @@ export const PHYSICIAN_DUMMY = [
   { id: 3, name: "Dra. Vicki Belo" },
   { id: 4, name: "Dr. Doom" },
 ];
+
+// export interface DocumentReference {
+//   file_name: string;
+//   file_category?: string;
+//   file_url: string;
+//   file_size?: string;
+//   file_created?: string;
+// }
+
+// export const sampleDocuments: DocumentReference[] = [
+//   {
+//     file_name: "doctor_notes_1.pdf",
+//     file_category: "doctors note",
+//     file_url:
+//       "https://poropointfreeport.gov.ph/wp-content/uploads/2023/02/PPFZ-Local-Purchase-Form.pdf",
+//     file_size: "122 KB",
+//     file_created: "2025-05-15T12:00:00Z",
+//   },
+//   {
+//     file_name: "lab_results_1.jpg",
+//     file_category: "lab result",
+//     file_url:
+//       "https://qph.cf2.quoracdn.net/main-qimg-457d44b4045549293451bc2ae5e011b5",
+//     file_size: "500 KB",
+//     file_created: "2025-05-20T09:30:00Z",
+//   },
+//   {
+//     file_name: "doctor_notes_2.pdf",
+//     file_category: "doctors note",
+//     file_url:
+//       "https://lemeryiloilo.gov.ph/wp-content/uploads/2022/10/Sample-pdf.pdf",
+//     file_size: "123 KB",
+//     file_created: "2025-05-25T15:45:00Z",
+//   },
+//   {
+//     file_name: "xray_image.png",
+//     file_category: "lab result",
+//     file_url:
+//       "https://my.clevelandclinic.org/-/scassets/images/org/health/articles/23518-hand-x-ray",
+//     file_size: "750 KB",
+//     file_created: "2025-05-26T10:15:00Z",
+//   },
+//   {
+//     file_name: "doctor_notes_3.png",
+//     file_category: "doctors note",
+//     file_url: "https://example.com/doctor_notes_3.png",
+//     file_size: "98 KB",
+//     file_created: "2025-05-28T11:00:00Z",
+//   },
+//   {
+//     file_name: "lab_results_2.png",
+//     file_category: "lab result",
+//     file_url: "https://example.com/lab_results_2.png",
+//     file_size: "620 KB",
+//     file_created: "2025-05-29T14:30:00Z",
+//   },
+// ];

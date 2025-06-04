@@ -24,6 +24,12 @@ export interface State {
   userAllowedUrls: string[];
   setUserAllowedUrls: (userAllowedUrls: string[]) => void;
 
+  isPayor: boolean;
+  setIsPayor: (isPayor: boolean) => void;
+
+  isDependentAccount: boolean;
+  setIsDependentAccount: (isDependentAccount: boolean) => void;
+
   cleanUpAuth: () => void;
 }
 
@@ -47,6 +53,13 @@ export const useAuthStore = createWithEqualityFn<
       setUserKppProfile: (userKppProfile: null | ViewKppInformation) =>
         set({ userKppProfile }),
 
+      isPayor: false,
+      setIsPayor: (isPayor: boolean) => set({ isPayor }),
+
+      isDependentAccount: false,
+      setIsDependentAccount: (isDependentAccount: boolean) => 
+        set({ isDependentAccount }),
+
       cleanUpAuth: () =>
         set({
           authUser: null,
@@ -54,11 +67,15 @@ export const useAuthStore = createWithEqualityFn<
           authToken: null,
           userAllowedUrls: [],
           authUserPayor: null,
+          isPayor: false,
+          isDependentAccount: false,
         }),
 
       userAllowedUrls: [],
       setUserAllowedUrls: (userAllowedUrls: string[]) =>
         set({ userAllowedUrls }),
+
+      
     }),
     {
       name: "authUser", // name of the item in the storage (must be unique)

@@ -21,7 +21,7 @@ const LoaRequestType = () => {
     useLoaRequestInfoStore();
 
   const handleNext = () => {
-    if (loaRequestType?.value === LOA_REQUEST_TYPES.opLab.code) {
+    if (loaRequestType?.value === LOA_REQUEST_TYPES.procedure.code) {
       setTotalSteps(5);
     } else {
       setTotalSteps(4);
@@ -40,7 +40,7 @@ const LoaRequestType = () => {
 
     const baseSteps = loaSteps.slice(0, 3);
 
-    if (selectedType.value === LOA_REQUEST_TYPES.opLab.code) {
+    if (selectedType.value === LOA_REQUEST_TYPES.procedure.code) {
       setLoaSteps([
         ...baseSteps,
         LoaUpload,
@@ -57,6 +57,8 @@ const LoaRequestType = () => {
       ]);
     }
   };
+
+  const isMobile = breakpoint !== "laptop";
 
   return (
     <div
@@ -97,10 +99,12 @@ const LoaRequestType = () => {
           </MNButton>
         ))}
       </div>
-      <div className="mn-flex column loa-request-type-custom-gap">
+      <div className={`mn-flex ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
+          disabled={selectedIndex === null}
+          className={!isMobile ? 'desktop-continue-button' : ''}
           onClick={() => {
             handleNext();
           }}
@@ -108,7 +112,7 @@ const LoaRequestType = () => {
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="neutral"
+          className={!isMobile ? 'desktop-continue-button neutral' : 'neutral'}
           fill="outline"
           size="medium"
           onClick={() => {

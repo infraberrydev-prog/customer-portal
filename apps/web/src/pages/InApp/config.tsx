@@ -30,6 +30,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.member.certificate,
   ROUTES_URL.loaRequest.request,
   ROUTES_URL.loaRequest.view,
+  ROUTES_URL.loaRequest.viewDetails,
   ROUTES_URL.reimbursementRequest.request,
 ];
 
