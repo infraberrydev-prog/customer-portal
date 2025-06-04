@@ -7,7 +7,11 @@ import { usePageStore } from "../../stores/global/page";
 
 import "./InApp.scss";
 import { useMNSideMenuStore } from "../../components/MNSideMenu/store";
-import { EMPLOYEE_ALLOWED_URLS, EMPLOYEE_NAV_ITEMS } from "./config";
+import { 
+  EMPLOYEE_ALLOWED_URLS, 
+  EMPLOYEE_NAV_ITEMS,
+  PAYOR_ALLOWED_URLS,
+  PAYOR_NAV_ITEMS } from "./config";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
@@ -24,6 +28,9 @@ const InApp: FC<iInApp> = ({ children }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
+  const authUser = useAuthStore();
+  const isPayor = isEmpty(authUser.authUser?.employmentInformation);
+  console.log("authUser index.tsx: ", isEmpty(authUser.authUser?.employmentInformation));
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
   const { userKppProfile } = useAuthStore((store) => {
@@ -40,7 +47,8 @@ const InApp: FC<iInApp> = ({ children }) => {
   };
 
   const memoEmployeeNavItems = useMemo(() => {
-    return EMPLOYEE_NAV_ITEMS.map((navItem) => {
+    const navItems = isPayor ? PAYOR_NAV_ITEMS : EMPLOYEE_NAV_ITEMS;
+    return navItems.map((navItem) => {
       return navItem.url === ROUTES_URL.konsultaProfile.index
         ? ({
             ...navItem,
@@ -64,7 +72,7 @@ const InApp: FC<iInApp> = ({ children }) => {
   useEffect(() => {
     setSideMenuItems(memoEmployeeNavItems);
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
-    setUserAllowedUrls(EMPLOYEE_ALLOWED_URLS);
+    setUserAllowedUrls(isPayor ? PAYOR_ALLOWED_URLS : EMPLOYEE_ALLOWED_URLS);
   }, [memoEmployeeNavItems]);
 
   return (

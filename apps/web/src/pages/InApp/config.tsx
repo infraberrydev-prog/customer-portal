@@ -42,16 +42,6 @@ export const EMPLOYEE_NAV_ITEMS = [
     text: "Home",
     icon: <HomeIcon />,
   },
-  {
-    url: ROUTES_URL.loaRequest.view,
-    text: "Loa Requests",
-    icon: <LoaSidebarIcon />,
-  },
-  {
-    url: ROUTES_URL.reimbursement.view,
-    text: "Reimbursements",
-    icon: <ReimbursementSidebarIcon />,
-  },
   // {
   //   url: ROUTES_URL.konsultaProfile.index,
   //   text: "PhilHealth Konsulta",
@@ -76,4 +66,37 @@ export const EMPLOYEE_NAV_ITEMS = [
   //   icon: <ProductsIcon />,
   //   disabled: true,
   // },
+];
+
+export const PAYOR_ALLOWED_URLS = [
+  ROUTES_URL.home.index,
+  // ROUTES_URL.memberLinkedIds.index,
+  // ROUTES_URL.memberLinkedIds.linkAnId,
+  // ROUTES_URL.memberLinkedIds.editAnId,
+  // ROUTES_URL.memberLinkedIds.verifyAnId,
+  ROUTES_URL.profile.index,
+  ROUTES_URL.member.index,
+  // ROUTES_URL.member.certificate,
+  ROUTES_URL.loaRequest.request,
+  ROUTES_URL.loaRequest.view,
+  ROUTES_URL.reimbursement.request,
+  ROUTES_URL.reimbursement.view,
+];
+
+export const PAYOR_NAV_ITEMS = [
+  {
+    url: ROUTES_URL.home.index,
+    text: "Home",
+    icon: <HomeIcon />,
+  },
+  {
+    url: ROUTES_URL.loaRequest.view,
+    text: "Loa Requests",
+    icon: <LoaSidebarIcon />,
+  },
+  {
+    url: ROUTES_URL.reimbursement.view,
+    text: "Reimbursements",
+    icon: <ReimbursementSidebarIcon />,
+  },
 ];
