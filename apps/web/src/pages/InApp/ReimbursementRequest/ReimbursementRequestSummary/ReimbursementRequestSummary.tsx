@@ -9,12 +9,15 @@ import { MNButton } from "components/MNButton/MNButton";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MemberInfo from "./MemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
+import UploadedFiles from "./UploadedFiles/UploadedFiles";
 
 const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { reimbursementRequestor, reimbursementRequestType } = useReimbursementRequestInfoStore();
+  const { reimbursementRequestor, reimbursementRequestType, uploadedDocuments } = useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
+
+  console.log("documents: ", uploadedDocuments);
 
   const handleNext = () => {
     setCurrentStep(currentStep + 1);
@@ -88,6 +91,18 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
           >
             <div className="mn-flex column gap-16">
               <BankInfo />
+            </div>
+          </MNAccordionWrapper>
+        </div>
+
+        <div className="mn-flex accordion file-upload">
+          <MNAccordionWrapper
+            title="Uploaded Documents"
+            defaultOpen={true}
+            updateSwiperHeight={updateSwiperHeight}
+          >
+            <div className="mn-flex column gap-16">
+              <UploadedFiles />
             </div>
           </MNAccordionWrapper>
         </div>

@@ -37,11 +37,10 @@
     font-size: 24px;
   }
 
-  .member-id-card-info {
+  .widget-member-id-card-info {
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin-bottom: 3px;
     z-index: 2;
     .id-card-number-name-cntnr {
       display: flex;

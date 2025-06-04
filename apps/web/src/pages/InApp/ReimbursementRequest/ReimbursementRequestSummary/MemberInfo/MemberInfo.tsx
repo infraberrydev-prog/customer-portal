@@ -18,22 +18,26 @@ const MemberInfo = ({
   const filteredFields = MEMBER_FIELDS.filter(field => field.group === type);
 
   return filteredFields.reduce((acc: JSX.Element[], field, index, array) => {
-    if ((index > 0 && array[index - 1]?.row === "yes")) {
+    if ((index > 0 && array[index - 1]?.row === "yes" && array[index]?.row === "yes")) {
       return acc;
     }
-    if (field.row === "yes" && index + 1 < array.length) {
+    if (field.row === "yes" && index + 1 < array.length && array[index + 1].row === "yes") {
       acc.push(
         <div key="member-row" className="mn-flex gap-8 confirm-identity-row">
           <MNKeyValuePair
-            className="row-item mn-flex gap-8"
+            className={`row-item mn-flex gap-8 
+                        ${formatValue(memberDetails[array[index].field]) === "N/A" 
+                          ? "na-text" : ""}`}
             keyText={MEMBER_FIELDS[index].keyText}
-            value={formatValue(memberDetails[MEMBER_FIELDS[index].field])}
+            value={formatValue(memberDetails[array[index].field])}
             useCustomStyle={true}
           />
           <MNKeyValuePair
-            className="row-item mn-flex gap-8"
+            className={`row-item mn-flex gap-8 
+                        ${formatValue(memberDetails[array[index + 1].field]) === "N/A" 
+                          ? "na-text" : ""}`}
             keyText={MEMBER_FIELDS[index + 1].keyText}
-            value={formatValue(memberDetails[MEMBER_FIELDS[index+1].field])}
+            value={formatValue(memberDetails[array[index + 1].field])}
             useCustomStyle={true}
           />
         </div>
@@ -42,7 +46,9 @@ const MemberInfo = ({
       acc.push(
         <MNKeyValuePair
           key={index}
-          className="row-item mn-flex gap-8"
+          className={`row-item mn-flex gap-8 
+                      ${formatValue(memberDetails[field.field]) === "N/A" 
+                        ? "na-text" : ""}`}
           keyText={field.keyText}
           value={formatValue(memberDetails[field.field])}
           useCustomStyle={true}

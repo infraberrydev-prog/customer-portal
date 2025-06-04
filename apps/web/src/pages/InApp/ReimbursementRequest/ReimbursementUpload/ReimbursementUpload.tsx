@@ -1,4 +1,5 @@
 import "./ReimbursementUpload.scss";
+import { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
@@ -10,6 +11,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
+  const [isUploading, setIsUploading] = useState(false);
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
   const { reimbursementRequestType, setUploadedDocuments } = useReimbursementRequestInfoStore();
@@ -52,7 +54,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
                   Charge slips or information itemized breakdown of charges (charges per item paid) 
                 </li>
                 <li className="reimbursement-upload-desc-item"> 
-                  BIR-registered Official receipts, Sales INvoice or cash invoice with TIN 
+                  BIR-registered Official receipts, Sales Invoice or cash invoice with TIN 
                 </li>
                 <li className="reimbursement-upload-desc-item"> 
                   Medical Certificate indicating the diagnosis & procedure done 
@@ -70,6 +72,8 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           label="Upload file here:"
           isFormComponent
           updateSwiperHeight={updateSwiperHeight}
+          onUploadStart={() => setIsUploading(true)}
+          onUploadComplete={() => setIsUploading(false)}
           rules={{
             required: "Please upload required documents",
           }}
@@ -79,7 +83,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           <MNButton
             size="medium"
             color="primary"
-            disabled={!isValid}
+            disabled={!isValid || isUploading}
             onClick={onNext}
           >
             <IonLabel className="next-text">Next</IonLabel>

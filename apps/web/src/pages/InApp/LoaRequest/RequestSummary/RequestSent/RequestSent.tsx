@@ -20,7 +20,7 @@ const RequestSent = () => {
           Your request has been sent
         </IonLabel>
         <IonLabel className="mn-key-value">
-          An email update will be sent to you within 5-7 business days.
+        We’ll notify you by email about your request status. You can also track it on the LOA Requests page.
         </IonLabel>
       </div>
       <div className="mn-flex column gap-12 custom-width-request">

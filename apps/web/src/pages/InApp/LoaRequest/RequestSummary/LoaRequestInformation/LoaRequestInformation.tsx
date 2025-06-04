@@ -3,13 +3,14 @@ import "./LoaRequestInformation.scss";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import dayjs from "dayjs";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
+import MNPreviewFile from "components/MNPreviewFile/MNPreviewFile";
 
 interface LoaRequestInfoProp {
   updateSwiperHeight?: () => void;
 }
 
 const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
-  const { loaRequestInfo } = useLoaRequestInfoStore();
+  const { loaRequestInfo, loaRequestType } = useLoaRequestInfoStore();
 
   const formatValue = (value: string | number | null | undefined): string => {
     if (value === null || value === undefined) return "";
@@ -23,12 +24,15 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
   const renderLoaRequestInfo = () => {
     if (!loaRequestInfo) return null;
 
-    const loaFields = [
+    const loaFieldsConsult = [
       { keyText: "Hospital Name", value: loaRequestInfo.hospitalName },
-      { keyText: "Specialization", value: loaRequestInfo.specialization },
       {
-        keyText: "Requesting Doctor",
-        value: loaRequestInfo.requestingDoctor,
+        keyText: "Doctor's Specialization",
+        value: loaRequestInfo.specialization,
+      },
+      {
+        keyText: "Physician",
+        value: loaRequestInfo.physician,
       },
       {
         keyText: "Date of Availment",
@@ -36,6 +40,15 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
       },
       { keyText: "Chief Complaint", value: loaRequestInfo.chiefComplaint },
     ];
+
+    const procedureFields = [
+      { keyText: "Procedure", value: loaRequestInfo.procedure },
+    ];
+
+    const loaFields =
+      loaRequestType?.value === "procedure"
+        ? [...loaFieldsConsult, ...procedureFields]
+        : loaFieldsConsult;
 
     return loaFields.map((field, index) => (
       <MNKeyValuePair
@@ -46,6 +59,18 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
         useCustomStyle={true}
       />
     ));
+  };
+
+  const renderDocuments = () => {
+    if (!loaRequestInfo?.documents?.length) return "No documents uploaded";
+
+    return (
+      <div className="mn-flex column gap-8">
+        {loaRequestInfo.documents.map((file: File, index: number) => (
+          <MNPreviewFile key={index} file={file} showPreviewButton={true} />
+        ))}
+      </div>
+    );
   };
 
   return (
@@ -59,6 +84,14 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
           {loaRequestInfo
             ? renderLoaRequestInfo()
             : "No request information available"}
+          {loaRequestType?.value === "procedure" && (
+            <MNKeyValuePair
+              className="mn-flex gap-8 custom-item"
+              keyText={"Uploaded Documents"}
+              useCustomStyle={true}
+              value={renderDocuments()}
+            />
+          )}
         </div>
       </MNAccordionWrapper>
     </div>

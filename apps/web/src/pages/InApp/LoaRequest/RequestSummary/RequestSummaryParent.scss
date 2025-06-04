@@ -2,7 +2,7 @@
   padding: 16px;
   border-radius: 12px;
   margin-top: 16px;
-  gap: 12px;
+  gap: 24px;
 
   &.laptop {
     padding: 24px;
@@ -20,5 +20,26 @@
   row-gap: 8px;
   .request-summary-form-title {
     line-height: 38px;
+  }
+}
+
+.loa-request-details-container{
+  border: 1px solid #E3E4E5;
+  border-radius: 8px;
+  width: 100%;
+  .loa-request-details-container-title-section{
+    padding: 12px 16px;
+  }
+  .loa-request-details-container-title{
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  font-family: Nunito;
+  letter-spacing: 0%;
+  }
+  .loa-request-details-container-content{
+    border-top: 1px solid #E3E4E5;
+    padding: 12px 16px;
+    gap: 12px;
   }
 }

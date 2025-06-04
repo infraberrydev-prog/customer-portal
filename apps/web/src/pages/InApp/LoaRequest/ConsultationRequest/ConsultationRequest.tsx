@@ -13,7 +13,12 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { HOSPITAL_DUMMY, SPECIALIZATION_DUMMY, DOCTOR_DUMMY } from "../dummy";
+import {
+  HOSPITAL_DUMMY,
+  SPECIALIZATION_DUMMY,
+  PHYSICIAN_DUMMY,
+  // PROCEDURE_DUMMY,
+} from "../dummy";
 // import { DEFAULT_MAX } from "utils/lib/validations";
 import {
   MNFormTextArea,
@@ -21,17 +26,27 @@ import {
 } from "components/forms/MNFormTextArea/MNFormTextArea";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useBreakpoint } from "utils/global";
+import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
   specialization: iFormSearchDropdownProps;
-  requestingDoctor: iFormSearchDropdownProps;
+  physician: iFormSearchDropdownProps;
   dateOfAvailment: number;
   chiefComplaint: string;
+  procedure?: iFormSearchDropdownProps;
+  documents: File[];
 }
 
-const ConsultationRequest = () => {
+interface ConsultationRequestProps {
+  updateSwiperHeight?: () => void;
+}
+
+const ConsultationRequest = ({
+  updateSwiperHeight,
+}: ConsultationRequestProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { loaRequestInfo, setLoaRequestInfo } = useLoaRequestInfoStore();
+  const { loaRequestInfo, setLoaRequestInfo, loaRequestType } =
+    useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
   const useFormMethods = useForm<iLoaRequestForm>({
@@ -60,7 +75,7 @@ const ConsultationRequest = () => {
   };
 
   const specializationField: MNFormSelectInputProps = {
-    label: "Specialization",
+    label: "Doctor's Specialization",
     name: "specialization",
     type: "text",
     placeholder: "Select Specialization",
@@ -71,18 +86,19 @@ const ConsultationRequest = () => {
         label: value.name,
       };
     }),
-    rules: {
-      required: "Select Specialization",
-    },
-    showRequiredMarker: true,
+    // rules: {
+    //   required: "Select Specialization",
+    // },
+    // showRequiredMarker: false,
+    // showOptionalMarker: true,
   };
 
-  const requestingDoctorField: MNFormSelectInputProps = {
-    label: "Name of Requesting Doctor",
-    name: "requestingDoctor",
+  const physicianField: MNFormSelectInputProps = {
+    label: "Physician",
+    name: "physician",
     type: "text",
     placeholder: "Select Doctor",
-    selectOptions: Object.entries(DOCTOR_DUMMY).map(([key, value]) => {
+    selectOptions: Object.entries(PHYSICIAN_DUMMY).map(([key, value]) => {
       return {
         value: value.id,
         key: key,
@@ -116,21 +132,48 @@ const ConsultationRequest = () => {
     showRequiredMarker: true,
   };
 
+  // const procedureField: MNFormSelectInputProps = {
+  //   label: "Procedure",
+  //   name: "procedure",
+  //   type: "text",
+  //   placeholder: "Select Procedure",
+  //   selectOptions: Object.entries(PROCEDURE_DUMMY).map(([key, value]) => {
+  //     return {
+  //       value: value.id,
+  //       key: key,
+  //       label: value.name,
+  //     };
+  //   }),
+  //   rules: {
+  //     required: "Select Procedure",
+  //   },
+  //   showRequiredMarker: true,
+  // };
+
   const formValues = watch();
   const isFormValid =
     formValues.hospitalName &&
-    formValues.specialization &&
+    // formValues.specialization &&
     formValues.dateOfAvailment &&
-    formValues.chiefComplaint;
+    formValues.chiefComplaint &&
+    (loaRequestType?.value === "procedure"
+      ? formValues.documents?.length > 0
+      : true);
 
   const handleNext = () => {
     const formData = useFormMethods.getValues();
     const loaRequestInfoData = {
       hospitalName: formData.hospitalName.label,
-      specialization: formData.specialization.label,
-      requestingDoctor: formData.requestingDoctor?.label || null,
+      specialization: formData.specialization?.label || null,
+      physician: formData.physician?.label || null,
       dateOfAvailment: formData.dateOfAvailment,
       chiefComplaint: formData.chiefComplaint,
+      procedure:
+        loaRequestType?.value === "procedure"
+          ? formData.procedure?.label
+          : null,
+      documents:
+        loaRequestType?.value === "procedure" ? formData.documents : [],
     };
     setLoaRequestInfo(loaRequestInfoData);
 
@@ -140,6 +183,10 @@ const ConsultationRequest = () => {
     console.log("loaRequestInfo--", loaRequestInfo);
   }, [loaRequestInfo]);
 
+  useEffect(() => {
+    console.log("loaRequestInfo--", loaRequestType);
+  });
+
   return (
     <div
       className={`consultation-request-type-container mn-flex column gap-24 ${breakpoint}`}
@@ -147,7 +194,11 @@ const ConsultationRequest = () => {
       <div className="dark mn-flex gap-8 column">
         <IonLabel className="consultation-request-type-form-title bold mn-font-lg">
           {" "}
-          LOA Consultation Request{" "}
+          {loaRequestType?.value === "consultation"
+            ? "Request LOA Outpatient Consult"
+            : loaRequestType?.value === "maternity"
+            ? "Maternity"
+            : "Request Details"}
         </IonLabel>
         <IonLabel className="mn-text description">
           {" "}
@@ -156,7 +207,7 @@ const ConsultationRequest = () => {
       </div>
       <div className="mn-flex gap-16 column">
         <FormProvider {...useFormMethods}>
-          <div className="fields-container">
+          <div className="mn-flex gap-24 column">
             <MNFormSelectInput
               {...hospitalNameField}
               isFormComponent
@@ -168,7 +219,7 @@ const ConsultationRequest = () => {
               useCustomLabel={true}
             />
             <MNFormSelectInput
-              {...requestingDoctorField}
+              {...physicianField}
               isFormComponent
               useCustomLabel={true}
             />
@@ -178,6 +229,27 @@ const ConsultationRequest = () => {
               useCustomLabel={true}
             />
             <MNFormTextArea {...chiefComplaintField} isFormComponent />
+            {loaRequestType?.value === "procedure" && (
+              <>
+                {/* <MNFormSelectInput
+                  {...procedureField}
+                  isFormComponent
+                  useCustomLabel={true}
+                /> */}
+
+                <MNMultiFileUploader
+                  name="documents"
+                  label="Doctor's Request"
+                  isFormComponent
+                  updateSwiperHeight={updateSwiperHeight}
+                  useCustomLabel={true}
+                  rules={{
+                    required: "Please upload required documents",
+                  }}
+                  showRequiredMarker={true}
+                />
+              </>
+            )}
           </div>
         </FormProvider>
       </div>

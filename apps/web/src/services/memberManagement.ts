@@ -107,23 +107,24 @@ interface iLinkedIdListResponse {
 }
 export interface iMemberAccountDetailsResponse {
   name: string;
-  card_number: string;
-  account_number: string;
-  account_name: string;
-  coverage_start_date: string;
-  coverage_end_date: string;
-  plan_type: string; // need to verify the types on BE
-  max_coverage_limit: number;
-  account_type: string; // need to verify the types on BE
+  cardNumber: string;
+  accountNumber: string;
+  accountName: string;
+  coverageStartDate: string;
+  coverageEndDate: string;
+  planType: string; // need to verify the types on BE
+  maxCoverageLimit: number;
+  accountType: string; // need to verify the types on BE
   relationship: string;
   dateIssued: string;
   faceUrl: string;
   gender: string;
   dateOfBirth: string;
-  dependent_names: string[];
+  dependentNames: string[];
   legalAge: boolean;
   signature: string;
   dateHired?: string;
+  principalName?: string;
 }
 
 export const verifyMemberPin = async ({

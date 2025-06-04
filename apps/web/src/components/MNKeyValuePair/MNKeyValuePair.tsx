@@ -9,7 +9,7 @@ export const MNKeyValuePair = ({
   useCustomStyle = false,
 }: {
   keyText: string;
-  value?: string;
+  value?: string | React.ReactNode;
   className?: string;
   useCustomStyle?: boolean;
 }) => {
@@ -31,7 +31,7 @@ export const MNKeyValuePair = ({
               ? "mn-text medium mn-font-m loa-custom"
               : "mn-key-value"
           }`}
-          title={value}
+          title={typeof value === 'string' ? value : undefined}
         >
           {value}
         </IonLabel>
