@@ -65,6 +65,19 @@ const LogIn = () => {
     }
   }, [authUser]);
 
+  const flattenHostNameSlug = (hostname: string): string => {
+    // Match optional environment prefix, payor part, and customer suffix
+    const match = hostname.match(/^(dev-|uat-)?(.+?)(-customer)$/);
+
+    if (!match) return hostname; // fallback if format is unexpected
+
+    const env = match[1] || ""; // dev- or uat-
+    const payor = match[2].replace(/-/g, ""); // remove dashes from payor only
+    const suffix = match[3]; // -customer
+
+    return `${env}${payor}${suffix}`;
+  };
+
   // !note: uncomment below if testing in local machine to validate if subdomain is allowed or okay
   // const testDomain = [
   //   "https://dev-aia-customer.mediflex.ph",
@@ -84,15 +97,35 @@ const LogIn = () => {
   //   "https://customer.mediflex.ph",
   // ];
 
+  // const testHostName = [
+  //   "dev-aia-customer",
+  //   "dev-bpi-aia-customer",
+  //   "dev-sunlife-grepa-financials-customer",
+  //   "dev-oona-customer",
+  //   "dev-customer",
+  //   "uat-aia-customer",
+  //   "uat-bpi-aia-customer",
+  //   "uat-sunlife-grepa-financials-customer",
+  //   "uat-oona-customer",
+  //   "uat-customer",
+  //   "aia-customer",
+  //   "bpi-aia-customer",
+  //   "sunlife-grepa-financials-customer",
+  //   "oona-customer",
+  //   "customer",
+  // ];
+
   // useEffect(() => {
   //   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
   //   console.log(keyValue);
-  //   const allowedSubdomains = testDomain.map((domain) => {
+  //   const allowedSubdomains = testHostName.map((domain) => {
   //     const subdomain = domain.split(".")[0]; // "dev-aia-customer"
-  //     const isValid = keyValue.some((slug) => subdomain.includes(slug));
+  //     const cleanSubDomain = flattenHostNameSlug(subdomain);
+  //     const isValid = keyValue.some((slug) => cleanSubDomain.includes(slug));
   //     return {
   //       domain,
   //       allowed: isValid,
+  //       cleanSubDomain,
   //     };
   //   });
 
@@ -100,7 +133,7 @@ const LogIn = () => {
   // }, []);
 
   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
-  const urlHostname = window.location.hostname;
+  const urlHostname = flattenHostNameSlug(window.location.hostname);
   const hostNamePrefix =
     urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
   const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));

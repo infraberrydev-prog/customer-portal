@@ -12,6 +12,7 @@ import { useAuthStore } from "stores/global/auth";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
+import { useMemberAccountDetailsStore } from "../store";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -26,6 +27,7 @@ const MemberCard = ({
   const { authUser } = useAuthStore();
   // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   const maskNumber = (text: string) => {
     return text && !isEmpty(text)
@@ -65,7 +67,7 @@ const MemberCard = ({
         )}
       </div>
 
-      <div className="member-id-card-info">
+      <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
           <IonLabel className="member-id">
             {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
@@ -79,6 +81,12 @@ const MemberCard = ({
         <IonLabel className="member-id-company-name">
           {data && data.employmentCompany ? data.employmentCompany : ""}
         </IonLabel>
+        {authUser?.accountDetails &&
+          authUser?.accountDetails?.accountType === "Dependent" && (
+            <IonLabel className="member-id-company-name">
+              {`Principal: ${memberAccountDetails?.principalName ?? "-"}`}
+            </IonLabel>
+          )}
       </div>
       {/* <div className="qr-container">
         <div className="mdeflex-img-qr">

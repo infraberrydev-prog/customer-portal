@@ -2,9 +2,9 @@ import { IonImg, IonLabel } from "@ionic/react";
 import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
-import { iDepdentCardDetails } from "../DependentCardDetails";
+import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
 
-const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
+const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -36,7 +36,7 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
         <div className="mn-flex fields">
           <KeyValuePair
             keyText="Account Number"
-            value={data?.account_number?.toString() || "--"}
+            value={data?.accountNumber?.toString() || "--"}
           />
         </div>
 
@@ -44,28 +44,26 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Coverage Start Date"
-              value={data?.coverage_start_date || "--"}
+              value={data?.coverageStartDate || "--"}
             />
           </div>
           <div className="col-6">
             <KeyValuePair
               keyText="Coverage End Date"
-              value={data?.coverage_end_date || "--"}
+              value={data?.coverageEndDate || "--"}
             />
           </div>
         </div>
 
         <div className="mn-flex fields">
           <div className="col-6">
-            <KeyValuePair keyText="Plan Type" value={data?.plan_type || "--"} />
+            <KeyValuePair keyText="Plan Type" value={data?.planType || "--"} />
           </div>
           <div className="col-6">
             <KeyValuePair
               keyText="Maximum Coverage Limit"
               value={
-                data?.max_coverage_limit
-                  ? `₱ ${data?.max_coverage_limit}`
-                  : "--"
+                data?.maxCoverageLimit ? `₱ ${data?.maxCoverageLimit}` : "--"
               }
             />
           </div>
@@ -75,7 +73,7 @@ const CardFrontView = ({ data }: { data: iDepdentCardDetails }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Account Type"
-              value={data?.account_type || "--"}
+              value={data?.accountType || "--"}
             />
           </div>
           <div className="col-6">
