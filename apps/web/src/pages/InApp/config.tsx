@@ -3,6 +3,8 @@ import {
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
+  LoaSidebarIcon,
+  ReimbursementSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -44,7 +46,12 @@ export const EMPLOYEE_NAV_ITEMS = [
   {
     url: ROUTES_URL.loaRequest.view,
     text: "Loa Requests",
-    icon: <HomeIcon />,
+    icon: <LoaSidebarIcon />,
+  },
+  {
+    url: ROUTES_URL.reimbursementRequest.view,
+    text: "Reimbursements",
+    icon: <ReimbursementSidebarIcon />,
   },
   // {
   //   url: ROUTES_URL.konsultaProfile.index,

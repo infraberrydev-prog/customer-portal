@@ -60,19 +60,19 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
-  const {     
-    authUser, 
-    setIsPayor, 
+  const {
+    authUser,
+    setIsPayor,
     setIsDependentAccount,
     isPayor,
-    // isDependentAccount  
+    // isDependentAccount
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-    // const { currentStep, setCurrentStep } =
-    //   useMNProgressStepperStore();
+  // const { currentStep, setCurrentStep } =
+  //   useMNProgressStepperStore();
   // const isPayor =
   //   authUser &&
   //   authUser.accountDetails &&
@@ -88,19 +88,18 @@ const EmployeeView = () => {
   //   authUser.accountDetails.payor &&
   //   authUser.accountDetails.accountType === "Dependent";
 
-    useEffect(() => {
-      const newIsPayor = Boolean(
-        authUser?.accountDetails?.accountNumber && 
-        authUser?.accountDetails?.payor
-      );
-      setIsPayor(newIsPayor);
-  
-      const newIsDependentAccount = Boolean(
-        authUser?.accountDetails?.payor && 
+  useEffect(() => {
+    const newIsPayor = Boolean(
+      authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+    );
+    setIsPayor(newIsPayor);
+
+    const newIsDependentAccount = Boolean(
+      authUser?.accountDetails?.payor &&
         authUser?.accountDetails?.accountType === "Dependent"
-      );
-      setIsDependentAccount(newIsDependentAccount);
-    }, [authUser, setIsPayor, setIsDependentAccount]);
+    );
+    setIsDependentAccount(newIsDependentAccount);
+  }, [authUser, setIsPayor, setIsDependentAccount]);
 
   // const HOME_OPTIONS_PAYOR = [
   //   {

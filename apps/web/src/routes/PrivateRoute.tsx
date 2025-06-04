@@ -24,7 +24,7 @@ import LoaView from "pages/InApp/Loa/LoaView/LoaView";
 // import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
 import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
-import ReimbursementRequest from "pages/InApp/ReimbursementRequest/ReimbursementRequest";
+import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 
 const PrivateRoutes = () => {
   return [
