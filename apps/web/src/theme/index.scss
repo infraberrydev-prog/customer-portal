@@ -336,6 +336,21 @@ ion-content::part(scroll) {
     background-color: #e6effa;
     color: #0158bc;
   }
+
+  &.approved {
+    background-color: #e6efea;
+    color: #005826;
+  }
+
+  &.submitted {
+    background-color: #e6effa;
+    color: #0158bc;
+  }
+
+  &.declined {
+    background-color: #fae6e6;
+    color: #b70000;
+  }
 }
 
 @media (max-width: $tablet) {
