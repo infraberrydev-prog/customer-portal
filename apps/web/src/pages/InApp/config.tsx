@@ -1,10 +1,10 @@
 import {
-  FileIcon,
   // AccountsIcon,
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
-  ReimbursementRequestIcon,
+  LoaSidebarIcon,
+  ReimbursementSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -45,12 +45,12 @@ export const EMPLOYEE_NAV_ITEMS = [
   {
     url: ROUTES_URL.loaRequest.view,
     text: "Loa Requests",
-    icon: <FileIcon />,
+    icon: <LoaSidebarIcon />,
   },
   {
     url: ROUTES_URL.reimbursement.view,
     text: "Reimbursements",
-    icon: <ReimbursementRequestIcon />,
+    icon: <ReimbursementSidebarIcon />,
   },
   // {
   //   url: ROUTES_URL.konsultaProfile.index,
