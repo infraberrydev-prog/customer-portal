@@ -30,45 +30,43 @@ const MNPagination: React.FC<MNPaginationProps> = ({
     displayRange: number
   ): (number | null)[] => {
     const pageNumbers: (number | null)[] = [];
-    const halfRange = Math.floor(displayRange / 2);
 
     if (totalPages <= displayRange + 2) {
+      // Show all pages if they fit within the limit (plus first/last)
       for (let i = 1; i <= totalPages; i++) {
         pageNumbers.push(i);
       }
       return pageNumbers;
     }
-    // Always show the first page
-    pageNumbers.push(1);
 
-    // Add ellipsis if needed
-    if (currentPage > halfRange + 2) {
-      pageNumbers.push(null);
-    }
-    // Calculate start and end of middle pages
-    let start = currentPage - 1;
-    let end = currentPage + 1;
-    if (currentPage <= halfRange + 2) {
+    pageNumbers.push(1); // Always show first page
+
+    const half = Math.floor(displayRange / 2);
+    let start = Math.max(2, currentPage - half);
+    let end = Math.min(totalPages - 1, currentPage + half);
+
+    // Adjust bounds if near edges
+    if (currentPage <= half + 1) {
       start = 2;
-      end = displayRange;
-    } else if (currentPage >= totalPages - halfRange) {
-      start = totalPages - displayRange + 1;
+      end = 1 + displayRange;
+    } else if (currentPage >= totalPages - half) {
       end = totalPages - 1;
+      start = totalPages - displayRange;
     }
-    // Add middle pages
+
+    if (start > 2) {
+      pageNumbers.push(null); // Left ellipsis
+    }
+
     for (let i = start; i <= end; i++) {
       pageNumbers.push(i);
     }
 
-    // Add ellipsis if needed
-    if (currentPage < totalPages - halfRange) {
-      pageNumbers.push(null);
+    if (end < totalPages - 1) {
+      pageNumbers.push(null); // Right ellipsis
     }
 
-    // Always show the last page
-    if (totalPages > 1) {
-      pageNumbers.push(totalPages);
-    }
+    pageNumbers.push(totalPages); // Always show last page
 
     return pageNumbers;
   };
@@ -77,7 +75,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
   //const start = (currentPage - 1) * displayPerPage + 1;
   const end = Math.min(currentPage * displayPerPage, totalRows);
   return (
-    <div className="mn-pagination">
+    <div className={`mn-pagination ${breakpoint}`}>
       <div className="mn-pagination-showing">
         Showing {end} of {totalRows}
       </div>
@@ -93,7 +91,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
             </IonButton>
           </IonButtons>
           <IonButtons>
-            {getPageNumbers(currentPage, totalPages, displayPerPage).map(
+            {getPageNumbers(currentPage, totalPages, 2).map(
               (pageNum, index) => {
                 return pageNum === null ? (
                   <IonButton

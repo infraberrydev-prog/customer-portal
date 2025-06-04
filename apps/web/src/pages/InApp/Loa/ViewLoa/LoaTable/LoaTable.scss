@@ -1,0 +1,49 @@
+.mm-view-loa {
+  .mn-table-container {
+    max-height: 732px;
+  }
+  .mm-loa-search {
+    flex-wrap: wrap;
+
+    .loa-button {
+      &.laptop {
+        max-width: 160px;
+      }
+      &.mobile,
+      &.tablet {
+        width: 100%;
+      }
+
+      .loa-request-icon {
+        margin-right: 8px;
+      }
+    }
+
+    .mn-search-input {
+      padding: 0;
+    }
+  }
+
+  .mm-loa-view-button {
+    min-height: 124px;
+    // padding: 16px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    // &.selected {
+    //   --background: #e7f7fd;
+    //   --border-color: #13adea !important;
+    // }
+
+    .button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .ellipsis {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
