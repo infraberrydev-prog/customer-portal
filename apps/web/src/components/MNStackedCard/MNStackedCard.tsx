@@ -11,6 +11,7 @@ import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
 import { maskNumber } from "../../utils/lib/common";
+import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
@@ -26,6 +27,7 @@ interface iMNStackedCard {
 const MNStackedCard = ({ cards }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
 
@@ -126,6 +128,14 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                     <IonLabel className="member-id-org-name">
                       {authUser?.account.name}{" "}
                     </IonLabel>
+                    {authUser?.accountDetails &&
+                      authUser?.accountDetails?.accountType === "Dependent" && (
+                        <IonLabel className="member-id-org-name">
+                          {`Principal: ${
+                            memberAccountDetails?.principalName ?? "-"
+                          }`}
+                        </IonLabel>
+                      )}
                   </div>
                 </div>
               ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
