@@ -112,7 +112,7 @@ const EmployeeView = () => {
   const HOME_OPTIONS_PAYOR = [
     {
       title: "Request Reimbursement",
-      url: ROUTES_URL.reimbursementRequest.request,
+      url: ROUTES_URL.reimbursement.request,
       logo: ReimbursementIcon,
     },
     {
