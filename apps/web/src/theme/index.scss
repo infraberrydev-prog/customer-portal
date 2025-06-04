@@ -353,16 +353,19 @@ ion-content::part(scroll) {
   &.approved {
     background-color: #e6efea;
     color: #005826;
+    max-width: fit-content;
   }
 
   &.submitted {
     background-color: #e6effa;
     color: #0158bc;
+    max-width: fit-content;
   }
 
   &.declined {
     background-color: #fae6e6;
     color: #b70000;
+    max-width: fit-content;
   }
 }
 
