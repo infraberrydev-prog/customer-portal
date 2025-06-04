@@ -1,7 +1,7 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import { LoaRequestIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
-import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
+// import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useBreakpoint } from "utils/global";
 import { useMNPagination } from "utils/hooks/useMNPagination";
@@ -12,6 +12,7 @@ import { ViewLoaColumns } from "./Columns";
 import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
+import MNDataTableFilterModal from "components/Table/MNDataTableFilterModal/MNDataTableFilterModal";
 
 const sampleLoaData: iLoaDetails[] = [
   {
@@ -135,7 +136,7 @@ const LoaTable = () => {
           maxlength={DEFAULT_MAX}
         />
 
-        <MNDataTableFilter
+        <MNDataTableFilterModal
           onFilterSubmitted={(filters) => {
             console.log(filters);
             // Handle filter submission
@@ -144,7 +145,7 @@ const LoaTable = () => {
             // Handle sort selection
             console.log(sortOption);
           }}
-        ></MNDataTableFilter>
+        ></MNDataTableFilterModal>
 
         <MNButton
           className={`loa-button ${breakpoint}`}
@@ -210,7 +211,7 @@ const LoaTable = () => {
             maxlength={DEFAULT_MAX}
           />
 
-          <MNDataTableFilter
+          <MNDataTableFilterModal
             onFilterSubmitted={(filters) => {
               console.log(filters);
               // Handle filter submission
@@ -219,7 +220,7 @@ const LoaTable = () => {
               // Handle sort selection
               console.log(sortOption);
             }}
-          ></MNDataTableFilter>
+          ></MNDataTableFilterModal>
         </div>
 
         <MNButton
@@ -247,7 +248,7 @@ const LoaTable = () => {
   return (
     <div className={`mm-view-loa mn-flex column gap-16 ${breakpoint} `}>
       <IonLabel className="custom-form-name mn-font-m bold">
-        LOA Request
+        List of LOAs
       </IonLabel>
       {renderTable}
     </div>

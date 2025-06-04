@@ -18,9 +18,9 @@ import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
 import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
-import LoaRequest from "pages/InApp/LoaRequest/LoaRequest";
+import LoaRequest from "pages/InApp/Loa/LoaRequest/LoaRequest";
 import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
-import ViewLoa from "pages/InApp/Loa/ViewLoa/ViewLoa";
+import ViewLoa from "pages/InApp/Loa/LoaView/ViewLoa";
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
 
 const PrivateRoutes = () => {
