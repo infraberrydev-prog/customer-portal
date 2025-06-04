@@ -50,7 +50,7 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
     label: "Account Name",
     name: "accountName",
     type: "text",
-    placeholder: "Enter Bank Account Name",
+    placeholder: "Enter Account Name",
     showRequiredMarker: true,
     maxlength: DEFAULT_MAX,
     rules: {
@@ -64,7 +64,7 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
     label: "Account Number (10-18 digits)",
     name: "accountNumber",
     type: "text",
-    placeholder: "Enter Bank Account Number",
+    placeholder: "000000000000000000",
     showRequiredMarker: true,
     maxlength: 18,
     rules: {

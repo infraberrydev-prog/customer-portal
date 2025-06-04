@@ -3,6 +3,8 @@ import {
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
+  LoaSidebarIcon,
+  ReimbursementSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -30,7 +32,8 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.member.certificate,
   ROUTES_URL.loaRequest.request,
   ROUTES_URL.loaRequest.view,
-  ROUTES_URL.reimbursementRequest.request,
+  ROUTES_URL.reimbursement.request,
+  ROUTES_URL.reimbursement.view,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
@@ -42,7 +45,12 @@ export const EMPLOYEE_NAV_ITEMS = [
   {
     url: ROUTES_URL.loaRequest.view,
     text: "Loa Requests",
-    icon: <HomeIcon />,
+    icon: <LoaSidebarIcon />,
+  },
+  {
+    url: ROUTES_URL.reimbursement.view,
+    text: "Reimbursements",
+    icon: <ReimbursementSidebarIcon />,
   },
   // {
   //   url: ROUTES_URL.konsultaProfile.index,
