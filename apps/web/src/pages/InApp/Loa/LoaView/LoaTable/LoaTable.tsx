@@ -1,7 +1,7 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import { LoaRequestIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
-// import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useBreakpoint } from "utils/global";
 import { useMNPagination } from "utils/hooks/useMNPagination";
@@ -13,6 +13,7 @@ import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
 import MNDataTableFilterModal from "components/Table/MNDataTableFilterModal/MNDataTableFilterModal";
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 const sampleLoaData: iLoaDetails[] = [
   {
@@ -98,6 +99,44 @@ const sampleLoaData: iLoaDetails[] = [
   },
 ];
 
+const claimType = [
+  {
+    categoryFilterLabel: "Claim Type",
+    categoriesCheck: [
+      {
+        label: `Consultation`,
+        name: "consultation",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Inpatient (IP)`,
+        name: "inpatient",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Pharmacy / Medicine`,
+        name: "pharmacy",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Optical`,
+        name: "optical",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Maternity`,
+        name: "maternity",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Dental`,
+        name: "dental",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  },
+] as iCategoryType[];
+
 const LoaTable = () => {
   const { handleSetSearchValue, searchValue } =
     // const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
@@ -137,6 +176,7 @@ const LoaTable = () => {
         />
 
         <MNDataTableFilterModal
+          categoryChkBoxList={claimType}
           onFilterSubmitted={(filters) => {
             console.log(filters);
             // Handle filter submission
@@ -211,7 +251,8 @@ const LoaTable = () => {
             maxlength={DEFAULT_MAX}
           />
 
-          <MNDataTableFilterModal
+          <MNDataTableFilter
+            categoryChkBoxList={claimType}
             onFilterSubmitted={(filters) => {
               console.log(filters);
               // Handle filter submission
@@ -220,7 +261,7 @@ const LoaTable = () => {
               // Handle sort selection
               console.log(sortOption);
             }}
-          ></MNDataTableFilterModal>
+          ></MNDataTableFilter>
         </div>
 
         <MNButton

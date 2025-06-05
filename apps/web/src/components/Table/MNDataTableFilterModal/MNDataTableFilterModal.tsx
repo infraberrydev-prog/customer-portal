@@ -4,7 +4,17 @@ import identity from "lodash/identity";
 import isEmpty from "lodash/isEmpty";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
-import { IonSelect, IonSelectOption, IonLabel, IonModal } from "@ionic/react";
+import { 
+  IonSelect, 
+  IonSelectOption, 
+  IonLabel, 
+  IonModal,
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonButton,
+  IonIcon,
+} from "@ionic/react";
 import { SortUpDownArrowIcon, FillterIcon } from "assets/index";
 import "./MNDataTableFilterModal.scss";
 
@@ -17,6 +27,7 @@ import {
   MNFormDateInputV2,
   MNFormDateInputV2Props,
 } from "../../forms/MNFormDateInputV2/MNFormDateInputV2";
+import { closeOutline } from "ionicons/icons";
 
 const DEFAULT_SORT_OPTIONS = [
   {
@@ -36,6 +47,29 @@ const DEFAULT_SORT_OPTIONS = [
     value: "low-high",
   },
 ] as iFormSearchDropdownProps[];
+
+const statusChkBoxList = [
+  {
+    categoryFilterLabel: "Status",
+    categoriesCheck: [
+      {
+        label: `Submitted`,
+        name: "submitted",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Approved`,
+        name: "approved",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Declined`,
+        name: "declined",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  },
+] as iCategoryType[];
 
 export interface iFilterForm {
   dateFrom: string;
@@ -128,7 +162,14 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
       );
     });
     setElemId(`force_${Math.random()}`);
-
+    statusChkBoxList?.map((item) => {
+      item.categoriesCheck?.map((chkbox) =>
+        resetField(chkbox.name, {
+          defaultValue: undefined,
+        })
+      );
+    });
+    setElemId(`force_${Math.random()}`);
     if (onResetFilter) onResetFilter();
   };
 
@@ -180,31 +221,9 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
 
   const renderForm = useMemo(() => {
     return (
-      <div className="mn-filter-contents" ref={filterRef}>
-        
+      <div className="mn-filter-contents" ref={filterRef}>        
         <FormProvider {...useFormMethods}>
-          <div className="mn-flex row">
-            <div className="filter-content-header">Filter by</div>
-            <div className="modal-header">
-              <MNButton 
-                fill="clear" 
-                onClick={() => setOpenFilter(false)}
-              >
-                Close
-              </MNButton>
-            </div>
-            </div>
-          <div className="mn-flex column item-center gap-16 mn-date-ctnr">
-            <MNFormDateInputV2
-              className="mn-filter-datev2-input"
-              {...dateFromField}
-            />
-            <MNFormDateInputV2
-              className="mn-filter-datev2-input"
-              {...dateToField}
-            />
-          </div>
-          <div className="mn-flex gap-16 column">
+          <div className="mn-flex gap-16 column filter-section">
             {categoryChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
                 <div className="filter-content-header">
@@ -212,6 +231,33 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
                 </div>
                 <div className="filter-checkbox-list" key={elemId}>
                   {catItem.categoriesCheck?.map((chkbox, x) => (
+                    <MNFormCheckbox key={x} {...chkbox} />
+                  ))}
+                </div>
+              </Fragment>
+            ))}
+          </div>
+          <div className="mn-flex gap-16 column filter-section">
+            <div className="filter-content-header">Date Range</div>
+            <div className="mn-flex column item-center gap-16 mn-date-ctnr">
+              <MNFormDateInputV2
+                className="mn-filter-datev2-input"
+                {...dateFromField}
+              />
+              <MNFormDateInputV2
+                className="mn-filter-datev2-input"
+                {...dateToField}
+              />
+            </div>
+          </div>
+          <div className="mn-flex gap-16 column">
+            {statusChkBoxList?.map((statusItem, i) => (
+              <Fragment key={i}>
+                <div className="filter-content-header">
+                  {statusItem.categoryFilterLabel}
+                </div>
+                <div className="filter-checkbox-list" key={elemId}>
+                  {statusItem.categoriesCheck?.map((chkbox, x) => (
                     <MNFormCheckbox key={x} {...chkbox} />
                   ))}
                 </div>
@@ -284,7 +330,7 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
         >
           <FillterIcon />
           <div className="mn-filter-label-marker">
-            <div>Filter</div>
+            <div> Filter </div>
             {!isEmpty(filterValues) && <div className="mn-filter-marker" />}
           </div>
         </MNButton>
@@ -293,10 +339,25 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
           onDidDismiss={() => { setOpenFilter(false) }}
           backdropDismiss={true}
           className="mn-dt-filter-modal"
+          mode="ios"
+          breakpoints={[0.25, 0.75, 1]}
+          initialBreakpoint={1}
         >
-          <div className="ion-padding">
-            {renderForm}
-          </div>
+          <IonHeader translucent>
+            <IonToolbar className="mn-dt-filter-modal-header">
+              <IonTitle slot="start" className="mn-dt-filter-modal-title">
+                Filter
+              </IonTitle>
+              <IonButton
+                fill="clear"
+                slot="end"
+                onClick={() => setOpenFilter(false)}
+              >
+                <IonIcon icon={closeOutline} color={"medium"} />
+              </IonButton>
+            </IonToolbar>
+          </IonHeader>
+          <div className="ion-padding">{renderForm}</div>
         </IonModal>
         {/* {openFilter && (
           <IonModal className="ion-padding mn-dt-filter-content-fields">
