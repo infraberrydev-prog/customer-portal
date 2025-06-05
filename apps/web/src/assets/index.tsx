@@ -74,6 +74,8 @@ import LinkIdIcon from "./link-id-icon.svg?react";
 import LoaRequestIcon from "./loa-request-icon.svg?react";
 import LoaSidebarIcon from "./loa-sidebar-icon.svg?react";
 import ReimbursementSidebarIcon from "./reimbursement-sidebar-icon.svg?react";
+import NoLoaFound from "./no-loa-found.svg?react";
+import RequestReimbursementIcon from "./request-reimbursement.svg?react";
 
 export {
   MNIWatermark,
@@ -147,4 +149,6 @@ export {
   LoaRequestIcon,
   LoaSidebarIcon,
   ReimbursementSidebarIcon,
+  NoLoaFound,
+  RequestReimbursementIcon,
 };
