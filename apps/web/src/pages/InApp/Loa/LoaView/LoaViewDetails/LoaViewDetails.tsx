@@ -141,33 +141,34 @@ const LoaViewDetails: React.FC = () => {
 
   return (
     <MNPageNavAnimation>
-      <div
-        className={`loa-view-details-container mn-flex column gap-24 ${breakpoint}`}
-      >
+      <div className={`loa-view-details-container mn-flex column${breakpoint}`}>
         <MNBackButton label="Back" />
-        <div className="loa-view-details-title-desc mn-flex gap-32 dark">
-          <div className="mn-flex column gap-8">
-            <IonLabel className="loa-view-details-title mn-font-lg bold">
-              {" "}
-              Procedure #{requestId}{" "}
-            </IonLabel>
-            <div className={` mn-status-container ${status.toLowerCase()}`}>
+        <div
+          className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}
+        >
+          <div className="loa-view-details-title-desc mn-flex gap-32 dark">
+            <div className="mn-flex column gap-8">
+              <IonLabel className="loa-view-details-title mn-font-lg bold">
+                {" "}
+                Procedure #{requestId}{" "}
+              </IonLabel>
+              <div className={` mn-status-container ${status.toLowerCase()}`}>
                 {status}
-            </div>
+              </div>
 
-            {/* <IonLabel className="mn-text description">
+              {/* <IonLabel className="mn-text description">
                   {" "}
                   Review your LOA request details and submit the request.{" "}
                 </IonLabel> */}
-          </div>
-          <div className="mn-flex column w-full gap-32">
-            {/* <div className="loa-request-details-container-title-section">
+            </div>
+            <div className="mn-flex column w-full gap-32">
+              {/* <div className="loa-request-details-container-title-section">
                   <IonLabel className="loa-request-details-container-title">
                     LOA Request Details
                   </IonLabel>
                 </div> */}
-            <div className="loa-request-details-container-content mn-flex column">
-              <div className="loa-request-details-container-content mn-flex column gap-16">
+
+              <div className="loa-view-details-container-content mn-flex column gap-16">
                 <MNKeyValuePair
                   className="custom-item"
                   keyText={"LOA Request Type"}
@@ -191,11 +192,25 @@ const LoaViewDetails: React.FC = () => {
                   value={"02-JAN-2025"}
                   useCustomStyle={true}
                 />
+                {status.toLowerCase() === "declined" && (
+                  <MNKeyValuePair
+                    className="custom-item"
+                    keyText={"Reason for Decline"}
+                    value={"Attached Doctor's order not readable."}
+                    useCustomStyle={true}
+                  />
+                )}
+                {status.toLowerCase() === "approved" && (
+                  <IonLabel className="mn-text no-weight-16 medium">
+                    You can view your LOA by scanning the qr code or by clicking
+                    the view LOA button:
+                  </IonLabel>
+                )}
               </div>
               <div className="mn-flex gap-16 column">
                 <MNAccordionWrapper
                   title="LOA Request Information"
-                  defaultOpen={true}
+                  defaultOpen={false}
                 >
                   <div className="mn-flex gap-16 column">
                     {renderLoaRequestInfo()}
@@ -211,7 +226,7 @@ const LoaViewDetails: React.FC = () => {
                 </MNAccordionWrapper>
                 <MNAccordionWrapper
                   title="Member Information"
-                  defaultOpen={true}
+                  defaultOpen={false}
                 >
                   <div className="mn-flex gap-16 column">
                     {renderMemberFields()}
@@ -225,7 +240,7 @@ const LoaViewDetails: React.FC = () => {
                       )} */}
                   </div>
                 </MNAccordionWrapper>
-                <MNAccordionWrapper title="Card Information" defaultOpen={true}>
+                <MNAccordionWrapper title="Card Information" defaultOpen={false}>
                   <div className="mn-flex gap-16 column">
                     {renderCardFields()}
                     {/* {loaRequestType?.value === "procedure" && (
