@@ -1,0 +1,265 @@
+import { useBreakpoint } from "utils/global";
+import "./LoaViewDetails.scss";
+import { IonLabel } from "@ionic/react";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+// import dayjs from "dayjs";
+// import MNPreviewFile from "components/MNPreviewFile/MNPreviewFile";
+import {
+  CARD_FIELDS,
+  dummyMemberDetails,
+  MEMBER_FIELDS,
+} from "../../LoaRequest/dummy";
+import { useLocation } from "react-router-dom";
+import MNBackButton from "components/MNBackButton/MNBackButton";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+// import { sampleDocuments } from "../../LoaRequest/dummy";
+
+interface LOAViewDetailsProps {
+  //   requestType: string;
+  requestId: string;
+  status: string;
+}
+
+const LoaViewDetails: React.FC = () => {
+  const breakpoint = useBreakpoint();
+  const location = useLocation();
+  const { requestId, status } = location.state as LOAViewDetailsProps;
+  const memberDetails = dummyMemberDetails[0]; // Using first member for example
+  const formatValue = (value: string | number | null | undefined): string => {
+    if (value === null || value === undefined) return "";
+    return String(value);
+  };
+
+  // const temporaryFormatDate = (date: string | Date | number): string => {
+  //   return dayjs(date).format("DD-MMM-YYYY").toUpperCase();
+  // };
+
+  const renderLoaRequestInfo = () => {
+    const loaFieldsConsult = [
+      { keyText: "Hospital Name", value: "Quezon City General Hospital" },
+      {
+        keyText: "Doctor's Specialization",
+        value: "Internal Medicine",
+      },
+      {
+        keyText: "Physician",
+        value: "Dr. Jacob Trinidad",
+      },
+      {
+        keyText: "Date of Availment",
+        value: "01-JAN-2024",
+      },
+      { keyText: "Chief Complaint", value: "Frequent Nosebleed" },
+      { keyText: "Procedure", value: "Laboratory Tests" },
+    ];
+
+    // const procedureFields = [
+    //   { keyText: "Procedure", value: "Laboratory Tests" },
+    // ];
+
+    //   const loaFields =
+    //     loaRequestType?.value === "procedure"
+    //       ? [...loaFieldsConsult, ...procedureFields]
+    //       : loaFieldsConsult;
+
+    return loaFieldsConsult.map((field, index) => (
+      <MNKeyValuePair
+        key={index}
+        className="row-item mn-flex gap-8"
+        keyText={field.keyText}
+        value={formatValue(field.value)}
+        useCustomStyle={true}
+      />
+    ));
+  };
+
+  // const renderDocuments = () => {
+  // //   if (!loaRequestInfo?.documents?.length) return "No documents uploaded";
+
+  //   return (
+  //     <div className="mn-flex column gap-8">
+  //       {sampleDocuments.documents.map((file: File, index: number) => (
+  //         <MNPreviewFile key={index} file={file} showPreviewButton={true} />
+  //       ))}
+  //     </div>
+  //   );
+  // };
+
+  const renderMemberFields = () => {
+    return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+      if (field.group === "special") {
+        const nextField = MEMBER_FIELDS[index + 1];
+
+        if (nextField?.group === "special") {
+          acc.push(
+            <div
+              key={`special-row-${index}`}
+              className="mn-flex gap-8 confirm-identity-row"
+            >
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={field.keyText}
+                value={formatValue(memberDetails[field.field])}
+                useCustomStyle={true}
+              />
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={nextField.keyText}
+                value={formatValue(memberDetails[nextField.field])}
+                useCustomStyle={true}
+              />
+            </div>
+          );
+        }
+      } else if (!field.group) {
+        acc.push(
+          <MNKeyValuePair
+            key={`field-${index}`}
+            className="row-item mn-flex gap-8"
+            keyText={field.keyText}
+            value={formatValue(memberDetails[field.field])}
+            useCustomStyle={true}
+          />
+        );
+      }
+      return acc;
+    }, []);
+  };
+
+  const renderCardFields = () => {
+    return CARD_FIELDS.map((field, index) => (
+      <MNKeyValuePair
+        key={index}
+        className="row-item mn-flex gap-8"
+        keyText={field.keyText}
+        value={formatValue(memberDetails[field.field])}
+        useCustomStyle={true}
+      />
+    ));
+  };
+
+  return (
+    <MNPageNavAnimation>
+      <div className={`loa-view-details-container mn-flex column${breakpoint}`}>
+        <MNBackButton label="Back" />
+        <div
+          className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}
+        >
+          <div className="loa-view-details-title-desc mn-flex gap-32 dark">
+            <div className="mn-flex column gap-8">
+              <IonLabel className="loa-view-details-title mn-font-lg bold">
+                {" "}
+                Procedure #{requestId}{" "}
+              </IonLabel>
+              <div className={` mn-status-container ${status.toLowerCase()}`}>
+                {status}
+              </div>
+
+              {/* <IonLabel className="mn-text description">
+                  {" "}
+                  Review your LOA request details and submit the request.{" "}
+                </IonLabel> */}
+            </div>
+            <div className="mn-flex column w-full gap-32">
+              {/* <div className="loa-request-details-container-title-section">
+                  <IonLabel className="loa-request-details-container-title">
+                    LOA Request Details
+                  </IonLabel>
+                </div> */}
+
+              <div className="loa-view-details-container-content mn-flex column gap-16">
+                <MNKeyValuePair
+                  className="custom-item"
+                  keyText={"LOA Request Type"}
+                  value={"Outpatient"}
+                  useCustomStyle={true}
+                />
+                <div className="mn-flex column gap-4">
+                  <MNKeyValuePair
+                    className="custom-item"
+                    keyText={"Requested By"}
+                    value={"Juan S. Dela Cruz"}
+                    useCustomStyle={true}
+                  />
+                  <IonLabel className="mn-text description">
+                    Principal Account
+                  </IonLabel>
+                </div>
+                <MNKeyValuePair
+                  className="custom-item"
+                  keyText={"Requested Date"}
+                  value={"02-JAN-2025"}
+                  useCustomStyle={true}
+                />
+                {status.toLowerCase() === "declined" && (
+                  <MNKeyValuePair
+                    className="custom-item"
+                    keyText={"Reason for Decline"}
+                    value={"Attached Doctor's order not readable."}
+                    useCustomStyle={true}
+                  />
+                )}
+                {status.toLowerCase() === "approved" && (
+                  <IonLabel className="mn-text no-weight-16 medium">
+                    You can view your LOA by scanning the qr code or by clicking
+                    the view LOA button:
+                  </IonLabel>
+                )}
+              </div>
+              <div className="mn-flex gap-16 column">
+                <MNAccordionWrapper
+                  title="LOA Request Information"
+                  defaultOpen={false}
+                >
+                  <div className="mn-flex gap-16 column">
+                    {renderLoaRequestInfo()}
+                    {/* {loaRequestType?.value === "procedure" && (
+                        <MNKeyValuePair
+                          className="mn-flex gap-8 custom-item"
+                          keyText={"Uploaded Documents"}
+                          useCustomStyle={true}
+                          value={renderDocuments()}
+                        />
+                      )} */}
+                  </div>
+                </MNAccordionWrapper>
+                <MNAccordionWrapper
+                  title="Member Information"
+                  defaultOpen={false}
+                >
+                  <div className="mn-flex gap-16 column">
+                    {renderMemberFields()}
+                    {/* {loaRequestType?.value === "procedure" && (
+                        <MNKeyValuePair
+                          className="mn-flex gap-8 custom-item"
+                          keyText={"Uploaded Documents"}
+                          useCustomStyle={true}
+                          value={renderDocuments()}
+                        />
+                      )} */}
+                  </div>
+                </MNAccordionWrapper>
+                <MNAccordionWrapper title="Card Information" defaultOpen={false}>
+                  <div className="mn-flex gap-16 column">
+                    {renderCardFields()}
+                    {/* {loaRequestType?.value === "procedure" && (
+                        <MNKeyValuePair
+                          className="mn-flex gap-8 custom-item"
+                          keyText={"Uploaded Documents"}
+                          useCustomStyle={true}
+                          value={renderDocuments()}
+                        />
+                      )} */}
+                  </div>
+                </MNAccordionWrapper>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+
+export default LoaViewDetails;

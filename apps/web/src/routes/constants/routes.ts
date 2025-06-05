@@ -56,10 +56,12 @@ const ROUTES_URL = {
   loaRequest: {
     request: "/loa/request",
     view: "/loa/view-loa",
+    viewDetails: "/loa/view-loa/details",
   },
-  reimbursement: {
+  reimbursementRequest: {
     request: "/reimbursement/request",
     view: "/reimbursement/view",
+    viewDetails: "/reimbursement/view/details",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

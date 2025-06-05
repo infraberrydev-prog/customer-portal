@@ -32,8 +32,9 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.member.certificate,
   ROUTES_URL.loaRequest.request,
   ROUTES_URL.loaRequest.view,
-  ROUTES_URL.reimbursement.request,
-  ROUTES_URL.reimbursement.view,
+  ROUTES_URL.loaRequest.viewDetails,
+  ROUTES_URL.reimbursementRequest.request,
+  ROUTES_URL.reimbursementRequest.viewDetails,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
@@ -48,7 +49,7 @@ export const EMPLOYEE_NAV_ITEMS = [
     icon: <LoaSidebarIcon />,
   },
   {
-    url: ROUTES_URL.reimbursement.view,
+    url: ROUTES_URL.reimbursementRequest.view,
     text: "Reimbursements",
     icon: <ReimbursementSidebarIcon />,
   },

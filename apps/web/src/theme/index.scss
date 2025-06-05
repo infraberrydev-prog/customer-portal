@@ -150,8 +150,21 @@ ion-content::part(scroll) {
   &.row {
     flex-direction: row;
   }
+  &.row-reverse {
+    flex-direction: row-reverse;
+    justify-content: start;
+  }
+  &.gap-4 {
+    gap: 4px;
+  }
   &.gap-8 {
     gap: 8px;
+  }
+  &.gap-10 {
+    gap: 10px;
+  }
+  &.gap-12 {
+    gap: 12px;
   }
   &.gap-16 {
     gap: 16px;
@@ -340,16 +353,19 @@ ion-content::part(scroll) {
   &.approved {
     background-color: #e6efea;
     color: #005826;
+    max-width: fit-content;
   }
 
   &.submitted {
     background-color: #e6effa;
     color: #0158bc;
+    max-width: fit-content;
   }
 
   &.declined {
     background-color: #fae6e6;
     color: #b70000;
+    max-width: fit-content;
   }
 }
 

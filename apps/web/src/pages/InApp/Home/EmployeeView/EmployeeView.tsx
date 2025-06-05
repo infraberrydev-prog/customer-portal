@@ -31,6 +31,7 @@ import {
 } from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
+// import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 
 // const HOME_OPTIONS = [
 //   {
@@ -59,16 +60,24 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
-  const { authUser } = useAuthStore();
+  const {
+    authUser,
+    setIsPayor,
+    setIsDependentAccount,
+    isPayor,
+    // isDependentAccount
+  } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const isPayor =
-    authUser &&
-    authUser.accountDetails &&
-    authUser.accountDetails.accountNumber &&
-    authUser.accountDetails.payor;
+  // const { currentStep, setCurrentStep } =
+  //   useMNProgressStepperStore();
+  // const isPayor =
+  //   authUser &&
+  //   authUser.accountDetails &&
+  //   authUser.accountDetails.accountNumber &&
+  //   authUser.accountDetails.payor;
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
@@ -78,6 +87,19 @@ const EmployeeView = () => {
   //   authUser.accountDetails &&
   //   authUser.accountDetails.payor &&
   //   authUser.accountDetails.accountType === "Dependent";
+
+  useEffect(() => {
+    const newIsPayor = Boolean(
+      authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+    );
+    setIsPayor(newIsPayor);
+
+    const newIsDependentAccount = Boolean(
+      authUser?.accountDetails?.payor &&
+        authUser?.accountDetails?.accountType === "Dependent"
+    );
+    setIsDependentAccount(newIsDependentAccount);
+  }, [authUser, setIsPayor, setIsDependentAccount]);
 
   // const HOME_OPTIONS_PAYOR = [
   //   {
@@ -112,7 +134,7 @@ const EmployeeView = () => {
   const HOME_OPTIONS_PAYOR = [
     {
       title: "Request Reimbursement",
-      url: ROUTES_URL.reimbursement.request,
+      url: ROUTES_URL.reimbursementRequest.request,
       logo: ReimbursementIcon,
     },
     {

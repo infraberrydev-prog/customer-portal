@@ -18,10 +18,13 @@ import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
 import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
-import LoaRequest from "pages/InApp/LoaRequest/LoaRequest";
-import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
-import ViewLoa from "pages/InApp/Loa/ViewLoa/ViewLoa";
+import LoaRequest from "pages/InApp/Loa/LoaRequest/LoaRequest";
+import LoaViewDetails from "pages/InApp/Loa/LoaView/LoaViewDetails/LoaViewDetails";
+import LoaView from "pages/InApp/Loa/LoaView/LoaView";
+// import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
+import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
+import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 
 const PrivateRoutes = () => {
   return [
@@ -176,7 +179,12 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.loaRequest.view,
               // element: <ViewLoa />,
-              element: <ViewLoa />,
+              element: <LoaView />,
+            },
+            {
+              path: ROUTES_URL.loaRequest.viewDetails,
+              // element: <ViewLoa />,
+              element: <LoaViewDetails />,
             },
           ],
         },
@@ -184,12 +192,16 @@ const PrivateRoutes = () => {
           element: <Outlet />, // accessPermision
           children: [
             {
-              path: ROUTES_URL.reimbursement.request,
+              path: ROUTES_URL.reimbursementRequest.request,
               element: <ReimbursementRequest />,
             },
             {
-              path: ROUTES_URL.reimbursement.view,
+              path: ROUTES_URL.reimbursementRequest.view,
               element: <ReimbursementView />,
+            },
+            {
+              path: ROUTES_URL.reimbursementRequest.viewDetails,
+              element: <ReimbursementViewDetails />,
             },
           ],
         },

@@ -1,0 +1,34 @@
+.loa-request-type-container {
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 8px;
+  &.laptop {
+    padding: 24px;
+  }
+}
+
+.loa-request-type-mm-loa-home-button {
+  min-height: 80px;
+  --background: #ffffff;
+  --border-color: #d6d7d8 !important;
+
+  &.selected {
+    --background: #e7f7fd;
+    --border-color: #13adea !important;
+  }
+
+  .loa-request-type-button-content-wrapper {
+    width: 100%;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+.loa-request-type-form-title-desc {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  .loa-request-type-form-title {
+    line-height: 38px;
+  }
+}
+

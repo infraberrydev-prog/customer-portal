@@ -5,7 +5,7 @@ import { iFormSearchDropdownProps } from "../types/Global/global";
 
 export const useBreakpoint = createBreakpoint({
   mobile: 340,
-  laptop: 1025,
+  laptop: 1024,
   tablet: 431,
 });
 

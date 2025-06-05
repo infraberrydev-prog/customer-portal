@@ -1,0 +1,124 @@
+.mm-loa-home {
+  padding: 16px;
+
+  &.laptop {
+    padding: 24px;
+  }
+
+  .custom-form-title {
+    line-height: 38px;
+  }
+
+  .custom-form-desc {
+    line-height: 24px;
+  }
+
+  .mm-loa-home-button {
+    min-height: 80px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    &.selected {
+      --background: #e7f7fd;
+      --border-color: #13adea !important;
+    }
+
+    .button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+  }
+
+  .search-input-loa{
+    padding: 0px;
+    .searchbar-input.sc-ion-searchbar-md {
+      border: 1px solid #C3C5C7;
+      border-radius: 12px;
+      height: 48px;
+      box-shadow: none;
+      display:flex;
+      text-align: left;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
+  .selected-procedure-container{
+    border: 1px solid #C3C5C7;
+    border-radius: 12px;
+    height: 80px;
+    padding:16px;
+    gap: 2px;
+  }
+  .no-selection {
+    color: #ACADB0;
+  }
+  // .procedure-table {
+  //   padding: 0;
+  //   border: none;
+  //   flex: 1;
+  //   overflow-y: auto;
+    
+  //   .procedure-item {
+  //     min-height: 56px;
+  //     --background: #ffffff;
+  //     --border-color: #d6d7d8 !important;
+  //     margin: 0;
+  //     border-radius: 8px;
+
+  //     &.selected {
+  //       --background: #e7f7fd;
+  //       --border-color: #13adea !important;
+  //     }
+
+  //     .procedure-name {
+  //       width: 100%;
+  //       align-items: flex-start;
+  //       font-size: 16px;
+  //       line-height: 24px;
+  //       color: #1F2328;
+  //       font-weight: 700;
+  //     }
+  //   }
+  // }
+  .procedure-container {
+    height: 824px;
+    overflow-y: auto;
+
+    .pagination-wrapper {
+      padding-top: 16px;
+      border-top: 1px solid #E6E7E8;
+    }
+    .procedure-table {
+      padding: 0;
+      border: none;
+      flex: 1;
+      overflow-y: auto;
+      
+      .procedure-item {
+        min-height: 56px;
+        --background: #ffffff;
+        --border-color: #d6d7d8 !important;
+        margin: 0;
+        border-radius: 8px;
+        text-align: left;
+  
+        &.selected {
+          --background: #e7f7fd;
+          --border-color: #13adea !important;
+        }
+  
+        .procedure-name {
+          width: 100%;
+          align-items: flex-start;
+          font-size: 16px;
+          line-height: 24px;
+          color: #1F2328;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+
+}
