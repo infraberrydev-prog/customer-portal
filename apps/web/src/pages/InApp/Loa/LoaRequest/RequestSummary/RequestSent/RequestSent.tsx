@@ -10,6 +10,8 @@ const RequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
 
+  const isMobile = breakpoint !== "laptop";
+
   return (
     <div className={`mm-request-home mn-flex column gap-24 ${breakpoint}`}>
       <div className="icon-container">
@@ -23,7 +25,7 @@ const RequestSent = () => {
         We’ll notify you by email about your request status. You can also track it on the LOA Requests page.
         </IonLabel>
       </div>
-      <div className="mn-flex column gap-12 custom-width-request">
+      <div className={`mn-flex w-full ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
@@ -37,7 +39,7 @@ const RequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
-            goTo(ROUTES_URL.notFound);
+            goTo(ROUTES_URL.loa.view);
           }}
         >
           <IonLabel className="primary">View LOA Requests</IonLabel>

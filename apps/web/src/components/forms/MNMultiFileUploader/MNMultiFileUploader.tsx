@@ -169,6 +169,10 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
           } else {
             setErrorMessage(validationError);
             setError(name, { type: "manual", message: validationError });
+            
+            setTimeout(() => {
+              updateSwiperHeight?.();
+            }, 300);
           }
 
           // Clear file input value after each upload

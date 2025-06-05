@@ -1,10 +1,10 @@
 import { IonLabel } from "@ionic/react";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import { useBreakpoint } from "utils/global";
-import "./ViewLoa.scss";
+import "./LoaView.scss";
 import LoaTable from "./LoaTable/LoaTable";
 
-const ViewLoa = () => {
+const LoaView = () => {
   const breakpoint = useBreakpoint();
 
   return (
@@ -21,4 +21,4 @@ const ViewLoa = () => {
   );
 };
 
-export default ViewLoa;
+export default LoaView;

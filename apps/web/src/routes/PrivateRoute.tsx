@@ -19,9 +19,12 @@ import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
 import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
 import LoaRequest from "pages/InApp/Loa/LoaRequest/LoaRequest";
-import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
-import ViewLoa from "pages/InApp/Loa/LoaView/ViewLoa";
+import LoaViewDetails from "pages/InApp/Loa/LoaView/LoaViewDetails/LoaViewDetails";
+import LoaView from "pages/InApp/Loa/LoaView/LoaView";
+// import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
+import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
+import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 
 const PrivateRoutes = () => {
   return [
@@ -176,7 +179,12 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.loa.view,
               // element: <ViewLoa />,
-              element: <ViewLoa />,
+              element: <LoaView />,
+            },
+            {
+              path: ROUTES_URL.loa.viewDetails,
+              // element: <ViewLoa />,
+              element: <LoaViewDetails />,
             },
           ],
         },
@@ -190,6 +198,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.reimbursement.view,
               element: <ReimbursementView />,
+            },
+            {
+              path: ROUTES_URL.reimbursement.viewDetails,
+              element: <ReimbursementViewDetails />,
             },
           ],
         },

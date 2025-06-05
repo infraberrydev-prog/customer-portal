@@ -13,20 +13,31 @@ import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useEffect } from "react";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import { useAuthStore } from "stores/global/auth";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
 }
 
 const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
+  const { isDependentAccount } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const { requestorInfo, confirmDetailsInfo, setConfirmDetailsInfo } =
     useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
-  const memberDetails: iLoaMemberDetails | undefined =
-    requestorInfo?.id !== undefined
-      ? dummyMemberDetails[requestorInfo.id - 1]
-      : undefined;
-  // -1 is implemented for array indexing
+  const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
+    ? dummyMemberDetails[3] // Directly get dependent data
+    : requestorInfo?.id !== undefined
+    ? dummyMemberDetails[requestorInfo.id - 1]
+    : undefined;
+  // -1 is implemented for array indexing, POC workaround will fix when integration
+  const isMobile = breakpoint !== "laptop";
+
+  useEffect(() => {
+    console.log("memberDetails--", memberDetails);
+  }, [memberDetails]);
   const renderMemberFields = () => {
     if (!memberDetails) {
       return (
@@ -47,16 +58,16 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           acc.push(
             <div
               key={`special-row-${index}`}
-              className="mn-flex gap-8 confirm-identity-row"
+              className="mn-flex confirm-identity-row"
             >
               <MNKeyValuePair
-                className="row-item mn-flex gap-8"
+                className="row-item mn-flex"
                 keyText={field.keyText}
                 value={formatValue(memberDetails[field.field])}
                 useCustomStyle={true}
               />
               <MNKeyValuePair
-                className="row-item mn-flex gap-8"
+                className="row-item mn-flex"
                 keyText={nextField.keyText}
                 value={formatValue(memberDetails[nextField.field])}
                 useCustomStyle={true}
@@ -68,7 +79,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
         acc.push(
           <MNKeyValuePair
             key={`field-${index}`}
-            className="row-item mn-flex gap-8"
+            className="row-item mn-flex"
             keyText={field.keyText}
             value={formatValue(memberDetails[field.field])}
             useCustomStyle={true}
@@ -93,7 +104,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
     return CARD_FIELDS.map((field, index) => (
       <MNKeyValuePair
         key={index}
-        className="row-item mn-flex gap-8"
+        className="row-item mn-flex"
         keyText={field.keyText}
         value={formatValue(memberDetails[field.field])}
         useCustomStyle={true}
@@ -134,11 +145,13 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           </div>
           <div className="requestor-content">
             <MNKeyValuePair
-            className = "custom-item"
+              className="custom-item"
               keyText={"Principal Account"}
-              value={requestorInfo?.type === "Principal" 
-                ? requestorInfo?.name || "" 
-                : "Irapohl S. Cruz Jr. (Dependent's)"}
+              value={
+                requestorInfo?.type === "Principal"
+                  ? requestorInfo?.name || ""
+                  : "Irapohl S. Cruz Jr. (Dependent's)"
+              }
               useCustomStyle={true}
             />
           </div>
@@ -148,6 +161,11 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           defaultOpen={true}
           updateSwiperHeight={updateSwiperHeight}
         >
+          {!isMobile && (
+            <div className="mn-text no-weight-16 requesting-padding bold">
+              Requesting For
+            </div>
+          )}
           <div className="mn-flex gap-16 column">{renderMemberFields()}</div>
         </MNAccordionWrapper>
 
@@ -160,10 +178,11 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
         </MNAccordionWrapper>
       </div>
 
-      <div className="mn-flex column gap-12">
+      <div className={`mn-flex ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
+          className={!isMobile ? 'desktop-continue-button' : ''}
           onClick={() => {
             handleNext();
           }}
@@ -171,11 +190,13 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="neutral"
           fill="outline"
           size="medium"
+          className={!isMobile ? 'desktop-continue-button neutral' : 'neutral'}
           onClick={() => {
-            setCurrentStep(currentStep - 1);
+            isDependentAccount
+              ? goTo(ROUTES_URL.home.index)
+              : setCurrentStep(currentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>

@@ -2,7 +2,7 @@ import { IonLabel } from "@ionic/react";
 import "./ConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -48,6 +48,7 @@ const ConsultationRequest = ({
   const { loaRequestInfo, setLoaRequestInfo, loaRequestType } =
     useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
+  const [isUploading, setIsUploading] = useState(false);
 
   const useFormMethods = useForm<iLoaRequestForm>({
     mode: "all",
@@ -55,6 +56,8 @@ const ConsultationRequest = ({
   });
 
   const { watch } = useFormMethods;
+
+  const isMobile = breakpoint !== "laptop";
 
   const hospitalNameField: MNFormSelectInputProps = {
     label: "Hospital Name",
@@ -163,15 +166,12 @@ const ConsultationRequest = ({
   const handleNext = () => {
     const formData = useFormMethods.getValues();
     const loaRequestInfoData = {
+      ...loaRequestInfo,
       hospitalName: formData.hospitalName.label,
       specialization: formData.specialization?.label || null,
       physician: formData.physician?.label || null,
       dateOfAvailment: formData.dateOfAvailment,
       chiefComplaint: formData.chiefComplaint,
-      procedure:
-        loaRequestType?.value === "procedure"
-          ? formData.procedure?.label
-          : null,
       documents:
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
@@ -179,9 +179,6 @@ const ConsultationRequest = ({
 
     setCurrentStep(currentStep + 1);
   };
-  useEffect(() => {
-    console.log("loaRequestInfo--", loaRequestInfo);
-  }, [loaRequestInfo]);
 
   useEffect(() => {
     console.log("loaRequestInfo--", loaRequestType);
@@ -197,7 +194,7 @@ const ConsultationRequest = ({
           {loaRequestType?.value === "consultation"
             ? "Request LOA Outpatient Consult"
             : loaRequestType?.value === "maternity"
-            ? "Maternity"
+            ? "Request LOA Maternity"
             : "Request Details"}
         </IonLabel>
         <IonLabel className="mn-text description">
@@ -205,6 +202,16 @@ const ConsultationRequest = ({
           Please make sure that all details are correct{" "}
         </IonLabel>
       </div>
+      {loaRequestType?.value === "procedure" && (
+        <div className="request-selected-procedure-container mn-flex column">
+          <IonLabel className="mn-key-text-no-weight medium">
+            Selected procedure
+          </IonLabel>
+          <IonLabel className="mn-text no-weight-16 bold">
+            {loaRequestInfo?.procedure}
+          </IonLabel>
+        </div>
+      )}
       <div className="mn-flex gap-16 column">
         <FormProvider {...useFormMethods}>
           <div className="mn-flex gap-24 column">
@@ -242,6 +249,8 @@ const ConsultationRequest = ({
                   label="Doctor's Request"
                   isFormComponent
                   updateSwiperHeight={updateSwiperHeight}
+                  onUploadStart={() => setIsUploading(true)}
+                  onUploadComplete={() => setIsUploading(false)}
                   useCustomLabel={true}
                   rules={{
                     required: "Please upload required documents",
@@ -253,11 +262,15 @@ const ConsultationRequest = ({
           </div>
         </FormProvider>
       </div>
-      <div className="mn-flex column gap-12">
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
-          disabled={!isFormValid}
+          className={!isMobile ? "desktop-continue-button" : ""}
+          disabled={
+            !isFormValid ||
+            (loaRequestType?.value === "procedure" && isUploading)
+          }
           onClick={() => {
             handleNext();
           }}
@@ -265,7 +278,7 @@ const ConsultationRequest = ({
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="neutral"
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           fill="outline"
           size="medium"
           onClick={() => {

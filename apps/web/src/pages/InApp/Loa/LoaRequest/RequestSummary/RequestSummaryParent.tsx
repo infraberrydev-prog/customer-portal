@@ -13,7 +13,7 @@ interface RequestSummaryProps {
 }
 
 const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
-  const { loaRequestType } = useLoaRequestInfoStore();
+  const { loaRequestInfo, loaRequestType } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
   return (
@@ -39,17 +39,19 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
             <MNKeyValuePair
               className="custom-item"
               keyText={"LOA Request Type"}
-              value={loaRequestType?.title === null ? "" : loaRequestType?.title}
-              useCustomStyle={true}
-            />
-            <MNKeyValuePair
-              className="custom-item"
-              keyText={"Selected Procedure"}
               value={
                 loaRequestType?.title === null ? "" : loaRequestType?.title
               }
               useCustomStyle={true}
             />
+            {loaRequestType?.value === "procedure" && (
+              <MNKeyValuePair
+                className="custom-item"
+                keyText={"Selected Procedure"}
+                value={loaRequestInfo?.procedure || ""}
+                useCustomStyle={true}
+              />
+            )}
           </div>
         </div>
       </div>

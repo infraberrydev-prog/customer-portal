@@ -1,6 +1,7 @@
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import "./LoaHome.scss";
+import "../../loacsslibrary.scss";
 import { useEffect, useState } from "react";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useBreakpoint } from "utils/global";
@@ -21,9 +22,11 @@ const LoaHome = () => {
     }
   };
 
-    useEffect(() => {
-    console.log(requestorInfo,'--aas')
-    }, [requestorInfo]);
+  useEffect(() => {
+    console.log(requestorInfo, "--aas");
+  }, [requestorInfo]);
+
+  const isMobile = breakpoint !== "laptop";
 
   return (
     <div className={`mm-loa-home mn-flex column gap-24 ${breakpoint}`}>
@@ -67,6 +70,7 @@ const LoaHome = () => {
         onClick={() => {
           handleNext();
         }}
+        className={!isMobile ? "desktop-continue-button" : ""}
       >
         Continue
       </MNButton>
