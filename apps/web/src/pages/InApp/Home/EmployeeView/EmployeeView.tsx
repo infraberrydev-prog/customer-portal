@@ -25,13 +25,9 @@ import {
   IdCard,
   DependentCard,
   Profile,
-  ReimbursementIcon,
-  LoaIcon,
-  LinkIdIcon,
 } from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
-// import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
@@ -62,10 +58,9 @@ const DEFAULT_CARD = [
 const EmployeeView = () => {
   const {
     authUser,
-    setIsPayor,
-    setIsDependentAccount,
+    // setIsPayor,
+    // setIsDependentAccount,
     isPayor,
-    // isDependentAccount
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
@@ -81,25 +76,24 @@ const EmployeeView = () => {
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
-console.log("is payor? ", isPayor);
   // const isDependentAccount =
   //   authUser &&
   //   authUser.accountDetails &&
   //   authUser.accountDetails.payor &&
   //   authUser.accountDetails.accountType === "Dependent";
 
-  useEffect(() => {
-    const newIsPayor = Boolean(
-      authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
-    );
-    setIsPayor(newIsPayor);
+  // useEffect(() => {
+  //   const newIsPayor = Boolean(
+  //     authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+  //   );
+  //   setIsPayor(newIsPayor);
 
-    const newIsDependentAccount = Boolean(
-      authUser?.accountDetails?.payor &&
-        authUser?.accountDetails?.accountType === "Dependent"
-    );
-    setIsDependentAccount(newIsDependentAccount);
-  }, [authUser, setIsPayor, setIsDependentAccount]);
+  //   const newIsDependentAccount = Boolean(
+  //     authUser?.accountDetails?.payor &&
+  //       authUser?.accountDetails?.accountType === "Dependent"
+  //   );
+  //   setIsDependentAccount(newIsDependentAccount);
+  // }, [authUser, setIsPayor, setIsDependentAccount]);
 
   // const HOME_OPTIONS_PAYOR = [
   //   {
@@ -130,25 +124,6 @@ console.log("is payor? ", isPayor);
   //     logo: Profile,
   //   },
   // ];
-
-  const HOME_OPTIONS_PAYOR = [
-    {
-      title: "Request Reimbursement",
-      url: ROUTES_URL.reimbursement.request,
-      logo: ReimbursementIcon,
-    },
-    {
-      title: "Request LOA",
-      url: ROUTES_URL.loa.request,
-      logo: LoaIcon,
-    },
-    {
-      title: "Link IDs",
-      // message: "Explore our range of products and services",
-      url: ROUTES_URL.memberLinkedIds.index,
-      logo: LinkIdIcon,
-    },
-  ];
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -242,7 +217,7 @@ console.log("is payor? ", isPayor);
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {(isPayor ? HOME_OPTIONS_PAYOR : HOME_OPTIONS_EMPLOYEE).map(
+            {HOME_OPTIONS_EMPLOYEE.map(
               (option, index) => (
                 <div className="employee-option" key={index}>
                   <IonLabel
