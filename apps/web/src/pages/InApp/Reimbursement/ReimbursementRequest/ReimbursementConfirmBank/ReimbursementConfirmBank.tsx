@@ -21,11 +21,19 @@ import { StepComponentProps, ReimbursementBankInfo, useReimbursementRequestInfoS
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
 
 const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) => {
-  const [isEditing, setIsEditing] = useState(false);
+  // const [isEditing, setIsEditing] = useState(false);
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const { reimbursementBankDetailsInfo, setReimbursementBankDetailsInfo, loadingBanks, setSearchBank } = 
     useReimbursementRequestInfoStore();
+    const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
   const breakpoint = useBreakpoint();
+
+  useEffect(() => {
+    // Set isEditing to true if there are no existing bank details
+    if (!reimbursementBankDetailsInfo) {
+      setIsEditing(true);
+    }
+  }, [reimbursementBankDetailsInfo]);
 
   const useFormMethods = useForm<ReimbursementBankInfo>({
     mode: "onChange",

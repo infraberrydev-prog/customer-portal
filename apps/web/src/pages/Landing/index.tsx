@@ -45,6 +45,8 @@ const Landing: FC<iLanding> = ({ children }) => {
     }
   }, [location, contentRef]);
 
+  // const validSubDomain = KeyValuePair.some(slug) => urlHostname.includes(slug);
+
   return (
     <IonPage className="landing-page">
       <IonContent ref={contentRef} scrollY={true} scrollEvents={true}>
