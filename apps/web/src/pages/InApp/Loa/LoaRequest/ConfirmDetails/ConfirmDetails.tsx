@@ -50,40 +50,67 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
       return String(value);
     };
 
-    return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-      if (field.group === "special") {
-        const nextField = MEMBER_FIELDS[index + 1];
-
-        if (nextField?.group === "special") {
+    if (isMobile) {
+      return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+        if (field.group === "special") {
+          const nextField = MEMBER_FIELDS[index + 1];
+          if (nextField?.group === "special") {
+            acc.push(
+              <div
+                key={`special-row-${index}`}
+                className="mn-flex confirm-identity-row"
+              >
+                <MNKeyValuePair
+                  className="row-item mn-flex"
+                  keyText={field.keyText}
+                  value={formatValue(memberDetails[field.field])}
+                  useCustomStyle={true}
+                />
+                <MNKeyValuePair
+                  className="row-item mn-flex"
+                  keyText={nextField.keyText}
+                  value={formatValue(memberDetails[nextField.field])}
+                  useCustomStyle={true}
+                />
+              </div>
+            );
+          }
+        } else if (!field.group) {
           acc.push(
-            <div
-              key={`special-row-${index}`}
-              className="mn-flex confirm-identity-row"
-            >
+            <MNKeyValuePair
+              key={`field-${index}`}
+              className="row-item mn-flex"
+              keyText={field.keyText}
+              value={formatValue(memberDetails[field.field])}
+              useCustomStyle={true}
+            />
+          );
+        }
+        return acc;
+      }, []);
+    }
+
+    // Laptop view - pair all fields regardless of group
+    return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+      if (index % 2 === 0) {
+        const nextField = MEMBER_FIELDS[index + 1];
+        acc.push(
+          <div key={`row-${index}`} className="mn-flex row between">
+            <MNKeyValuePair
+              className="custom-item mn-flex"
+              keyText={field.keyText}
+              value={formatValue(memberDetails[field.field])}
+              useCustomStyle={true}
+            />
+            {nextField && (
               <MNKeyValuePair
-                className="row-item mn-flex"
-                keyText={field.keyText}
-                value={formatValue(memberDetails[field.field])}
-                useCustomStyle={true}
-              />
-              <MNKeyValuePair
-                className="row-item mn-flex"
+                className="custom-item mn-flex"
                 keyText={nextField.keyText}
                 value={formatValue(memberDetails[nextField.field])}
                 useCustomStyle={true}
               />
-            </div>
-          );
-        }
-      } else if (!field.group) {
-        acc.push(
-          <MNKeyValuePair
-            key={`field-${index}`}
-            className="row-item mn-flex"
-            keyText={field.keyText}
-            value={formatValue(memberDetails[field.field])}
-            useCustomStyle={true}
-          />
+            )}
+          </div>
         );
       }
       return acc;
@@ -96,20 +123,48 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
         <IonLabel className="mn-text">No member details available</IonLabel>
       );
     }
+
     const formatValue = (value: string | number | null | undefined): string => {
       if (value === null || value === undefined) return "";
       return String(value);
     };
 
-    return CARD_FIELDS.map((field, index) => (
-      <MNKeyValuePair
-        key={index}
-        className="row-item mn-flex"
-        keyText={field.keyText}
-        value={formatValue(memberDetails[field.field])}
-        useCustomStyle={true}
-      />
-    ));
+    if (isMobile) {
+      return CARD_FIELDS.map((field, index) => (
+        <MNKeyValuePair
+          key={index}
+          className="row-item mn-flex"
+          keyText={field.keyText}
+          value={formatValue(memberDetails[field.field])}
+          useCustomStyle={true}
+        />
+      ));
+    }
+
+    return CARD_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+      if (index % 2 === 0) {
+        const nextField = CARD_FIELDS[index + 1];
+        acc.push(
+          <div key={`row-${index}`} className="mn-flex row between">
+            <MNKeyValuePair
+              className="custom-item mn-flex"
+              keyText={field.keyText}
+              value={formatValue(memberDetails[field.field])}
+              useCustomStyle={true}
+            />
+            {nextField && (
+              <MNKeyValuePair
+                className="custom-item mn-flex"
+                keyText={nextField.keyText}
+                value={formatValue(memberDetails[nextField.field])}
+                useCustomStyle={true}
+              />
+            )}
+          </div>
+        );
+      }
+      return acc;
+    }, []);
   };
 
   const handleNext = () => {
@@ -178,11 +233,11 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
         </MNAccordionWrapper>
       </div>
 
-      <div className={`mn-flex ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
-          className={!isMobile ? 'desktop-continue-button' : ''}
+          className={!isMobile ? "desktop-continue-button" : ""}
           onClick={() => {
             handleNext();
           }}
@@ -192,7 +247,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
         <MNButton
           fill="outline"
           size="medium"
-          className={!isMobile ? 'desktop-continue-button neutral' : 'neutral'}
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           onClick={() => {
             isDependentAccount
               ? goTo(ROUTES_URL.home.index)
