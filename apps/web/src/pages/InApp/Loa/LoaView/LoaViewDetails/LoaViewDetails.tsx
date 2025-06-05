@@ -30,7 +30,7 @@ const LoaViewDetails: React.FC = () => {
     if (value === null || value === undefined) return "";
     return String(value);
   };
-
+  const isMobile = breakpoint !== "laptop";
   // const temporaryFormatDate = (date: string | Date | number): string => {
   //   return dayjs(date).format("DD-MMM-YYYY").toUpperCase();
   // };
@@ -87,40 +87,70 @@ const LoaViewDetails: React.FC = () => {
   // };
 
   const renderMemberFields = () => {
-    return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-      if (field.group === "special") {
-        const nextField = MEMBER_FIELDS[index + 1];
-
-        if (nextField?.group === "special") {
+    if (isMobile) {
+      return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+        if (field.group === "special") {
+          const nextField = MEMBER_FIELDS[index + 1];
+          if (nextField?.group === "special") {
+            acc.push(
+              <div
+                key={`special-row-${index}`}
+                className="mn-flex gap-8 confirm-identity-row"
+              >
+                <MNKeyValuePair
+                  className="row-item mn-flex gap-8"
+                  keyText={field.keyText}
+                  value={formatValue(memberDetails[field.field])}
+                  useCustomStyle={true}
+                />
+                <MNKeyValuePair
+                  className="row-item mn-flex gap-8"
+                  keyText={nextField.keyText}
+                  value={formatValue(memberDetails[nextField.field])}
+                  useCustomStyle={true}
+                />
+              </div>
+            );
+          }
+        } else if (!field.group) {
           acc.push(
-            <div
-              key={`special-row-${index}`}
-              className="mn-flex gap-8 confirm-identity-row"
-            >
+            <MNKeyValuePair
+              key={`field-${index}`}
+              className="row-item mn-flex gap-8"
+              keyText={field.keyText}
+              value={formatValue(memberDetails[field.field])}
+              useCustomStyle={true}
+            />
+          );
+        }
+        return acc;
+      }, []);
+    }
+
+    // Laptop view - pair all fields regardless of group
+    return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+      if (index % 2 === 0) {
+        const nextField = MEMBER_FIELDS[index + 1];
+        acc.push(
+          <div
+            key={`row-${index}`}
+            className="mn-flex gap-8 confirm-identity-row"
+          >
+            <MNKeyValuePair
+              className="custom-item mn-flex gap-8"
+              keyText={field.keyText}
+              value={formatValue(memberDetails[field.field])}
+              useCustomStyle={true}
+            />
+            {nextField && (
               <MNKeyValuePair
-                className="row-item mn-flex gap-8"
-                keyText={field.keyText}
-                value={formatValue(memberDetails[field.field])}
-                useCustomStyle={true}
-              />
-              <MNKeyValuePair
-                className="row-item mn-flex gap-8"
+                className="custom-item mn-flex gap-8"
                 keyText={nextField.keyText}
                 value={formatValue(memberDetails[nextField.field])}
                 useCustomStyle={true}
               />
-            </div>
-          );
-        }
-      } else if (!field.group) {
-        acc.push(
-          <MNKeyValuePair
-            key={`field-${index}`}
-            className="row-item mn-flex gap-8"
-            keyText={field.keyText}
-            value={formatValue(memberDetails[field.field])}
-            useCustomStyle={true}
-          />
+            )}
+          </div>
         );
       }
       return acc;
@@ -128,15 +158,56 @@ const LoaViewDetails: React.FC = () => {
   };
 
   const renderCardFields = () => {
-    return CARD_FIELDS.map((field, index) => (
-      <MNKeyValuePair
-        key={index}
-        className="row-item mn-flex gap-8"
-        keyText={field.keyText}
-        value={formatValue(memberDetails[field.field])}
-        useCustomStyle={true}
-      />
-    ));
+    if (!memberDetails) {
+      return (
+        <IonLabel className="mn-text">No member details available</IonLabel>
+      );
+    }
+
+    const formatValue = (value: string | number | null | undefined): string => {
+      if (value === null || value === undefined) return "";
+      return String(value);
+    };
+
+    if (isMobile) {
+      return CARD_FIELDS.map((field, index) => (
+        <MNKeyValuePair
+          key={index}
+          className="row-item mn-flex gap-8"
+          keyText={field.keyText}
+          value={formatValue(memberDetails[field.field])}
+          useCustomStyle={true}
+        />
+      ));
+    }
+
+    return CARD_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+      if (index % 2 === 0) {
+        const nextField = CARD_FIELDS[index + 1];
+        acc.push(
+          <div
+            key={`row-${index}`}
+            className="mn-flex gap-8 confirm-identity-row"
+          >
+            <MNKeyValuePair
+              className="custom-item mn-flex gap-8"
+              keyText={field.keyText}
+              value={formatValue(memberDetails[field.field])}
+              useCustomStyle={true}
+            />
+            {nextField && (
+              <MNKeyValuePair
+                className="custom-item mn-flex gap-8"
+                keyText={nextField.keyText}
+                value={formatValue(memberDetails[nextField.field])}
+                useCustomStyle={true}
+              />
+            )}
+          </div>
+        );
+      }
+      return acc;
+    }, []);
   };
 
   return (
@@ -240,7 +311,10 @@ const LoaViewDetails: React.FC = () => {
                       )} */}
                   </div>
                 </MNAccordionWrapper>
-                <MNAccordionWrapper title="Card Information" defaultOpen={false}>
+                <MNAccordionWrapper
+                  title="Card Information"
+                  defaultOpen={false}
+                >
                   <div className="mn-flex gap-16 column">
                     {renderCardFields()}
                     {/* {loaRequestType?.value === "procedure" && (
