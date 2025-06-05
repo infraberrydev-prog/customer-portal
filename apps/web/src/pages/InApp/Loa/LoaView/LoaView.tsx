@@ -14,7 +14,7 @@ const LoaView = () => {
           LOA Request
         </IonLabel>
         <div className={`mm-view-loa-container ${breakpoint}`}>
-          <LoaTable></LoaTable>
+          <LoaTable />
         </div>
       </div>
     </MNPageNavAnimation>

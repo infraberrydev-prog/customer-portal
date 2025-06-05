@@ -8,7 +8,7 @@ interface iProps {
 }
 const MNNoDataAvailable = ({ icon, text, description, className }: iProps) => {
   return (
-    <div className={`mn-no-data-available ${className ?? ''}`}>
+    <div className={`mn-no-data-available ${className ?? ""}`}>
       <div className="mn-no-data-available-content">
         {icon && icon}
         <div className="mn-no-data-available-title">{text}</div>
