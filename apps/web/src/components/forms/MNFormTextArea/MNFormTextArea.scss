@@ -19,6 +19,15 @@
     line-height: 16px;
   }
 }
+
+.mn-character-count {
+  margin-top: 4px;
+  // text-align: end;
+  font-weight: 400;
+  line-height:20px;
+  font-size: 14px;
+  color: #a3a7ab;
+}
 .mn-form-text-area {
   // margin-bottom: 16px;
   height: 100%;
@@ -27,7 +36,8 @@
   --border-radius: 10px !important;
   --border-color: #d0d5dd;
   --highlight-color-focused: rgba(82, 160, 255, 0.555);
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 400;
   color: #21272a;
   &.isSmallDevice {
     min-height: 36px !important;

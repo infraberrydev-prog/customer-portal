@@ -15,87 +15,87 @@ import MNPagination from "components/MNPagination/MNPagination";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 
 const sampleLoaData: iLoaDetails[] = [
-  {
-    memberName: "Joshua Miguel Abordo",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4001",
-    dateOfRequest: "29-JAN-2025",
-    status: "Submitted",
-  },
-  {
-    memberName: "Jane Smith",
-    accountType: "Dependent",
-    claimType: "Consultation",
-    claimNumber: "4002",
-    dateOfRequest: "29-JAN-2025",
-    status: "Approved",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4003",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Jane Smith",
-    accountType: "Dependent",
-    claimType: "Consultation",
-    claimNumber: "4005",
-    dateOfRequest: "29-JAN-2025",
-    status: "Approved",
-  },
-  {
-    memberName: "Jane Smith",
-    accountType: "Dependent",
-    claimType: "Consultation",
-    claimNumber: "4006",
-    dateOfRequest: "29-JAN-2025",
-    status: "Approved",
-  },
-  //
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4007",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4008",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4009",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4010",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4011",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
+  // {
+  //   memberName: "Joshua Miguel Abordo",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4001",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Submitted",
+  // },
+  // {
+  //   memberName: "Jane Smith",
+  //   accountType: "Dependent",
+  //   claimType: "Consultation",
+  //   claimNumber: "4002",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Approved",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4003",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Jane Smith",
+  //   accountType: "Dependent",
+  //   claimType: "Consultation",
+  //   claimNumber: "4005",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Approved",
+  // },
+  // {
+  //   memberName: "Jane Smith",
+  //   accountType: "Dependent",
+  //   claimType: "Consultation",
+  //   claimNumber: "4006",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Approved",
+  // },
+  // //
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4007",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4008",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4009",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4010",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4011",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
 ];
 
 const LoaTable = () => {
@@ -274,7 +274,7 @@ const LoaTable = () => {
   return (
     <div className={`mm-view-loa mn-flex column gap-16 ${breakpoint} `}>
       <IonLabel className="custom-form-name mn-font-m bold">
-        LOA Request
+        List of LOAs
       </IonLabel>
       {renderTable}
     </div>

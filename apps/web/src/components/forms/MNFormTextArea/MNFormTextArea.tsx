@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import isEmpty from "lodash/isEmpty";
 import { IonIcon, IonLabel, IonTextarea } from "@ionic/react";
 import { alertCircleOutline, mailOutline } from "ionicons/icons";
@@ -23,10 +23,12 @@ export interface MNFormTextAreaProps
   rules?: RegisterOptions;
   label?: string;
   showRequiredMarker?: boolean;
+  value?: string;
   isFormComponent?: boolean;
   isNewLetter?: boolean; // temp - dedicated for news letter input
 
   customOnChange?: (value: string | null | undefined) => void;
+  maxlength?: number;
 }
 
 /**
@@ -55,6 +57,8 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
     showRequiredMarker,
     isFormComponent,
     isNewLetter,
+    maxlength,
+    value = "",
     ...remainingProps
   } = props;
 
@@ -66,6 +70,24 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
   const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
 
   const formLoading = useFormsStore((state) => state.formLoading);
+
+  const [text, setText] = useState<string>(value || "");
+  const remainingCharacters =
+    maxlength !== undefined ? maxlength - text.length : undefined;
+    
+  const handleChange = (newValue: string | null | undefined) => {
+    const safeValue = newValue ?? "";
+
+    // Ensure that the input value is capped at maxLength
+    const truncatedValue =
+      maxlength !== undefined && safeValue.length > maxlength
+        ? safeValue.slice(0, maxlength)
+        : safeValue;
+
+    // Update the component state with the truncated value
+    setText(truncatedValue);
+    customOnChange?.(truncatedValue); // Trigger custom change handler
+  };
 
   return (
     <Controller
@@ -100,19 +122,18 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
               }  ${className !== undefined ? className : ""}`} // !workaround istouched in react-hook-form not working??
               value={value || ""}
               onIonInput={({ detail: { value } }) => {
-                onChange(value);
-                if (customOnChange !== undefined) {
-                  customOnChange(value);
-                }
+                handleChange(value); // Process the input value with truncation logic
+                onChange(value); // Update form context with controlled value
               }}
               fill="outline"
+              maxlength={maxlength}
               // labelPlacement="stacked"
               errorText={
                 hasErrors ? (errors[name]!.message as string) : "Input invalid"
               }
-              counterFormatter={(inputLength, maxLength) =>
-                `${inputLength} / ${maxLength} Characters`
-              }
+              // counterFormatter={(inputLength, maxLength) =>
+              //   `${inputLength} / ${maxLength} Characters`
+              // }
             >
               {isNewLetter && (
                 <div slot="label">
@@ -128,6 +149,12 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
                 )}
               </div>
             </IonTextarea>
+
+              <div className="mn-character-count">
+                Characters remaining: {remainingCharacters}/
+                {maxlength ?? "Unlimited"}
+              </div>
+
           </div>
         );
       }}

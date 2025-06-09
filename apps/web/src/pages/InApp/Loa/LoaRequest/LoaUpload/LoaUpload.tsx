@@ -82,7 +82,7 @@ const LoaUpload = () => {
 
   return (
     <FormProvider {...methods}>
-      <div className={`mm-loa-home mn-flex column gap-24 ${breakpoint}`}>
+      <div className={`mm-loa-upload mn-flex column gap-24 ${breakpoint}`}>
         <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
           <IonLabel className="loa-request-type-form-title mn-font-lg bold">
             Procedure
