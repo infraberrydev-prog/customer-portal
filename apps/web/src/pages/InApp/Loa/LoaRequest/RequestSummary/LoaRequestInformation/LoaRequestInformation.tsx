@@ -35,7 +35,7 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
         value: loaRequestInfo.physician,
       },
       {
-        keyText: "Date of Availment",
+        keyText: "Expected Date of Availment",
         value: temporaryFormatDate(loaRequestInfo.dateOfAvailment),
       },
       { keyText: "Chief Complaint", value: loaRequestInfo.chiefComplaint },

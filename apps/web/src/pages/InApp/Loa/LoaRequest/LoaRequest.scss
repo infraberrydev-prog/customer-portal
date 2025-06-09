@@ -8,7 +8,7 @@
   padding: 16px;
 
   &.laptop {
-    padding: 24px;
+    padding: 32px;
   }
   &.mobile,
   &.tablet {
@@ -30,6 +30,27 @@
     // }
   }
 
+  .mn-back-btn {
+    display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 32px;
+      column-gap: 8px;
+      background: none;
+      width: 300px;
+      height: 32px;
+      color: #21272a;
+    .mn-back-icon {
+      height: 24px;
+      width: 24px;
+    }
+    &:hover{
+      opacity: 0.7;
+    }
+  }
+
+
   .mm-loa-container {
     margin-top: 20px;
     display: flex;
@@ -44,10 +65,15 @@
       background-color: white;
       border-radius: 10px;
       border: solid 1px #d6d7d8;
-      padding: 24px 0 4px 0;
       width: 100%;
       // max-width: 680px;
-      // padding: 16px;
+      &.mobile, &.tablet {
+        padding: 16px 0 4px 0;
+      }
+
+      &.laptop {
+        padding: 24px 0 4px 0;
+      }
 
       .mm-progress-stepper-wrapper {
         width: 100%;

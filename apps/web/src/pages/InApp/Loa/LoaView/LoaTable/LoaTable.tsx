@@ -1,5 +1,5 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
-import { LoaRequestIcon } from "assets/index";
+import { LoaRequestIcon, NoLoaFound } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 // import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
@@ -12,6 +12,7 @@ import "./LoaTable.scss";
 import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
@@ -183,132 +184,20 @@ const LoaTable = () => {
     console.log("breakpoint:", breakpoint);
   }, [isMobile, breakpoint]);
 
-  // const renderTable = isMobile ? (
-  //   <>
-  //     {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
-  //     <div className="mm-loa-search mn-flex column item-center between gap-8">
-  //       <IonSearchbar
-  //         placeholder="Search Member Name"
-  //         className="mn-search-input at-search-input"
-  //         onIonInput={({ detail: { value } }) => {
-  //           handleSetPage(1);
-  //           handleSetSearchValue(value ?? "");
-  //         }}
-  //         value={searchValue}
-  //         maxlength={DEFAULT_MAX}
-  //       />
-
-  //       <MNDataTableFilterV2
-  //         categoryChkBoxList={claimType}
-  //         statusChkBoxList={statusType}
-  //         onFilterSubmitted={(filters) => {
-  //           console.log(filters);
-  //           // Handle filter submission
-  //         }}
-  //         handleSelectedSort={(sortOption) => {
-  //           // Handle sort selection
-  //           console.log(sortOption);
-  //         }}
-  //       ></MNDataTableFilterV2>
-
-  //       <MNButton
-  //         className={`loa-button ${breakpoint}`}
-  //         onClick={() => console.log()}
-  //       >
-  //         <LoaRequestIcon className="loa-request-icon" />
-  //         Request LOA
-  //       </MNButton>
-  //     </div>
-  //     <div className="mn-flex gap-16 column">
-  //       {sampleLoaData.map((loa, index) => (
-  //         <MNButton
-  //           key={index}
-  //           className={`mm-loa-view-button`}
-  //           fill="outline"
-  //           onClick={() => console.log(loa.claimNumber)}
-  //         >
-  //           <div className="mn-flex column gap-4 button-content-wrapper align-left">
-  //             <IonLabel className="mn-text no-weight-16 bold">
-  //               {`${loa.claimType} #${loa.claimNumber}`}
-  //             </IonLabel>
-  //             <IonLabel className="medium mn-key-text-no-weight ellipsis">
-  //               {loa.memberName}
-  //             </IonLabel>
-  //             <IonLabel className="medium mn-key-text-no-weight">
-  //               {loa.accountType}
-  //             </IonLabel>
-  //             <IonLabel className="medium mn-key-text-no-weight">
-  //               {loa.dateOfRequest}
-  //             </IonLabel>
-  //           </div>
-
-  //           <IonLabel
-  //             className={`mn-status-container ${loa.status.toLocaleLowerCase()}`}
-  //           >
-  //             {loa.status}
-  //           </IonLabel>
-  //         </MNButton>
-  //       ))}
-  //     </div>
-  //     <MNPagination
-  //       totalRows={200}
-  //       currentPage={page ?? 1}
-  //       totalPages={10}
-  //       onNextPage={handleNextPage}
-  //       onPrevPage={handlePrevPage}
-  //       onPageClick={handPageClick}
-  //       displayPerPage={10}
-  //     ></MNPagination>
-  //   </>
-  // ) : (
-  //   <>
-  //     <div className="mm-loa-search mn-flex item-center between">
-  //       <div className="mm-loa-search-left mn-flex row">
-  //         <IonSearchbar
-  //           placeholder="Search Member Name"
-  //           className="mn-search-input at-search-input"
-  //           onIonInput={({ detail: { value } }) => {
-  //             handleSetPage(1);
-  //             handleSetSearchValue(value ?? "");
-  //           }}
-  //           value={searchValue}
-  //           maxlength={DEFAULT_MAX}
-  //         />
-
-  //         <MNDataTableFilter
-  //           categoryChkBoxList={claimType}
-  //           onFilterSubmitted={(filters) => {
-  //             console.log(filters);
-  //             // Handle filter submission
-  //           }}
-  //           handleSelectedSort={(sortOption) => {
-  //             // Handle sort selection
-  //             console.log(sortOption);
-  //           }}
-  //         ></MNDataTableFilter>
-  //       </div>
-
-  //       <MNButton
-  //         className={`loa-button ${breakpoint}`}
-  //         onClick={() => console.log()}
-  //       >
-  //         <LoaRequestIcon className="loa-request-icon" />
-  //         Request LOA
-  //       </MNButton>
-  //     </div>
-  //     <MNDataTable columns={ViewLoaColumns} data={sampleLoaData} />
-
-  //     <MNPagination
-  //       totalRows={200}
-  //       currentPage={page ?? 1}
-  //       totalPages={10}
-  //       onNextPage={handleNextPage}
-  //       onPrevPage={handlePrevPage}
-  //       onPageClick={handPageClick}
-  //       displayPerPage={10}
-  //     ></MNPagination>
-  //   </>
-  // );
+  const renderNoData = (
+    <>
+      <div className="mn-flex gap-8 column loa-no-data">
+        <MNNoDataAvailable
+          icon={<NoLoaFound />}
+          text="LOA Not Found"
+          description="Would you like to Request LOA?"
+        />
+        <MNButton className="neutral" fill="outline" size="medium">
+          <IonLabel className="previous-text">Yes, Request LOA</IonLabel>
+        </MNButton>
+      </div>
+    </>
+  );
 
   const renderTable = (
     <>
@@ -338,55 +227,61 @@ const LoaTable = () => {
             console.log(sortOption);
           }}
         ></MNDataTableFilterV2>
-
-        <MNButton
-          className={`loa-button ${breakpoint}`}
-          onClick={() => console.log()}
-        >
-          <LoaRequestIcon className="loa-request-icon" />
-          Request LOA
-        </MNButton>
       </div>
       <div className="mn-flex gap-16 column">
-        {sampleLoaData.map((loa, index) => (
-          <MNButton
-            key={index}
-            className={`mm-loa-view-button`}
-            fill="outline"
-            onClick={() => console.log(loa.claimNumber)}
-          >
-            <div className="mn-flex column gap-4 button-content-wrapper align-left">
-              <IonLabel className="mn-text no-weight-16 bold">
-                {`${loa.claimType} #${loa.claimNumber}`}
-              </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight ellipsis">
-                {loa.memberName}
-              </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight">
-                {loa.accountType}
-              </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight">
-                {loa.dateOfRequest}
-              </IonLabel>
-            </div>
-
-            <IonLabel
-              className={`mn-status-container ${loa.status.toLocaleLowerCase()}`}
+        {sampleLoaData?.length ? ( // to do: update when api is ready
+          <>
+            <MNButton
+              className={`loa-button ${breakpoint}`}
+              onClick={() => console.log()}
             >
-              {loa.status}
-            </IonLabel>
-          </MNButton>
-        ))}
+              <LoaRequestIcon className="loa-request-icon" />
+              Request LOA
+            </MNButton>
+            {sampleLoaData.map((loa, index) => (
+              <MNButton
+                key={index}
+                className="mm-loa-view-button"
+                fill="outline"
+                onClick={() => console.log(loa.claimNumber)}
+              >
+                <div className="mn-flex column gap-4 button-content-wrapper align-left">
+                  <IonLabel className="mn-text no-weight-16 bold">
+                    {`${loa.claimType} #${loa.claimNumber}`}
+                  </IonLabel>
+                  <IonLabel className="medium mn-key-text-no-weight ellipsis">
+                    {loa.memberName}
+                  </IonLabel>
+                  <IonLabel className="medium mn-key-text-no-weight">
+                    {loa.accountType}
+                  </IonLabel>
+                  <IonLabel className="medium mn-key-text-no-weight">
+                    {loa.dateOfRequest}
+                  </IonLabel>
+                </div>
+
+                <IonLabel
+                  className={`mn-status-container ${loa.status.toLowerCase()}`}
+                >
+                  {loa.status}
+                </IonLabel>
+              </MNButton>
+            ))}
+
+            <MNPagination
+              totalRows={200}
+              currentPage={page ?? 1}
+              totalPages={10}
+              onNextPage={handleNextPage}
+              onPrevPage={handlePrevPage}
+              onPageClick={handPageClick}
+              displayPerPage={10}
+            />
+          </>
+        ) : (
+          renderNoData
+        )}
       </div>
-      <MNPagination
-        totalRows={200}
-        currentPage={page ?? 1}
-        totalPages={10}
-        onNextPage={handleNextPage}
-        onPrevPage={handlePrevPage}
-        onPageClick={handPageClick}
-        displayPerPage={10}
-      ></MNPagination>
     </>
   );
 

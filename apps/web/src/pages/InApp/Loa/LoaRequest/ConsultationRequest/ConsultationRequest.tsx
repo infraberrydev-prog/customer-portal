@@ -116,7 +116,7 @@ const ConsultationRequest = ({
   };
 
   const dateOfAvailmentField: MNFormDateInputV2Props = {
-    label: "Date of Availment",
+    label: "Expected Date of Availment",
     name: "dateOfAvailment",
     rules: {
       required: "This field is required.",
@@ -128,7 +128,7 @@ const ConsultationRequest = ({
     label: "Chief Complaint",
     name: "chiefComplaint",
     placeholder: "Enter Chief Complaint",
-    // maxlength: DEFAULT_MAX,
+    maxlength: 500,
     rules: {
       required: "This field is required.",
     },

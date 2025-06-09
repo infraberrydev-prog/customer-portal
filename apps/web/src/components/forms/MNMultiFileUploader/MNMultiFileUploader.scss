@@ -11,7 +11,7 @@
   }
 }
 
-.mn-custom-uploader-label{
+.mn-custom-uploader-label {
   color: #1f2328;
   font-size: 14px;
   font-weight: 500;
@@ -34,6 +34,12 @@
   padding: 32px;
   background-color: #f2f4f8;
   margin-bottom: 24px;
+}
+.mn-error-message {
+  font-weight: 400;
+  font-size: 14px;
+  color: #b70000;
+  text-align: center;
 }
 
 .mn-multi-file-upload-btn {
@@ -106,4 +112,3 @@
     }
   }
 }
-

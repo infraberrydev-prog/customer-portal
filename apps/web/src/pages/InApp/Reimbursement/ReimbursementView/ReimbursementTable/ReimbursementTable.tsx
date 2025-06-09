@@ -1,5 +1,4 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
-import { LoaRequestIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
@@ -15,6 +14,7 @@ import { iReimbursementDetails } from "types/Reimbursement/Reimbursement";
 import "./ReimbursementTable.scss";
 import { useNavigate } from "react-router-dom";
 import ROUTES_URL from "routes/constants/routes";
+import { RequestReimbursementIcon } from "assets/index";
 
 const sampleLoaData: iReimbursementDetails[] = [
   {
@@ -184,7 +184,7 @@ const ReimbursementTable = () => {
           className={`reim-button ${breakpoint}`}
           onClick={() => console.log()}
         >
-          <LoaRequestIcon className="loa-request-icon" />
+          <RequestReimbursementIcon className="loa-request-icon" />
           Request Reimbursement
         </MNButton>
       </div>
@@ -258,7 +258,7 @@ const ReimbursementTable = () => {
           className={`reim-button ${breakpoint}`}
           onClick={() => console.log()}
         >
-          <LoaRequestIcon className="loa-request-icon" />
+          <RequestReimbursementIcon className="loa-request-icon" />
           Request Reimbursement
         </MNButton>
       </div>

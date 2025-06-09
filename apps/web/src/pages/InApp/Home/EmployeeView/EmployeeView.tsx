@@ -59,6 +59,7 @@ const EmployeeView = () => {
   const {
     authUser,
     // setIsPayor,
+    isDependentAccount,
     // setIsDependentAccount,
     isPayor,
   } = useAuthStore();
@@ -228,7 +229,7 @@ const EmployeeView = () => {
                       }
                       if (index == 1) {
                         setRenderPage(
-                          isPayor
+                          isPayor && !isDependentAccount
                             ? RENDER_PAGE_IDS.dependent
                             : RENDER_PAGE_IDS.other
                         );

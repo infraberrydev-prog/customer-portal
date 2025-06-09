@@ -31,6 +31,7 @@ const LoaRequest = () => {
     }
   }, [currentStep, swiperInstance]);
 
+
   useEffect(() => {
     return () => {
       setCurrentStep(0); //todo: add clean up
@@ -74,7 +75,7 @@ const LoaRequest = () => {
       <div className={`mm-loa-page ${breakpoint}`}>
         <MNBackButton label="Back" />
         <div className="mm-loa-container">
-          <div className="mm-loa-container-swiper">
+        <div className={`mm-loa-container-swiper ${breakpoint}`}>
             {((isDependentAccount&& currentStep <= totalSteps) ||
               (currentStep !== 0 && currentStep <= totalSteps)) && (
               <div className="mm-progress-stepper-wrapper">

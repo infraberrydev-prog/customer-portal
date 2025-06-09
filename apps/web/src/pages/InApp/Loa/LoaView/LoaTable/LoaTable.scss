@@ -1,4 +1,14 @@
 .mm-view-loa {
+  .mn-no-data-available .mn-no-data-available-content {
+    padding: 0;
+  }
+  .mn-no-data-available-title {
+    font-weight: 600 !important;
+    color: #1f2328;
+  }
+  .mn-no-data-available-desc {
+    color: #60656d;
+  }
   .mn-table-container {
     max-height: 732px;
   }
@@ -13,15 +23,15 @@
       &.tablet {
         width: 100%;
       }
-
-      .loa-request-icon {
-        margin-right: 8px;
-      }
     }
 
     .mn-search-input {
       padding: 0;
     }
+  }
+
+  .loa-request-icon {
+    margin-right: 8px;
   }
 
   .mm-loa-view-button {
