@@ -6,11 +6,28 @@
   width: 200px;
   height: 46px;
   margin-left: 15px;
+  &.mobile,
+  &.tablet {
+    width: 100%;
+  }
   .mn-dt-sort-cntr {
     width: 100px;
     border-right: 1px solid #c3c5c7;
     display: flex;
     align-items: center;
+    &.mobile,
+    &.tablet {
+      width: 50%;
+    }
+    
+    .mn-sort-mobile-btn {
+      color: #475467;
+      .mn-dt-sort-arrow {
+        path {
+          fill: #60656d;
+        }
+      }
+    }
     .mn-dt-sort-selection {
       --border-width: 0;
       min-height: 46px;
@@ -20,7 +37,6 @@
         gap: 5px;
         margin: 0;
         z-index: -1;
-
         .mn-sort-label-marker {
           display: flex;
           align-items: center;
@@ -54,7 +70,10 @@
     justify-content: center;
     align-items: center;
     position: relative;
-
+    &.mobile,
+    &.tablet {
+      width: 50%;
+    }
     .mn-dt-filter-cta {
       cursor: pointer;
       display: flex;
@@ -130,7 +149,6 @@
     background-color: #ffffff;
     box-shadow: 0px 0px 8px 0px #00000029;
     margin-top: 32px;
-    
   }
 
   .mn-dt-list-ctn {
@@ -226,6 +244,35 @@ ion-popover.table-filter-container {
   }
 }
 
+.mn-sort-options-content {
+  display: flex;
+  flex-direction: column;
+  .mn-button.mn-sort-option-btn {
+    color: #1F2328;
+    padding: 0;
+    margin: 0; 
+  }
+}
+
 ion-modal {
   --height: auto;
+}
+
+.ion-padding {
+  .mn-filter-contents {
+    .mn-flex.gap-16.column,
+    .mn-flex.gap-16.column.filter-section {
+      .filter-checkbox-list {
+        .mn-checkbox-content {
+          display: flex;
+          .mn-chk-label-container {
+            display: flex;
+            width: 100%;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+          }
+        }
+      }
+    }
+  }
 }

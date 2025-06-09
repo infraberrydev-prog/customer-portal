@@ -16,7 +16,8 @@ import {
   IonIcon,
 } from "@ionic/react";
 import { SortUpDownArrowIcon, FillterIcon } from "assets/index";
-import "./MNDataTableFilterModal.scss";
+import "./MNDataTableFilterV2.scss";
+import { useBreakpoint } from "utils/global";
 
 import {
   MNFormCheckbox,
@@ -48,29 +49,6 @@ const DEFAULT_SORT_OPTIONS = [
   },
 ] as iFormSearchDropdownProps[];
 
-const statusChkBoxList = [
-  {
-    categoryFilterLabel: "Status",
-    categoriesCheck: [
-      {
-        label: `Submitted`,
-        name: "submitted",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: `Approved`,
-        name: "approved",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: `Declined`,
-        name: "declined",
-        className: "ion-no-padding ion-no-margin",
-      },
-    ],
-  },
-] as iCategoryType[];
-
 export interface iFilterForm {
   dateFrom: string;
   dateTo: string;
@@ -81,22 +59,25 @@ export interface iCategoryType {
   categoryFilterLabel: string;
   categoriesCheck: MNFormCheckboxProps[];
 }
-interface iMNDataTableFilter {
+interface iMNDataTableFilterV2 {
   onFilterSubmitted: (data: iFilterForm | null) => void;
   handleSelectedSort: (value: string) => void;
   onResetFilter?: () => void;
   categoryChkBoxList?: iCategoryType[];
+  statusChkBoxList?: iCategoryType[];
   sortOptions?: iFormSearchDropdownProps[];
   className?: string | "";
   hideClearSelectOption?: boolean;
+  hideDateRange?: boolean;
 }
 
-const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
+const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   onFilterSubmitted,
   handleSelectedSort,
   onResetFilter,
   sortOptions = DEFAULT_SORT_OPTIONS,
   categoryChkBoxList,
+  statusChkBoxList,
   className,
   hideClearSelectOption,
 }) => {
@@ -106,6 +87,7 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
   });
   const { handleSubmit, resetField, getValues, watch } = useFormMethods;
   const [sort, setSort] = useState<string | null>(null);
+  const [openSortModal, setOpenSortModal] = useState(false);
   const [openFilter, setOpenFilter] = useState(false);
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
@@ -124,6 +106,7 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
   );
   const datefrom = watch("dateFrom");
   const dateto = watch("dateTo");
+  const breakpoint = useBreakpoint();
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -219,6 +202,37 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
     return true;
   };
 
+  const renderSortOptions = (
+    <div className="mn-sort-options-content">
+      {sortOptions.map((option) => (
+        <MNButton
+          key={option.value}
+          fill="clear"
+          className="mn-sort-option-btn"
+          onClick={() => {
+            setSort(option.value as string);
+            setOpenSortModal(false);
+          }}
+        >
+          {option.label}
+        </MNButton>
+      ))}
+      {!hideClearSelectOption && (
+        <MNButton
+          fill="clear"
+          expand="block"
+          className="mn-sort-option-btn clear-btn"
+          onClick={() => {
+            setSort(null);
+            setOpenSortModal(false);
+          }}
+        >
+          Clear
+        </MNButton>
+      )}
+    </div>
+  );
+
   const renderForm = useMemo(() => {
     return (
       <div className="mn-filter-contents" ref={filterRef}>        
@@ -281,48 +295,83 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
   }, [filterValues, openFilter, elemId]);
 
   return (
-    <div className={`mn-dt-sort-filter-container ${className}`}>
-      <div className="mn-dt-sort-cntr">
-        <IonSelect
-          mode="md"
-          className="mn-dt-sort-selection"
-          fill="outline"
-          interface="popover"
-          interfaceOptions={{
-            cssClass: "sort-select-popover",
-          }}
-          justify="start"
-          value={sort}
-          onIonChange={({ detail: { value } }) => {
-            setSort(value);
-          }}
-        >
-          <IonLabel className="mn-dt-sort-selection-label" slot="start">
-            <div className="mn-sort-label-marker">
-              <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
-              {sort && !isEmpty(sort) && <div className="mn-sort-marker" />}
-            </div>
-            Sort
-          </IonLabel>
+    <div className={`mn-dt-sort-filter-container ${breakpoint} ${className}`}>
+      <div className={`mn-dt-sort-cntr ${breakpoint}`}>
+        {breakpoint != "laptop" ? (
           <>
+            <MNButton
+              fill="clear"
+              className="mn-sort-mobile-btn"
+              onClick={() => setOpenSortModal(true)}
+            >
+              <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
+              Sort
+              {sort && <div className="mn-sort-marker" />}
+            </MNButton>
+
+            <IonModal
+              isOpen={openSortModal}
+              onDidDismiss={() => setOpenSortModal(false)}
+              className="mn-dt-sort-modal"
+              mode="ios"
+              backdropDismiss={true}
+              breakpoints={[0.25, 0.75, 1]}
+              initialBreakpoint={1}
+            >
+              <IonHeader translucent>
+                <IonToolbar>
+                  <IonTitle>Sort Options</IonTitle>
+                  <IonButton
+                    slot="end"
+                    fill="clear"
+                    onClick={() => setOpenSortModal(false)}
+                  >
+                    <IonIcon icon={closeOutline} color="medium" />
+                  </IonButton>
+                </IonToolbar>
+              </IonHeader>
+              <div className="ion-padding">{renderSortOptions}</div>
+            </IonModal>
+          </>
+        ) : (
+          <IonSelect
+            mode="md"
+            className="mn-dt-sort-selection"
+            fill="outline"
+            interface="popover"
+            interfaceOptions={{
+              cssClass: "sort-select-popover",
+            }}
+            justify="start"
+            value={sort}
+            onIonChange={({ detail: { value } }) => setSort(value)}
+          >
+            <IonLabel 
+              className="mn-dt-sort-selection-label" 
+              slot="start" 
+              color="#60656D"
+            >
+              <div className="mn-sort-label-marker">
+                <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
+                Sort
+                {sort && <div className="mn-sort-marker" />}
+              </div>
+              
+            </IonLabel>
             {sortOptions.map((option) => (
-              <IonSelectOption
-                key={option.value}
-                className="mn-dt-sort-select-option"
-                value={option.value}
-              >
+              <IonSelectOption key={option.value} value={option.value}>
                 {option.label}
               </IonSelectOption>
             ))}
-          </>
-          {!hideClearSelectOption && (
-            <IonSelectOption key={null} className="sort-clear" value={null}>
-              Clear
-            </IonSelectOption>
-          )}
-        </IonSelect>
+            {!hideClearSelectOption && (
+              <IonSelectOption key="clear" value={null}>
+                Clear
+              </IonSelectOption>
+            )}
+          </IonSelect>
+        )}
       </div>
-      <div className="mn-dt-filter-cntr">
+      <div className={`mn-dt-filter-cntr ${breakpoint}`}>
         <MNButton
           fill="clear"
           onClick={() => setOpenFilter(!openFilter)}
@@ -334,39 +383,44 @@ const MNDataTableFilterModal: FC<iMNDataTableFilter> = ({
             {!isEmpty(filterValues) && <div className="mn-filter-marker" />}
           </div>
         </MNButton>
-        <IonModal
-          isOpen={openFilter}
-          onDidDismiss={() => { setOpenFilter(false) }}
-          backdropDismiss={true}
-          className="mn-dt-filter-modal"
-          mode="ios"
-          breakpoints={[0.25, 0.75, 1]}
-          initialBreakpoint={1}
-        >
-          <IonHeader translucent>
-            <IonToolbar className="mn-dt-filter-modal-header">
-              <IonTitle slot="start" className="mn-dt-filter-modal-title">
-                Filter
-              </IonTitle>
-              <IonButton
-                fill="clear"
-                slot="end"
-                onClick={() => setOpenFilter(false)}
-              >
-                <IonIcon icon={closeOutline} color={"medium"} />
-              </IonButton>
-            </IonToolbar>
-          </IonHeader>
-          <div className="ion-padding">{renderForm}</div>
-        </IonModal>
-        {/* {openFilter && (
-          <IonModal className="ion-padding mn-dt-filter-content-fields">
-            {renderForm}
+        {breakpoint != "laptop" ? 
+          <IonModal
+            isOpen={openFilter}
+            onDidDismiss={() => { setOpenFilter(false) }}
+            backdropDismiss={true}
+            className="mn-dt-filter-modal"
+            mode="ios"
+            breakpoints={[0.25, 0.75, 1]}
+            initialBreakpoint={1}
+          >
+            <IonHeader translucent>
+              <IonToolbar className="mn-dt-filter-modal-header">
+                <IonTitle slot="start" className="mn-dt-filter-modal-title">
+                  Filter
+                </IonTitle>
+                <IonButton
+                  fill="clear"
+                  slot="end"
+                  onClick={() => setOpenFilter(false)}
+                >
+                  <IonIcon icon={closeOutline} color={"medium"} />
+                </IonButton>
+              </IonToolbar>
+            </IonHeader>
+            <div className="ion-padding">{renderForm}</div>
           </IonModal>
-        )} */}
+        :
+        <>
+          {openFilter && (
+            <div className="ion-padding mn-dt-filter-content-fields">
+              {renderForm}
+            </div>
+          )}
+        </>
+        }
       </div>
     </div>
   );
 };
 
-export default MNDataTableFilterModal;
+export default MNDataTableFilterV2;
