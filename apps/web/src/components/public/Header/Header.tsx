@@ -6,6 +6,8 @@ import ROUTES_URL from "routes/constants/routes";
 import MobileHeader from "./Mobile/Header";
 import { HeaderLogo } from "../../../assets";
 import DropdownButton from "./DropdownButton/DropdownButton";
+import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { isEmpty } from "lodash";
 
 const useBreakpoint = createBreakpoint({
   mobile: 350,
@@ -23,6 +25,27 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
   const breakpoint = useBreakpoint();
   const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
 
+  const flattenHostNameSlug = (hostname: string): string => {
+    // Match optional environment prefix, payor part, and customer suffix
+    const match = hostname.match(/^(dev-|uat-)?(.+?)(-customer)$/);
+
+    if (!match) return hostname; // fallback if format is unexpected
+
+    const env = match[1] || ""; // dev- or uat-
+    const payor = match[2].replace(/-/g, ""); // remove dashes from payor only
+    const suffix = match[3]; // -customer
+
+    return `${env}${payor}${suffix}`;
+  };
+
+  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
+  const urlHostname = flattenHostNameSlug(window.location.hostname);
+  const hostNamePrefix =
+    urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
+  const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
+  console.log("validSubDomain --- ", validSubDomain, hostNamePrefix);
+
+
   return isMobileandTablet ? (
     <MobileHeader hideItems={hideItems} />
   ) : (
@@ -35,7 +58,7 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
       >
         <HeaderLogo />
       </div>
-      {!hideItems && (
+      {!hideItems && !validSubDomain && (
         <nav className="landing-nav">
           <ul className="landing-nav-list">
             <li className="landing-nav-item">
