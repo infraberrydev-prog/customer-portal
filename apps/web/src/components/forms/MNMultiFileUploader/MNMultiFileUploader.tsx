@@ -37,7 +37,7 @@ export interface MNMultiFileUploaderProps {
 }
 
 const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
-const ALLOWED_FILE_SIZE = 2 * 1024;
+const ALLOWED_FILE_SIZE = 10 * 1024 * 1024;
 
 const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
   const { control, clearErrors, setError } = useFormContext();
@@ -60,21 +60,32 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     ...remainingProps
   } = props;
 
-  //todo: enable this when need to show file size
-  // const formatFileSize = (size: number) => {
-  //   const fileSizeInKB = (size / 1024).toFixed(2);
-  //   return `${fileSizeInKB} KB`;
-  // };
+  const formatFileSize = (size: number) => {
+    const fileSizeInKB = (size / 1024).toFixed(2);
+    return `${fileSizeInKB} KB`;
+  };
 
   const validateFiles = (files: FileList | null) => {
     if (files) {
+      const currentTotalSize = uploadedFiles.reduce(
+        (sum, file) => sum + file.size,
+        0
+      );
+      let newFilesSize = 0;
+
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-        if (file.size > 1024 * ALLOWED_FILE_SIZE) {
-          return `Each file must be less than ${ALLOWED_FILE_SIZE / 1024}MB.`;
-        }
+        newFilesSize += file.size;
+      }
+
+      if (currentTotalSize + newFilesSize > ALLOWED_FILE_SIZE) {
+        return "File size too large, upload a smaller file";
+      }
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
         if (!ALLOWED_FILE_TYPES.includes(file.type)) {
-          return "Only PNG, JPG, and PDF files are allowed.";
+          return "File type not supported, upload a valid file format (e.g. PDF, PNG, JPG)";
         }
       }
     }
@@ -94,12 +105,12 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
             ? { ...f, progress: Math.min(f.progress + 25, 100) }
             : f
         );
-        const isComplete = updatedFiles.every(f => f.progress >= 100);
+        const isComplete = updatedFiles.every((f) => f.progress >= 100);
         if (isComplete) {
           clearInterval(intervalId);
           props.onUploadComplete?.();
         }
-        onChange(updatedFiles); 
+        onChange(updatedFiles);
         return updatedFiles;
       });
     }, 500);
@@ -169,7 +180,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
           } else {
             setErrorMessage(validationError);
             setError(name, { type: "manual", message: validationError });
-            
+
             setTimeout(() => {
               updateSwiperHeight?.();
             }, 300);
@@ -193,8 +204,8 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
               >
                 {label}
                 {rules?.required && showRequiredMarker && (
-                <span className="required">*</span>
-              )}
+                  <span className="required">*</span>
+                )}
               </IonLabel>
             )}
             <div className={`mn-multi-file ${className} gap-8`}>
@@ -211,8 +222,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                 <UploadCloud />
                 <div className="mn-flex column item-center gap-4">
                   <IonLabel className="mn-helper-text">
-                    Accepted file types:{" "}
-                    <span className="bold">PDF</span>,{" "}
+                    Accepted file types: <span className="bold">PDF</span>,{" "}
                     <span className="bold">PNG</span>,{" "}
                     <span className="bold">JPG</span>
                   </IonLabel>
@@ -237,16 +247,13 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                 </MNButton>
               </div>
               {errorMessage && (
-                <IonText className="ion-no-margin" color="danger">
+                <IonText className="ion-no-margin mn-error-message">
                   <span>{errorMessage}</span>
                 </IonText>
               )}
             </div>
             {uploadedFiles.length > 0 && (
               <IonList className="mn-flex column gap-8">
-                <IonLabel className="mn-uploader-label">
-                  Uploaded files here (max. 20 files):
-                </IonLabel>
                 {uploadedFiles.map((file) => (
                   <div className="mn-file-card" key={file.id}>
                     <div className="mn-file-icon-ctnr">
@@ -259,7 +266,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                       <div className="mn-file-close-btn">
                         <IonLabel className="mn-file-name-label">
                           {file.name}
-                          {/* <p>{formatFileSize(file.size)}</p> */}
+                          <p>{formatFileSize(file.size)}</p>
                         </IonLabel>
                         <MNButton
                           className="mn-close-btn ion-no-padding ion-no-margin"
