@@ -89,6 +89,9 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
       showRequiredMarker: true,
       hideArrows: true,
       queryLoading: loadingBanks,
+      rules: {
+        required: "This field is required.",
+      },
       selectOptions: (BANK_DUMMY || []).map((item) => {
         return {
           value: item.id,
