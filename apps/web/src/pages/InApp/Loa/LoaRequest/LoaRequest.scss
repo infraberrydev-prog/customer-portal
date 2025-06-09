@@ -65,16 +65,10 @@
       background-color: white;
       border-radius: 10px;
       border: solid 1px #d6d7d8;
-      // padding: 24px 0 4px 0;
       width: 100%;
       // max-width: 680px;
-      // padding: 16px;
       &.mobile, &.tablet {
         padding: 16px 0 4px 0;
-
-        // &.step-0 {
-        //   padding: 16px 0 4px 0;
-        // }
       }
 
       &.laptop {
