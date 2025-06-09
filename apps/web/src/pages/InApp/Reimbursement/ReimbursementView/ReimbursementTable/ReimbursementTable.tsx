@@ -1,13 +1,13 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
+// import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useBreakpoint } from "utils/global";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { DEFAULT_MAX } from "utils/lib/validations";
 // import "./LoaTable.scss";
-import MNDataTable from "components/Table/MNDataTable/MNDataTable";
-import { ReimbursementViewColumns } from "./Columns";
+// import MNDataTable from "components/Table/MNDataTable/MNDataTable";
+// import { ReimbursementViewColumns } from "./Columns";
 import { useEffect } from "react";
 import MNPagination from "components/MNPagination/MNPagination";
 import { iReimbursementDetails } from "types/Reimbursement/Reimbursement";
@@ -15,6 +15,8 @@ import "./ReimbursementTable.scss";
 import { useNavigate } from "react-router-dom";
 import ROUTES_URL from "routes/constants/routes";
 import { RequestReimbursementIcon } from "assets/index";
+import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import { iCategoryType } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 
 const sampleLoaData: iReimbursementDetails[] = [
   {
@@ -120,6 +122,68 @@ const sampleLoaData: iReimbursementDetails[] = [
   },
 ];
 
+const claimType = [
+  {
+    categoryFilterLabel: "Claim Type",
+    categoriesCheck: [
+      {
+        label: `Consultation`,
+        name: "consultation",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Inpatient (IP)`,
+        name: "inpatient",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Pharmacy / Medicine`,
+        name: "pharmacy",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Optical`,
+        name: "optical",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Maternity`,
+        name: "maternity",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Dental`,
+        name: "dental",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  },
+] as iCategoryType[];
+
+const statusType = [
+  {
+    categoryFilterLabel: "Status",
+    categoriesCheck: [
+      {
+        label: `Submitted`,
+        name: "submitted",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Approved`,
+        name: "approved",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Declined`,
+        name: "declined",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  },
+] as iCategoryType[];
+
+
 const ReimbursementTable = () => {
   const { handleSetSearchValue, searchValue } =
     // const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
@@ -154,10 +218,10 @@ const ReimbursementTable = () => {
     });
   };
 
-  const renderTable = isMobile ? (
+  const renderTable = (
     <>
       {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
-      <div className="reimbursement-search mn-flex column item-center between gap-8">
+      <div className="reimbursement-search mn-flex row item-center between gap-8">
         <IonSearchbar
           placeholder="Search Member Name"
           className="mn-search-input at-search-input"
@@ -169,7 +233,9 @@ const ReimbursementTable = () => {
           maxlength={DEFAULT_MAX}
         />
 
-        <MNDataTableFilter
+        <MNDataTableFilterV2
+          topChkBoxList={claimType}
+          bottomChkBoxList={statusType}
           onFilterSubmitted={(filters) => {
             console.log(filters);
             // Handle filter submission
@@ -178,13 +244,13 @@ const ReimbursementTable = () => {
             // Handle sort selection
             console.log(sortOption);
           }}
-        ></MNDataTableFilter>
+        ></MNDataTableFilterV2>
 
         <MNButton
           className={`reim-button ${breakpoint}`}
           onClick={() => console.log()}
         >
-          <RequestReimbursementIcon className="loa-request-icon" />
+          <RequestReimbursementIcon className="reimbursement-request-icon" />
           Request Reimbursement
         </MNButton>
       </div>
@@ -192,7 +258,7 @@ const ReimbursementTable = () => {
         {sampleLoaData.map((loa, index) => (
           <MNButton
             key={index}
-            className={`mm-loa-view-button`}
+            className={`mm-reimbursement-view-button`}
             fill="outline"
             onClick={() => handleButtonClick(loa)}
           >
@@ -227,58 +293,11 @@ const ReimbursementTable = () => {
         displayPerPage={10}
       ></MNPagination>
     </>
-  ) : (
-    <>
-      <div className="reimbursement-search mn-flex item-center between">
-        <div className="mm-loa-search-left mn-flex row">
-          <IonSearchbar
-            placeholder="Search Member Name"
-            className="mn-search-input at-search-input"
-            onIonInput={({ detail: { value } }) => {
-              handleSetPage(1);
-              handleSetSearchValue(value ?? "");
-            }}
-            value={searchValue}
-            maxlength={DEFAULT_MAX}
-          />
-
-          <MNDataTableFilter
-            onFilterSubmitted={(filters) => {
-              console.log(filters);
-              // Handle filter submission
-            }}
-            handleSelectedSort={(sortOption) => {
-              // Handle sort selection
-              console.log(sortOption);
-            }}
-          ></MNDataTableFilter>
-        </div>
-
-        <MNButton
-          className={`reim-button ${breakpoint}`}
-          onClick={() => console.log()}
-        >
-          <RequestReimbursementIcon className="loa-request-icon" />
-          Request Reimbursement
-        </MNButton>
-      </div>
-      <MNDataTable columns={ReimbursementViewColumns} data={sampleLoaData} />
-
-      <MNPagination
-        totalRows={200}
-        currentPage={page ?? 1}
-        totalPages={10}
-        onNextPage={handleNextPage}
-        onPrevPage={handlePrevPage}
-        onPageClick={handPageClick}
-        displayPerPage={10}
-      ></MNPagination>
-    </>
   );
 
   return (
     <div className={`reimbursement-ctnr mn-flex column gap-16 ${breakpoint} `}>
-      <IonLabel className="custom-form-name mn-font-m bold">List of</IonLabel>
+      <IonLabel className="custom-form-name mn-font-m bold">List of Reimbursements</IonLabel>
       {renderTable}
     </div>
   );

@@ -63,8 +63,8 @@ interface iMNDataTableFilterV2 {
   onFilterSubmitted: (data: iFilterForm | null) => void;
   handleSelectedSort: (value: string) => void;
   onResetFilter?: () => void;
-  categoryChkBoxList?: iCategoryType[];
-  statusChkBoxList?: iCategoryType[];
+  topChkBoxList?: iCategoryType[];
+  bottomChkBoxList?: iCategoryType[];
   sortOptions?: iFormSearchDropdownProps[];
   className?: string | "";
   hideClearSelectOption?: boolean;
@@ -76,8 +76,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   handleSelectedSort,
   onResetFilter,
   sortOptions = DEFAULT_SORT_OPTIONS,
-  categoryChkBoxList,
-  statusChkBoxList,
+  topChkBoxList,
+  bottomChkBoxList,
   className,
   hideClearSelectOption,
 }) => {
@@ -137,7 +137,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     resetField("dateFrom", {
       defaultValue: "",
     });
-    categoryChkBoxList?.map((item) => {
+    topChkBoxList?.map((item) => {
       item.categoriesCheck?.map((chkbox) =>
         resetField(chkbox.name, {
           defaultValue: undefined,
@@ -145,7 +145,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       );
     });
     setElemId(`force_${Math.random()}`);
-    statusChkBoxList?.map((item) => {
+    bottomChkBoxList?.map((item) => {
       item.categoriesCheck?.map((chkbox) =>
         resetField(chkbox.name, {
           defaultValue: undefined,
@@ -238,7 +238,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       <div className="mn-filter-contents" ref={filterRef}>        
         <FormProvider {...useFormMethods}>
           <div className="mn-flex gap-16 column filter-section">
-            {categoryChkBoxList?.map((catItem, i) => (
+            {topChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
                 <div className="filter-content-header">
                   {catItem.categoryFilterLabel}
@@ -265,13 +265,13 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             </div>
           </div>
           <div className="mn-flex gap-16 column">
-            {statusChkBoxList?.map((statusItem, i) => (
+            {bottomChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
                 <div className="filter-content-header">
-                  {statusItem.categoryFilterLabel}
+                  {catItem.categoryFilterLabel}
                 </div>
                 <div className="filter-checkbox-list" key={elemId}>
-                  {statusItem.categoriesCheck?.map((chkbox, x) => (
+                  {catItem.categoriesCheck?.map((chkbox, x) => (
                     <MNFormCheckbox key={x} {...chkbox} />
                   ))}
                 </div>

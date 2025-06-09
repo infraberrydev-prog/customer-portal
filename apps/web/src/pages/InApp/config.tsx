@@ -82,6 +82,7 @@ export const PAYOR_ALLOWED_URLS = [
   ROUTES_URL.loa.view,
   ROUTES_URL.loa.viewDetails,
   ROUTES_URL.reimbursement.request,
+  ROUTES_URL.reimbursement.view,
   ROUTES_URL.reimbursement.viewDetails,
 ];
 

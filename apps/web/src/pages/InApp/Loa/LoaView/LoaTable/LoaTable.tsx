@@ -100,38 +100,23 @@ const sampleLoaData: iLoaDetails[] = [
   },
 ];
 
-const claimType = [
+const coverageType = [
   {
-    categoryFilterLabel: "Claim Type",
+    categoryFilterLabel: "Coverage Type",
     categoriesCheck: [
+      {
+        label: `Procedure`,
+        name: "procedure",
+        className: "ion-no-padding ion-no-margin",
+      },
       {
         label: `Consultation`,
         name: "consultation",
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `Inpatient (IP)`,
-        name: "inpatient",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: `Pharmacy / Medicine`,
-        name: "pharmacy",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: `Optical`,
-        name: "optical",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
         label: `Maternity`,
         name: "maternity",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: `Dental`,
-        name: "dental",
         className: "ion-no-padding ion-no-margin",
       },
     ],
@@ -143,15 +128,15 @@ const statusType = [
     categoryFilterLabel: "Status",
     categoriesCheck: [
       {
-        label: `Submitted`,
-        name: "submitted",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
         label: `Approved`,
         name: "approved",
         className: "ion-no-padding ion-no-margin",
       },
+      {
+        label: `Submitted`,
+        name: "submitted",
+        className: "ion-no-padding ion-no-margin",
+      },      
       {
         label: `Declined`,
         name: "declined",
@@ -215,8 +200,8 @@ const LoaTable = () => {
         />
 
         <MNDataTableFilterV2
-          categoryChkBoxList={claimType}
-          statusChkBoxList={statusType}
+          topChkBoxList={statusType}
+          bottomChkBoxList={coverageType}
           hideDateRange={true}
           onFilterSubmitted={(filters) => {
             console.log(filters);
@@ -226,18 +211,18 @@ const LoaTable = () => {
             // Handle sort selection
             console.log(sortOption);
           }}
-        ></MNDataTableFilterV2>
+        />
+        <MNButton
+          className={`loa-button ${breakpoint}`}
+          onClick={() => console.log()}
+        >
+          <LoaRequestIcon className="loa-request-icon" />
+          Request LOA
+        </MNButton>
       </div>
       <div className="mn-flex gap-16 column">
         {sampleLoaData?.length ? ( // to do: update when api is ready
           <>
-            <MNButton
-              className={`loa-button ${breakpoint}`}
-              onClick={() => console.log()}
-            >
-              <LoaRequestIcon className="loa-request-icon" />
-              Request LOA
-            </MNButton>
             {sampleLoaData.map((loa, index) => (
               <MNButton
                 key={index}
