@@ -76,6 +76,7 @@ import LoaSidebarIcon from "./loa-sidebar-icon.svg?react";
 import ReimbursementSidebarIcon from "./reimbursement-sidebar-icon.svg?react";
 import NoLoaFound from "./no-loa-found.svg?react";
 import RequestReimbursementIcon from "./request-reimbursement.svg?react";
+import DatePicker from "./date-picker.svg?react";
 
 export {
   MNIWatermark,
@@ -151,4 +152,5 @@ export {
   ReimbursementSidebarIcon,
   NoLoaFound,
   RequestReimbursementIcon,
+  DatePicker,
 };
