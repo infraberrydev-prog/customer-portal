@@ -15,6 +15,8 @@ import MNPagination from "components/MNPagination/MNPagination";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
+import MNDataTable from "components/Table/MNDataTable/MNDataTable";
+import { ViewLoaColumns } from "./Columns";
 
 const sampleLoaData: iLoaDetails[] = [
   {
@@ -136,7 +138,7 @@ const statusType = [
         label: `Submitted`,
         name: "submitted",
         className: "ion-no-padding ion-no-margin",
-      },      
+      },
       {
         label: `Declined`,
         name: "declined",
@@ -184,7 +186,7 @@ const LoaTable = () => {
     </>
   );
 
-  const renderTable = (
+  const renderTable = isMobile ? (
     <>
       {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
       <div className="mm-loa-search mn-flex row item-center between gap-8">
@@ -267,6 +269,56 @@ const LoaTable = () => {
           renderNoData
         )}
       </div>
+    </>
+  ) : (
+    <>
+      <div className="reimbursement-search mn-flex item-center between">
+        <div className="mm-loa-search-left mn-flex row">
+          <IonSearchbar
+            placeholder="Search Member Name"
+            className="mn-search-input at-search-input"
+            onIonInput={({ detail: { value } }) => {
+              handleSetPage(1);
+              handleSetSearchValue(value ?? "");
+            }}
+            value={searchValue}
+            maxlength={DEFAULT_MAX}
+          />
+
+          <MNDataTableFilterV2
+            topChkBoxList={statusType}
+            bottomChkBoxList={coverageType}
+            hideDateRange={true}
+            onFilterSubmitted={(filters) => {
+              console.log(filters);
+              // Handle filter submission
+            }}
+            handleSelectedSort={(sortOption) => {
+              // Handle sort selection
+              console.log(sortOption);
+            }}
+          />
+        </div>
+
+        <MNButton
+          className={`loa-button ${breakpoint}`}
+          onClick={() => console.log()}
+        >
+          <LoaRequestIcon className="loa-request-icon" />
+          Request LOA
+        </MNButton>
+      </div>
+      <MNDataTable columns={ViewLoaColumns} data={sampleLoaData} />
+
+      <MNPagination
+        totalRows={200}
+        currentPage={page ?? 1}
+        totalPages={10}
+        onNextPage={handleNextPage}
+        onPrevPage={handlePrevPage}
+        onPageClick={handPageClick}
+        displayPerPage={10}
+      ></MNPagination>
     </>
   );
 
