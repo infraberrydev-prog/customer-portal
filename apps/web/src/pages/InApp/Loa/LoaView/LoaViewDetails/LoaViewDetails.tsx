@@ -47,7 +47,7 @@ const LoaViewDetails: React.FC = () => {
         value: "Dr. Jacob Trinidad",
       },
       {
-        keyText: "Date of Availment",
+        keyText: "Expected Date of Availment",
         value: "01-JAN-2024",
       },
       { keyText: "Chief Complaint", value: "Frequent Nosebleed" },

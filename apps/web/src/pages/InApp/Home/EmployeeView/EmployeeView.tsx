@@ -63,6 +63,7 @@ const EmployeeView = () => {
   const {
     authUser,
     setIsPayor,
+    isDependentAccount,
     setIsDependentAccount,
     isPayor,
     // isDependentAccount

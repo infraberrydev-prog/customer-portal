@@ -274,7 +274,7 @@ const LoaTable = () => {
   return (
     <div className={`mm-view-loa mn-flex column gap-16 ${breakpoint} `}>
       <IonLabel className="custom-form-name mn-font-m bold">
-        LOA Request
+        List of LOAs
       </IonLabel>
       {renderTable}
     </div>
