@@ -178,12 +178,10 @@ const PrivateRoutes = () => {
             },
             {
               path: ROUTES_URL.loa.view,
-              // element: <ViewLoa />,
               element: <LoaView />,
             },
             {
               path: ROUTES_URL.loa.viewDetails,
-              // element: <ViewLoa />,
               element: <LoaViewDetails />,
             },
           ],

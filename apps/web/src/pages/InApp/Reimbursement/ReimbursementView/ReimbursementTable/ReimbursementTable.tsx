@@ -5,20 +5,20 @@ import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useBreakpoint } from "utils/global";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { DEFAULT_MAX } from "utils/lib/validations";
-// import "./LoaTable.scss";
-// import MNDataTable from "components/Table/MNDataTable/MNDataTable";
-// import { ReimbursementViewColumns } from "./Columns";
+import MNDataTable from "components/Table/MNDataTable/MNDataTable";
+import { ReimbursementViewColumns } from "./Columns";
 import { useEffect } from "react";
 import MNPagination from "components/MNPagination/MNPagination";
 import { iReimbursementDetails } from "types/Reimbursement/Reimbursement";
 import "./ReimbursementTable.scss";
 import { useNavigate } from "react-router-dom";
 import ROUTES_URL from "routes/constants/routes";
-import { RequestReimbursementIcon } from "assets/index";
+import { RequestReimbursementIcon, NoLoaFound } from "assets/index";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 
-const sampleLoaData: iReimbursementDetails[] = [
+const sampleReimData: iReimbursementDetails[] = [
   {
     memberName: "Joshua Miguel Abordo",
     accountType: "Primary",
@@ -203,6 +203,21 @@ const ReimbursementTable = () => {
   const isMobile = breakpoint !== "laptop";
   const navigate = useNavigate();
 
+  const renderNoData = (
+    <>
+      <div className="mn-flex gap-8 column loa-no-data">
+        <MNNoDataAvailable
+          icon={<NoLoaFound />}
+          text="Reimbursement Not Found"
+          description="Would you like to Request Reimbursement?"
+        />
+        <MNButton className="neutral" fill="outline" size="medium">
+          <IonLabel className="previous-text">Yes, Request Reimbursement</IonLabel>
+        </MNButton>
+      </div>
+    </>
+  );
+
   useEffect(() => {
     console.log(`ismobile: ${isMobile}`);
     console.log("breakpoint:", breakpoint);
@@ -218,7 +233,7 @@ const ReimbursementTable = () => {
     });
   };
 
-  const renderTable = (
+  const renderTable = isMobile ? (
     <>
       {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
       <div className="reimbursement-search mn-flex row item-center between gap-8">
@@ -232,7 +247,6 @@ const ReimbursementTable = () => {
           value={searchValue}
           maxlength={DEFAULT_MAX}
         />
-
         <MNDataTableFilterV2
           topChkBoxList={claimType}
           bottomChkBoxList={statusType}
@@ -244,8 +258,7 @@ const ReimbursementTable = () => {
             // Handle sort selection
             console.log(sortOption);
           }}
-        ></MNDataTableFilterV2>
-
+        />
         <MNButton
           className={`reim-button ${breakpoint}`}
           onClick={() => console.log()}
@@ -254,31 +267,32 @@ const ReimbursementTable = () => {
           Request Reimbursement
         </MNButton>
       </div>
+
       <div className="mn-flex gap-16 column">
-        {sampleLoaData.map((loa, index) => (
+        {sampleReimData.map((reim, index) => (
           <MNButton
             key={index}
             className={`mm-reimbursement-view-button`}
             fill="outline"
-            onClick={() => handleButtonClick(loa)}
+            onClick={() => handleButtonClick(reim)}
           >
             <div className="mn-flex column gap-4 button-content-wrapper align-left">
               <IonLabel className="mn-text no-weight-16 bold">
-                {`${loa.claimType} #${loa.claimNumber}`}
+                {`${reim.claimType} #${reim.claimNumber}`}
               </IonLabel>
               <IonLabel className="medium mn-key-text-no-weight ellipsis">
-                {loa.memberName}
+                {reim.memberName}
                 {/* todo: add isDependent here to remove when dependent login */}
               </IonLabel>
               <IonLabel className="medium mn-key-text-no-weight">
-                {loa.dateOfRequest}
+                {reim.dateOfRequest}
               </IonLabel>
             </div>
 
             <IonLabel
-              className={`mn-status-container ${loa.status.toLocaleLowerCase()}`}
+              className={`mn-status-container ${reim.status.toLocaleLowerCase()}`}
             >
-              {loa.status}
+              {reim.status}
             </IonLabel>
           </MNButton>
         ))}
@@ -291,7 +305,56 @@ const ReimbursementTable = () => {
         onPrevPage={handlePrevPage}
         onPageClick={handPageClick}
         displayPerPage={10}
-      ></MNPagination>
+      />
+    </>
+    ) : (
+    <>
+      {sampleReimData?.length ? (
+        <>
+          <div className="mm-reimbursement-search mn-flex item-center between">
+            <div className="mm-reimbursement-search-left mn-flex row">
+              <IonSearchbar
+                placeholder="Search Member Name"
+                className="mn-search-input at-search-input"
+                onIonInput={({ detail: { value } }) => {
+                  handleSetPage(1);
+                  handleSetSearchValue(value ?? "");
+                }}
+                value={searchValue}
+                maxlength={DEFAULT_MAX}
+              />
+
+              <MNDataTableFilterV2
+                onFilterSubmitted={(filters) => {
+                  console.log(filters);
+                }}
+                handleSelectedSort={(sortOption) => {
+                  console.log(sortOption);
+                }}
+              />
+              <MNButton
+                className={`reimbursement-button ${breakpoint}`}
+                onClick={() => console.log()}
+              >
+                <RequestReimbursementIcon className="reimbursement-request-icon" />
+                Request Reimbursement
+              </MNButton>
+            </div>
+            <MNDataTable columns={ReimbursementViewColumns} data={sampleReimData} />
+          </div>
+          <MNPagination
+            totalRows={200}
+            currentPage={page ?? 1}
+            totalPages={10}
+            onNextPage={handleNextPage}
+            onPrevPage={handlePrevPage}
+            onPageClick={handPageClick}
+            displayPerPage={10}
+          />
+        </>
+      ) : (
+        renderNoData
+      )}
     </>
   );
 
