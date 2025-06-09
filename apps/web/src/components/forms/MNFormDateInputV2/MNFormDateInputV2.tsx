@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect, Suspense } from "react";
 import isEmpty from "lodash/isEmpty";
-import { IonInput, IonLabel, IonIcon } from "@ionic/react";
-import { calendarOutline } from "ionicons/icons";
+import { IonInput, IonLabel } from "@ionic/react";
 import {
   Controller,
   useFormContext,
@@ -16,6 +15,7 @@ import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import { useFormsStore } from "../../../stores/global/forms";
 import CustomSelect from "./CustomSelect/CustomSelect";
 import { useWindowSize } from "react-use";
+import { DatePicker } from "assets/index";
 
 // Enable strict format parsing in dayjs
 dayjs.extend(customParseFormat);
@@ -237,10 +237,7 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
               errorText={errors[name]?.message as string}
             >
               <div slot="label" className="mn-label-slot-container">
-                <IonIcon
-                  icon={calendarOutline}
-                  color="medium"
-                  className="mn-v2-calender-icon"
+                <DatePicker
                   onClick={() => !disabled && setDropdownOpen(!dropdownOpen)}
                 />
               </div>
