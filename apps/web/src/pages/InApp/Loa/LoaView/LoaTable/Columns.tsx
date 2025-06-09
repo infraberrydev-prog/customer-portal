@@ -17,7 +17,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
       return (
         <Link
         className="mn-link-style"
-        to={ROUTES_URL.loaRequest.viewDetails}
+        to={ROUTES_URL.loa.viewDetails}
         state={{
           // requestType: row.original.claimType,
           requestId: row.original.claimNumber,

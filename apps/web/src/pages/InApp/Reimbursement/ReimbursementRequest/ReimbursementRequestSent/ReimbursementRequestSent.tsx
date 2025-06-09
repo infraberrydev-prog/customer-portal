@@ -38,7 +38,7 @@ const ReimbursementRequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
-            goTo(ROUTES_URL.reimbursementRequest.view);
+            goTo(ROUTES_URL.reimbursement.view);
           }}
         >
           <IonLabel className="primary">View Reimbursement Requests</IonLabel>

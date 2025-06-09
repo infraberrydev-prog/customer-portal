@@ -17,7 +17,7 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementDetails>[] 
         return (
           <Link
             className="mn-link-style"
-            to={ROUTES_URL.reimbursementRequest.viewDetails}
+            to={ROUTES_URL.reimbursement.viewDetails}
             state={{
               requestType: row.original.claimType,
               requestId: row.original.claimNumber,

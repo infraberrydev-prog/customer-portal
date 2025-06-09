@@ -53,12 +53,12 @@ const ROUTES_URL = {
     cancelSetup: "/account/cancel-setup",
     completedSetup: "/account/completed-setup",
   },
-  loaRequest: {
+  loa: {
     request: "/loa/request",
-    view: "/loa/view-loa",
-    viewDetails: "/loa/view-loa/details",
+    view: "/loa/view",
+    viewDetails: "/loa/view/details",
   },
-  reimbursementRequest: {
+  reimbursement: {
     request: "/reimbursement/request",
     view: "/reimbursement/view",
     viewDetails: "/reimbursement/view/details",

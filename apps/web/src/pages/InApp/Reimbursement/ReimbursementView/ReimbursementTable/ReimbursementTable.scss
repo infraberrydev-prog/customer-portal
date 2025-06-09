@@ -3,7 +3,7 @@
     max-height: 732px;
   }
   .reimbursement-search {
-    flex-wrap: wrap;
+    //flex-wrap: wrap;
 
     .reim-button {
       &.laptop {
@@ -14,7 +14,7 @@
         width: 100%;
       }
 
-      .loa-request-icon {
+      .reimbursement-request-icon {
         margin-right: 8px;
       }
     }
@@ -24,7 +24,7 @@
     }
   }
 
-  .mm-loa-view-button {
+  .mm-reimbursement-view-button {
     min-height: 124px;
     // padding: 16px;
     --background: #ffffff;
@@ -44,6 +44,15 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+  }
+}
+
+.mobile,
+.tablet {
+  .reimbursement-ctnr.mn-flex.column.gap-16 {
+    .reimbursement-search.mn-flex.row.item-center.between.gap-8 {
+      flex-direction: column;
     }
   }
 }

@@ -1,18 +1,20 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import { LoaRequestIcon, NoLoaFound } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
-import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
+// import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useBreakpoint } from "utils/global";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import "./LoaTable.scss";
-import MNDataTable from "components/Table/MNDataTable/MNDataTable";
-import { ViewLoaColumns } from "./Columns";
+// import MNDataTable from "components/Table/MNDataTable/MNDataTable";
+// import { ViewLoaColumns } from "./Columns";
 import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 
 const sampleLoaData: iLoaDetails[] = [
   {
@@ -98,6 +100,52 @@ const sampleLoaData: iLoaDetails[] = [
   },
 ];
 
+const coverageType = [
+  {
+    categoryFilterLabel: "Coverage Type",
+    categoriesCheck: [
+      {
+        label: `Procedure`,
+        name: "procedure",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Consultation`,
+        name: "consultation",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Maternity`,
+        name: "maternity",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  },
+] as iCategoryType[];
+
+const statusType = [
+  {
+    categoryFilterLabel: "Status",
+    categoriesCheck: [
+      {
+        label: `Approved`,
+        name: "approved",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Submitted`,
+        name: "submitted",
+        className: "ion-no-padding ion-no-margin",
+      },      
+      {
+        label: `Declined`,
+        name: "declined",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  },
+] as iCategoryType[];
+
 const LoaTable = () => {
   const { handleSetSearchValue, searchValue } =
     // const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
@@ -136,10 +184,10 @@ const LoaTable = () => {
     </>
   );
 
-  const renderTable = isMobile ? (
+  const renderTable = (
     <>
       {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
-      <div className="mm-loa-search mn-flex column item-center between gap-8">
+      <div className="mm-loa-search mn-flex row item-center between gap-8">
         <IonSearchbar
           placeholder="Search Member Name"
           className="mn-search-input at-search-input"
@@ -151,7 +199,10 @@ const LoaTable = () => {
           maxlength={DEFAULT_MAX}
         />
 
-        <MNDataTableFilter
+        <MNDataTableFilterV2
+          topChkBoxList={statusType}
+          bottomChkBoxList={coverageType}
+          hideDateRange={true}
           onFilterSubmitted={(filters) => {
             console.log(filters);
             // Handle filter submission
@@ -161,17 +212,17 @@ const LoaTable = () => {
             console.log(sortOption);
           }}
         />
+        <MNButton
+          className={`loa-button ${breakpoint}`}
+          onClick={() => console.log()}
+        >
+          <LoaRequestIcon className="loa-request-icon" />
+          Request LOA
+        </MNButton>
       </div>
       <div className="mn-flex gap-16 column">
         {sampleLoaData?.length ? ( // to do: update when api is ready
           <>
-            <MNButton
-              className={`loa-button ${breakpoint}`}
-              onClick={() => console.log()}
-            >
-              <LoaRequestIcon className="loa-request-icon" />
-              Request LOA
-            </MNButton>
             {sampleLoaData.map((loa, index) => (
               <MNButton
                 key={index}
@@ -216,58 +267,6 @@ const LoaTable = () => {
           renderNoData
         )}
       </div>
-    </>
-  ) : (
-    <>
-      {sampleLoaData?.length ? (
-        <>
-          <div className="mm-loa-search mn-flex item-center between">
-            <div className="mm-loa-search-left mn-flex row">
-              <IonSearchbar
-                placeholder="Search Member Name"
-                className="mn-search-input at-search-input"
-                onIonInput={({ detail: { value } }) => {
-                  handleSetPage(1);
-                  handleSetSearchValue(value ?? "");
-                }}
-                value={searchValue}
-                maxlength={DEFAULT_MAX}
-              />
-
-              <MNDataTableFilter
-                onFilterSubmitted={(filters) => {
-                  console.log(filters);
-                }}
-                handleSelectedSort={(sortOption) => {
-                  console.log(sortOption);
-                }}
-              />
-            </div>
-
-            <MNButton
-              className={`loa-button ${breakpoint}`}
-              onClick={() => console.log()}
-            >
-              <LoaRequestIcon className="loa-request-icon" />
-              Request LOA
-            </MNButton>
-          </div>
-
-          <MNDataTable columns={ViewLoaColumns} data={sampleLoaData} />
-
-          <MNPagination
-            totalRows={200}
-            currentPage={page ?? 1}
-            totalPages={10}
-            onNextPage={handleNextPage}
-            onPrevPage={handlePrevPage}
-            onPageClick={handPageClick}
-            displayPerPage={10}
-          />
-        </>
-      ) : (
-        renderNoData
-      )}
     </>
   );
 

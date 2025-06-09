@@ -13,7 +13,7 @@
     max-height: 732px;
   }
   .mm-loa-search {
-    flex-wrap: wrap;
+    //flex-wrap: wrap;
 
     .loa-button {
       &.laptop {
@@ -54,6 +54,15 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+  }
+}
+
+.mobile,
+.tablet {
+  .mm-view-loa.mn-flex.column.gap-16 {
+    .mm-loa-search.mn-flex.row.item-center.between.gap-8 {
+      flex-direction: column;
     }
   }
 }

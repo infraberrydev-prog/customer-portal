@@ -7,7 +7,11 @@ import { usePageStore } from "../../stores/global/page";
 
 import "./InApp.scss";
 import { useMNSideMenuStore } from "../../components/MNSideMenu/store";
-import { EMPLOYEE_ALLOWED_URLS, EMPLOYEE_NAV_ITEMS } from "./config";
+import { 
+  EMPLOYEE_ALLOWED_URLS, 
+  EMPLOYEE_NAV_ITEMS,
+  PAYOR_ALLOWED_URLS,
+  PAYOR_NAV_ITEMS } from "./config";
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
@@ -24,6 +28,27 @@ const InApp: FC<iInApp> = ({ children }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
+  //const authUser = useAuthStore();
+  //const isPayor = isEmpty(authUser.authUser?.employmentInformation);
+  const {
+      authUser,
+      setIsPayor,
+      setIsDependentAccount,
+      isPayor,
+    } = useAuthStore();
+  
+     useEffect(() => {
+        const newIsPayor = Boolean(
+          authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+        );
+        setIsPayor(newIsPayor);
+    
+        const newIsDependentAccount = Boolean(
+          authUser?.accountDetails?.payor &&
+            authUser?.accountDetails?.accountType === "Dependent"
+        );
+        setIsDependentAccount(newIsDependentAccount);
+      }, [authUser, setIsPayor, setIsDependentAccount]);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
   const { userKppProfile } = useAuthStore((store) => {
@@ -39,8 +64,9 @@ const InApp: FC<iInApp> = ({ children }) => {
     }
   };
 
-  const memoEmployeeNavItems = useMemo(() => {
-    return EMPLOYEE_NAV_ITEMS.map((navItem) => {
+  const memoNavItems = useMemo(() => {
+    const navItems = isPayor ? PAYOR_NAV_ITEMS : EMPLOYEE_NAV_ITEMS;
+    return navItems.map((navItem) => {
       return navItem.url === ROUTES_URL.konsultaProfile.index
         ? ({
             ...navItem,
@@ -62,10 +88,10 @@ const InApp: FC<iInApp> = ({ children }) => {
 
   // TODO: RBAC move this - handle the HR / EMPLOYEE items here
   useEffect(() => {
-    setSideMenuItems(memoEmployeeNavItems);
+    setSideMenuItems(memoNavItems);
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
-    setUserAllowedUrls(EMPLOYEE_ALLOWED_URLS);
-  }, [memoEmployeeNavItems]);
+    setUserAllowedUrls(isPayor ? PAYOR_ALLOWED_URLS : EMPLOYEE_ALLOWED_URLS);
+  }, [memoNavItems]);
 
   return (
     <>

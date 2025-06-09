@@ -39,7 +39,7 @@ const RequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
-            goTo(ROUTES_URL.loaRequest.view);
+            goTo(ROUTES_URL.loa.view);
           }}
         >
           <IonLabel className="primary">View LOA Requests</IonLabel>

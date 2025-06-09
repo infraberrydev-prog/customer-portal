@@ -22,36 +22,32 @@ import {
 } from "services/memberManagement";
 import { useMemberAccountDetailsStore } from "./store";
 import {
-  // IdCard,
-  // DependentCard,
-  // Profile,
-  ReimbursementIcon,
-  LoaIcon,
-  LinkIdIcon,
+  IdCard,
+  DependentCard,
+  Profile,
 } from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
-// import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 
-// const HOME_OPTIONS = [
-//   {
-//     title: "View Your Verified IDs",
-//     url: ROUTES_URL.memberLinkedIds.index,
-//     logo: IdCard,
-//   },
-//   {
-//     title: "View Your Others IDs",
-//     // message: "Explore our range of products and services",
-//     url: ROUTES_URL.memberLinkedIds.index,
-//     logo: DependentCard,
-//   },
-//   {
-//     title: "View Your Profile",
-//     // message: "Update your personal information",
-//     url: ROUTES_URL.profile.index,
-//     logo: Profile,
-//   },
-// ];
+const HOME_OPTIONS_EMPLOYEE = [
+  {
+    title: "View Your Verified IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: IdCard,
+  },
+  {
+    title: "View Your Others IDs",
+    // message: "Explore our range of products and services",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: DependentCard,
+  },
+  {
+    title: "View Your Profile",
+    // message: "Update your personal information",
+    url: ROUTES_URL.profile.index,
+    logo: Profile,
+  },
+];
 
 const DEFAULT_CARD = [
   {
@@ -62,11 +58,10 @@ const DEFAULT_CARD = [
 const EmployeeView = () => {
   const {
     authUser,
-    setIsPayor,
+    // setIsPayor,
     isDependentAccount,
-    setIsDependentAccount,
+    // setIsDependentAccount,
     isPayor,
-    // isDependentAccount
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
@@ -82,25 +77,24 @@ const EmployeeView = () => {
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
-
   // const isDependentAccount =
   //   authUser &&
   //   authUser.accountDetails &&
   //   authUser.accountDetails.payor &&
   //   authUser.accountDetails.accountType === "Dependent";
 
-  useEffect(() => {
-    const newIsPayor = Boolean(
-      authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
-    );
-    setIsPayor(newIsPayor);
+  // useEffect(() => {
+  //   const newIsPayor = Boolean(
+  //     authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+  //   );
+  //   setIsPayor(newIsPayor);
 
-    const newIsDependentAccount = Boolean(
-      authUser?.accountDetails?.payor &&
-        authUser?.accountDetails?.accountType === "Dependent"
-    );
-    setIsDependentAccount(newIsDependentAccount);
-  }, [authUser, setIsPayor, setIsDependentAccount]);
+  //   const newIsDependentAccount = Boolean(
+  //     authUser?.accountDetails?.payor &&
+  //       authUser?.accountDetails?.accountType === "Dependent"
+  //   );
+  //   setIsDependentAccount(newIsDependentAccount);
+  // }, [authUser, setIsPayor, setIsDependentAccount]);
 
   // const HOME_OPTIONS_PAYOR = [
   //   {
@@ -131,25 +125,6 @@ const EmployeeView = () => {
   //     logo: Profile,
   //   },
   // ];
-
-  const HOME_OPTIONS_PAYOR = [
-    {
-      title: "Request Reimbursement",
-      url: ROUTES_URL.reimbursementRequest.request,
-      logo: ReimbursementIcon,
-    },
-    {
-      title: "Request LOA",
-      url: ROUTES_URL.loaRequest.request,
-      logo: LoaIcon,
-    },
-    {
-      title: "Link IDs",
-      // message: "Explore our range of products and services",
-      url: ROUTES_URL.memberLinkedIds.index,
-      logo: LinkIdIcon,
-    },
-  ];
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -243,7 +218,7 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {(isPayor ? HOME_OPTIONS_PAYOR : HOME_OPTIONS_PAYOR).map(
+            {HOME_OPTIONS_EMPLOYEE.map(
               (option, index) => (
                 <div className="employee-option" key={index}>
                   <IonLabel
