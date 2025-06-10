@@ -10,6 +10,8 @@ const ReimbursementRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
 
+  const isMobile = breakpoint !== "laptop";
+
   return (
     <div className={`mm-request-home mn-flex column gap-24 ${breakpoint}`}>
       <div className="icon-container">
@@ -24,7 +26,7 @@ const ReimbursementRequestSent = () => {
           track it on the Reimbursements page.
         </IonLabel>
       </div>
-      <div className="mn-flex column gap-12 custom-width-request">
+      <div className={`mn-flex w-full ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
         <MNButton
           size="medium"
           color="primary"

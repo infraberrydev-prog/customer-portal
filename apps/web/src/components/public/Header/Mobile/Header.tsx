@@ -6,6 +6,7 @@ import Menu from "./Menu/Menu";
 import { useLocation } from "react-use";
 import { usePageStore } from "../../../../stores/global/page";
 import { HeaderLogo } from "../../../../assets";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 interface iMobileHeader {
   hideItems?: boolean;
@@ -16,6 +17,7 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
   const { setDropdownClose } = usePageStore();
   const menuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const { validSubDomain } = useSubdomainValidator();
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -54,14 +56,16 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
       <div className="logo">
         <HeaderLogo />
       </div>
-      <div ref={menuRef}>
-        {!hideItems && (
-          <div className="burger-menu" onClick={toggleMenu}>
-            {isMenuOpen ? <IonIcon src={close} /> : <IonIcon src={menu} />}
-          </div>
-        )}
-        {isMenuOpen && <Menu />}
-      </div>
+      {!validSubDomain && (
+        <div ref={menuRef}>
+          {!hideItems && (
+            <div className="burger-menu" onClick={toggleMenu}>
+              {isMenuOpen ? <IonIcon src={close} /> : <IonIcon src={menu} />}
+            </div>
+          )}
+          {isMenuOpen && <Menu />}
+        </div>
+      )}
     </header>
   );
 };

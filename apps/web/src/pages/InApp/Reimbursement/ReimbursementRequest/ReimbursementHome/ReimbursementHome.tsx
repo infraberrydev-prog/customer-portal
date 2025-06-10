@@ -27,6 +27,9 @@ const ReimbursementHome = () => {
   const breakpoint = useBreakpoint();
   const { setReimbursementRequestor } = useReimbursementRequestInfoStore();
 
+
+  const isMobile = breakpoint !== "laptop";
+
   return (
     <div className={`mm-reimbursement-home mn-flex column gap-24 ${breakpoint}`}>
       <div className="mn-flex column gap-8">
@@ -63,6 +66,7 @@ const ReimbursementHome = () => {
         ))}
       </div>
       <MNButton
+        className={!isMobile ? "desktop-continue-button" : ""}
         disabled={selectedIndex === null}
         onClick={() => {
           setCurrentStep(1);

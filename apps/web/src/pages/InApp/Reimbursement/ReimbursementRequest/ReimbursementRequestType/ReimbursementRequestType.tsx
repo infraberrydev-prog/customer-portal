@@ -12,6 +12,7 @@ const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
   const { setReimbursementRequestType } = useReimbursementRequestInfoStore();
+  const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
     setCurrentStep(currentStep + 1);
@@ -60,10 +61,12 @@ const ReimbursementRequestType = () => {
           </MNButton>
         ))}
       </div>
-      <div className="mn-flex column gap-12">
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
+          className={!isMobile ? "desktop-continue-button" : ""}
+          disabled={selectedIndex === null}
           onClick={() => {
             handleNext();
           }}
@@ -71,7 +74,7 @@ const ReimbursementRequestType = () => {
           <IonLabel className="next-text"> Next </IonLabel>
         </MNButton>
         <MNButton
-          className="neutral"
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           fill="outline"
           size="medium"
           onClick={() => {
