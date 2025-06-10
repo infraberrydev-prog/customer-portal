@@ -16,6 +16,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
   const { reimbursementRequestor, reimbursementRequestType, uploadedDocuments } = useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
 
   console.log("documents: ", uploadedDocuments);
 
@@ -107,10 +108,11 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
           </MNAccordionWrapper>
         </div>
 
-        <div className="request-summary-buttons-container mn-flex column">
+        <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
           <MNButton
             size="medium"
             color="primary"
+            className={!isMobile ? "desktop-continue-button" : ""}
             onClick={() => {
               handleNext();
             }}
@@ -118,7 +120,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             <IonLabel className="next-text"> Submit </IonLabel>
           </MNButton>
           <MNButton
-            className="neutral"
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
             fill="outline"
             size="medium"
             onClick={() => {

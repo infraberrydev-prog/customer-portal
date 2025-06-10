@@ -15,6 +15,7 @@ const ReimbursementConfirmDetails = ({ updateSwiperHeight }: StepComponentProps)
     useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
     setReimbursementConfirmDetailsInfo(memberDetails);
@@ -91,10 +92,11 @@ const ReimbursementConfirmDetails = ({ updateSwiperHeight }: StepComponentProps)
         </div>
       </div>
 
-      <div className="mn-flex column gap-12">
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
+          className={!isMobile ? "desktop-continue-button" : ""}
           onClick={() => {
             handleNext();
           }}
@@ -102,7 +104,7 @@ const ReimbursementConfirmDetails = ({ updateSwiperHeight }: StepComponentProps)
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className="neutral"
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           fill="outline"
           size="medium"
           onClick={() => {

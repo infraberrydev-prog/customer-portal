@@ -27,6 +27,7 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
     useReimbursementRequestInfoStore();
     const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
   const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
@@ -198,16 +199,17 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
         <> {renderField()} </>
       )}
 
-      <div className="mn-flex column gap-12 confirm-bank-btn">
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
+          className={!isMobile ? "desktop-continue-button" : ""}
           disabled={!isFormReady}
           onClick={() => handleNext()}
         > <IonLabel className="next-text"> {isEditing ? "Save" : "Next"} </IonLabel>
         </MNButton>
         <MNButton
-          className="neutral"
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           fill="outline"
           size="medium"
           onClick={() => {
