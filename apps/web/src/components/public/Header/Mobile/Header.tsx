@@ -6,8 +6,7 @@ import Menu from "./Menu/Menu";
 import { useLocation } from "react-use";
 import { usePageStore } from "../../../../stores/global/page";
 import { HeaderLogo } from "../../../../assets";
-import { isEmpty } from "lodash";
-import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 interface iMobileHeader {
   hideItems?: boolean;
@@ -18,6 +17,7 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
   const { setDropdownClose } = usePageStore();
   const menuRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
+  const { validSubDomain } = useSubdomainValidator();
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -50,26 +50,6 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isMenuOpen]);
-
-  const flattenHostNameSlug = (hostname: string): string => {
-    // Match optional environment prefix, payor part, and customer suffix
-    const match = hostname.match(/^(dev-|uat-)?(.+?)(-customer)$/);
-
-    if (!match) return hostname; // fallback if format is unexpected
-
-    const env = match[1] || ""; // dev- or uat-
-    const payor = match[2].replace(/-/g, ""); // remove dashes from payor only
-    const suffix = match[3]; // -customer
-
-    return `${env}${payor}${suffix}`;
-  };
-
-  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
-  const urlHostname = flattenHostNameSlug(window.location.hostname);
-  const hostNamePrefix =
-    urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
-  const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
-  console.log("validSubDomain --- ", validSubDomain, hostNamePrefix);
 
   return (
     <header className="header">

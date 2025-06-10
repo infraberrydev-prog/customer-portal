@@ -26,7 +26,7 @@ import { isEmpty } from "lodash";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
-import { SUB_DOMAINS_SLUGS_CONFIG } from "../../../types/Global/constants";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -38,6 +38,7 @@ const LogIn = () => {
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
+  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
@@ -64,19 +65,6 @@ const LogIn = () => {
       goTo(ROUTES_URL.home.index);
     }
   }, [authUser]);
-
-  const flattenHostNameSlug = (hostname: string): string => {
-    // Match optional environment prefix, payor part, and customer suffix
-    const match = hostname.match(/^(dev-|uat-)?(.+?)(-customer)$/);
-
-    if (!match) return hostname; // fallback if format is unexpected
-
-    const env = match[1] || ""; // dev- or uat-
-    const payor = match[2].replace(/-/g, ""); // remove dashes from payor only
-    const suffix = match[3]; // -customer
-
-    return `${env}${payor}${suffix}`;
-  };
 
   // !note: uncomment below if testing in local machine to validate if subdomain is allowed or okay
   // const testDomain = [
@@ -131,13 +119,6 @@ const LogIn = () => {
 
   //   console.log("allowedSubdomains ---- ", allowedSubdomains);
   // }, []);
-
-  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
-  const urlHostname = flattenHostNameSlug(window.location.hostname);
-  const hostNamePrefix =
-    urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
-  const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
-  console.log("validSubDomain --- ", validSubDomain, hostNamePrefix);
 
   const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
     try {
