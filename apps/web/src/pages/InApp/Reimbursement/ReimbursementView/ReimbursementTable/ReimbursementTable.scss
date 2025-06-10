@@ -3,24 +3,30 @@
     max-height: 732px;
   }
   .mm-reimbursement-search {
-    flex-wrap: wrap;
-
-    .reim-button {
-      &.laptop {
-        max-width: 300px;
-      }
-      &.mobile,
-      &.tablet {
-        width: 100%;
-      }
-
-      .reimbursement-request-icon {
-        margin-right: 8px;
-      }
+    &.laptop {
+      flex-wrap: wrap;
     }
 
     .mn-search-input {
       padding: 0;
+      &.mobile,
+      &.tablet {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .reimbursement-button {
+    &.laptop {
+      max-width: 300px;
+    }
+    &.mobile,
+    &.tablet {
+      width: 100%;
+    }
+
+    .reimbursement-request-icon {
+      margin-right: 8px;
     }
   }
 
@@ -51,7 +57,7 @@
 .mobile,
 .tablet {
   .reimbursement-ctnr.mn-flex.column.gap-16 {
-    .reimbursement-search.mn-flex.row.item-center.between.gap-8 {
+    .mm-reimbursement-search.mn-flex.row.item-center.between.gap-8 {
       flex-direction: column;
     }
   }

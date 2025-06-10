@@ -17,6 +17,8 @@ import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTabl
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import MNDataTable from "components/Table/MNDataTable/MNDataTable";
 import { ViewLoaColumns } from "./Columns";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 
 const sampleLoaData: iLoaDetails[] = [
   {
@@ -165,6 +167,7 @@ const LoaTable = () => {
   } = useMNPagination();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
+  const { goTo } = useNavigateAnimation();
 
   useEffect(() => {
     console.log(`ismobile: ${isMobile}`);
@@ -192,7 +195,7 @@ const LoaTable = () => {
       <div className="mm-loa-search mn-flex row item-center between gap-8">
         <IonSearchbar
           placeholder="Search Member Name"
-          className="mn-search-input at-search-input"
+          className={`mn-search-input at-search-input ${breakpoint}`}
           onIonInput={({ detail: { value } }) => {
             handleSetPage(1);
             handleSetSearchValue(value ?? "");
@@ -216,7 +219,9 @@ const LoaTable = () => {
         />
         <MNButton
           className={`loa-button ${breakpoint}`}
-          onClick={() => console.log()}
+          onClick={() => {
+            goTo(ROUTES_URL.loa.request);
+          }}
         >
           <LoaRequestIcon className="loa-request-icon" />
           Request LOA
@@ -302,7 +307,9 @@ const LoaTable = () => {
 
         <MNButton
           className={`loa-button ${breakpoint}`}
-          onClick={() => console.log()}
+          onClick={() => {
+            goTo(ROUTES_URL.loa.request);
+          }}
         >
           <LoaRequestIcon className="loa-request-icon" />
           Request LOA
