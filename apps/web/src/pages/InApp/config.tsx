@@ -71,10 +71,10 @@ export const EMPLOYEE_NAV_ITEMS = [
 
 export const PAYOR_ALLOWED_URLS = [
   ROUTES_URL.home.index,
-  // ROUTES_URL.memberLinkedIds.index,
-  // ROUTES_URL.memberLinkedIds.linkAnId,
-  // ROUTES_URL.memberLinkedIds.editAnId,
-  // ROUTES_URL.memberLinkedIds.verifyAnId,
+  ROUTES_URL.memberLinkedIds.index,
+  ROUTES_URL.memberLinkedIds.linkAnId,
+  ROUTES_URL.memberLinkedIds.editAnId,
+  ROUTES_URL.memberLinkedIds.verifyAnId,
   ROUTES_URL.profile.index,
   ROUTES_URL.member.index,
   // ROUTES_URL.member.certificate,
