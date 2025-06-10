@@ -15,18 +15,22 @@
   .mm-loa-search {
     //flex-wrap: wrap;
 
-    .loa-button {
-      &.laptop {
-        max-width: 160px;
-      }
-      &.mobile,
-      &.tablet {
-        width: 100%;
-      }
-    }
-
     .mn-search-input {
       padding: 0;
+      &.mobile,
+      &.tablet {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .loa-button {
+    &.laptop {
+      max-width: 160px;
+    }
+    &.mobile,
+    &.tablet {
+      width: 100%;
     }
   }
 

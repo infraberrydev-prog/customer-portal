@@ -17,6 +17,7 @@ import { RequestReimbursementIcon, NoLoaFound } from "assets/index";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 const sampleReimData: iReimbursementDetails[] = [
   {
@@ -183,7 +184,6 @@ const statusType = [
   },
 ] as iCategoryType[];
 
-
 const ReimbursementTable = () => {
   const { handleSetSearchValue, searchValue } =
     // const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
@@ -202,6 +202,7 @@ const ReimbursementTable = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const navigate = useNavigate();
+  const { goTo } = useNavigateAnimation();
 
   const renderNoData = (
     <>
@@ -212,7 +213,9 @@ const ReimbursementTable = () => {
           description="Would you like to Request Reimbursement?"
         />
         <MNButton className="neutral" fill="outline" size="medium">
-          <IonLabel className="previous-text">Yes, Request Reimbursement</IonLabel>
+          <IonLabel className="previous-text">
+            Yes, Request Reimbursement
+          </IonLabel>
         </MNButton>
       </div>
     </>
@@ -236,10 +239,10 @@ const ReimbursementTable = () => {
   const renderTable = isMobile ? (
     <>
       {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
-      <div className="reimbursement-search mn-flex row item-center between gap-8">
+      <div className="mm-reimbursement-search mn-flex row item-center between gap-8">
         <IonSearchbar
           placeholder="Search Member Name"
-          className="mn-search-input at-search-input"
+          className={`mn-search-input at-search-input ${breakpoint}`}
           onIonInput={({ detail: { value } }) => {
             handleSetPage(1);
             handleSetSearchValue(value ?? "");
@@ -259,14 +262,16 @@ const ReimbursementTable = () => {
             console.log(sortOption);
           }}
         />
-        <MNButton
-          className={`reim-button ${breakpoint}`}
-          onClick={() => console.log()}
-        >
-          <RequestReimbursementIcon className="reimbursement-request-icon" />
-          Request Reimbursement
-        </MNButton>
       </div>
+      <MNButton
+        className={`reimbursement-button ${breakpoint}`}
+        onClick={() => {
+          goTo(ROUTES_URL.reimbursement.request);
+        }}
+      >
+        <RequestReimbursementIcon className="reimbursement-request-icon" />
+        Request Reimbursement
+      </MNButton>
 
       <div className="mn-flex gap-16 column">
         {sampleReimData.map((reim, index) => (
@@ -307,11 +312,13 @@ const ReimbursementTable = () => {
         displayPerPage={10}
       />
     </>
-    ) : (
+  ) : (
     <>
       {sampleReimData?.length ? (
         <>
-          <div className="mm-reimbursement-search mn-flex item-center between">
+          <div
+            className={`mm-reimbursement-search mn-flex item-center between ${breakpoint}`}
+          >
             <div className="mm-reimbursement-search-left mn-flex row">
               <IonSearchbar
                 placeholder="Search Member Name"
@@ -332,15 +339,20 @@ const ReimbursementTable = () => {
                   console.log(sortOption);
                 }}
               />
-              <MNButton
-                className={`reimbursement-button ${breakpoint}`}
-                onClick={() => console.log()}
-              >
-                <RequestReimbursementIcon className="reimbursement-request-icon" />
-                Request Reimbursement
-              </MNButton>
             </div>
-            <MNDataTable columns={ReimbursementViewColumns} data={sampleReimData} />
+            <MNButton
+              className={`reimbursement-button ${breakpoint}`}
+              onClick={() => {
+                goTo(ROUTES_URL.reimbursement.request);
+              }}
+            >
+              <RequestReimbursementIcon className="reimbursement-request-icon" />
+              Request Reimbursement
+            </MNButton>
+            <MNDataTable
+              columns={ReimbursementViewColumns}
+              data={sampleReimData}
+            />
           </div>
           <MNPagination
             totalRows={200}
@@ -360,7 +372,9 @@ const ReimbursementTable = () => {
 
   return (
     <div className={`reimbursement-ctnr mn-flex column gap-16 ${breakpoint} `}>
-      <IonLabel className="custom-form-name mn-font-m bold">List of Reimbursements</IonLabel>
+      <IonLabel className="custom-form-name mn-font-m bold">
+        List of Reimbursements
+      </IonLabel>
       {renderTable}
     </div>
   );
