@@ -36,7 +36,7 @@ const HOME_OPTIONS_EMPLOYEE = [
     logo: IdCard,
   },
   {
-    title: "View Your Others IDs",
+    title: "View Your Other IDs",
     // message: "Explore our range of products and services",
     url: ROUTES_URL.memberLinkedIds.index,
     logo: DependentCard,
@@ -59,9 +59,9 @@ const EmployeeView = () => {
   const {
     authUser,
     // setIsPayor,
-    isDependentAccount,
+    // isDependentAccount,
     // setIsDependentAccount,
-    isPayor,
+    // isPayor,
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
@@ -228,11 +228,7 @@ const EmployeeView = () => {
                         setRenderPage(RENDER_PAGE_IDS.verified);
                       }
                       if (index == 1) {
-                        setRenderPage(
-                          isPayor && !isDependentAccount
-                            ? RENDER_PAGE_IDS.dependent
-                            : RENDER_PAGE_IDS.other
-                        );
+                        setRenderPage(RENDER_PAGE_IDS.other);
                       }
                       goTo(option.url);
                     }}
