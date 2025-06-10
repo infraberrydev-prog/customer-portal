@@ -15,6 +15,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
   const { reimbursementRequestType, setUploadedDocuments } = useReimbursementRequestInfoStore();
+  const isMobile = breakpoint !== "laptop";
 
   const methods = useForm<ReimbursementDocuments>({
     mode: "onChange",
@@ -79,17 +80,18 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           }}
         />
 
-        <div className="mn-flex column gap-12">
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
           <MNButton
             size="medium"
             color="primary"
+            className={!isMobile ? "desktop-continue-button" : ""}
             disabled={!isValid || isUploading}
             onClick={onNext}
           >
             <IonLabel className="next-text">Next</IonLabel>
           </MNButton>
           <MNButton
-            className="neutral"
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
             fill="outline"
             size="medium"
             onClick={() => {
