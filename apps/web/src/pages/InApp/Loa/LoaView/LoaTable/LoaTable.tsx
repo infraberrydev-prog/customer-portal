@@ -19,6 +19,7 @@ import MNDataTable from "components/Table/MNDataTable/MNDataTable";
 import { ViewLoaColumns } from "./Columns";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { useNavigate } from "react-router-dom";
 
 const sampleLoaData: iLoaDetails[] = [
   {
@@ -168,6 +169,7 @@ const LoaTable = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     console.log(`ismobile: ${isMobile}`);
@@ -188,6 +190,16 @@ const LoaTable = () => {
       </div>
     </>
   );
+
+  const handleButtonClick = (loa: iLoaDetails) => {
+    navigate(ROUTES_URL.reimbursement.viewDetails, {
+      state: {
+        requestType: loa.claimType,
+        requestId: loa.claimNumber,
+        status: loa.status,
+      },
+    });
+  };
 
   const renderTable = isMobile ? (
     <>
@@ -235,7 +247,7 @@ const LoaTable = () => {
                 key={index}
                 className="mm-loa-view-button"
                 fill="outline"
-                onClick={() => console.log(loa.claimNumber)}
+                onClick={() => handleButtonClick(loa)}
               >
                 <div className="mn-flex column gap-4 button-content-wrapper align-left">
                   <IonLabel className="mn-text no-weight-16 bold">
