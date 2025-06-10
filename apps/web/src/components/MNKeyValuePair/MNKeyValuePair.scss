@@ -1,10 +1,26 @@
 .mn-key-pair-container {
   width: 250px;
+  max-width: 100%;
   gap: 4px;
   display: flex;
   flex-direction: column;
+  &.custom-item {
+    width: 100%;
+  }
 }
 
 .mn-not-available {
   color: #a3a7ab;
+}
+
+.loa-custom {
+  line-height: 24px;
+}
+
+.loa-custom-title {
+  font-family: Nunito;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #666668;
 }

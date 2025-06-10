@@ -1,0 +1,34 @@
+.mm-loa-home {
+  padding: 0 16px 16px 16px;
+
+  &.laptop {
+    padding: 0 24px 24px 24px;
+  }
+
+  .custom-form-title {
+    line-height: 38px;
+  }
+
+  .custom-form-desc {
+    line-height: 24px;
+  }
+
+  .mm-loa-home-button {
+    min-height: 80px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    &.selected {
+      --background: #e7f7fd;
+      --border-color: #13adea !important;
+    }
+
+    .button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+  }
+  .mm-loa-page .mm-loa-container .mm-loa-container-swiper{
+    padding:16px;
+  }
+}

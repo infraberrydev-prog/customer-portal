@@ -12,6 +12,7 @@ import { isEmpty } from "lodash";
 
 import { IonCheckbox } from "@ionic/react";
 import { iAddress } from "types/User/users";
+import MNAccordionWrapper from "../../../../../components/MNAccordionWrapper/MNAccordionWrapper";
 
 const StepOneConfirm = () => {
   const breakpoint = useBreakpoint();
@@ -54,208 +55,227 @@ const StepOneConfirm = () => {
   return (
     <div className={`step-one-confirm ${breakpoint}`}>
       <div className="details-section">
-        <div className="details-section-title"> Member Information </div>
-        <div className="details-section-content">
-          <div className="mn-flex gap-8 column">
-            <div className="mn-flex gap-8 confirm-identity-row column">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="First Name"
-                value={formatToTitleCase(
-                  memberProfileDetails?.memberProfile.profile.personal.firstName
-                )}
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Last Name"
-                value={formatToTitleCase(
-                  memberProfileDetails?.memberProfile.profile.personal.lastName
-                )}
-              />
-            </div>
-            <div className="mn-flex gap-8 confirm-identity-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Middle Name"
-                value={formatToTitleCase(
-                  memberProfileDetails?.memberProfile.profile.personal.middleName
-                )}
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Extension / Suffix"
-                value={
-                  memberProfileDetails?.memberProfile.profile.personal.suffix
-                }
-              />
-            </div>
-            <div className="mn-flex gap-8 confirm-identity-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Gender"
-                value={
-                  memberProfileDetails?.memberProfile.profile.personal.gender
-                    .description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Date of Birth"
-                value={
-                  memberProfileDetails?.memberProfile.profile.personal.dateOfBirth
-                }
-              />
-            </div>
-            <div className="mn-flex gap-8 confirm-identity-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Civil Status"
-                value={
-                  memberProfileDetails?.memberProfile.profile.personal.civilStatus
-                    .description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Nationality"
-                value={
-                  memberProfileDetails?.memberProfile.profile.nationality
-                    .description
-                }
-              />
-            </div>
-            <div className="mn-flex gap-8 confirm-identity-row column">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Place of Birth - Country"
-                value={
-                  memberProfileDetails?.memberProfile.profile.placeOfBirth
-                    ?.country.description
-                }
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Place of Birth - Province"
-                value={
-                  memberProfileDetails?.memberProfile.profile.placeOfBirth
-                    ?.province.description
-                }
-              />
-            </div>
-            <div className="mn-flex gap-8 confirm-identity-row">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Place of Birth - Municipality / City"
-                value={
-                  memberProfileDetails?.memberProfile.profile.placeOfBirth
-                    ?.cityMunicipality.description
-                }
-              />
+        <MNAccordionWrapper
+          title="Member Information"
+          defaultOpen={true}
+          classStyles="profile-setup-accordion"
+        >
+          <div className="details-section-content">
+            <div className="mn-flex gap-8 column">
+              <div className="mn-flex gap-8 confirm-identity-row column">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="First Name"
+                  value={formatToTitleCase(
+                    memberProfileDetails?.memberProfile.profile.personal
+                      .firstName
+                  )}
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Last Name"
+                  value={formatToTitleCase(
+                    memberProfileDetails?.memberProfile.profile.personal
+                      .lastName
+                  )}
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-row">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Middle Name"
+                  value={formatToTitleCase(
+                    memberProfileDetails?.memberProfile.profile.personal
+                      .middleName
+                  )}
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Extension / Suffix"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.personal.suffix
+                  }
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-row">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Gender"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.personal.gender
+                      .description
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Date of Birth"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.personal
+                      .dateOfBirth
+                  }
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-row">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Civil Status"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.personal
+                      .civilStatus.description
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Nationality"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.nationality
+                      .description
+                  }
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-row column">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Place of Birth - Country"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.placeOfBirth
+                      ?.country.description
+                  }
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Place of Birth - Province"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.placeOfBirth
+                      ?.province.description
+                  }
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-row">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Place of Birth - Municipality / City"
+                  value={
+                    memberProfileDetails?.memberProfile.profile.placeOfBirth
+                      ?.cityMunicipality.description
+                  }
+                />
+              </div>
             </div>
           </div>
-        </div>
+        </MNAccordionWrapper>
       </div>
       {hasEmploymentInfo && (
         <div className="details-section">
-          <div className="details-section-title"> Employment Information </div>
-          <div className="details-section-content">
-            <div className="mn-flex gap-8 confirm-identity-column">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Employee ID"
-                value={employeeId}
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Hire Date"
-                value={dateHired}
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Work Contact Number"
-                value={formatContactNumber(workMobileNumber ?? "")}
-              />
+          <MNAccordionWrapper
+            title="Employment Information"
+            defaultOpen={true}
+            classStyles="profile-setup-accordion"
+          >
+            <div className="details-section-content">
+              <div className="mn-flex gap-8 confirm-identity-column">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Employee ID"
+                  value={employeeId}
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Hire Date"
+                  value={dateHired}
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Work Contact Number"
+                  value={formatContactNumber(workMobileNumber ?? "")}
+                />
+              </div>
+              <div className="mn-flex gap-8 confirm-identity-column">
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Position"
+                  value={position}
+                />
+                <MNKeyValuePair
+                  className="row-item"
+                  keyText="Work Email Address"
+                  value={workEmailAddress}
+                />
+              </div>
             </div>
-            <div className="mn-flex gap-8 confirm-identity-column">
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Position"
-                value={position}
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Work Email Address"
-                value={workEmailAddress}
-              />
-            </div>
-          </div>
+          </MNAccordionWrapper>
         </div>
       )}
       {memberProfileDetails &&
         memberProfileDetails?.memberProfile.accountDetails &&
         memberProfileDetails?.memberProfile.accountDetails.accountNumber && (
           <div className="details-section">
-            <div className="details-section-title">Account Details</div>
-            <div className="details-section-content account">
-              <div className="mn-flex column gap-8 w-full">
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Account Number"
-                  value={
-                    memberProfileDetails?.memberProfile.accountDetails
-                      ?.accountNumber
-                      ? memberProfileDetails?.memberProfile.accountDetails?.accountNumber?.toString()
-                      : ""
-                  }
-                />
-                <div className="mn-flex gap-8 w-full">
+            <MNAccordionWrapper
+              title="Account Details"
+              defaultOpen={true}
+              classStyles="profile-setup-accordion"
+            >
+              <div className="details-section-content account">
+                <div className="mn-flex column gap-8 w-full">
                   <MNKeyValuePair
                     className="row-item"
-                    keyText="Account Type"
+                    keyText="Account Number"
                     value={
                       memberProfileDetails?.memberProfile.accountDetails
-                        ?.accountType
+                        ?.accountNumber
+                        ? memberProfileDetails?.memberProfile.accountDetails?.accountNumber?.toString()
+                        : ""
                     }
                   />
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Coverage Start Date"
-                    value={
-                      memberProfileDetails?.memberProfile.accountDetails
-                        ?.coverageStartDate ?? ""
-                    }
-                  />
-                </div>
-                <div className="mn-flex gap-8 w-full">
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Coverage End Date"
-                    value={
-                      memberProfileDetails?.memberProfile.accountDetails
-                        ?.coverageEndDate
-                    }
-                  />
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Plan Type"
-                    value={
-                      memberProfileDetails?.memberProfile.accountDetails
-                        ?.planType
-                    }
-                  />
-                </div>
-                <div className="mn-flex gap-8 w-full">
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Maximum Coverage Limit"
-                    value={formatCurrency(
-                      memberProfileDetails?.memberProfile.accountDetails
-                        ?.maximumCoverageLimit
-                    )}
-                  />
+                  <div className="mn-flex gap-8 w-full">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Account Type"
+                      value={
+                        memberProfileDetails?.memberProfile.accountDetails
+                          ?.accountType
+                      }
+                    />
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Coverage Start Date"
+                      value={
+                        memberProfileDetails?.memberProfile.accountDetails
+                          ?.coverageStartDate ?? ""
+                      }
+                    />
+                  </div>
+                  <div className="mn-flex gap-8 w-full">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Coverage End Date"
+                      value={
+                        memberProfileDetails?.memberProfile.accountDetails
+                          ?.coverageEndDate
+                      }
+                    />
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Plan Type"
+                      value={
+                        memberProfileDetails?.memberProfile.accountDetails
+                          ?.planType
+                      }
+                    />
+                  </div>
+                  <div className="mn-flex gap-8 w-full">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Maximum Coverage Limit"
+                      value={formatCurrency(
+                        memberProfileDetails?.memberProfile.accountDetails
+                          ?.maximumCoverageLimit
+                      )}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            </MNAccordionWrapper>
           </div>
         )}
 
@@ -266,55 +286,60 @@ const StepOneConfirm = () => {
             .code
         ) && (
           <div className="details-section">
-            <div className="details-section-title"> Current Address </div>
-            <div className="details-section-content">
-              <div className="address-details-container">
-                <MNKeyValuePair
-                  className="row-item full"
-                  keyText="Street Address"
-                  value={formatToTitleCase(
-                    memberProfileDetails?.memberProfile.address?.currentAddress
-                      .streetAddress
-                  )}
-                />
-                <div className="mn-flex gap-8 address-row column">
+            <MNAccordionWrapper
+              title="Current Address"
+              defaultOpen={true}
+              classStyles="profile-setup-accordion"
+            >
+              <div className="details-section-content">
+                <div className="address-details-container">
                   <MNKeyValuePair
-                    className="row-item"
-                    keyText="Province"
-                    value={
+                    className="row-item full"
+                    keyText="Street Address"
+                    value={formatToTitleCase(
                       memberProfileDetails?.memberProfile.address
-                        ?.currentAddress.province.description
-                    }
+                        ?.currentAddress.streetAddress
+                    )}
                   />
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Municipality / City"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.currentAddress.cityMunicipality.description
-                    }
-                  />
-                </div>
-                <div className="mn-flex gap-8 address-row">
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Barangay"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.currentAddress.barangay.description
-                    }
-                  />
-                  <MNKeyValuePair
-                    className="row-item"
-                    keyText="Zip Code"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.currentAddress.zipCode
-                    }
-                  />
+                  <div className="mn-flex gap-8 address-row column">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Province"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.currentAddress.province.description
+                      }
+                    />
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Municipality / City"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.currentAddress.cityMunicipality.description
+                      }
+                    />
+                  </div>
+                  <div className="mn-flex gap-8 address-row">
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Barangay"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.currentAddress.barangay.description
+                      }
+                    />
+                    <MNKeyValuePair
+                      className="row-item"
+                      keyText="Zip Code"
+                      value={
+                        memberProfileDetails?.memberProfile.address
+                          ?.currentAddress.zipCode
+                      }
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            </MNAccordionWrapper>
           </div>
         )}
 
@@ -325,99 +350,109 @@ const StepOneConfirm = () => {
             ?.province.code
         ) && (
           <div className="details-section">
-            <div className="details-section-title"> Permanent Address </div>
-            <div className="details-section-content">
-              {isSameAddress(
-                memberProfileDetails?.memberProfile.address.currentAddress,
-                memberProfileDetails?.memberProfile.address.permanentAddress
-              ) ? (
-                <div className="address-same">
-                  <IonCheckbox
-                    className="mn-checkbox"
-                    mode="md"
-                    checked={true}
-                    disabled={true}
-                    role="mn-checkbox"
-                    labelPlacement="end"
-                  />{" "}
-                  Same as current address
-                </div>
-              ) : (
-                <div className="address-details-container">
-                  <MNKeyValuePair
-                    className="row-item full"
-                    keyText="Street Address"
-                    value={
-                      memberProfileDetails?.memberProfile.address
-                        ?.permanentAddress.streetAddress
-                    }
-                  />
-                  <div className="mn-flex gap-8 address-row">
-                    <MNKeyValuePair
-                      className="row-item"
-                      keyText="Province"
-                      value={
-                        memberProfileDetails?.memberProfile.address
-                          ?.permanentAddress.province.description
-                      }
-                    />
-                    <MNKeyValuePair
-                      className="row-item"
-                      keyText="Municipality / City"
-                      value={
-                        memberProfileDetails?.memberProfile.address
-                          ?.permanentAddress.cityMunicipality.description
-                      }
-                    />
+            <MNAccordionWrapper
+              title="Permanent Address"
+              defaultOpen={true}
+              classStyles="profile-setup-accordion"
+            >
+              <div className="details-section-content">
+                {isSameAddress(
+                  memberProfileDetails?.memberProfile.address.currentAddress,
+                  memberProfileDetails?.memberProfile.address.permanentAddress
+                ) ? (
+                  <div className="address-same">
+                    <IonCheckbox
+                      className="mn-checkbox"
+                      mode="md"
+                      checked={true}
+                      disabled={true}
+                      role="mn-checkbox"
+                      labelPlacement="end"
+                    />{" "}
+                    Same as current address
                   </div>
-                  <div className="mn-flex gap-8 address-row">
+                ) : (
+                  <div className="address-details-container">
                     <MNKeyValuePair
-                      className="row-item"
-                      keyText="Barangay"
+                      className="row-item full"
+                      keyText="Street Address"
                       value={
                         memberProfileDetails?.memberProfile.address
-                          ?.permanentAddress.barangay.description
+                          ?.permanentAddress.streetAddress
                       }
                     />
-                    <MNKeyValuePair
-                      className="row-item"
-                      keyText="Zip Code"
-                      value={
-                        memberProfileDetails?.memberProfile.address
-                          ?.permanentAddress.zipCode
-                      }
-                    />
+                    <div className="mn-flex gap-8 address-row">
+                      <MNKeyValuePair
+                        className="row-item"
+                        keyText="Province"
+                        value={
+                          memberProfileDetails?.memberProfile.address
+                            ?.permanentAddress.province.description
+                        }
+                      />
+                      <MNKeyValuePair
+                        className="row-item"
+                        keyText="Municipality / City"
+                        value={
+                          memberProfileDetails?.memberProfile.address
+                            ?.permanentAddress.cityMunicipality.description
+                        }
+                      />
+                    </div>
+                    <div className="mn-flex gap-8 address-row">
+                      <MNKeyValuePair
+                        className="row-item"
+                        keyText="Barangay"
+                        value={
+                          memberProfileDetails?.memberProfile.address
+                            ?.permanentAddress.barangay.description
+                        }
+                      />
+                      <MNKeyValuePair
+                        className="row-item"
+                        keyText="Zip Code"
+                        value={
+                          memberProfileDetails?.memberProfile.address
+                            ?.permanentAddress.zipCode
+                        }
+                      />
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            </MNAccordionWrapper>
           </div>
         )}
       {hasEmergencyContactDetails && (
         <div className="details-section">
-          <div className="details-section-title">Emergency Contact Details</div>
-          <div className="details-section-content">
-            <div className="address-details-container">
-              <div className="mn-flex gap-8 address-row">
+          <MNAccordionWrapper
+            title="Emergency Contact Details"
+            defaultOpen={true}
+            classStyles="profile-setup-accordion"
+          >
+            <div className="details-section-content">
+              <div className="address-details-container">
+                <div className="mn-flex gap-8 address-row">
+                  <MNKeyValuePair
+                    className="row-item"
+                    keyText="Full Name"
+                    value={formatToTitleCase(name)}
+                  />
+                </div>
+                <div className="mn-flex gap-8 address-row"></div>
+                <MNKeyValuePair
+                  className="row-item emergency-address"
+                  keyText="Address"
+                  value={formatToTitleCase(address)}
+                />
                 <MNKeyValuePair
                   className="row-item"
-                  keyText="Full Name"
-                  value={formatToTitleCase(name)}
+                  keyText="Mobile Number"
+                  value={formatContactNumber(contactNumber ?? "")}
                 />
               </div>
-              <div className="mn-flex gap-8 address-row"></div>
-              <MNKeyValuePair
-                className="row-item emergency-address"
-                keyText="Address"
-                value={formatToTitleCase(address)}
-              />
-              <MNKeyValuePair
-                className="row-item"
-                keyText="Mobile Number"
-                value={formatContactNumber(contactNumber ?? "")}
-              />
             </div>
-          </div>
+          </MNAccordionWrapper>
         </div>
       )}
     </div>

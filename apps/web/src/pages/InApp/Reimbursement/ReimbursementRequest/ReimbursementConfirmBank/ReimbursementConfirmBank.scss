@@ -1,0 +1,75 @@
+.confirm-reimbursement-bank-container {
+  padding: 16px 24px;
+  height: auto;
+  
+  &.laptop {
+    padding: 24px 36px;
+  }
+
+  .mn-flex.gap-8.column {
+    width: 100%;
+  }
+  .next-text {
+    color: #ffffff;
+  }
+  .previous-text {
+    color: #383f49;
+  }
+
+  .confirm-bank-form-title-desc {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+    row-gap: 8px;
+    .confirm-bank-form-title {
+      font-size: 30px;
+    }
+    .description {
+      margin-top: 4px;
+      font-size: 16px;
+    }
+  }
+  
+  .confim-bank-edit a {
+    color: #13ADEA;
+    cursor: pointer;
+  }
+  
+  .confirm-bank-details {
+    .mn-input-label {
+      font-size: 14px;
+    }
+  }
+
+  .confirm-bank-disclaimer {
+    font-size: 13px;
+  }
+
+  .confirm-bank-acknowledge {
+    .chk-lbl-ctnr {
+      display: flex;
+      column-gap: 4px;    
+      .mn-checkbox-content.share-info-consent-chkbox {
+        .mn-chk-label-container ion-checkbox {
+          padding-top: 2px;
+        }
+      }
+      .mn-checkbox-content.mn-checkbox-content {
+        .mn-checkbox::part(container) {
+          height: 16px;
+          width: 16px;
+        }
+      }
+      .terms-policy {
+        font-size: 14px;
+        .text-terms-policy {
+          font-size: 14px;
+          font-weight: 600;
+          text-decoration: none;
+          cursor: pointer;
+          color: #13ADEA;
+        }
+      }
+    }
+  }
+}

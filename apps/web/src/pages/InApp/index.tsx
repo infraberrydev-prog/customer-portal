@@ -1,4 +1,4 @@
-import React, { FC, memo, Suspense, useEffect, useMemo, useRef } from "react";
+import React, { FC, memo, Suspense, useEffect, /*useMemo,*/ useRef } from "react";
 import { useBreakpoint } from "utils/global";
 import MNDesktopLayout from "../../components/MNDesktopLayout/MNDesktopLayout";
 import { MNDialog } from "../../components/MNDialog/MNDialog";
@@ -7,14 +7,18 @@ import { usePageStore } from "../../stores/global/page";
 
 import "./InApp.scss";
 import { useMNSideMenuStore } from "../../components/MNSideMenu/store";
-import { EMPLOYEE_ALLOWED_URLS, EMPLOYEE_NAV_ITEMS } from "./config";
+import { 
+  EMPLOYEE_ALLOWED_URLS, 
+  EMPLOYEE_NAV_ITEMS,
+  PAYOR_ALLOWED_URLS,
+  PAYOR_NAV_ITEMS } from "./config";
 import { useAuthStore } from "../../stores/global/auth";
-import { shallow } from "zustand/shallow";
+// import { shallow } from "zustand/shallow";
 import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
 import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMenu";
-import ROUTES_URL from "../../routes/constants/routes";
-import { isEmpty } from "lodash";
-import { iSideMenuItem } from "../../types/Global/global";
+// import ROUTES_URL from "../../routes/constants/routes";
+// import { isEmpty } from "lodash";
+// import { iSideMenuItem } from "../../types/Global/global";
 
 interface iInApp {
   children: React.ReactNode;
@@ -24,11 +28,32 @@ const InApp: FC<iInApp> = ({ children }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
+  //const authUser = useAuthStore();
+  //const isPayor = isEmpty(authUser.authUser?.employmentInformation);
+  const {
+    authUser,
+    setIsPayor,
+    setIsDependentAccount,
+    isPayor,
+  } = useAuthStore();
+
+  useEffect(() => {
+    const newIsPayor = Boolean(
+      authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+    );
+    setIsPayor(newIsPayor);
+
+    const newIsDependentAccount = Boolean(
+      authUser?.accountDetails?.payor &&
+        authUser?.accountDetails?.accountType === "Dependent"
+    );
+    setIsDependentAccount(newIsDependentAccount);
+  }, [authUser, setIsPayor, setIsDependentAccount]);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
-  const { userKppProfile } = useAuthStore((store) => {
-    return { userKppProfile: store.userKppProfile };
-  }, shallow);
+  // const { userKppProfile } = useAuthStore((store) => {
+  //   return { userKppProfile: store.userKppProfile };
+  // }, shallow);
 
   const { setSideMenuItems } = useMNSideMenuStore();
   const { setUserAllowedUrls } = useAuthStore();
@@ -39,16 +64,17 @@ const InApp: FC<iInApp> = ({ children }) => {
     }
   };
 
-  const memoEmployeeNavItems = useMemo(() => {
-    return EMPLOYEE_NAV_ITEMS.map((navItem) => {
-      return navItem.url === ROUTES_URL.konsultaProfile.index
-        ? ({
-            ...navItem,
-            disabled: isEmpty(userKppProfile),
-          } as iSideMenuItem)
-        : navItem;
-    });
-  }, [userKppProfile]);
+  // const memoNavItems = useMemo(() => {
+  //   const navItems = isPayor ? PAYOR_NAV_ITEMS : EMPLOYEE_NAV_ITEMS;
+  //   return navItems.map((navItem) => {
+  //     return navItem.url === ROUTES_URL.konsultaProfile.index
+  //       ? ({
+  //           ...navItem,
+  //           disabled: isEmpty(userKppProfile),
+  //         } as iSideMenuItem)
+  //       : navItem;
+  //   });
+  // }, [userKppProfile]);
 
   useEffect(() => {
     // window.scrollTo({ top: 0, behavior: "smooth" });
@@ -62,10 +88,11 @@ const InApp: FC<iInApp> = ({ children }) => {
 
   // TODO: RBAC move this - handle the HR / EMPLOYEE items here
   useEffect(() => {
-    setSideMenuItems(memoEmployeeNavItems);
+    setSideMenuItems(isPayor ? PAYOR_NAV_ITEMS : EMPLOYEE_NAV_ITEMS);
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
-    setUserAllowedUrls(EMPLOYEE_ALLOWED_URLS);
-  }, [memoEmployeeNavItems]);
+    setUserAllowedUrls(isPayor ? PAYOR_ALLOWED_URLS : EMPLOYEE_ALLOWED_URLS);
+    console.log("employee: ", EMPLOYEE_NAV_ITEMS);
+  }, [isPayor]);
 
   return (
     <>

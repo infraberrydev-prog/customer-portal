@@ -1,0 +1,99 @@
+import "./ReimbursementRequest.scss";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
+import { useBreakpoint } from "utils/global";
+import { useReimbursementRequestInfoStore } from "./useReimbursmentRequestInfoStore";
+import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
+
+import MNBackButton from "components/MNBackButton/MNBackButton";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
+import ReimbursementHome from "./ReimbursementHome/ReimbursementHome";
+import ReimbursementConfirmDetails from "./ReimbursementConfirmDetails/ReimbursementConfirmDetails";
+import ReimbursementConfirmBank from "./ReimbursementConfirmBank/ReimbursementConfirmBank";
+import ReimbursementRequestType from "./ReimbursementRequestType/ReimbursementRequestType";
+import ReimbursementUpload from "./ReimbursementUpload/ReimbursementUpload";
+import ReimbursementRequestSummary from "./ReimbursementRequestSummary/ReimbursementRequestSummary";
+import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRequestSent";
+
+const ReimbursementRequest = () => {
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
+  const swiper = useRef<SwiperRef>(null);
+  const breakpoint = useBreakpoint();
+  const { currentStep, setCurrentStep, totalSteps } = useMNProgressStepperStore();
+  const { reimbursementSteps, setReimbursementSteps, cleanUpStore } = useReimbursementRequestInfoStore();
+  const defaultSteps = [
+    ReimbursementHome, 
+    ReimbursementConfirmDetails, 
+    ReimbursementConfirmBank, 
+    ReimbursementRequestType,
+    ReimbursementUpload,
+    ReimbursementRequestSummary,
+    ReimbursementRequestSent,
+  ];
+
+  useEffect(() => {
+    if (swiperInstance && currentStep >= 0) {
+      swiperInstance.slideTo(currentStep);
+    }
+  }, [currentStep, swiperInstance]);
+
+  useEffect(() => {
+    return () => {
+      setCurrentStep(0); //todo: add clean up
+      cleanUpStore();
+    };
+  }, []);
+
+  // Function to update swiper height
+  const updateSwiperHeight = () => {
+    if (swiperInstance) {
+      swiperInstance.updateAutoHeight();
+    }
+  };
+
+  useEffect(() => {
+    if (reimbursementSteps.length === 0) {
+      setReimbursementSteps(defaultSteps);
+    }
+  }, [defaultSteps, reimbursementSteps]);
+
+  const swiperSlides = useMemo(() => {
+    return reimbursementSteps.map((StepComponent, stepIndex) => (
+      <SwiperSlide key={stepIndex}>
+        <StepComponent updateSwiperHeight={updateSwiperHeight} />
+      </SwiperSlide>
+    ));
+  }, [reimbursementSteps, updateSwiperHeight]);
+
+  return (
+    <MNPageNavAnimation>
+      <div className={`mm-reimbursement-page ${breakpoint}`}>
+        <MNBackButton label="Back" />
+        <div className="mm-reimbursement-container">
+          <div className="mm-reimbursement-container-swiper">
+            {currentStep != 0 && currentStep <= totalSteps && (
+              <div className="mm-progress-stepper-wrapper">
+                <MNProgressStepper />
+              </div>
+            )}
+            <Swiper
+              className="swiper-setup-profile"
+              ref={swiper}
+              noSwiping={true}
+              allowTouchMove={false}
+              slidesPerView={1}
+              initialSlide={0}
+              autoHeight={true}
+              onSwiper={(instance) => setSwiperInstance(instance)}
+            >
+              {swiperSlides}
+            </Swiper>
+          </div>
+        </div>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+
+export default ReimbursementRequest;

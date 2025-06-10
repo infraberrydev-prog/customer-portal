@@ -124,6 +124,11 @@ ion-content::part(scroll) {
     line-height: 24px;
     letter-spacing: 0%;
   }
+  &.no-weight-16 {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0%;
+  }
   &.center {
     text-align: center;
   }
@@ -145,11 +150,30 @@ ion-content::part(scroll) {
   &.row {
     flex-direction: row;
   }
+  &.row-reverse {
+    flex-direction: row-reverse;
+    justify-content: start;
+  }
+  &.gap-4 {
+    gap: 4px;
+  }
   &.gap-8 {
     gap: 8px;
   }
+  &.gap-10 {
+    gap: 10px;
+  }
+  &.gap-12 {
+    gap: 12px;
+  }
   &.gap-16 {
     gap: 16px;
+  }
+  &.gap-24 {
+    gap: 24px;
+  }
+  &.gap-32 {
+    gap: 32px;
   }
   &.w-full {
     width: 100%;
@@ -256,6 +280,12 @@ ion-content::part(scroll) {
   color: #60656d;
 }
 
+.mn-key-text-no-weight {
+  font-size: 14px;
+  line-height: 20px;
+  color: #60656d;
+}
+
 .mn-key-value {
   font-size: 16px;
   font-weight: 400;
@@ -318,6 +348,24 @@ ion-content::part(scroll) {
   &.enrolled {
     background-color: #e6effa;
     color: #0158bc;
+  }
+
+  &.approved {
+    background-color: #e6efea;
+    color: #005826;
+    max-width: fit-content;
+  }
+
+  &.submitted {
+    background-color: #e6effa;
+    color: #0158bc;
+    max-width: fit-content;
+  }
+
+  &.declined {
+    background-color: #fae6e6;
+    color: #b70000;
+    max-width: fit-content;
   }
 }
 

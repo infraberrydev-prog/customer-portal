@@ -1,0 +1,30 @@
+.reimbursement-request-type-container {
+  padding: 16px 24px;
+  &.laptop {
+    padding: 24px;
+  }
+  .reimbursement-request-type-mm-reimbursement-home-button {
+    min-height: 80px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    &.selected {
+      --background: #e7f7fd;
+      --border-color: #13adea !important;
+    }
+
+    .reimbursement-request-type-button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+  }
+  .reimbursement-request-type-form-title-desc {
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+    .reimbursement-request-type-form-title {
+      line-height: 38px;
+      align-items: left;
+    }
+  }
+}

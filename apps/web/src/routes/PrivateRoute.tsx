@@ -18,6 +18,13 @@ import MemberLinkedIds from "pages/InApp/LinkedIds/MemberLinkedIds";
 import MemberLinkAnId from "pages/InApp/LinkedIds/LinkAnId/LinkAnId";
 import MemberEditAnId from "pages/InApp/LinkedIds/EditAnId/EditAnId";
 import MemberVerifyAnId from "pages/InApp/LinkedIds/VerifyId/MemberVerifyAnId";
+import LoaRequest from "pages/InApp/Loa/LoaRequest/LoaRequest";
+import LoaViewDetails from "pages/InApp/Loa/LoaView/LoaViewDetails/LoaViewDetails";
+import LoaView from "pages/InApp/Loa/LoaView/LoaView";
+import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
+import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
+import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
+
 
 const PrivateRoutes = () => {
   return [
@@ -159,6 +166,40 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.member.index,
               element: <MemberKppSignUp />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.loa.request,
+              element: <LoaRequest />,
+            },
+            {
+              path: ROUTES_URL.loa.view,
+              element: <LoaView />,
+            },
+            {
+              path: ROUTES_URL.loa.viewDetails,
+              element: <LoaViewDetails />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.reimbursement.request,
+              element: <ReimbursementRequest />,
+            },
+            {
+              path: ROUTES_URL.reimbursement.view,
+              element: <ReimbursementView />,
+            },
+            {
+              path: ROUTES_URL.reimbursement.viewDetails,
+              element: <ReimbursementViewDetails />,
             },
           ],
         },
