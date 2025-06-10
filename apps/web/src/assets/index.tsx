@@ -66,6 +66,18 @@ import IdCard from "./identity-card-icon.svg?react";
 import DependentCard from "./dependent-id-card-icon.svg?react";
 import Profile from "./profile-icon.svg?react";
 
+import UploadCloud from "./upload-cloud-icon.svg?react";
+import TrashIcon from "./trash-icon.svg?react";
+import ReimbursementIcon from "./reimbursement-icon.svg?react";
+import LoaIcon from "./loa-icon.svg?react";
+import LinkIdIcon from "./link-id-icon.svg?react";
+import LoaRequestIcon from "./loa-request-icon.svg?react";
+import LoaSidebarIcon from "./loa-sidebar-icon.svg?react";
+import ReimbursementSidebarIcon from "./reimbursement-sidebar-icon.svg?react";
+import NoLoaFound from "./no-loa-found.svg?react";
+import RequestReimbursementIcon from "./request-reimbursement.svg?react";
+import DatePicker from "./date-picker.svg?react";
+
 export {
   MNIWatermark,
   SiteLogo,
@@ -130,4 +142,15 @@ export {
   IdCard,
   DependentCard,
   Profile,
+  UploadCloud,
+  TrashIcon,
+  ReimbursementIcon,
+  LoaIcon,
+  LinkIdIcon,
+  LoaRequestIcon,
+  LoaSidebarIcon,
+  ReimbursementSidebarIcon,
+  NoLoaFound,
+  RequestReimbursementIcon,
+  DatePicker,
 };

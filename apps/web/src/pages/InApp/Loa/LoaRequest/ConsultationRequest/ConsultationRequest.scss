@@ -1,0 +1,20 @@
+.consultation-request-type-container {
+  padding: 16px;
+  background-color: #ffffff;
+  margin-top: 8px;
+
+  &.laptop {
+    padding: 24px;
+  }
+  .request-selected-procedure-container{
+    border: 1px solid #13ADEA;
+    border-radius: 12px;
+    height: 80px;
+    padding:16px;
+    gap:2px;
+  }
+}
+
+.consultation-request-type-form-title {
+  line-height: 38px;
+}

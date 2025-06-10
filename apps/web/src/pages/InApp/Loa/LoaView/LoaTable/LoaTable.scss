@@ -1,0 +1,72 @@
+.mm-view-loa {
+  .mn-no-data-available .mn-no-data-available-content {
+    padding: 0;
+  }
+  .mn-no-data-available-title {
+    font-weight: 600 !important;
+    color: #1f2328;
+  }
+  .mn-no-data-available-desc {
+    color: #60656d;
+  }
+  .mn-table-container {
+    max-height: 732px;
+  }
+  .mm-loa-search {
+    //flex-wrap: wrap;
+
+    .mn-search-input {
+      padding: 0;
+      &.mobile,
+      &.tablet {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .loa-button {
+    &.laptop {
+      max-width: 160px;
+    }
+    &.mobile,
+    &.tablet {
+      width: 100%;
+    }
+  }
+
+  .loa-request-icon {
+    margin-right: 8px;
+  }
+
+  .mm-loa-view-button {
+    min-height: 124px;
+    // padding: 16px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    // &.selected {
+    //   --background: #e7f7fd;
+    //   --border-color: #13adea !important;
+    // }
+
+    .button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .ellipsis {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.mobile,
+.tablet {
+  .mm-view-loa.mn-flex.column.gap-16 {
+    .mm-loa-search.mn-flex.row.item-center.between.gap-8 {
+      flex-direction: column;
+    }
+  }
+}

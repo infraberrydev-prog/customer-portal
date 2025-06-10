@@ -1,0 +1,20 @@
+.mm-reimbursement-upload {
+  padding: 16px 24px;
+  &.laptop {
+    padding: 24px;
+  }
+  .custom-form-name {
+    margin-top: 8px;
+  }
+  .mn-accordion-title {
+    font-size: 16px;
+  }
+  .mn-accordion-children {
+    padding: 4px 32px 4px 4px;
+  }
+  .reimbursement-upload-description {
+    .reimbursement-upload-desc-item {
+      padding-bottom: 8px;
+    }
+  }
+}

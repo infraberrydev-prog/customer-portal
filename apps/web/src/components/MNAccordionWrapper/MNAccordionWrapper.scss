@@ -1,0 +1,32 @@
+.mn-accordion-wrapper-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mn-accordion-wrapper-item {
+  border: 1px solid #D6D7D8;
+  border-radius: 8px;
+  height: 48px;
+  // max-width: 912px;
+  --inner-padding-end: 0;
+  &.active {
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+  }
+}
+.mn-accordion-children {
+  padding: 16px;
+}
+
+.mn-accordion-title {
+  font-size: 16px !important;
+  font-weight: 700;
+  line-height: 24px;
+  font-family: Nunito !important;
+  color: #1F2328 !important;
+}
+.mn-accordion-children {
+  border-radius: 0 0 8px 8px;
+  border: 1px solid #D6D7D8;
+}

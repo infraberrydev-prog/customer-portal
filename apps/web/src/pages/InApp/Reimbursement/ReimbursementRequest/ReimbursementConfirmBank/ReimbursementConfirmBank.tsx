@@ -1,0 +1,224 @@
+import "./ReimbursementConfirmBank.scss";
+import { useState, useEffect, useMemo } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { IonLabel } from "@ionic/react";
+import { useBreakpoint } from "utils/global";
+import { 
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  DEFAULT_NAME_PATTERN,
+  DEFAULT_BANK_ID_MIN_MAX,
+} from "utils/lib/validations";
+import { isEmpty, isEqual } from "lodash";
+import { MNButton } from "components/MNButton/MNButton";
+import { MNFormInputProps, MNFormInput } from "components/forms/MNFormInput/MNFormInput";
+import { MNFormCheckboxProps, MNFormCheckbox } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
+import { BANK_DUMMY } from "../dummy";
+import { StepComponentProps, ReimbursementBankInfo, useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
+
+const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) => {
+  // const [isEditing, setIsEditing] = useState(false);
+  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { reimbursementBankDetailsInfo, setReimbursementBankDetailsInfo, loadingBanks, setSearchBank } = 
+    useReimbursementRequestInfoStore();
+    const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
+  const breakpoint = useBreakpoint();
+
+  useEffect(() => {
+    // Set isEditing to true if there are no existing bank details
+    if (!reimbursementBankDetailsInfo) {
+      setIsEditing(true);
+    }
+  }, [reimbursementBankDetailsInfo]);
+
+  const useFormMethods = useForm<ReimbursementBankInfo>({
+    mode: "onChange",
+    reValidateMode: "onChange",
+  });
+
+  const chkTermsField: MNFormCheckboxProps = {
+    label: "",
+    name: "chkTerms",
+    className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
+  };
+
+  const {
+    watch,
+    formState: { isValid },
+  } = useFormMethods;
+
+  const chkTermsValue = watch("chkTerms");
+  const isFormReady = !isEditing || isValid && chkTermsValue;
+
+  const accountNameField: MNFormInputProps = {
+    label: "Account Name",
+    name: "accountName",
+    type: "text",
+    placeholder: "Enter Account Name",
+    showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("Account Name"),
+    },
+  };
+
+  const accountNumberField: MNFormInputProps = {
+    label: "Account Number (10-18 digits)",
+    name: "accountNumber",
+    type: "text",
+    placeholder: "000000000000000000",
+    showRequiredMarker: true,
+    maxlength: 18,
+    rules: {
+      required: "Please enter a number from 10-18 digits",
+      ...DEFAULT_BANK_ID_MIN_MAX,
+    },
+  };
+
+  const bankNameField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Bank Name",
+      name: "bankName",
+      placeholder: "Search Bank Name",
+      showRequiredMarker: true,
+      hideArrows: true,
+      queryLoading: loadingBanks,
+      rules: {
+        required: "This field is required.",
+      },
+      selectOptions: (BANK_DUMMY || []).map((item) => {
+        return {
+          value: item.id,
+          key: item.key,
+          label: item.name,
+        };
+      }),
+      onSearch: async (query: string) => {
+        setSearchBank(query);
+          // todo: recheck implementation - for enhancements
+        return new Promise((resolve) => {
+          const results =(BANK_DUMMY).map((item) => {
+            return {
+              value: item.id,
+              key: item.key,
+              label: item.name,
+            };
+          })
+            .filter((item) =>
+              item.label.toLowerCase().includes(query.toLowerCase())
+            );
+          resolve(results);
+        });
+      },
+    };
+  }, [setSearchBank, loadingBanks]);
+
+  const handleNext = useFormMethods.handleSubmit((bankDetails) => {
+    if (!isEmpty(bankDetails) || !isEqual(bankDetails, reimbursementBankDetailsInfo)) {
+      setReimbursementBankDetailsInfo(bankDetails);
+    }
+    setIsEditing(false);
+    setCurrentStep(currentStep + 1);
+  });
+
+  const renderField = () => {
+    return (
+      <FormProvider {...useFormMethods}>
+        <div className="mn-flex gap-16 column confirm-bank-details">
+          <MNFormSearchAutoComplete {...bankNameField} />
+          <MNFormInput {...accountNumberField} />
+          <MNFormInput {...accountNameField} />
+        </div>
+
+        <div className="confirm-bank-disclaimer">
+          <IonLabel>
+            <b>Disclaimer:</b> Mediflex is not responsible for any financial
+            losses due to incorrect or incomplete information provided.
+          </IonLabel>
+        </div>
+
+        <div className="confirm-bank-acknowledge">
+          <div className="chk-lbl-ctnr">
+            <MNFormCheckbox {...chkTermsField} />
+            <div className="terms-policy">
+              I acknowledge and consent to the secure processing of my bank account information in
+              compliance with the{" "}
+              <a
+                className="text-terms-policy"
+                href={`privacy.gov.ph/data-privacy-act`}
+                target="_blank"
+              >
+                Philippines' Data Privacy Act (DPA)
+              </a>.
+            </div>
+          </div>
+        </div>
+      </FormProvider>
+    )
+  };
+
+  useEffect(() => {
+    console.log("bankDetailsInfo--", reimbursementBankDetailsInfo);
+  }, [reimbursementBankDetailsInfo]);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => { updateSwiperHeight?.()}, 100);
+    return () => clearTimeout(timeout);
+  }, [isEditing]);
+
+  return (
+    <div
+      className={`confirm-reimbursement-bank-container mn-flex column gap-24 ${breakpoint}`}
+    >
+      <div className="confirm-bank-form-title-desc dark">
+        <IonLabel className="confirm-bank-form-title mn-font-lg bold">
+          {" "}
+          Confirm Bank Information{" "}
+        </IonLabel>
+        <IonLabel className="mn-text description">
+          {" "}
+          Please ensure all bank information is accurate, as it will be used to process reimbursements.{" "}
+        </IonLabel>
+      </div>
+
+      {reimbursementBankDetailsInfo && !isEditing ? (
+        <>
+          <BankInfo />
+          <div className="confim-bank-edit">
+            <a onClick={() => setIsEditing(true)}> Edit my bank information </a>
+          </div>
+        </>
+      ) : (
+        <> {renderField()} </>
+      )}
+
+      <div className="mn-flex column gap-12 confirm-bank-btn">
+        <MNButton
+          size="medium"
+          color="primary"
+          disabled={!isFormReady}
+          onClick={() => handleNext()}
+        > <IonLabel className="next-text"> {isEditing ? "Save" : "Next"} </IonLabel>
+        </MNButton>
+        <MNButton
+          className="neutral"
+          fill="outline"
+          size="medium"
+          onClick={() => {
+            setCurrentStep(currentStep - 1);
+            setIsEditing(false);
+          }}
+        > <IonLabel className="previous-text"> Cancel </IonLabel>
+        </MNButton>
+      </div>
+    </div>
+  );
+};
+
+export default ReimbursementConfirmBank;

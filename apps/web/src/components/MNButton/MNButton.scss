@@ -10,10 +10,14 @@
   color: white;
   font-size: 16px;
   &.button-disabled {
-    --background: #F6F7F7;
+    --background: #f6f7f7;
     --border-color: none;
     color: #a3a7ab;
     box-shadow: none;
+  }
+
+  &.neutral {
+    --border-color: #d6d7d8;
   }
 
   &.small {
@@ -21,7 +25,8 @@
   }
 
   &.medium {
-    height: 36px;
+    height: 48px;
+    --border-radius: 12px;
   }
 
   &.large {

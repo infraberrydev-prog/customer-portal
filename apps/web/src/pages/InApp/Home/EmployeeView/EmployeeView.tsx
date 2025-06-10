@@ -21,11 +21,15 @@ import {
   getMemberAccountDetails,
 } from "services/memberManagement";
 import { useMemberAccountDetailsStore } from "./store";
-import { IdCard, DependentCard, Profile } from "assets/index";
+import {
+  IdCard,
+  DependentCard,
+  Profile,
+} from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 
-const HOME_OPTIONS = [
+const HOME_OPTIONS_EMPLOYEE = [
   {
     title: "View Your Verified IDs",
     url: ROUTES_URL.memberLinkedIds.index,
@@ -52,55 +56,75 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
-  const { authUser } = useAuthStore();
+  const {
+    authUser,
+    // setIsPayor,
+    isDependentAccount,
+    // setIsDependentAccount,
+    isPayor,
+  } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const isPayor =
-    authUser &&
-    authUser.accountDetails &&
-    authUser.accountDetails.accountNumber &&
-    authUser.accountDetails.payor;
+  // const { currentStep, setCurrentStep } =
+  //   useMNProgressStepperStore();
+  // const isPayor =
+  //   authUser &&
+  //   authUser.accountDetails &&
+  //   authUser.accountDetails.accountNumber &&
+  //   authUser.accountDetails.payor;
   // const kppSignUp = useMemo(() => {
   //   if (!userKppProfile) return <NonMemberView />;
   // }, [userKppProfile]);
+  // const isDependentAccount =
+  //   authUser &&
+  //   authUser.accountDetails &&
+  //   authUser.accountDetails.payor &&
+  //   authUser.accountDetails.accountType === "Dependent";
 
-  const isDependentAccount =
-    authUser &&
-    authUser.accountDetails &&
-    authUser.accountDetails.payor &&
-    authUser.accountDetails.accountType === "Dependent";
+  // useEffect(() => {
+  //   const newIsPayor = Boolean(
+  //     authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
+  //   );
+  //   setIsPayor(newIsPayor);
 
-  const HOME_OPTIONS_PAYOR = [
-    {
-      title: "View Your Verified IDs",
-      url: ROUTES_URL.memberLinkedIds.index,
-      logo: IdCard,
-    },
-    ...(isDependentAccount
-      ? [
-          {
-            title: "View Your Others IDs",
-            // message: "Explore our range of products and services",
-            url: ROUTES_URL.memberLinkedIds.index,
-            logo: DependentCard,
-          },
-        ]
-      : [
-          {
-            title: "View Your Dependents IDs",
-            url: ROUTES_URL.memberLinkedIds.index,
-            logo: DependentCard,
-          },
-        ]),
-    {
-      title: "View Your Profile",
-      // message: "Update your personal information",
-      url: ROUTES_URL.profile.index,
-      logo: Profile,
-    },
-  ];
+  //   const newIsDependentAccount = Boolean(
+  //     authUser?.accountDetails?.payor &&
+  //       authUser?.accountDetails?.accountType === "Dependent"
+  //   );
+  //   setIsDependentAccount(newIsDependentAccount);
+  // }, [authUser, setIsPayor, setIsDependentAccount]);
+
+  // const HOME_OPTIONS_PAYOR = [
+  //   {
+  //     title: "View Your Verified IDs",
+  //     url: ROUTES_URL.memberLinkedIds.index,
+  //     logo: IdCard,
+  //   },
+  //   ...(isDependentAccount
+  //     ? [
+  //         {
+  //           title: "View Your Others IDs",
+  //           // message: "Explore our range of products and services",
+  //           url: ROUTES_URL.memberLinkedIds.index,
+  //           logo: DependentCard,
+  //         },
+  //       ]
+  //     : [
+  //         {
+  //           title: "View Your Dependents IDs",
+  //           url: ROUTES_URL.memberLinkedIds.index,
+  //           logo: DependentCard,
+  //         },
+  //       ]),
+  //   {
+  //     title: "View Your Profile",
+  //     // message: "Update your personal information",
+  //     url: ROUTES_URL.profile.index,
+  //     logo: Profile,
+  //   },
+  // ];
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -194,7 +218,7 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {(isPayor ? HOME_OPTIONS_PAYOR : HOME_OPTIONS).map(
+            {HOME_OPTIONS_EMPLOYEE.map(
               (option, index) => (
                 <div className="employee-option" key={index}>
                   <IonLabel

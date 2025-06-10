@@ -1,0 +1,32 @@
+.mm-request-home {
+    align-items: center;
+    padding: 16px;
+    text-align: center;
+    width: 100%;
+    &.laptop {
+        padding: 24px;
+      }
+  
+    .icon-container {
+      width: 76px;
+      height: 76px;
+      border-radius: 1000px;
+      background-color: #E6EFFA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  
+      svg {
+        width: 39px;
+        height: 35px;
+      }
+    }
+  }
+
+  .custom-form-title {
+    line-height: 38px;
+  }
+
+  .custom-width-request{
+    width: 100%;
+  }

@@ -1,0 +1,51 @@
+.confirm-loa-details-container {
+  padding: 16px;
+  border-radius: 12px;
+
+  &.laptop {
+    padding: 24px;
+  }
+
+  .mn-flex.gap-8.column {
+    width: 100%;
+  }
+}
+
+.next-text {
+  color: #ffffff;
+}
+.previous-text {
+  color: #383f49;
+}
+
+.confirm-details-form-title-desc {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  row-gap: 8px;
+  .confirm-details-form-title {
+    line-height: 38px;
+  }
+}
+.requestor-container{
+  border: 1px solid #E3E4E5;
+  border-radius: 8px;
+  .requestor-container-title-section{
+    padding: 12px 16px;
+  }
+  .requestor-container-title{
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  font-family: Nunito;
+  letter-spacing: 0%;
+  }
+  .requestor-content{
+    border-top: 1px solid #E3E4E5;
+    padding: 12px 16px;
+  }
+}
+
+.requesting-padding{
+  padding-bottom:12px;
+}

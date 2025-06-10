@@ -1,0 +1,64 @@
+.reimbursement-ctnr {
+  .mn-table-container {
+    max-height: 732px;
+  }
+  .mm-reimbursement-search {
+    &.laptop {
+      flex-wrap: wrap;
+    }
+
+    .mn-search-input {
+      padding: 0;
+      &.mobile,
+      &.tablet {
+        margin-bottom: 4px;
+      }
+    }
+  }
+
+  .reimbursement-button {
+    &.laptop {
+      max-width: 300px;
+    }
+    &.mobile,
+    &.tablet {
+      width: 100%;
+    }
+
+    .reimbursement-request-icon {
+      margin-right: 8px;
+    }
+  }
+
+  .mm-reimbursement-view-button {
+    min-height: 124px;
+    // padding: 16px;
+    --background: #ffffff;
+    --border-color: #d6d7d8 !important;
+
+    // &.selected {
+    //   --background: #e7f7fd;
+    //   --border-color: #13adea !important;
+    // }
+
+    .button-content-wrapper {
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .ellipsis {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+.mobile,
+.tablet {
+  .reimbursement-ctnr.mn-flex.column.gap-16 {
+    .mm-reimbursement-search.mn-flex.row.item-center.between.gap-8 {
+      flex-direction: column;
+    }
+  }
+}
