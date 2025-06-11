@@ -1,15 +1,15 @@
 export interface iReimbursementMemberDetails {
   id: number;
   firstName: string;
-  lastName: string;
   middleName: string;
+  lastName: string;
   suffix?: string | null;
   gender: string;
   birthDate: string;
   policyNumber: string;
-  accountType: "Principal" | "Dependent";
   cardNumber: string;
-  organizationName: string;
+  planType: string;
+  accountType: "Principal" | "Dependent" | "Dependent (Minor)";
   mobileNumber: string;
   emailAddress: string;
 }
@@ -18,44 +18,45 @@ export const dummyMemberDetails: iReimbursementMemberDetails[] = [
   {
     id: 1,
     firstName: "Juan",
-    lastName: "Dela Cruz",
     middleName: "Santos",
-    suffix: null,
+    lastName: "Dela Cruz",
+    suffix: "Jr.",
     gender: "Male",
     birthDate: "01-JAN-1990",
     policyNumber: "121250500001",
-    accountType: "Principal",
     cardNumber: "3245 2359 8284 8231",
-    organizationName: "FX Manufacturing",
+    planType: "Gold Dollar",
+    accountType: "Principal",
     mobileNumber: "+63 934 255 5234",
     emailAddress: "jsantos@gmail.com",
   },
   {
     id: 2,
     firstName: "Maria",
-    lastName: "Garcia",
     middleName: "Cruz",
-    suffix: "Jr",
+    lastName: "Garcia",
+    suffix: null,
     gender: "Female",
     birthDate: "01-DEC-1990",
     policyNumber: "121250510101",
-    accountType: "Principal",
     cardNumber: "3245 2359 8284 8232",
-    organizationName: "Tech Solutions Inc",
+    planType: "Silver Peso",
+    accountType: "Dependent",
     mobileNumber: "+63 945 123 4567",
     emailAddress: "mgarcia@gmail.com",
   },
   {
     id: 3,
     firstName: "Antonio",
-    lastName: "Santos",
     middleName: "Reyes",
+    lastName: "Santos",
+    suffix: null,
     gender: "Male",
     birthDate: "01-JAN-2000",
     policyNumber: "121250501111",
-    accountType: "Dependent",
     cardNumber: "3245 2359 8284 8233",
-    organizationName: "Global Corp",
+    planType: "Platinum Dollar",
+    accountType: "Dependent (Minor)",
     mobileNumber: "+63 918 765 4321",
     emailAddress: "asantos@gmail.com",
   },
@@ -69,16 +70,21 @@ interface ConfirmMemberDetailsFieldConfig {
 }
 
 export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
-  { keyText: "First Name", field: "firstName", group: "member"},
-  { keyText: "Last Name", field: "lastName",  group: "member"},
+  { keyText: "First Name", field: "firstName", group: "member" },
   { keyText: "Middle Name", field: "middleName", group: "member" },
-  { keyText: "Extension / Suffix", field: "suffix", group: "member", row: "yes" },
+  { keyText: "Last Name", field: "lastName", group: "member" },
+  {
+    keyText: "Extension / Suffix",
+    field: "suffix",
+    group: "member",
+    row: "yes",
+  },
   { keyText: "Gender", field: "gender", group: "member", row: "yes" },
-  { keyText: "Date of Birth", field: "birthDate", group: "member"},
+  { keyText: "Date of Birth", field: "birthDate", group: "member" },
   { keyText: "Policy Number", field: "policyNumber", group: "card" },
   { keyText: "HMO Card Number", field: "cardNumber", group: "card" },
+  { keyText: "Plan Type", field: "planType", group: "card" },
   { keyText: "Account Type", field: "accountType", group: "card" },
-  { keyText: "Organization Name", field: "organizationName" },
   { keyText: "Mobile Number", field: "mobileNumber", group: "card" },
   { keyText: "Email Address", field: "emailAddress", group: "card" },
 ];
@@ -91,18 +97,23 @@ export interface ReimbursementType {
 
 export const Reimbursement_TYPES: ReimbursementType[] = [
   {
-    title: "Outpatient (OP)",
-    value: "op",
-    description: "Consultation, laboratory tests, diagnostics, etc.",
+    title: "Procedure",
+    value: "procedure",
+    description: "Laboratory, diagnostics, and other procedures",
+  },
+  {
+    title: "Consultation",
+    value: "consultation",
+    description: "Clinic assessment, and care planning",
   },
   {
     title: "Inpatient (IP)",
-    value: "ip",
+    value: "inpatient",
     description: "Surgery, room and board, etc.",
   },
   {
     title: "Pharmacy / Medicine",
-    value: "medicine",
+    value: "pharmacy",
     description: "Prescription drugs, etc.",
   },
   {
@@ -123,8 +134,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
 ];
 
 export const BANK_DUMMY = [
-  { id: 1, key:"bk", name: "Banko Sentro" },
-  { id: 2, key:"bm", name: "Banko Munisipyo" },
-  { id: 3, key:"bdo", name: "Banko de Oro" },
+  { id: 1, key: "bk", name: "Banko Sentro" },
+  { id: 2, key: "bm", name: "Banko Munisipyo" },
+  { id: 3, key: "bdo", name: "Banko de Oro" },
 ];
-
