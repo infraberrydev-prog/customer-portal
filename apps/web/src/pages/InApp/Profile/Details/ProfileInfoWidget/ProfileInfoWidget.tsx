@@ -6,6 +6,7 @@ import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 import { startCase } from "lodash";
 import { formatCardNumber, formatContactNumber } from "utils/global";
+import { formatToTitleCase } from "utils/lib/common";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -32,8 +33,8 @@ const ProfileInfoWidget = () => {
             <div className="profile-id-content">
               <div className="id-name">
                 <span className="id-name-label">
-                  {`${authUser?.profile?.personal?.firstName} ${
-                    authUser?.profile?.personal?.middleName
+                  {`${formatToTitleCase(authUser?.profile?.personal?.firstName)} 
+                    ${authUser?.profile?.personal?.middleName
                       ? `${authUser.profile.personal.middleName.charAt(0)}.` // Display only the first initial of middleName
                       : ""
                   } ${authUser?.profile?.personal?.lastName} ${

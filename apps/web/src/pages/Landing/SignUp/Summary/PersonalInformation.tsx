@@ -6,6 +6,7 @@ import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
 import { GENDER_MAP, GenderType } from "../../../../types/Global/constants";
+import { formatToTitleCase } from "utils/lib/common";
 
 const PersonalInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -22,25 +23,25 @@ const PersonalInformation = () => {
           <TextValuePair
             text="First Name"
             value={
-              authUser
+              formatToTitleCase(authUser
                 ? authUser.profile.personal.firstName
-                : signUpFormValues?.firstName ?? ""
+                : signUpFormValues?.firstName ?? "")
             }
           />
           <TextValuePair
             text="Middle Name"
             value={
-              authUser
+              formatToTitleCase(authUser
                 ? authUser.profile.personal.middleName ?? ""
-                : signUpFormValues?.middleName ?? ""
+                : signUpFormValues?.middleName ?? "")
             }
           />
           <TextValuePair
             text="Last Name"
             value={
-              authUser
+              formatToTitleCase(authUser
                 ? authUser.profile.personal.lastName
-                : signUpFormValues?.lastName ?? ""
+                : signUpFormValues?.lastName ?? "")
             }
           />
           <TextValuePair
