@@ -3,8 +3,10 @@ import { iReimbursementMemberDetails, ReimbursementType } from "./dummy";
 import { iFormSearchDropdownProps } from "types/Global/global";
 
 export interface ReimbursementRequestor {
+  id: number;
   name: string;
   type: string;
+  plan: string;
 }
 
 export interface ReimbursementBankInfo {
@@ -46,7 +48,9 @@ export interface State {
   setReimbursementRequestor: (summary: ReimbursementRequestor) => void;
 
   reimbursementConfirmDetailsInfo: iReimbursementMemberDetails | null;
-  setReimbursementConfirmDetailsInfo: (summary: iReimbursementMemberDetails) => void;
+  setReimbursementConfirmDetailsInfo: (
+    summary: iReimbursementMemberDetails
+  ) => void;
 
   reimbursementBankDetailsInfo: ReimbursementBankInfo | null;
   setReimbursementBankDetailsInfo: (summary: ReimbursementBankInfo) => void;
@@ -58,7 +62,7 @@ export interface State {
   setLoadingBanks: (loadingBanks: boolean) => void;
 
   reimbursementRequestType: ReimbursementType | null;
-  setReimbursementRequestType: (summary: ReimbursementType) => void;  
+  setReimbursementRequestType: (summary: ReimbursementType) => void;
 
   generateIsClicked: boolean;
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
@@ -66,53 +70,60 @@ export interface State {
   uploadedDocuments: ReimbursementDocuments | null;
   setUploadedDocuments: (documents: ReimbursementDocuments) => void;
 
-  submitReimbursementInfo:iSubmitReimbursementForm | null;
+  submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
-
 
   cleanUpStore: () => void;
 }
 
-export const useReimbursementRequestInfoStore = createWithEqualityFn<State>((set) => ({
-  reimbursementSteps: [],
-  setReimbursementSteps: (steps) => set({ reimbursementSteps: steps }),
+export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
+  (set) => ({
+    reimbursementSteps: [],
+    setReimbursementSteps: (steps) => set({ reimbursementSteps: steps }),
 
-  reimbursementRequestor: null,
-  setReimbursementRequestor: (summary) => set({ reimbursementRequestor: summary }),
+    reimbursementRequestor: null,
+    setReimbursementRequestor: (summary) =>
+      set({ reimbursementRequestor: summary }),
 
-  reimbursementConfirmDetailsInfo: null,
-  setReimbursementConfirmDetailsInfo: (summary) => set({ reimbursementConfirmDetailsInfo: summary }),
+    reimbursementConfirmDetailsInfo: null,
+    setReimbursementConfirmDetailsInfo: (summary) =>
+      set({ reimbursementConfirmDetailsInfo: summary }),
 
-  reimbursementBankDetailsInfo: null,
-  setReimbursementBankDetailsInfo: (summary) => set({ reimbursementBankDetailsInfo: summary }),
+    reimbursementBankDetailsInfo: null,
+    setReimbursementBankDetailsInfo: (summary) =>
+      set({ reimbursementBankDetailsInfo: summary }),
 
-  searchBank: null,
-  setSearchBank: (searchBank: string | null) => set({ searchBank }),
+    searchBank: null,
+    setSearchBank: (searchBank: string | null) => set({ searchBank }),
 
-  loadingBanks: false,
-  setLoadingBanks: (loadingBanks: boolean) => set({ loadingBanks }),
-  
-  reimbursementRequestType: null,
-  setReimbursementRequestType: (summary) => set({ reimbursementRequestType: summary }),
+    loadingBanks: false,
+    setLoadingBanks: (loadingBanks: boolean) => set({ loadingBanks }),
 
-  generateIsClicked: false,
-  setGenerateIsClicked: (generateIsClicked) => set({ generateIsClicked: generateIsClicked }),
+    reimbursementRequestType: null,
+    setReimbursementRequestType: (summary) =>
+      set({ reimbursementRequestType: summary }),
 
-  uploadedDocuments: null,
-  setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
+    generateIsClicked: false,
+    setGenerateIsClicked: (generateIsClicked) =>
+      set({ generateIsClicked: generateIsClicked }),
 
-  submitReimbursementInfo: null,
-  setSubmitReimbursementInfo: (summary) => set({ submitReimbursementInfo: summary }),
+    uploadedDocuments: null,
+    setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
 
-  cleanUpStore: () =>
-    set({
-      reimbursementSteps: [],
-      reimbursementRequestor: null,
-      reimbursementConfirmDetailsInfo: null,
-      reimbursementBankDetailsInfo: null,
-      reimbursementRequestType: null,
-      submitReimbursementInfo: null,
-      uploadedDocuments: null,
-      generateIsClicked: false,
-    }),
-}));
+    submitReimbursementInfo: null,
+    setSubmitReimbursementInfo: (summary) =>
+      set({ submitReimbursementInfo: summary }),
+
+    cleanUpStore: () =>
+      set({
+        reimbursementSteps: [],
+        reimbursementRequestor: null,
+        reimbursementConfirmDetailsInfo: null,
+        reimbursementBankDetailsInfo: null,
+        reimbursementRequestType: null,
+        submitReimbursementInfo: null,
+        uploadedDocuments: null,
+        generateIsClicked: false,
+      }),
+  })
+);
