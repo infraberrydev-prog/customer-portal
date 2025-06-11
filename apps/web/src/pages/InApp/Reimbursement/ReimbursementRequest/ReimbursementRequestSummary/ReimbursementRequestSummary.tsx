@@ -3,25 +3,83 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { StepComponentProps, useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import { iSubmitReimbursementForm, StepComponentProps, useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MemberInfo from "./MemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
+import { useEffect } from "react";
+import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementrequest";
+// import { useAuthStore } from "stores/global/auth";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
 
 const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { reimbursementRequestor, reimbursementRequestType, uploadedDocuments } = useReimbursementRequestInfoStore();
+  // const {authUser} = useAuthStore();
+  const { reimbursementBankDetailsInfo, reimbursementRequestor, reimbursementRequestType, uploadedDocuments, submitReimbursementInfo,setSubmitReimbursementInfo } = useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
   console.log("documents: ", uploadedDocuments);
 
-  const handleNext = () => {
-    setCurrentStep(currentStep + 1);
+   useEffect(() => {
+    setSubmitReimbursementInfo({
+      requestorName: reimbursementRequestor?.name || "",
+      reimbursementType: reimbursementRequestor?.type || "",
+      bankName: reimbursementBankDetailsInfo?.bankName.label || "",
+      accountNumber: reimbursementBankDetailsInfo?.accountNumber || "",
+      amount: 100,
+      reviewedBy: "Mediflex Team"
+    });
+   }, [reimbursementRequestor, reimbursementBankDetailsInfo]);
+
+  const handleNext = async (data: iSubmitReimbursementForm) => {
+    try {
+      const emailTemplate = `
+        <p>Hello ${data.requestorName},</p>
+        <br/>
+        <p>Congratulations! Your Reimbursement Request for ${data.reimbursementType} has been approved.</p>
+        <br/>
+        <p><b>Request Details:</b></p>
+        <p>Bank Name: ${data.bankName}</p>
+        <p>Account Number: ${data.accountNumber}</p>
+        <p>Account Name: ${data.requestorName}</p>
+        <p>Amount: PHP ${data.amount}</p>
+        <p>Reviewed By: ${data.reviewedBy}</p>
+        <br/>
+        <p>Thank you for choosing Mediflex for your healthcare needs!</p>
+        <br/>
+        <p>Regards,</p>
+        <p>Mediflex Team</p>
+      `;
+
+      console.log(emailTemplate, 'huasd')
+  
+      await sendReimbursementRequest({
+        from: "reimbursement_noreply@mediflex.ph",
+        subject: "Reimbursement Request has been approved!",
+        html: emailTemplate
+      });
+      setCurrentStep(currentStep + 1);
+      // showToast("success", {
+      //   message: `Successfully submitted`,
+      // });
+      // reset();
+      // setFormLoading(false);
+    } catch (error) {
+      console.error("Error sending email:", error);
+      const errorResponse = error as AxiosError;
+      console.log("contact us -- error -- ", errorResponse);
+      showToast("error", {
+        title: "Error",
+        message: `test error`,
+      });
+    }
+
   };
 
   return (
@@ -114,7 +172,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             color="primary"
             className={!isMobile ? "desktop-continue-button" : ""}
             onClick={() => {
-              handleNext();
+              handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
             }}
           >
             <IonLabel className="next-text"> Submit </IonLabel>

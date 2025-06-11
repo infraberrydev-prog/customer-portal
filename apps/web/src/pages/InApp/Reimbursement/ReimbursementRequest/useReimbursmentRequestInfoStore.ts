@@ -27,6 +27,15 @@ export interface StepComponentProps {
   updateSwiperHeight?: () => void;
 }
 
+export interface iSubmitReimbursementForm {
+  requestorName: string;
+  reimbursementType: string;
+  bankName: string;
+  accountNumber: string;
+  amount: number;
+  reviewedBy: string;
+}
+
 type StepComponent = React.ComponentType<StepComponentProps>;
 
 export interface State {
@@ -56,6 +65,10 @@ export interface State {
 
   uploadedDocuments: ReimbursementDocuments | null;
   setUploadedDocuments: (documents: ReimbursementDocuments) => void;
+
+  submitReimbursementInfo:iSubmitReimbursementForm | null;
+  setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
+
 
   cleanUpStore: () => void;
 }
@@ -88,6 +101,9 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>((set
   uploadedDocuments: null,
   setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
 
+  submitReimbursementInfo: null,
+  setSubmitReimbursementInfo: (summary) => set({ submitReimbursementInfo: summary }),
+
   cleanUpStore: () =>
     set({
       reimbursementSteps: [],
@@ -95,6 +111,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>((set
       reimbursementConfirmDetailsInfo: null,
       reimbursementBankDetailsInfo: null,
       reimbursementRequestType: null,
+      submitReimbursementInfo: null,
       uploadedDocuments: null,
       generateIsClicked: false,
     }),
