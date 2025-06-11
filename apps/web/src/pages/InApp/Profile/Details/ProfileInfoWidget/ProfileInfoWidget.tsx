@@ -1,5 +1,5 @@
 import { IonImg, IonLabel } from "@ionic/react";
-import { UserIcon } from "assets/index";
+import { UserIcon, VerifiedCheck } from "assets/index";
 import "./ProfileInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
@@ -82,8 +82,14 @@ const ProfileInfoWidget = () => {
         <div className="mn-flex between wrap gap-8 email">
           <MNKeyValuePair
             keyText="Personal Email Address"
-            value={String(authUser?.profile?.personal?.email)}
+            value={
+              <span style={{ display: "flex", alignItems: "center", height: "24px", marginBottom: "8px", gap: "4px"}}>
+                <VerifiedCheck />
+                {authUser?.profile?.personal?.email}
+              </span>
+            }
           />
+          
           <MNKeyValuePair
             keyText="Personal Contact Number"
             value={formatContactNumber(

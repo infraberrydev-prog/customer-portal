@@ -11,7 +11,7 @@ import {
 } from "ionicons/icons";
 import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -147,7 +147,7 @@ const MNViewMemberCardDetails = ({
                 {flipMemberCardFrontView && <CardFrontView data={data} />}
 
                 <div className="mn-vmc-details-footer">
-                  <MediflexSmallLogo className="verified-icon" />
+                  <MedilinkSmallLogo className="verified-icon" />
                   <IonLabel className="mn-vmc-member-id-label">
                     <span className="mn-vmc-label">Date Issued</span>
                     {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
@@ -190,7 +190,7 @@ const MNViewMemberCardDetails = ({
                   <CardBackView />
 
                   <div className="mn-vmc-details-footer">
-                    <MediflexSmallLogo className="verified-icon" />
+                    <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
                       <span className="mn-vmc-label">Date Issued</span>
                       {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}

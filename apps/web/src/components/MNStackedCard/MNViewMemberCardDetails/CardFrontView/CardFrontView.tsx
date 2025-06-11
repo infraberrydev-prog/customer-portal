@@ -178,7 +178,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         )}
                       </>
                     ) : (
-                      <div>--</div>
+                      <div>Kenneth Adrian Zargoza Zargoza Zargoza</div>
                     )}
                   </div>
                 </>
