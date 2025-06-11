@@ -109,14 +109,14 @@ const ConfirmIdentity = () => {
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
-            className="row-item"
+            className="row-item wrap"
             keyText="First Name"
             value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.firstName
             )}
           />
           <MNKeyValuePair
-            className="row-item"
+            className="row-item wrap"
             keyText="Last Name"
             value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.lastName
@@ -125,7 +125,7 @@ const ConfirmIdentity = () => {
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
-            className="row-item"
+            className="row-item wrap"
             keyText="Middle Name"
             value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.middleName
