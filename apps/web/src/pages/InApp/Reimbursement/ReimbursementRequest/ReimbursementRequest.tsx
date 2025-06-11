@@ -15,17 +15,23 @@ import ReimbursementRequestType from "./ReimbursementRequestType/ReimbursementRe
 import ReimbursementUpload from "./ReimbursementUpload/ReimbursementUpload";
 import ReimbursementRequestSummary from "./ReimbursementRequestSummary/ReimbursementRequestSummary";
 import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRequestSent";
+import { useAuthStore } from "stores/global/auth";
 
 const ReimbursementRequest = () => {
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
+  const { isDependentAccount } = useAuthStore();
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const { currentStep, setCurrentStep, totalSteps } = useMNProgressStepperStore();
-  const { reimbursementSteps, setReimbursementSteps, cleanUpStore } = useReimbursementRequestInfoStore();
+  const { currentStep, setCurrentStep, totalSteps } =
+    useMNProgressStepperStore();
+  const { reimbursementSteps, setReimbursementSteps, cleanUpStore } =
+    useReimbursementRequestInfoStore();
   const defaultSteps = [
-    ReimbursementHome, 
-    ReimbursementConfirmDetails, 
-    ReimbursementConfirmBank, 
+    ReimbursementHome,
+    ReimbursementConfirmDetails,
+    ReimbursementConfirmBank,
     ReimbursementRequestType,
     ReimbursementUpload,
     ReimbursementRequestSummary,
@@ -55,6 +61,9 @@ const ReimbursementRequest = () => {
   useEffect(() => {
     if (reimbursementSteps.length === 0) {
       setReimbursementSteps(defaultSteps);
+      if (isDependentAccount) {
+        setCurrentStep(1);
+      }
     }
   }, [defaultSteps, reimbursementSteps]);
 
@@ -71,8 +80,9 @@ const ReimbursementRequest = () => {
       <div className={`mm-reimbursement-page ${breakpoint}`}>
         <MNBackButton label="Back" />
         <div className="mm-reimbursement-container">
-          <div className="mm-reimbursement-container-swiper">
-            {currentStep != 0 && currentStep <= totalSteps && (
+          <div className={`mm-reimbursement-container-swiper ${breakpoint}`}>
+            {((isDependentAccount && currentStep <= totalSteps) ||
+              (currentStep != 0 && currentStep <= totalSteps)) && (
               <div className="mm-progress-stepper-wrapper">
                 <MNProgressStepper />
               </div>
