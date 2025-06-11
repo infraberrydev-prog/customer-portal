@@ -6,7 +6,7 @@ import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
 import { GENDER_MAP, GenderType } from "../../../../types/Global/constants";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 const PersonalInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -47,9 +47,9 @@ const PersonalInformation = () => {
           <TextValuePair
             text="Suffix"
             value={
-              authUser
+              formatToTitleCaseExtensionName(authUser
                 ? authUser.profile.personal.suffix ?? ""
-                : signUpFormValues?.extensionName ?? ""
+                : signUpFormValues?.extensionName ?? "")
             }
           />
         </div>

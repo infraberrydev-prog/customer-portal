@@ -6,6 +6,7 @@ import {
   formatContactNumber,
   formatCurrency,
   formatToTitleCase,
+  formatToTitleCaseExtensionName,
 } from "../../../../../utils/lib/common";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
 import { isEmpty } from "lodash";
@@ -92,9 +93,9 @@ const StepOneConfirm = () => {
                 <MNKeyValuePair
                   className="row-item"
                   keyText="Extension / Suffix"
-                  value={
+                  value={formatToTitleCaseExtensionName(
                     memberProfileDetails?.memberProfile.profile.personal.suffix
-                  }
+                  )}
                 />
               </div>
               <div className="mn-flex gap-8 confirm-identity-row">

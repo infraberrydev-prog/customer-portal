@@ -6,7 +6,7 @@ import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 import { startCase } from "lodash";
 import { formatCardNumber, formatContactNumber } from "utils/global";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -35,11 +35,11 @@ const ProfileInfoWidget = () => {
                 <span className="id-name-label">
                   {`${formatToTitleCase(authUser?.profile?.personal?.firstName)} 
                     ${authUser?.profile?.personal?.middleName
-                      ? `${authUser.profile.personal.middleName.charAt(0)}.` // Display only the first initial of middleName
+                      ? `${formatToTitleCase(authUser.profile.personal.middleName.charAt(0))}.` // Display only the first initial of middleName
                       : ""
-                  } ${authUser?.profile?.personal?.lastName} ${
+                  } ${formatToTitleCase(authUser?.profile?.personal?.lastName)} ${
                     authUser?.profile?.personal?.suffix
-                      ? authUser.profile.personal.suffix
+                      ? formatToTitleCaseExtensionName(authUser.profile.personal.suffix)
                       : ""
                   }`}
                 </span>
@@ -64,19 +64,19 @@ const ProfileInfoWidget = () => {
         <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="First Name"
-            value={authUser?.profile?.personal?.firstName}
+            value={formatToTitleCase(authUser?.profile?.personal?.firstName)}
           />
           <MNKeyValuePair
             keyText="Middle Name"
-            value={authUser?.profile?.personal?.middleName}
+            value={formatToTitleCase(authUser?.profile?.personal?.middleName)}
           />
           <MNKeyValuePair
             keyText="Last Name"
-            value={authUser?.profile?.personal?.lastName}
+            value={formatToTitleCase(authUser?.profile?.personal?.lastName)}
           />
           <MNKeyValuePair
             keyText="Extension / Suffix"
-            value={authUser?.profile?.personal?.suffix}
+            value={formatToTitleCaseExtensionName(authUser?.profile?.personal?.suffix)}
           />
         </div>
 
@@ -111,9 +111,9 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
             value={
-              `${authUser?.profile?.personal?.motherFirstName || ""} ${
-                authUser?.profile?.personal?.motherMiddleName || ""
-              } ${authUser?.profile?.personal?.motherLastName || ""}`.trim() ||
+              `${formatToTitleCase(authUser?.profile?.personal?.motherFirstName) || ""} 
+               ${formatToTitleCase(authUser?.profile?.personal?.motherMiddleName) || ""
+              } ${formatToTitleCase(authUser?.profile?.personal?.motherLastName) || ""}`.trim() ||
               "N/A"
             }
           />

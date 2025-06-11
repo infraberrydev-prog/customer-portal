@@ -11,6 +11,7 @@ import {
 } from "../../../../../types/Global/constants";
 import dayjs from "dayjs";
 import "./DependentsTable.scss";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 export const DependentsColumns: CustomColumnDef<ViewKppDependentInformation>[] =
   [
@@ -107,8 +108,10 @@ export const DependentsMobileColumns: MobileCustomColumnDef<ViewKppDependentInfo
       key: "first_name",
       Cell: ({ row }) => (
         <div className="kpp-dependent-name">
-          {`${row.first_name} ${row.middle_name ?? ""} ${row.lastname} ${
-            row.suffix ?? ""
+          {`${formatToTitleCase(row.first_name)} 
+            ${formatToTitleCase(row.middle_name) ?? ""} 
+            ${formatToTitleCase(row.lastname)} 
+            ${formatToTitleCaseExtensionName(row.suffix) ?? ""
           }`}
         </div>
       ),

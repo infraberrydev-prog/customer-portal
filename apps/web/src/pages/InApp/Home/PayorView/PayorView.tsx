@@ -2,7 +2,7 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./PayorView.scss";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
-import { compact, isEmpty, startCase } from "lodash";
+import { compact, isEmpty } from "lodash";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
@@ -26,6 +26,7 @@ import {
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { formatToTitleCase } from "utils/lib/common";
 
 const HOME_OPTIONS_PAYOR = [
  {
@@ -156,7 +157,7 @@ const PayorView = () => {
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
-            authUser && startCase(authUser.profile.personal.firstName)
+            authUser && formatToTitleCase(authUser.profile.personal.firstName)
           }!`}</IonLabel>
           <IonLabel className="welcome-msg">
             How can we help you today?
