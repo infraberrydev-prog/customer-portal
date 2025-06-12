@@ -105,9 +105,26 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
       console.log(emailTemplate, 'huasd')
   
       await sendReimbursementRequest({
-        from: "reimbursement_noreply@mediflex.ph",
+        from: "testmdflx@yopmail.com",
         subject: `Test Reimbursement Request of ${data?.firstName} ${data?.middleName} ${data?.lastName} ${data?.suffix}`,
-        html: emailTemplate
+        html: emailTemplate,
+        firstName: data.firstName,
+        middleName: data.middleName,
+        lastName: data.lastName,
+        suffix: data.suffix,
+        gender: data.gender,
+        birthDate: data.birthDate,
+        policyNumber: data.policyNumber,
+        cardNumber: data.cardNumber,
+        planType: data.planType,
+        accountType: data.accountType,
+        mobileNumber: data.mobileNumber,
+        emailAddress: data.emailAddress,
+        bankName: data.bankName,
+        accountNumber: data.accountNumber,
+        accountName: data.accountName,
+        principalAccount: data.principalAccount,
+        reimbursementType: data.reimbursementType
       });
       setCurrentStep(currentStep + 1);
       // showToast("success", {
