@@ -14,7 +14,7 @@ import { Fragment } from "react";
 import { maskNumber } from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 import { formatToTitleCase } from "../../utils/lib/common";
-import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
