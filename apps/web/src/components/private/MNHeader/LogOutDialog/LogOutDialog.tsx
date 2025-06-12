@@ -16,7 +16,7 @@ import { logoutUser } from "services/auth";
 import { InfoBlueCircleIcon } from "../../../../assets";
 import { IonLabel } from "@ionic/react";
 import { useAppSettingsStore } from "../../../../stores/global/appSettings";
-import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
