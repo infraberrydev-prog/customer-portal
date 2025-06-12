@@ -377,10 +377,10 @@ const StepOneConfirm = () => {
                     <MNKeyValuePair
                       className="row-item full"
                       keyText="Street Address"
-                      value={
+                      value={formatToTitleCase(
                         memberProfileDetails?.memberProfile.address
                           ?.permanentAddress.streetAddress
-                      }
+                      )}
                     />
                     <div className="mn-flex gap-8 address-row">
                       <MNKeyValuePair
