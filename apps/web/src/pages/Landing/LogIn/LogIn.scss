@@ -7,6 +7,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  &.laptop {
+    &.is-oona {
+      .login-verify-cntnr {
+        max-width: 500px;
+      }
+    }
+  }
   &.mobile {
     position: relative;
     margin: 4rem 0 0 0;
