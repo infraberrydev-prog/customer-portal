@@ -13,6 +13,7 @@ import {
   REGISTRATION_TYPE_MAP,
 } from "../../../../types/Global/constants";
 import { KppRegistrationType } from "../../../../types/User/users";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 const BeneficiaryIdentification = () => {
   const [kppFormValues, isSuccess] = useSignUpStore(
@@ -104,19 +105,19 @@ const BeneficiaryIdentification = () => {
               <div className="field-row">
                 <TextValuePair
                   text="First Name"
-                  value={dependent?.firstName ?? ""}
+                  value={formatToTitleCase(dependent?.firstName) ?? ""}
                 />
                 <TextValuePair
                   text="Middle Name"
-                  value={dependent?.middleName ?? ""}
+                  value={formatToTitleCase(dependent?.middleName) ?? ""}
                 />
                 <TextValuePair
                   text="Last Name"
-                  value={dependent?.lastName ?? ""}
+                  value={formatToTitleCase(dependent?.lastName) ?? ""}
                 />
                 <TextValuePair
                   text="Extension / Suffix"
-                  value={dependent?.extensionName ?? ""}
+                  value={formatToTitleCaseExtensionName(dependent?.extensionName) ?? ""}
                 />
               </div>
               <div className="field-row">

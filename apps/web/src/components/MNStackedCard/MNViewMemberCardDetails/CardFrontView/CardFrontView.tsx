@@ -11,12 +11,14 @@ import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/stor
 import { formatCurrency } from "../../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
 import PersonalInfo from "./PersonalInfo";
+import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
 const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
+  const { isOona } = useSubdomainStore();
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -58,7 +60,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               </div>
             </div>
             <div className="verification-cntr">
-              {!isEmpty(memberAccountDetails?.signature) && (
+              {!isEmpty(memberAccountDetails?.signature) && !isOona && (
                 <div className="e-signature-cntr">
                   <IonImg
                     className="e-sign-photo"
@@ -80,7 +82,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             </IonLabel>
             <div className="mn-flex wrap fields">
               <KeyValuePair
-                keyText="Account Number"
+                keyText={isOona ? "Policy Number" : "Account Number"}
                 value={memberAccountDetails?.accountNumber?.toString() || "--"}
               />
             </div>

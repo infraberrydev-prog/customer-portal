@@ -3,6 +3,7 @@ import isEmpty from "lodash/isEmpty";
 // import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
+import oonaCard from "assets/banners/oonaCard.png"
 // import { useMNDialogStore } from "components/MNDialog/store";
 // import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
@@ -13,6 +14,8 @@ import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
 import { useMemberAccountDetailsStore } from "../store";
+import { formatToTitleCase } from "utils/lib/common";
+import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -28,6 +31,7 @@ const MemberCard = ({
   // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
+  const { isOona } = useSubdomainStore();
 
   const maskNumber = (text: string) => {
     return text && !isEmpty(text)
@@ -37,7 +41,7 @@ const MemberCard = ({
 
   return (
     <div className={`mediflex-card-content ${breakpoint} ${mode}`}>
-      <IonImg className="mdeflex-img-bg" src={mediflexCard} />
+      <IonImg className="mdeflex-img-bg" src={isOona ? oonaCard : mediflexCard} />
 
       <div className="mdeflex-img-company-container">
         {data.logoUrl && !isEmpty(data.logoUrl) ? (
@@ -73,9 +77,9 @@ const MemberCard = ({
             {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
-            {data.firstName}{" "}
-            {`${data.middleName ? `${data.middleName?.charAt(0)}.` : ""}`}{" "}
-            {data.lastName}
+            {formatToTitleCase(data.firstName)}{" "}
+            {`${data.middleName ? `${formatToTitleCase(data.middleName?.charAt(0))}.` : ""}`}{" "}
+            {formatToTitleCase(data.lastName)}
           </IonLabel>
         </div>
         <IonLabel className="member-id-company-name">
@@ -84,7 +88,7 @@ const MemberCard = ({
         {authUser?.accountDetails &&
           authUser?.accountDetails?.accountType === "Dependent" && (
             <IonLabel className="member-id-company-name">
-              {`Principal: ${memberAccountDetails?.principalName ?? "-"}`}
+              {`Principal: ${formatToTitleCase(memberAccountDetails?.principalName) ?? "-"}`}
             </IonLabel>
           )}
       </div>

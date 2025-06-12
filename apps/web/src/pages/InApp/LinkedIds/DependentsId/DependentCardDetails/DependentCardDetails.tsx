@@ -9,7 +9,7 @@ import {
   personCircleOutline,
 } from "ionicons/icons";
 import "./DependentCardDetails.scss";
-import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -152,7 +152,7 @@ const DependentCardDetails = ({
             <CardFrontView data={data?.data} />
 
             <div className="mn-vmc-details-footer">
-              <MediflexSmallLogo className="verified-icon" />
+              <MedilinkSmallLogo className="verified-icon" />
               <IonLabel className="mn-vmc-member-id-label">
                 <span className="mn-vmc-label">Date Issued</span>
                 {`${

@@ -7,6 +7,7 @@ import QRCode from "react-qr-code";
 import dayjs from "dayjs";
 import { GENDER_MAP, GenderType } from "../../../../types/Global/constants";
 import { useAuthStore } from "../../../../stores/global/auth";
+import { formatToTitleCase } from "utils/lib/common";
 
 const QRInformation = () => {
   const [
@@ -46,8 +47,10 @@ const QRInformation = () => {
           <div className="field-info">
             <IonLabel className="field-title-qr-name">{`${
               authUser && authUser.profile.personal
-                ? `${authUser.profile.personal.lastName}, ${authUser.profile.personal.firstName}`
-                : `${signUpFormValues?.lastName}, ${signUpFormValues?.firstName}`
+                ? `${formatToTitleCase(authUser.profile.personal.lastName)}, 
+                   ${formatToTitleCase(authUser.profile.personal.firstName)}`
+                : `${formatToTitleCase(signUpFormValues?.lastName)}, 
+                   ${formatToTitleCase(signUpFormValues?.firstName)}`
             }`}</IonLabel>
             <div className="field-row top-details">
               <TextValuePair

@@ -4,6 +4,7 @@ import { useAuthStore } from "../../../../stores/global/auth";
 import { KeyValuePair } from "../../../../pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { isEmpty } from "lodash";
 import { formatContactNumber } from "../../../../utils/global";
+import { formatToTitleCase } from "utils/lib/common";
 
 const PersonalInfo = () => {
   const { authUser } = useAuthStore();
@@ -30,7 +31,9 @@ const PersonalInfo = () => {
         <KeyValuePair
           className="no-ellipsis fields"
           keyText="Street Address"
-          value={authUser?.address?.currentAddress?.streetAddress || "-"}
+          value={formatToTitleCase(
+            authUser?.address?.currentAddress?.streetAddress
+          ) || "-"}
         />
       </div>
 

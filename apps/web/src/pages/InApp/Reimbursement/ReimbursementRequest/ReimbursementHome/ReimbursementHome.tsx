@@ -4,20 +4,29 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useReimbursementRequestInfoStore, ReimbursementRequestor } from "../useReimbursmentRequestInfoStore";
+import {
+  useReimbursementRequestInfoStore,
+  ReimbursementRequestor,
+} from "../useReimbursmentRequestInfoStore";
 
 export const Person: ReimbursementRequestor[] = [
   {
-    name: "Juan Santos Dela Cruz",
+    id: 1,
+    name: "Juan S. Dela Cruz Jr.",
     type: "Principal Account",
+    plan: "Gold Dollar",
   },
   {
-    name: "Maria Cruz Garcia Jr.",
+    id: 2,
+    name: "Maria C. Garcia",
     type: "Dependent",
+    plan: "Silver Peso",
   },
   {
-    name: "Antonio Reyes Santos",
+    id: 3,
+    name: "Antonio R. Santos",
     type: "Dependent (Minor)",
+    plan: "Platinum Dollar",
   },
 ];
 
@@ -27,11 +36,20 @@ const ReimbursementHome = () => {
   const breakpoint = useBreakpoint();
   const { setReimbursementRequestor } = useReimbursementRequestInfoStore();
 
-
   const isMobile = breakpoint !== "laptop";
 
+    const handleNext = () => {
+      if (selectedIndex !== null) {
+        setReimbursementRequestor(Person[selectedIndex]);
+        setCurrentStep(1);
+        setTotalSteps(4);
+      }
+    };
+
   return (
-    <div className={`mm-reimbursement-home mn-flex column gap-24 ${breakpoint}`}>
+    <div
+      className={`mm-reimbursement-home mn-flex column gap-24 ${breakpoint}`}
+    >
       <div className="mn-flex column gap-8">
         <IonLabel className="custom-form-name mn-font-lg bold">
           Reimbursement Request
@@ -51,16 +69,20 @@ const ReimbursementHome = () => {
             fill="outline"
             onClick={() => {
               setSelectedIndex(index);
-              setReimbursementRequestor(person);
             }}
           >
             <div className="mn-flex column gap-4 button-content-wrapper align-left">
               <IonLabel className="mn-text no-weight-16 bold">
                 {person.name}
               </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight">
-                {person.type}
-              </IonLabel>
+              <div className="mn-flex row between w-full">
+                <IonLabel className="medium mn-key-text-no-weight">
+                  {person.type}
+                </IonLabel>
+                <IonLabel className="mn-text no-weight-16 bold">
+                  {person.plan}
+                </IonLabel>
+              </div>
             </div>
           </MNButton>
         ))}
@@ -69,8 +91,7 @@ const ReimbursementHome = () => {
         className={!isMobile ? "desktop-continue-button" : ""}
         disabled={selectedIndex === null}
         onClick={() => {
-          setCurrentStep(1);
-          setTotalSteps(5);
+          handleNext();
         }}
       >
         Continue

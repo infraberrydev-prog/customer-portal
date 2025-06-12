@@ -5,6 +5,7 @@ import { shallow } from "zustand/shallow";
 import { TextValuePair } from "./Summary";
 import { useAuthStore } from "stores/global/auth";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
+import { formatToTitleCase } from "utils/lib/common";
 
 const ContactInformation = () => {
   const [signUpFormValues] = useSignUpStore(
@@ -21,11 +22,11 @@ const ContactInformation = () => {
         <div className="field-row">
           <TextValuePair
             text="Street Address"
-            value={
+            value={formatToTitleCase(
               authUser
                 ? authUser.address?.currentAddress?.streetAddress
                 : signUpFormValues?.streetAddress ?? ""
-            }
+            )}
           />
           <TextValuePair
             text="Province"

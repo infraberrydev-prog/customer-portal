@@ -26,7 +26,12 @@ import { isEmpty } from "lodash";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import {
+  //flattenHostNameSlug,
+  useSubdomainValidator,
+} from "utils/hooks/useSubdomainValidator";
+import { useSubdomainStore } from "./userSubdomainStore";
+// import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -39,6 +44,7 @@ const LogIn = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
+  const { setIsOona, isOona } = useSubdomainStore();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
@@ -61,6 +67,10 @@ const LogIn = () => {
   }, []);
 
   useEffect(() => {
+    setIsOona(true);
+  }, []);
+
+  useEffect(() => {
     if (authUser) {
       goTo(ROUTES_URL.home.index);
     }
@@ -70,36 +80,36 @@ const LogIn = () => {
   // const testDomain = [
   //   "https://dev-aia-customer.mediflex.ph",
   //   "https://dev-bpi-aia-customer.mediflex.ph",
-  //   "https://dev-sunlife-grepa-financials-customer.mediflex.ph",
-  //   "https://dev-oona-customer.mediflex.ph",
+  //   "https://dev-sunlife-grepa-financials.mediflex.ph",
+  //   "https://dev-oona-insurance-customer.mediflex.ph",
   //   "https://dev-customer.mediflex.ph",
   //   "https://uat-aia-customer.mediflex.ph",
   //   "https://uat-bpi-aia-customer.mediflex.ph",
-  //   "https://uat-sunlife-grepa-financials-customer.mediflex.ph",
-  //   "https://uat-oona-customer.mediflex.ph",
+  //   "https://uat-sunlife-grepa-financials.mediflex.ph",
+  //   "https://uat-oona-insurance-customer.mediflex.ph",
   //   "https://uat-customer.mediflex.ph",
   //   "https://aia-customer.mediflex.ph",
   //   "https://bpi-aia-customer.mediflex.ph",
-  //   "https://sunlife-grepa-financials-customer.mediflex.ph",
-  //   "https://oona-customer.mediflex.ph",
+  //   "https://sunlife-grepa-financials.mediflex.ph",
+  //   "https://oona-insurance-customer.mediflex.ph",
   //   "https://customer.mediflex.ph",
   // ];
 
   // const testHostName = [
   //   "dev-aia-customer",
   //   "dev-bpi-aia-customer",
-  //   "dev-sunlife-grepa-financials-customer",
-  //   "dev-oona-customer",
+  //   "dev-sunlife-grepa-financials",
+  //   "dev-oona-insurance-customer",
   //   "dev-customer",
   //   "uat-aia-customer",
   //   "uat-bpi-aia-customer",
-  //   "uat-sunlife-grepa-financials-customer",
+  //   "uat-sunlife-grepa-financials",
   //   "uat-oona-customer",
   //   "uat-customer",
   //   "aia-customer",
   //   "bpi-aia-customer",
-  //   "sunlife-grepa-financials-customer",
-  //   "oona-customer",
+  //   "sunlife-grepa-financials",
+  //   "oona-insurance-customer",
   //   "customer",
   // ];
 
@@ -121,6 +131,7 @@ const LogIn = () => {
   // }, []);
 
   const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
+    console.log("payor code: ", payor.code);
     try {
       const configResp = await getAppConfig({ payorCode: payor.code });
       if (
@@ -129,6 +140,9 @@ const LogIn = () => {
         !isEmpty(configResp.data)
       ) {
         setAppSettings(configResp.data);
+        if (configResp.data.subdomain === "Oona") {
+          setIsOona(true);
+        }
       }
     } catch (error) {
       console.log("error -- ", error);
@@ -170,10 +184,15 @@ const LogIn = () => {
       setIsVerifyError(true);
     }
   };
-
   return (
     <MNPageNavAnimation>
-      <div className={`login-page-content ${breakpoint}`}>
+      <div
+        className={
+          !isOona
+            ? `login-page-content ${breakpoint}`
+            : `login-page-content ${breakpoint} is-oona`
+        }
+      >
         <div className="mn-bg-pattern" />
         <div className="login-form-container">
           <Swiper
@@ -197,26 +216,32 @@ const LogIn = () => {
                     validSubDomain={validSubDomain}
                     hostNamePrefix={hostNamePrefix}
                   />
-                  <div className="mn-divider vertical padded" />
-                  <div className="verify-contents">
-                    <div className="verify-content-title-desc dark">
-                      <div className="verify-content-title">
-                        Verify Your Account
+                  {!isOona ? (
+                    <>
+                      <div className="mn-divider vertical padded" />
+                      <div className="verify-contents">
+                        <div className="verify-content-title-desc dark">
+                          <div className="verify-content-title">
+                            Verify Your Account
+                          </div>
+                          <div className="verify-content-desc">
+                            Are you part of an organization but haven't verified
+                            your profile? Get started here.
+                          </div>
+                          <MNButton
+                            className="start-verify-btn ion-no-margin ion-no-padding"
+                            onClick={() => {
+                              goTo(ROUTES_URL.account.verify);
+                            }}
+                          >
+                            Start Verifying Account
+                          </MNButton>
+                        </div>
                       </div>
-                      <div className="verify-content-desc">
-                        Are you part of an organization but haven't verified
-                        your profile? Get started here.
-                      </div>
-                      <MNButton
-                        className="start-verify-btn ion-no-margin ion-no-padding"
-                        onClick={() => {
-                          goTo(ROUTES_URL.account.verify);
-                        }}
-                      >
-                        Start Verifying Account
-                      </MNButton>
-                    </div>
-                  </div>
+                    </>
+                  ) : (
+                    ""
+                  )}
                 </div>
               </div>
             </SwiperSlide>

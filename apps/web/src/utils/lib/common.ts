@@ -306,3 +306,17 @@ export function formatToTitleCase(text: string | null | undefined): string {
     .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
     .join(" ");
 }
+
+export function formatToTitleCaseExtensionName(text: string | null | undefined): string {
+  if (!text || typeof text !== "string") return "";
+  if (text.toLowerCase() === "jr" || text.toLowerCase() === "jr." ||
+      text.toLowerCase() === "sr" || text.toLowerCase() === "sr.") {
+    return text
+      .toLowerCase()
+      .split(" ")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  } else {
+    return text.toUpperCase();
+  }
+}

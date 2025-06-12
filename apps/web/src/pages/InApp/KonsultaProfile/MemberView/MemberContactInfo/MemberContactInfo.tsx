@@ -5,6 +5,7 @@ import { useBreakpoint } from "../../../../../utils/global";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { isEmpty } from "lodash";
+import { formatToTitleCase } from "utils/lib/common";
 
 const MemberContactInfo = () => {
   // TODO: REVISIT - Need Data and types alignment from API BE new response - temp - use the authUser
@@ -21,7 +22,7 @@ const MemberContactInfo = () => {
           keyText="Street Address"
           value={
             authUser && !isEmpty(authUser.address)
-              ? authUser.address?.currentAddress?.streetAddress
+              ? formatToTitleCase(authUser.address?.currentAddress?.streetAddress)
               : "N/A"
           }
         />

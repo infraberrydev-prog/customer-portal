@@ -14,7 +14,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useFormsStore } from "stores/global/forms";
 import { submitConfirmedProfile } from "services/members";
 import { queryClient } from "routes/RouterQuery";
-import { formatContactNumber, formatToTitleCase } from "utils/lib/common";
+import { formatContactNumber, formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useCompletedSetupStore } from "../../CompletedSetup/store";
 
@@ -115,7 +115,9 @@ const OverviewSummary = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Extension / Suffix"
-            value={memberProfileDetails?.memberProfile.profile.personal.suffix}
+            value={formatToTitleCaseExtensionName(
+              memberProfileDetails?.memberProfile.profile.personal.suffix
+            )}
           />
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
