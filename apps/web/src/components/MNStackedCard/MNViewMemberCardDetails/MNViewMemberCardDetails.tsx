@@ -11,7 +11,7 @@ import {
 } from "ionicons/icons";
 import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -24,7 +24,7 @@ import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useAuthStore } from "../../../stores/global/auth";
-import { maskNumber } from "../../../utils/lib/common";
+import { maskNumber, formatToTitleCase } from "../../../utils/lib/common";
 import { formatCardNumber } from "utils/global";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 import CardBackView from "./CardBackView/CardBackView";
@@ -112,13 +112,13 @@ const MNViewMemberCardDetails = ({
                   <div className="mn-vmc-card-info">
                     <div className="mn-vmc-personal-card-info">
                       <IonLabel className="mn-vmc-member-name">
-                        {data.firstName}{" "}
+                        {formatToTitleCase(data.firstName)}{" "}
                         {`${
                           data.middleName
-                            ? `${data.middleName?.charAt(0)}.`
+                            ? `${formatToTitleCase(data.middleName?.charAt(0))}.`
                             : ""
                         }`}{" "}
-                        {data.lastName}
+                        {formatToTitleCase(data.lastName)}
                       </IonLabel>
                       <IonLabel className="mn-vmc-member-id">
                         <span>
@@ -147,7 +147,7 @@ const MNViewMemberCardDetails = ({
                 {flipMemberCardFrontView && <CardFrontView data={data} />}
 
                 <div className="mn-vmc-details-footer">
-                  <MediflexSmallLogo className="verified-icon" />
+                  <MedilinkSmallLogo className="verified-icon" />
                   <IonLabel className="mn-vmc-member-id-label">
                     <span className="mn-vmc-label">Date Issued</span>
                     {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
@@ -190,7 +190,7 @@ const MNViewMemberCardDetails = ({
                   <CardBackView />
 
                   <div className="mn-vmc-details-footer">
-                    <MediflexSmallLogo className="verified-icon" />
+                    <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
                       <span className="mn-vmc-label">Date Issued</span>
                       {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}

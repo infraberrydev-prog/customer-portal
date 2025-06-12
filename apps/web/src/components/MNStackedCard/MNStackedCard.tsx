@@ -13,6 +13,7 @@ import { includes } from "lodash";
 import { Fragment } from "react";
 import { maskNumber } from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
+import { formatToTitleCase } from "../../utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
@@ -120,12 +121,12 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       <IonLabel className="member-id">
                         {maskNumber(memberData.cardNumber)}
                       </IonLabel>
-                      <IonLabel className="member-id-name">
-                        {memberData.firstName}{" "}
-                        {memberData.middleName
-                          ? `${memberData.middleName?.charAt(0)}.`
-                          : ""}{" "}
-                        {memberData.lastName}
+                      <IonLabel className="member-id-name">                        
+                          {formatToTitleCase(memberData.firstName)}{" "}
+                          {memberData.middleName
+                            ? `${formatToTitleCase(memberData.middleName?.charAt(0))}.`
+                            : ""}{" "}
+                          {formatToTitleCase(memberData.lastName)}
                       </IonLabel>
                     </div>
 
@@ -136,7 +137,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       authUser?.accountDetails?.accountType === "Dependent" && (
                         <IonLabel className="member-id-org-name">
                           {`Principal: ${
-                            memberAccountDetails?.principalName ?? "-"
+                            formatToTitleCase(memberAccountDetails?.principalName) ?? "-"
                           }`}
                         </IonLabel>
                       )}

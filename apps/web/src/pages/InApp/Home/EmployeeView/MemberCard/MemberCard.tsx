@@ -14,6 +14,7 @@ import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
 import { useMemberAccountDetailsStore } from "../store";
+import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
@@ -76,9 +77,9 @@ const MemberCard = ({
             {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
-            {data.firstName}{" "}
-            {`${data.middleName ? `${data.middleName?.charAt(0)}.` : ""}`}{" "}
-            {data.lastName}
+            {formatToTitleCase(data.firstName)}{" "}
+            {`${data.middleName ? `${formatToTitleCase(data.middleName?.charAt(0))}.` : ""}`}{" "}
+            {formatToTitleCase(data.lastName)}
           </IonLabel>
         </div>
         <IonLabel className="member-id-company-name">
@@ -87,7 +88,7 @@ const MemberCard = ({
         {authUser?.accountDetails &&
           authUser?.accountDetails?.accountType === "Dependent" && (
             <IonLabel className="member-id-company-name">
-              {`Principal: ${memberAccountDetails?.principalName ?? "-"}`}
+              {`Principal: ${formatToTitleCase(memberAccountDetails?.principalName) ?? "-"}`}
             </IonLabel>
           )}
       </div>

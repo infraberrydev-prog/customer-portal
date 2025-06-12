@@ -4,6 +4,7 @@ import { IonCheckbox } from "@ionic/react";
 import { iAddress } from "types/User/users";
 import { useBreakpoint } from "utils/global";
 import "./AddressWidget.scss";
+import { formatToTitleCase } from "utils/lib/common";
 
 const AddressWidget = () => {
   const breakpoint = useBreakpoint();
@@ -32,7 +33,9 @@ const AddressWidget = () => {
         <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Street Address"
-            value={authUser?.address?.currentAddress?.streetAddress}
+            value={formatToTitleCase(
+              authUser?.address?.currentAddress?.streetAddress
+            )}
           />
           <MNKeyValuePair
             keyText="Province"
@@ -80,7 +83,9 @@ const AddressWidget = () => {
             <div className="mn-flex between wrap gap-8">
               <MNKeyValuePair
                 keyText="Street Address"
-                value={authUser?.address?.permanentAddress?.streetAddress}
+                value={formatToTitleCase(
+                  authUser?.address?.permanentAddress?.streetAddress
+                )}
               />
               <MNKeyValuePair
                 keyText="Province"

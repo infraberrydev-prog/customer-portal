@@ -2,7 +2,7 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 import { useAuthStore } from "../../../../stores/global/auth";
 import "./PayorView.scss";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
-import { compact, isEmpty, startCase } from "lodash";
+import { compact, isEmpty } from "lodash";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
@@ -16,12 +16,37 @@ import {
 } from "services/memberManagement";
 import { useMemberAccountDetailsStore } from "../EmployeeView/store";
 import {
+  IdCard,
+  DependentCard,
+  Profile,
   ReimbursementIcon,
   LoaIcon,
   LinkIdIcon,
 } from "assets/index";
+import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
+import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { formatToTitleCase } from "utils/lib/common";
 
 const HOME_OPTIONS_PAYOR = [
+ {
+    title: "View Your Verified IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: IdCard,
+  },
+  {
+    title: "View Your Dependent IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: DependentCard,
+  },
+  {
+    title: "View Your Profile",
+    url: ROUTES_URL.profile.index,
+    logo: Profile,
+  },
+];
+
+const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
   {
     title: "Request Reimbursement",
     url: ROUTES_URL.reimbursement.request,
@@ -36,7 +61,7 @@ const HOME_OPTIONS_PAYOR = [
     title: "Link IDs",
     url: ROUTES_URL.memberLinkedIds.index,
     logo: LinkIdIcon,
-}  ,
+  },
 ];
 
 const DEFAULT_CARD = [
@@ -50,8 +75,10 @@ const PayorView = () => {
     authUser,
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
+  const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
+  const { validSubDomain } = useSubdomainValidator();
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -130,7 +157,7 @@ const PayorView = () => {
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
-            authUser && startCase(authUser.profile.personal.firstName)
+            authUser && formatToTitleCase(authUser.profile.personal.firstName)
           }!`}</IonLabel>
           <IonLabel className="welcome-msg">
             How can we help you today?
@@ -145,21 +172,44 @@ const PayorView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {HOME_OPTIONS_PAYOR.map(
-              (option, index) => (
-                <div className="employee-option" key={index}>
-                  <IonLabel
-                    className="home-option-title"
-                    onClick={() => {
-                      goTo(option.url);
-                    }}
-                  >
-                    <option.logo />
-                    {option.title}
-                  </IonLabel>
-                </div>
-              )
-            )}
+            {validSubDomain ? 
+              (HOME_OPTIONS_PAYOR_SUBDOMAIN.map(
+                (option, index) => (
+                  <div className="employee-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={() => {
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      {option.title}
+                    </IonLabel>
+                  </div>
+                )
+              ) 
+            ) : (
+              HOME_OPTIONS_PAYOR.map(
+                (option, index) => (
+                  <div className="employee-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={() => {
+                        if (index == 0) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
+                        if (index == 1) {
+                          setRenderPage(RENDER_PAGE_IDS.dependent);
+                        }
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      {option.title}
+                    </IonLabel>
+                  </div>
+                )
+              ))}
           </div>
         </div>
         <div className="mn-flex column gap-16">

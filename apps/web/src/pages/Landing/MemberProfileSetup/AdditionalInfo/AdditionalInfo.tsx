@@ -30,6 +30,7 @@ import { isEmpty, isNull } from "lodash";
 import {
   emailValidateChars,
   emailValidation,
+  formatToTitleCase,
 } from "../../../../utils/lib/common";
 import { parsedNoValueField } from "../../../../components/forms/MNFormInput/util";
 
@@ -171,9 +172,9 @@ const AdditionalInfo = () => {
         const payload = {
           memberExternalID: memberProfileDetails.memberProfile.profile.id,
           currentStepNumber: RENDER_PAGE.stepThree,
-          motherMaidenFirstName: data.motherFirstName,
-          motherMaidenMiddleName: data.motherMiddleName,
-          motherMaidenLastName: data.motherLastName,
+          motherMaidenFirstName: formatToTitleCase(data.motherFirstName),
+          motherMaidenMiddleName: formatToTitleCase(data.motherMiddleName),
+          motherMaidenLastName: formatToTitleCase(data.motherLastName),
           personalEmailAddress: data.personalEmail.toLowerCase(),
           personalMobileNumber: data.mobileNumber,
         };
@@ -202,8 +203,8 @@ const AdditionalInfo = () => {
       defaultValue:
         memberProfileDetails &&
         memberProfileDetails.memberProfile.profile.personal.motherFirstName
-          ? memberProfileDetails.memberProfile.profile.personal.motherFirstName
-          : additionalInfoDetails?.motherFirstName,
+          ? formatToTitleCase(memberProfileDetails.memberProfile.profile.personal.motherFirstName)
+          : formatToTitleCase(additionalInfoDetails?.motherFirstName),
     });
     resetField("motherMiddleName", {
       defaultValue: parsedNoValueField(
@@ -212,9 +213,9 @@ const AdditionalInfo = () => {
             memberProfileDetails?.memberProfile.profile.personal
               .motherMiddleName
           )
-          ? memberProfileDetails.memberProfile.profile.personal.motherMiddleName
-          : additionalInfoDetails?.motherMiddleName
-          ? additionalInfoDetails?.motherMiddleName
+          ? formatToTitleCase(memberProfileDetails.memberProfile.profile.personal.motherMiddleName)
+          : formatToTitleCase(additionalInfoDetails?.motherMiddleName)
+          ? formatToTitleCase(additionalInfoDetails?.motherMiddleName)
           : DEFAULT_NO_VALUE
       ),
     });
@@ -222,8 +223,8 @@ const AdditionalInfo = () => {
       defaultValue:
         memberProfileDetails &&
         memberProfileDetails.memberProfile.profile.personal.motherLastName
-          ? memberProfileDetails.memberProfile.profile.personal.motherLastName
-          : additionalInfoDetails?.motherLastName,
+          ? formatToTitleCase(memberProfileDetails.memberProfile.profile.personal.motherLastName)
+          : formatToTitleCase(additionalInfoDetails?.motherLastName),
     });
     resetField("personalEmail", {
       defaultValue:

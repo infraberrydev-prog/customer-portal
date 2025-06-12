@@ -1,4 +1,5 @@
 import SiteLogo from "./logo.svg?react";
+import MedilinkSmallLogo from "./medilink-small-logo.svg?react";
 import HeaderLogo from "./header-logo.svg?react";
 import FooterLogo from "./footer-logo.svg?react";
 import FacilitiesIcon from "./facilities.svg?react";
@@ -77,10 +78,12 @@ import ReimbursementSidebarIcon from "./reimbursement-sidebar-icon.svg?react";
 import NoLoaFound from "./no-loa-found.svg?react";
 import RequestReimbursementIcon from "./request-reimbursement.svg?react";
 import DatePicker from "./date-picker.svg?react";
+import VerifiedCheck from "./verified-check-icon.svg?react";
 
 export {
   MNIWatermark,
   SiteLogo,
+  MedilinkSmallLogo,
   HeaderLogo,
   FooterLogo,
   EmailIcon,
@@ -153,4 +156,5 @@ export {
   NoLoaFound,
   RequestReimbursementIcon,
   DatePicker,
+  VerifiedCheck,
 };
