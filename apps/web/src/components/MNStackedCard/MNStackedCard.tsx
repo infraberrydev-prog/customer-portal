@@ -2,6 +2,7 @@ import { IonLabel, IonImg } from "@ionic/react";
 import isEmpty from "lodash/isEmpty";
 import "./MNStackedCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
+import oonaCard from "assets/banners/oonaCard.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useBreakpoint } from "utils/global";
@@ -12,6 +13,7 @@ import { includes } from "lodash";
 import { Fragment } from "react";
 import { maskNumber } from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
+import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
@@ -30,6 +32,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
+  const { isOona } = useSubdomainStore();
 
   const sortedCards = [...cards].sort((a, b) => {
     if (a.type === "MemberCard") return 1;
@@ -57,10 +60,9 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
           return (
             <Fragment key={index}>
               {card.type === "MemberCard" ? (
-                <div
-                  className={`mediflex-card-content ${breakpoint} ${
-                    cards.length > 1 ? "stack-card" : ""
-                  }`}
+                <div 
+                  className={`mediflex-card-content ${breakpoint} 
+                              ${cards.length > 1 ? "stack-card" : ""}`}
                   {...(cards.length > 1 && { style: commonStyle })}
                   onClick={() => {
                     showDialog({
@@ -74,8 +76,10 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                     });
                   }}
                 >
-                  <IonImg className="mdeflex-img-bg" src={mediflexCard} />
-
+                  <IonImg 
+                    className="mdeflex-img-bg" 
+                    src={isOona ? oonaCard : mediflexCard} 
+                  />
                   <div className="mdeflex-img-company-container">
                     {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
                       <IonImg

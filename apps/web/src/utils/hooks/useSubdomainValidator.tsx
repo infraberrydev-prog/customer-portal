@@ -7,19 +7,19 @@ interface SubdomainValidatorReturn {
   flattenedHostname: string;
 }
 
+export const flattenHostNameSlug = (hostname: string): string => {
+  const match = hostname.match(/^(dev-|uat-)?(.+?)(-customer)$/);
+
+  if (!match) return hostname;
+
+  const env = match[1] || "";
+  const payor = match[2].replace(/-/g, "");
+  const suffix = match[3];
+
+  return `${env}${payor}${suffix}`;
+};
+
 export const useSubdomainValidator = (): SubdomainValidatorReturn => {
-  const flattenHostNameSlug = (hostname: string): string => {
-    const match = hostname.match(/^(dev-|uat-)?(.+?)(-customer)$/);
-
-    if (!match) return hostname;
-
-    const env = match[1] || "";
-    const payor = match[2].replace(/-/g, "");
-    const suffix = match[3];
-
-    return `${env}${payor}${suffix}`;
-  };
-
   const urlHostname = flattenHostNameSlug(window.location.hostname);
   const hostNamePrefix = urlHostname && !isEmpty(urlHostname) 
     ? urlHostname.split(".")[0] 
