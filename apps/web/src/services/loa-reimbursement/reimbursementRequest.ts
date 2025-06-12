@@ -24,51 +24,53 @@ export const sendReimbursementRequest = async ({
   accountName,
   principalAccount,
   reimbursementType,
-  
 }: {
   from: string;
   subject: string;
   html: string;
   firstName: string;
-middleName: string;
-lastName: string;
-suffix: string | null;
-gender: string;
-birthDate: string;
-policyNumber: string;
-cardNumber: string;
-planType: string;
-accountType: string;
-mobileNumber: string;
-emailAddress: string;
-bankName: string;
-accountNumber: string;
-accountName: string;
-principalAccount?: string | null;
-reimbursementType: string;
+  middleName: string;
+  lastName: string;
+  suffix: string | null;
+  gender: string;
+  birthDate: string;
+  policyNumber: string;
+  cardNumber: string;
+  planType: string;
+  accountType: string;
+  mobileNumber: string;
+  emailAddress: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  principalAccount?: string | null;
+  reimbursementType: string;
 }) => {
-  const response = await axios.post(`${API_URL}/api/reimbursement/request`, {
-    from,
-    subject,
-    html,
-    firstName,
-    middleName,
-    lastName,
-    suffix,
-    gender,
-    birthDate,
-    policyNumber,
-    cardNumber,
-    planType,
-    accountType,
-    mobileNumber,
-    emailAddress,
-    bankName,
-    accountNumber,
-    accountName,
-    principalAccount,
-    reimbursementType,
-  });
+  const response = await axios.post(
+    `${API_URL}/api/loa-reimbursement/reimbursement/request`,
+    {
+      from,
+      subject,
+      html,
+      firstName,
+      middleName,
+      lastName,
+      suffix,
+      gender,
+      birthDate,
+      policyNumber,
+      cardNumber,
+      planType,
+      accountType,
+      mobileNumber,
+      emailAddress,
+      bankName,
+      accountNumber,
+      accountName,
+      principalAccount,
+      reimbursementType,
+    }
+  );
 
   return response;
 };
