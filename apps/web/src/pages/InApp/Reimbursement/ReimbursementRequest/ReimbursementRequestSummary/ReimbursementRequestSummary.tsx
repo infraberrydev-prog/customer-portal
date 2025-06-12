@@ -4,7 +4,7 @@ import { useBreakpoint } from "utils/global";
 import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { 
-  // iSubmitReimbursementForm, 
+  iSubmitReimbursementForm, 
   StepComponentProps, 
   useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
@@ -14,21 +14,24 @@ import MemberInfo from "./MemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
 import { useEffect } from "react";
-// import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementrequest";
-// import { useAuthStore } from "stores/global/auth";
-// import { showToast } from "components/MNToastMessage/MNToastMessage";
-// import { AxiosError } from "axios";
+import { useAuthStore } from "stores/global/auth";
+import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementRequest";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
 
 const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { isDependentAccount } = useAuthStore();
   // const {authUser} = useAuthStore();
   const { 
     reimbursementBankDetailsInfo, 
     reimbursementRequestor, 
-    reimbursementRequestType, 
+    reimbursementRequestType,
+    reimbursementConfirmDetailsInfo, 
     uploadedDocuments, 
-    // submitReimbursementInfo,
-    setSubmitReimbursementInfo } 
+    submitReimbursementInfo,
+    setSubmitReimbursementInfo 
+  } 
     = useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
@@ -36,65 +39,97 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
 
   console.log("documents: ", uploadedDocuments);
 
-   useEffect(() => {
-    setSubmitReimbursementInfo({
-      requestorName: reimbursementRequestor?.name || "",
-      reimbursementType: reimbursementRequestor?.type || "",
-      bankName: reimbursementBankDetailsInfo?.bankName.label || "",
-      accountNumber: reimbursementBankDetailsInfo?.accountNumber || "",
-      amount: 100,
-      reviewedBy: "Mediflex Team"
-    });
-   }, [reimbursementRequestor, reimbursementBankDetailsInfo]);
+ useEffect(() => {
+  setSubmitReimbursementInfo({
+    firstName: reimbursementConfirmDetailsInfo?.firstName ?? '',
+    middleName: reimbursementConfirmDetailsInfo?.middleName ?? '',
+    lastName: reimbursementConfirmDetailsInfo?.lastName ?? '',
+    suffix: reimbursementConfirmDetailsInfo?.suffix ?? '',
+    gender: reimbursementConfirmDetailsInfo?.gender ?? '',
+    birthDate: reimbursementConfirmDetailsInfo?.birthDate ?? '',
+    policyNumber: reimbursementConfirmDetailsInfo?.policyNumber ?? '',
+    cardNumber: reimbursementConfirmDetailsInfo?.cardNumber ?? '',
+    planType: reimbursementConfirmDetailsInfo?.planType ?? '',
+    accountType: reimbursementConfirmDetailsInfo?.accountType ?? '',
+    mobileNumber: reimbursementConfirmDetailsInfo?.mobileNumber ?? '',
+    emailAddress: reimbursementConfirmDetailsInfo?.emailAddress ?? '',
+    bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ''),
+    accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? '',
+    accountName: reimbursementBankDetailsInfo?.accountName ?? '',
+    documents: Array.isArray(uploadedDocuments) ? uploadedDocuments : [],
+    principalAccount: isDependentAccount 
+      ? "Dummy Principal Account" 
+      : `${reimbursementConfirmDetailsInfo?.firstName ?? ''} ${reimbursementConfirmDetailsInfo?.middleName ?? ''} ${reimbursementConfirmDetailsInfo?.lastName ?? ''} ${reimbursementConfirmDetailsInfo?.suffix ?? ''}`,
+    reimbursementType: reimbursementRequestType?.title ?? ''
+  });
+ }, [reimbursementRequestor, reimbursementBankDetailsInfo, reimbursementConfirmDetailsInfo, reimbursementRequestType, uploadedDocuments]);
 
-  // const handleNext = async (data: iSubmitReimbursementForm) => {
-  //   try {
-  //     const emailTemplate = `
-  //       <p>Hello ${data.requestorName},</p>
-  //       <br/>
-  //       <p>Congratulations! Your Reimbursement Request for ${data.reimbursementType} has been approved.</p>
-  //       <br/>
-  //       <p><b>Request Details:</b></p>
-  //       <p>Bank Name: ${data.bankName}</p>
-  //       <p>Account Number: ${data.accountNumber}</p>
-  //       <p>Account Name: ${data.requestorName}</p>
-  //       <p>Amount: PHP ${data.amount}</p>
-  //       <p>Reviewed By: ${data.reviewedBy}</p>
-  //       <br/>
-  //       <p>Thank you for choosing Mediflex for your healthcare needs!</p>
-  //       <br/>
-  //       <p>Regards,</p>
-  //       <p>Mediflex Team</p>
-  //     `;
+ useEffect(() => {
 
-  //     console.log(emailTemplate, 'huasd')
+  console.log(submitReimbursementInfo)
+ }, [submitReimbursementInfo]);
+
+
+  const handleNext = async (data: iSubmitReimbursementForm) => {
+    try {
+      const emailTemplate = 
+      `
+      <p>Test Reimbursement Request,</p>
+      <br/>
+      <p>reimburstmentType: ${data?.reimbursementType}</p>
+      <p><b>Member Information:</b></p>
+      <p>firstName: ${data?.firstName}</p>
+      <p>middleName: ${data?.middleName}</p>
+      <p>lastName: ${data?.lastName}</p>
+      <p>suffix: ${data?.suffix}</p>
+      <p>gender: ${data?.gender}</p>
+      <p>birthDate: ${data?.birthDate}</p>
+      <br/>
+      <p><b>Card Information:</b></p>
+      <p>cardNumber: ${data?.cardNumber}</p>
+      <p>planType: ${data?.planType}</p>
+      <p>accountType: ${data?.accountType}</p>
+      <p>mobileNumber: ${data?.mobileNumber}</p>
+      <p>emailAddress: ${data?.emailAddress}</p>
+      <br/>
+      <p><b>Bank Information:</b></p>
+      <p>bankName: ${data?.bankName}</p>
+      <p>accountNumber: ${data?.accountNumber}</p>
+      <p>accountName: ${data?.accountName}</p>
+      <br/>
+      <br/>
+      <p>Regards,</p>
+      <p>Mediflex Team</p>
+      `;
+
+      console.log(emailTemplate, 'huasd')
   
-  //     await sendReimbursementRequest({
-  //       from: "reimbursement_noreply@mediflex.ph",
-  //       subject: "Reimbursement Request has been approved!",
-  //       html: emailTemplate
-  //     });
-  //     setCurrentStep(currentStep + 1);
-  //     // showToast("success", {
-  //     //   message: `Successfully submitted`,
-  //     // });
-  //     // reset();
-  //     // setFormLoading(false);
-  //   } catch (error) {
-  //     console.error("Error sending email:", error);
-  //     const errorResponse = error as AxiosError;
-  //     console.log("contact us -- error -- ", errorResponse);
-  //     showToast("error", {
-  //       title: "Error",
-  //       message: `test error`,
-  //     });
-  //   }
+      await sendReimbursementRequest({
+        from: "reimbursement_noreply@mediflex.ph",
+        subject: `Test Reimbursement Request of ${data?.firstName} ${data?.middleName} ${data?.lastName} ${data?.suffix}`,
+        html: emailTemplate
+      });
+      setCurrentStep(currentStep + 1);
+      // showToast("success", {
+      //   message: `Successfully submitted`,
+      // });
+      // reset();
+      // setFormLoading(false);
+    } catch (error) {
+      console.error("Error sending email:", error);
+      const errorResponse = error as AxiosError;
+      console.log("contact us -- error -- ", errorResponse);
+      showToast("error", {
+        title: "Error",
+        message: `test error`,
+      });
+    }
 
-  // };
-
-  const handleNext = () => {
-    setCurrentStep(currentStep + 1);
   };
+
+  // const handleNext = () => {
+  //   setCurrentStep(currentStep + 1);
+  // };
 
   return (
     <div className={`reimbursement-request-summary-container mn-flex column  ${breakpoint}`}>
@@ -186,8 +221,8 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             color="primary"
             className={!isMobile ? "desktop-continue-button" : ""}
             onClick={() => {
-              // handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
-              handleNext();
+              handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
+              // handleNext();
             }}
           >
             <IonLabel className="next-text"> Submit </IonLabel>
