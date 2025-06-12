@@ -163,11 +163,16 @@ export const sendForgotPassword = async ({ email }: { email: string }) => {
 // };
 
 export const validateLoginCredentials = async ({
+  urlHostnameOrigin,
   loginData,
 }: {
   loginData: iLogInCredentials;
+  urlHostnameOrigin?: string | null;
 }) => {
-  const data = { ...loginData };
+  const data = {
+    ...(urlHostnameOrigin && { urlHostnameOrigin }),
+    ...loginData,
+  };
   const url = `${USER_API_URL}/auth/identify-user`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
