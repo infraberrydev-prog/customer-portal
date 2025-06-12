@@ -26,9 +26,9 @@ import { isEmpty } from "lodash";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
-import { 
-  //flattenHostNameSlug, 
-  useSubdomainValidator 
+import {
+  //flattenHostNameSlug,
+  useSubdomainValidator,
 } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./userSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
@@ -44,7 +44,7 @@ const LogIn = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
-  const { setIsOona } = useSubdomainStore();
+  const { setIsOona, isOona } = useSubdomainStore();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
@@ -64,6 +64,10 @@ const LogIn = () => {
       clearInitialDetails();
       resetConfirmDetails();
     };
+  }, []);
+
+  useEffect(() => {
+    setIsOona(true);
   }, []);
 
   useEffect(() => {
@@ -135,7 +139,7 @@ const LogIn = () => {
         configResp.status.success &&
         !isEmpty(configResp.data)
       ) {
-        setAppSettings(configResp.data);        
+        setAppSettings(configResp.data);
         if (configResp.data.subdomain === "Oona") {
           setIsOona(true);
         }
@@ -180,10 +184,15 @@ const LogIn = () => {
       setIsVerifyError(true);
     }
   };
-
   return (
     <MNPageNavAnimation>
-      <div className={`login-page-content ${breakpoint}`}>
+      <div
+        className={
+          !isOona
+            ? `login-page-content ${breakpoint}`
+            : `login-page-content ${breakpoint} is-oona`
+        }
+      >
         <div className="mn-bg-pattern" />
         <div className="login-form-container">
           <Swiper
@@ -207,26 +216,32 @@ const LogIn = () => {
                     validSubDomain={validSubDomain}
                     hostNamePrefix={hostNamePrefix}
                   />
-                  <div className="mn-divider vertical padded" />
-                  <div className="verify-contents">
-                    <div className="verify-content-title-desc dark">
-                      <div className="verify-content-title">
-                        Verify Your Account
+                  {!isOona ? (
+                    <>
+                      <div className="mn-divider vertical padded" />
+                      <div className="verify-contents">
+                        <div className="verify-content-title-desc dark">
+                          <div className="verify-content-title">
+                            Verify Your Account
+                          </div>
+                          <div className="verify-content-desc">
+                            Are you part of an organization but haven't verified
+                            your profile? Get started here.
+                          </div>
+                          <MNButton
+                            className="start-verify-btn ion-no-margin ion-no-padding"
+                            onClick={() => {
+                              goTo(ROUTES_URL.account.verify);
+                            }}
+                          >
+                            Start Verifying Account
+                          </MNButton>
+                        </div>
                       </div>
-                      <div className="verify-content-desc">
-                        Are you part of an organization but haven't verified
-                        your profile? Get started here.
-                      </div>
-                      <MNButton
-                        className="start-verify-btn ion-no-margin ion-no-padding"
-                        onClick={() => {
-                          goTo(ROUTES_URL.account.verify);
-                        }}
-                      >
-                        Start Verifying Account
-                      </MNButton>
-                    </div>
-                  </div>
+                    </>
+                  ) : (
+                    ""
+                  )}
                 </div>
               </div>
             </SwiperSlide>

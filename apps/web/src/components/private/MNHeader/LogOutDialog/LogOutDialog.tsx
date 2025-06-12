@@ -16,11 +16,13 @@ import { logoutUser } from "services/auth";
 import { InfoBlueCircleIcon } from "../../../../assets";
 import { IonLabel } from "@ionic/react";
 import { useAppSettingsStore } from "../../../../stores/global/appSettings";
+import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
+  const { cleanUpSubdomain } = useSubdomainStore();
   const [cleanUpAuth] = useAuthStore(
     (store) => [store.cleanUpAuth, store.authUser],
     shallow
@@ -29,6 +31,7 @@ const LogOutDialog = () => {
 
   const completeLogout = () => {
     cleanUpAuth();
+    cleanUpSubdomain();
     stopTokenExpiryCheck();
     setAppSettings(null);
     useAuthStore.persist.clearStorage();
