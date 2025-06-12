@@ -4,15 +4,18 @@ import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 interface SubdomainValidatorReturn {
   validSubDomain: boolean;
   hostNamePrefix: string | null;
-  //flattenedHostname: string;
+  // flattenedHostname: string;
 }
 
 // export const flattenHostNameSlug = (hostname: string): string => {
 //   const match = hostname.match(/^(dev-|uat-)?(.+?)$/);
+
 //   if (!match) return hostname;
+
 //   const env = match[1] || "";
 //   const payor = match[2];
 //   const suffix = match[3];
+
 //   return `${env}${payor}${suffix}`;
 // };
 

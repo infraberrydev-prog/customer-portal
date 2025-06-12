@@ -26,9 +26,9 @@ import { isEmpty } from "lodash";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
-import { 
-  //flattenHostNameSlug, 
-  useSubdomainValidator 
+import {
+  //flattenHostNameSlug,
+  useSubdomainValidator,
 } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./useSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
@@ -180,7 +180,6 @@ const LogIn = () => {
       setIsVerifyError(true);
     }
   };
-
   return (
     <MNPageNavAnimation>
       <div
