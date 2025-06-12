@@ -12,6 +12,7 @@ import QRCode from "react-qr-code";
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { KPP_MEMBER_TYPE_CONFIG } from "types/Global/constants";
+import { formatToTitleCase } from "utils/lib/common";
 
 const MemberCardDialog = () => {
   const { setIsOpen } = useMNDialogStore();
@@ -66,7 +67,10 @@ const MemberCardDialog = () => {
 
         <div className="id-member-digital-details">
           <div className="id-details">
-            <IonLabel className="id-name">{`${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`}</IonLabel>
+            <IonLabel className="id-name">
+              {`${formatToTitleCase(authUser?.profile.personal.firstName)} 
+                ${formatToTitleCase(authUser?.profile.personal.lastName)}`}
+            </IonLabel>
             <IonChip className="id-status-tag ion-no-margin ion-no-padding">
               {userKppProfile
                 ? userKppProfile.membership_type &&

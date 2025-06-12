@@ -16,6 +16,7 @@ import { useAuthStore } from "../../stores/global/auth";
 import { useBreakpoint } from "../../utils/global";
 import { shallow } from "zustand/shallow";
 import { isEmpty } from "lodash";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface iMNSytemTray {
   dropdownItems: {
@@ -44,7 +45,8 @@ const MNSytemTray: FC<iMNSytemTray> = ({ dropdownItems, pageRef }) => {
   }, [authUser]);
   const userName =
     authUser && authUser.profile.personal
-      ? `${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`
+      ? `${formatToTitleCase(authUser?.profile.personal.firstName)} 
+         ${formatToTitleCase(authUser?.profile.personal.lastName)}`
       : "";
 
   const location = useLocation();

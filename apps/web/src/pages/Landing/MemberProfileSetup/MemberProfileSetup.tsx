@@ -22,6 +22,7 @@ import ESigInfo from "./ESigInfo/ESigInfo";
 import AdditionalInfo from "./AdditionalInfo/AdditionalInfo";
 import OverviewSummary from "./OverviewSummary/OverviewSummary";
 import { MNLoader } from "../../../components/MNLoader/MNLoader";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 const stepComponents = {
   [RENDER_PAGE.stepOne]: PersonalInfo,
@@ -56,12 +57,13 @@ const MemberProfileSetup = () => {
 
   const { loadingMemberProfile } = useMemberDetailsProvider({
     firstName:
-      initialProfileDetails?.memberProfile.profile.personal.firstName ?? "",
+      formatToTitleCase(initialProfileDetails?.memberProfile.profile.personal.firstName) ?? "",
     middleName:
-      initialProfileDetails?.memberProfile.profile.personal.middleName ?? "",
+      formatToTitleCase(initialProfileDetails?.memberProfile.profile.personal.middleName) ?? "",
     lastName:
-      initialProfileDetails?.memberProfile.profile.personal.lastName ?? "",
-    suffix: initialProfileDetails?.memberProfile.profile.personal.suffix ?? "",
+      formatToTitleCase(initialProfileDetails?.memberProfile.profile.personal.lastName) ?? "",
+    suffix: 
+      formatToTitleCaseExtensionName(initialProfileDetails?.memberProfile.profile.personal.suffix) ?? "",
     dateOfBirth:
       initialProfileDetails?.memberProfile.profile.personal.dateOfBirth ?? "",
     gender:

@@ -23,6 +23,12 @@
   gap: 16px;
   .row-item {
     width: 100%;
+    &.wrap {
+      .mn-ellipsis {
+        text-wrap: wrap;
+        max-width: 300px;
+      }
+    }
   }
 } 
 

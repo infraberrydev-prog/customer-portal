@@ -11,7 +11,7 @@ import {
 } from "@ionic/react";
 import MemberCard, { iDependentMemberCardProps } from "./MemberCard/MemberCard";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { MediflexSmallLogo, MediflexWatermark } from "assets/index";
+import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
 import { eyeOffOutline, eyeOutline, personCircleOutline } from "ionicons/icons";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { useParams } from "react-router-dom";
@@ -235,7 +235,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                           </div>
 
                           <div className="mn-vmc-details-footer">
-                            <MediflexSmallLogo className="verified-icon" />
+                            <MedilinkSmallLogo className="verified-icon" />
                             <IonLabel className="mn-vmc-member-id-label">
                               <span className="mn-vmc-label">Date Issued</span>
                               {`${

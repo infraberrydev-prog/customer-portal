@@ -14,7 +14,7 @@ import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValue
 import { confirmMemberIdentity } from "../../../../services/members";
 import { includes, isEmpty } from "lodash";
 import { MEMBER_STATUS_MAP } from "../../../../types/Global/constants";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 const ConfirmIdentity = () => {
   const breakpoint = useBreakpoint();
@@ -109,14 +109,14 @@ const ConfirmIdentity = () => {
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
-            className="row-item"
+            className="row-item wrap"
             keyText="First Name"
             value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.firstName
             )}
           />
           <MNKeyValuePair
-            className="row-item"
+            className="row-item wrap"
             keyText="Last Name"
             value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.lastName
@@ -125,7 +125,7 @@ const ConfirmIdentity = () => {
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
-            className="row-item"
+            className="row-item wrap"
             keyText="Middle Name"
             value={formatToTitleCase(
               initialProfileDetails?.memberProfile.profile.personal.middleName
@@ -134,7 +134,9 @@ const ConfirmIdentity = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Extension / Suffix"
-            value={initialProfileDetails?.memberProfile.profile.personal.suffix}
+            value={formatToTitleCaseExtensionName(
+              initialProfileDetails?.memberProfile.profile.personal.suffix
+            )}
           />
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
