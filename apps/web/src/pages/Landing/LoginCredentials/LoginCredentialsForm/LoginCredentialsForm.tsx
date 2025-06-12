@@ -28,6 +28,7 @@ import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 import { alertCircleOutline } from "ionicons/icons";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 export interface iLogInCredentialsForm {
   first_name: string;
@@ -57,6 +58,7 @@ const LoginCredentialsForm = () => {
   const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
   const [notVerified, setNotVerified] = useState<boolean>(false);
   const breakpoint = useBreakpoint();
+  const { hostNamePrefix } = useSubdomainValidator();
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
     mode: "onChange",
@@ -99,6 +101,7 @@ const LoginCredentialsForm = () => {
     };
     try {
       const response = await validateLoginCredentials({
+        urlHostnameOrigin: hostNamePrefix,
         loginData: loginCredentialsData,
       });
       //console.log("can't login response: ", response);

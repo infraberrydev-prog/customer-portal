@@ -15,6 +15,9 @@ import Header from "../../components/public/Header/Header";
 
 import { MNDialog } from "../../components/MNDialog/MNDialog";
 import ROUTES_URL from "../../routes/constants/routes";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useSubdomainStore } from "./LogIn/useSubdomainStore";
+import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 
 const Footer = lazy(() => import("../../components/public/Footer/Footer"));
 
@@ -34,6 +37,17 @@ const Landing: FC<iLanding> = ({ children }) => {
   useMNGoogleAnalyticsTracker();
   const path = `/${ROUTES_URL.setPassword?.split("/")[1]}`;
   const isSetNewPassword = location?.pathname.includes(path);
+  const { hostNamePrefix } = useSubdomainValidator();
+  const { setIsOona } = useSubdomainStore();
+  
+  const checkingOona = () => { 
+    hostNamePrefix && 
+    setIsOona(hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance));
+  };
+
+  useEffect(() => {
+    checkingOona();
+  }, [])
 
   useEffect(() => {
     // window.scrollTo({ top: 0, behavior: "smooth" });

@@ -15,7 +15,7 @@ import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
 import { useMemberAccountDetailsStore } from "../store";
 import { formatToTitleCase } from "utils/lib/common";
-import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
