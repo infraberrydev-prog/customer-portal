@@ -11,7 +11,7 @@ import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/stor
 import { formatCurrency } from "../../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
 import PersonalInfo from "./PersonalInfo";
-import { useSubdomainStore } from "pages/Landing/LogIn/userSubdomainStore";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 

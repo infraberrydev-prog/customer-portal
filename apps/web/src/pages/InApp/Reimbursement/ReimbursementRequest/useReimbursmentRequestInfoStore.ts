@@ -30,13 +30,27 @@ export interface StepComponentProps {
 }
 
 export interface iSubmitReimbursementForm {
-  requestorName: string;
-  reimbursementType: string;
-  bankName: string;
-  accountNumber: string;
-  amount: number;
-  reviewedBy: string;
+firstName: string;
+middleName: string;
+lastName: string;
+suffix: string | null;
+gender: string;
+birthDate: string;
+policyNumber: string;
+cardNumber: string;
+planType: string;
+accountType: string;
+mobileNumber: string;
+emailAddress: string;
+bankName: string;
+accountNumber: string;
+accountName: string;
+documents: File[];
+principalAccount?: string | null;
+reimbursementType: string;
 }
+
+
 
 type StepComponent = React.ComponentType<StepComponentProps>;
 

@@ -30,7 +30,7 @@ import {
   //flattenHostNameSlug,
   useSubdomainValidator,
 } from "utils/hooks/useSubdomainValidator";
-import { useSubdomainStore } from "./userSubdomainStore";
+import { useSubdomainStore } from "./useSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 
 const LogIn = () => {
@@ -44,7 +44,7 @@ const LogIn = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
-  const { setIsOona, isOona } = useSubdomainStore();
+  const { isOona } = useSubdomainStore();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
@@ -64,10 +64,6 @@ const LogIn = () => {
       clearInitialDetails();
       resetConfirmDetails();
     };
-  }, []);
-
-  useEffect(() => {
-    setIsOona(true);
   }, []);
 
   useEffect(() => {
@@ -139,10 +135,10 @@ const LogIn = () => {
         configResp.status.success &&
         !isEmpty(configResp.data)
       ) {
-        setAppSettings(configResp.data);
-        if (configResp.data.subdomain === "Oona") {
-          setIsOona(true);
-        }
+        setAppSettings(configResp.data);        
+        // if (configResp.data.subdomain === "Oona") {
+        //   setIsOona(true);
+        // }
       }
     } catch (error) {
       console.log("error -- ", error);
