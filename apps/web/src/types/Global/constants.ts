@@ -398,8 +398,8 @@ export interface iStaticOptions {
 }
 
 export const SUB_DOMAINS_SLUGS_CONFIG = {
-  aia: "aia",
-  bpiAia: "bpiaia",
-  oona: "oona",
-  slGrepa: "sunlifegrepafinancials",
+  aiaInsurance: "aia-customer",
+  bpiAiaInsurance: "bpi-aia",
+  oonaInsurance: "oona-insurance",
+  slGrepaInsurance: "sunlife-grepa-financials",
 };
