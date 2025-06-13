@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
-import { 
+import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
   DEFAULT_NAME_PATTERN,
@@ -11,23 +11,41 @@ import {
 } from "utils/lib/validations";
 import { isEmpty, isEqual } from "lodash";
 import { MNButton } from "components/MNButton/MNButton";
-import { MNFormInputProps, MNFormInput } from "components/forms/MNFormInput/MNFormInput";
-import { MNFormCheckboxProps, MNFormCheckbox } from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import {
+  MNFormInputProps,
+  MNFormInput,
+} from "components/forms/MNFormInput/MNFormInput";
+import {
+  MNFormCheckboxProps,
+  MNFormCheckbox,
+} from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { BANK_DUMMY } from "../dummy";
-import { StepComponentProps, ReimbursementBankInfo, useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import {
+  StepComponentProps,
+  ReimbursementBankInfo,
+  useReimbursementRequestInfoStore,
+} from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
-const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) => {
+const ReimbursementConfirmBank = ({
+  updateSwiperHeight,
+}: StepComponentProps) => {
   // const [isEditing, setIsEditing] = useState(false);
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { reimbursementBankDetailsInfo, setReimbursementBankDetailsInfo, loadingBanks, setSearchBank } = 
-    useReimbursementRequestInfoStore();
-    const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
+  const {
+    reimbursementBankDetailsInfo,
+    setReimbursementBankDetailsInfo,
+    loadingBanks,
+    setSearchBank,
+  } = useReimbursementRequestInfoStore();
+  const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
+  const { isOona } = useSubdomainStore();
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
@@ -53,7 +71,7 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
   } = useFormMethods;
 
   const chkTermsValue = watch("chkTerms");
-  const isFormReady = !isEditing || isValid && chkTermsValue;
+  const isFormReady = !isEditing || (isValid && chkTermsValue);
 
   const accountNameField: MNFormInputProps = {
     label: "Account Name",
@@ -70,7 +88,9 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
   };
 
   const accountNumberField: MNFormInputProps = {
-    label: "Account Number (10-18 digits)",
+    label: isOona
+      ? "Policy Number (10-18 digits)"
+      : "Account Number (10-18 digits)",
     name: "accountNumber",
     type: "text",
     placeholder: "000000000000000000",
@@ -102,18 +122,17 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
       }),
       onSearch: async (query: string) => {
         setSearchBank(query);
-          // todo: recheck implementation - for enhancements
+        // todo: recheck implementation - for enhancements
         return new Promise((resolve) => {
-          const results =(BANK_DUMMY).map((item) => {
+          const results = BANK_DUMMY.map((item) => {
             return {
               value: item.id,
               key: item.key,
               label: item.name,
             };
-          })
-            .filter((item) =>
-              item.label.toLowerCase().includes(query.toLowerCase())
-            );
+          }).filter((item) =>
+            item.label.toLowerCase().includes(query.toLowerCase())
+          );
           resolve(results);
         });
       },
@@ -121,7 +140,10 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
   }, [setSearchBank, loadingBanks]);
 
   const handleNext = useFormMethods.handleSubmit((bankDetails) => {
-    if (!isEmpty(bankDetails) || !isEqual(bankDetails, reimbursementBankDetailsInfo)) {
+    if (
+      !isEmpty(bankDetails) ||
+      !isEqual(bankDetails, reimbursementBankDetailsInfo)
+    ) {
       setReimbursementBankDetailsInfo(bankDetails);
     }
     setIsEditing(false);
@@ -148,20 +170,21 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
           <div className="chk-lbl-ctnr">
             <MNFormCheckbox {...chkTermsField} />
             <div className="terms-policy">
-              I acknowledge and consent to the secure processing of my bank account information in
-              compliance with the{" "}
+              I acknowledge and consent to the secure processing of my bank
+              account information in compliance with the{" "}
               <a
                 className="text-terms-policy"
                 href={`privacy.gov.ph/data-privacy-act`}
                 target="_blank"
               >
                 Philippines' Data Privacy Act (DPA)
-              </a>.
+              </a>
+              .
             </div>
           </div>
         </div>
       </FormProvider>
-    )
+    );
   };
 
   useEffect(() => {
@@ -169,7 +192,9 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
   }, [reimbursementBankDetailsInfo]);
 
   useEffect(() => {
-    const timeout = setTimeout(() => { updateSwiperHeight?.()}, 100);
+    const timeout = setTimeout(() => {
+      updateSwiperHeight?.();
+    }, 100);
     return () => clearTimeout(timeout);
   }, [isEditing]);
 
@@ -184,7 +209,8 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
         </IonLabel>
         <IonLabel className="mn-text description">
           {" "}
-          Please ensure all bank information is accurate, as it will be used to process reimbursements.{" "}
+          Please ensure all bank information is accurate, as it will be used to
+          process reimbursements.{" "}
         </IonLabel>
       </div>
 
@@ -206,7 +232,12 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
           className={!isMobile ? "desktop-continue-button" : ""}
           disabled={!isFormReady}
           onClick={() => handleNext()}
-        > <IonLabel className="next-text"> {isEditing ? "Save" : "Next"} </IonLabel>
+        >
+          {" "}
+          <IonLabel className="next-text">
+            {" "}
+            {isEditing ? "Save" : "Next"}{" "}
+          </IonLabel>
         </MNButton>
         <MNButton
           className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
@@ -216,7 +247,9 @@ const ReimbursementConfirmBank = ({ updateSwiperHeight }: StepComponentProps) =>
             setCurrentStep(currentStep - 1);
             setIsEditing(false);
           }}
-        > <IonLabel className="previous-text"> Cancel </IonLabel>
+        >
+          {" "}
+          <IonLabel className="previous-text"> Cancel </IonLabel>
         </MNButton>
       </div>
     </div>

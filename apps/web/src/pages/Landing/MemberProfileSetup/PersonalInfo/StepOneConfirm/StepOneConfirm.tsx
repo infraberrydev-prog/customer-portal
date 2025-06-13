@@ -14,9 +14,11 @@ import { isEmpty } from "lodash";
 import { IonCheckbox } from "@ionic/react";
 import { iAddress } from "types/User/users";
 import MNAccordionWrapper from "../../../../../components/MNAccordionWrapper/MNAccordionWrapper";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const StepOneConfirm = () => {
   const breakpoint = useBreakpoint();
+  const { isOona } = useSubdomainStore();
   const [memberProfileDetails] = useMemberProfileSetupStore(
     (store) => [store.memberProfileDetails],
     shallow
@@ -220,7 +222,7 @@ const StepOneConfirm = () => {
                 <div className="mn-flex column gap-8 w-full">
                   <MNKeyValuePair
                     className="row-item"
-                    keyText="Account Number"
+                    keyText={isOona ? "Policy Number" : "Account Number"}
                     value={
                       memberProfileDetails?.memberProfile.accountDetails
                         ?.accountNumber

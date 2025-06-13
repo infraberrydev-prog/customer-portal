@@ -20,6 +20,7 @@ import { useAuthStore } from "../../../../../stores/global/auth";
 import DependentCardDetails, {
   iDependentCardThumbnail,
 } from "../DependentCardDetails/DependentCardDetails";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface IdWidgetProps {
   cards: iDependentId[];
@@ -28,7 +29,7 @@ interface IdWidgetProps {
 const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-
+  const { isOona } = useSubdomainStore();
   const { authUser } = useAuthStore();
 
   const copyGeneratedURL = useMutation({
@@ -145,7 +146,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   card.accountNumber &&
                   !isEmpty(card.accountNumber) && (
                     <MNKeyValuePair
-                      keyText={"Account Number"}
+                      keyText={isOona ? "Policy Number" : "Account Number"}
                       value={
                         card.accountName &&
                         card.accountNumber &&
