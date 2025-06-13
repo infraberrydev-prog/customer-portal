@@ -27,11 +27,30 @@ import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
 import {
-  //flattenHostNameSlug,
   useSubdomainValidator,
 } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./useSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+
+export const handleGetAppConfig = async (
+  payor: iGenericLookUpObj<string>,
+) => {
+  console.log("payor code: ", payor.code);
+  try {
+    const configResp = await getAppConfig({ payorCode: payor.code });
+    if (
+      configResp &&
+      configResp.status.success &&
+      !isEmpty(configResp.data)
+    ) {
+      return configResp.data;
+    }
+  } catch (error) {
+    console.log("error -- ", error);
+    const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+    console.log("App Config Error, Unable to load settings - ", errorResp);
+  }
+};
 
 const LogIn = () => {
   // const { showDialog } = useMNDialogStore();
@@ -126,27 +145,6 @@ const LogIn = () => {
   //   console.log("allowedSubdomains ---- ", allowedSubdomains);
   // }, []);
 
-  const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
-    console.log("payor code: ", payor.code);
-    try {
-      const configResp = await getAppConfig({ payorCode: payor.code });
-      if (
-        configResp &&
-        configResp.status.success &&
-        !isEmpty(configResp.data)
-      ) {
-        setAppSettings(configResp.data);        
-        // if (configResp.data.subdomain === "Oona") {
-        //   setIsOona(true);
-        // }
-      }
-    } catch (error) {
-      console.log("error -- ", error);
-      const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      console.log("App Config Error, Unable to load settings - ", errorResp);
-    }
-  };
-
   const handleSubmit = async (otpCode: string) => {
     setIsVerifyError(false);
     try {
@@ -170,7 +168,8 @@ const LogIn = () => {
           validSubDomain
         ) {
           setAuthUserPayor(response.member.payor);
-          handleGetAppConfig(response.member.payor);
+          const config = await handleGetAppConfig(response.member.payor);
+          if (config) setAppSettings(config);
         }
       }
     } catch (error) {
