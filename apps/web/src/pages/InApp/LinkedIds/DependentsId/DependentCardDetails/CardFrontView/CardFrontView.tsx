@@ -23,7 +23,7 @@ const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
           </div>
         </div>
         <div className="verification-cntr">
-          {!isEmpty(data?.signature) && (
+          {!isEmpty(data?.signature) && !isOona && (
             <div className="e-signature-cntr">
               <IonImg className="e-sign-photo" src={data?.signature} />
               <div className="e-sign-label">E-signature of Member</div>
