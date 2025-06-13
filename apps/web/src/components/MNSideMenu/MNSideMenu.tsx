@@ -22,19 +22,22 @@ const MNSideMenu = () => {
   return breakpoint === "laptop" ? (
     <div className="mn-sidemenu">
       <div className="mn-sidemenu-ctnr">
-        <div className="mn-sidemenu-logo">
-          {appSettings &&
-          appSettings.profileSettings &&
-          appSettings.profileSettings.logoUrl &&
-          !isEmpty(appSettings.profileSettings.logoUrl) ? (
-            <IonImg
-              className="app-settings-logo"
-              src={appSettings.profileSettings.logoUrl}
-            />
-          ) : (
-            <HeaderLogo />
-          )}
+        <div className="mn-sidemenu-logo-ctnr">
+          <div className="mn-sidemenu-logo">
+            {appSettings &&
+            appSettings.profileSettings &&
+            appSettings.profileSettings.logoUrl &&
+            !isEmpty(appSettings.profileSettings.logoUrl) ? (
+              <IonImg
+                className="app-settings-logo"
+                src={appSettings.profileSettings.logoUrl}
+              />
+            ) : (
+              <HeaderLogo />
+            )}
+          </div>
         </div>
+
         <div className="nav-items">
           {sideMenuItems.map((navItem, index) => {
             // remove menu from view
