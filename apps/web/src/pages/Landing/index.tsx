@@ -53,16 +53,23 @@ const Landing: FC<iLanding> = ({ children }) => {
   const isSetNewPassword = location?.pathname.includes(path);
   const { setAppSettings } = useAppSettingsStore();
   const { hostNamePrefix } = useSubdomainValidator();
-  const { setIsOona } = useSubdomainStore();
+  const { setIsOona, cleanUpSubdomain } = useSubdomainStore();
 
-  const checkingOona = () => { 
-    hostNamePrefix && 
-    setIsOona(hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance));
+  const checkingOona = () => {
+    cleanUpSubdomain();
+    hostNamePrefix &&
+      setIsOona(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
+      );
   };
 
   const fetchConfig = async () => {
-    const matchedKey = (Object.keys(subdomains) as Array<keyof typeof subdomains>).find((key) =>
-      hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG[key as keyof typeof SUB_DOMAINS_SLUGS_CONFIG])
+    const matchedKey = (
+      Object.keys(subdomains) as Array<keyof typeof subdomains>
+    ).find((key) =>
+      hostNamePrefix?.includes(
+        SUB_DOMAINS_SLUGS_CONFIG[key as keyof typeof SUB_DOMAINS_SLUGS_CONFIG]
+      )
     );
     const payor = matchedKey ? subdomains[matchedKey] : null;
     if (payor) {
@@ -76,7 +83,7 @@ const Landing: FC<iLanding> = ({ children }) => {
 
   useEffect(() => {
     fetchConfig();
-  }, [])
+  }, []);
 
   useEffect(() => {
     // window.scrollTo({ top: 0, behavior: "smooth" });
