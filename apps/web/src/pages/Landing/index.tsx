@@ -64,9 +64,7 @@ const Landing: FC<iLanding> = ({ children }) => {
     const matchedKey = (Object.keys(subdomains) as Array<keyof typeof subdomains>).find((key) =>
       hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG[key as keyof typeof SUB_DOMAINS_SLUGS_CONFIG])
     );
-    console.log("key: ", matchedKey);
     const payor = matchedKey ? subdomains[matchedKey] : null;
-    console.log("payor: ", payor);
     if (payor) {
       const config = await handleGetAppConfig(payor);
       if (config) {
