@@ -1,0 +1,26 @@
+.reimbursement-request-discard-id-dialog {
+  padding: 24px;
+  //width: 250px;
+  text-align: center;
+
+  .cancel-content {
+    margin: 12px 24px 32px 24px;
+  }
+
+  .consent-action-btns {
+    display: flex;
+    flex-direction: row;
+    column-gap: 16px;
+  }
+
+  .mn-discard-id-btn {
+    --background-hover-opacity: 0;
+    --background: #00ADEE;
+  }
+
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}
