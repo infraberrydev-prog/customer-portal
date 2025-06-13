@@ -18,12 +18,26 @@ import ROUTES_URL from "../../routes/constants/routes";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./LogIn/useSubdomainStore";
 import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { handleGetAppConfig } from "./LogIn/LogIn";
+import { useAppSettingsStore } from "stores/global/appSettings";
+import { iGenericLookUpObj } from "types/Global/global";
 
 const Footer = lazy(() => import("../../components/public/Footer/Footer"));
 
 interface iLanding {
   children: React.ReactNode;
 }
+
+const subdomains: Record<string, iGenericLookUpObj<string>> = {
+  oona: {
+    code: "OONA",
+    description: "OONA",
+  },
+  aia: {
+    code: "AIA",
+    description: "AIA",
+  },
+};
 
 const Landing: FC<iLanding> = ({ children }) => {
   const location = useLocation();
@@ -37,16 +51,31 @@ const Landing: FC<iLanding> = ({ children }) => {
   useMNGoogleAnalyticsTracker();
   const path = `/${ROUTES_URL.setPassword?.split("/")[1]}`;
   const isSetNewPassword = location?.pathname.includes(path);
+  const { setAppSettings } = useAppSettingsStore();
   const { hostNamePrefix } = useSubdomainValidator();
   const { setIsOona } = useSubdomainStore();
-  
+
   const checkingOona = () => { 
     hostNamePrefix && 
     setIsOona(hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance));
   };
 
-  useEffect(() => {
+  const fetchConfig = async () => {
+    const matchedKey = (Object.keys(subdomains) as Array<keyof typeof subdomains>).find((key) =>
+      hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG[key as keyof typeof SUB_DOMAINS_SLUGS_CONFIG])
+    );
+    const payor = matchedKey ? subdomains[matchedKey] : null;
+    if (payor) {
+      const config = await handleGetAppConfig(payor);
+      if (config) {
+        setAppSettings(config);
+      }
+    }
     checkingOona();
+  };
+
+  useEffect(() => {
+    fetchConfig();
   }, [])
 
   useEffect(() => {
