@@ -27,11 +27,13 @@ import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { formatCurrency } from "../../../utils/lib/common";
+import { useSubdomainStore } from "../LogIn/useSubdomainStore";
 
 interface iMemberIdFullDetailsProps {}
 
 const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   const breakpoint = useBreakpoint();
+  const { isOona } = useSubdomainStore();
   const { dependentToken } = useParams();
   const [isVerified, setIsVerified] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -174,7 +176,9 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             </IonLabel>
                             <div className="mn-flex wrap fields">
                               <KeyValuePair
-                                keyText="Account Number"
+                                keyText={
+                                  isOona ? "Policy Number" : "Account Number"
+                                }
                                 value={dependentData?.account_number || "N/A"}
                               />
                             </div>

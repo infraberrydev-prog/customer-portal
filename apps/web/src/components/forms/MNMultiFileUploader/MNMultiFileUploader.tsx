@@ -38,7 +38,7 @@ export interface MNMultiFileUploaderProps {
 
 const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
 const ALLOWED_TOTAL_SIZE = 10 * 1024 * 1024;
-const ALLOWED_FILE_SIZE = 2 * 1024 * 1024; // 2MB
+// const ALLOWED_FILE_SIZE = 2 * 1024 * 1024; // 2MB
 
 const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
   const { control, clearErrors, setError } = useFormContext();
@@ -72,28 +72,24 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
         (sum, file) => sum + file.size,
         0
       );
-
       let newFilesSize = 0;
 
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
-
-        if (file.size > ALLOWED_FILE_SIZE) {
-          return `File size too large, upload a smaller file`;
-        }
-
-        if (!ALLOWED_FILE_TYPES.includes(file.type)) {
-          return `File type not supported, upload a valid file format (e.g. PDF, PNG, JPG)`;
-        }
-
         newFilesSize += file.size;
       }
 
       if (currentTotalSize + newFilesSize > ALLOWED_TOTAL_SIZE) {
-        return `File size too large, upload a smaller file`;
+        return "File size too large, upload a smaller file";
+      }
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (!ALLOWED_FILE_TYPES.includes(file.type)) {
+          return "File type not supported, upload a valid file format (e.g. PDF, PNG, JPG)";
+        }
       }
     }
-
     return true;
   };
 

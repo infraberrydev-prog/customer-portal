@@ -37,6 +37,7 @@ import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDe
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useIdWidgetStore } from "./useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "./config";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -62,6 +63,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   const { setMemberEditIdDetails } = useMemberEditIdStore();
   const { authUser } = useAuthStore();
   const { handleRefetchUserData } = useInitAuthUser();
+  const { isOona } = useSubdomainStore();
   const isDisabled = isEmpty(
     compact(filter(memberLinkedIds, (id: iMemberLinkedId) => !id.isVerified))
   );
@@ -417,7 +419,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               {linkedId.accountNumber &&
                                 !isEmpty(linkedId.accountNumber) && (
                                   <MNKeyValuePair
-                                    keyText={"Account Number"}
+                                    keyText={
+                                      isOona
+                                        ? "Policy Number"
+                                        : "Account Number"
+                                    }
                                     value={
                                       !isEmpty(linkedId.accountNumber)
                                         ? maskNumber(linkedId.accountNumber)

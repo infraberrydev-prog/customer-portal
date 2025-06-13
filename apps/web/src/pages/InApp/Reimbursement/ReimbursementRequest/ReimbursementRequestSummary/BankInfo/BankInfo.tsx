@@ -2,18 +2,20 @@ import "./BankInfo.scss";
 import { useReimbursementRequestInfoStore } from "../../useReimbursmentRequestInfoStore";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useBreakpoint } from "utils/global";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const BankInfo = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { reimbursementBankDetailsInfo } = useReimbursementRequestInfoStore();
+  const { isOona } = useSubdomainStore();
   const bankFields = [
     {
       keyText: "Bank Name",
       value: reimbursementBankDetailsInfo?.bankName?.label,
     },
     {
-      keyText: "Account Number",
+      keyText: isOona ? "Policy Number" : "Account Number",
       value: reimbursementBankDetailsInfo?.accountNumber,
     },
     {

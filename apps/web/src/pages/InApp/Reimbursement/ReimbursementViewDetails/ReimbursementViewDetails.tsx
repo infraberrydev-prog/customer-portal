@@ -7,6 +7,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 
 import { IonLabel } from "@ionic/react";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface ReimbursementViewDetailsProps {
   requestType: string;
@@ -19,6 +20,7 @@ const ReimbursementViewDetails: React.FC = () => {
   const { requestType, requestId, status } =
     location.state as ReimbursementViewDetailsProps;
   const breakpoint = useBreakpoint();
+  const { isOona } = useSubdomainStore();
   return (
     <MNPageNavAnimation>
       <div className={`reimbursement-details-page ${breakpoint}`}>
@@ -176,7 +178,7 @@ const ReimbursementViewDetails: React.FC = () => {
                 useCustomStyle={true}
               />
               <MNKeyValuePair
-                keyText="Account Number"
+                keyText={isOona ? "Policy Number" : "Account Number"}
                 className="no-ellipsis"
                 value="3425235983228346"
                 useCustomStyle={true}
