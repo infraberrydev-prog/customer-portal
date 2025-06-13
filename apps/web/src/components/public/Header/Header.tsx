@@ -7,6 +7,7 @@ import MobileHeader from "./Mobile/Header";
 import { HeaderLogo } from "../../../assets";
 import DropdownButton from "./DropdownButton/DropdownButton";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+// import { useAppSettingsStore } from "stores/global/appSettings";
 
 const useBreakpoint = createBreakpoint({
   mobile: 350,
@@ -24,6 +25,7 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
   const breakpoint = useBreakpoint();
   const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
   const { validSubDomain } = useSubdomainValidator();
+  // const { appSettings } = useAppSettingsStore();
 
   return isMobileandTablet ? (
     <MobileHeader hideItems={hideItems} />
@@ -31,11 +33,12 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
     <div className={`landing-header stickyHeader`}>
       <div
         className="logo-container"
-        onClick={() => {
-          window.location.href = ROUTES_URL.landing.index;
-        }}
+        // onClick={() => {
+        //   window.location.href = ROUTES_URL.landing.index;
+        // }}
       >
-        <HeaderLogo />
+        <HeaderLogo /> 
+        {/* Note: need to hardcode logo based on hostnameprefix */}
       </div>
       {!hideItems && !validSubDomain && (
         <nav className="landing-nav">

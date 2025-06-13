@@ -18,6 +18,13 @@ import ROUTES_URL from "../../routes/constants/routes";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./LogIn/useSubdomainStore";
 import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+// import { getAppConfig } from "services/payors";
+// import { iGenericLookUpObj } from "types/Global/global";
+// import { isEmpty } from "lodash";
+// import { useAppSettingsStore } from "stores/global/appSettings";
+// import { AxiosError } from "axios";
+// import { getApiErrorMsg } from "utils/global";
+// import { MediflexSmallLogo } from "assets/index";
 
 const Footer = lazy(() => import("../../components/public/Footer/Footer"));
 
@@ -37,9 +44,29 @@ const Landing: FC<iLanding> = ({ children }) => {
   useMNGoogleAnalyticsTracker();
   const path = `/${ROUTES_URL.setPassword?.split("/")[1]}`;
   const isSetNewPassword = location?.pathname.includes(path);
+  // const { setAppSettings } = useAppSettingsStore();
   const { hostNamePrefix } = useSubdomainValidator();
   const { setIsOona } = useSubdomainStore();
-  
+
+  // note: cannot use handleGetAppConfig since we need payor code from email 
+  // const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
+  //   console.log("payor code: ", payor.code);
+  //   try {
+  //     const configResp = await getAppConfig({ payorCode: payor.code });
+  //     if (
+  //       configResp &&
+  //       configResp.status.success &&
+  //       !isEmpty(configResp.data)
+  //     ) {
+  //       setAppSettings(configResp.data);
+  //     }
+  //   } catch (error) {
+  //     console.log("error -- ", error);
+  //     const errorResp = getApiErrorMsg(error as unknown as AxiosError);
+  //     console.log("App Config Error, Unable to load settings - ", errorResp);
+  //   }
+  // };
+
   const checkingOona = () => { 
     hostNamePrefix && 
     setIsOona(hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance));
