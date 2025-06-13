@@ -18,6 +18,8 @@ import { useAuthStore } from "stores/global/auth";
 import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementRequest";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
+import { useMNDialogStore } from "components/MNDialog/store";
+import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
 
 const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
@@ -31,8 +33,8 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
     uploadedDocuments, 
     submitReimbursementInfo,
     setSubmitReimbursementInfo 
-  } 
-    = useReimbursementRequestInfoStore();
+  } = useReimbursementRequestInfoStore();
+  const { showDialog } = useMNDialogStore();
   const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
@@ -249,7 +251,13 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             fill="outline"
             size="medium"
             onClick={() => {
-              setCurrentStep(currentStep - 1);
+              //setCurrentStep(currentStep - 1);
+              showDialog({
+                dialogComponent: (
+                  <CancelRequestDialog />
+                ),
+                hideCloseBtn: true,
+              });
             }}
           >
             <IonLabel className="previous-text"> Previous </IonLabel>

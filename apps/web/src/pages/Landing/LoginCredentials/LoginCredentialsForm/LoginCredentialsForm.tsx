@@ -58,7 +58,7 @@ const LoginCredentialsForm = () => {
   const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
   const [notVerified, setNotVerified] = useState<boolean>(false);
   const breakpoint = useBreakpoint();
-  const { hostNamePrefix } = useSubdomainValidator();
+  const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
     mode: "onChange",
@@ -103,6 +103,7 @@ const LoginCredentialsForm = () => {
       const response = await validateLoginCredentials({
         urlHostnameOrigin: hostNamePrefix,
         loginData: loginCredentialsData,
+        ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
       });
       //console.log("can't login response: ", response);
       if (response) {

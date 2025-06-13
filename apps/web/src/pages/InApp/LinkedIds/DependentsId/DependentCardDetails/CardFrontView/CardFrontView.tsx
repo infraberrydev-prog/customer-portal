@@ -3,8 +3,10 @@ import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
+  const { isOona } = useSubdomainStore();
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -35,7 +37,7 @@ const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
         </IonLabel>
         <div className="mn-flex fields">
           <KeyValuePair
-            keyText="Account Number"
+            keyText={isOona ? "Policy Number" : "Account Number"}
             value={data?.accountNumber?.toString() || "--"}
           />
         </div>

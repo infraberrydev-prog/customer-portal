@@ -37,7 +37,8 @@ export interface MNMultiFileUploaderProps {
 }
 
 const ALLOWED_FILE_TYPES = ["image/png", "image/jpeg", "application/pdf"];
-const ALLOWED_FILE_SIZE = 10 * 1024 * 1024;
+const ALLOWED_TOTAL_SIZE = 10 * 1024 * 1024;
+// const ALLOWED_FILE_SIZE = 2 * 1024 * 1024; // 2MB
 
 const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
   const { control, clearErrors, setError } = useFormContext();
@@ -78,7 +79,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
         newFilesSize += file.size;
       }
 
-      if (currentTotalSize + newFilesSize > ALLOWED_FILE_SIZE) {
+      if (currentTotalSize + newFilesSize > ALLOWED_TOTAL_SIZE) {
         return "File size too large, upload a smaller file";
       }
 
