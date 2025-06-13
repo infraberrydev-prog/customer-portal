@@ -19,10 +19,13 @@
   gap: 8px;
   height: 100%;
   width: 100%;
-
-  .mn-sidemenu-logo {
-    display: flex;
-    justify-content: center;
+  .mn-sidemenu-logo-ctnr {
+    min-width: 256px;
+    min-height: 43px;
+    .mn-sidemenu-logo {
+      display: flex;
+      justify-content: center;
+    }
   }
 }
 
