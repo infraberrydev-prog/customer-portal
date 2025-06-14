@@ -236,6 +236,18 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 />
                               </div>
                             </div>
+                            {isOona && (
+                              <div className="mn-flex wrap fields">
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Principal Account"
+                                    value={
+                                      dependentData?.principal_name || "N/A"
+                                    }
+                                  />
+                                </div>
+                              </div>
+                            )}
                           </div>
 
                           <div className="mn-vmc-details-footer">

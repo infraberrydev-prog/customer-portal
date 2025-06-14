@@ -64,18 +64,15 @@ const Landing: FC<iLanding> = ({ children }) => {
   };
 
   const fetchConfig = async () => {
-    const matchedKey = (
-      Object.keys(subdomains) as Array<keyof typeof subdomains>
-    ).find((key) =>
-      hostNamePrefix?.includes(
-        SUB_DOMAINS_SLUGS_CONFIG[key as keyof typeof SUB_DOMAINS_SLUGS_CONFIG]
-      )
-    );
-    const payor = matchedKey ? subdomains[matchedKey] : null;
-    if (payor) {
-      const config = await handleGetAppConfig(payor);
-      if (config) {
-        setAppSettings(config);
+    // const hostname = "uat-oona-insurance-customer";
+    for (const key in subdomains) {
+      if (hostNamePrefix?.includes(key)) {
+        const config = await handleGetAppConfig(subdomains[key]);
+        if (config) {
+          setAppSettings(config);
+          console.log(hostNamePrefix);
+        }
+        break;
       }
     }
     checkingOona();

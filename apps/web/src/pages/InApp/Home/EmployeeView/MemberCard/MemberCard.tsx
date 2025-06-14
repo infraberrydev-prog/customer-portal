@@ -67,12 +67,12 @@ const MemberCard = ({
         ) : data.watermarkLogoUrl && !isEmpty(data.watermarkLogoUrl) ? (
           <IonImg
             className="mdeflex-img-company-watermark"
-            src={data.watermarkLogoUrl}
+            src={isOona ? "" : data.watermarkLogoUrl}
           />
         ) : data.logoUrl && !isEmpty(data.logoUrl) ? (
           <IonImg
             className="mdeflex-img-company-watermark"
-            src={data.logoUrl}
+            src={isOona ? "" : data.logoUrl}
           />
         ) : isOona ? (
           ""

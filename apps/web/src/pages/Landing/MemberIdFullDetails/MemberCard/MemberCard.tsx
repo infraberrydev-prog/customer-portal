@@ -4,6 +4,9 @@ import mediflexCard from "assets/banners/mediflexCard.png";
 import { useBreakpoint } from "utils/global";
 import { CardLogo } from "assets/index";
 import { isEmpty } from "lodash";
+import oonaCard from "assets/banners/oonaCard.png";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { formatToTitleCase } from "utils/lib/common";
 
 export interface iDependentMemberCardProps {
   account_number: string;
@@ -20,6 +23,7 @@ export interface iDependentMemberCardProps {
   plan_type: string;
   relationship: string;
   watermarkLogoUrl: string;
+  principal_name: string;
 }
 
 const MemberCard = ({
@@ -28,7 +32,7 @@ const MemberCard = ({
   dependentData: iDependentMemberCardProps;
 }) => {
   const breakpoint = useBreakpoint();
-
+  const { isOona } = useSubdomainStore();
   const maskNumber = (text: string) => {
     return text.replace(
       /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
@@ -38,10 +42,18 @@ const MemberCard = ({
 
   return (
     <div className={`member-card-content ${breakpoint}`}>
-      <IonImg className="mdeflex-img-bg" src={mediflexCard} />
+      <IonImg
+        className={isOona ? "mdeflex-img-bg oona" : "mdeflex-img-bg"}
+        src={isOona ? oonaCard : mediflexCard}
+      />
       <div className="mdeflex-img-company-container">
         {dependentData.logoUrl && !isEmpty(dependentData.logoUrl) ? (
-          <IonImg className="mdeflex-img-company" src={dependentData.logoUrl} />
+          <IonImg
+            className={
+              isOona ? "mdeflex-img-company oona" : "mdeflex-img-company"
+            }
+            src={dependentData.logoUrl}
+          />
         ) : (
           <CardLogo className="mdeflex-img-company placeholder" />
         )}
@@ -51,7 +63,7 @@ const MemberCard = ({
         {dependentData && dependentData.watermarkLogoUrl ? (
           <IonImg
             className="mdeflex-img-company-watermark"
-            src={dependentData.watermarkLogoUrl}
+            src={isOona ? "" : dependentData.watermarkLogoUrl}
           />
         ) : (
           <CardLogo className="mdeflex-img-company-watermark placeholder" />
@@ -59,16 +71,25 @@ const MemberCard = ({
       </div>
       <div className="copy-member-id-card-info">
         <div className="copy-member-cntnr">
-          <IonLabel className="copy-member-id">
-            {maskNumber(String(dependentData?.card_number))}
+          <IonLabel
+            className={isOona ? "copy-member-id oona" : "copy-member-id"}
+          >
+            {isOona
+              ? String(dependentData?.card_number)
+              : maskNumber(String(dependentData?.card_number))}
           </IonLabel>
           <IonLabel className="copy-member-id-name dependent-name">
             {dependentData?.name}
           </IonLabel>
         </div>
         <IonLabel className="copy-member-id-name mn-ellipsis">
-          {dependentData?.account_name}
+          {isOona ? "" : dependentData?.account_name}
         </IonLabel>
+        {isOona && (
+          <IonLabel className="copy-member-id-name mn-ellipsis">
+            {`Principal: ${formatToTitleCase(dependentData.principal_name)}`}
+          </IonLabel>
+        )}
       </div>
     </div>
   );

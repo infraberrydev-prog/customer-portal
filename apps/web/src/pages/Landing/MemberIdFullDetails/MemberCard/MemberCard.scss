@@ -63,6 +63,10 @@
     margin-bottom: 8px;
   }
 
+  .copy-member-id.oona {
+    color: #21272a;
+  }
+
   .mdeflex-img-bg {
     position: absolute;
     z-index: 1;
@@ -73,6 +77,10 @@
     border-radius: 20px;
     box-shadow: -3.27px -3.27px 0.55px 0px #0000001a inset,
       3.27px 4.37px 0.55px 0px #ffffff66 inset;
+  }
+
+  .mdeflex-img-bg.oona {
+    width: 380px;
   }
 
   .mdeflex-img-bg-logo {
@@ -107,6 +115,15 @@
         max-height: 28px;
         object-fit: contain;
         object-position: left;
+      }
+    }
+
+    .mdeflex-img-company.oona {
+      width: 250px;
+
+      &::part(image) {
+        max-width: none;
+        padding-left: 148px;
       }
     }
   }
