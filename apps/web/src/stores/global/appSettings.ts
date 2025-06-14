@@ -1,6 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iAppConfigSettings } from "../../types/Global/global";
-import { persist } from "zustand/middleware";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 export interface State {
   appSettings: iAppConfigSettings | null;
@@ -19,7 +19,7 @@ export const useAppSettingsStore = createWithEqualityFn<
     }),
     {
       name: "appSettings", // name of the item in the storage (must be unique)
-      // storage: createJSONStorage(() => sessionStorage), // (optional) by default, 'localStorage' is used
+      storage: createJSONStorage(() => sessionStorage), // (optional) by default, 'localStorage' is used
     }
   )
 );
