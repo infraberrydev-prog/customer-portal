@@ -61,7 +61,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
           return (
             <Fragment key={index}>
               {card.type === "MemberCard" ? (
-                <div 
+                <div
                   className={`mediflex-card-content ${breakpoint} 
                               ${cards.length > 1 ? "stack-card" : ""}`}
                   {...(cards.length > 1 && { style: commonStyle })}
@@ -77,14 +77,24 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                     });
                   }}
                 >
-                  <IonImg 
-                    className="mdeflex-img-bg" 
-                    src={isOona ? oonaCard : mediflexCard} 
+                  <IonImg
+                    className="mdeflex-img-bg"
+                    src={isOona ? oonaCard : mediflexCard}
                   />
-                  <div className="mdeflex-img-company-container">
+                  <div
+                    className={
+                      isOona
+                        ? "mdeflex-img-company-container oona"
+                        : "mdeflex-img-company-container"
+                    }
+                  >
                     {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
                       <IonImg
-                        className="mdeflex-img-company"
+                        className={
+                          isOona
+                            ? "mdeflex-img-company oona"
+                            : "mdeflex-img-company"
+                        }
                         src={memberData.logoUrl}
                       />
                     ) : (
@@ -111,6 +121,8 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         className="mdeflex-img-company-watermark"
                         src={memberData.logoUrl}
                       />
+                    ) : isOona ? (
+                      ""
                     ) : (
                       <SiteLogo className="mdeflex-img-company-watermark placeholder" />
                     )}
@@ -118,26 +130,38 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
 
                   <div className="member-id-card-info">
                     <div className="id-card-number-name-cntnr">
-                      <IonLabel className="member-id">
-                        {maskNumber(memberData.cardNumber)}
+                      <IonLabel
+                        className={isOona ? `member-id oona` : `member-id`}
+                      >
+                        {isOona
+                          ? memberData.cardNumber
+                          : maskNumber(memberData.cardNumber)}
                       </IonLabel>
-                      <IonLabel className="member-id-name">                        
-                          {formatToTitleCase(memberData.firstName)}{" "}
-                          {memberData.middleName
-                            ? `${formatToTitleCase(memberData.middleName?.charAt(0))}.`
-                            : ""}{" "}
-                          {formatToTitleCase(memberData.lastName)}
+                      <IonLabel className="member-id-name">
+                        {formatToTitleCase(memberData.firstName)}{" "}
+                        {memberData.middleName
+                          ? `${formatToTitleCase(
+                              memberData.middleName?.charAt(0)
+                            )}.`
+                          : ""}{" "}
+                        {formatToTitleCase(memberData.lastName)}
                       </IonLabel>
                     </div>
 
-                    <IonLabel className="member-id-org-name">
-                      {authUser?.account.name}{" "}
-                    </IonLabel>
+                    {!isOona ? (
+                      <IonLabel className="member-id-org-name">
+                        {authUser?.account.name}{" "}
+                      </IonLabel>
+                    ) : (
+                      ""
+                    )}
                     {authUser?.accountDetails &&
                       authUser?.accountDetails?.accountType === "Dependent" && (
                         <IonLabel className="member-id-org-name">
                           {`Principal: ${
-                            formatToTitleCase(memberAccountDetails?.principalName) ?? "-"
+                            formatToTitleCase(
+                              memberAccountDetails?.principalName
+                            ) ?? "-"
                           }`}
                         </IonLabel>
                       )}

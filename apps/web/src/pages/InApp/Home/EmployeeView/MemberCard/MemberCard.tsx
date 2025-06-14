@@ -3,7 +3,7 @@ import isEmpty from "lodash/isEmpty";
 // import QRCode from "react-qr-code";
 import "./MemberCard.scss";
 import mediflexCard from "assets/banners/mediflexCard.png";
-import oonaCard from "assets/banners/oonaCard.png"
+import oonaCard from "assets/banners/oonaCard.png";
 // import { useMNDialogStore } from "components/MNDialog/store";
 // import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
@@ -41,11 +41,19 @@ const MemberCard = ({
 
   return (
     <div className={`mediflex-card-content ${breakpoint} ${mode}`}>
-      <IonImg className="mdeflex-img-bg" src={isOona ? oonaCard : mediflexCard} />
+      <IonImg
+        className="mdeflex-img-bg"
+        src={isOona ? oonaCard : mediflexCard}
+      />
 
       <div className="mdeflex-img-company-container">
         {data.logoUrl && !isEmpty(data.logoUrl) ? (
-          <IonImg className="mdeflex-img-company" src={data.logoUrl} />
+          <IonImg
+            className={
+              isOona ? "mdeflex-img-company oona" : "mdeflex-img-company"
+            }
+            src={data.logoUrl}
+          />
         ) : (
           <CardLogo className="mdeflex-img-company placeholder" />
         )}
@@ -66,6 +74,8 @@ const MemberCard = ({
             className="mdeflex-img-company-watermark"
             src={data.logoUrl}
           />
+        ) : isOona ? (
+          ""
         ) : (
           <CardLogo className="mdeflex-img-company-watermark placeholder" />
         )}
@@ -73,22 +83,36 @@ const MemberCard = ({
 
       <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
-          <IonLabel className="member-id">
-            {data.cardNumber ? maskNumber(data.cardNumber) : "-"}
+          <IonLabel className={isOona ? "member-id oona" : "member-id"}>
+            {data.cardNumber
+              ? isOona
+                ? data.cardNumber
+                : maskNumber(data.cardNumber)
+              : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
             {formatToTitleCase(data.firstName)}{" "}
-            {`${data.middleName ? `${formatToTitleCase(data.middleName?.charAt(0))}.` : ""}`}{" "}
+            {`${
+              data.middleName
+                ? `${formatToTitleCase(data.middleName?.charAt(0))}.`
+                : ""
+            }`}{" "}
             {formatToTitleCase(data.lastName)}
           </IonLabel>
         </div>
-        <IonLabel className="member-id-company-name">
-          {data && data.employmentCompany ? data.employmentCompany : ""}
-        </IonLabel>
+        {!isOona ? (
+          <IonLabel className="member-id-company-name">
+            {data && data.employmentCompany ? data.employmentCompany : ""}
+          </IonLabel>
+        ) : (
+          ""
+        )}
         {authUser?.accountDetails &&
           authUser?.accountDetails?.accountType === "Dependent" && (
             <IonLabel className="member-id-company-name">
-              {`Principal: ${formatToTitleCase(memberAccountDetails?.principalName) ?? "-"}`}
+              {`Principal: ${
+                formatToTitleCase(memberAccountDetails?.principalName) ?? "-"
+              }`}
             </IonLabel>
           )}
       </div>

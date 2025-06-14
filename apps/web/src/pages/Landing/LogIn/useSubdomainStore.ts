@@ -1,4 +1,5 @@
 import { createWithEqualityFn } from "zustand/traditional";
+import { persist } from "zustand/middleware";
 
 export interface State {
   isAia: boolean;
@@ -16,24 +17,31 @@ export interface State {
   cleanUpSubdomain: () => void;
 }
 
-export const useSubdomainStore = createWithEqualityFn<State>((set) => ({
-  isAia: false,
-  setIsAia: (isAia) => set({ isAia }),
-
-  isBpi: false,
-  setIsBpi: (isBpi) => set({ isBpi }),
-
-  isOona: false,
-  setIsOona: (isOona) => set({ isOona }),
-
-  isSunlife: false,
-  setIsSunlife: (isSunlife) => set({ isSunlife }),
-
-  cleanUpSubdomain: () =>
-    set({
+export const useSubdomainStore = createWithEqualityFn(
+  persist<State>(
+    (set) => ({
       isAia: false,
+      setIsAia: (isAia) => set({ isAia }),
+
       isBpi: false,
+      setIsBpi: (isBpi) => set({ isBpi }),
+
       isOona: false,
+      setIsOona: (isOona) => set({ isOona }),
+
       isSunlife: false,
+      setIsSunlife: (isSunlife) => set({ isSunlife }),
+
+      cleanUpSubdomain: () =>
+        set({
+          isAia: false,
+          isBpi: false,
+          isOona: false,
+          isSunlife: false,
+        }),
     }),
-}));
+    {
+      name: "subdomain-store", // storage key in localStorage
+    }
+  )
+);
