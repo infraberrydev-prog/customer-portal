@@ -36,8 +36,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
     mutationFn: (externalId: string) =>
       dependentIdGenerateToken({ dependentExternalId: externalId }),
     onSuccess: (generatedTokenData, externalId) => {
-      const baseUrl = import.meta.env.VITE_APP_URL;
-      const url = `${baseUrl}${ROUTES_URL.idFullDetails
+      // const baseUrl = import.meta.env.VITE_APP_URL;
+      const baseUrl = window.location.origin;
+      const url = `${baseUrl}/${ROUTES_URL.idFullDetails
         .replace(/^\//, "")
         .replace(":dependentToken", generatedTokenData.dependent_token)
         .replace(":dependentExternalId", externalId)}`;
