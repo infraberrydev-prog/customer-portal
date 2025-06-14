@@ -52,6 +52,9 @@
         font-weight: 600;
         margin-bottom: 4px;
       }
+      .oona {
+        color: #21272a;
+      }
 
       .member-id-name {
         color: #21272a;
@@ -98,6 +101,7 @@
 
   .mdeflex-img-company-container {
     z-index: 2;
+    // padding-top: 8px;
     .mdeflex-img-company {
       z-index: 2;
       width: 64px;
@@ -115,6 +119,9 @@
         object-fit: contain;
         object-position: left;
       }
+    }
+    .mdeflex-img-company.oona {
+      width: 250px;
     }
   }
 
