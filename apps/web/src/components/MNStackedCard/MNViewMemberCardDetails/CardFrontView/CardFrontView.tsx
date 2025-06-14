@@ -136,32 +136,45 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   value={memberAccountDetails?.accountType || "--"}
                 />
               </div>
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Organization Name"
-                  className="no-ellipsis"
-                  value={authUser?.account.name || "--"}
-                />
-              </div>
+              {!isOona && (
+                <div className="col-6">
+                  <KeyValuePair
+                    keyText="Organization Name"
+                    className="no-ellipsis"
+                    value={authUser?.account.name || "--"}
+                  />
+                </div>
+              )}
+              {isOona && memberAccountDetails?.accountType === "Dependent" && (
+                <div className="col-6">
+                  <KeyValuePair
+                    keyText="Relationship"
+                    className="no-ellipsis"
+                    value={memberAccountDetails?.relationship || "--"}
+                  />
+                </div>
+              )}
             </div>
             <div className="mn-flex fields">
               {memberAccountDetails &&
               memberAccountDetails.accountType === "Dependent" ? (
                 <>
-                  <div className="col-6">
+                  <div className={isOona ? "col-12" : "col-6"}>
                     <KeyValuePair
                       keyText="Principal Account"
                       className="no-ellipsis"
                       value={memberAccountDetails?.principalName || "--"}
                     />
                   </div>
-                  <div className="col-6">
-                    <KeyValuePair
-                      keyText="Relationship"
-                      className="no-ellipsis"
-                      value={memberAccountDetails?.relationship || "--"}
-                    />
-                  </div>
+                  {!isOona && (
+                    <div className="col-6">
+                      <KeyValuePair
+                        keyText="Relationship"
+                        className="no-ellipsis"
+                        value={memberAccountDetails?.relationship || "--"}
+                      />
+                    </div>
+                  )}
                 </>
               ) : (
                 <>
