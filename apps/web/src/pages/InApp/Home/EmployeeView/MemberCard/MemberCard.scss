@@ -122,6 +122,10 @@
     }
     .mdeflex-img-company.oona {
       width: 250px;
+      padding-left: 32px;
+      &::part(image) {
+        max-width: none;
+      }
     }
   }
 
