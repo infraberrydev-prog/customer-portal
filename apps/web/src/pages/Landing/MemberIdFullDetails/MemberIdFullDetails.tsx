@@ -238,11 +238,13 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             </div>
                             {isOona && (
                               <div className="mn-flex wrap fields">
-                                <div className="col-6">
+                                <div
+                                  className={isOona ? "no-ellipsis" : "col-6"}
+                                >
                                   <KeyValuePair
                                     keyText="Principal Account"
                                     value={
-                                      dependentData?.principal_name || "N/A"
+                                      dependentData?.principalName || "N/A"
                                     }
                                   />
                                 </div>
