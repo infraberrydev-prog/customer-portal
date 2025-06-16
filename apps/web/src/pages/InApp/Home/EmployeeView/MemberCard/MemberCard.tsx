@@ -13,7 +13,6 @@ import { useAuthStore } from "stores/global/auth";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
-import { useMemberAccountDetailsStore } from "../store";
 import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
@@ -30,7 +29,6 @@ const MemberCard = ({
   const { authUser } = useAuthStore();
   // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
 
   const maskNumber = (text: string) => {
@@ -100,21 +98,16 @@ const MemberCard = ({
             {formatToTitleCase(data.lastName)}
           </IonLabel>
         </div>
-        {!isOona ? (
+        {!isOona && (
           <IonLabel className="member-id-company-name">
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
-        ) : (
-          ""
         )}
-        {authUser?.accountDetails &&
-          authUser?.accountDetails?.accountType === "Dependent" && (
-            <IonLabel className="member-id-company-name">
-              {`Principal: ${
-                formatToTitleCase(memberAccountDetails?.principalName) ?? "-"
-              }`}
-            </IonLabel>
-          )}
+        {isOona && data?.accountType && data?.accountType === "Dependent" && (
+          <IonLabel className="member-id-company-name">
+            {`Principal: ${formatToTitleCase(data?.principalName) ?? "-"}`}
+          </IonLabel>
+        )}
       </div>
       {/* <div className="qr-container">
         <div className="mdeflex-img-qr">
