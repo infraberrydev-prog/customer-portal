@@ -58,7 +58,9 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
     bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ''),
     accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? '',
     accountName: reimbursementBankDetailsInfo?.accountName ?? '',
-    documents: Array.isArray(uploadedDocuments) ? uploadedDocuments : [],
+    documents: Array.isArray(uploadedDocuments?.documents) 
+    ? uploadedDocuments.documents 
+    : [],
     principalAccount: isDependentAccount 
       ? "Dummy Principal Account" 
       : `${reimbursementConfirmDetailsInfo?.firstName ?? ''} ${reimbursementConfirmDetailsInfo?.middleName ?? ''} ${reimbursementConfirmDetailsInfo?.lastName ?? ''} ${reimbursementConfirmDetailsInfo?.suffix ?? ''}`,
@@ -71,34 +73,68 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
   console.log(submitReimbursementInfo)
  }, [submitReimbursementInfo]);
 
+ const blobToBase64 = async (blobUrl: string): Promise<string> => {
+  const response = await fetch(blobUrl);
+  const blob = await response.blob();
+  
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64String = reader.result as string;
+      // Remove the data URL prefix (e.g., "data:image/png;base64,")
+      const base64Content = base64String.split(',')[1];
+      resolve(base64Content);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+};
+
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
+    
     try {
+
+      const documentsWithBase64 = await Promise.all(
+        data.documents.map(async (doc) => ({
+          name: doc.name,
+          size: doc.size,
+          type: doc.type,
+          content: await blobToBase64(doc.url),
+        }))
+      );
+      
+      const documentsList = data?.documents.map((doc, index) => 
+        `<p>${index + 1}. ${doc.name} (${(doc.size / 1024 / 1024).toFixed(2)} MB)</p>`
+      ).join('');
+
       const emailTemplate = 
       `
-      <p>Test Reimbursement Request,</p>
+      <p><b>Test Reimbursement Request,</b></p>
+      <p>Reimburstment Type: ${data?.reimbursementType}</p>
       <br/>
-      <p>reimburstmentType: ${data?.reimbursementType}</p>
       <p><b>Member Information:</b></p>
-      <p>firstName: ${data?.firstName}</p>
-      <p>middleName: ${data?.middleName}</p>
-      <p>lastName: ${data?.lastName}</p>
-      <p>suffix: ${data?.suffix}</p>
-      <p>gender: ${data?.gender}</p>
-      <p>birthDate: ${data?.birthDate}</p>
+      <p>First Name: ${data?.firstName}</p>
+      <p>Middle Name: ${data?.middleName}</p>
+      <p>Last Name: ${data?.lastName}</p>
+      <p>Suffix: ${data?.suffix}</p>
+      <p>Gender: ${data?.gender}</p>
+      <p>Birth Date: ${data?.birthDate}</p>
       <br/>
       <p><b>Card Information:</b></p>
-      <p>cardNumber: ${data?.cardNumber}</p>
-      <p>planType: ${data?.planType}</p>
-      <p>accountType: ${data?.accountType}</p>
-      <p>mobileNumber: ${data?.mobileNumber}</p>
-      <p>emailAddress: ${data?.emailAddress}</p>
+      <p>Card Number: ${data?.cardNumber}</p>
+      <p>Plan Type: ${data?.planType}</p>
+      <p>Account Type: ${data?.accountType}</p>
+      <p>Mobile Number: ${data?.mobileNumber}</p>
+      <p>Email Address: ${data?.emailAddress}</p>
       <br/>
       <p><b>Bank Information:</b></p>
-      <p>bankName: ${data?.bankName}</p>
-      <p>accountNumber: ${data?.accountNumber}</p>
-      <p>accountName: ${data?.accountName}</p>
+      <p>Bank Name: ${data?.bankName}</p>
+      <p>Account Number: ${data?.accountNumber}</p>
+      <p>Account Name: ${data?.accountName}</p>
       <br/>
+      <p><b>Uploaded Documents:</b></p>
+      ${documentsList || '<p>No documents uploaded</p>'}
       <br/>
       <p>Regards,</p>
       <p>Mediflex Team</p>
@@ -126,7 +162,8 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         accountNumber: data.accountNumber,
         accountName: data.accountName,
         principalAccount: data.principalAccount,
-        reimbursementType: data.reimbursementType
+        reimbursementType: data.reimbursementType,
+        documents: documentsWithBase64
       });
       setCurrentStep(currentStep + 1);
       // showToast("success", {
@@ -140,7 +177,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
       console.log("contact us -- error -- ", errorResponse);
       showToast("error", {
         title: "Error",
-        message: `test error`,
+        message: errorResponse.message,
       });
     }
 
