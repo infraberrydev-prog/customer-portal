@@ -3,6 +3,13 @@ import axios from "axios";
 const API_URL = import.meta.env.VITE_CMS_API_URL;
 console.log("API_URL:", API_URL);
 
+interface DocumentWithBase64 {
+  name: string;
+  size: number;
+  type: string;
+  content: string;
+}
+
 export const sendReimbursementRequest = async ({
   from,
   subject,
@@ -24,6 +31,7 @@ export const sendReimbursementRequest = async ({
   accountName,
   principalAccount,
   reimbursementType,
+  documents,
 }: {
   from: string;
   subject: string;
@@ -45,9 +53,10 @@ export const sendReimbursementRequest = async ({
   accountName: string;
   principalAccount?: string | null;
   reimbursementType: string;
+  documents?: Array<DocumentWithBase64>;
 }) => {
   const response = await axios.post(
-    `${API_URL}/api/loa-reimbursement/reimbursement/request`,
+    `${API_URL}/api/reimbursement`,
     {
       from,
       subject,
@@ -69,6 +78,11 @@ export const sendReimbursementRequest = async ({
       accountName,
       principalAccount,
       reimbursementType,
+      documents: documents?.map(doc => ({
+        filename: doc.name,
+        content: doc.content,
+        contentType: doc.type
+      }))
     }
   );
 
