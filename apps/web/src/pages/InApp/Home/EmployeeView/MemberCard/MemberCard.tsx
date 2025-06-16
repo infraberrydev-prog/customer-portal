@@ -16,6 +16,7 @@ import { MemberDataForm } from "./provider";
 import { useMemberAccountDetailsStore } from "../store";
 import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { maskNumber, formatCardNumber } from "utils/lib/common";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -33,11 +34,11 @@ const MemberCard = ({
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
 
-  const maskNumber = (text: string) => {
-    return text && !isEmpty(text)
-      ? text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ")
-      : "";
-  };
+  // const maskNumber = (text: string) => {
+  //   return text && !isEmpty(text)
+  //     ? text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ")
+  //     : "";
+  // };
 
   return (
     <div className={`mediflex-card-content ${breakpoint} ${mode}`}>
@@ -86,7 +87,7 @@ const MemberCard = ({
           <IonLabel className={isOona ? "member-id oona" : "member-id"}>
             {data.cardNumber
               ? isOona
-                ? data.cardNumber
+                ? formatCardNumber(data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
           </IonLabel>

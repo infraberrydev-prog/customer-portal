@@ -28,6 +28,7 @@ import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { formatCurrency } from "../../../utils/lib/common";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
+import { maskNumber } from "../../../utils/lib/common";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -44,12 +45,12 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     setIsVisible(!isVisible);
   };
 
-  const maskNumber = (text: string) => {
-    return text.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
-  };
+  // const maskNumber = (text: string) => {
+  //   return text.replace(
+  //     /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
+  //     "**** **** **** "
+  //   );
+  // };
 
   const {
     data: respValidateData,

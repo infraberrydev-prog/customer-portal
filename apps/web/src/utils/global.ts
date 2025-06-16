@@ -94,11 +94,12 @@ export const formatContactNumber = (contactNumber: string) => {
   return `+63${normalized}`;
 };
 
-export const formatCardNumber = (cardNumber: string) => {
-  if (!cardNumber && isEmpty(cardNumber)) return "-";
-  const cleaned = cardNumber.replace(/\D/g, "");
-  if (cleaned.length !== 16) {
-    return cardNumber;
-  }
-  return cleaned.replace(/(\d{4})(?=\d)/g, "$1-");
-};
+// Rigid in only allowing 16 digits to be formatted --> implemented in common.ts
+// export const formatCardNumber = (cardNumber: string) => {
+//   if (!cardNumber && isEmpty(cardNumber)) return "-";
+//   const cleaned = cardNumber.replace(/\D/g, "");
+//   if (cleaned.length !== 16) {
+//     return cardNumber;
+//   }
+//   return cleaned.replace(/(\d{4})(?=\d)/g, "$1-");
+// };

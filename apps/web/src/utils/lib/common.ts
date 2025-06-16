@@ -295,6 +295,14 @@ export const maskNumber = (text?: string): string => {
   return masked.replace(/(.{4})/g, "$1 ").trim();
 };
 
+export const formatCardNumber = (text?: string): string => {
+  if (!text) return "";
+  const digits = text.replace(/\D/g, "");
+  const formatted = digits.match(/.{1,4}/g)?.join("-") ?? "";  // Group into blocks of 4 with hyphens
+
+  return formatted;
+};
+
 export function formatToTitleCase(text: string | null | undefined): string {
   if (!text || typeof text !== "string") {
     return "N/A";

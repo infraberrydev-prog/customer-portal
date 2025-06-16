@@ -25,7 +25,7 @@ import { SiteLogo } from "assets/index";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useAuthStore } from "../../../stores/global/auth";
 import { maskNumber, formatToTitleCase } from "../../../utils/lib/common";
-import { formatCardNumber } from "utils/global";
+import { formatCardNumber } from "../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 import CardBackView from "./CardBackView/CardBackView";
 

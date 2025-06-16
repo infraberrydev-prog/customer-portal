@@ -23,6 +23,7 @@ import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/M
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getMemberAccountDetails } from "../../../../../services/memberManagement";
+import { maskNumber } from "utils/lib/common";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
   externalId: string;
@@ -50,12 +51,12 @@ const DependentCardDetails = ({
   };
 
   // Function to mask all but the last 4 digits
-  const maskNumber = (text: string) => {
-    return text.replace(
-      /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
-      "**** **** **** "
-    );
-  };
+  // const maskNumber = (text: string) => {
+  //   return text.replace(
+  //     /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
+  //     "**** **** **** "
+  //   );
+  // };
 
   const { data } = useQuery({
     queryKey: ["GET_DEPENDENT_DETAILS", selectedThumbnail],
