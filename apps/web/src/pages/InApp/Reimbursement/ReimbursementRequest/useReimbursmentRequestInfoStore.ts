@@ -45,7 +45,7 @@ emailAddress: string;
 bankName: string;
 accountNumber: string;
 accountName: string;
-documents: File[];
+documents: FileWithUrl[];
 principalAccount?: string | null;
 reimbursementType: string;
 }
