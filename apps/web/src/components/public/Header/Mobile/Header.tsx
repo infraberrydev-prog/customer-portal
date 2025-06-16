@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./Header.scss";
-import { IonIcon } from "@ionic/react";
+import { IonIcon, IonImg } from "@ionic/react";
 import { close, menu } from "ionicons/icons";
 import Menu from "./Menu/Menu";
 import { useLocation } from "react-use";
 import { usePageStore } from "../../../../stores/global/page";
 import { HeaderLogo } from "../../../../assets";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useAppSettingsStore } from "stores/global/appSettings";
+import { isEmpty } from "lodash";
 
 interface iMobileHeader {
   hideItems?: boolean;
@@ -21,6 +23,7 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+  const { appSettings } = useAppSettingsStore();
 
   const handleClickOutside = (event: MouseEvent) => {
     if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -54,7 +57,17 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
   return (
     <header className="header">
       <div className="logo">
-        <HeaderLogo />
+        {appSettings &&
+        appSettings.profileSettings &&
+        appSettings.profileSettings.logoUrl &&
+        !isEmpty(appSettings.profileSettings.logoUrl) ? (
+          <IonImg
+            className="app-settings-logo"
+            src={appSettings.profileSettings.logoUrl}
+          />
+        ) : (
+          <HeaderLogo />
+        )}
       </div>
       {!validSubDomain && (
         <div ref={menuRef}>
