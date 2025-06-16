@@ -85,6 +85,14 @@ const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
             />
           </div>
         </div>
+        <div className="mn-flex fields">
+          <div className="no-ellipsis">
+            <KeyValuePair
+              keyText="Principal Account"
+              value={data?.principalName || "--"}
+            />
+          </div>
+        </div>
       </div>
     </>
   );
