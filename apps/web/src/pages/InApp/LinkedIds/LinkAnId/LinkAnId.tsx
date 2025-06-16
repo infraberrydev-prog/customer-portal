@@ -71,7 +71,10 @@ const LinkAnId = () => {
     placeholder: "Select ID",
     showRequiredMarker: true,
     // implement If the user has already linked an ID and tries to link again, the ID that has already been linked will be disabled.
-    selectOptions: Object.entries(VALID_IDS_CONFIG).map(([key, value]) => {
+    selectOptions: Object.entries(VALID_IDS_CONFIG)
+    .filter(([key]) => !authUser?.linkedIds?.map((id) => id.type?.toLowerCase()) // filter out card if already linked
+    .includes(key.toLowerCase()))
+    .map(([key, value]) => {
       return {
         value: value.id,
         key: key,
