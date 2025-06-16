@@ -114,7 +114,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       !isEmpty(memberData.watermarkLogoUrl) ? (
                       <IonImg
                         className="mdeflex-img-company-watermark"
-                        src={isOona ? "" : memberData.watermarkLogoUrl}
+                        src={(!isOona && memberData.watermarkLogoUrl) || ""}
                       />
                     ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
                       <IonImg

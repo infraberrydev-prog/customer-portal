@@ -29,7 +29,7 @@ import {
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
@@ -45,7 +45,7 @@ const ReimbursementConfirmBank = ({
   const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
@@ -88,9 +88,7 @@ const ReimbursementConfirmBank = ({
   };
 
   const accountNumberField: MNFormInputProps = {
-    label: isOona
-      ? "Policy Number (10-18 digits)"
-      : "Account Number (10-18 digits)",
+    label: "Account Number (10-18 digits)",
     name: "accountNumber",
     type: "text",
     placeholder: "000000000000000000",

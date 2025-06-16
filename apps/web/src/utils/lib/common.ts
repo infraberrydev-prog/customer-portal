@@ -297,7 +297,7 @@ export const maskNumber = (text?: string): string => {
 
 export function formatToTitleCase(text: string | null | undefined): string {
   if (!text || typeof text !== "string") {
-    return "N/A";
+    return "";
   }
 
   return text
