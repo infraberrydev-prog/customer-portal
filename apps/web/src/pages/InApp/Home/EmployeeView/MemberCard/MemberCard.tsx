@@ -13,7 +13,7 @@ import { useAuthStore } from "stores/global/auth";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
-import { formatToTitleCase } from "utils/lib/common";
+import { adjustCardNumber, formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowSize } from "react-use";
 
@@ -97,7 +97,7 @@ const MemberCard = ({
           <IonLabel className={isOona ? "member-id oona" : "member-id"}>
             {data.cardNumber
               ? isOona
-                ? data.cardNumber
+                ? adjustCardNumber(data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
           </IonLabel>
