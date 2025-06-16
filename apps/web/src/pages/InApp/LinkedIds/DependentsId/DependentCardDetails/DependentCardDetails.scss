@@ -121,6 +121,8 @@
         }
         .mn-vmc-card-info-content {
           z-index: 1;
+          display: flex;
+          flex-direction: row;
 
           .photo-cntr {
             display: flex;

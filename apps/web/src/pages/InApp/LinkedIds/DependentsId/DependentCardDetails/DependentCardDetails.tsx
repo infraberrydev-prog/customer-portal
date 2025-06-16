@@ -63,7 +63,7 @@ const DependentCardDetails = ({
       const externalId = cards[Number(selectedThumbnail) - 1]?.externalId;
       const fetchData = await getMemberAccountDetails({ externalId });
       if (fetchData) {
-        return fetchData;
+        return { fetchData, externalId };
       } else {
         return null;
       }
@@ -109,10 +109,10 @@ const DependentCardDetails = ({
               )} */}
               <div className="mn-vmc-card-info-content">
                 <div className="photo-cntr">
-                  {data?.data?.faceUrl ? (
+                  {data?.fetchData?.data?.faceUrl ? (
                     <IonImg
                       className="mn-vmc-img-photo"
-                      src={data?.data?.faceUrl}
+                      src={data?.fetchData?.data?.faceUrl}
                     />
                   ) : (
                     <IonIcon
@@ -127,13 +127,13 @@ const DependentCardDetails = ({
               <div className="mn-vmc-card-info">
                 <div className="mn-vmc-personal-card-info">
                   <IonLabel className="mn-vmc-member-name">
-                    {data?.data.name}
+                    {data?.fetchData?.data.name}
                   </IonLabel>
                   <IonLabel className="mn-vmc-member-id">
                     <span>
                       {isVisible
-                        ? data?.data?.cardNumber
-                        : maskNumber(data?.data?.cardNumber || "")}
+                        ? data?.fetchData?.data?.cardNumber
+                        : maskNumber(data?.fetchData?.data?.cardNumber || "")}
                     </span>
 
                     <IonIcon
@@ -149,15 +149,15 @@ const DependentCardDetails = ({
               </div>
             </div>
 
-            <CardFrontView data={data?.data} />
+            <CardFrontView data={data?.fetchData?.data} externalId={data?.externalId} />
 
             <div className="mn-vmc-details-footer">
               <MedilinkSmallLogo className="verified-icon" />
               <IonLabel className="mn-vmc-member-id-label">
                 <span className="mn-vmc-label">Date Issued</span>
                 {`${
-                  data?.data?.dateIssued && !isEmpty(data?.data.dateIssued)
-                    ? dayjs(data?.data.dateIssued).format(DEFAULT_DATE_FORMAT)
+                  data?.fetchData?.data?.dateIssued && !isEmpty(data?.fetchData?.data.dateIssued)
+                    ? dayjs(data?.fetchData?.data.dateIssued).format(DEFAULT_DATE_FORMAT)
                     : "-"
                 }`}
               </IonLabel>
