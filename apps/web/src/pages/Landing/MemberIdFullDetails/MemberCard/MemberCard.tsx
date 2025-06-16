@@ -23,7 +23,7 @@ export interface iDependentMemberCardProps {
   plan_type: string;
   relationship: string;
   watermarkLogoUrl: string;
-  principal_name: string;
+  principalName: string;
 }
 
 const MemberCard = ({
@@ -87,7 +87,7 @@ const MemberCard = ({
         </IonLabel>
         {isOona && (
           <IonLabel className="copy-member-id-name mn-ellipsis">
-            {`Principal: ${formatToTitleCase(dependentData.principal_name)}`}
+            {`Principal: ${formatToTitleCase(dependentData.principalName)}`}
           </IonLabel>
         )}
       </div>
