@@ -8,6 +8,12 @@ import {
   useReimbursementRequestInfoStore,
   ReimbursementRequestor,
 } from "../useReimbursmentRequestInfoStore";
+import { useAuthStore } from "stores/global/auth";
+import { getPayorInfo } from "services/payors";
+import { getApiErrorMsg } from "utils/global";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { queryClient } from "routes/RouterQuery";
 
 export const Person: ReimbursementRequestor[] = [
   {
@@ -33,18 +39,46 @@ export const Person: ReimbursementRequestor[] = [
 const ReimbursementHome = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { setReimbursementRequestor } = useReimbursementRequestInfoStore();
+  const { 
+    setReimbursementRequestor, 
+    setReimbursementConfirmDetailsInfo 
+  } = useReimbursementRequestInfoStore();
 
   const isMobile = breakpoint !== "laptop";
 
-    const handleNext = () => {
-      if (selectedIndex !== null) {
-        setReimbursementRequestor(Person[selectedIndex]);
-        setCurrentStep(1);
-        setTotalSteps(4);
+  const handleGetPayorInfo = async () => {
+    try {
+      if (authUser?.profile?.id) {
+        const response = await getPayorInfo({
+          externalId: authUser.profile.id,
+        });
+        if (response && response.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
+          });
+          console.log("payor info: ", response);
+          setReimbursementConfirmDetailsInfo(response.data);
+        }
       }
-    };
+    } catch (error) {
+      console.log("Error Confirm Data -- ", error);
+      const errorMsg = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: errorMsg.toString(),
+      });
+    }
+  };
+
+  const handleNext = () => {
+    if (selectedIndex !== null) {
+      handleGetPayorInfo();
+      setReimbursementRequestor(Person[selectedIndex]);
+      setCurrentStep(1);
+      setTotalSteps(5);
+    }
+  };
 
   return (
     <div

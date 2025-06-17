@@ -1,6 +1,12 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iReimbursementMemberDetails, ReimbursementType } from "./dummy";
 import { iFormSearchDropdownProps } from "types/Global/global";
+
+export interface ReimbursementType {
+  title: string;
+  value: string;
+  description?: string;
+  documents: string[];
+}
 
 export interface ReimbursementRequestor {
   id: number;
@@ -30,27 +36,129 @@ export interface StepComponentProps {
 }
 
 export interface iSubmitReimbursementForm {
-firstName: string;
-middleName: string;
-lastName: string;
-suffix: string | null;
-gender: string;
-birthDate: string;
-policyNumber: string;
-cardNumber: string;
-planType: string;
-accountType: string;
-mobileNumber: string;
-emailAddress: string;
-bankName: string;
-accountNumber: string;
-accountName: string;
-documents: FileWithUrl[];
-principalAccount?: string | null;
-reimbursementType: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string | null;
+  gender: string;
+  birthDate: string;
+  policyNumber: string;
+  cardNumber: string;
+  planType: string;
+  accountType: string;
+  mobileNumber: string;
+  emailAddress: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  documents: FileWithUrl[];
+  principalAccount?: string | null;
+  reimbursementType: string;
 }
 
+export interface iGetReimbursementPayorInfo {
+  requestor: {
+    name: string;
+    accountType: string;
+  },
+  memberInformation: {
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    suffix: string;
+    gender: string;
+    dateOfBirth: string;
+  },
+  cardInformation: {
+    policyNumber: string;
+    cardNumber: string;
+    planType: string;
+    accountType: string;
+    mobileNumber: string;
+    emailAddress: string;
+  }
+}
 
+export const Reimbursement_TYPES: ReimbursementType[] = [
+  {
+    title: "Procedure",
+    value: "procedure",
+    description: "Laboratory, diagnostics, and other procedures",
+    documents: [
+      "Official receipt/s",
+      "Medical certificate (if provided, doctor’s order can be waived",
+      "Doctor’s order",
+      "Charge Slips or Detailed/Itemized Charges",
+      "Police Report for cases as assault and vehicular accident",
+    ]
+  },
+  {
+    title: "Consultation",
+    value: "consultation",
+    description: "Clinic assessment, and care planning",
+    documents: [
+      "Official receipt/s",
+      "Doctor's Prescription (for Meds)",
+      "Medical certificate (if available)",
+    ]
+  },
+  {
+    title: "Inpatient (IP)",
+    value: "inpatient",
+    description: "Surgery, room and board, etc.",
+    documents: [
+      "Summarized and itemized SOAs",
+      "Official receipt/s",
+      "Discharge summary / medical abstract / medical certificate",
+      "Operative/surgical technique (if member underwent a surgery)",
+      "Incident/police report (if availment was due to an accident)",
+      "Prescription (if meds is bought outside the hospital)",
+      "Charge Slips",
+    ]
+  },
+  {
+    title: "Pharmacy / Medicine",
+    value: "pharmacy",
+    description: "Prescription drugs, etc.",
+    documents: [
+      "Official receipt/s",
+      "Doctor's Prescription (for Meds)",
+      "Medical certificate (if available)",
+    ]
+  },
+  {
+    title: "Optical",
+    value: "optical",
+    description: "Eye examination, prescription glasses, etc.",
+    documents: [
+      "Official receipt/s",
+      "Medical certificate (if available)",
+    ]
+  },
+  {
+    title: "Dental",
+    value: "dental",
+    description: "Tooth extraction, cleaning, fillings, etc.",
+    documents: [
+      "Official receipt/s",
+      "Medical certificate (if available)",
+    ]
+  },
+  {
+    title: "Emergency",
+    value: "emergency",
+    description: "Medical evacuation, etc.",
+    documents: [
+      "ER SOA",
+      "Official receipt/s",
+      "Discharge summary / medical abstract / medical certificate",
+      "Operative/surgical technique  (if member underwent a surgery)",
+      "Incident/police report (if availment was due to an accident)",
+      "Charge Slips",
+      "Certificate of Non-Availability of Medicines (If bought outside hospital premises)",
+    ]
+  },
+];
 
 type StepComponent = React.ComponentType<StepComponentProps>;
 
@@ -61,9 +169,9 @@ export interface State {
   reimbursementRequestor: ReimbursementRequestor | null;
   setReimbursementRequestor: (summary: ReimbursementRequestor) => void;
 
-  reimbursementConfirmDetailsInfo: iReimbursementMemberDetails | null;
+  reimbursementConfirmDetailsInfo: iGetReimbursementPayorInfo | null;
   setReimbursementConfirmDetailsInfo: (
-    summary: iReimbursementMemberDetails
+    summary: iGetReimbursementPayorInfo
   ) => void;
 
   reimbursementBankDetailsInfo: ReimbursementBankInfo | null;

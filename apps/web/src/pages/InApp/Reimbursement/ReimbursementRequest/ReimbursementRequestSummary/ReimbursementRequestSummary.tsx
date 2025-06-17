@@ -1,7 +1,7 @@
 import "./ReimbursementRequestSummary.scss";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
-import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
+// import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { 
   iSubmitReimbursementForm, 
@@ -18,8 +18,6 @@ import { useAuthStore } from "stores/global/auth";
 import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementRequest";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
-import { useMNDialogStore } from "components/MNDialog/store";
-import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
 
 const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
@@ -34,67 +32,65 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
     submitReimbursementInfo,
     setSubmitReimbursementInfo 
   } = useReimbursementRequestInfoStore();
-  const { showDialog } = useMNDialogStore();
-  const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
+  //const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  console.log("documents: ", uploadedDocuments);
+  //console.log("documents: ", uploadedDocuments);
 
- useEffect(() => {
-  setSubmitReimbursementInfo({
-    firstName: reimbursementConfirmDetailsInfo?.firstName ?? '',
-    middleName: reimbursementConfirmDetailsInfo?.middleName ?? '',
-    lastName: reimbursementConfirmDetailsInfo?.lastName ?? '',
-    suffix: reimbursementConfirmDetailsInfo?.suffix ?? '',
-    gender: reimbursementConfirmDetailsInfo?.gender ?? '',
-    birthDate: reimbursementConfirmDetailsInfo?.birthDate ?? '',
-    policyNumber: reimbursementConfirmDetailsInfo?.policyNumber ?? '',
-    cardNumber: reimbursementConfirmDetailsInfo?.cardNumber ?? '',
-    planType: reimbursementConfirmDetailsInfo?.planType ?? '',
-    accountType: reimbursementConfirmDetailsInfo?.accountType ?? '',
-    mobileNumber: reimbursementConfirmDetailsInfo?.mobileNumber ?? '',
-    emailAddress: reimbursementConfirmDetailsInfo?.emailAddress ?? '',
-    bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ''),
-    accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? '',
-    accountName: reimbursementBankDetailsInfo?.accountName ?? '',
-    documents: Array.isArray(uploadedDocuments?.documents) 
-    ? uploadedDocuments.documents 
-    : [],
-    principalAccount: isDependentAccount 
-      ? "Dummy Principal Account" 
-      : `${reimbursementConfirmDetailsInfo?.firstName ?? ''} ${reimbursementConfirmDetailsInfo?.middleName ?? ''} ${reimbursementConfirmDetailsInfo?.lastName ?? ''} ${reimbursementConfirmDetailsInfo?.suffix ?? ''}`,
-    reimbursementType: reimbursementRequestType?.title ?? ''
-  });
- }, [reimbursementRequestor, reimbursementBankDetailsInfo, reimbursementConfirmDetailsInfo, reimbursementRequestType, uploadedDocuments]);
+  useEffect(() => {
+    setSubmitReimbursementInfo({
+      firstName: reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? '',
+      middleName: reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? '',
+      lastName: reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? '',
+      suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? '',
+      gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? '',
+      birthDate: reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? '',
+      policyNumber: reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? '',
+      cardNumber: reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? '',
+      planType: reimbursementConfirmDetailsInfo?.cardInformation?.planType ?? '',
+      accountType: reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? '',
+      mobileNumber: reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? '',
+      emailAddress: reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? '',
+      bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ''),
+      accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? '',
+      accountName: reimbursementBankDetailsInfo?.accountName ?? '',
+      documents: Array.isArray(uploadedDocuments?.documents) 
+      ? uploadedDocuments.documents 
+      : [],
+      principalAccount: isDependentAccount 
+        ? "Dummy Principal Account" 
+        : `${reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? ''} 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? ''} 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? ''} 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? ''}`,
+      reimbursementType: reimbursementRequestType?.title ?? ''
+    });
+  }, [reimbursementRequestor, reimbursementBankDetailsInfo, reimbursementConfirmDetailsInfo, reimbursementRequestType, uploadedDocuments]);
 
- useEffect(() => {
+  useEffect(() => {
+    console.log(submitReimbursementInfo)
+  }, [submitReimbursementInfo]);
 
-  console.log(submitReimbursementInfo)
- }, [submitReimbursementInfo]);
-
- const blobToBase64 = async (blobUrl: string): Promise<string> => {
-  const response = await fetch(blobUrl);
-  const blob = await response.blob();
+  const blobToBase64 = async (blobUrl: string): Promise<string> => {
+    const response = await fetch(blobUrl);
+    const blob = await response.blob();
   
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64String = reader.result as string;
-      // Remove the data URL prefix (e.g., "data:image/png;base64,")
-      const base64Content = base64String.split(',')[1];
-      resolve(base64Content);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-};
-
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64String = reader.result as string;
+        // Remove the data URL prefix (e.g., "data:image/png;base64,")
+        const base64Content = base64String.split(',')[1];
+        resolve(base64Content);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  };
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
-    
     try {
-
       const documentsWithBase64 = await Promise.all(
         data.documents.map(async (doc) => ({
           name: doc.name,
@@ -225,12 +221,12 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         <div className="mn-flex accordion member-info">
           <MNAccordionWrapper
             title="Member Information"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
               <b>Requesting For</b>
-              <MemberInfo memberDetails={memberDetails} type={"member"}/>
+              <MemberInfo type={"member"}/>
             </div>
           </MNAccordionWrapper>
         </div>
@@ -238,11 +234,11 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         <div className="mn-flex accordion card-info">
           <MNAccordionWrapper
             title="Card Information"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
-              <MemberInfo memberDetails={memberDetails} type={"card"}/>
+              <MemberInfo type={"card"}/>
             </div>
           </MNAccordionWrapper>
         </div>
@@ -250,7 +246,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         <div className="mn-flex accordion card-info">
           <MNAccordionWrapper
             title="Bank Information"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
@@ -262,7 +258,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         <div className="mn-flex accordion file-upload">
           <MNAccordionWrapper
             title="Uploaded Documents"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
@@ -288,13 +284,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             fill="outline"
             size="medium"
             onClick={() => {
-              //setCurrentStep(currentStep - 1);
-              showDialog({
-                dialogComponent: (
-                  <CancelRequestDialog />
-                ),
-                hideCloseBtn: true,
-              });
+              setCurrentStep(currentStep - 1);
             }}
           >
             <IonLabel className="previous-text"> Previous </IonLabel>

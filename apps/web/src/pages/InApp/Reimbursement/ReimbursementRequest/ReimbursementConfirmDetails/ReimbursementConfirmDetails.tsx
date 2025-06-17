@@ -24,7 +24,6 @@ const ReimbursementConfirmDetails = ({
   const {
     reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
-    setReimbursementConfirmDetailsInfo /*setReimbursementBankDetailsInfo*/,
   } = useReimbursementRequestInfoStore();
   const memberDetails: iReimbursementMemberDetails | undefined =
     isDependentAccount
@@ -37,7 +36,7 @@ const ReimbursementConfirmDetails = ({
 
   const handleNext = () => {
     if (!memberDetails) return;
-    setReimbursementConfirmDetailsInfo(memberDetails);
+    //setReimbursementConfirmDetailsInfo(memberDetails);
     // NOTE: uncomment for testing view bank details
     // setReimbursementBankDetailsInfo({
     //   bankName: {
@@ -70,52 +69,48 @@ const ReimbursementConfirmDetails = ({
           Please make sure that all information is correct{" "}
         </IonLabel>
       </div>
-      <div className="mn-flex column gap-16">
-        {/* {reimbursementRequestor && ( */}
-        <div className="requestor">
-          <div className="requestor-title"> Requestor </div>
-          <div className="mn-flex column requestor-content">
-            <IonLabel className="mn-text">
-              {isDependentAccount ? "Dependent" : reimbursementRequestor?.type}
-            </IonLabel>
-            <IonLabel className="mn-text no-weight requestor-name">
-              {isDependentAccount
-                ? "Dependent Placeholder"
-                : reimbursementRequestor?.name}
-            </IonLabel>
+      {reimbursementConfirmDetailsInfo && (
+        <div className="mn-flex column gap-16">
+          <div className="requestor">
+            <div className="requestor-title"> Requestor </div>
+            <div className="mn-flex column requestor-content">
+              <IonLabel className="mn-text">
+                {isDependentAccount ? "Dependent" : reimbursementRequestor?.type}
+              </IonLabel>
+              <IonLabel className="mn-text no-weight requestor-name">
+                {isDependentAccount
+                  ? "Dependent Placeholder"
+                  : reimbursementRequestor?.name}
+              </IonLabel>
+            </div>
+          </div>
+
+          <div className="mn-flex accordion member-info">
+            <MNAccordionWrapper
+              title="Member Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <b>Requesting For</b>
+                <MemberInfo type={"member"} />
+              </div>
+            </MNAccordionWrapper>
+          </div>
+
+          <div className="mn-flex accordion card-info">
+            <MNAccordionWrapper
+              title="Card Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <MemberInfo type={"card"} />
+              </div>
+            </MNAccordionWrapper>
           </div>
         </div>
-        {/* )} */}
-
-        <div className="mn-flex accordion member-info">
-          <MNAccordionWrapper
-            title="Member Information"
-            defaultOpen={true}
-            updateSwiperHeight={updateSwiperHeight}
-          >
-            <div className="mn-flex column gap-16">
-              <b>Requesting For</b>
-              {memberDetails && (
-                <MemberInfo memberDetails={memberDetails} type={"member"} />
-              )}
-            </div>
-          </MNAccordionWrapper>
-        </div>
-
-        <div className="mn-flex accordion card-info">
-          <MNAccordionWrapper
-            title="Card Information"
-            defaultOpen={true}
-            updateSwiperHeight={updateSwiperHeight}
-          >
-            <div className="mn-flex column gap-16">
-              {memberDetails && (
-                <MemberInfo memberDetails={memberDetails} type={"card"} />
-              )}
-            </div>
-          </MNAccordionWrapper>
-        </div>
-      </div>
+      )}
 
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton

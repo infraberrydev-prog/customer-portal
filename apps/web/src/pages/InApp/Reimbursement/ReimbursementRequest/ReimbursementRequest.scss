@@ -7,6 +7,14 @@
   min-height: calc(100vh - 144px);
   padding: 16px;
 
+  .mm-reimbursement-back-btn {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    font-weight: 600;
+    column-gap: 8px;
+  }
+
   &.laptop {
     padding: 24px;
   }
