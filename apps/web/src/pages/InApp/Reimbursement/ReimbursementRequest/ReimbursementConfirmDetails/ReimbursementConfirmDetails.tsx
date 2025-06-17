@@ -26,7 +26,6 @@ const ReimbursementConfirmDetails = ({
   const { goTo } = useNavigateAnimation();
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const {
-    reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
     selectedExternalId,
     setReimbursementConfirmDetailsInfo,
@@ -96,10 +95,10 @@ const ReimbursementConfirmDetails = ({
               <IonLabel className="mn-text">
                 {isDependentAccount
                   ? "Dependent"
-                  : reimbursementRequestor?.accountType}
+                  : "Principal"}
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
-                {reimbursementConfirmDetailsInfo.memberInformation.firstName}
+                {isDependentAccount ? reimbursementConfirmDetailsInfo.requestor.name : authUser?.account.name}
               </IonLabel>
             </div>
           </div>
