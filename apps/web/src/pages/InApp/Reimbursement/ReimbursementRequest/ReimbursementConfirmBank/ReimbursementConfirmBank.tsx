@@ -63,10 +63,10 @@ const ReimbursementConfirmBank = ({
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
-    if (!isEmpty(reimbursementBankDetails)) {
+    if (isEmpty(reimbursementBankDetails)) {
       setIsEditing(true);
     } else {
-      setIsEditing(false);
+      setIsEditing(false); // Add this line to ensure proper state
     }
   }, [reimbursementBankDetails]);
 
@@ -253,7 +253,7 @@ const ReimbursementConfirmBank = ({
         </IonLabel>
       </div>
 
-      {reimbursementBankDetails && !isEditing ? (
+      {!isEmpty(reimbursementBankDetails) && !isEditing ? (
         <>
           <BankInfo />
           <div className="confim-bank-edit">
