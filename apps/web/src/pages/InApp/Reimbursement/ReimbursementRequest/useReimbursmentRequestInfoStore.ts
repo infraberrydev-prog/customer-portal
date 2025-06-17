@@ -20,8 +20,13 @@ export interface ReimbursementRequestor {
 export interface ReimbursementBankInfo {
   bankName: iFormSearchDropdownProps;
   accountNumber: string;
-  accountName: string;
+  accountHolder: string;
   chkTerms: boolean;
+}
+export interface ReimbursementBankDetails {
+  bankName: string;
+  accountNumber: string;
+  accountHolder: string;
 }
 
 // temporary solution before API integration to view file in new tab
@@ -179,6 +184,9 @@ export interface State {
   reimbursementBankDetailsInfo: ReimbursementBankInfo | null;
   setReimbursementBankDetailsInfo: (summary: ReimbursementBankInfo) => void;
 
+  reimbursementBankDetails: ReimbursementBankDetails | null;
+  setReimbursementBankDetails: (summary: ReimbursementBankDetails) => void;
+
   searchBank: string | null;
   setSearchBank: (searchBank: string | null) => void;
 
@@ -220,6 +228,10 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setReimbursementBankDetailsInfo: (summary) =>
       set({ reimbursementBankDetailsInfo: summary }),
 
+    reimbursementBankDetails: null,
+    setReimbursementBankDetails: (summary) =>
+      set({ reimbursementBankDetails: summary }),
+
     searchBank: null,
     setSearchBank: (searchBank: string | null) => set({ searchBank }),
 
@@ -250,6 +262,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         reimbursementSteps: [],
         reimbursementRequestor: null,
         reimbursementConfirmDetailsInfo: null,
+        reimbursementBankDetails: null,
         reimbursementBankDetailsInfo: null,
         reimbursementRequestType: null,
         submitReimbursementInfo: null,

@@ -14,6 +14,8 @@ import MemberInfo from "../ReimbursementRequestSummary/MemberInfo/MemberInfo";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimbursementRequest";
+import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
 import { queryClient } from "routes/RouterQuery";
 import { AxiosError } from "axios";
@@ -27,13 +29,28 @@ const ReimbursementConfirmDetails = ({
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const {
     reimbursementConfirmDetailsInfo,
+    reimbursementBankDetails,
+    setReimbursementBankDetails,
     selectedExternalId,
     setReimbursementConfirmDetailsInfo,
   } = useReimbursementRequestInfoStore();
+
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  const handleNext = () => {
+  const handleNext = async () => {
+    try {
+      if (authUser?.profile.id) {
+        const bankDetails = await getBankDetailsByExternalId(
+          authUser?.profile.id
+        );
+        if (!isEmpty(bankDetails)) {
+          setReimbursementBankDetails(bankDetails.data);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching bank details:", error);
+    }
     setCurrentStep(currentStep + 1);
   };
 
@@ -41,6 +58,10 @@ const ReimbursementConfirmDetails = ({
     console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
   }, [reimbursementConfirmDetailsInfo]);
 
+  useEffect(() => {
+    console.log(reimbursementBankDetails, "reimbursementbankdetails");
+  }),
+    [reimbursementBankDetails];
   const handleGetPayorInfo = async () => {
     try {
       const externalId = isDependentAccount
@@ -93,12 +114,12 @@ const ReimbursementConfirmDetails = ({
             <div className="requestor-title"> Requestor </div>
             <div className="mn-flex column requestor-content">
               <IonLabel className="mn-text">
-                {isDependentAccount
-                  ? "Dependent"
-                  : "Principal"}
+                {isDependentAccount ? "Dependent" : "Principal"}
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
-                {isDependentAccount ? reimbursementConfirmDetailsInfo.requestor.name : authUser?.account.name}
+                {isDependentAccount
+                  ? reimbursementConfirmDetailsInfo.requestor.name
+                  : authUser?.account.name}
               </IonLabel>
             </div>
           </div>

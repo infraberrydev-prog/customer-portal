@@ -1,7 +1,9 @@
 import axios from "axios";
+import { doPost, getRequestHeaders } from "src/api/api";
 
 const API_URL = import.meta.env.VITE_CMS_API_URL;
 console.log("API_URL:", API_URL);
+const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 interface DocumentWithS3Url {
   name: string;
@@ -9,6 +11,27 @@ interface DocumentWithS3Url {
   type: string;
   url: string;
   base64?: string;
+}
+
+export interface Bank {
+  id: number;
+  bank_name: string;
+}
+
+export interface BankDetailsResponse {
+  success: boolean;
+  message: string;
+  data: {
+    accountHolder: string;
+    bankName: string;
+    accountNumber: string;
+  };
+}
+export interface SaveBankDetailsRequest {
+  memberId: string;
+  accountHolder: string;
+  bankName: string;
+  accountNumber: string;
 }
 
 export const sendReimbursementRequest = async ({
@@ -56,38 +79,72 @@ export const sendReimbursementRequest = async ({
   reimbursementType: string;
   documents?: Array<DocumentWithS3Url>;
 }) => {
-  const response = await axios.post(
-    `${API_URL}/api/reimbursement`,
-    {
-      from,
-      subject,
-      html,
-      firstName,
-      middleName,
-      lastName,
-      suffix,
-      gender,
-      birthDate,
-      policyNumber,
-      cardNumber,
-      planType,
-      accountType,
-      mobileNumber,
-      emailAddress,
-      bankName,
-      accountNumber,
-      accountName,
-      principalAccount,
-      reimbursementType,
-      documents: documents?.map(doc => ({
-        name: doc.name,
-        size: doc.size,
-        type: doc.type,
-        url: doc.url,
-        content: doc.base64  // Map base64 to content
-      }))
-    }
-  );
+  const response = await axios.post(`${API_URL}/api/reimbursement`, {
+    from,
+    subject,
+    html,
+    firstName,
+    middleName,
+    lastName,
+    suffix,
+    gender,
+    birthDate,
+    policyNumber,
+    cardNumber,
+    planType,
+    accountType,
+    mobileNumber,
+    emailAddress,
+    bankName,
+    accountNumber,
+    accountName,
+    principalAccount,
+    reimbursementType,
+    documents: documents?.map((doc) => ({
+      name: doc.name,
+      size: doc.size,
+      type: doc.type,
+      url: doc.url,
+      content: doc.base64, // Map base64 to content
+    })),
+  });
 
   return response;
+};
+
+export const getBanks = async (searchValue: string): Promise<Bank[]> => {
+  const data = {
+    searchValue, // send query to backend
+  };
+
+  const url = `${USER_API_URL}/reimbursement/get-bank`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data as Bank[];
+};
+
+export const getBankDetailsByExternalId = async (
+  externalId: string
+): Promise<BankDetailsResponse> => {
+  const url = `${USER_API_URL}/reimbursement/get-bank-info`;
+  const headers = await getRequestHeaders();
+  const data = { externalId };
+
+  const response = await doPost({ url, headers, data });
+
+  return response.data as BankDetailsResponse;
+};
+
+export const saveBankDetails = async (
+  bankDetails: SaveBankDetailsRequest
+): Promise<void> => {
+  const url = `${USER_API_URL}/reimbursement/edit-bank-info`;
+  const headers = await getRequestHeaders();
+
+  await doPost({
+    url,
+    headers,
+    data: bankDetails as unknown as Record<string, unknown>,
+  });
 };
