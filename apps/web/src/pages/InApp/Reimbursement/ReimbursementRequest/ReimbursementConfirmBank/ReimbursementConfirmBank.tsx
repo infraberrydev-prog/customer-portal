@@ -62,11 +62,10 @@ const ReimbursementConfirmBank = ({
   const { authUser } = useAuthStore();
 
   useEffect(() => {
-    // Set isEditing to true if there are no existing bank details
     if (isEmpty(reimbursementBankDetails)) {
       setIsEditing(true);
     } else {
-      setIsEditing(false); // Add this line to ensure proper state
+      setIsEditing(false);
     }
   }, [reimbursementBankDetails]);
 
@@ -114,7 +113,7 @@ const ReimbursementConfirmBank = ({
 
   const accountNameField: MNFormInputProps = {
     label: "Account Name",
-    name: "accountName",
+    name: "accountHolder",
     type: "text",
     placeholder: "Enter Account Name",
     showRequiredMarker: true,

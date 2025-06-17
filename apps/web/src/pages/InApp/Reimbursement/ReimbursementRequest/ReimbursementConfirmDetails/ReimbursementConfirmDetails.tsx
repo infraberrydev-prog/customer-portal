@@ -48,8 +48,6 @@ const ReimbursementConfirmDetails = ({
         if (!isEmpty(bankDetails)) {
           setReimbursementBankDetails(bankDetails.data);
         }
-
-        console.log("Bank Details:", bankDetails);
       }
     } catch (error) {
       console.error("Error fetching bank details:", error);
