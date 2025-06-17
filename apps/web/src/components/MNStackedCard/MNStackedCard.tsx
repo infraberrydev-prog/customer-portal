@@ -121,10 +121,10 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         className="mdeflex-img-company-watermark"
                         src={isOona ? "" : memberData.logoUrl}
                       />
-                    ) : isOona ? (
-                      ""
                     ) : (
-                      <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                      !isOona && (
+                        <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                      )
                     )}
                   </div>
 
@@ -148,12 +148,10 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       </IonLabel>
                     </div>
 
-                    {!isOona ? (
+                    {!isOona && (
                       <IonLabel className="member-id-org-name">
                         {authUser?.account.name}{" "}
                       </IonLabel>
-                    ) : (
-                      ""
                     )}
                     {authUser?.accountDetails &&
                       authUser?.accountDetails?.accountType === "Dependent" && (
