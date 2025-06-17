@@ -107,6 +107,16 @@ const CardFrontView = ({
             />
           </div>
         </div>
+        {isOona && (
+          <div className="mn-flex fields">
+            <div className="no-ellipsis">
+              <KeyValuePair
+                keyText="Principal Account"
+                value={data?.principalName || "--"}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </>
   );

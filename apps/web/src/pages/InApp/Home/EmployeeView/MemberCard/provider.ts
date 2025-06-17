@@ -36,6 +36,8 @@ export interface MemberDataForm {
   dateIssued: string;
   payor?: string;
   accountNumber: string;
+  accountType?: string;
+  principalName?: string;
 }
 
 export const useMemberData = () => {
@@ -89,5 +91,6 @@ export const useMemberData = () => {
       authUser?.accountDetails && authUser?.accountDetails.accountNumber
         ? authUser?.accountDetails?.accountNumber.toString()
         : "",
+    accountType: authUser?.accountDetails?.accountType,
   };
 };

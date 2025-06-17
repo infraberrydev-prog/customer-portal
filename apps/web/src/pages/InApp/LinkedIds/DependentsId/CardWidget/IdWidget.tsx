@@ -92,6 +92,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   lastName: card?.lastName,
                   middleName: card?.middleName,
                   cardNumber: card?.idNo,
+                  principalName: card?.principalName,
+                  accountType: "Dependent",
                   logoUrl: authUser?.account.logoUrl ?? "",
                   watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
                   employmentCompany:

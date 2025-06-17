@@ -120,9 +120,24 @@
         object-position: left;
       }
     }
+  }
+
+  .mdeflex-img-company-container.oona {
+    z-index: 2;
+    padding-left: 35px;
+    &.mobile,
+    &.tablet {
+      padding-left: 52px;
+      &.isSmallDevice {
+        padding-left: 44px;
+      }
+    }
     .mdeflex-img-company.oona {
       width: 250px;
-      padding-left: 32px;
+      &.mobile,
+      &.tablet {
+        padding-left: 32px;
+      }
       &::part(image) {
         max-width: none;
       }

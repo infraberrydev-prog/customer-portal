@@ -11,7 +11,12 @@ import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
-import { maskNumber, formatCardNumber, formatToTitleCase } from "../../utils/lib/common";
+import { 
+  formatCardNumberSpace, 
+  maskNumber, 
+//  formatCardNumber, 
+  formatToTitleCase 
+} from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
@@ -113,17 +118,17 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       !isEmpty(memberData.watermarkLogoUrl) ? (
                       <IonImg
                         className="mdeflex-img-company-watermark"
-                        src={isOona ? "" : memberData.watermarkLogoUrl}
+                        src={(!isOona && memberData.watermarkLogoUrl) || ""}
                       />
                     ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
                       <IonImg
                         className="mdeflex-img-company-watermark"
                         src={isOona ? "" : memberData.logoUrl}
                       />
-                    ) : isOona ? (
-                      ""
                     ) : (
-                      <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                      !isOona && (
+                        <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                      )
                     )}
                   </div>
 
@@ -133,7 +138,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         className={isOona ? `member-id oona` : `member-id`}
                       >
                         {isOona
-                          ? formatCardNumber(memberData.cardNumber)
+                          ? formatCardNumberSpace(memberData.cardNumber)
                           : maskNumber(memberData.cardNumber)}
                       </IonLabel>
                       <IonLabel className="member-id-name">
@@ -147,12 +152,10 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       </IonLabel>
                     </div>
 
-                    {!isOona ? (
+                    {!isOona && (
                       <IonLabel className="member-id-org-name">
                         {authUser?.account.name}{" "}
                       </IonLabel>
-                    ) : (
-                      ""
                     )}
                     {authUser?.accountDetails &&
                       authUser?.accountDetails?.accountType === "Dependent" && (

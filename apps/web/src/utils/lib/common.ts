@@ -305,7 +305,7 @@ export const formatCardNumber = (text?: string): string => {
 
 export function formatToTitleCase(text: string | null | undefined): string {
   if (!text || typeof text !== "string") {
-    return "N/A";
+    return "";
   }
 
   return text
@@ -315,10 +315,16 @@ export function formatToTitleCase(text: string | null | undefined): string {
     .join(" ");
 }
 
-export function formatToTitleCaseExtensionName(text: string | null | undefined): string {
+export function formatToTitleCaseExtensionName(
+  text: string | null | undefined
+): string {
   if (!text || typeof text !== "string") return "";
-  if (text.toLowerCase() === "jr" || text.toLowerCase() === "jr." ||
-      text.toLowerCase() === "sr" || text.toLowerCase() === "sr.") {
+  if (
+    text.toLowerCase() === "jr" ||
+    text.toLowerCase() === "jr." ||
+    text.toLowerCase() === "sr" ||
+    text.toLowerCase() === "sr."
+  ) {
     return text
       .toLowerCase()
       .split(" ")
@@ -328,3 +334,8 @@ export function formatToTitleCaseExtensionName(text: string | null | undefined):
     return text.toUpperCase();
   }
 }
+
+export const formatCardNumberSpace = (cardNumber: string): string => {
+  const cleaned = cardNumber.replace(/\D/g, "");
+  return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+};

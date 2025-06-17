@@ -138,6 +138,7 @@ export interface iDependentId extends iMemberLinkedId {
   lastName: string;
   middleName: string;
   accountName: string;
+  principalName: string;
 }
 
 export interface iAddress {
