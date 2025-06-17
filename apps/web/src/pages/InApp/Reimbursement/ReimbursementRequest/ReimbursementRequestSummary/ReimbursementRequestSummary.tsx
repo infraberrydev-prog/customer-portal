@@ -20,6 +20,13 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { useMNDialogStore } from "components/MNDialog/store";
 import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
+import { awsUploadFileToS3, fileToBase64 } from "utils/lib/common";
+
+interface ProcessedDocument {
+  file: File;
+  base64: string;
+  type: string;
+}
 
 const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
@@ -39,7 +46,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  console.log("documents: ", uploadedDocuments);
+  // console.log("documents: ", uploadedDocuments);
 
  useEffect(() => {
   setSubmitReimbursementInfo({
@@ -73,38 +80,53 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
   console.log(submitReimbursementInfo)
  }, [submitReimbursementInfo]);
 
- const blobToBase64 = async (blobUrl: string): Promise<string> => {
-  const response = await fetch(blobUrl);
-  const blob = await response.blob();
-  
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      const base64String = reader.result as string;
-      // Remove the data URL prefix (e.g., "data:image/png;base64,")
-      const base64Content = base64String.split(',')[1];
-      resolve(base64Content);
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-};
-
-
   const handleNext = async (data: iSubmitReimbursementForm) => {
     
     try {
-
+      // Convert documents to base64
       const documentsWithBase64 = await Promise.all(
-        data.documents.map(async (doc) => ({
-          name: doc.name,
-          size: doc.size,
-          type: doc.type,
-          content: await blobToBase64(doc.url),
-        }))
+        data.documents.map(async (doc): Promise<ProcessedDocument> => {
+          const docType = doc.type || 'image/png';
+          
+          if ('url' in doc) {
+            const response = await fetch(doc.url);
+            const blob = await response.blob();
+            const file = new File([blob], doc.name, { type: docType });
+            const base64Content = await fileToBase64(file);
+            
+            return {
+              file,
+              base64: base64Content,
+              type: docType
+            };
+          }
+  
+          // Handle direct File object
+          return {
+            file: doc,
+            base64: await fileToBase64(doc),
+            type: docType
+          };
+        })
+      );
+
+      const uploadedDocuments = await Promise.all(
+        documentsWithBase64.map(async ({ file, type }) => {
+          const uploadResult = await awsUploadFileToS3({
+            file,
+            prefix: `reimbursement/${data.policyNumber}`
+          });
+          
+          return {
+            name: file.name,
+            size: file.size,
+            type,
+            url: uploadResult?.fileUrl || '',
+          };
+        })
       );
       
-      const documentsList = data?.documents.map((doc, index) => 
+      const documentsList = uploadedDocuments.map((doc, index) => 
         `<p>${index + 1}. ${doc.name} (${(doc.size / 1024 / 1024).toFixed(2)} MB)</p>`
       ).join('');
 
@@ -163,7 +185,13 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         accountName: data.accountName,
         principalAccount: data.principalAccount,
         reimbursementType: data.reimbursementType,
-        documents: documentsWithBase64
+        documents: uploadedDocuments.map((doc, index) => ({
+          name: doc.name,
+          size: doc.size,
+          type: doc.type,
+          url: doc.url,
+          base64: documentsWithBase64[index].base64
+        }))
       });
       setCurrentStep(currentStep + 1);
       // showToast("success", {
