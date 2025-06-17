@@ -5,8 +5,9 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 import { startCase } from "lodash";
-import { formatCardNumber, formatContactNumber } from "utils/global";
+import { formatContactNumber } from "utils/global";
 import {
+  formatCardNumber,
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";

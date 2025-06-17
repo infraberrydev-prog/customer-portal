@@ -6,7 +6,7 @@ import { CardLogo } from "assets/index";
 import { isEmpty } from "lodash";
 import oonaCard from "assets/banners/oonaCard.png";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { adjustCardNumber, formatToTitleCase } from "utils/lib/common";
+import { formatCardNumberSpace, formatToTitleCase } from "utils/lib/common";
 
 export interface iDependentMemberCardProps {
   account_number: string;
@@ -75,7 +75,7 @@ const MemberCard = ({
             className={isOona ? "copy-member-id oona" : "copy-member-id"}
           >
             {isOona
-              ? adjustCardNumber(String(dependentData?.card_number))
+              ? formatCardNumberSpace(String(dependentData?.card_number))
               : maskNumber(String(dependentData?.card_number))}
           </IonLabel>
           <IonLabel className="copy-member-id-name dependent-name">

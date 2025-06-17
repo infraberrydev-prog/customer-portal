@@ -11,9 +11,13 @@ import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
-import { adjustCardNumber, maskNumber } from "../../utils/lib/common";
+import { 
+  formatCardNumberSpace, 
+  maskNumber, 
+//  formatCardNumber, 
+  formatToTitleCase 
+} from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
-import { formatToTitleCase } from "../../utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
@@ -134,7 +138,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         className={isOona ? `member-id oona` : `member-id`}
                       >
                         {isOona
-                          ? adjustCardNumber(memberData.cardNumber)
+                          ? formatCardNumberSpace(memberData.cardNumber)
                           : maskNumber(memberData.cardNumber)}
                       </IonLabel>
                       <IonLabel className="member-id-name">

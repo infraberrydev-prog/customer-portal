@@ -13,7 +13,12 @@ import { useAuthStore } from "stores/global/auth";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
-import { adjustCardNumber, formatToTitleCase } from "utils/lib/common";
+import { 
+  maskNumber, 
+  //formatCardNumber, 
+  formatCardNumberSpace, 
+  formatToTitleCase 
+} from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowSize } from "react-use";
 
@@ -34,11 +39,11 @@ const MemberCard = ({
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
 
-  const maskNumber = (text: string) => {
-    return text && !isEmpty(text)
-      ? text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ")
-      : "";
-  };
+  // const maskNumber = (text: string) => {
+  //   return text && !isEmpty(text)
+  //     ? text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ")
+  //     : "";
+  // };
 
   return (
     <div className={`mediflex-card-content ${breakpoint} ${mode}`}>
@@ -97,7 +102,7 @@ const MemberCard = ({
           <IonLabel className={isOona ? "member-id oona" : "member-id"}>
             {data.cardNumber
               ? isOona
-                ? adjustCardNumber(data.cardNumber)
+                ? formatCardNumberSpace(data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
           </IonLabel>
