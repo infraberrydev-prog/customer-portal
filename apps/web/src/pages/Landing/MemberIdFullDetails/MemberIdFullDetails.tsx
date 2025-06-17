@@ -28,7 +28,7 @@ import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { formatCurrency } from "../../../utils/lib/common";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
-import { maskNumber } from "../../../utils/lib/common";
+import { maskNumber, formatCardNumber } from "../../../utils/lib/common";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -149,7 +149,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   <IonLabel className="mn-vmc-member-id">
                                     <span>
                                       {isVisible
-                                        ? dependentData?.card_number
+                                        ? formatCardNumber(dependentData?.card_number)
                                         : maskNumber(
                                             String(dependentData?.card_number)
                                           )}

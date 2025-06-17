@@ -23,7 +23,7 @@ import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/M
 import { useAuthStore } from "../../../../../stores/global/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getMemberAccountDetails } from "../../../../../services/memberManagement";
-import { maskNumber } from "utils/lib/common";
+import { maskNumber, formatCardNumber } from "utils/lib/common";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
   externalId: string;
@@ -133,7 +133,7 @@ const DependentCardDetails = ({
                   <IonLabel className="mn-vmc-member-id">
                     <span>
                       {isVisible
-                        ? data?.fetchData?.data?.cardNumber
+                        ? formatCardNumber(data?.fetchData?.data?.cardNumber)
                         : maskNumber(data?.fetchData?.data?.cardNumber || "")}
                     </span>
 
