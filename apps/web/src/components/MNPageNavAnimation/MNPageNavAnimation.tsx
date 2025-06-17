@@ -50,7 +50,7 @@ const pageTransition = {
 const MNPageNavAnimation = ({ children }: { children: React.ReactNode }) => {
   const { prevUrl } = useRouteAnimationStore();
   const location = useLocation();
-  console.log(`currentURL: ${location.pathname} | prevUrl: ${prevUrl}`);
+  // console.log(`currentURL: ${location.pathname} | prevUrl: ${prevUrl}`);
   const variantType = useMemo(() => {
     return prevUrl === -1 || location.pathname === prevUrl
       ? slideOutVariants
