@@ -3,10 +3,11 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 // import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { 
-  iSubmitReimbursementForm, 
-  StepComponentProps, 
-  useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import {
+  iSubmitReimbursementForm,
+  StepComponentProps,
+  useReimbursementRequestInfoStore,
+} from "../useReimbursmentRequestInfoStore";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
@@ -26,18 +27,20 @@ interface ProcessedDocument {
   type: string;
 }
 
-const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps) => {
+const ReimbursementRequestSummary = ({
+  updateSwiperHeight,
+}: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const { isDependentAccount } = useAuthStore();
   // const {authUser} = useAuthStore();
-  const { 
-    reimbursementBankDetailsInfo, 
-    reimbursementRequestor, 
+  const {
+    reimbursementBankDetailsInfo,
+    reimbursementRequestor,
     reimbursementRequestType,
-    reimbursementConfirmDetailsInfo, 
-    uploadedDocuments, 
+    reimbursementConfirmDetailsInfo,
+    uploadedDocuments,
     submitReimbursementInfo,
-    setSubmitReimbursementInfo 
+    setSubmitReimbursementInfo,
   } = useReimbursementRequestInfoStore();
   //const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
@@ -75,36 +78,35 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
     });
   }, [reimbursementRequestor, reimbursementBankDetailsInfo, reimbursementConfirmDetailsInfo, reimbursementRequestType, uploadedDocuments]);
 
- useEffect(() => {
-
-  console.log(submitReimbursementInfo)
- }, [submitReimbursementInfo]);
+  useEffect(() => {
+    console.log(submitReimbursementInfo);
+  }, [submitReimbursementInfo]);
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       // Convert documents to base64
       const documentsWithBase64 = await Promise.all(
         data.documents.map(async (doc): Promise<ProcessedDocument> => {
-          const docType = doc.type || 'image/png';
-          
-          if ('url' in doc) {
+          const docType = doc.type || "image/png";
+
+          if ("url" in doc) {
             const response = await fetch(doc.url);
             const blob = await response.blob();
             const file = new File([blob], doc.name, { type: docType });
             const base64Content = await fileToBase64(file);
-            
+
             return {
               file,
               base64: base64Content,
-              type: docType
+              type: docType,
             };
           }
-  
+
           // Handle direct File object
           return {
             file: doc,
             base64: await fileToBase64(doc),
-            type: docType
+            type: docType,
           };
         })
       );
@@ -113,24 +115,28 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         documentsWithBase64.map(async ({ file, type }) => {
           const uploadResult = await awsUploadFileToS3({
             file,
-            prefix: `reimbursement/${data.policyNumber}`
+            prefix: `reimbursement/${data.policyNumber}`,
           });
-          
+
           return {
             name: file.name,
             size: file.size,
             type,
-            url: uploadResult?.fileUrl || '',
+            url: uploadResult?.fileUrl || "",
           };
         })
       );
-      
-      const documentsList = uploadedDocuments.map((doc, index) => 
-        `<p>${index + 1}. ${doc.name} (${(doc.size / 1024 / 1024).toFixed(2)} MB)</p>`
-      ).join('');
 
-      const emailTemplate = 
-      `
+      const documentsList = uploadedDocuments
+        .map(
+          (doc, index) =>
+            `<p>${index + 1}. ${doc.name} (${(doc.size / 1024 / 1024).toFixed(
+              2
+            )} MB)</p>`
+        )
+        .join("");
+
+      const emailTemplate = `
       <p><b>Test Reimbursement Request,</b></p>
       <p>Reimburstment Type: ${data?.reimbursementType}</p>
       <br/>
@@ -155,14 +161,14 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
       <p>Account Name: ${data?.accountName}</p>
       <br/>
       <p><b>Uploaded Documents:</b></p>
-      ${documentsList || '<p>No documents uploaded</p>'}
+      ${documentsList || "<p>No documents uploaded</p>"}
       <br/>
       <p>Regards,</p>
       <p>Mediflex Team</p>
       `;
 
-      console.log(emailTemplate, 'huasd')
-  
+      console.log(emailTemplate, "huasd");
+
       await sendReimbursementRequest({
         from: "testmdflx@yopmail.com",
         subject: `Test Reimbursement Request of ${data?.firstName} ${data?.middleName} ${data?.lastName} ${data?.suffix}`,
@@ -189,8 +195,8 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
           size: doc.size,
           type: doc.type,
           url: doc.url,
-          base64: documentsWithBase64[index].base64
-        }))
+          base64: documentsWithBase64[index].base64,
+        })),
       });
       setCurrentStep(currentStep + 1);
       // showToast("success", {
@@ -207,15 +213,12 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
         message: errorResponse.message,
       });
     }
-
   };
 
-  // const handleNext = () => {
-  //   setCurrentStep(currentStep + 1);
-  // };
-
   return (
-    <div className={`reimbursement-request-summary-container mn-flex column  ${breakpoint}`}>
+    <div
+      className={`reimbursement-request-summary-container mn-flex column  ${breakpoint}`}
+    >
       <div className="reimbursement-request-summary-form-title-desc mn-flex gap-32 dark">
         <div className="mn-flex column gap-8">
           <IonLabel className="reimbursement-request-summary-form-title mn-font-lg bold">
@@ -224,7 +227,8 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
           </IonLabel>
           <IonLabel className="mn-text description">
             {" "}
-            Review your Reimbursement request information and submit the request.{" "}
+            Review your Reimbursement request information and submit the
+            request.{" "}
           </IonLabel>
         </div>
       </div>
@@ -235,7 +239,7 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             <div className="mn-flex column gap-8 requestor-content">
               <MNKeyValuePair
                 className="row-item mn-flex gap-8"
-                keyText={reimbursementRequestor.type}
+                keyText={reimbursementRequestor.accountType}
                 value={reimbursementRequestor.name}
                 useCustomStyle={true}
               />
@@ -311,7 +315,9 @@ const ReimbursementRequestSummary = ({ updateSwiperHeight }: StepComponentProps)
             <IonLabel className="next-text"> Submit </IonLabel>
           </MNButton>
           <MNButton
-          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
+            className={
+              !isMobile ? "desktop-continue-button neutral" : "neutral"
+            }
             fill="outline"
             size="medium"
             onClick={() => {

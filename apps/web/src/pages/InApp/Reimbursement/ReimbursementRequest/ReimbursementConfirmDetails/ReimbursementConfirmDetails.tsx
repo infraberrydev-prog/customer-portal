@@ -4,7 +4,7 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
+// import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
 import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
@@ -25,29 +25,16 @@ const ReimbursementConfirmDetails = ({
     reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
   } = useReimbursementRequestInfoStore();
-  const memberDetails: iReimbursementMemberDetails | undefined =
-    isDependentAccount
-      ? dummyMemberDetails[2] // Directly get dependent data
-      : reimbursementRequestor?.id !== undefined
-      ? dummyMemberDetails[reimbursementRequestor.id - 1]
-      : undefined;
+  // const memberDetails: iReimbursementMemberDetails | undefined =
+  //   isDependentAccount
+  //     ? dummyMemberDetails[2] // Directly get dependent data
+  //     : reimbursementRequestor?.externalId !== undefined
+  //     ? dummyMemberDetails[Number(reimbursementRequestor.externalId)]
+  //     : undefined;
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
-    if (!memberDetails) return;
-    //setReimbursementConfirmDetailsInfo(memberDetails);
-    // NOTE: uncomment for testing view bank details
-    // setReimbursementBankDetailsInfo({
-    //   bankName: {
-    //     key: "bm",
-    //     label: "Banko Munisipyo",
-    //     value: 2,
-    //   },
-    //   accountNumber: "0123456789",
-    //   accountName: "Juan Cruz",
-    //   chkTerms: true,
-    // })
     setCurrentStep(currentStep + 1);
   };
 
@@ -75,7 +62,7 @@ const ReimbursementConfirmDetails = ({
             <div className="requestor-title"> Requestor </div>
             <div className="mn-flex column requestor-content">
               <IonLabel className="mn-text">
-                {isDependentAccount ? "Dependent" : reimbursementRequestor?.type}
+                {isDependentAccount ? "Dependent" : reimbursementRequestor?.accountType}
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
                 {isDependentAccount
