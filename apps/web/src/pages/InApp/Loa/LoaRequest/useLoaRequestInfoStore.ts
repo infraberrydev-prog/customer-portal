@@ -1,5 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iLoaMemberDetails, LoaType, Person } from "./dummy";
+import { iLoaMemberDetails, LoaType } from "./dummy";
+import { ReimbursementRequestor } from "pages/InApp/Reimbursement/ReimbursementRequest/useReimbursmentRequestInfoStore";
 export interface LoaRequestInfoType {
   hospitalName: string;
   specialization: string | null;
@@ -21,8 +22,11 @@ interface StepComponentProps {
 type StepComponent = React.ComponentType<StepComponentProps>;
 
 export interface State {
-  requestorInfo: Person | null;
-  setRequestorInfo: (summary: Person) => void;
+  requestorInfo: ReimbursementRequestor | null;
+  setRequestorInfo: (summary: ReimbursementRequestor) => void;
+
+  loaRequestConfirmDetails: iLoaMemberDetails | null;
+  setLoaRequestConfirmDetails: (summary: iLoaMemberDetails) => void;
 
   loaRequestInfo: LoaRequestInfoType | null;
   setLoaRequestInfo: (summary: LoaRequestInfoType) => void;
@@ -49,6 +53,9 @@ export interface State {
 export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   requestorInfo: null,
   setRequestorInfo: (summary) => set({ requestorInfo: summary }),
+
+  loaRequestConfirmDetails: null,
+  setLoaRequestConfirmDetails: (summary) => set({ loaRequestConfirmDetails: summary }),
 
   loaRequestInfo: null,
   setLoaRequestInfo: (summary) => set({ loaRequestInfo: summary }),

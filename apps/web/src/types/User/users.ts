@@ -26,7 +26,7 @@ export interface iAccountsPayorDetails {
   coverageEndDate: string;
   planType: string;
   maximumCoverageLimit: string;
-  accountType: "Principal" | "Dependent";
+  accountType: "Principal" | "Dependent" | "Primary";
   relationship: iGenericLookUpObj;
   dependents: iDependentsDetails[];
   payor?: iGenericLookUpObj<string>;

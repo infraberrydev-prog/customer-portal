@@ -1,118 +1,140 @@
 import "./MemberInfo.scss";
-import { iReimbursementMemberDetails, MEMBER_FIELDS } from "../../dummy";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useBreakpoint } from "utils/global";
+import { useReimbursementRequestInfoStore } from "../../useReimbursmentRequestInfoStore";
+import { 
+  formatToTitleCase, 
+  formatToTitleCaseExtensionName 
+} from "utils/lib/common";
 
 const MemberInfo = ({
-  memberDetails,
   type,
 }: {
-  memberDetails: iReimbursementMemberDetails;
   type: string;
 }) => {
+  const { reimbursementConfirmDetailsInfo } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
-  const isMobile = breakpoint !== "laptop";
+  const member = reimbursementConfirmDetailsInfo && 
+                 reimbursementConfirmDetailsInfo.memberInformation;
+  const card = reimbursementConfirmDetailsInfo &&
+               reimbursementConfirmDetailsInfo.cardInformation;
 
-  const formatValue = (value: string | number | null | undefined): string => {
-    if (value === null || value === undefined || value === "") {
-      return "N/A";
-    }
-    return String(value);
-  };
-  const filteredFields = MEMBER_FIELDS.filter((field) => field.group === type);
-
-  if (isMobile) {
-    return filteredFields.reduce((acc: JSX.Element[], field, index, array) => {
-      if (
-        index > 0 &&
-        array[index - 1]?.row === "yes" &&
-        array[index]?.row === "yes"
-      ) {
-        return acc;
-      }
-      if (
-        field.row === "yes" &&
-        index + 1 < array.length &&
-        array[index + 1].row === "yes"
-      ) {
-        acc.push(
-          <div key="member-row" className="mn-flex gap-8 confirm-identity-row">
+  if (type === "member") {
+    return (
+      <div className={`member-info ${breakpoint}`}>
+        <div className="mn-flex gap-8 confirm-identity-row">
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"First Name"}
+            value={formatToTitleCase(member?.firstName)}
+          />
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"Middle Name"}
+            value={formatToTitleCase(member?.middleName)}
+          />
+        </div>
+        {breakpoint === "laptop" ? (
+          <>
+          <div className="mn-flex gap-8 confirm-identity-row">
             <MNKeyValuePair
-              className={`row-item mn-flex gap-8 
-                        ${
-                          formatValue(memberDetails[array[index].field]) ===
-                          "N/A"
-                            ? "na-text"
-                            : ""
-                        }`}
-              keyText={MEMBER_FIELDS[index].keyText}
-              value={formatValue(memberDetails[array[index].field])}
-              useCustomStyle={true}
+              className="row-item mn-flex gap-8"
+              keyText={"Last Name"}
+              value={formatToTitleCase(member?.lastName)}
             />
             <MNKeyValuePair
-              className={`row-item mn-flex gap-8 
-                        ${
-                          formatValue(memberDetails[array[index + 1].field]) ===
-                          "N/A"
-                            ? "na-text"
-                            : ""
-                        }`}
-              keyText={MEMBER_FIELDS[index + 1].keyText}
-              value={formatValue(memberDetails[array[index + 1].field])}
-              useCustomStyle={true}
+              className="row-item mn-flex gap-8"
+              keyText={"Extension / Suffix"}
+              value={formatToTitleCaseExtensionName(member?.suffix)}
             />
           </div>
-        );
-      } else if (!field.row) {
-        acc.push(
-          <MNKeyValuePair
-            key={index}
-            className={`row-item mn-flex gap-8 
-                      ${
-                        formatValue(memberDetails[field.field]) === "N/A"
-                          ? "na-text"
-                          : ""
-                      }`}
-            keyText={field.keyText}
-            value={formatValue(memberDetails[field.field])}
-            useCustomStyle={true}
-          />
-        );
-      }
-      return acc;
-    }, []);
-  }
-
-  return filteredFields.reduce((acc: JSX.Element[], field, index) => {
-    if (index % 2 === 0) {
-      const nextField = filteredFields[index + 1];
-      acc.push(
-        <div key={`row-${index}`} className="mn-flex row between">
-          <MNKeyValuePair
-            className={`custom-item mn-flex ${
-              formatValue(memberDetails[field.field]) === "N/A" ? "na-text" : ""
-            }`}
-            keyText={field.keyText}
-            value={formatValue(memberDetails[field.field])}
-            useCustomStyle={true}
-          />
-          {nextField && (
+          <div className="mn-flex gap-8 confirm-identity-row">
             <MNKeyValuePair
-              className={`custom-item mn-flex ${
-                formatValue(memberDetails[nextField.field]) === "N/A"
-                  ? "na-text"
-                  : ""
-              }`}
-              keyText={nextField.keyText}
-              value={formatValue(memberDetails[nextField.field])}
-              useCustomStyle={true}
+              className="row-item mn-flex gap-8"
+              keyText={"Extension / Suffix"}
+              value={member?.gender === "M" ? "Male" : "Female"}
             />
-          )}
+            <MNKeyValuePair
+              className="row-item mn-flex gap-8"
+              keyText={"Date of Birth"}
+              value={member?.dateOfBirth}
+            />
+          </div>
+          </>
+        ) : (
+          <>
+          <div className="mn-flex gap-8 confirm-identity-row">
+            <MNKeyValuePair
+              className="row-item mn-flex gap-8"
+              keyText={"Last Name"}
+              value={formatToTitleCase(member?.lastName)}
+            />
+          </div>
+          <div className="mn-flex gap-8 confirm-identity-row custom-change">
+            <MNKeyValuePair
+              className="row-item mn-flex gap-8"
+              keyText={"Extension / Suffix"}
+              value={formatToTitleCaseExtensionName(member?.suffix)}
+            />
+            <MNKeyValuePair
+              className="row-item mn-flex gap-8"
+              keyText={"Gender"}
+              value={member?.gender === "M" ? "Male" : "Female"}
+            />
+          </div>
+          <div className="mn-flex gap-8 confirm-identity-row">
+            <MNKeyValuePair
+              className="row-item mn-flex gap-8"
+              keyText={"Date of Birth"}
+              value={member?.dateOfBirth}
+            />
+          </div>
+          </>
+        )}
+      </div>
+    );
+  } else if (type === "card") {
+    return (
+      <div className={`card-info ${breakpoint}`}>
+        <div className="mn-flex gap-8 confirm-identity-row">
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"Policy Number"}
+            value={card?.policyNumber}
+          />
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"HMO Card Number"}
+            value={card?.cardNumber}
+          />
         </div>
-      );
-    }
-    return acc;
-  }, []);
+        <div className="mn-flex gap-8 confirm-identity-row">
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"Plan"}
+            value={formatToTitleCase(card?.planType)}
+          />
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"Account Type"}
+            value={formatToTitleCase(card?.accountType)}
+          />
+        </div>
+        <div className="mn-flex gap-8 confirm-identity-row">
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"Mobile Number"}
+            value={card?.mobileNumber}
+          />
+          <MNKeyValuePair
+            className="row-item mn-flex gap-8"
+            keyText={"Email Address"}
+            value={card?.emailAddress}
+          />
+        </div>
+      </div>
+    );
+  }
 };
 
 export default MemberInfo;

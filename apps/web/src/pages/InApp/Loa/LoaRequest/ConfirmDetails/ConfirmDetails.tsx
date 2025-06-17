@@ -29,8 +29,8 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const breakpoint = useBreakpoint();
   const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
     ? dummyMemberDetails[3] // Directly get dependent data
-    : requestorInfo?.id !== undefined
-    ? dummyMemberDetails[requestorInfo.id - 1]
+    : requestorInfo?.externalId !== undefined
+    ? dummyMemberDetails[Number(requestorInfo.externalId)]
     : undefined;
   // -1 is implemented for array indexing, POC workaround will fix when integration
   const isMobile = breakpoint !== "laptop";
@@ -203,7 +203,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
               className="custom-item"
               keyText={"Principal Account"}
               value={
-                requestorInfo?.type === "Principal"
+                requestorInfo?.accountType === "Principal"
                   ? requestorInfo?.name || ""
                   : "Irapohl S. Cruz Jr. (Dependent's)"
               }

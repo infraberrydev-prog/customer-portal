@@ -46,24 +46,15 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
         <div>
           <MNAccordionWrapper
             title="Required documents"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="reimbursement-upload-description">
               <ol>
-                <li className="reimbursement-upload-desc-item"> 
-                  Charge slips or information itemized breakdown of charges (charges per item paid) 
-                </li>
-                <li className="reimbursement-upload-desc-item"> 
-                  BIR-registered Official receipts, Sales Invoice or cash invoice with TIN 
-                </li>
-                <li className="reimbursement-upload-desc-item"> 
-                  Medical Certificate indicating the diagnosis & procedure done 
-                </li>
-                <li className="reimbursement-upload-desc-item-last"> 
-                  Police Report (for cases of assult & vehicular accidents) 
-                </li>
-              </ol>
+              {reimbursementRequestType?.documents.map((doc, index) => (
+                <li key={index}>{doc}</li>
+              ))}
+            </ol>
             </div>
           </MNAccordionWrapper>
         </div>
@@ -80,7 +71,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           }}
         />
 
-      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
+        <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
           <MNButton
             size="medium"
             color="primary"

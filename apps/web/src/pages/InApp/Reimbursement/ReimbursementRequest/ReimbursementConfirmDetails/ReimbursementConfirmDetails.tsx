@@ -1,10 +1,10 @@
 import "./ReimbursementConfirmDetails.scss";
 import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
+// import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
 import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
@@ -14,47 +14,85 @@ import MemberInfo from "../ReimbursementRequestSummary/MemberInfo/MemberInfo";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimbursementRequest";
+import { isEmpty } from "lodash";
+import { getPayorInfo } from "services/payors";
+import { queryClient } from "routes/RouterQuery";
+import { AxiosError } from "axios";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const { isDependentAccount } = useAuthStore();
+  const { isDependentAccount, authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const {
-    reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
-    setReimbursementConfirmDetailsInfo /*setReimbursementBankDetailsInfo*/,
+    reimbursementBankDetails,
+    setReimbursementBankDetails,
+    selectedExternalId,
+    setReimbursementConfirmDetailsInfo,
   } = useReimbursementRequestInfoStore();
-  const memberDetails: iReimbursementMemberDetails | undefined =
-    isDependentAccount
-      ? dummyMemberDetails[2] // Directly get dependent data
-      : reimbursementRequestor?.id !== undefined
-      ? dummyMemberDetails[reimbursementRequestor.id - 1]
-      : undefined;
+
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  const handleNext = () => {
-    if (!memberDetails) return;
-    setReimbursementConfirmDetailsInfo(memberDetails);
-    // NOTE: uncomment for testing view bank details
-    // setReimbursementBankDetailsInfo({
-    //   bankName: {
-    //     key: "bm",
-    //     label: "Banko Munisipyo",
-    //     value: 2,
-    //   },
-    //   accountNumber: "0123456789",
-    //   accountName: "Juan Cruz",
-    //   chkTerms: true,
-    // })
+  const handleNext = async () => {
+    try {
+      if (authUser?.profile.id) {
+        const bankDetails = await getBankDetailsByExternalId(
+          authUser?.profile.id
+        );
+        if (!isEmpty(bankDetails)) {
+          setReimbursementBankDetails(bankDetails.data);
+        }
+      }
+    } catch (error) {
+      console.error("Error fetching bank details:", error);
+    }
     setCurrentStep(currentStep + 1);
   };
 
   useEffect(() => {
     console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
   }, [reimbursementConfirmDetailsInfo]);
+
+  useEffect(() => {
+    console.log(reimbursementBankDetails, "reimbursementbankdetails");
+  }),
+    [reimbursementBankDetails];
+  const handleGetPayorInfo = async () => {
+    try {
+      const externalId = isDependentAccount
+        ? authUser?.profile?.id
+        : selectedExternalId;
+      if (externalId) {
+        const response = await getPayorInfo({
+          // externalId: authUser.profile.id,
+          externalId: externalId,
+        });
+        if (response && response.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_PAYOR_PROFILE_DETAILS"],
+          });
+          setReimbursementConfirmDetailsInfo(response.data);
+        }
+      }
+    } catch (error) {
+      console.log("Error Confirm Data -- ", error);
+      const errorMsg = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: errorMsg.toString(),
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (currentStep === 1) {
+      handleGetPayorInfo();
+    }
+  }, [currentStep]);
 
   return (
     <div
@@ -70,52 +108,48 @@ const ReimbursementConfirmDetails = ({
           Please make sure that all information is correct{" "}
         </IonLabel>
       </div>
-      <div className="mn-flex column gap-16">
-        {/* {reimbursementRequestor && ( */}
-        <div className="requestor">
-          <div className="requestor-title"> Requestor </div>
-          <div className="mn-flex column requestor-content">
-            <IonLabel className="mn-text">
-              {isDependentAccount ? "Dependent" : reimbursementRequestor?.type}
-            </IonLabel>
-            <IonLabel className="mn-text no-weight requestor-name">
-              {isDependentAccount
-                ? "Dependent Placeholder"
-                : reimbursementRequestor?.name}
-            </IonLabel>
+      {reimbursementConfirmDetailsInfo && (
+        <div className="mn-flex column gap-16">
+          <div className="requestor">
+            <div className="requestor-title"> Requestor </div>
+            <div className="mn-flex column requestor-content">
+              <IonLabel className="mn-text">
+                {isDependentAccount ? "Dependent" : "Principal"}
+              </IonLabel>
+              <IonLabel className="mn-text no-weight requestor-name">
+                {isDependentAccount
+                  ? reimbursementConfirmDetailsInfo.requestor.name
+                  : authUser?.account.name}
+              </IonLabel>
+            </div>
+          </div>
+
+          <div className="mn-flex accordion member-info">
+            <MNAccordionWrapper
+              title="Member Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <b>Requesting For</b>
+                <MemberInfo type={"member"} />
+              </div>
+            </MNAccordionWrapper>
+          </div>
+
+          <div className="mn-flex accordion card-info">
+            <MNAccordionWrapper
+              title="Card Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <MemberInfo type={"card"} />
+              </div>
+            </MNAccordionWrapper>
           </div>
         </div>
-        {/* )} */}
-
-        <div className="mn-flex accordion member-info">
-          <MNAccordionWrapper
-            title="Member Information"
-            defaultOpen={true}
-            updateSwiperHeight={updateSwiperHeight}
-          >
-            <div className="mn-flex column gap-16">
-              <b>Requesting For</b>
-              {memberDetails && (
-                <MemberInfo memberDetails={memberDetails} type={"member"} />
-              )}
-            </div>
-          </MNAccordionWrapper>
-        </div>
-
-        <div className="mn-flex accordion card-info">
-          <MNAccordionWrapper
-            title="Card Information"
-            defaultOpen={true}
-            updateSwiperHeight={updateSwiperHeight}
-          >
-            <div className="mn-flex column gap-16">
-              {memberDetails && (
-                <MemberInfo memberDetails={memberDetails} type={"card"} />
-              )}
-            </div>
-          </MNAccordionWrapper>
-        </div>
-      </div>
+      )}
 
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton

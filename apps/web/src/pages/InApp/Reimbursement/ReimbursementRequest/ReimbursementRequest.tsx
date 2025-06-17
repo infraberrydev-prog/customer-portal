@@ -5,7 +5,6 @@ import { useBreakpoint } from "utils/global";
 import { useReimbursementRequestInfoStore } from "./useReimbursmentRequestInfoStore";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 
-import MNBackButton from "components/MNBackButton/MNBackButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import ReimbursementHome from "./ReimbursementHome/ReimbursementHome";
@@ -16,9 +15,14 @@ import ReimbursementUpload from "./ReimbursementUpload/ReimbursementUpload";
 import ReimbursementRequestSummary from "./ReimbursementRequestSummary/ReimbursementRequestSummary";
 import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRequestSent";
 import { useAuthStore } from "stores/global/auth";
+import { useMNDialogStore } from "components/MNDialog/store";
+import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
+import { IonLabel, IonIcon } from "@ionic/react";
+import { arrowBack } from "ionicons/icons";
 
 const ReimbursementRequest = () => {
   const { isDependentAccount } = useAuthStore();
+  const { showDialog } = useMNDialogStore();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
   );
@@ -26,8 +30,11 @@ const ReimbursementRequest = () => {
   const breakpoint = useBreakpoint();
   const { currentStep, setCurrentStep, totalSteps } =
     useMNProgressStepperStore();
-  const { reimbursementSteps, setReimbursementSteps, cleanUpStore } =
-    useReimbursementRequestInfoStore();
+  const { 
+    reimbursementSteps, 
+    setReimbursementSteps,
+    cleanUpStore,
+  } = useReimbursementRequestInfoStore();
   const defaultSteps = [
     ReimbursementHome,
     ReimbursementConfirmDetails,
@@ -78,7 +85,20 @@ const ReimbursementRequest = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-reimbursement-page ${breakpoint}`}>
-        <MNBackButton label="Back" />
+        <IonLabel
+          className="mm-reimbursement-back-btn"
+          onClick={() => {
+            showDialog({
+              dialogComponent: (
+                <CancelRequestDialog />
+              ),
+              hideCloseBtn: true,
+            });
+          }}
+        >
+          <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
+          Back 
+        </IonLabel>
         <div className="mm-reimbursement-container">
           <div className={`mm-reimbursement-container-swiper ${breakpoint}`}>
             {((isDependentAccount && currentStep <= totalSteps) ||
