@@ -316,7 +316,7 @@ export const maskNumber = (text?: string): string => {
 export const formatCardNumber = (text?: string): string => {
   if (!text) return "";
   const digits = text.replace(/\D/g, "");
-  const formatted = digits.match(/.{1,4}/g)?.join("-") ?? "";  // Group into blocks of 4 with hyphens
+  const formatted = digits.match(/.{1,4}/g)?.join("-") ?? ""; // Group into blocks of 4 with hyphens
 
   return formatted;
 };
@@ -356,4 +356,10 @@ export function formatToTitleCaseExtensionName(
 export const formatCardNumberSpace = (cardNumber: string): string => {
   const cleaned = cardNumber.replace(/\D/g, "");
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+};
+
+export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
+  if (!/[0-9]/.test(e.key)) {
+    e.preventDefault();
+  }
 };
