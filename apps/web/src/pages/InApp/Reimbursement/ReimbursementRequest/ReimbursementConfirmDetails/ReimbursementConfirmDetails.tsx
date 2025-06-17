@@ -29,8 +29,8 @@ const ReimbursementConfirmDetails = ({
   const memberDetails: iReimbursementMemberDetails | undefined =
     isDependentAccount
       ? dummyMemberDetails[2] // Directly get dependent data
-      : reimbursementRequestor?.id !== undefined
-      ? dummyMemberDetails[reimbursementRequestor.id - 1]
+      : reimbursementRequestor?.externalId !== undefined
+      ? dummyMemberDetails[Number(reimbursementRequestor.externalId)]
       : undefined;
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
@@ -76,7 +76,9 @@ const ReimbursementConfirmDetails = ({
           <div className="requestor-title"> Requestor </div>
           <div className="mn-flex column requestor-content">
             <IonLabel className="mn-text">
-              {isDependentAccount ? "Dependent" : reimbursementRequestor?.type}
+              {isDependentAccount
+                ? "Dependent"
+                : reimbursementRequestor?.accountType}
             </IonLabel>
             <IonLabel className="mn-text no-weight requestor-name">
               {isDependentAccount
