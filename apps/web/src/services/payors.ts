@@ -36,3 +36,22 @@ export const getMembers = async ({ externalId }: { externalId: string }) => {
   const apiData = response.data as iApiResponse<iMemberDetailsResponse>;
   return apiData.data;
 };
+
+export const getPayorInfo = async ({
+  externalId,
+}: {
+  externalId: string;
+}) => {
+  const data = {
+    externalId,
+  };
+  const url = `${USER_API_URL}/users/get-principal-dependent-info`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data;
+  return apiData;
+};

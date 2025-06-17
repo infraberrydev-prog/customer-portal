@@ -4,10 +4,17 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { useQuery } from "@tanstack/react-query";
-import { useAuthStore } from "stores/global/auth";
 import { getMembers } from "services/payors";
+import {
+  useReimbursementRequestInfoStore,
+} from "../useReimbursmentRequestInfoStore";
+import { useAuthStore } from "stores/global/auth";
+import { getPayorInfo } from "services/payors";
+import { getApiErrorMsg } from "utils/global";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { queryClient } from "routes/RouterQuery";
 
 // export const Person: ReimbursementRequestor[] = [
 //   {
@@ -39,20 +46,14 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
-  const breakpoint = useBreakpoint();
-  const { reimbursementRequestor, setReimbursementRequestor } =
-    useReimbursementRequestInfoStore();
   const { authUser } = useAuthStore();
+  const breakpoint = useBreakpoint();
+  const { 
+    setReimbursementRequestor, 
+    setReimbursementConfirmDetailsInfo 
+  } = useReimbursementRequestInfoStore();
 
   const isMobile = breakpoint !== "laptop";
-
-  const handleNext = () => {
-    if (selectedIndex !== null) {
-      // setReimbursementRequestor(Person[selectedIndex]);
-      setCurrentStep(1);
-      setTotalSteps(4);
-    }
-  };
 
   const { data: memberAccountDetails } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
@@ -68,6 +69,35 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
     retry: 1,
   });
 
+  const handleGetPayorInfo = async () => {
+    try {
+      if (authUser?.profile?.id) {
+        const response = await getPayorInfo({
+          externalId: authUser.profile.id,
+        });
+        if (response && response.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_PAYOR_PROFILE_DETAILS"],
+          });
+          setReimbursementConfirmDetailsInfo(response.data);
+        }
+      }
+    } catch (error) {
+      console.log("Error Confirm Data -- ", error);
+      const errorMsg = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: errorMsg.toString(),
+      });
+    }
+  };
+
+  const handleNext = () => {
+    if (selectedIndex !== null) {
+      setCurrentStep(1);
+      setTotalSteps(5);
+    }
+  };
+
   useEffect(() => {
     if (memberAccountDetails) {
       setTimeout(() => {
@@ -75,12 +105,6 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
       }, 300);
     }
   }, [memberAccountDetails, updateSwiperHeight]);
-
-  // console.log(memberAccountDetails, "data");
-
-  useEffect(() => {
-    console.log(reimbursementRequestor, "--testselected");
-  }, [reimbursementRequestor, setReimbursementRequestor]);
 
   return (
     <div
@@ -135,6 +159,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
               onClick={() => {
                 setSelectedIndex(index);
                 setReimbursementRequestor(person);
+                handleGetPayorInfo();
               }}
             >
               <div className="mn-flex column gap-4 button-content-wrapper align-left">

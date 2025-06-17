@@ -4,7 +4,7 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { Reimbursement_TYPES } from "../dummy";
+import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 
 const ReimbursementRequestType = () => {
@@ -24,6 +24,7 @@ const ReimbursementRequestType = () => {
     setReimbursementRequestType({
       value: selectedType.value,
       title: selectedType.title,
+      documents: selectedType.documents,
     });
   };
 
