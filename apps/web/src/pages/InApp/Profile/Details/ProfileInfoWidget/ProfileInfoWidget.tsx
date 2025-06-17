@@ -147,7 +147,7 @@ const ProfileInfoWidget = () => {
                 formatToTitleCase(
                   authUser?.profile?.personal?.motherLastName
                 ) || ""
-              }`.trim() || "N/A"
+              }`.trim() || ""
             }
           />
           <MNKeyValuePair

@@ -29,6 +29,7 @@ import {
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
+import { allowOnlyNumbers } from "utils/lib/common";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const ReimbursementConfirmBank = ({
@@ -95,9 +96,10 @@ const ReimbursementConfirmBank = ({
     showRequiredMarker: true,
     maxlength: 18,
     rules: {
-      required: "Please enter a number from 10-18 digits",
+      required: "This field is required",
       ...DEFAULT_BANK_ID_MIN_MAX,
     },
+    onKeyPress: allowOnlyNumbers,
   };
 
   const bankNameField: MNFormSearchAutoCompleteProps = useMemo(() => {

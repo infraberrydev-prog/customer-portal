@@ -302,7 +302,8 @@ ion-content::part(scroll) {
   padding: 0;
 
   .searchbar-input-container {
-    max-width: 350px;
+    width: 370px;
+    max-width: 370px;
     min-height: 44px !important;
     border-radius: 10px !important;
     border-color: #b3b3b3;
@@ -387,10 +388,9 @@ ion-content::part(scroll) {
     margin: 0px 16px;
   }
 }
-@media (min-width: $laptop) {
-  .mn-content-title {
-    font-size: 42px;
-  }
+
+.mn-search-input input::placeholder {
+  font-size: clamp(11px, 3vw, 16px);
 }
 
 .mn-card {
