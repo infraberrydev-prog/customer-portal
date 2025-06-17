@@ -18,6 +18,7 @@ import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTabl
 import { iCategoryType } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 
 const sampleReimData: iReimbursementDetails[] = [
   {
@@ -236,12 +237,18 @@ const ReimbursementTable = () => {
     });
   };
 
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
+
   const renderTable = isMobile ? (
     <>
       {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
       <div className="mm-reimbursement-search mn-flex row item-center between gap-8">
         <IonSearchbar
-          placeholder="Search Member Name"
+          placeholder={
+            memberAccountDetails?.accountType === "Primary"
+              ? "Search claim type or member name"
+              : "Search claim type"
+          }
           className={`mn-search-input at-search-input ${breakpoint}`}
           onIonInput={({ detail: { value } }) => {
             handleSetPage(1);
@@ -321,7 +328,11 @@ const ReimbursementTable = () => {
           >
             <div className="mm-reimbursement-search-left mn-flex row">
               <IonSearchbar
-                placeholder="Search Member Name"
+                placeholder={
+                  memberAccountDetails?.accountType === "Primary"
+                    ? "Search claim type or member name"
+                    : "Search claim type"
+                }
                 className="mn-search-input at-search-input"
                 onIonInput={({ detail: { value } }) => {
                   handleSetPage(1);
@@ -369,6 +380,8 @@ const ReimbursementTable = () => {
       )}
     </>
   );
+
+  console.log(memberAccountDetails?.accountType, "test:");
 
   return (
     <div className={`reimbursement-ctnr mn-flex column gap-16 ${breakpoint} `}>

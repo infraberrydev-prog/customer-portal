@@ -201,12 +201,30 @@ export const awsUploadPhotoToS3 = async ({
   }
 };
 
+// export const fileToBase64 = (file: File): Promise<string> => {
+//   return new Promise((resolve, reject) => {
+//     const reader = new FileReader();
+//     reader.readAsDataURL(file);
+//     reader.onload = () => resolve(reader.result as string);
+//     reader.onerror = (error) => reject(error);
+//   });
+// };
+
 export const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        const base64Content = reader.result.split(',')[1];
+        resolve(base64Content);
+      } else {
+        reject(new Error('FileReader result is not a string'));
+      }
+    };
+    reader.onerror = (error) => {
+      reject(error);
+    };
     reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = (error) => reject(error);
   });
 };
 
@@ -298,7 +316,7 @@ export const maskNumber = (text?: string): string => {
 export const formatCardNumber = (text?: string): string => {
   if (!text) return "";
   const digits = text.replace(/\D/g, "");
-  const formatted = digits.match(/.{1,4}/g)?.join("-") ?? "";  // Group into blocks of 4 with hyphens
+  const formatted = digits.match(/.{1,4}/g)?.join("-") ?? ""; // Group into blocks of 4 with hyphens
 
   return formatted;
 };
@@ -338,4 +356,10 @@ export function formatToTitleCaseExtensionName(
 export const formatCardNumberSpace = (cardNumber: string): string => {
   const cleaned = cardNumber.replace(/\D/g, "");
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+};
+
+export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
+  if (!/[0-9]/.test(e.key)) {
+    e.preventDefault();
+  }
 };

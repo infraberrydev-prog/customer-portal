@@ -89,6 +89,50 @@ export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
   { keyText: "Email Address", field: "emailAddress", group: "card" },
 ];
 
+export interface ReimbursementType {
+  title: string;
+  value: string;
+  description?: string;
+}
+
+export const Reimbursement_TYPES: ReimbursementType[] = [
+  {
+    title: "Procedure",
+    value: "procedure",
+    description: "Laboratory, diagnostics, and other procedures",
+  },
+  {
+    title: "Consultation",
+    value: "consultation",
+    description: "Clinical assessment, and care planning",
+  },
+  {
+    title: "Inpatient (IP)",
+    value: "inpatient",
+    description: "Surgery, room and board, etc.",
+  },
+  {
+    title: "Pharmacy / Medicine",
+    value: "pharmacy",
+    description: "Prescription drugs, etc.",
+  },
+  {
+    title: "Optical",
+    value: "optical",
+    description: "Eye examination, prescription glasses, etc.",
+  },
+  {
+    title: "Dental",
+    value: "dental",
+    description: "Tooth extraction, cleaning, fillings, etc.",
+  },
+  {
+    title: "Emergency",
+    value: "emergency",
+    description: "Medical evacuation, etc.",
+  },
+];
+
 export const BANK_DUMMY = [
   { id: 1, key: "bk", name: "Banko Sentro" },
   { id: 2, key: "bm", name: "Banko Munisipyo" },

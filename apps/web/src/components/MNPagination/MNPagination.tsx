@@ -77,7 +77,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
   return (
     <div className={`mn-pagination ${breakpoint}`}>
       <div className="mn-pagination-showing">
-        Showing {end} of {totalRows}
+        Showing {(currentPage - 1) * displayPerPage + 1}-{end} of {totalRows}
       </div>
       <div>
         <IonToolbar className={`mn-pagination-toolbar ${breakpoint}`}>

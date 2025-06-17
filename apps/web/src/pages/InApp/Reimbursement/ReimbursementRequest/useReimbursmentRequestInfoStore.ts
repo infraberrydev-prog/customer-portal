@@ -35,25 +35,31 @@ export interface StepComponentProps {
   updateSwiperHeight?: () => void;
 }
 
+interface ReimbursementDocument {
+  url: string;
+  name: string;
+  type: string;
+}
+
 export interface iSubmitReimbursementForm {
-  firstName: string;
-  middleName: string;
-  lastName: string;
-  suffix: string | null;
-  gender: string;
-  birthDate: string;
-  policyNumber: string;
-  cardNumber: string;
-  planType: string;
-  accountType: string;
-  mobileNumber: string;
-  emailAddress: string;
-  bankName: string;
-  accountNumber: string;
-  accountName: string;
-  documents: FileWithUrl[];
-  principalAccount?: string | null;
-  reimbursementType: string;
+firstName: string;
+middleName: string;
+lastName: string;
+suffix: string | null;
+gender: string;
+birthDate: string;
+policyNumber: string;
+cardNumber: string;
+planType: string;
+accountType: string;
+mobileNumber: string;
+emailAddress: string;
+bankName: string;
+accountNumber: string;
+accountName: string;
+documents: (File | ReimbursementDocument)[];
+principalAccount?: string | null;
+reimbursementType: string;
 }
 
 export interface iGetReimbursementPayorInfo {
