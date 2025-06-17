@@ -3,10 +3,12 @@ import { iReimbursementMemberDetails, ReimbursementType } from "./dummy";
 import { iFormSearchDropdownProps } from "types/Global/global";
 
 export interface ReimbursementRequestor {
-  id: number;
+  accountType: string;
+  externalId: string;
+  isDependent: boolean;
   name: string;
-  type: string;
-  plan: string;
+  planType: string;
+  principalId: string;
 }
 
 export interface ReimbursementBankInfo {
@@ -36,27 +38,25 @@ interface ReimbursementDocument {
 }
 
 export interface iSubmitReimbursementForm {
-firstName: string;
-middleName: string;
-lastName: string;
-suffix: string | null;
-gender: string;
-birthDate: string;
-policyNumber: string;
-cardNumber: string;
-planType: string;
-accountType: string;
-mobileNumber: string;
-emailAddress: string;
-bankName: string;
-accountNumber: string;
-accountName: string;
-documents: (File | ReimbursementDocument)[];
-principalAccount?: string | null;
-reimbursementType: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string | null;
+  gender: string;
+  birthDate: string;
+  policyNumber: string;
+  cardNumber: string;
+  planType: string;
+  accountType: string;
+  mobileNumber: string;
+  emailAddress: string;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  documents: (File | ReimbursementDocument)[];
+  principalAccount?: string | null;
+  reimbursementType: string;
 }
-
-
 
 type StepComponent = React.ComponentType<StepComponentProps>;
 
