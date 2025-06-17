@@ -111,7 +111,7 @@ const ReimbursementConfirmBank = ({
       hideArrows: true,
       queryLoading: loadingBanks,
       rules: {
-        required: "This field is required.",
+        required: "Select Bank Name",
       },
       selectOptions: (BANK_DUMMY || []).map((item) => {
         return {
