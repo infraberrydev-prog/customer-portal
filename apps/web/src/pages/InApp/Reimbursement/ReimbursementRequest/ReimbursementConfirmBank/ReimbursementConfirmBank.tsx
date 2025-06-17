@@ -30,14 +30,19 @@ import {
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
 import { allowOnlyNumbers } from "utils/lib/common";
-import { getBanks } from "services/loa-reimbursement/reimbursementRequest";
+import {
+  getBanks,
+  saveBankDetails,
+} from "services/loa-reimbursement/reimbursementRequest";
+import { iFormSearchDropdownProps } from "types/Global/global";
+import { useAuthStore } from "stores/global/auth";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
-interface SearchOption {
-  value: number;
-  key: string;
-  label: string;
-}
+// interface SearchOption {
+//   value: number;
+//   key: string;
+//   label: string;
+// }
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
@@ -54,7 +59,7 @@ const ReimbursementConfirmBank = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   // const { isOona } = useSubdomainStore();
-  const [searchingBanks, setSearchingBanks] = useState(false);
+  const { authUser } = useAuthStore();
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
@@ -70,23 +75,26 @@ const ReimbursementConfirmBank = ({
 
   const debouncedSearch = useMemo(() => {
     return debounce(
-      async (query: string, callback: (results: SearchOption[]) => void) => {
-        setSearchingBanks(true);
+      async (
+        query: string,
+        callback: (results: iFormSearchDropdownProps[]) => void
+      ) => {
         try {
-          const banks = await getBanks(query); // pass query to backend
+          const banks = await getBanks(query);
           const options = banks.map((item) => ({
             value: item.id,
             key: item.id.toString(),
             label: item.bank_name,
           }));
           callback(options);
-        } finally {
-          setSearchingBanks(false);
+        } catch (error) {
+          console.error("Error fetching banks:", error);
+          callback([]);
         }
       },
       300
     );
-  }, [searchingBanks]);
+  }, []);
 
   const chkTermsField: MNFormCheckboxProps = {
     label: "",
@@ -149,12 +157,31 @@ const ReimbursementConfirmBank = ({
     };
   }, [loadingBanks, debouncedSearch]);
 
-  const handleNext = useFormMethods.handleSubmit((bankDetails) => {
-    if (
-      !isEmpty(bankDetails) ||
-      !isEqual(bankDetails, reimbursementBankDetailsInfo)
-    ) {
-      setReimbursementBankDetailsInfo(bankDetails);
+  const handleNext = useFormMethods.handleSubmit(async (bankDetails) => {
+    console.log(reimbursementBankDetailsInfo, "bankddetails");
+    try {
+      if (
+        !isEmpty(bankDetails) ||
+        !isEqual(bankDetails, reimbursementBankDetailsInfo)
+      ) {
+        const saveRequest = {
+          memberId: authUser?.profile.id || "",
+          accountHolder: bankDetails.accountHolder,
+          bankName: bankDetails.bankName, // Pass the full object
+          accountNumber: bankDetails.accountNumber,
+        };
+
+        await saveBankDetails({
+          memberId: saveRequest.memberId,
+          accountHolder: saveRequest.accountHolder,
+          bankName: saveRequest.bankName.label, // API expects string
+          accountNumber: saveRequest.accountNumber,
+        });
+
+        setReimbursementBankDetailsInfo(saveRequest);
+      }
+    } catch (error) {
+      console.error("Error saving bank details:", error);
     }
     setIsEditing(false);
     setCurrentStep(currentStep + 1);

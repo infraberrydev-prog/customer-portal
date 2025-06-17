@@ -20,8 +20,8 @@ export interface ReimbursementRequestor {
 export interface ReimbursementBankInfo {
   bankName: iFormSearchDropdownProps;
   accountNumber: string;
-  accountName: string;
-  chkTerms: boolean;
+  accountHolder: string;
+  chkTerms?: boolean;
 }
 
 // temporary solution before API integration to view file in new tab
@@ -68,7 +68,7 @@ export interface iGetReimbursementPayorInfo {
   requestor: {
     name: string;
     accountType: string;
-  },
+  };
   memberInformation: {
     firstName: string;
     middleName: string;
@@ -76,7 +76,7 @@ export interface iGetReimbursementPayorInfo {
     suffix: string;
     gender: string;
     dateOfBirth: string;
-  },
+  };
   cardInformation: {
     policyNumber: string;
     cardNumber: string;
@@ -84,7 +84,7 @@ export interface iGetReimbursementPayorInfo {
     accountType: string;
     mobileNumber: string;
     emailAddress: string;
-  }
+  };
 }
 
 export const Reimbursement_TYPES: ReimbursementType[] = [
@@ -98,7 +98,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Doctor’s order",
       "Charge Slips or Detailed/Itemized Charges",
       "Police Report for cases as assault and vehicular accident",
-    ]
+    ],
   },
   {
     title: "Consultation",
@@ -108,7 +108,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Official receipt/s",
       "Doctor's Prescription (for Meds)",
       "Medical certificate (if available)",
-    ]
+    ],
   },
   {
     title: "Inpatient (IP)",
@@ -122,7 +122,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Incident/police report (if availment was due to an accident)",
       "Prescription (if meds is bought outside the hospital)",
       "Charge Slips",
-    ]
+    ],
   },
   {
     title: "Pharmacy / Medicine",
@@ -132,25 +132,19 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Official receipt/s",
       "Doctor's Prescription (for Meds)",
       "Medical certificate (if available)",
-    ]
+    ],
   },
   {
     title: "Optical",
     value: "optical",
     description: "Eye examination, prescription glasses, etc.",
-    documents: [
-      "Official receipt/s",
-      "Medical certificate (if available)",
-    ]
+    documents: ["Official receipt/s", "Medical certificate (if available)"],
   },
   {
     title: "Dental",
     value: "dental",
     description: "Tooth extraction, cleaning, fillings, etc.",
-    documents: [
-      "Official receipt/s",
-      "Medical certificate (if available)",
-    ]
+    documents: ["Official receipt/s", "Medical certificate (if available)"],
   },
   {
     title: "Emergency",
@@ -164,7 +158,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Incident/police report (if availment was due to an accident)",
       "Charge Slips",
       "Certificate of Non-Availability of Medicines (If bought outside hospital premises)",
-    ]
+    ],
   },
 ];
 

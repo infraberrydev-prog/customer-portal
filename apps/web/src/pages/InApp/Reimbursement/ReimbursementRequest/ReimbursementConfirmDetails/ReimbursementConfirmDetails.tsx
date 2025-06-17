@@ -14,17 +14,22 @@ import MemberInfo from "../ReimbursementRequestSummary/MemberInfo/MemberInfo";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimbursementRequest";
+import { isEmpty } from "lodash";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const { isDependentAccount } = useAuthStore();
+  const { isDependentAccount, authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const {
     reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
+    reimbursementBankDetailsInfo,
+    setReimbursementBankDetailsInfo,
   } = useReimbursementRequestInfoStore();
+
   // const memberDetails: iReimbursementMemberDetails | undefined =
   //   isDependentAccount
   //     ? dummyMemberDetails[2] // Directly get dependent data
@@ -34,13 +39,40 @@ const ReimbursementConfirmDetails = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  const handleNext = () => {
+  const handleNext = async () => {
+    try {
+      if (authUser?.profile.id) {
+        const bankDetails = await getBankDetailsByExternalId(
+          authUser?.profile.id
+        );
+        if (!isEmpty(bankDetails)) {
+          const transformedBankDetails = {
+            bankName: {
+              label: bankDetails.bankName,
+              value: bankDetails.bankName,
+            },
+            accountHolder: bankDetails.accountHolder,
+            accountNumber: bankDetails.accountNumber,
+          };
+          setReimbursementBankDetailsInfo(transformedBankDetails);
+        }
+
+        console.log("Bank Details:", bankDetails);
+      }
+    } catch (error) {
+      console.error("Error fetching bank details:", error);
+    }
     setCurrentStep(currentStep + 1);
   };
 
   useEffect(() => {
     console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
   }, [reimbursementConfirmDetailsInfo]);
+
+  useEffect(() => {
+    console.log(reimbursementBankDetailsInfo, "reimbursementbankdetailsinfo");
+  }),
+    [reimbursementBankDetailsInfo];
 
   return (
     <div
@@ -62,7 +94,9 @@ const ReimbursementConfirmDetails = ({
             <div className="requestor-title"> Requestor </div>
             <div className="mn-flex column requestor-content">
               <IonLabel className="mn-text">
-                {isDependentAccount ? "Dependent" : reimbursementRequestor?.accountType}
+                {isDependentAccount
+                  ? "Dependent"
+                  : reimbursementRequestor?.accountType}
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
                 {isDependentAccount

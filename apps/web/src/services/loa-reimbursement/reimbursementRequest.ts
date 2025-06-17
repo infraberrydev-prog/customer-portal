@@ -18,6 +18,19 @@ export interface Bank {
   bank_name: string;
 }
 
+export interface BankDetailsResponse {
+  accountHolder: string;
+  bankName: string;
+  accountNumber: string;
+}
+
+export interface SaveBankDetailsRequest {
+  memberId: string;
+  accountHolder: string;
+  bankName: string;
+  accountNumber: string;
+}
+
 export const sendReimbursementRequest = async ({
   from,
   subject,
@@ -106,4 +119,29 @@ export const getBanks = async (searchValue: string): Promise<Bank[]> => {
   const response = await doPost({ url, headers, data });
 
   return response.data as Bank[];
+};
+
+export const getBankDetailsByExternalId = async (
+  externalId: string
+): Promise<BankDetailsResponse> => {
+  const url = `${USER_API_URL}/reimbursement/get-bank-info`;
+  const headers = await getRequestHeaders();
+  const data = { externalId };
+
+  const response = await doPost({ url, headers, data });
+
+  return response.data as BankDetailsResponse;
+};
+
+export const saveBankDetails = async (
+  bankDetails: SaveBankDetailsRequest
+): Promise<void> => {
+  const url = `${USER_API_URL}/reimbursement/edit-bank-info`;
+  const headers = await getRequestHeaders();
+
+  await doPost({
+    url,
+    headers,
+    data: bankDetails as unknown as Record<string, unknown>,
+  });
 };

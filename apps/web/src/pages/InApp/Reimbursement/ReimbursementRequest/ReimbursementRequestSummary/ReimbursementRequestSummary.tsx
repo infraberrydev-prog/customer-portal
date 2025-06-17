@@ -50,33 +50,56 @@ const ReimbursementRequestSummary = ({
 
   useEffect(() => {
     setSubmitReimbursementInfo({
-      firstName: reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? '',
-      middleName: reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? '',
-      lastName: reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? '',
-      suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? '',
-      gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? '',
-      birthDate: reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? '',
-      policyNumber: reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? '',
-      cardNumber: reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? '',
-      planType: reimbursementConfirmDetailsInfo?.cardInformation?.planType ?? '',
-      accountType: reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? '',
-      mobileNumber: reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? '',
-      emailAddress: reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? '',
-      bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ''),
-      accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? '',
-      accountName: reimbursementBankDetailsInfo?.accountName ?? '',
-      documents: Array.isArray(uploadedDocuments?.documents) 
-      ? uploadedDocuments.documents 
-      : [],
-      principalAccount: isDependentAccount 
-        ? "Dummy Principal Account" 
-        : `${reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? ''} 
-           ${reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? ''} 
-           ${reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? ''} 
-           ${reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? ''}`,
-      reimbursementType: reimbursementRequestType?.title ?? ''
+      firstName:
+        reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? "",
+      middleName:
+        reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? "",
+      lastName:
+        reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? "",
+      suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? "",
+      gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? "",
+      birthDate:
+        reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? "",
+      policyNumber:
+        reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? "",
+      cardNumber:
+        reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? "",
+      planType:
+        reimbursementConfirmDetailsInfo?.cardInformation?.planType ?? "",
+      accountType:
+        reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? "",
+      mobileNumber:
+        reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? "",
+      emailAddress:
+        reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? "",
+      bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ""),
+      accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? "",
+      accountName: reimbursementBankDetailsInfo?.accountHolder ?? "",
+      documents: Array.isArray(uploadedDocuments?.documents)
+        ? uploadedDocuments.documents
+        : [],
+      principalAccount: isDependentAccount
+        ? "Dummy Principal Account"
+        : `${
+            reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? ""
+          } 
+           ${
+             reimbursementConfirmDetailsInfo?.memberInformation?.middleName ??
+             ""
+           } 
+           ${
+             reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? ""
+           } 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? ""}`,
+      reimbursementType: reimbursementRequestType?.title ?? "",
     });
-  }, [reimbursementRequestor, reimbursementBankDetailsInfo, reimbursementConfirmDetailsInfo, reimbursementRequestType, uploadedDocuments]);
+  }, [
+    reimbursementRequestor,
+    reimbursementBankDetailsInfo,
+    reimbursementConfirmDetailsInfo,
+    reimbursementRequestType,
+    uploadedDocuments,
+  ]);
 
   useEffect(() => {
     console.log(submitReimbursementInfo);
@@ -261,7 +284,7 @@ const ReimbursementRequestSummary = ({
           >
             <div className="mn-flex column gap-16">
               <b>Requesting For</b>
-              <MemberInfo type={"member"}/>
+              <MemberInfo type={"member"} />
             </div>
           </MNAccordionWrapper>
         </div>
@@ -273,7 +296,7 @@ const ReimbursementRequestSummary = ({
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
-              <MemberInfo type={"card"}/>
+              <MemberInfo type={"card"} />
             </div>
           </MNAccordionWrapper>
         </div>
