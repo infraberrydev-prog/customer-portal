@@ -104,7 +104,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
   {
     title: "Consultation",
     value: "consultation",
-    description: "Clinic assessment, and care planning",
+    description: "Clinical assessment, and care planning",
   },
   {
     title: "Inpatient (IP)",

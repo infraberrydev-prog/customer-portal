@@ -5,8 +5,12 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
 import { startCase } from "lodash";
-import { formatCardNumber, formatContactNumber } from "utils/global";
-import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
+import { formatContactNumber } from "utils/global";
+import {
+  formatCardNumber,
+  formatToTitleCase,
+  formatToTitleCaseExtensionName,
+} from "utils/lib/common";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -33,13 +37,22 @@ const ProfileInfoWidget = () => {
             <div className="profile-id-content">
               <div className="id-name">
                 <span className="id-name-label">
-                  {`${formatToTitleCase(authUser?.profile?.personal?.firstName)} 
-                    ${authUser?.profile?.personal?.middleName
-                      ? `${formatToTitleCase(authUser.profile.personal.middleName.charAt(0))}.` // Display only the first initial of middleName
-                      : ""
-                  } ${formatToTitleCase(authUser?.profile?.personal?.lastName)} ${
+                  {`${formatToTitleCase(
+                    authUser?.profile?.personal?.firstName
+                  )} 
+                    ${
+                      authUser?.profile?.personal?.middleName
+                        ? `${formatToTitleCase(
+                            authUser.profile.personal.middleName.charAt(0)
+                          )}.` // Display only the first initial of middleName
+                        : ""
+                    } ${formatToTitleCase(
+                    authUser?.profile?.personal?.lastName
+                  )} ${
                     authUser?.profile?.personal?.suffix
-                      ? formatToTitleCaseExtensionName(authUser.profile.personal.suffix)
+                      ? formatToTitleCaseExtensionName(
+                          authUser.profile.personal.suffix
+                        )
                       : ""
                   }`}
                 </span>
@@ -76,7 +89,9 @@ const ProfileInfoWidget = () => {
           />
           <MNKeyValuePair
             keyText="Extension / Suffix"
-            value={formatToTitleCaseExtensionName(authUser?.profile?.personal?.suffix)}
+            value={formatToTitleCaseExtensionName(
+              authUser?.profile?.personal?.suffix
+            )}
           />
         </div>
 
@@ -84,17 +99,25 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={
-              <span style={{ display: "flex", alignItems: "center", height: "24px", marginBottom: "8px", gap: "4px"}}>
+              <span
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  height: "24px",
+                  marginBottom: "8px",
+                  gap: "4px",
+                }}
+              >
                 <VerifiedCheck />
                 {authUser?.profile?.personal?.email}
               </span>
             }
           />
-          
+
           <MNKeyValuePair
             keyText="Personal Contact Number"
             value={formatContactNumber(
-              String(authUser?.profile?.personal?.contactNumber)
+              authUser?.profile?.personal?.contactNumber
             )}
           />
           <MNKeyValuePair
@@ -111,10 +134,20 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Mother's Maiden Name"
             value={
-              `${formatToTitleCase(authUser?.profile?.personal?.motherFirstName) || ""} 
-               ${formatToTitleCase(authUser?.profile?.personal?.motherMiddleName) || ""
-              } ${formatToTitleCase(authUser?.profile?.personal?.motherLastName) || ""}`.trim() ||
-              "N/A"
+              `${
+                formatToTitleCase(
+                  authUser?.profile?.personal?.motherFirstName
+                ) || ""
+              } 
+               ${
+                 formatToTitleCase(
+                   authUser?.profile?.personal?.motherMiddleName
+                 ) || ""
+               } ${
+                formatToTitleCase(
+                  authUser?.profile?.personal?.motherLastName
+                ) || ""
+              }`.trim() || ""
             }
           />
           <MNKeyValuePair

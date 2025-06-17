@@ -201,12 +201,30 @@ export const awsUploadPhotoToS3 = async ({
   }
 };
 
+// export const fileToBase64 = (file: File): Promise<string> => {
+//   return new Promise((resolve, reject) => {
+//     const reader = new FileReader();
+//     reader.readAsDataURL(file);
+//     reader.onload = () => resolve(reader.result as string);
+//     reader.onerror = (error) => reject(error);
+//   });
+// };
+
 export const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        const base64Content = reader.result.split(',')[1];
+        resolve(base64Content);
+      } else {
+        reject(new Error('FileReader result is not a string'));
+      }
+    };
+    reader.onerror = (error) => {
+      reject(error);
+    };
     reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = (error) => reject(error);
   });
 };
 
@@ -295,9 +313,17 @@ export const maskNumber = (text?: string): string => {
   return masked.replace(/(.{4})/g, "$1 ").trim();
 };
 
+export const formatCardNumber = (text?: string): string => {
+  if (!text) return "";
+  const digits = text.replace(/\D/g, "");
+  const formatted = digits.match(/.{1,4}/g)?.join("-") ?? ""; // Group into blocks of 4 with hyphens
+
+  return formatted;
+};
+
 export function formatToTitleCase(text: string | null | undefined): string {
   if (!text || typeof text !== "string") {
-    return "N/A";
+    return "";
   }
 
   return text
@@ -307,10 +333,16 @@ export function formatToTitleCase(text: string | null | undefined): string {
     .join(" ");
 }
 
-export function formatToTitleCaseExtensionName(text: string | null | undefined): string {
+export function formatToTitleCaseExtensionName(
+  text: string | null | undefined
+): string {
   if (!text || typeof text !== "string") return "";
-  if (text.toLowerCase() === "jr" || text.toLowerCase() === "jr." ||
-      text.toLowerCase() === "sr" || text.toLowerCase() === "sr.") {
+  if (
+    text.toLowerCase() === "jr" ||
+    text.toLowerCase() === "jr." ||
+    text.toLowerCase() === "sr" ||
+    text.toLowerCase() === "sr."
+  ) {
     return text
       .toLowerCase()
       .split(" ")
@@ -320,3 +352,14 @@ export function formatToTitleCaseExtensionName(text: string | null | undefined):
     return text.toUpperCase();
   }
 }
+
+export const formatCardNumberSpace = (cardNumber: string): string => {
+  const cleaned = cardNumber.replace(/\D/g, "");
+  return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+};
+
+export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
+  if (!/[0-9]/.test(e.key)) {
+    e.preventDefault();
+  }
+};

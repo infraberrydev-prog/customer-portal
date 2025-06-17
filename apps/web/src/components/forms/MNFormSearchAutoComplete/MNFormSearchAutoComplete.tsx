@@ -198,7 +198,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                       } else {
                         setError(name, {
                           type: "required",
-                          message: "This field is required.",
+                          message: "Select Bank Name",
                         });
                       }
                     } else if (!isEmpty(value) && typeof value === "string") {

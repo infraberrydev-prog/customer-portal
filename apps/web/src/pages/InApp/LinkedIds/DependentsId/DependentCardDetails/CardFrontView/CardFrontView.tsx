@@ -4,12 +4,34 @@ import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { QRCode } from "react-qrcode-logo";
+import ROUTES_URL from "routes/constants/routes";
+import Logo from "assets/logo.svg";
 
-const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
+const APP_URL = import.meta.env.VITE_APP_URL;
+
+const CardFrontView = ({ 
+  data, 
+  externalId,
+}:{ 
+  data: iMemberAccountDetailsResponse,
+  externalId: string,
+}) => {
   const { isOona } = useSubdomainStore();
   return (
     <>
       <div className="mn-vmc-details-body">
+        <div className="mn-vmc-qr-card">
+          <QRCode
+            value={`${APP_URL}${ROUTES_URL.member.certificate
+              .replace(/^\//, "")
+              .replace(":id", externalId)}`}
+            logoImage={Logo}
+            logoWidth={50}
+            logoHeight={10}
+            logoPadding={2}
+          />
+        </div>
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
         <div className="mn-flex fields">
           <div className="col-6">
@@ -85,6 +107,16 @@ const CardFrontView = ({ data }: { data: iMemberAccountDetailsResponse }) => {
             />
           </div>
         </div>
+        {isOona && (
+          <div className="mn-flex fields">
+            <div className="no-ellipsis">
+              <KeyValuePair
+                keyText="Principal Account"
+                value={data?.principalName || "--"}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </>
   );

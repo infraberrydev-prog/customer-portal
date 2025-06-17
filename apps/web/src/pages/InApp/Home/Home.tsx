@@ -27,7 +27,7 @@ const Home = () => {
       );
       setIsDependentAccount(newIsDependentAccount);
     }, [authUser, setIsPayor, setIsDependentAccount]);
-console.log("payor: ", isPayor);
+
   return (
     <MNPageNavAnimation>
       <div className={`in-app-main-screen ${breakpoint}`}>

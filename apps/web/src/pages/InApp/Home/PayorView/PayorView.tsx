@@ -179,6 +179,9 @@ const PayorView = () => {
                     <IonLabel
                       className="home-option-title"
                       onClick={() => {
+                        if (index == 2) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
                         goTo(option.url);
                       }}
                     >
