@@ -74,8 +74,10 @@ export const stopTokenExpiryCheck = () => {
   }
 };
 
-export const formatContactNumber = (contactNumber: string) => {
-  if (!contactNumber) return;
+export const formatContactNumber = (
+  contactNumber: string | null | undefined
+): string => {
+  if (!contactNumber) return "";
 
   const normalized = contactNumber.replace(/[\s\-()]/g, "");
 

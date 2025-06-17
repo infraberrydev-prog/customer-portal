@@ -13,9 +13,9 @@ import { useAuthStore } from "stores/global/auth";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
-import { useMemberAccountDetailsStore } from "../store";
-import { formatToTitleCase } from "utils/lib/common";
+import { adjustCardNumber, formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { useWindowSize } from "react-use";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -30,8 +30,9 @@ const MemberCard = ({
   const { authUser } = useAuthStore();
   // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
+  const { width } = useWindowSize();
+  const isSmallDevice = width <= 375;
 
   const maskNumber = (text: string) => {
     return text && !isEmpty(text)
@@ -46,11 +47,21 @@ const MemberCard = ({
         src={isOona ? oonaCard : mediflexCard}
       />
 
-      <div className="mdeflex-img-company-container">
+      <div
+        className={
+          isOona
+            ? `mdeflex-img-company-container oona ${breakpoint} ${
+                isSmallDevice && "isSmallDevice"
+              }`
+            : `mdeflex-img-company-container ${breakpoint} `
+        }
+      >
         {data.logoUrl && !isEmpty(data.logoUrl) ? (
           <IonImg
             className={
-              isOona ? "mdeflex-img-company oona" : "mdeflex-img-company"
+              isOona
+                ? `mdeflex-img-company oona ${breakpoint}`
+                : `mdeflex-img-company ${breakpoint}`
             }
             src={data.logoUrl}
           />
@@ -86,7 +97,7 @@ const MemberCard = ({
           <IonLabel className={isOona ? "member-id oona" : "member-id"}>
             {data.cardNumber
               ? isOona
-                ? data.cardNumber
+                ? adjustCardNumber(data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
           </IonLabel>
@@ -100,21 +111,16 @@ const MemberCard = ({
             {formatToTitleCase(data.lastName)}
           </IonLabel>
         </div>
-        {!isOona ? (
+        {!isOona && (
           <IonLabel className="member-id-company-name">
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
-        ) : (
-          ""
         )}
-        {authUser?.accountDetails &&
-          authUser?.accountDetails?.accountType === "Dependent" && (
-            <IonLabel className="member-id-company-name">
-              {`Principal: ${
-                formatToTitleCase(memberAccountDetails?.principalName) ?? "-"
-              }`}
-            </IonLabel>
-          )}
+        {isOona && data?.accountType && data?.accountType === "Dependent" && (
+          <IonLabel className="member-id-company-name">
+            {`Principal: ${formatToTitleCase(data?.principalName) ?? "-"}`}
+          </IonLabel>
+        )}
       </div>
       {/* <div className="qr-container">
         <div className="mdeflex-img-qr">
