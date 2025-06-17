@@ -19,11 +19,14 @@ export interface Bank {
 }
 
 export interface BankDetailsResponse {
-  accountHolder: string;
-  bankName: string;
-  accountNumber: string;
+  success: boolean;
+  message: string;
+  data: {
+    accountHolder: string;
+    bankName: string;
+    accountNumber: string;
+  };
 }
-
 export interface SaveBankDetailsRequest {
   memberId: string;
   accountHolder: string;

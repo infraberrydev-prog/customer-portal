@@ -26,8 +26,8 @@ const ReimbursementConfirmDetails = ({
   const {
     reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
-    reimbursementBankDetailsInfo,
-    setReimbursementBankDetailsInfo,
+    reimbursementBankDetails,
+    setReimbursementBankDetails,
   } = useReimbursementRequestInfoStore();
 
   // const memberDetails: iReimbursementMemberDetails | undefined =
@@ -46,15 +46,7 @@ const ReimbursementConfirmDetails = ({
           authUser?.profile.id
         );
         if (!isEmpty(bankDetails)) {
-          const transformedBankDetails = {
-            bankName: {
-              label: bankDetails.bankName,
-              value: bankDetails.bankName,
-            },
-            accountHolder: bankDetails.accountHolder,
-            accountNumber: bankDetails.accountNumber,
-          };
-          setReimbursementBankDetailsInfo(transformedBankDetails);
+          setReimbursementBankDetails(bankDetails.data);
         }
 
         console.log("Bank Details:", bankDetails);
@@ -70,9 +62,9 @@ const ReimbursementConfirmDetails = ({
   }, [reimbursementConfirmDetailsInfo]);
 
   useEffect(() => {
-    console.log(reimbursementBankDetailsInfo, "reimbursementbankdetailsinfo");
+    console.log(reimbursementBankDetails, "reimbursementbankdetails");
   }),
-    [reimbursementBankDetailsInfo];
+    [reimbursementBankDetails];
 
   return (
     <div

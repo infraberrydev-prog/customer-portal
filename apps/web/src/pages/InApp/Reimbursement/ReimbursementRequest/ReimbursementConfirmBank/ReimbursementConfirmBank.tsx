@@ -50,12 +50,12 @@ const ReimbursementConfirmBank = ({
   // const [isEditing, setIsEditing] = useState(false);
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const {
-    reimbursementBankDetailsInfo,
-    setReimbursementBankDetailsInfo,
+    reimbursementBankDetails,
+    // setReimbursementBankDetails,
     loadingBanks,
     // setSearchBank,
   } = useReimbursementRequestInfoStore();
-  const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
+  const [isEditing, setIsEditing] = useState(false);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   // const { isOona } = useSubdomainStore();
@@ -63,10 +63,12 @@ const ReimbursementConfirmBank = ({
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
-    if (!reimbursementBankDetailsInfo) {
+    if (!isEmpty(reimbursementBankDetails)) {
       setIsEditing(true);
+    } else {
+      setIsEditing(false);
     }
-  }, [reimbursementBankDetailsInfo]);
+  }, [reimbursementBankDetails]);
 
   const useFormMethods = useForm<ReimbursementBankInfo>({
     mode: "onChange",
@@ -158,11 +160,11 @@ const ReimbursementConfirmBank = ({
   }, [loadingBanks, debouncedSearch]);
 
   const handleNext = useFormMethods.handleSubmit(async (bankDetails) => {
-    console.log(reimbursementBankDetailsInfo, "bankddetails");
+    console.log(reimbursementBankDetails, "bankddetails");
     try {
       if (
         !isEmpty(bankDetails) ||
-        !isEqual(bankDetails, reimbursementBankDetailsInfo)
+        !isEqual(bankDetails, reimbursementBankDetails)
       ) {
         const saveRequest = {
           memberId: authUser?.profile.id || "",
@@ -178,7 +180,7 @@ const ReimbursementConfirmBank = ({
           accountNumber: saveRequest.accountNumber,
         });
 
-        setReimbursementBankDetailsInfo(saveRequest);
+        // setReimbursementBankDetails(saveRequest);
       }
     } catch (error) {
       console.error("Error saving bank details:", error);
@@ -225,8 +227,8 @@ const ReimbursementConfirmBank = ({
   };
 
   useEffect(() => {
-    console.log("bankDetailsInfo--", reimbursementBankDetailsInfo);
-  }, [reimbursementBankDetailsInfo]);
+    console.log("bankDetailsInfo--", reimbursementBankDetails);
+  }, [reimbursementBankDetails]);
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -251,7 +253,7 @@ const ReimbursementConfirmBank = ({
         </IonLabel>
       </div>
 
-      {reimbursementBankDetailsInfo && !isEditing ? (
+      {reimbursementBankDetails && !isEditing ? (
         <>
           <BankInfo />
           <div className="confim-bank-edit">

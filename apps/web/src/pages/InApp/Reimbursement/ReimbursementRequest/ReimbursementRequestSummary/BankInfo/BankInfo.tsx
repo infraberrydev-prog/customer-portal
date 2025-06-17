@@ -7,22 +7,23 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 const BankInfo = () => {
   // const breakpoint = useBreakpoint();
   // const isMobile = breakpoint !== "laptop";
-  const { reimbursementBankDetailsInfo } = useReimbursementRequestInfoStore();
+  const { reimbursementBankDetails } = useReimbursementRequestInfoStore();
   // const { isOona } = useSubdomainStore();
   const bankFields = [
     {
       keyText: "Bank Name",
-      value: reimbursementBankDetailsInfo?.bankName?.label,
+      value: reimbursementBankDetails?.bankName,
     },
     {
       keyText: "Account Number",
-      value: reimbursementBankDetailsInfo?.accountNumber,
+      value: reimbursementBankDetails?.accountNumber,
     },
     {
       keyText: "Account Name",
-      value: reimbursementBankDetailsInfo?.accountHolder,
+      value: reimbursementBankDetails?.accountHolder,
     },
   ];
+  console.log("REIMBURSMENTBANKDETAILS ", reimbursementBankDetails);
   return (
     <div className="mn-flex column gap-16 bank-info">
       <div className="mn-flex gap-16 column bank-info-details">
