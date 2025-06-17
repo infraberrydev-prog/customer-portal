@@ -94,7 +94,7 @@ export const PAYOR_NAV_ITEMS = [
   },
   {
     url: ROUTES_URL.loa.view,
-    text: "Loa Requests",
+    text: "LOA Requests",
     icon: <LoaSidebarIcon />,
   },
   {

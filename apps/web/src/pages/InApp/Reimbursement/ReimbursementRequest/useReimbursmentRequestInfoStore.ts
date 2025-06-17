@@ -205,6 +205,9 @@ export interface State {
   submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
 
+  selectedExternalId: string | null;
+  setSelectedExternalId: (selectedExternalId: string | null) => void;
+
   cleanUpStore: () => void;
 }
 
@@ -250,6 +253,10 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setSubmitReimbursementInfo: (summary) =>
       set({ submitReimbursementInfo: summary }),
 
+    selectedExternalId: null,
+    setSelectedExternalId: (selectedExternalId: string | null) =>
+      set({ selectedExternalId }),
+
     cleanUpStore: () =>
       set({
         reimbursementSteps: [],
@@ -261,6 +268,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         submitReimbursementInfo: null,
         uploadedDocuments: null,
         generateIsClicked: false,
+        selectedExternalId: null,
       }),
   })
 );
