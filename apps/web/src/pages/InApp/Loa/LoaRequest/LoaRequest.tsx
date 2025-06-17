@@ -1,4 +1,3 @@
-import MNBackButton from "components/MNBackButton/MNBackButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import { useBreakpoint } from "utils/global";
 import "./LoaRequest.scss";
@@ -12,10 +11,15 @@ import LoaHome from "./LoaHome/LoaHome";
 import ConfirmDetails from "./ConfirmDetails/ConfirmDetails";
 import LoaRequestType from "./LoaRequestType/LoaRequestType";
 import { useAuthStore } from "stores/global/auth";
+import { useMNDialogStore } from "components/MNDialog/store";
+import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
+import { IonLabel, IonIcon } from "@ionic/react";
+import { arrowBack } from "ionicons/icons";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
   const { isDependentAccount } = useAuthStore();
+  const { showDialog } = useMNDialogStore();
   const swiper = useRef<SwiperRef>(null);
   const { currentStep, setCurrentStep, totalSteps, setTotalSteps } =
     useMNProgressStepperStore();
@@ -73,7 +77,20 @@ const LoaRequest = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-loa-page ${breakpoint}`}>
-        <MNBackButton label="Back" />
+        <IonLabel
+          className="mm-loa-back-btn"
+          onClick={() => {
+            showDialog({
+              dialogComponent: (
+                <CancelRequestDialog />
+              ),
+              hideCloseBtn: true,
+            });
+          }}
+        >
+          <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
+          Back 
+        </IonLabel>
         <div className="mm-loa-container">
         <div className={`mm-loa-container-swiper ${breakpoint}`}>
             {((isDependentAccount&& currentStep <= totalSteps) ||

@@ -1,7 +1,7 @@
 import "./ReimbursementRequestSummary.scss";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
-import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
+// import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import {
   iSubmitReimbursementForm,
@@ -19,8 +19,6 @@ import { useAuthStore } from "stores/global/auth";
 import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementRequest";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
-import { useMNDialogStore } from "components/MNDialog/store";
-import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
 import { awsUploadFileToS3, fileToBase64 } from "utils/lib/common";
 
 interface ProcessedDocument {
@@ -44,8 +42,7 @@ const ReimbursementRequestSummary = ({
     submitReimbursementInfo,
     setSubmitReimbursementInfo,
   } = useReimbursementRequestInfoStore();
-  const { showDialog } = useMNDialogStore();
-  const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
+  //const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
@@ -53,40 +50,33 @@ const ReimbursementRequestSummary = ({
 
   useEffect(() => {
     setSubmitReimbursementInfo({
-      firstName: reimbursementConfirmDetailsInfo?.firstName ?? "",
-      middleName: reimbursementConfirmDetailsInfo?.middleName ?? "",
-      lastName: reimbursementConfirmDetailsInfo?.lastName ?? "",
-      suffix: reimbursementConfirmDetailsInfo?.suffix ?? "",
-      gender: reimbursementConfirmDetailsInfo?.gender ?? "",
-      birthDate: reimbursementConfirmDetailsInfo?.birthDate ?? "",
-      policyNumber: reimbursementConfirmDetailsInfo?.policyNumber ?? "",
-      cardNumber: reimbursementConfirmDetailsInfo?.cardNumber ?? "",
-      planType: reimbursementConfirmDetailsInfo?.planType ?? "",
-      accountType: reimbursementConfirmDetailsInfo?.accountType ?? "",
-      mobileNumber: reimbursementConfirmDetailsInfo?.mobileNumber ?? "",
-      emailAddress: reimbursementConfirmDetailsInfo?.emailAddress ?? "",
-      bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ""),
-      accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? "",
-      accountName: reimbursementBankDetailsInfo?.accountName ?? "",
-      documents: Array.isArray(uploadedDocuments?.documents)
-        ? uploadedDocuments.documents
-        : [],
-      principalAccount: isDependentAccount
-        ? "Dummy Principal Account"
-        : `${reimbursementConfirmDetailsInfo?.firstName ?? ""} ${
-            reimbursementConfirmDetailsInfo?.middleName ?? ""
-          } ${reimbursementConfirmDetailsInfo?.lastName ?? ""} ${
-            reimbursementConfirmDetailsInfo?.suffix ?? ""
-          }`,
-      reimbursementType: reimbursementRequestType?.title ?? "",
+      firstName: reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? '',
+      middleName: reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? '',
+      lastName: reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? '',
+      suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? '',
+      gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? '',
+      birthDate: reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? '',
+      policyNumber: reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? '',
+      cardNumber: reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? '',
+      planType: reimbursementConfirmDetailsInfo?.cardInformation?.planType ?? '',
+      accountType: reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? '',
+      mobileNumber: reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? '',
+      emailAddress: reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? '',
+      bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ''),
+      accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? '',
+      accountName: reimbursementBankDetailsInfo?.accountName ?? '',
+      documents: Array.isArray(uploadedDocuments?.documents) 
+      ? uploadedDocuments.documents 
+      : [],
+      principalAccount: isDependentAccount 
+        ? "Dummy Principal Account" 
+        : `${reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? ''} 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? ''} 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? ''} 
+           ${reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? ''}`,
+      reimbursementType: reimbursementRequestType?.title ?? ''
     });
-  }, [
-    reimbursementRequestor,
-    reimbursementBankDetailsInfo,
-    reimbursementConfirmDetailsInfo,
-    reimbursementRequestType,
-    uploadedDocuments,
-  ]);
+  }, [reimbursementRequestor, reimbursementBankDetailsInfo, reimbursementConfirmDetailsInfo, reimbursementRequestType, uploadedDocuments]);
 
   useEffect(() => {
     console.log(submitReimbursementInfo);
@@ -266,12 +256,12 @@ const ReimbursementRequestSummary = ({
         <div className="mn-flex accordion member-info">
           <MNAccordionWrapper
             title="Member Information"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
               <b>Requesting For</b>
-              <MemberInfo memberDetails={memberDetails} type={"member"} />
+              <MemberInfo type={"member"}/>
             </div>
           </MNAccordionWrapper>
         </div>
@@ -279,11 +269,11 @@ const ReimbursementRequestSummary = ({
         <div className="mn-flex accordion card-info">
           <MNAccordionWrapper
             title="Card Information"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
-              <MemberInfo memberDetails={memberDetails} type={"card"} />
+              <MemberInfo type={"card"}/>
             </div>
           </MNAccordionWrapper>
         </div>
@@ -291,7 +281,7 @@ const ReimbursementRequestSummary = ({
         <div className="mn-flex accordion card-info">
           <MNAccordionWrapper
             title="Bank Information"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
@@ -303,7 +293,7 @@ const ReimbursementRequestSummary = ({
         <div className="mn-flex accordion file-upload">
           <MNAccordionWrapper
             title="Uploaded Documents"
-            defaultOpen={true}
+            defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="mn-flex column gap-16">
@@ -331,11 +321,7 @@ const ReimbursementRequestSummary = ({
             fill="outline"
             size="medium"
             onClick={() => {
-              //setCurrentStep(currentStep - 1);
-              showDialog({
-                dialogComponent: <CancelRequestDialog />,
-                hideCloseBtn: true,
-              });
+              setCurrentStep(currentStep - 1);
             }}
           >
             <IonLabel className="previous-text"> Previous </IonLabel>

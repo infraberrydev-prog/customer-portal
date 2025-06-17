@@ -4,7 +4,7 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
+// import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
 import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
@@ -24,31 +24,17 @@ const ReimbursementConfirmDetails = ({
   const {
     reimbursementRequestor,
     reimbursementConfirmDetailsInfo,
-    setReimbursementConfirmDetailsInfo /*setReimbursementBankDetailsInfo*/,
   } = useReimbursementRequestInfoStore();
-  const memberDetails: iReimbursementMemberDetails | undefined =
-    isDependentAccount
-      ? dummyMemberDetails[2] // Directly get dependent data
-      : reimbursementRequestor?.externalId !== undefined
-      ? dummyMemberDetails[Number(reimbursementRequestor.externalId)]
-      : undefined;
+  // const memberDetails: iReimbursementMemberDetails | undefined =
+  //   isDependentAccount
+  //     ? dummyMemberDetails[2] // Directly get dependent data
+  //     : reimbursementRequestor?.externalId !== undefined
+  //     ? dummyMemberDetails[Number(reimbursementRequestor.externalId)]
+  //     : undefined;
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
-    if (!memberDetails) return;
-    setReimbursementConfirmDetailsInfo(memberDetails);
-    // NOTE: uncomment for testing view bank details
-    // setReimbursementBankDetailsInfo({
-    //   bankName: {
-    //     key: "bm",
-    //     label: "Banko Munisipyo",
-    //     value: 2,
-    //   },
-    //   accountNumber: "0123456789",
-    //   accountName: "Juan Cruz",
-    //   chkTerms: true,
-    // })
     setCurrentStep(currentStep + 1);
   };
 
@@ -70,54 +56,48 @@ const ReimbursementConfirmDetails = ({
           Please make sure that all information is correct{" "}
         </IonLabel>
       </div>
-      <div className="mn-flex column gap-16">
-        {/* {reimbursementRequestor && ( */}
-        <div className="requestor">
-          <div className="requestor-title"> Requestor </div>
-          <div className="mn-flex column requestor-content">
-            <IonLabel className="mn-text">
-              {isDependentAccount
-                ? "Dependent"
-                : reimbursementRequestor?.accountType}
-            </IonLabel>
-            <IonLabel className="mn-text no-weight requestor-name">
-              {isDependentAccount
-                ? "Dependent Placeholder"
-                : reimbursementRequestor?.name}
-            </IonLabel>
+      {reimbursementConfirmDetailsInfo && (
+        <div className="mn-flex column gap-16">
+          <div className="requestor">
+            <div className="requestor-title"> Requestor </div>
+            <div className="mn-flex column requestor-content">
+              <IonLabel className="mn-text">
+                {isDependentAccount ? "Dependent" : reimbursementRequestor?.accountType}
+              </IonLabel>
+              <IonLabel className="mn-text no-weight requestor-name">
+                {isDependentAccount
+                  ? "Dependent Placeholder"
+                  : reimbursementRequestor?.name}
+              </IonLabel>
+            </div>
+          </div>
+
+          <div className="mn-flex accordion member-info">
+            <MNAccordionWrapper
+              title="Member Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <b>Requesting For</b>
+                <MemberInfo type={"member"} />
+              </div>
+            </MNAccordionWrapper>
+          </div>
+
+          <div className="mn-flex accordion card-info">
+            <MNAccordionWrapper
+              title="Card Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <MemberInfo type={"card"} />
+              </div>
+            </MNAccordionWrapper>
           </div>
         </div>
-        {/* )} */}
-
-        <div className="mn-flex accordion member-info">
-          <MNAccordionWrapper
-            title="Member Information"
-            defaultOpen={true}
-            updateSwiperHeight={updateSwiperHeight}
-          >
-            <div className="mn-flex column gap-16">
-              <b>Requesting For</b>
-              {memberDetails && (
-                <MemberInfo memberDetails={memberDetails} type={"member"} />
-              )}
-            </div>
-          </MNAccordionWrapper>
-        </div>
-
-        <div className="mn-flex accordion card-info">
-          <MNAccordionWrapper
-            title="Card Information"
-            defaultOpen={true}
-            updateSwiperHeight={updateSwiperHeight}
-          >
-            <div className="mn-flex column gap-16">
-              {memberDetails && (
-                <MemberInfo memberDetails={memberDetails} type={"card"} />
-              )}
-            </div>
-          </MNAccordionWrapper>
-        </div>
-      </div>
+      )}
 
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
