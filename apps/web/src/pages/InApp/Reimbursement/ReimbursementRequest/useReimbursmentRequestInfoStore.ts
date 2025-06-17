@@ -68,7 +68,7 @@ export interface iGetReimbursementPayorInfo {
   requestor: {
     name: string;
     accountType: string;
-  },
+  };
   memberInformation: {
     firstName: string;
     middleName: string;
@@ -76,7 +76,7 @@ export interface iGetReimbursementPayorInfo {
     suffix: string;
     gender: string;
     dateOfBirth: string;
-  },
+  };
   cardInformation: {
     policyNumber: string;
     cardNumber: string;
@@ -84,7 +84,7 @@ export interface iGetReimbursementPayorInfo {
     accountType: string;
     mobileNumber: string;
     emailAddress: string;
-  }
+  };
 }
 
 export const Reimbursement_TYPES: ReimbursementType[] = [
@@ -98,7 +98,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Doctor’s order",
       "Charge Slips or Detailed/Itemized Charges",
       "Police Report for cases as assault and vehicular accident",
-    ]
+    ],
   },
   {
     title: "Consultation",
@@ -108,7 +108,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Official receipt/s",
       "Doctor's Prescription (for Meds)",
       "Medical certificate (if available)",
-    ]
+    ],
   },
   {
     title: "Inpatient (IP)",
@@ -122,7 +122,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Incident/police report (if availment was due to an accident)",
       "Prescription (if meds is bought outside the hospital)",
       "Charge Slips",
-    ]
+    ],
   },
   {
     title: "Pharmacy / Medicine",
@@ -132,25 +132,19 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Official receipt/s",
       "Doctor's Prescription (for Meds)",
       "Medical certificate (if available)",
-    ]
+    ],
   },
   {
     title: "Optical",
     value: "optical",
     description: "Eye examination, prescription glasses, etc.",
-    documents: [
-      "Official receipt/s",
-      "Medical certificate (if available)",
-    ]
+    documents: ["Official receipt/s", "Medical certificate (if available)"],
   },
   {
     title: "Dental",
     value: "dental",
     description: "Tooth extraction, cleaning, fillings, etc.",
-    documents: [
-      "Official receipt/s",
-      "Medical certificate (if available)",
-    ]
+    documents: ["Official receipt/s", "Medical certificate (if available)"],
   },
   {
     title: "Emergency",
@@ -164,7 +158,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
       "Incident/police report (if availment was due to an accident)",
       "Charge Slips",
       "Certificate of Non-Availability of Medicines (If bought outside hospital premises)",
-    ]
+    ],
   },
 ];
 
@@ -202,6 +196,9 @@ export interface State {
 
   submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
+
+  selectedExternalId: string | null;
+  setSelectedExternalId: (selectedExternalId: string | null) => void;
 
   cleanUpStore: () => void;
 }
@@ -244,6 +241,10 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setSubmitReimbursementInfo: (summary) =>
       set({ submitReimbursementInfo: summary }),
 
+    selectedExternalId: null,
+    setSelectedExternalId: (selectedExternalId: string | null) =>
+      set({ selectedExternalId }),
+
     cleanUpStore: () =>
       set({
         reimbursementSteps: [],
@@ -254,6 +255,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         submitReimbursementInfo: null,
         uploadedDocuments: null,
         generateIsClicked: false,
+        selectedExternalId: null,
       }),
   })
 );
