@@ -3,13 +3,10 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import "./RequestSummaryButtons.scss";
 import { useBreakpoint } from "utils/global";
-import { useMNDialogStore } from "components/MNDialog/store";
-import CancelRequestDialog from "../CancelRequestDialog/CancelRequestDialog";
 
 const RequestSummaryButtons = () => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
 
   const handleNext = () => {
     setCurrentStep(currentStep + 1);
@@ -34,13 +31,7 @@ const RequestSummaryButtons = () => {
         fill="outline"
         size="medium"
         onClick={() => {
-          //setCurrentStep(currentStep - 1);
-          showDialog({
-            dialogComponent: (
-              <CancelRequestDialog />
-            ),
-            hideCloseBtn: true,
-          });
+          setCurrentStep(currentStep - 1);
         }}
       >
         <IonLabel className="previous-text">Previous</IonLabel>

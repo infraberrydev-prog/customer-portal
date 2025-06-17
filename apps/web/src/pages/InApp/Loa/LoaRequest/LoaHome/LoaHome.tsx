@@ -4,23 +4,55 @@ import "./LoaHome.scss";
 import "../../loacsslibrary.scss";
 import { useEffect, useState } from "react";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useBreakpoint } from "utils/global";
+import { useBreakpoint, getApiErrorMsg } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { Person } from "../dummy";
+import { useAuthStore } from "stores/global/auth";
+import { getPayorInfo } from "services/payors";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { queryClient } from "routes/RouterQuery";
 
 const LoaHome = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { requestorInfo, setRequestorInfo } = useLoaRequestInfoStore();
+  const { requestorInfo, setRequestorInfo, setLoaRequestConfirmDetails } = useLoaRequestInfoStore();
+
+  const handleGetPayorInfo = async () => {
+    try {
+      if (authUser?.profile?.id) {
+        const response = await getPayorInfo({
+          externalId: authUser.profile.id,
+        });
+        if (response && response.success) {
+          queryClient.invalidateQueries({
+            queryKey: ["GET_PAYOR_PROFILE_DETAILS"],
+          });
+          console.log("payor info: ", response);
+          setLoaRequestConfirmDetails(response.data);
+        }
+      }
+    } catch (error) {
+      console.log("Error Confirm Data -- ", error);
+      const errorMsg = getApiErrorMsg(error as AxiosError);
+      showToast("error", {
+        message: errorMsg.toString(),
+      });
+    }
+  };
 
   const handleNext = () => {
     if (selectedIndex !== null) {
+      handleGetPayorInfo();
       setRequestorInfo(Person[selectedIndex]);
       setCurrentStep(1);
       setTotalSteps(4);
     }
   };
+
+  
 
   useEffect(() => {
     console.log(requestorInfo, "--aas");

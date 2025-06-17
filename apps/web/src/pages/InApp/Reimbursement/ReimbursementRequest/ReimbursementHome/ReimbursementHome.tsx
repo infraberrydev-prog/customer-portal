@@ -56,7 +56,7 @@ const ReimbursementHome = () => {
         });
         if (response && response.success) {
           queryClient.invalidateQueries({
-            queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
+            queryKey: ["GET_PAYOR_PROFILE_DETAILS"],
           });
           console.log("payor info: ", response);
           setReimbursementConfirmDetailsInfo(response.data);
