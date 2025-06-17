@@ -34,6 +34,7 @@ const ReimbursementRequestSummary = ({
   const { isDependentAccount, authUser } = useAuthStore();
   // const {authUser} = useAuthStore();
   const {
+    reimbursementBankDetails,
     reimbursementBankDetailsInfo,
     reimbursementRequestor,
     reimbursementRequestType,
@@ -72,9 +73,9 @@ const ReimbursementRequestSummary = ({
         reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? "",
       emailAddress:
         reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? "",
-      bankName: String(reimbursementBankDetailsInfo?.bankName.label ?? ""),
-      accountNumber: reimbursementBankDetailsInfo?.accountNumber ?? "",
-      accountName: reimbursementBankDetailsInfo?.accountHolder ?? "",
+      bankName: String(reimbursementBankDetails?.bankName ?? ""),
+      accountNumber: reimbursementBankDetails?.accountNumber ?? "",
+      accountName: reimbursementBankDetails?.accountHolder ?? "",
       documents: Array.isArray(uploadedDocuments?.documents)
         ? uploadedDocuments.documents
         : [],
