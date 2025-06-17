@@ -30,6 +30,9 @@ export interface State {
   isDependentAccount: boolean;
   setIsDependentAccount: (isDependentAccount: boolean) => void;
 
+  isPrincipalAccount: boolean;
+  setIsPrincipalAccount: (isDependentAccount: boolean) => void;
+
   cleanUpAuth: () => void;
 }
 
@@ -60,6 +63,10 @@ export const useAuthStore = createWithEqualityFn<
       setIsDependentAccount: (isDependentAccount: boolean) => 
         set({ isDependentAccount }),
 
+      isPrincipalAccount: false,
+      setIsPrincipalAccount: (isPrincipalAccount: boolean) => 
+        set({ isPrincipalAccount }),
+
       cleanUpAuth: () =>
         set({
           authUser: null,
@@ -69,6 +76,7 @@ export const useAuthStore = createWithEqualityFn<
           authUserPayor: null,
           isPayor: false,
           isDependentAccount: false,
+          isPrincipalAccount: false,
         }),
 
       userAllowedUrls: [],

@@ -31,7 +31,7 @@ const ReimbursementRequestSummary = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { isDependentAccount } = useAuthStore();
+  const { isDependentAccount,authUser } = useAuthStore();
   // const {authUser} = useAuthStore();
   const {
     reimbursementBankDetailsInfo,
@@ -78,19 +78,20 @@ const ReimbursementRequestSummary = ({
       documents: Array.isArray(uploadedDocuments?.documents)
         ? uploadedDocuments.documents
         : [],
-      principalAccount: isDependentAccount
-        ? "Dummy Principal Account"
-        : `${
-            reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? ""
-          } 
-           ${
-             reimbursementConfirmDetailsInfo?.memberInformation?.middleName ??
-             ""
-           } 
-           ${
-             reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? ""
-           } 
-           ${reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? ""}`,
+      // principalAccount: isDependentAccount
+      //   ? "Dummy Principal Account"
+      //   : `${
+      //       reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? ""
+      //     } 
+      //      ${
+      //        reimbursementConfirmDetailsInfo?.memberInformation?.middleName ??
+      //        ""
+      //      } 
+      //      ${
+      //        reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? ""
+      //      } 
+      //      ${reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? ""}`,
+      principalAccount: authUser?.account.name,
       reimbursementType: reimbursementRequestType?.title ?? "",
     });
   }, [
@@ -194,7 +195,7 @@ const ReimbursementRequestSummary = ({
 
       await sendReimbursementRequest({
         from: "testmdflx@yopmail.com",
-        subject: `Test Reimbursement Request of ${data?.firstName} ${data?.middleName} ${data?.lastName} ${data?.suffix}`,
+        subject: `Test Reimbursement Request of ${isDependentAccount ? reimbursementConfirmDetailsInfo?.requestor.name : authUser?.account.name}`,
         html: emailTemplate,
         firstName: data.firstName,
         middleName: data.middleName,
@@ -256,25 +257,28 @@ const ReimbursementRequestSummary = ({
         </div>
       </div>
       <div className="mn-flex column gap-16 reimbursement-request-summary-content">
-        {reimbursementRequestor && reimbursementRequestType && (
+        {/* {reimbursementRequestor && reimbursementRequestType && ( */}
           <div className="requestor">
             <div className="requestor-title"> Requestor </div>
             <div className="mn-flex column gap-8 requestor-content">
               <MNKeyValuePair
-                className="row-item mn-flex gap-8"
-                keyText={reimbursementRequestor.accountType}
-                value={reimbursementRequestor.name}
+                className="custom-item mn-flex gap-8"
+                keyText=
+                {isDependentAccount
+                  ? "Dependent"
+                  : "Principal"}
+                value={isDependentAccount ? reimbursementConfirmDetailsInfo?.requestor.name : authUser?.account.name}
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 className="row-item mn-flex gap-8"
                 keyText={"Reimbursement Type"}
-                value={reimbursementRequestType.title}
+                value={reimbursementRequestType?.title}
                 useCustomStyle={true}
               />
             </div>
           </div>
-        )}
+        {/* )} */}
 
         <div className="mn-flex accordion member-info">
           <MNAccordionWrapper

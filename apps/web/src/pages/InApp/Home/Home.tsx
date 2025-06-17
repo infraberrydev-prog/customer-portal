@@ -12,6 +12,7 @@ const Home = () => {
     authUser,
     setIsPayor,
     setIsDependentAccount,
+    setIsPrincipalAccount,
     isPayor,
   } = useAuthStore();
 
@@ -26,7 +27,13 @@ const Home = () => {
           authUser?.accountDetails?.accountType === "Dependent"
       );
       setIsDependentAccount(newIsDependentAccount);
-    }, [authUser, setIsPayor, setIsDependentAccount]);
+
+      const newIsPrincipalAccount = Boolean(
+        authUser?.accountDetails?.payor &&
+          authUser?.accountDetails?.accountType === "Primary"
+      );
+      setIsPrincipalAccount(newIsPrincipalAccount);
+    }, [authUser, setIsPayor, setIsDependentAccount, setIsPrincipalAccount]);
 
   return (
     <MNPageNavAnimation>

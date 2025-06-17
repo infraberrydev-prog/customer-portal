@@ -34,6 +34,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     authUser,
     setIsPayor,
     setIsDependentAccount,
+    setIsPrincipalAccount,
     isPayor,
   } = useAuthStore();
 
@@ -48,7 +49,13 @@ const InApp: FC<iInApp> = ({ children }) => {
         authUser?.accountDetails?.accountType === "Dependent"
     );
     setIsDependentAccount(newIsDependentAccount);
-  }, [authUser, setIsPayor, setIsDependentAccount]);
+
+    const newIsPrincipalAccount = Boolean(
+      authUser?.accountDetails?.payor &&
+        authUser?.accountDetails?.accountType === "Primary"
+    );
+    setIsPrincipalAccount(newIsPrincipalAccount);
+  }, [authUser, setIsPayor, setIsDependentAccount, setIsPrincipalAccount]);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
   // const { userKppProfile } = useAuthStore((store) => {
