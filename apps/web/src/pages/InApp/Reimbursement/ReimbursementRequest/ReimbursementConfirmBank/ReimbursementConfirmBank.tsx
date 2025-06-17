@@ -9,7 +9,7 @@ import {
   DEFAULT_NAME_PATTERN,
   DEFAULT_BANK_ID_MIN_MAX,
 } from "utils/lib/validations";
-import { isEmpty, isEqual } from "lodash";
+import { debounce, isEmpty, isEqual } from "lodash";
 import { MNButton } from "components/MNButton/MNButton";
 import {
   MNFormInputProps,
@@ -22,7 +22,7 @@ import {
 import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { BANK_DUMMY } from "../dummy";
+// import { BANK_DUMMY } from "../dummy";
 import {
   StepComponentProps,
   ReimbursementBankInfo,
@@ -30,7 +30,14 @@ import {
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
 import { allowOnlyNumbers } from "utils/lib/common";
+import { getBanks } from "services/loa-reimbursement/reimbursementRequest";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+
+interface SearchOption {
+  value: number;
+  key: string;
+  label: string;
+}
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
@@ -41,12 +48,13 @@ const ReimbursementConfirmBank = ({
     reimbursementBankDetailsInfo,
     setReimbursementBankDetailsInfo,
     loadingBanks,
-    setSearchBank,
+    // setSearchBank,
   } = useReimbursementRequestInfoStore();
   const [isEditing, setIsEditing] = useState(!reimbursementBankDetailsInfo);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   // const { isOona } = useSubdomainStore();
+  const [searchingBanks, setSearchingBanks] = useState(false);
 
   useEffect(() => {
     // Set isEditing to true if there are no existing bank details
@@ -59,6 +67,26 @@ const ReimbursementConfirmBank = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
+
+  const debouncedSearch = useMemo(() => {
+    return debounce(
+      async (query: string, callback: (results: SearchOption[]) => void) => {
+        setSearchingBanks(true);
+        try {
+          const banks = await getBanks(query); // pass query to backend
+          const options = banks.map((item) => ({
+            value: item.id,
+            key: item.id.toString(),
+            label: item.bank_name,
+          }));
+          callback(options);
+        } finally {
+          setSearchingBanks(false);
+        }
+      },
+      300
+    );
+  }, [searchingBanks]);
 
   const chkTermsField: MNFormCheckboxProps = {
     label: "",
@@ -113,31 +141,13 @@ const ReimbursementConfirmBank = ({
       rules: {
         required: "Select Bank Name",
       },
-      selectOptions: (BANK_DUMMY || []).map((item) => {
-        return {
-          value: item.id,
-          key: item.key,
-          label: item.name,
-        };
-      }),
-      onSearch: async (query: string) => {
-        setSearchBank(query);
-        // todo: recheck implementation - for enhancements
-        return new Promise((resolve) => {
-          const results = BANK_DUMMY.map((item) => {
-            return {
-              value: item.id,
-              key: item.key,
-              label: item.name,
-            };
-          }).filter((item) =>
-            item.label.toLowerCase().includes(query.toLowerCase())
-          );
-          resolve(results);
-        });
-      },
+      selectOptions: [], // still empty by default
+      onSearch: (query: string) =>
+        new Promise((resolve) => {
+          debouncedSearch(query, resolve);
+        }),
     };
-  }, [setSearchBank, loadingBanks]);
+  }, [loadingBanks, debouncedSearch]);
 
   const handleNext = useFormMethods.handleSubmit((bankDetails) => {
     if (
