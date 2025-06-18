@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 import { useEffect, useState } from "react";
 import { AuthToken } from "../../types/User/users";
 import { useQuery } from "@tanstack/react-query";
