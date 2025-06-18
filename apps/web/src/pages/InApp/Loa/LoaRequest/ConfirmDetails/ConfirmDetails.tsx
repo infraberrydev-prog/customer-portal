@@ -24,8 +24,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const { isDependentAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { requestorInfo, confirmDetailsInfo, setConfirmDetailsInfo } =
-    useLoaRequestInfoStore();
+  const { requestorInfo, confirmDetailsInfo } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
     ? dummyMemberDetails[3] // Directly get dependent data
@@ -168,9 +167,6 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   };
 
   const handleNext = () => {
-    if (!memberDetails) return;
-    setConfirmDetailsInfo(memberDetails);
-
     setCurrentStep(currentStep + 1);
   };
 
