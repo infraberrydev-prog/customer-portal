@@ -13,7 +13,7 @@ const ReimbursementRequestSent = () => {
   const isMobile = breakpoint !== "laptop";
 
   return (
-    <div className={`mm-request-home mn-flex column gap-24 ${breakpoint}`}>
+    <div className={`mm-request-sent mn-flex column gap-24 ${breakpoint}`}>
       <div className="icon-container">
         <EmailIcon />
       </div>
@@ -26,7 +26,11 @@ const ReimbursementRequestSent = () => {
           track it on the Reimbursements page.
         </IonLabel>
       </div>
-      <div className={`mn-flex w-full ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
+      <div
+        className={`mn-flex w-full ${
+          isMobile ? "column" : "row-reverse"
+        } gap-4`}
+      >
         <MNButton
           size="medium"
           color="primary"

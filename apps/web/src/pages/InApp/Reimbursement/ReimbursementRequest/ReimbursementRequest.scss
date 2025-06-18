@@ -33,6 +33,9 @@
     align-items: center;
 
     .mm-reimbursement-container-swiper {
+      &.laptop {
+        max-width: 680px;
+      }
       background-color: white;
       border-radius: 10px;
       border: solid 1px #d6d7d8;
