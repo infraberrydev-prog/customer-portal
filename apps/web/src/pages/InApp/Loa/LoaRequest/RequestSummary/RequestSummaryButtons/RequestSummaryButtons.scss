@@ -1,4 +1,12 @@
 .request-summary-buttons-container{
-    margin-top:8px;
-    gap:4px;
+  margin-top:8px;
+  gap:4px;
+
+  .next-text {
+    color: #ffffff;
+  }
+  
+  .previous-text {
+    color: #383f49;
+  }
 }

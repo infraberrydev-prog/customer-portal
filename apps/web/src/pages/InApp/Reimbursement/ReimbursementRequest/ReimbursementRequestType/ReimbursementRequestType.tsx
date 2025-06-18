@@ -8,14 +8,20 @@ import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 
 const ReimbursementRequestType = () => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const breakpoint = useBreakpoint();
+  const { 
+    currentStep, 
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+  } = useMNProgressStepperStore();  
   const { setReimbursementRequestType } = useReimbursementRequestInfoStore();
+  const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   };
 
   const handleSelectType = (index: number) => {
@@ -80,6 +86,7 @@ const ReimbursementRequestType = () => {
           size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
+            setDisplayCurrentStep(displayCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text"> Previous </IonLabel>

@@ -1,0 +1,36 @@
+.member-info,
+.card-info {
+  display: flex;
+  flex-direction: column;
+  &.mobile,
+  &.tablet {
+    flex-direction: row;
+    .mn-flex.gap-8 {
+      &.confirm-identity-row {
+        flex-direction: column;
+        &.custom-change {
+          flex-direction: row;
+        }
+        .row-item {
+          &.suffix-gender {
+            padding-right: 24px;
+          }
+        }
+      }
+    }
+  }
+  .mn-flex.gap-8 {
+    width: 100%;
+  }
+  .mn-key-pair-container.row-item.mn-flex.gap-8 {
+    .mn-ellipsis {
+      &.mn-key-text {
+        color: #666668;
+      }
+      &.mn-key-value {
+        color: #21272A;
+        font-weight: 600;
+      }
+    }
+  }  
+}

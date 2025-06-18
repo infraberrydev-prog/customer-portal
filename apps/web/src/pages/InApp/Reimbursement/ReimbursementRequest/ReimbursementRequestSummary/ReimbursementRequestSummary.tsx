@@ -30,7 +30,12 @@ interface ProcessedDocument {
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { 
+    currentStep, 
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+  } = useMNProgressStepperStore();
   const { isDependentAccount, authUser } = useAuthStore();
   // const {authUser} = useAuthStore();
   const {
@@ -215,6 +220,7 @@ const ReimbursementRequestSummary = ({
         })),
       });
       setCurrentStep(currentStep + 1);
+      setDisplayCurrentStep(displayCurrentStep + 1);
       // showToast("success", {
       //   message: `Successfully submitted`,
       // });
@@ -342,6 +348,7 @@ const ReimbursementRequestSummary = ({
             size="medium"
             onClick={() => {
               setCurrentStep(currentStep - 1);
+              setDisplayCurrentStep(displayCurrentStep - 1);
             }}
           >
             <IonLabel className="previous-text"> Previous </IonLabel>

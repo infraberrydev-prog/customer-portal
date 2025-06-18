@@ -1,6 +1,15 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { iLoaMemberDetails, LoaType } from "./dummy";
-import { ReimbursementRequestor } from "pages/InApp/Reimbursement/ReimbursementRequest/useReimbursmentRequestInfoStore";
+import { LoaType } from "./dummy";
+
+export interface LoaRequestor {
+  accountType: string;
+  externalId: string;
+  isDependent: boolean;
+  name: string;
+  planType: string;
+  principalId: string;
+}
+
 export interface LoaRequestInfoType {
   hospitalName: string;
   specialization: string | null;
@@ -19,20 +28,44 @@ interface StepComponentProps {
   updateSwiperHeight?: () => void;
 }
 
+export interface iGetLoaPayorInfo {
+  requestor: {
+    name: string;
+    accountType: string;
+  };
+  memberInformation: {
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    suffix: string;
+    gender: string;
+    dateOfBirth: string;
+  };
+  cardInformation: {
+    policyNumber: string;
+    cardNumber: string;
+    planType: string;
+    accountType: string;
+    mobileNumber: string;
+    emailAddress: string;
+    principalAccount?: string;
+  };
+}
+
 type StepComponent = React.ComponentType<StepComponentProps>;
 
 export interface State {
-  requestorInfo: ReimbursementRequestor | null;
-  setRequestorInfo: (summary: ReimbursementRequestor) => void;
+  loaSteps: StepComponent[];
+  setLoaSteps: (steps: StepComponent[]) => void;
 
-  loaRequestConfirmDetails: iLoaMemberDetails | null;
-  setLoaRequestConfirmDetails: (summary: iLoaMemberDetails) => void;
+  loaRequestor: LoaRequestor | null;
+  setLoaRequestor: (summary: LoaRequestor) => void;
 
   loaRequestInfo: LoaRequestInfoType | null;
   setLoaRequestInfo: (summary: LoaRequestInfoType) => void;
 
-  confirmDetailsInfo: iLoaMemberDetails | null;
-  setConfirmDetailsInfo: (summary: iLoaMemberDetails) => void;
+  confirmDetailsInfo: iGetLoaPayorInfo | null;
+  setConfirmDetailsInfo: (summary: iGetLoaPayorInfo) => void;
 
   loaRequestType: LoaType | null;
   setLoaRequestType: (summary: LoaType) => void;
@@ -43,19 +76,18 @@ export interface State {
   uploadedDocuments: LoaDocuments | null;
   setUploadedDocuments: (documents: LoaDocuments) => void;
 
-  //steps in loa
-  loaSteps: StepComponent[];
-  setLoaSteps: (steps: StepComponent[]) => void;
+  selectedExternalId: string | null;
+  setSelectedExternalId: (selectedExternalId: string | null) => void;
 
   cleanUpStore: () => void;
 }
 
 export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
-  requestorInfo: null,
-  setRequestorInfo: (summary) => set({ requestorInfo: summary }),
+  loaSteps: [],
+  setLoaSteps: (steps) => set({ loaSteps: steps }),
 
-  loaRequestConfirmDetails: null,
-  setLoaRequestConfirmDetails: (summary) => set({ loaRequestConfirmDetails: summary }),
+  loaRequestor: null,
+  setLoaRequestor: (summary) => set({ loaRequestor: summary }),
 
   loaRequestInfo: null,
   setLoaRequestInfo: (summary) => set({ loaRequestInfo: summary }),
@@ -73,12 +105,13 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   uploadedDocuments: null,
   setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
 
-  loaSteps: [],
-  setLoaSteps: (steps) => set({ loaSteps: steps }),
+  selectedExternalId: null,
+    setSelectedExternalId: (selectedExternalId: string | null) =>
+      set({ selectedExternalId }),
 
   cleanUpStore: () =>
     set({
-      requestorInfo: null,
+      loaRequestor: null,
       loaRequestInfo: null,
       uploadedDocuments: null,
       loaRequestType: null,

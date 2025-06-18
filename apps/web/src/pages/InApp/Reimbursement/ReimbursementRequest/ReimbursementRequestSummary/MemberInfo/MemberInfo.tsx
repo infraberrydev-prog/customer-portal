@@ -18,7 +18,7 @@ const MemberInfo = ({
                  reimbursementConfirmDetailsInfo.memberInformation;
   const card = reimbursementConfirmDetailsInfo &&
                reimbursementConfirmDetailsInfo.cardInformation;
-
+console.log("confirm info: ", reimbursementConfirmDetailsInfo);
   if (type === "member") {
     return (
       <div className={`member-info ${breakpoint}`}>
@@ -120,6 +120,15 @@ const MemberInfo = ({
             value={formatToTitleCase(card?.accountType)}
           />
         </div>
+        { card?.accountType === "Dependent" && ( 
+          <div className="mn-flex gap-8 confirm-identity-row">
+            <MNKeyValuePair
+              className="row-item mn-flex gap-8"
+              keyText={"Principal"}
+              value={formatToTitleCase(card?.principalAccount)}
+            />
+          </div>
+        )}
         <div className="mn-flex gap-8 confirm-identity-row">
           <MNKeyValuePair
             className="row-item mn-flex gap-8"

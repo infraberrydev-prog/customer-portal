@@ -13,21 +13,35 @@ import RequestSent from "../RequestSummary/RequestSent/RequestSent";
 import LOA_REQUEST_TYPES from "../config";
 
 const LoaRequestType = () => {
-  const { currentStep, setCurrentStep, setTotalSteps } =
-    useMNProgressStepperStore();
+  const { 
+    currentStep, 
+    setCurrentStep, 
+    setTotalSteps,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+    setDisplayTotalSteps,
+  } = useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
-  const { confirmDetailsInfo,loaRequestType, setLoaRequestType, loaSteps, setLoaSteps } =
-    useLoaRequestInfoStore();
+  const { 
+    confirmDetailsInfo,
+    loaRequestType, 
+    setLoaRequestType, 
+    loaSteps, 
+    setLoaSteps,
+  } = useLoaRequestInfoStore();
+  const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
     if (loaRequestType?.value === LOA_REQUEST_TYPES.procedure.code) {
       setTotalSteps(5);
+      setDisplayTotalSteps(3);
     } else {
       setTotalSteps(4);
+      setDisplayTotalSteps(2);
     }
-
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   };
 
   const handleSelectType = (index: number) => {
@@ -58,8 +72,6 @@ const LoaRequestType = () => {
     }
   };
 
-  const isMobile = breakpoint !== "laptop";
-
   return (
     <div
       className={`loa-request-type-container mn-flex column gap-24 ${breakpoint}`}
@@ -76,7 +88,7 @@ const LoaRequestType = () => {
       <div className="mn-flex column loa-request-type-custom-gap">
       {LOA_TYPES.filter(loa => {
           if (loa.value === 'maternity') {
-            return confirmDetailsInfo?.maternity === 'Y';
+            return confirmDetailsInfo?.memberInformation?.gender === 'F';
           }
           return true;
         }).map((loa, index) => (
@@ -117,6 +129,7 @@ const LoaRequestType = () => {
           size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
+            setDisplayCurrentStep(displayCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>
