@@ -49,7 +49,7 @@ const ReimbursementConfirmBank = ({
   } = useMNProgressStepperStore();
   const {
     reimbursementBankDetails,
-    // setReimbursementBankDetails,
+    setReimbursementBankDetails,
     loadingBanks,
     // setSearchBank,
   } = useReimbursementRequestInfoStore();
@@ -168,6 +168,11 @@ const ReimbursementConfirmBank = ({
           bankName: bankDetails.bankName, // Pass the full object
           accountNumber: bankDetails.accountNumber,
         };
+        const saveRequestStore = {
+          accountHolder: bankDetails.accountHolder,
+          bankName: bankDetails.bankName.label, // Pass the full object
+          accountNumber: bankDetails.accountNumber,
+        };
 
         await saveBankDetails({
           memberId: saveRequest.memberId,
@@ -175,7 +180,7 @@ const ReimbursementConfirmBank = ({
           bankName: saveRequest.bankName.label, // API expects string
           accountNumber: saveRequest.accountNumber,
         });
-        // setReimbursementBankDetails(saveRequest);
+        setReimbursementBankDetails(saveRequestStore);
       }
     } catch (error) {
       console.error("Error saving bank details:", error);
