@@ -28,8 +28,8 @@ export const USER_ROLES_CONFIG: Record<
     name: "Employee",
   },
 };
-
-export const ALLOWED_ADMIN_ROLES_ID = [
+// added UserRoleType[] for hotfix
+export const ALLOWED_ADMIN_ROLES_ID: UserRoleType[] = [
   USER_ROLES_CONFIG[1].id,
   USER_ROLES_CONFIG[3].id,
 ];
