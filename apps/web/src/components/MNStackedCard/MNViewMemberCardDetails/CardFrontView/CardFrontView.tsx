@@ -110,7 +110,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <div className="mn-flex fields">
               <div className="col-6">
                 <KeyValuePair
-                  keyText="Plan Type"
+                  keyText={isOona ? "Plan" : "Plan Type"}
                   value={memberAccountDetails?.planType || "--"}
                 />
               </div>

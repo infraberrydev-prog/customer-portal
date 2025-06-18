@@ -10,12 +10,12 @@ import Logo from "assets/logo.svg";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = ({ 
-  data, 
+const CardFrontView = ({
+  data,
   externalId,
-}:{ 
-  data: iMemberAccountDetailsResponse,
-  externalId: string,
+}: {
+  data: iMemberAccountDetailsResponse;
+  externalId: string;
 }) => {
   const { isOona } = useSubdomainStore();
   return (
@@ -81,7 +81,10 @@ const CardFrontView = ({
 
         <div className="mn-flex fields">
           <div className="col-6">
-            <KeyValuePair keyText="Plan Type" value={data?.planType || "--"} />
+            <KeyValuePair
+              keyText={isOona ? "Plan" : "Plan Type"}
+              value={data?.planType || "--"}
+            />
           </div>
           <div className="col-6">
             <KeyValuePair

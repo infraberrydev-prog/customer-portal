@@ -41,8 +41,8 @@ const ReimbursementConfirmBank = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
   // const [isEditing, setIsEditing] = useState(false);
-  const { 
-    currentStep, 
+  const {
+    currentStep,
     setCurrentStep,
     displayCurrentStep,
     setDisplayCurrentStep,
@@ -156,7 +156,6 @@ const ReimbursementConfirmBank = ({
   }, [loadingBanks, debouncedSearch]);
 
   const handleNext = useFormMethods.handleSubmit(async (bankDetails) => {
-    // console.log(reimbursementBankDetails, "bankddetails");
     try {
       if (
         !isEmpty(bankDetails) ||

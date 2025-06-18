@@ -343,6 +343,8 @@ const ReimbursementTable = () => {
               />
 
               <MNDataTableFilterV2
+                topChkBoxList={claimType}
+                bottomChkBoxList={statusType}
                 onFilterSubmitted={(filters) => {
                   console.log(filters);
                 }}

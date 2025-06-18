@@ -217,8 +217,8 @@ const LoaTable = () => {
         />
 
         <MNDataTableFilterV2
-          topChkBoxList={statusType}
-          bottomChkBoxList={coverageType}
+          topChkBoxList={coverageType}
+          bottomChkBoxList={statusType}
           hideDateRange={true}
           onFilterSubmitted={(filters) => {
             console.log(filters);
@@ -303,8 +303,8 @@ const LoaTable = () => {
           />
 
           <MNDataTableFilterV2
-            topChkBoxList={statusType}
-            bottomChkBoxList={coverageType}
+            topChkBoxList={coverageType}
+            bottomChkBoxList={statusType}
             hideDateRange={true}
             onFilterSubmitted={(filters) => {
               console.log(filters);

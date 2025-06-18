@@ -254,45 +254,50 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
               )}
             </div>
             {uploadedFiles.length > 0 && (
-              <IonList className="mn-flex column gap-8">
-                {uploadedFiles.map((file) => (
-                  <div className="mn-file-card" key={file.id}>
-                    <div className="mn-file-icon-ctnr">
-                      <IonIcon
-                        className="upload-file-icon"
-                        icon={documentOutline}
-                      />
-                    </div>
-                    <div className="mn-file-name-progress">
-                      <div className="mn-file-close-btn">
-                        <IonLabel className="mn-file-name-label">
-                          {file.name}
-                          <p>{formatFileSize(file.size)}</p>
-                        </IonLabel>
-                        <MNButton
-                          className="mn-close-btn ion-no-padding ion-no-margin"
-                          color="medium"
-                          fill="clear"
-                          onClick={() => handleRemoveFile(file.id, onChange)}
-                        >
-                          <TrashIcon />
-                        </MNButton>
+              <>
+                <IonLabel className="mn-uploaded-label">
+                  Uploaded files:
+                </IonLabel>
+                <IonList className="mn-flex column gap-8">
+                  {uploadedFiles.map((file) => (
+                    <div className="mn-file-card" key={file.id}>
+                      <div className="mn-file-icon-ctnr">
+                        <IonIcon
+                          className="upload-file-icon"
+                          icon={documentOutline}
+                        />
                       </div>
-                      {file.progress < 100 && (
-                        <div className="mn-progress-ctnr">
-                          <IonProgressBar
-                            className="bar"
-                            value={file.progress / 100}
-                          />
-                          <IonLabel className="percent">
-                            {file.progress}%
+                      <div className="mn-file-name-progress">
+                        <div className="mn-file-close-btn">
+                          <IonLabel className="mn-file-name-label">
+                            {file.name}
+                            <p>{formatFileSize(file.size)}</p>
                           </IonLabel>
+                          <MNButton
+                            className="mn-close-btn ion-no-padding ion-no-margin"
+                            color="medium"
+                            fill="clear"
+                            onClick={() => handleRemoveFile(file.id, onChange)}
+                          >
+                            <TrashIcon />
+                          </MNButton>
                         </div>
-                      )}
+                        {file.progress < 100 && (
+                          <div className="mn-progress-ctnr">
+                            <IonProgressBar
+                              className="bar"
+                              value={file.progress / 100}
+                            />
+                            <IonLabel className="percent">
+                              {file.progress}%
+                            </IonLabel>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </IonList>
+                  ))}
+                </IonList>
+              </>
             )}
           </div>
         );
