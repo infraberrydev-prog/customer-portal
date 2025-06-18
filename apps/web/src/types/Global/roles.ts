@@ -29,7 +29,7 @@ export const USER_ROLES_CONFIG: Record<
   },
 };
 
-export const ALLOWED_ADMIN_ROLES_ID = [
+export const ALLOWED_ADMIN_ROLES_ID: UserRoleType[] = [
   USER_ROLES_CONFIG[1].id,
   USER_ROLES_CONFIG[3].id,
 ];
