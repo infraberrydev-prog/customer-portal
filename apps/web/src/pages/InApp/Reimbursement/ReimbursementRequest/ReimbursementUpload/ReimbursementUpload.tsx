@@ -12,7 +12,12 @@ import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFil
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { 
+    currentStep, 
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep, 
+  } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
   const { reimbursementRequestType, setUploadedDocuments } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
@@ -28,9 +33,10 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   } = methods;
 
   const onNext = handleSubmit((data) => {
-    console.log(data, "--uploaded");
+    // console.log(data, "--uploaded");
     setUploadedDocuments({ documents: data.documents });
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   });
 
   return (
@@ -87,6 +93,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             size="medium"
             onClick={() => {
               setCurrentStep(currentStep - 1);
+              setDisplayCurrentStep(displayCurrentStep - 1);
             }}
           >
             <IonLabel className="previous-text">Previous</IonLabel>

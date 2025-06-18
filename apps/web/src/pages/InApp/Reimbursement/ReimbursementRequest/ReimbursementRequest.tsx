@@ -28,13 +28,21 @@ const ReimbursementRequest = () => {
   );
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const { currentStep, setCurrentStep, totalSteps } =
-    useMNProgressStepperStore();
+  const { 
+    currentStep, 
+    setCurrentStep, 
+    totalSteps,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+    displayTotalSteps,
+  } = useMNProgressStepperStore();
+
   const { 
     reimbursementSteps, 
     setReimbursementSteps,
     cleanUpStore,
   } = useReimbursementRequestInfoStore();
+
   const defaultSteps = [
     ReimbursementHome,
     ReimbursementConfirmDetails,
@@ -53,7 +61,8 @@ const ReimbursementRequest = () => {
 
   useEffect(() => {
     return () => {
-      setCurrentStep(0); //todo: add clean up
+      setCurrentStep(0);
+      setDisplayCurrentStep(1);
       cleanUpStore();
     };
   }, []);
@@ -70,6 +79,7 @@ const ReimbursementRequest = () => {
       setReimbursementSteps(defaultSteps);
       if (isDependentAccount) {
         setCurrentStep(1);
+        setDisplayCurrentStep(1);
       }
     }
   }, [defaultSteps, reimbursementSteps]);
@@ -102,7 +112,8 @@ const ReimbursementRequest = () => {
         <div className="mm-reimbursement-container">
           <div className={`mm-reimbursement-container-swiper ${breakpoint}`}>
             {((isDependentAccount && currentStep <= totalSteps) ||
-              (currentStep != 0 && currentStep <= totalSteps)) && (
+              (currentStep != 0 && currentStep <= totalSteps)) && 
+              (displayCurrentStep <= displayTotalSteps) && (
               <div className="mm-progress-stepper-wrapper">
                 <MNProgressStepper />
               </div>

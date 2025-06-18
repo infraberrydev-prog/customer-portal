@@ -38,12 +38,15 @@ export const getMembers = async ({ externalId }: { externalId: string }) => {
 };
 
 export const getPayorInfo = async ({
-  externalId,
+  requestorExternalId,
+  memberExternalId,
 }: {
-  externalId: string;
+  requestorExternalId: string;
+  memberExternalId: string;
 }) => {
   const data = {
-    externalId,
+    requestorExternalId,
+    memberExternalId,
   };
   const url = `${USER_API_URL}/users/get-principal-dependent-info`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");

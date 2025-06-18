@@ -23,6 +23,7 @@ export interface ReimbursementBankInfo {
   accountHolder: string;
   chkTerms: boolean;
 }
+
 export interface ReimbursementBankDetails {
   bankName: string;
   accountNumber: string;
@@ -89,6 +90,7 @@ export interface iGetReimbursementPayorInfo {
     accountType: string;
     mobileNumber: string;
     emailAddress: string;
+    principalAccount?: string;
   };
 }
 

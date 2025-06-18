@@ -17,11 +17,18 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   updateSwiperHeight,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
+  const { 
+    setCurrentStep, 
+    setTotalSteps,
+    setDisplayCurrentStep,
+    setDisplayTotalSteps,
+  } = useMNProgressStepperStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { setReimbursementRequestor, setSelectedExternalId } =
-    useReimbursementRequestInfoStore();
+  const { 
+    setReimbursementRequestor, 
+    setSelectedExternalId,
+  } = useReimbursementRequestInfoStore();
 
   const isMobile = breakpoint !== "laptop";
 
@@ -43,6 +50,8 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
     if (selectedIndex !== null) {
       setCurrentStep(1);
       setTotalSteps(5);
+      setDisplayCurrentStep(1);
+      setDisplayTotalSteps(5);
     }
   };
 
@@ -53,11 +62,6 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
       }, 300);
     }
   }, [memberAccountDetails, updateSwiperHeight]);
-
-  // useEffect(() => {
-  //   console.log("Selected External ID:", selectedExternalId);
-  //   console.log("Current Step:", currentStep);
-  // }, [selectedExternalId, currentStep]);
 
   return (
     <div
@@ -83,7 +87,6 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
               onClick={() => {
                 setSelectedIndex(index);
                 setReimbursementRequestor(person);
-                //handleGetPayorInfo(person.externalId);
                 setSelectedExternalId(person.externalId);
               }}
             >

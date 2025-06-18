@@ -7,7 +7,7 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import MNDataTable from "components/Table/MNDataTable/MNDataTable";
 import { ReimbursementViewColumns } from "./Columns";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 import MNPagination from "components/MNPagination/MNPagination";
 import { iReimbursementDetails } from "types/Reimbursement/Reimbursement";
 import "./ReimbursementTable.scss";
@@ -222,10 +222,10 @@ const ReimbursementTable = () => {
     </>
   );
 
-  useEffect(() => {
-    console.log(`ismobile: ${isMobile}`);
-    console.log("breakpoint:", breakpoint);
-  }, [isMobile, breakpoint]);
+  // useEffect(() => {
+  //   console.log(`ismobile: ${isMobile}`);
+  //   console.log("breakpoint:", breakpoint);
+  // }, [isMobile, breakpoint]);
 
   const handleButtonClick = (loa: iReimbursementDetails) => {
     navigate(ROUTES_URL.reimbursement.viewDetails, {

@@ -1,18 +1,14 @@
-import { IonLabel } from "@ionic/react";
-import { MNButton } from "components/MNButton/MNButton";
 import "./LoaHome.scss";
 import "../../loacsslibrary.scss";
 import { FC, useEffect, useState } from "react";
+import { IonLabel } from "@ionic/react";
+import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useBreakpoint, getApiErrorMsg } from "utils/global";
+import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useAuthStore } from "stores/global/auth";
 import { getMembers } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
-import { getPayorInfo } from "services/payors";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { AxiosError } from "axios";
-import { queryClient } from "routes/RouterQuery";
 
 interface LoaHomeProps {
   updateSwiperHeight?: () => void;
@@ -20,42 +16,19 @@ interface LoaHomeProps {
 
 const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { setCurrentStep, setTotalSteps } = useMNProgressStepperStore();
+  const { 
+    setCurrentStep, 
+    setTotalSteps,
+    setDisplayCurrentStep,
+    setDisplayTotalSteps,
+  } = useMNProgressStepperStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { requestorInfo, setRequestorInfo, setLoaRequestConfirmDetails } = useLoaRequestInfoStore();
-
-  const handleGetPayorInfo = async () => {
-    try {
-      if (authUser?.profile?.id) {
-        const response = await getPayorInfo({
-          externalId: authUser.profile.id,
-        });
-        if (response && response.success) {
-          queryClient.invalidateQueries({
-            queryKey: ["GET_PAYOR_PROFILE_DETAILS"],
-          });
-          console.log("payor info: ", response);
-          setLoaRequestConfirmDetails(response.data);
-        }
-      }
-    } catch (error) {
-      console.log("Error Confirm Data -- ", error);
-      const errorMsg = getApiErrorMsg(error as AxiosError);
-      showToast("error", {
-        message: errorMsg.toString(),
-      });
-    }
-  };
-
-  const handleNext = () => {
-    if (selectedIndex !== null) {
-      handleGetPayorInfo();
-      // setRequestorInfo(Person[selectedIndex]);
-      setCurrentStep(1);
-      setTotalSteps(4);
-    }
-  };
+  const { 
+    // loaRequestor, 
+    setLoaRequestor,
+    setSelectedExternalId,
+  } = useLoaRequestInfoStore();
 
   const { data: memberAccountDetails } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
@@ -79,9 +52,18 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
     }
   }, [memberAccountDetails, updateSwiperHeight]);
 
-  useEffect(() => {
-    console.log(requestorInfo, "--testselected");
-  }, [requestorInfo, setRequestorInfo]);
+  const handleNext = () => {
+    if (selectedIndex !== null) {
+      setCurrentStep(1);
+      setTotalSteps(5);
+      setDisplayCurrentStep(-1);
+      setDisplayTotalSteps(3);
+    }
+  };
+
+  // useEffect(() => {
+  //   console.log(loaRequestor, "--testselected");
+  // }, [loaRequestor, setLoaRequestor]);
 
   const isMobile = breakpoint !== "laptop";
 
@@ -107,7 +89,8 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
               fill="outline"
               onClick={() => {
                 setSelectedIndex(index);
-                setRequestorInfo(person);
+                setLoaRequestor(person);
+                setSelectedExternalId(person.externalId);
               }}
             >
               <div className="mn-flex column gap-4 button-content-wrapper align-left">
