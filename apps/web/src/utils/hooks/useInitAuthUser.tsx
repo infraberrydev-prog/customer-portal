@@ -1,6 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 import { useEffect, useState } from "react";
-import { AuthToken } from "../../types/User/users";
+import { AuthToken, UserRole } from "../../types/User/users";
 import { useQuery } from "@tanstack/react-query";
 import { getUserProfile } from "../../services/auth";
 // import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
@@ -71,7 +71,7 @@ export const useInitAuthUser = () => {
   useEffect(() => {
     if (!fetchingUserProfile) {
       if (respUserDetails) {
-        const userRoles = respUserDetails.data.roles;
+        const userRoles: UserRole[] = respUserDetails.data.roles;
         const userStatus = respUserDetails.data.profile.status;
         const allowedStatus = includes(
           [MEMBER_STATUS_CONFIG.A.id, MEMBER_STATUS_CONFIG.E.id],
@@ -103,10 +103,19 @@ export const useInitAuthUser = () => {
             resetLoginStore();
           } else {
             // todo: RBAC - remove this if rbac is okay
-            remove(userRoles, (role) =>
+            remove(userRoles as UserRole[], (role) =>
               includes(ALLOWED_ADMIN_ROLES_ID, role.id)
             );
             setAuthUser({ ...respUserDetails.data });
+            /* other option:
+            const filteredRoles = userRoles.filter(
+              (role) => !includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+            );
+            setAuthUser({
+              ...respUserDetails.data,
+              roles: filteredRoles,
+            });
+            */
           }
         }
       }
