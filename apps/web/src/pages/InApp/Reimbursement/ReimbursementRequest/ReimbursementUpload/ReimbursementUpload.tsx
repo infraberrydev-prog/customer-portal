@@ -5,7 +5,11 @@ import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { StepComponentProps, ReimbursementDocuments, useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import {
+  StepComponentProps,
+  ReimbursementDocuments,
+  useReimbursementRequestInfoStore,
+} from "../useReimbursmentRequestInfoStore";
 
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
@@ -19,7 +23,8 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
     setDisplayCurrentStep, 
   } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
-  const { reimbursementRequestType, setUploadedDocuments } = useReimbursementRequestInfoStore();
+  const { reimbursementRequestType, setUploadedDocuments } =
+    useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   const methods = useForm<ReimbursementDocuments>({
@@ -41,13 +46,15 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
 
   return (
     <FormProvider {...methods}>
-      <div className={`mm-reimbursement-upload mn-flex column gap-24 ${breakpoint}`}>
+      <div
+        className={`mm-reimbursement-upload mn-flex column gap-24 ${breakpoint}`}
+      >
         <div className="mn-flex column gap-8">
-          {reimbursementRequestType && 
+          {reimbursementRequestType && (
             <IonLabel className="custom-form-name mn-font-lg bold">
-              {reimbursementRequestType.title}{" "}Requirements
+              {reimbursementRequestType.title} Requirements
             </IonLabel>
-          }
+          )}
         </div>
         <div>
           <MNAccordionWrapper
@@ -57,17 +64,17 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           >
             <div className="reimbursement-upload-description">
               <ol>
-              {reimbursementRequestType?.documents.map((doc, index) => (
-                <li key={index}>{doc}</li>
-              ))}
-            </ol>
+                {reimbursementRequestType?.documents.map((doc, index) => (
+                  <li key={index}>{doc}</li>
+                ))}
+              </ol>
             </div>
           </MNAccordionWrapper>
         </div>
 
         <MNMultiFileUploader
           name="documents"
-          label="Upload file here:"
+          label="Upload file:"
           isFormComponent
           updateSwiperHeight={updateSwiperHeight}
           onUploadStart={() => setIsUploading(true)}
@@ -88,7 +95,9 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             <IonLabel className="next-text">Next</IonLabel>
           </MNButton>
           <MNButton
-          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
+            className={
+              !isMobile ? "desktop-continue-button neutral" : "neutral"
+            }
             fill="outline"
             size="medium"
             onClick={() => {

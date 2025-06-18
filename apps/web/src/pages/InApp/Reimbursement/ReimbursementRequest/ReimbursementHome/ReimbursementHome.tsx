@@ -94,14 +94,12 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                 <IonLabel className="mn-text no-weight-16 bold">
                   {person.name}
                 </IonLabel>
-                <div className="mn-flex row between w-full">
-                  <IonLabel className="medium mn-key-text-no-weight">
-                    {person.accountType}
-                  </IonLabel>
-                  <IonLabel className="mn-text no-weight-16 bold">
-                    {person.planType}
-                  </IonLabel>
-                </div>
+                <IonLabel className="mn-text no-weight-16 medium">
+                  {person.planType}
+                </IonLabel>
+                <IonLabel className="medium mn-key-text-no-weight">
+                  {person.accountType}
+                </IonLabel>
               </div>
             </MNButton>
           ))}
