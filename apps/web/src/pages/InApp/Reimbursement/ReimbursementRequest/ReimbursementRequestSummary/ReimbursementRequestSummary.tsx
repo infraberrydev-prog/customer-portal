@@ -155,7 +155,9 @@ const ReimbursementRequestSummary = ({
 
       const emailTemplate = `
       <p><b>Test Reimbursement Request,</b></p>
-      <p>Reimburstment Type: ${data?.reimbursementType}</p>
+      <p>Payor Code: ${authUser?.accountDetails?.payor?.code}</p>
+      <p>Payor Name: ${authUser?.accountDetails?.payor?.description}</p>
+      <p>Reimbursement Type: ${data?.reimbursementType}</p>
       <br/>
       <p><b>Member Information:</b></p>
       <p>First Name: ${data?.firstName}</p>
@@ -188,7 +190,7 @@ const ReimbursementRequestSummary = ({
 
       await sendReimbursementRequest({
         from: "testmdflx@yopmail.com",
-        subject: `Test Reimbursement Request of ${
+        subject: `${authUser?.accountDetails?.payor?.description} Reimbursement Request of ${
           isDependentAccount
             ? reimbursementConfirmDetailsInfo?.requestor.name
             : authUser?.account.name
