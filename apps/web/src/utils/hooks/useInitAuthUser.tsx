@@ -6,7 +6,7 @@ import { getUserProfile } from "../../services/auth";
 // import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
-import { find, includes, isEmpty, remove } from "lodash";
+import { find, includes, isEmpty } from "lodash";
 import { ALLOWED_ADMIN_ROLES_ID } from "../../types/Global/roles";
 import { MEMBER_STATUS_CONFIG } from "../../types/Global/constants";
 import { showToast } from "../../components/MNToastMessage/MNToastMessage";
@@ -103,11 +103,11 @@ export const useInitAuthUser = () => {
             resetLoginStore();
           } else {
             // todo: RBAC - remove this if rbac is okay
-            remove(userRoles as UserRole[], (role) =>
-              includes(ALLOWED_ADMIN_ROLES_ID, role.id)
-            );
-            setAuthUser({ ...respUserDetails.data });
-            /* other option:
+            // remove(userRoles as UserRole[], (role) =>
+            //   includes(ALLOWED_ADMIN_ROLES_ID, role.id)
+            // );
+            // setAuthUser({ ...respUserDetails.data });
+            //fix from Sarath
             const filteredRoles = userRoles.filter(
               (role) => !includes(ALLOWED_ADMIN_ROLES_ID, role.id)
             );
@@ -115,7 +115,7 @@ export const useInitAuthUser = () => {
               ...respUserDetails.data,
               roles: filteredRoles,
             });
-            */
+
           }
         }
       }
