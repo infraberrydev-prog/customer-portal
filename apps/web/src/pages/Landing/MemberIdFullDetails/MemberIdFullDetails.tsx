@@ -149,7 +149,9 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   <IonLabel className="mn-vmc-member-id">
                                     <span>
                                       {isVisible
-                                        ? formatCardNumber(dependentData?.card_number)
+                                        ? formatCardNumber(
+                                            dependentData?.card_number
+                                          )
                                         : maskNumber(
                                             String(dependentData?.card_number)
                                           )}
@@ -206,7 +208,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             <div className="mn-flex wrap fields">
                               <div className="col-6">
                                 <KeyValuePair
-                                  keyText="Plan Type"
+                                  keyText={isOona ? "Plan" : "Plan Type"}
                                   value={dependentData?.plan_type || "N/A"}
                                 />
                               </div>

@@ -1,177 +1,213 @@
-import { IonLabel } from "@ionic/react";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import "./ConfirmDetails.scss";
+import { useEffect } from "react";
+import { IonLabel } from "@ionic/react";
+// import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import {
-  CARD_FIELDS,
-  dummyMemberDetails,
-  iLoaMemberDetails,
-  MEMBER_FIELDS,
-} from "../dummy";
-import { useBreakpoint } from "utils/global";
-import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
-import { useEffect } from "react";
-import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+// import {
+//   CARD_FIELDS,
+//   dummyMemberDetails,
+//   iLoaMemberDetails,
+//   MEMBER_FIELDS,
+// } from "../dummy";
+import { useBreakpoint/*, getApiErrorMsg */} from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
+import { getPayorInfo } from "services/payors";
+// import { showToast } from "components/MNToastMessage/MNToastMessage";
+// import { AxiosError } from "axios";
+// import { queryClient } from "routes/RouterQuery";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import ROUTES_URL from "routes/constants/routes";
+import MemberInfo from "../RequestSummary/MemberInfo/MemberInfo";
+import { useQuery } from "@tanstack/react-query";
+import { isEmpty } from "lodash";
+
 interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
 }
 
 const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
-  const { isDependentAccount } = useAuthStore();
+  const { authUser, isDependentAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { requestorInfo, confirmDetailsInfo, setConfirmDetailsInfo } =
-    useLoaRequestInfoStore();
+  const { 
+    currentStep, 
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep, 
+  } = useMNProgressStepperStore();
+  const { 
+    // loaRequestor,
+    selectedExternalId,
+    confirmDetailsInfo, 
+    setConfirmDetailsInfo,
+  } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
-  const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
-    ? dummyMemberDetails[3] // Directly get dependent data
-    : requestorInfo?.externalId !== undefined
-    ? dummyMemberDetails[Number(requestorInfo.externalId)]
-    : undefined;
+  // const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
+  //   ? dummyMemberDetails[3] // Directly get dependent data
+  //   : loaRequestor?.externalId !== undefined
+  //   ? dummyMemberDetails[Number(loaRequestor.externalId)]
+  //   : undefined;
   // -1 is implemented for array indexing, POC workaround will fix when integration
   const isMobile = breakpoint !== "laptop";
 
+  console.log("requestorExternalId: ", authUser?.profile?.id);
+  console.log("memberExternalId: ", selectedExternalId);
+
+  const { data: payorInfoDetails } = useQuery({
+    queryKey: ["GET_PAYOR_PROFILE_DETAILS", authUser?.profile?.id, selectedExternalId],
+    queryFn: async () => {
+      if (selectedExternalId) {
+        const resp = await getPayorInfo({
+          requestorExternalId: authUser?.profile?.id || "",
+          memberExternalId: selectedExternalId || "",
+        });
+      return resp.data;
+      }
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+console.log("payor info: ", payorInfoDetails);
   useEffect(() => {
-    console.log("memberDetails--", memberDetails);
-  }, [memberDetails]);
-  const renderMemberFields = () => {
-    if (!memberDetails) {
-      return (
-        <IonLabel className="mn-text">No member details available</IonLabel>
-      );
+    if (currentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
+      setConfirmDetailsInfo(payorInfoDetails);
     }
+  }, [currentStep, payorInfoDetails]);
 
-    const formatValue = (value: string | number | null | undefined): string => {
-      if (value === null || value === undefined) return "";
-      return String(value);
-    };
+  // const renderMemberFields = () => {
+  //   if (!memberDetails) {
+  //     return (
+  //       <IonLabel className="mn-text">No member details available</IonLabel>
+  //     );
+  //   }
 
-    if (isMobile) {
-      return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-        if (field.group === "special") {
-          const nextField = MEMBER_FIELDS[index + 1];
-          if (nextField?.group === "special") {
-            acc.push(
-              <div
-                key={`special-row-${index}`}
-                className="mn-flex confirm-identity-row"
-              >
-                <MNKeyValuePair
-                  className="row-item mn-flex"
-                  keyText={field.keyText}
-                  value={formatValue(memberDetails[field.field])}
-                  useCustomStyle={true}
-                />
-                <MNKeyValuePair
-                  className="row-item mn-flex"
-                  keyText={nextField.keyText}
-                  value={formatValue(memberDetails[nextField.field])}
-                  useCustomStyle={true}
-                />
-              </div>
-            );
-          }
-        } else if (!field.group) {
-          acc.push(
-            <MNKeyValuePair
-              key={`field-${index}`}
-              className="row-item mn-flex"
-              keyText={field.keyText}
-              value={formatValue(memberDetails[field.field])}
-              useCustomStyle={true}
-            />
-          );
-        }
-        return acc;
-      }, []);
-    }
+  //   const formatValue = (value: string | number | null | undefined): string => {
+  //     if (value === null || value === undefined) return "";
+  //     return String(value);
+  //   };
 
-    // Laptop view - pair all fields regardless of group
-    return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-      if (index % 2 === 0) {
-        const nextField = MEMBER_FIELDS[index + 1];
-        acc.push(
-          <div key={`row-${index}`} className="mn-flex row between">
-            <MNKeyValuePair
-              className="custom-item mn-flex"
-              keyText={field.keyText}
-              value={formatValue(memberDetails[field.field])}
-              useCustomStyle={true}
-            />
-            {nextField && (
-              <MNKeyValuePair
-                className="custom-item mn-flex"
-                keyText={nextField.keyText}
-                value={formatValue(memberDetails[nextField.field])}
-                useCustomStyle={true}
-              />
-            )}
-          </div>
-        );
-      }
-      return acc;
-    }, []);
-  };
+  //   if (isMobile) {
+  //     return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+  //       if (field.group === "special") {
+  //         const nextField = MEMBER_FIELDS[index + 1];
+  //         if (nextField?.group === "special") {
+  //           acc.push(
+  //             <div
+  //               key={`special-row-${index}`}
+  //               className="mn-flex confirm-identity-row"
+  //             >
+  //               <MNKeyValuePair
+  //                 className="row-item mn-flex"
+  //                 keyText={field.keyText}
+  //                 value={formatValue(memberDetails[field.field])}
+  //                 useCustomStyle={true}
+  //               />
+  //               <MNKeyValuePair
+  //                 className="row-item mn-flex"
+  //                 keyText={nextField.keyText}
+  //                 value={formatValue(memberDetails[nextField.field])}
+  //                 useCustomStyle={true}
+  //               />
+  //             </div>
+  //           );
+  //         }
+  //       } else if (!field.group) {
+  //         acc.push(
+  //           <MNKeyValuePair
+  //             key={`field-${index}`}
+  //             className="row-item mn-flex"
+  //             keyText={field.keyText}
+  //             value={formatValue(memberDetails[field.field])}
+  //             useCustomStyle={true}
+  //           />
+  //         );
+  //       }
+  //       return acc;
+  //     }, []);
+  //   }
 
-  const renderCardFields = () => {
-    if (!memberDetails) {
-      return (
-        <IonLabel className="mn-text">No member details available</IonLabel>
-      );
-    }
+  //   // Laptop view - pair all fields regardless of group
+  //   return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+  //     if (index % 2 === 0) {
+  //       const nextField = MEMBER_FIELDS[index + 1];
+  //       acc.push(
+  //         <div key={`row-${index}`} className="mn-flex row between">
+  //           <MNKeyValuePair
+  //             className="custom-item mn-flex"
+  //             keyText={field.keyText}
+  //             value={formatValue(memberDetails[field.field])}
+  //             useCustomStyle={true}
+  //           />
+  //           {nextField && (
+  //             <MNKeyValuePair
+  //               className="custom-item mn-flex"
+  //               keyText={nextField.keyText}
+  //               value={formatValue(memberDetails[nextField.field])}
+  //               useCustomStyle={true}
+  //             />
+  //           )}
+  //         </div>
+  //       );
+  //     }
+  //     return acc;
+  //   }, []);
+  // };
 
-    const formatValue = (value: string | number | null | undefined): string => {
-      if (value === null || value === undefined) return "";
-      return String(value);
-    };
+  // const renderCardFields = () => {
+  //   if (!memberDetails) {
+  //     return (
+  //       <IonLabel className="mn-text">No member details available</IonLabel>
+  //     );
+  //   }
 
-    if (isMobile) {
-      return CARD_FIELDS.map((field, index) => (
-        <MNKeyValuePair
-          key={index}
-          className="row-item mn-flex"
-          keyText={field.keyText}
-          value={formatValue(memberDetails[field.field])}
-          useCustomStyle={true}
-        />
-      ));
-    }
+  //   const formatValue = (value: string | number | null | undefined): string => {
+  //     if (value === null || value === undefined) return "";
+  //     return String(value);
+  //   };
 
-    return CARD_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-      if (index % 2 === 0) {
-        const nextField = CARD_FIELDS[index + 1];
-        acc.push(
-          <div key={`row-${index}`} className="mn-flex row between">
-            <MNKeyValuePair
-              className="custom-item mn-flex"
-              keyText={field.keyText}
-              value={formatValue(memberDetails[field.field])}
-              useCustomStyle={true}
-            />
-            {nextField && (
-              <MNKeyValuePair
-                className="custom-item mn-flex"
-                keyText={nextField.keyText}
-                value={formatValue(memberDetails[nextField.field])}
-                useCustomStyle={true}
-              />
-            )}
-          </div>
-        );
-      }
-      return acc;
-    }, []);
-  };
+  //   if (isMobile) {
+  //     return CARD_FIELDS.map((field, index) => (
+  //       <MNKeyValuePair
+  //         key={index}
+  //         className="row-item mn-flex"
+  //         keyText={field.keyText}
+  //         value={formatValue(memberDetails[field.field])}
+  //         useCustomStyle={true}
+  //       />
+  //     ));
+  //   }
+
+  //   return CARD_FIELDS.reduce((acc: JSX.Element[], field, index) => {
+  //     if (index % 2 === 0) {
+  //       const nextField = CARD_FIELDS[index + 1];
+  //       acc.push(
+  //         <div key={`row-${index}`} className="mn-flex row between">
+  //           <MNKeyValuePair
+  //             className="custom-item mn-flex"
+  //             keyText={field.keyText}
+  //             value={formatValue(memberDetails[field.field])}
+  //             useCustomStyle={true}
+  //           />
+  //           {nextField && (
+  //             <MNKeyValuePair
+  //               className="custom-item mn-flex"
+  //               keyText={nextField.keyText}
+  //               value={formatValue(memberDetails[nextField.field])}
+  //               useCustomStyle={true}
+  //             />
+  //           )}
+  //         </div>
+  //       );
+  //     }
+  //     return acc;
+  //   }, []);
+  // };
 
   const handleNext = () => {
-    if (!memberDetails) return;
-    setConfirmDetailsInfo(memberDetails);
-
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   };
 
   useEffect(() => {
@@ -192,46 +228,49 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           Please make sure that all information are correct{" "}
         </IonLabel>
       </div>
-
-      <div className="mn-flex gap-16 column">
-        <div className="requestor-container">
-          <div className="requestor-container-title-section">
-            <IonLabel className="requestor-container-title">Requestor</IonLabel>
-          </div>
-          <div className="requestor-content">
-            <MNKeyValuePair
-              className="custom-item"
-              keyText={"Principal Account"}
-              value={
-                requestorInfo?.accountType === "Principal"
-                  ? requestorInfo?.name || ""
-                  : "Irapohl S. Cruz Jr. (Dependent's)"
-              }
-              useCustomStyle={true}
-            />
-          </div>
-        </div>
-        <MNAccordionWrapper
-          title="Member Information"
-          defaultOpen={true}
-          updateSwiperHeight={updateSwiperHeight}
-        >
-          {!isMobile && (
-            <div className="mn-text no-weight-16 requesting-padding bold">
-              Requesting For
+      {confirmDetailsInfo && (
+        <div className="mn-flex column gap-16">
+          { !isDependentAccount && (
+            <div className="requestor">
+              <div className="requestor-title"> Requestor </div>
+              <div className="mn-flex column requestor-content">
+                <IonLabel className="mn-text">
+                  {"Principal"}
+                </IonLabel>
+                <IonLabel className="mn-text no-weight requestor-name">
+                  {confirmDetailsInfo.requestor.accountType === "Dependent"
+                    ? confirmDetailsInfo.cardInformation.principalAccount
+                    : confirmDetailsInfo.requestor.name}
+                </IonLabel>
+              </div>
             </div>
           )}
-          <div className="mn-flex gap-16 column">{renderMemberFields()}</div>
-        </MNAccordionWrapper>
+          <div className="mn-flex accordion member-info">
+            <MNAccordionWrapper
+              title="Member Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <b>Requesting For</b>
+                <MemberInfo type={"member"} />
+              </div>
+            </MNAccordionWrapper>
+          </div>
 
-        <MNAccordionWrapper
-          title="Card Information"
-          defaultOpen={true}
-          updateSwiperHeight={updateSwiperHeight}
-        >
-          <div className="mn-flex gap-16 column">{renderCardFields()}</div>
-        </MNAccordionWrapper>
-      </div>
+          <div className="mn-flex accordion card-info">
+            <MNAccordionWrapper
+              title="Card Information"
+              defaultOpen={false}
+              updateSwiperHeight={updateSwiperHeight}
+            >
+              <div className="mn-flex column gap-16">
+                <MemberInfo type={"card"} />
+              </div>
+            </MNAccordionWrapper>
+          </div>
+        </div>
+      )}
 
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton

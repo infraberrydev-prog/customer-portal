@@ -14,38 +14,36 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import MNPagination from "components/MNPagination/MNPagination";
+import { isEmpty } from "lodash";
 
 interface LoaUploadForm {
   documents: File[];
 }
-
 // interface LoaUploadProps {
 //   updateSwiperHeight?: () => void;
 // }
-
 const LoaUpload = () => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { 
+    currentStep, 
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+  } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
-  const { loaRequestInfo, setLoaRequestInfo, setUploadedDocuments } =
-    useLoaRequestInfoStore();
+  const { 
+    loaRequestInfo, 
+    setLoaRequestInfo, 
+    setUploadedDocuments 
+  } = useLoaRequestInfoStore();
   const {
     page,
-    // handleSetTotalPages,
-    // totalPages,
-    // totalRows,
     handleSetPage,
-    // handleSetTotalRows,
     handPageClick,
     handleNextPage,
     handlePrevPage,
   } = useMNPagination();
-  const { handleSetSearchValue, searchValue } =
-    // const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
-    useMNTableUtil();
-  const [selectedProcedureId, setSelectedProcedureId] = useState<number | null>(
-    null
-  );
-
+  const { handleSetSearchValue, searchValue } = useMNTableUtil();
+  const [selectedProcedureId, setSelectedProcedureId] = useState<number | null>(null);
   const isMobile = breakpoint !== "laptop";
 
   const methods = useForm<LoaUploadForm>({
@@ -55,13 +53,14 @@ const LoaUpload = () => {
 
   const {
     handleSubmit,
-    formState: { isValid },
+    // formState: { isValid },
   } = methods;
 
   const onNext = handleSubmit((data) => {
-    console.log(data, "--uploaded");
+    // console.log(data, "--uploaded");
     setUploadedDocuments({ documents: data.documents });
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   });
 
   const handleSelectProcedure = (procedure: { id: number; name: string }) => {
@@ -85,7 +84,7 @@ const LoaUpload = () => {
       <div className={`mm-loa-upload mn-flex column gap-24 ${breakpoint}`}>
         <div className="loa-request-type-form-title-desc dark mn-flex gap-8">
           <IonLabel className="loa-request-type-form-title mn-font-lg bold">
-            Procedure
+            Request LOA Procedure
           </IonLabel>
           <IonLabel className="mn-text description">
             {" "}
@@ -157,7 +156,7 @@ const LoaUpload = () => {
             size="medium"
             color="primary"
             className={!isMobile ? "desktop-continue-button" : ""}
-            disabled={!isValid}
+            disabled={isEmpty(loaRequestInfo?.procedure)}
             onClick={onNext}
           >
             <IonLabel className="next-text">Next</IonLabel>
@@ -170,6 +169,7 @@ const LoaUpload = () => {
             size="medium"
             onClick={() => {
               setCurrentStep(currentStep - 1);
+              setDisplayCurrentStep(displayCurrentStep - 1);
             }}
           >
             <IonLabel className="previous-text">Previous</IonLabel>

@@ -259,7 +259,7 @@ const StepOneConfirm = () => {
                     />
                     <MNKeyValuePair
                       className="row-item"
-                      keyText="Plan Type"
+                      keyText={isOona ? "Plan" : "Plan Type"}
                       value={
                         memberProfileDetails?.memberProfile.accountDetails
                           ?.planType

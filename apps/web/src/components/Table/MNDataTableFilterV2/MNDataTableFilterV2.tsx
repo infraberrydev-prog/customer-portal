@@ -4,10 +4,10 @@ import identity from "lodash/identity";
 import isEmpty from "lodash/isEmpty";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
-import { 
-  IonSelect, 
-  IonSelectOption, 
-  IonLabel, 
+import {
+  IonSelect,
+  IonSelectOption,
+  IonLabel,
   IonModal,
   IonHeader,
   IonToolbar,
@@ -29,25 +29,7 @@ import {
   MNFormDateInputV2Props,
 } from "../../forms/MNFormDateInputV2/MNFormDateInputV2";
 import { closeOutline } from "ionicons/icons";
-
-const DEFAULT_SORT_OPTIONS = [
-  {
-    label: "Newest to oldest",
-    value: "new-old",
-  },
-  {
-    label: "Oldest to newest",
-    value: "old-new",
-  },
-  {
-    label: "Highest amount to lowest amount",
-    value: "high-low",
-  },
-  {
-    label: "Lowest amount to highest amount",
-    value: "low-high",
-  },
-] as iFormSearchDropdownProps[];
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 export interface iFilterForm {
   dateFrom: string;
@@ -75,7 +57,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   onFilterSubmitted,
   handleSelectedSort,
   onResetFilter,
-  sortOptions = DEFAULT_SORT_OPTIONS,
+  sortOptions = [],
   topChkBoxList,
   bottomChkBoxList,
   className,
@@ -107,6 +89,25 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   const datefrom = watch("dateFrom");
   const dateto = watch("dateTo");
   const breakpoint = useBreakpoint();
+  const { isOona } = useSubdomainStore();
+
+  const DEFAULT_SORT_OPTIONS = useMemo(() => {
+    const options: iFormSearchDropdownProps[] = [
+      { label: "Newest to oldest", value: "new-old" },
+      { label: "Oldest to newest", value: "old-new" },
+    ];
+
+    if (!isOona) {
+      options.push(
+        { label: "Highest amount to lowest amount", value: "high-low" },
+        { label: "Lowest amount to highest amount", value: "low-high" }
+      );
+    }
+
+    return options;
+  }, [isOona]);
+
+  sortOptions = DEFAULT_SORT_OPTIONS;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -235,7 +236,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
 
   const renderForm = useMemo(() => {
     return (
-      <div className="mn-filter-contents" ref={filterRef}>        
+      <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
           <div className="mn-flex gap-16 column filter-section">
             {topChkBoxList?.map((catItem, i) => (
@@ -252,7 +253,9 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             ))}
           </div>
           <div className="mn-flex gap-16 column filter-section">
-            <div className="filter-content-header">Date Range</div>
+            <div className="filter-content-header">
+              {isOona ? "Date of Request" : "Date Range"}
+            </div>
             <div className="mn-flex column item-center gap-16 mn-date-ctnr">
               <MNFormDateInputV2
                 className="mn-filter-datev2-input"
@@ -346,9 +349,9 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             value={sort}
             onIonChange={({ detail: { value } }) => setSort(value)}
           >
-            <IonLabel 
-              className="mn-dt-sort-selection-label" 
-              slot="start" 
+            <IonLabel
+              className="mn-dt-sort-selection-label"
+              slot="start"
               color="#60656D"
             >
               <div className="mn-sort-label-marker">
@@ -356,7 +359,6 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 Sort
                 {sort && <div className="mn-sort-marker" />}
               </div>
-              
             </IonLabel>
             {sortOptions.map((option) => (
               <IonSelectOption key={option.value} value={option.value}>
@@ -383,10 +385,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             {!isEmpty(filterValues) && <div className="mn-filter-marker" />}
           </div>
         </MNButton>
-        {breakpoint != "laptop" ? 
+        {breakpoint != "laptop" ? (
           <IonModal
             isOpen={openFilter}
-            onDidDismiss={() => { setOpenFilter(false) }}
+            onDidDismiss={() => {
+              setOpenFilter(false);
+            }}
             backdropDismiss={true}
             className="mn-dt-filter-modal"
             mode="ios"
@@ -409,15 +413,15 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             </IonHeader>
             <div className="ion-padding">{renderForm}</div>
           </IonModal>
-        :
-        <>
-          {openFilter && (
-            <div className="ion-padding mn-dt-filter-content-fields">
-              {renderForm}
-            </div>
-          )}
-        </>
-        }
+        ) : (
+          <>
+            {openFilter && (
+              <div className="ion-padding mn-dt-filter-content-fields">
+                {renderForm}
+              </div>
+            )}
+          </>
+        )}
       </div>
     </div>
   );

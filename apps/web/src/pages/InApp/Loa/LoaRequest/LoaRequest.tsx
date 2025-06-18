@@ -21,8 +21,16 @@ const LoaRequest = () => {
   const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
   const swiper = useRef<SwiperRef>(null);
-  const { currentStep, setCurrentStep, totalSteps, setTotalSteps } =
-    useMNProgressStepperStore();
+  const { 
+    currentStep, 
+    setCurrentStep, 
+    totalSteps, 
+    setTotalSteps,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+    displayTotalSteps,
+    setDisplayTotalSteps,
+  } = useMNProgressStepperStore();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
   );
@@ -35,19 +43,13 @@ const LoaRequest = () => {
     }
   }, [currentStep, swiperInstance]);
 
-
   useEffect(() => {
     return () => {
-      setCurrentStep(0); //todo: add clean up
+      setCurrentStep(0);
+      setDisplayCurrentStep(-2);
       cleanUpStore();
     };
   }, []);
-
-  // useEffect(() => {
-  //     setCurrentStep(0); //todo: add clean up
-  //     cleanUpStore();
-
-  // }, []);
 
   // Function to update swiper height
   const updateSwiperHeight = () => {
@@ -62,6 +64,8 @@ const LoaRequest = () => {
       if (isDependentAccount) {
         setCurrentStep(1);
         setTotalSteps(4);
+        setDisplayCurrentStep(-2);
+        setDisplayTotalSteps(3);
       }
     }
   }, [defaultSteps, loaSteps]);
@@ -94,7 +98,8 @@ const LoaRequest = () => {
         <div className="mm-loa-container">
         <div className={`mm-loa-container-swiper ${breakpoint}`}>
             {((isDependentAccount&& currentStep <= totalSteps) ||
-              (currentStep !== 0 && currentStep <= totalSteps)) && (
+              (currentStep !== 0 && currentStep <= totalSteps)) && 
+              (displayCurrentStep > 0 && displayCurrentStep <= displayTotalSteps) && (
               <div className="mm-progress-stepper-wrapper">
                 <MNProgressStepper />
               </div>
@@ -107,11 +112,6 @@ const LoaRequest = () => {
               slidesPerView={1}
               initialSlide={0}
               autoHeight={true}
-              // updateOnWindowResize={true}
-              // observer={true}
-              // observeParents={true}
-              // observeSlideChildren={true}
-              //observer doesnt work check updateSwiperHeight
               onSwiper={(instance) => setSwiperInstance(instance)}
             >
               {swiperSlides}

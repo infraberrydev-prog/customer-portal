@@ -5,6 +5,22 @@
   &.laptop {
     padding: 24px;
   }
+  &.mobile {
+    .loa-request-type-button-content-wrapper {
+      .mn-key-text-no-weight {
+        font-size: 11px;
+        text-align: left;
+        text-wrap: auto;
+      }
+    }
+  }
+
+  .next-text {
+    color: #ffffff;
+  }
+  .previous-text {
+    color: #383f49;
+  }
 }
 
 .loa-request-type-mm-loa-home-button {

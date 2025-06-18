@@ -1,6 +1,6 @@
 .mn-uploader-label {
   color: #1f2328;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 20px;
   margin-bottom: 12px !important;
@@ -8,6 +8,18 @@
   .required {
     color: red;
     margin-left: 4px; // Adds a small space before the asterisk, adjust as needed
+  }
+}
+.mn-uploaded-label {
+  color: #1f2328;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  margin-bottom: 4px !important;
+  display: block;
+  .required {
+    color: red;
+    margin-left: 4px;
   }
 }
 

@@ -36,38 +36,35 @@ import {
 } from "services/loa-reimbursement/reimbursementRequest";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { useAuthStore } from "stores/global/auth";
-// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-
-// interface SearchOption {
-//   value: number;
-//   key: string;
-//   label: string;
-// }
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
   // const [isEditing, setIsEditing] = useState(false);
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const {
+    currentStep,
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep,
+  } = useMNProgressStepperStore();
   const {
     reimbursementBankDetails,
-    // setReimbursementBankDetails,
+    setReimbursementBankDetails,
     loadingBanks,
     // setSearchBank,
   } = useReimbursementRequestInfoStore();
   const [isEditing, setIsEditing] = useState(false);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-  // const { isOona } = useSubdomainStore();
   const { authUser } = useAuthStore();
 
-  useEffect(() => {
-    if (isEmpty(reimbursementBankDetails)) {
-      setIsEditing(true);
-    } else {
-      setIsEditing(false);
-    }
-  }, [reimbursementBankDetails]);
+  // useEffect(() => {
+  //   if (isEmpty(reimbursementBankDetails)) {
+  //     setIsEditing(true);
+  //   } else {
+  //     setIsEditing(false);
+  //   }
+  // }, [reimbursementBankDetails]);
 
   const useFormMethods = useForm<ReimbursementBankInfo>({
     mode: "onChange",
@@ -159,7 +156,6 @@ const ReimbursementConfirmBank = ({
   }, [loadingBanks, debouncedSearch]);
 
   const handleNext = useFormMethods.handleSubmit(async (bankDetails) => {
-    console.log(reimbursementBankDetails, "bankddetails");
     try {
       if (
         !isEmpty(bankDetails) ||
@@ -171,6 +167,11 @@ const ReimbursementConfirmBank = ({
           bankName: bankDetails.bankName, // Pass the full object
           accountNumber: bankDetails.accountNumber,
         };
+        const saveRequestStore = {
+          accountHolder: bankDetails.accountHolder,
+          bankName: bankDetails.bankName.label, // Pass the full object
+          accountNumber: bankDetails.accountNumber,
+        };
 
         await saveBankDetails({
           memberId: saveRequest.memberId,
@@ -178,14 +179,14 @@ const ReimbursementConfirmBank = ({
           bankName: saveRequest.bankName.label, // API expects string
           accountNumber: saveRequest.accountNumber,
         });
-
-        // setReimbursementBankDetails(saveRequest);
+        setReimbursementBankDetails(saveRequestStore);
       }
     } catch (error) {
       console.error("Error saving bank details:", error);
     }
     setIsEditing(false);
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   });
 
   const renderField = () => {
@@ -283,7 +284,8 @@ const ReimbursementConfirmBank = ({
           size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
-            setIsEditing(false);
+            setDisplayCurrentStep(displayCurrentStep - 1);
+            // setIsEditing(false);
           }}
         >
           {" "}
