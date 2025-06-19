@@ -205,7 +205,7 @@ export interface State {
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
 
   uploadedDocuments: ReimbursementDocuments | null;
-  setUploadedDocuments: (documents: ReimbursementDocuments) => void;
+  setUploadedDocuments: (documents: ReimbursementDocuments | null) => void;
 
   submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;

@@ -23,7 +23,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
   const { 
-    reimbursementRequestType, 
+    reimbursementRequestType,
     setUploadedDocuments, 
   } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
@@ -74,6 +74,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
         </div>
 
         <MNMultiFileUploader
+          key={reimbursementRequestType?.value}
           name="documents"
           label="Upload file:"
           isFormComponent

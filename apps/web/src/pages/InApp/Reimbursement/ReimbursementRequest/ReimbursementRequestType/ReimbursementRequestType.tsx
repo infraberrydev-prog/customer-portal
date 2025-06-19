@@ -15,7 +15,10 @@ const ReimbursementRequestType = () => {
     displayCurrentStep,
     setDisplayCurrentStep,
   } = useMNProgressStepperStore();  
-  const { setReimbursementRequestType } = useReimbursementRequestInfoStore();
+  const { 
+    setReimbursementRequestType,
+    setUploadedDocuments,
+  } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
@@ -55,7 +58,10 @@ const ReimbursementRequestType = () => {
               selectedIndex === index ? "selected" : ""
             }`}
             fill="outline"
-            onClick={() => handleSelectType(index)}
+            onClick={() => {
+                handleSelectType(index);
+                setUploadedDocuments(null);
+              }}
           >
             <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
               <IonLabel className="mn-text no-weight-16 bold">
