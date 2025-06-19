@@ -1,6 +1,6 @@
 import { useBreakpoint } from "utils/global";
 import "./LoaViewDetails.scss";
-import { IonLabel } from "@ionic/react";
+import { IonIcon, IonLabel } from "@ionic/react";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 // import dayjs from "dayjs";
@@ -13,6 +13,9 @@ import {
 import { useLocation } from "react-router-dom";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import { MNButton } from "components/MNButton/MNButton";
+import { DownloadIcon } from "assets/index";
+import { eyeOutline } from "ionicons/icons";
 // import { sampleDocuments } from "../../LoaRequest/dummy";
 
 interface LOAViewDetailsProps {
@@ -212,7 +215,7 @@ const LoaViewDetails: React.FC = () => {
 
   return (
     <MNPageNavAnimation>
-      <div className={`loa-view-details-container mn-flex column${breakpoint}`}>
+      <div className={`loa-view-details-container mn-flex column ${breakpoint}`}>
         <MNBackButton label="Back" />
         <div
           className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}
@@ -272,10 +275,34 @@ const LoaViewDetails: React.FC = () => {
                   />
                 )}
                 {status.toLowerCase() === "approved" && (
-                  <IonLabel className="mn-text no-weight-16 medium">
-                    You can view your LOA by scanning the qr code or by clicking
-                    the view LOA button:
-                  </IonLabel>
+                  <div className="mn-flex column gap-4">
+                    <IonLabel className="mn-text no-weight-16 medium">
+                    You can view your LOA by clicking on the “View LOA” button.
+                    </IonLabel>
+                    <div className={`mn-flex row gap-4`}>
+                      <MNButton
+                        size="medium"
+                        color="primary"
+                        fill="outline"
+                        onClick={() => {
+                        }}
+                      >
+                        <IonIcon className="custom-margin" icon={eyeOutline} />
+                        <IonLabel className="next-text">View LOA</IonLabel>
+                      </MNButton>
+                      <MNButton
+                        className=""
+                        fill="outline"
+                        color="primary"
+                        size="medium"
+                        onClick={() => {
+                        }}
+                      >
+                        <DownloadIcon className="custom-margin custom-style" />
+                        <IonLabel className="next-text">Download LOA</IonLabel>
+                      </MNButton>
+                    </div>
+                  </div>
                 )}
               </div>
               <div className="mn-flex gap-16 column">
