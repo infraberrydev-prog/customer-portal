@@ -368,12 +368,13 @@ ion-modal {
   input[type="radio"]:checked::before {
     content: "";
     position: absolute;
-    top: 3px;
-    left: 3px;
+    top: 50%;
+    left: 50%;
     width: 8px;
     height: 8px;
     background-color: #13adea;
     border-radius: 50%;
+    transform: translate(-50%, -50%);
   }
 
   label {
