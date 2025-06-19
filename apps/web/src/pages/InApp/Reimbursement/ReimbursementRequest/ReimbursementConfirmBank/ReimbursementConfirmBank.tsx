@@ -182,8 +182,6 @@ const ReimbursementConfirmBank = ({
       setDisplayCurrentStep(displayCurrentStep + 1);
     }
     setIsEditingBanks(false);
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
   });
 
   const renderField = () => {
@@ -294,9 +292,6 @@ const ReimbursementConfirmBank = ({
               setCurrentStep(currentStep - 1);
               setDisplayCurrentStep(displayCurrentStep - 1);
             }
-
-            setCurrentStep(currentStep - 1);
-            setDisplayCurrentStep(displayCurrentStep - 1);
             setIsEditingBanks(false);
           }}
         >
