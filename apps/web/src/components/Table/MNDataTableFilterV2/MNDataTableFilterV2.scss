@@ -226,6 +226,9 @@ ion-popover.table-filter-container {
       font-size: 18px;
       padding-left: 16px;
       flex: none;
+      &.isOona {
+        font-size: 16px;
+      }
     }
   }
 
@@ -239,6 +242,10 @@ ion-popover.table-filter-container {
     padding-bottom: 8px;
     border-bottom: 2px solid #d6d7d8;
     text-align: left;
+    &.isOona {
+      border-bottom: none;
+      font-size: 16px;
+    }
   }
 
   .filter-action-btns {

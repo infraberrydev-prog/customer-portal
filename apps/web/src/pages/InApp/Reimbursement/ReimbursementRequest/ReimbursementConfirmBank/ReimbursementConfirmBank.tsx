@@ -185,8 +185,10 @@ const ReimbursementConfirmBank = ({
       console.error("Error saving bank details:", error);
     }
     setIsEditing(false);
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    if (!isEditing) {
+      setCurrentStep(currentStep + 1);
+      setDisplayCurrentStep(displayCurrentStep + 1);
+    }
   });
 
   const renderField = () => {
@@ -244,7 +246,7 @@ const ReimbursementConfirmBank = ({
       <div className="confirm-bank-form-title-desc dark">
         <IonLabel className="confirm-bank-form-title mn-font-lg bold">
           {" "}
-          {!isEmpty(reimbursementBankDetails) && !isEditing
+          {!isEditing
             ? `Confirm Bank Information ${" "}`
             : "Edit Bank Information"}
         </IonLabel>
@@ -285,9 +287,11 @@ const ReimbursementConfirmBank = ({
           fill="outline"
           size="medium"
           onClick={() => {
-            setCurrentStep(currentStep - 1);
-            setDisplayCurrentStep(displayCurrentStep - 1);
-            // setIsEditing(false);
+            if (!isEditing) {
+              setCurrentStep(currentStep - 1);
+              setDisplayCurrentStep(displayCurrentStep - 1);
+            }
+            setIsEditing(false);
           }}
         >
           {" "}

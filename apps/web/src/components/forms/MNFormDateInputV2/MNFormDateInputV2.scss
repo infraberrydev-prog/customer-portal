@@ -21,6 +21,11 @@
       font-weight: 600;
       color: #60656d;
     }
+    &.mobile,
+    &.tablet {
+      font-weight: 400;
+      color: #1f2328;
+    }
     .required {
       color: var(--ion-color-danger);
       margin-left: 4px;

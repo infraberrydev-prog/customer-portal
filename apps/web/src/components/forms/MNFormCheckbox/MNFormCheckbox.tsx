@@ -6,6 +6,7 @@ import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import "./MNFormCheckbox.scss";
 import { useFormsStore } from "../../../stores/global/forms";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { useBreakpoint } from "utils/global";
 
 export interface MNFormCheckboxProps {
   label: string;
@@ -31,6 +32,7 @@ export const MNFormCheckbox = (props: MNFormCheckboxProps) => {
   const isSmallDevice = height <= 667;
   const { name, rules, label, className, isFormComponent } = props;
   const { isOona } = useSubdomainStore();
+  const breakpoint = useBreakpoint();
 
   const {
     control,
@@ -61,7 +63,7 @@ export const MNFormCheckbox = (props: MNFormCheckboxProps) => {
               <div
                 className={`mn-check-label ${!isOona && "dark"} ${
                   isSmallDevice && "isSmallDevice"
-                } ${isOona && "isOona"}`}
+                } ${isOona && "isOona"} ${breakpoint}`}
                 dangerouslySetInnerHTML={{ __html: label }}
               />
             </div>

@@ -34,6 +34,10 @@
     &.isOona {
       font-weight: 600;
     }
+    &.mobile,
+    &.tablet {
+      font-weight: 400;
+    }
   }
   .mn-checkbox-error-badge {
     font-size: 12px;
