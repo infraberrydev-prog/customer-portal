@@ -363,3 +363,8 @@ export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
     e.preventDefault();
   }
 };
+
+export const formatFileSize = (size: number) => {
+  const fileSizeInKB = (size / 1024).toFixed(2);
+  return `${fileSizeInKB} KB`;
+};
