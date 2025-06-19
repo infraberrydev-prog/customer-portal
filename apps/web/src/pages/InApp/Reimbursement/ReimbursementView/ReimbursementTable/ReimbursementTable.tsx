@@ -32,8 +32,11 @@ import { getReimburementList } from "services/payors";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
 import { useEncountersStore } from "pages/InApp/KonsultaProfile/MemberView/EncountersTable/store";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+
+dayjs.extend(utc);
 
 const claimType = [
   {
@@ -118,7 +121,7 @@ const ReimbursementTable = () => {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useEncountersStore();
-  const dummyData = 0;
+  // const dummyData = 0;
 
   // const renderNoData = (
   //   <>
@@ -185,16 +188,32 @@ const ReimbursementTable = () => {
   // }, [searchValue, page]);
 
   const filter = useMemo(() => {
+    const splitAndFilter = (value: string | undefined) => {
+      if (!value) return [];
+      const split = value.split(",");
+      return split.filter((item) => item.trim() !== "");
+    };
+
     return {
       externalId: authUser?.profile?.id || "",
       searchValue,
       pageNumber: page,
-      displayPerPage: 10,
+      displayPerPage: isMobile ? 5 : 10,
       orderBy: selectedSort || "asc",
-      status: selectedFilters?.statusTypes?.split(",") || [],
-      claimType: selectedFilters?.claimTypes?.split(",") || [],
+      status: splitAndFilter(selectedFilters?.statusTypes),
+      claimType: splitAndFilter(selectedFilters?.claimTypes),
+      dateFrom: selectedFilters?.dateFrom
+        ? `${dayjs(selectedFilters?.dateFrom).format(
+            "YYYY-MM-DD"
+          )}T00:00:00.000Z`
+        : undefined,
+      dateTo: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateTo).endOf("day").toISOString()
+        : undefined,
+      // dateFrom: selectedFilters?.dateFrom || undefined,
+      // dateTo: selectedFilters?.dateTo || undefined,
     };
-  }, [searchValue, page, authUser?.profile?.id, selectedSort, selectedFilters]);
+  }, [searchValue, selectedFilters, page, selectedSort]);
 
   const {
     isLoading,
@@ -310,11 +329,9 @@ const ReimbursementTable = () => {
     />
   );
 
-  const hasData =
-    dummyData !== 0 &&
-    (!isMobile
-      ? dataTable?.length > 0 && !isLoading
-      : Array.isArray(reimbursementData) && reimbursementData.length > 0);
+  const hasData = !isMobile
+    ? dataTable?.length > 0 && !isLoading
+    : Array.isArray(reimbursementData) && reimbursementData.length > 0;
 
   const renderTable = (
     <>

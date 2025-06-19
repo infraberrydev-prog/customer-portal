@@ -68,6 +68,8 @@ export const getReimburementList = async ({
   pageNumber = 1,
   displayPerPage = 10,
   orderBy = "asc",
+  dateFrom,
+  dateTo,
 }: {
   externalId: string;
   searchValue?: string;
@@ -76,6 +78,8 @@ export const getReimburementList = async ({
   pageNumber?: number;
   displayPerPage?: number;
   orderBy?: string;
+  dateFrom?: string;
+  dateTo?: string;
 }) => {
   const data = {
     externalId,
@@ -85,6 +89,8 @@ export const getReimburementList = async ({
     pageNumber,
     displayPerPage,
     orderBy,
+    dateFrom,
+    dateTo,
   };
   const url = `${USER_API_URL}/reimbursement/get-reimbursement-list`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
