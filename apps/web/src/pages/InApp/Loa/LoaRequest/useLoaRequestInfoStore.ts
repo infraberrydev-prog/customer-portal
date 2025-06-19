@@ -12,9 +12,9 @@ export interface LoaRequestor {
 
 export interface LoaRequestInfoType {
   hospitalName: string;
-  specialization: string | null;
-  physician?: string | null;
-  dateOfAvailment: number;
+  specialization: string;
+  physician: string;
+  dateOfAvailment?: number;
   chiefComplaint: string;
   procedure?: string | null;
   documents?: File[] | null;

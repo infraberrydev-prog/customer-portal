@@ -19,7 +19,7 @@ import { useAuthStore } from "stores/global/auth";
 import { sendReimbursementRequest } from "services/loa-reimbursement/reimbursementRequest";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
-import { awsUploadFileToS3, fileToBase64 } from "utils/lib/common";
+import { awsUploadFileToS3, fileToBase64, fileToBase64Reimbursement } from "utils/lib/common";
 
 interface ProcessedDocument {
   file: File;
@@ -110,7 +110,7 @@ const ReimbursementRequestSummary = ({
             const response = await fetch(doc.url);
             const blob = await response.blob();
             const file = new File([blob], doc.name, { type: docType });
-            const base64Content = await fileToBase64(file);
+            const base64Content = await fileToBase64Reimbursement(file);
 
             return {
               file,
