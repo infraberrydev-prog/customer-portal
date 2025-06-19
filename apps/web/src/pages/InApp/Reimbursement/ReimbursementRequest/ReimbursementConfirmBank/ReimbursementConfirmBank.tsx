@@ -176,6 +176,11 @@ const ReimbursementConfirmBank = ({
     } catch (error) {
       console.error("Error saving bank details:", error);
     }
+
+    if (!isEditingBanks) {
+      setCurrentStep(currentStep + 1);
+      setDisplayCurrentStep(displayCurrentStep + 1);
+    }
     setIsEditingBanks(false);
     setCurrentStep(currentStep + 1);
     setDisplayCurrentStep(displayCurrentStep + 1);
@@ -238,7 +243,9 @@ const ReimbursementConfirmBank = ({
       <div className="confirm-bank-form-title-desc dark">
         <IonLabel className="confirm-bank-form-title mn-font-lg bold">
           {" "}
-          Confirm Bank Information{" "}
+          {!isEditingBanks
+            ? `Confirm Bank Information ${" "}`
+            : "Edit Bank Information"}
         </IonLabel>
         <IonLabel className="mn-text description">
           {" "}
@@ -251,11 +258,13 @@ const ReimbursementConfirmBank = ({
         <>
           <BankInfo />
           <div className="confim-bank-edit">
-            <a 
+            <a
               onClick={() => {
                 setIsEditingBanks(true);
-              }}> 
-              Edit my bank information </a>
+              }}
+            >
+              Edit my bank information{" "}
+            </a>
           </div>
         </>
       ) : (
@@ -281,6 +290,11 @@ const ReimbursementConfirmBank = ({
           fill="outline"
           size="medium"
           onClick={() => {
+            if (!isEditingBanks) {
+              setCurrentStep(currentStep - 1);
+              setDisplayCurrentStep(displayCurrentStep - 1);
+            }
+
             setCurrentStep(currentStep - 1);
             setDisplayCurrentStep(displayCurrentStep - 1);
             setIsEditingBanks(false);

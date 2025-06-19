@@ -10,6 +10,7 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useAppSettingsStore } from "stores/global/appSettings";
 import { IonImg } from "@ionic/react";
 import { isEmpty } from "lodash";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const useBreakpoint = createBreakpoint({
   mobile: 350,
@@ -28,6 +29,7 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
   const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
   const { validSubDomain } = useSubdomainValidator();
   const { appSettings } = useAppSettingsStore();
+  const { isOona } = useSubdomainStore();
 
   return isMobileandTablet ? (
     <MobileHeader hideItems={hideItems} />
@@ -40,16 +42,16 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
         // }}
       >
         {appSettings &&
-          appSettings.profileSettings &&
-          appSettings.profileSettings.logoUrl &&
-          !isEmpty(appSettings.profileSettings.logoUrl) ? (
-            <IonImg
-              className="app-settings-logo"
-              src={appSettings.profileSettings.logoUrl}
-            />
-          ) : (
-            <HeaderLogo />
-          )}
+        appSettings.profileSettings &&
+        appSettings.profileSettings.logoUrl &&
+        !isEmpty(appSettings.profileSettings.logoUrl) ? (
+          <IonImg
+            className="app-settings-logo"
+            src={appSettings.profileSettings.logoUrl}
+          />
+        ) : (
+          !isOona && <HeaderLogo />
+        )}
       </div>
       {!hideItems && !validSubDomain && (
         <nav className="landing-nav">

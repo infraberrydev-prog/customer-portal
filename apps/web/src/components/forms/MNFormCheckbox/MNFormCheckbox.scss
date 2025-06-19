@@ -13,13 +13,13 @@
   .mn-checkbox {
     padding: 12px 6px 12px 0px;
     --background: white;
-    --border-color: #C3C5C7;
+    --border-color: #c3c5c7;
     --border-width: 1px;
     --background-checked: var(--ion-color-dark);
     --border-color-checked: var(--ion-color-primary);
-    --checkbox-background-checked: #E6EFFA;
+    --checkbox-background-checked: #e6effa;
     --checkmark-color: var(--ion-color-primary);
-    &::part(container){
+    &::part(container) {
       padding: 2px;
     }
   }
@@ -30,6 +30,13 @@
     &.isSmallDevice {
       font-size: 12px;
       line-height: 16px;
+    }
+    &.isOona {
+      font-weight: 600;
+    }
+    &.mobile,
+    &.tablet {
+      font-weight: 400;
     }
   }
   .mn-checkbox-error-badge {

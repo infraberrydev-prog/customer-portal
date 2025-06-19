@@ -73,6 +73,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   const [openFilter, setOpenFilter] = useState(false);
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
+  const sortRef = useRef<HTMLDivElement>(null);
 
   const dateFromField: MNFormDateInputV2Props = {
     label: "Date From",
@@ -163,14 +164,16 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     }
   }, [sort]);
 
-  // Handle clicks outside of the filter dropdown
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        filterRef.current &&
-        !filterRef.current.contains(event.target as Node)
-      ) {
-        setOpenFilter(false); // Close the filter dropdown
+      const target = event.target as Node;
+
+      if (filterRef.current && !filterRef.current.contains(target)) {
+        setOpenFilter(false);
+      }
+
+      if (sortRef.current && !sortRef.current.contains(target)) {
+        setOpenSortModal(false);
       }
     };
 
@@ -203,7 +206,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return true;
   };
 
-  const renderSortOptions = (
+  const renderSortOptions = !isOona ? (
     <div className="mn-sort-options-content">
       {sortOptions.map((option) => (
         <MNButton
@@ -218,7 +221,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           {option.label}
         </MNButton>
       ))}
-      {!hideClearSelectOption && (
+      {!hideClearSelectOption && !isOona && (
         <MNButton
           fill="clear"
           expand="block"
@@ -232,16 +235,43 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
         </MNButton>
       )}
     </div>
+  ) : (
+    <div className="mn-sort-options-radio-list">
+      {sortOptions.map((option) => (
+        <div className="radio-wrapper" key={option.value}>
+          <span className="label-text">{option.label}</span>
+          <input
+            type="radio"
+            id={`mobile-sort-${option.value}`}
+            name="sortOption"
+            value={option.value}
+            checked={sort === option.value}
+            onChange={() => {
+              setSort(option.value as string);
+              setOpenSortModal(false);
+            }}
+          />
+        </div>
+      ))}
+    </div>
   );
 
   const renderForm = useMemo(() => {
     return (
       <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
+          {breakpoint === "laptop" && isOona && (
+            <div className="filter-by bold">Filter By</div>
+          )}
+
           <div className="mn-flex gap-16 column filter-section">
             {topChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
-                <div className="filter-content-header">
+                <div
+                  className={`filter-content-header bold ${
+                    isOona && "isOona"
+                  } ${breakpoint}`}
+                >
                   {catItem.categoryFilterLabel}
                 </div>
                 <div className="filter-checkbox-list" key={elemId}>
@@ -253,7 +283,11 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             ))}
           </div>
           <div className="mn-flex gap-16 column filter-section">
-            <div className="filter-content-header">
+            <div
+              className={`filter-content-header bold ${
+                isOona && "isOona"
+              } ${breakpoint}`}
+            >
               {isOona ? "Date of Request" : "Date Range"}
             </div>
             <div className="mn-flex column item-center gap-16 mn-date-ctnr">
@@ -270,7 +304,11 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           <div className="mn-flex gap-16 column">
             {bottomChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
-                <div className="filter-content-header">
+                <div
+                  className={`filter-content-header bold ${
+                    isOona && "isOona"
+                  } ${breakpoint}`}
+                >
                   {catItem.categoryFilterLabel}
                 </div>
                 <div className="filter-checkbox-list" key={elemId}>
@@ -283,8 +321,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           </div>
         </FormProvider>
         <div className="filter-action-btns">
-          <MNButton fill="outline" color="primary" onClick={resetFields}>
-            Reset
+          <MNButton
+            fill="outline"
+            {...(isOona ? { className: "neutral" } : { color: "primary" })}
+            onClick={resetFields}
+          >
+            <IonLabel className={isOona ? "filter-action-btns-text" : ""}>
+              Reset
+            </IonLabel>
           </MNButton>
           <MNButton
             disabled={isApplyButtonDisabled()}
@@ -323,7 +367,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             >
               <IonHeader translucent>
                 <IonToolbar>
-                  <IonTitle>Sort Options</IonTitle>
+                  <IonTitle
+                    style={{ paddingInlineStart: 16 }}
+                    className="ion-text-start"
+                  >
+                    {isOona ? "Sort" : "Sort Options"}
+                  </IonTitle>
                   <IonButton
                     slot="end"
                     fill="clear"
@@ -336,7 +385,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               <div className="ion-padding">{renderSortOptions}</div>
             </IonModal>
           </>
-        ) : (
+        ) : !isOona ? (
           <IonSelect
             mode="md"
             className="mn-dt-sort-selection"
@@ -371,6 +420,51 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               </IonSelectOption>
             )}
           </IonSelect>
+        ) : (
+          <div
+            className="mn-dt-sort-selection"
+            style={{ position: "relative" }}
+            ref={sortRef}
+          >
+            <div
+              className="mn-dt-sort-selection-label"
+              onClick={() => setOpenSortModal((prev) => !prev)}
+            >
+              <div className="mn-sort-label-marker">
+                <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
+                Sort
+                {sort && <div className="mn-sort-marker" />}
+              </div>
+            </div>
+
+            {openSortModal && (
+              <div className="mn-dt-sort-radio-group-popup">
+                {sortOptions.map((option) => (
+                  <div
+                    key={option.value}
+                    className="radio-wrapper"
+                    onClick={() => {
+                      setSort(option.value as string);
+                      setOpenSortModal(false);
+                    }}
+                  >
+                    <input
+                      type="radio"
+                      id={`sort-${option.value}`}
+                      name="sortOption"
+                      value={option.value}
+                      checked={sort === option.value}
+                      readOnly
+                    />
+                    <label htmlFor={`sort-${option.value}`}>
+                      <span className="custom-radio" />
+                      {option.label}
+                    </label>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         )}
       </div>
       <div className={`mn-dt-filter-cntr ${breakpoint}`}>
@@ -395,11 +489,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             className="mn-dt-filter-modal"
             mode="ios"
             breakpoints={[0.25, 0.75, 1]}
-            initialBreakpoint={1}
+            initialBreakpoint={0.65}
           >
             <IonHeader translucent>
               <IonToolbar className="mn-dt-filter-modal-header">
-                <IonTitle slot="start" className="mn-dt-filter-modal-title">
+                <IonTitle
+                  slot="start"
+                  className={`mn-dt-filter-modal-title ${isOona && "isOona"}`}
+                >
                   Filter
                 </IonTitle>
                 <IonButton
