@@ -52,24 +52,23 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   // -1 is implemented for array indexing, POC workaround will fix when integration
   const isMobile = breakpoint !== "laptop";
 
-  console.log("requestorExternalId: ", authUser?.profile?.id);
-  console.log("memberExternalId: ", selectedExternalId);
-
   const { data: payorInfoDetails } = useQuery({
     queryKey: ["GET_PAYOR_PROFILE_DETAILS", authUser?.profile?.id, selectedExternalId],
     queryFn: async () => {
-      if (selectedExternalId) {
+      const id = isDependentAccount ? authUser?.profile?.id : selectedExternalId;
+      if (id) {
         const resp = await getPayorInfo({
           requestorExternalId: authUser?.profile?.id || "",
-          memberExternalId: selectedExternalId || "",
+          memberExternalId: id || "",
         });
       return resp.data;
       }
+    return null;
     },
     refetchOnWindowFocus: false,
     retry: 1,
   });
-console.log("payor info: ", payorInfoDetails);
+
   useEffect(() => {
     if (currentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
       setConfirmDetailsInfo(payorInfoDetails);

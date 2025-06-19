@@ -1,6 +1,6 @@
+import "./RequestSent.scss";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import "./RequestSent.scss";
 import { useBreakpoint } from "utils/global";
 import { EmailIcon } from "assets/index";
 import ROUTES_URL from "routes/constants/routes";
@@ -9,11 +9,10 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 const RequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-
   const isMobile = breakpoint !== "laptop";
 
   return (
-    <div className={`mm-request-home mn-flex column gap-24 ${breakpoint}`}>
+    <div className={`mm-request-loa-sent mn-flex column gap-24 ${breakpoint}`}>
       <div className="icon-container">
         <EmailIcon />
       </div>

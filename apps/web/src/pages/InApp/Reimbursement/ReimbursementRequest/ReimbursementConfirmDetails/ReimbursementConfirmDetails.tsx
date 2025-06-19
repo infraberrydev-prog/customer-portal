@@ -46,13 +46,15 @@ const ReimbursementConfirmDetails = ({
   const { data: payorInfoDetails } = useQuery({
     queryKey: ["GET_PAYOR_PROFILE_DETAILS", authUser?.profile?.id, selectedExternalId],
     queryFn: async () => {
-      if (selectedExternalId) {
+      const id = isDependentAccount ? authUser?.profile?.id : selectedExternalId;
+      if (id) {
         const resp = await getPayorInfo({
           requestorExternalId: authUser?.profile?.id || "",
-          memberExternalId: selectedExternalId || "",
+          memberExternalId: id || "",
         });
       return resp.data;
       }
+    return null;
     },
     refetchOnWindowFocus: false,
     retry: 1,

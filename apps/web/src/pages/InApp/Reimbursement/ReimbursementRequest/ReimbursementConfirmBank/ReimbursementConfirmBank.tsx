@@ -1,5 +1,5 @@
 import "./ReimbursementConfirmBank.scss";
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
@@ -40,7 +40,6 @@ import { useAuthStore } from "stores/global/auth";
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  // const [isEditing, setIsEditing] = useState(false);
   const {
     currentStep,
     setCurrentStep,
@@ -52,19 +51,12 @@ const ReimbursementConfirmBank = ({
     setReimbursementBankDetails,
     loadingBanks,
     // setSearchBank,
+    isEditingBanks,
+    setIsEditingBanks,
   } = useReimbursementRequestInfoStore();
-  const [isEditing, setIsEditing] = useState(false);
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { authUser } = useAuthStore();
-
-  // useEffect(() => {
-  //   if (isEmpty(reimbursementBankDetails)) {
-  //     setIsEditing(true);
-  //   } else {
-  //     setIsEditing(false);
-  //   }
-  // }, [reimbursementBankDetails]);
 
   const useFormMethods = useForm<ReimbursementBankInfo>({
     mode: "onChange",
@@ -106,7 +98,7 @@ const ReimbursementConfirmBank = ({
   } = useFormMethods;
 
   const chkTermsValue = watch("chkTerms");
-  const isFormReady = !isEditing || (isValid && chkTermsValue);
+  const isFormReady = !isEditingBanks || (isValid && chkTermsValue);
 
   const accountNameField: MNFormInputProps = {
     label: "Account Name",
@@ -145,7 +137,7 @@ const ReimbursementConfirmBank = ({
       hideArrows: true,
       queryLoading: loadingBanks,
       rules: {
-        required: "Select Bank Name",
+        required: "Invalid Bank Name",
       },
       selectOptions: [], // still empty by default
       onSearch: (query: string) =>
@@ -184,7 +176,7 @@ const ReimbursementConfirmBank = ({
     } catch (error) {
       console.error("Error saving bank details:", error);
     }
-    setIsEditing(false);
+    setIsEditingBanks(false);
     setCurrentStep(currentStep + 1);
     setDisplayCurrentStep(displayCurrentStep + 1);
   });
@@ -193,7 +185,9 @@ const ReimbursementConfirmBank = ({
     return (
       <FormProvider {...useFormMethods}>
         <div className="mn-flex gap-16 column confirm-bank-details">
-          <MNFormSearchAutoComplete {...bankNameField} />
+          <div className="bank-name-field">
+            <MNFormSearchAutoComplete {...bankNameField} />
+          </div>
           <MNFormInput {...accountNumberField} />
           <MNFormInput {...accountNameField} />
         </div>
@@ -235,7 +229,7 @@ const ReimbursementConfirmBank = ({
       updateSwiperHeight?.();
     }, 100);
     return () => clearTimeout(timeout);
-  }, [isEditing]);
+  }, [isEditingBanks]);
 
   return (
     <div
@@ -253,11 +247,15 @@ const ReimbursementConfirmBank = ({
         </IonLabel>
       </div>
 
-      {!isEmpty(reimbursementBankDetails) && !isEditing ? (
+      {!isEmpty(reimbursementBankDetails) && !isEditingBanks ? (
         <>
           <BankInfo />
           <div className="confim-bank-edit">
-            <a onClick={() => setIsEditing(true)}> Edit my bank information </a>
+            <a 
+              onClick={() => {
+                setIsEditingBanks(true);
+              }}> 
+              Edit my bank information </a>
           </div>
         </>
       ) : (
@@ -275,7 +273,7 @@ const ReimbursementConfirmBank = ({
           {" "}
           <IonLabel className="next-text">
             {" "}
-            {isEditing ? "Save" : "Next"}{" "}
+            {isEditingBanks ? "Save" : "Next"}{" "}
           </IonLabel>
         </MNButton>
         <MNButton
@@ -285,7 +283,7 @@ const ReimbursementConfirmBank = ({
           onClick={() => {
             setCurrentStep(currentStep - 1);
             setDisplayCurrentStep(displayCurrentStep - 1);
-            // setIsEditing(false);
+            setIsEditingBanks(false);
           }}
         >
           {" "}
