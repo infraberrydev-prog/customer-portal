@@ -22,6 +22,7 @@ import { useWindowSize } from "react-use";
 import { useFormsStore } from "../../../stores/global/forms";
 import { get } from "lodash";
 import { iFormSearchDropdownProps } from "../../../types/Global/global";
+import { useReimbursementRequestInfoStore } from "pages/InApp/Reimbursement/ReimbursementRequest/useReimbursmentRequestInfoStore";
 
 export interface MNFormSearchAutoCompleteProps {
   name: string;
@@ -75,6 +76,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   const formLoading = useFormsStore((state) => state.formLoading);
   // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
   const hasErrors = !!get(errors, name);
+  const { isEditingBanks } = useReimbursementRequestInfoStore();
 
   const errorMessage = !isEmpty(get(errors, `${name}.message`))
     ? get(errors, `${name}.message`)
@@ -198,7 +200,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                       } else {
                         setError(name, {
                           type: "required",
-                          message: "Select Bank Name",
+                          // message: "Select Bank Name",
+                          message: "No matching results",
                         });
                       }
                     } else if (!isEmpty(value) && typeof value === "string") {
@@ -278,7 +281,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   {!queryLoading && options.length === 0 && (
                     <div className="mn-search-item">
                       <IonLabel className="mn-search-item-label dark">
-                        Invalid bank name.
+                        {isEditingBanks ? "Invalid bank name" : "No results found" }
                       </IonLabel>
                     </div>
                   )}

@@ -58,23 +58,29 @@
     width: 100%;
     align-items: center;
 
-    // background-color: red;
-
     .mm-loa-container-swiper {
       background-color: white;
       border-radius: 10px;
       border: solid 1px #d6d7d8;
       width: 100%;
-      // max-width: 680px;
+      padding: 24px 0 4px 0;
+      
       &.mobile,
       &.tablet {
         padding: 16px 0 4px 0;
       }
 
-      &.laptop {
-        padding: 24px 0 4px 0;
-        max-width: 680px;
+      &.request-sent {
+        &.laptop {
+          max-width: 75%;
+          padding: 8px 24px 0 24px;
+        }
+        &.tablet {
+          max-width: 80%;
+        }
       }
+
+     
 
       .mm-progress-stepper-wrapper {
         width: 100%;

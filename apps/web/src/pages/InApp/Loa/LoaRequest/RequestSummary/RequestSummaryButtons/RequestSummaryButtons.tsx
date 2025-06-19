@@ -22,6 +22,7 @@ const RequestSummaryButtons = () => {
         className={!isMobile ? 'desktop-continue-button' : ''}
         onClick={() => {
           handleNext();
+          setCurrentStep(currentStep + 1);
         }}
       >
         <IonLabel className="next-text">Submit</IonLabel>

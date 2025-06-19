@@ -28,21 +28,19 @@ const ReimbursementRequest = () => {
   );
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const { 
-    currentStep, 
-    setCurrentStep, 
+  const {
+    currentStep,
+    setCurrentStep,
     totalSteps,
     displayCurrentStep,
     setDisplayCurrentStep,
     displayTotalSteps,
   } = useMNProgressStepperStore();
-
-  const { 
-    reimbursementSteps, 
+  const {
+    reimbursementSteps,
     setReimbursementSteps,
     cleanUpStore,
   } = useReimbursementRequestInfoStore();
-
   const defaultSteps = [
     ReimbursementHome,
     ReimbursementConfirmDetails,
@@ -52,6 +50,7 @@ const ReimbursementRequest = () => {
     ReimbursementRequestSummary,
     ReimbursementRequestSent,
   ];
+   const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
     if (swiperInstance && currentStep >= 0) {
@@ -69,7 +68,10 @@ const ReimbursementRequest = () => {
 
   // Function to update swiper height
   const updateSwiperHeight = () => {
-    if (swiperInstance) {
+    if (swiperInstance && 
+        swiperInstance.params &&
+        typeof swiperInstance.updateAutoHeight === "function"
+    ) {
       swiperInstance.updateAutoHeight();
     }
   };
@@ -81,6 +83,11 @@ const ReimbursementRequest = () => {
         setCurrentStep(1);
         setDisplayCurrentStep(1);
       }
+    }
+    if (currentStep > totalSteps) {
+      setRequestSent(true);
+    } else {
+      setRequestSent(false);
     }
   }, [defaultSteps, reimbursementSteps]);
 
@@ -99,25 +106,27 @@ const ReimbursementRequest = () => {
           className="mm-reimbursement-back-btn"
           onClick={() => {
             showDialog({
-              dialogComponent: (
-                <CancelRequestDialog />
-              ),
+              dialogComponent: <CancelRequestDialog />,
               hideCloseBtn: true,
             });
           }}
         >
           <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
-          Back 
+          Back
         </IonLabel>
         <div className="mm-reimbursement-container">
-          <div className={`mm-reimbursement-container-swiper ${breakpoint}`}>
+          <div
+            className={
+              `mm-reimbursement-container-swiper 
+              ${requestSent ? "request-sent" : ""} ${breakpoint}`}
+          >
             {((isDependentAccount && currentStep <= totalSteps) ||
-              (currentStep != 0 && currentStep <= totalSteps)) && 
-              (displayCurrentStep <= displayTotalSteps) && (
-              <div className="mm-progress-stepper-wrapper">
-                <MNProgressStepper />
-              </div>
-            )}
+              (currentStep != 0 && currentStep <= totalSteps)) &&
+              displayCurrentStep <= displayTotalSteps && (
+                <div className="mm-progress-stepper-wrapper">
+                  <MNProgressStepper />
+                </div>
+              )}
             <Swiper
               className="swiper-setup-profile"
               ref={swiper}

@@ -7,21 +7,21 @@
   min-height: calc(100vh - 144px);
   padding: 16px;
 
+  &.laptop {
+    padding: 24px;
+  }
+
+  &.mobile,
+  &.tablet {
+    max-width: 100%;
+  }
+
   .mm-reimbursement-back-btn {
     display: flex;
     justify-content: flex-start;
     align-items: center;
     font-weight: 600;
     column-gap: 8px;
-  }
-
-  &.laptop {
-    padding: 24px;
-  }
-  &.mobile,
-  &.tablet {
-    max-width: 100%;
-    padding: 16px;
   }
 
   .mm-reimbursement-container {
@@ -38,9 +38,16 @@
       border: solid 1px #d6d7d8;
       padding: 24px 0 4px 0;
       width: 100%;
+      height: auto;
       //max-width: 680px;
-      &.laptop {
-        max-width: 680px;
+      &.request-sent {
+        &.laptop {
+          max-width: 75%;
+          padding: 8px 24px 0 24px;
+        }
+        &.tablet {
+          max-width: 80%;
+        }
       }
       .mm-progress-stepper-wrapper {
         width: 100%;

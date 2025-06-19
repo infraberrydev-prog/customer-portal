@@ -30,8 +30,8 @@ interface ProcessedDocument {
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const { 
-    currentStep, 
+  const {
+    currentStep,
     setCurrentStep,
     displayCurrentStep,
     setDisplayCurrentStep,
@@ -154,7 +154,7 @@ const ReimbursementRequestSummary = ({
         .join("");
 
       const emailTemplate = `
-      <p><b>Test Reimbursement Request,</b></p>
+      <p><b>Test Reimbursement Request</b></p>
       <p>Payor Code: ${authUser?.accountDetails?.payor?.code}</p>
       <p>Payor Name: ${authUser?.accountDetails?.payor?.description}</p>
       <p>Reimbursement Type: ${data?.reimbursementType}</p>
@@ -190,7 +190,9 @@ const ReimbursementRequestSummary = ({
 
       await sendReimbursementRequest({
         from: "testmdflx@yopmail.com",
-        subject: `${authUser?.accountDetails?.payor?.description} Reimbursement Request of ${
+        subject: `${
+          authUser?.accountDetails?.payor?.description
+        } Reimbursement Request of ${
           isDependentAccount
             ? reimbursementConfirmDetailsInfo?.requestor.name
             : authUser?.account.name
@@ -337,7 +339,7 @@ const ReimbursementRequestSummary = ({
             className={!isMobile ? "desktop-continue-button" : ""}
             onClick={() => {
               handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
-              // handleNext();
+              setCurrentStep(currentStep + 1);
             }}
           >
             <IonLabel className="next-text"> Submit </IonLabel>
