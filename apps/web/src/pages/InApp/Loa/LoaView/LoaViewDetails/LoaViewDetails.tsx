@@ -275,15 +275,16 @@ const LoaViewDetails: React.FC = () => {
                   />
                 )}
                 {status.toLowerCase() === "approved" && (
-                  <div className="mn-flex column gap-4">
+                  <div className="mn-flex column gap-8">
                     <IonLabel className="mn-text no-weight-16 medium">
                     You can view your LOA by clicking on the “View LOA” button.
                     </IonLabel>
                     <div className={`mn-flex row gap-4`}>
                       <MNButton
-                        size="medium"
+                        // size="medium"
                         color="primary"
                         fill="outline"
+                        className={breakpoint}
                         onClick={() => {
                         }}
                       >
@@ -291,10 +292,10 @@ const LoaViewDetails: React.FC = () => {
                         <IonLabel className="next-text">View LOA</IonLabel>
                       </MNButton>
                       <MNButton
-                        className=""
                         fill="outline"
                         color="primary"
-                        size="medium"
+                        className={breakpoint}
+                        // size="medium"
                         onClick={() => {
                         }}
                       >
