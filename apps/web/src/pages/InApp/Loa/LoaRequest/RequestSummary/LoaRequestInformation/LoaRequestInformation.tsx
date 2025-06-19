@@ -1,7 +1,7 @@
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import "./LoaRequestInformation.scss";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import dayjs from "dayjs";
+// import dayjs from "dayjs";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 import MNPreviewFile from "components/MNPreviewFile/MNPreviewFile";
 
@@ -17,9 +17,9 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
     return String(value);
   };
 
-  const temporaryFormatDate = (date: string | Date | number): string => {
-    return dayjs(date).format("DD-MMM-YYYY").toUpperCase();
-  };
+  // const temporaryFormatDate = (date: string | Date | number): string => {
+  //   return dayjs(date).format("DD-MMM-YYYY").toUpperCase();
+  // };
 
   const renderLoaRequestInfo = () => {
     if (!loaRequestInfo) return null;
@@ -34,10 +34,10 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
         keyText: "Physician",
         value: loaRequestInfo.physician,
       },
-      {
-        keyText: "Expected Date of Availment",
-        value: temporaryFormatDate(loaRequestInfo.dateOfAvailment),
-      },
+      // {
+      //   keyText: "Expected Date of Availment",
+      //   value: temporaryFormatDate(loaRequestInfo.dateOfAvailment),
+      // },
       { keyText: "Chief Complaint", value: loaRequestInfo.chiefComplaint },
     ];
 
