@@ -82,6 +82,7 @@
   display: flex;
   align-items: center;
   column-gap: 16px;
+  width: -webkit-fill-available;
   .mn-file-icon-ctnr {
     border-radius: 50%;
     background-color: #e6efea;
@@ -102,14 +103,18 @@
     .mn-file-close-btn {
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
       .mn-file-name-label {
         font-size: 14px;
         line-height: 20px;
         font-weight: 400;
+        word-break: break-word;
       }
       .mn-close-btn {
         width: 20px;
         height: 20px;
+        align-self: center;
       }
     }
     .mn-progress-ctnr {

@@ -210,7 +210,7 @@ const ReimbursementConfirmBank = ({
               account information in compliance with the{" "}
               <a
                 className="text-terms-policy"
-                href={`privacy.gov.ph/data-privacy-act`}
+                href={`https://privacy.gov.ph/data-privacy-act/`}
                 target="_blank"
               >
                 Philippines' Data Privacy Act (DPA)
@@ -296,7 +296,10 @@ const ReimbursementConfirmBank = ({
           }}
         >
           {" "}
-          <IonLabel className="previous-text"> Cancel </IonLabel>
+          <IonLabel className="previous-text"> 
+            {" "}
+            {isEditingBanks ? "Cancel" : "Previous"}{" "}
+          </IonLabel>
         </MNButton>
       </div>
     </div>

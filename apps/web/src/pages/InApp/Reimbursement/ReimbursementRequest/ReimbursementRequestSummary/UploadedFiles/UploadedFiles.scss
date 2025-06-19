@@ -21,17 +21,34 @@
   }
   .uploaded-files-content {
     width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    .mn-file-name-label {
-      font-size: 14px;
+    .uploaded-files-content-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      .mn-file-name-label {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        word-break: break-word;
+      }
+      .mn-view-btn {
+        width: 30px;
+        align-self: center;
+        .view-file-icon {
+          width: 25px;
+          height: 25px;
+        }
+      }
     }
-    .mn-view-btn {
-      width: 30px;
-      .view-file-icon {
-        width: 25px;
-        height: 25px;
+    .mn-progress-ctnr {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      column-gap: 16px;
+      .bar {
+        border-radius: 4px;
+        height: 8px;
       }
     }
   }

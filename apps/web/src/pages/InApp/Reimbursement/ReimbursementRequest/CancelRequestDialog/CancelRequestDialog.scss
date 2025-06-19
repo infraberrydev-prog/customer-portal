@@ -4,7 +4,7 @@
   text-align: center;
 
   .cancel-content {
-    margin: 12px 24px 32px 24px;
+    margin: 12px 24px 20px 24px;
   }
 
   .consent-action-btns {
@@ -18,9 +18,29 @@
     --background: #00ADEE;
   }
 
-  &.mobile,
+  .mn-discard-id-btn-red {
+    --background-hover-opacity: 0;
+    --background: #B70000;
+  }
+
   &.tablet {
     padding: 16px;
     width: 100%;
+  }
+
+  &.mobile {
+    padding: 12px 8px 8px 8px;
+    width: 100%;
+    .cancel-content {
+      .mn-flex.column.gap-8.item-center {
+        .mn-content-title.warning {
+          font-size: 20px;
+        }
+      }
+    }
+    .consent-action-btns {
+      padding: 0 12px 4px 12px;
+      column-gap: 4px;
+    }
   }
 }

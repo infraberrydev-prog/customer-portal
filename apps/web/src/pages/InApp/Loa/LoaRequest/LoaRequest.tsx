@@ -67,6 +67,11 @@ const LoaRequest = () => {
       if (isDependentAccount) {
         setCurrentStep(1);
         setTotalSteps(4);
+        setDisplayCurrentStep(-1);
+        setDisplayTotalSteps(2);
+      } else {
+        setCurrentStep(0);
+        setTotalSteps(5);
         setDisplayCurrentStep(-2);
         setDisplayTotalSteps(3);
       }
