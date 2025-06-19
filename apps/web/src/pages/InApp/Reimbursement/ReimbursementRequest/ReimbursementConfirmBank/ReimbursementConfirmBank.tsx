@@ -207,7 +207,7 @@ const ReimbursementConfirmBank = ({
               account information in compliance with the{" "}
               <a
                 className="text-terms-policy"
-                href={`privacy.gov.ph/data-privacy-act`}
+                href={`https://privacy.gov.ph/data-privacy-act/`}
                 target="_blank"
               >
                 Philippines' Data Privacy Act (DPA)
