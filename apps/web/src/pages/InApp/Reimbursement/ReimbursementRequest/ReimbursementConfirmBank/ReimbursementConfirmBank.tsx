@@ -148,7 +148,7 @@ const ReimbursementConfirmBank = ({
       hideArrows: true,
       queryLoading: loadingBanks,
       rules: {
-        required: "Select Bank Name",
+        required: "Invalid Bank Name",
       },
       selectOptions: [], // still empty by default
       onSearch: (query: string) =>

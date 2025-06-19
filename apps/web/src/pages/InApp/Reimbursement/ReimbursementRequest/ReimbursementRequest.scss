@@ -33,16 +33,15 @@
     align-items: center;
 
     .mm-reimbursement-container-swiper {
-      &.laptop {
-        max-width: 680px;
-      }
       background-color: white;
       border-radius: 10px;
       border: solid 1px #d6d7d8;
       padding: 24px 0 4px 0;
       width: 100%;
       //max-width: 680px;
-
+      &.laptop {
+        max-width: 680px;
+      }
       .mm-progress-stepper-wrapper {
         width: 100%;
         padding: 8px 24px 0 24px;
