@@ -1,5 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFormSearchDropdownProps } from "types/Global/global";
+import { SubmitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 
 export interface ReimbursementType {
   title: string;
@@ -210,6 +211,9 @@ export interface State {
   submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
 
+  submitReimbursementBEInfo: SubmitReimbursementBERequest | null;
+  setSubmitReimbursementBEInfo: (summary: SubmitReimbursementBERequest) => void;
+
   selectedExternalId: string | null;
   setSelectedExternalId: (selectedExternalId: string | null) => void;
 
@@ -261,6 +265,10 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setSubmitReimbursementInfo: (summary) =>
       set({ submitReimbursementInfo: summary }),
 
+    submitReimbursementBEInfo: null,
+    setSubmitReimbursementBEInfo: (summary) =>
+      set({ submitReimbursementBEInfo: summary }),
+
     selectedExternalId: null,
     setSelectedExternalId: (selectedExternalId: string | null) =>
       set({ selectedExternalId }),
@@ -274,6 +282,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         reimbursementBankDetailsInfo: null,
         reimbursementRequestType: null,
         submitReimbursementInfo: null,
+        submitReimbursementBEInfo: null,
         uploadedDocuments: null,
         generateIsClicked: false,
         selectedExternalId: null,
