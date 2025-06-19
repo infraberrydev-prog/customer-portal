@@ -14,6 +14,9 @@
   }
   .mm-loa-search {
     //flex-wrap: wrap;
+    .laptop {
+      height: 100%;
+    }
 
     .mn-search-input {
       padding: 0;
@@ -69,4 +72,8 @@
       flex-direction: column;
     }
   }
+}
+
+.loa-no-data {
+  min-height: 436px;
 }
