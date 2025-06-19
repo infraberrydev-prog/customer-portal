@@ -241,6 +241,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           {breakpoint === "laptop" && isOona && (
             <div className="filter-by bold">Filter By</div>
           )}
+
           <div className="mn-flex gap-16 column filter-section">
             {topChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
@@ -251,7 +252,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 >
                   {catItem.categoryFilterLabel}
                 </div>
-                <div className="filter-checkbox-list medium" key={elemId}>
+                <div className="filter-checkbox-list" key={elemId}>
                   {catItem.categoriesCheck?.map((chkbox, x) => (
                     <MNFormCheckbox key={x} {...chkbox} />
                   ))}
@@ -340,7 +341,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               mode="ios"
               backdropDismiss={true}
               breakpoints={[0.25, 0.75, 1]}
-              initialBreakpoint={1}
+              initialBreakpoint={0.5}
             >
               <IonHeader translucent>
                 <IonToolbar>
@@ -416,14 +417,11 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             className="mn-dt-filter-modal"
             mode="ios"
             breakpoints={[0.25, 0.75, 1]}
-            initialBreakpoint={0.5}
+            initialBreakpoint={1}
           >
             <IonHeader translucent>
               <IonToolbar className="mn-dt-filter-modal-header">
-                <IonTitle
-                  slot="start"
-                  className={`mn-dt-filter-modal-title ${isOona && "isOona"}`}
-                >
+                <IonTitle slot="start" className="mn-dt-filter-modal-title">
                   Filter
                 </IonTitle>
                 <IonButton
