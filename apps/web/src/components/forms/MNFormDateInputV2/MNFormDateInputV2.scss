@@ -17,6 +17,10 @@
       margin-bottom: 4px;
       line-height: 16px;
     }
+    &.isOona {
+      font-weight: 600;
+      color: #60656d;
+    }
     .required {
       color: var(--ion-color-danger);
       margin-left: 4px;

@@ -16,6 +16,7 @@ import { useFormsStore } from "../../../stores/global/forms";
 import CustomSelect from "./CustomSelect/CustomSelect";
 import { useWindowSize } from "react-use";
 import { DatePicker } from "assets/index";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 // Enable strict format parsing in dayjs
 dayjs.extend(customParseFormat);
@@ -79,6 +80,7 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
   const [typedValue, setTypedValue] = useState("");
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const datePickerRef = useRef<HTMLDivElement>(null);
+  const { isOona } = useSubdomainStore();
 
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [month, setMonth] = useState<Date>(new Date());
@@ -189,7 +191,9 @@ export const MNFormDateInputV2: React.FC<MNFormDateInputV2Props> = ({
                 className={`${
                   useCustomLabel
                     ? "mn-form-date-input-v2-label"
-                    : `mn-input-label ${isSmallDevice && "isSmallDevice"}`
+                    : `mn-input-label ${isSmallDevice && "isSmallDevice"} ${
+                        isOona && "isOona"
+                      }`
                 }`}
               >
                 {label}

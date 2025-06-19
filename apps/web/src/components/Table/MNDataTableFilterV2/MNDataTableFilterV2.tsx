@@ -238,13 +238,18 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return (
       <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
+          {breakpoint !== "laptop" ? (
+            <div className="filter-by bold">Filter</div>
+          ) : (
+            isOona && <div className="filter-by bold">Filter By</div>
+          )}
           <div className="mn-flex gap-16 column filter-section">
             {topChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
-                <div className="filter-content-header">
+                <div className="filter-content-header bold">
                   {catItem.categoryFilterLabel}
                 </div>
-                <div className="filter-checkbox-list" key={elemId}>
+                <div className="filter-checkbox-list medium" key={elemId}>
                   {catItem.categoriesCheck?.map((chkbox, x) => (
                     <MNFormCheckbox key={x} {...chkbox} />
                   ))}
@@ -253,7 +258,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             ))}
           </div>
           <div className="mn-flex gap-16 column filter-section">
-            <div className="filter-content-header">
+            <div className="filter-content-header bold">
               {isOona ? "Date of Request" : "Date Range"}
             </div>
             <div className="mn-flex column item-center gap-16 mn-date-ctnr">
@@ -270,7 +275,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           <div className="mn-flex gap-16 column">
             {bottomChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
-                <div className="filter-content-header">
+                <div className="filter-content-header bold">
                   {catItem.categoryFilterLabel}
                 </div>
                 <div className="filter-checkbox-list" key={elemId}>
@@ -283,8 +288,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           </div>
         </FormProvider>
         <div className="filter-action-btns">
-          <MNButton fill="outline" color="primary" onClick={resetFields}>
-            Reset
+          <MNButton
+            fill="outline"
+            {...(isOona ? { className: "neutral" } : { color: "primary" })}
+            onClick={resetFields}
+          >
+            <IonLabel className={isOona ? "filter-action-btns-text" : ""}>
+              Reset
+            </IonLabel>
           </MNButton>
           <MNButton
             disabled={isApplyButtonDisabled()}

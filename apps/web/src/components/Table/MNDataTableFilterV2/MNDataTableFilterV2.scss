@@ -19,7 +19,7 @@
     &.tablet {
       width: 50%;
     }
-    
+
     .mn-sort-mobile-btn {
       color: #475467;
       .mn-dt-sort-arrow {
@@ -149,6 +149,12 @@
     background-color: #ffffff;
     box-shadow: 0px 0px 8px 0px #00000029;
     margin-top: 32px;
+
+    .filter-by {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e3e4e5;
+    }
   }
 
   .mn-dt-list-ctn {
@@ -175,7 +181,6 @@
     padding-bottom: 32px;
   }
 }
-
 
 ion-popover.table-filter-container {
   --heigth: 576px !important;
@@ -232,7 +237,7 @@ ion-popover.table-filter-container {
     font-size: 14px;
     font-weight: 600;
     padding-bottom: 8px;
-    border-bottom: 2px solid #D6D7D8;
+    border-bottom: 2px solid #d6d7d8;
     text-align: left;
   }
 
@@ -248,9 +253,9 @@ ion-popover.table-filter-container {
   display: flex;
   flex-direction: column;
   .mn-button.mn-sort-option-btn {
-    color: #1F2328;
+    color: #1f2328;
     padding: 0;
-    margin: 0; 
+    margin: 0;
   }
 }
 
@@ -283,6 +288,9 @@ ion-modal {
           }
         }
       }
+    }
+    .filter-action-btns-text {
+      color: #383f49;
     }
   }
 }

@@ -244,7 +244,9 @@ const ReimbursementConfirmBank = ({
       <div className="confirm-bank-form-title-desc dark">
         <IonLabel className="confirm-bank-form-title mn-font-lg bold">
           {" "}
-          Confirm Bank Information{" "}
+          {!isEmpty(reimbursementBankDetails) && !isEditing
+            ? `Confirm Bank Information ${" "}`
+            : "Edit Bank Information"}
         </IonLabel>
         <IonLabel className="mn-text description">
           {" "}
