@@ -94,8 +94,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
 
   const DEFAULT_SORT_OPTIONS = useMemo(() => {
     const options: iFormSearchDropdownProps[] = [
-      { label: "Newest to oldest", value: "new-old" },
-      { label: "Oldest to newest", value: "old-new" },
+      { label: "Newest to oldest", value: "asc" },
+      { label: "Oldest to newest", value: "desc" },
     ];
 
     if (!isOona) {
@@ -114,17 +114,31 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
 
     if (filterData && onFilterSubmitted) {
-      const checkboxList: string[] = [];
+      const claimTypeList: string[] = [];
+      const statusTypeList: string[] = [];
+
+      // Get all claim type names for checking
+      const claimTypeNames =
+        topChkBoxList?.[0].categoriesCheck.map((item) => item.name) || [];
+
       Object.entries(filterData).forEach(([key, value]) => {
         if (key !== "dateFrom" && key !== "dateTo" && value) {
-          checkboxList.push(key);
+          // Check if the key belongs to claim types
+          if (claimTypeNames.includes(key)) {
+            claimTypeList.push(key);
+          } else {
+            statusTypeList.push(key);
+          }
         }
       });
+
       const payload = {
         dateFrom: filterData.dateFrom || "",
         dateTo: filterData.dateTo || "",
-        list: checkboxList.join(","),
+        claimTypes: claimTypeList.join(","),
+        statusTypes: statusTypeList.join(","),
       };
+
       if (onFilterSubmitted) {
         onFilterSubmitted(!isEmpty(filterData) ? payload : null);
       }

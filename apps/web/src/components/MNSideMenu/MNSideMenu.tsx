@@ -17,8 +17,8 @@ const MNSideMenu = () => {
   const { appSettings } = useAppSettingsStore();
   const location = useLocation();
   const { goTo } = useNavigateAnimation();
-  const appEnv = import.meta.env.VITE_APP_MODE;
-  console.log("appEnv --- ", appEnv);
+  // const appEnv = import.meta.env.VITE_APP_MODE;
+  // console.log("appEnv --- ", appEnv);
   return breakpoint === "laptop" ? (
     <div className="mn-sidemenu">
       <div className="mn-sidemenu-ctnr">
