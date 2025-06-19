@@ -287,7 +287,10 @@ const ReimbursementConfirmBank = ({
           }}
         >
           {" "}
-          <IonLabel className="previous-text"> Cancel </IonLabel>
+          <IonLabel className="previous-text"> 
+            {" "}
+            {isEditingBanks ? "Cancel" : "Previous"}{" "}
+          </IonLabel>
         </MNButton>
       </div>
     </div>
