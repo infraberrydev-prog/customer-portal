@@ -10,21 +10,22 @@ import {
   ReimbursementDocuments,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
-
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);
-  const { 
-    currentStep, 
+  const {
+    currentStep,
     setCurrentStep,
     displayCurrentStep,
-    setDisplayCurrentStep, 
+    setDisplayCurrentStep,
   } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
-  const { reimbursementRequestType, setUploadedDocuments } =
-    useReimbursementRequestInfoStore();
+  const { 
+    reimbursementRequestType, 
+    setUploadedDocuments, 
+  } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   const methods = useForm<ReimbursementDocuments>({

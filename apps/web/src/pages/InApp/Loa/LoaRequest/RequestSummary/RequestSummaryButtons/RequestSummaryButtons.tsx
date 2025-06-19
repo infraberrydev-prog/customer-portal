@@ -3,12 +3,15 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import "./RequestSummaryButtons.scss";
 import { useBreakpoint } from "utils/global";
+import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 
 const RequestSummaryButtons = () => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { currentStep, setCurrentStep, } = useMNProgressStepperStore();
+  const {submitLoaInfo} = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
   const handleNext = () => {
+console.log(submitLoaInfo,'--submitted loa structure')
     setCurrentStep(currentStep + 1);
   };
 
@@ -22,6 +25,7 @@ const RequestSummaryButtons = () => {
         className={!isMobile ? 'desktop-continue-button' : ''}
         onClick={() => {
           handleNext();
+          setCurrentStep(currentStep + 1);
         }}
       >
         <IonLabel className="next-text">Submit</IonLabel>
