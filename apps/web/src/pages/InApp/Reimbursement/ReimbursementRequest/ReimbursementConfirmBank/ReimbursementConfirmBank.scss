@@ -4,6 +4,17 @@
 
   &.laptop {
     padding: 24px 36px;
+    .bank-info {
+      .bank-info-details {
+        .row-item {
+          .mn-ellipsis {
+            &.mn-text {
+              width: max-content;
+            }
+          }
+        }
+      }
+    }
   }
 
   .mn-flex.gap-8.column {
@@ -74,6 +85,18 @@
           text-decoration: none;
           cursor: pointer;
           color: #13adea;
+        }
+      }
+    }
+  }
+
+  .bank-info {
+    .bank-info-details {
+      .row-item {
+        .mn-ellipsis {
+          &.mn-text {
+            text-wrap: wrap;
+          }
         }
       }
     }
