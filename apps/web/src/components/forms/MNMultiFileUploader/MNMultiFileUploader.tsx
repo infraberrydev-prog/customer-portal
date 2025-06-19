@@ -1,3 +1,4 @@
+import "./MNMultiFileUploader.scss";
 import React, { useEffect, useRef, useState } from "react";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import {
@@ -9,10 +10,9 @@ import {
 } from "@ionic/react";
 import { add, documentOutline } from "ionicons/icons";
 import { useFormsStore } from "../../../stores/global/forms";
-
-import "./MNMultiFileUploader.scss";
 import { MNButton } from "../../MNButton/MNButton";
 import { TrashIcon, UploadCloud } from "assets/index";
+import { formatFileSize } from "utils/lib/common";
 
 export interface UploadedFile {
   id: string;
@@ -60,11 +60,6 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     showRequiredMarker,
     ...remainingProps
   } = props;
-
-  const formatFileSize = (size: number) => {
-    const fileSizeInKB = (size / 1024).toFixed(2);
-    return `${fileSizeInKB} KB`;
-  };
 
   const validateFiles = (files: FileList | null) => {
     if (files) {

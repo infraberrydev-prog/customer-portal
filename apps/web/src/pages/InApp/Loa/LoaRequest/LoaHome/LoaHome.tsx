@@ -55,7 +55,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const handleNext = () => {
     if (selectedIndex !== null) {
       setCurrentStep(1);
-      setTotalSteps(5);
+      setTotalSteps(4);
       setDisplayCurrentStep(-1);
       setDisplayTotalSteps(3);
     }
