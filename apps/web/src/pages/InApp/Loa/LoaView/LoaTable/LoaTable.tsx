@@ -1,5 +1,9 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
-import { LoaRequestIcon, NoLoaFound } from "assets/index";
+import {
+  LoaRequestIcon,
+  // NoLoaFound,
+  NoResultsLoaReimbursement,
+} from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 // import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
@@ -12,7 +16,7 @@ import "./LoaTable.scss";
 // import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
-import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+// import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import MNDataTable from "components/Table/MNDataTable/MNDataTable";
@@ -20,89 +24,90 @@ import { ViewLoaColumns } from "./Columns";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigate } from "react-router-dom";
+import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 
 const sampleLoaData: iLoaDetails[] = [
-  {
-    memberName: "Joshua Miguel Abordo",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4001",
-    dateOfRequest: "29-JAN-2025",
-    status: "Submitted",
-  },
-  {
-    memberName: "Jane Smith",
-    accountType: "Dependent",
-    claimType: "Consultation",
-    claimNumber: "4002",
-    dateOfRequest: "29-JAN-2025",
-    status: "Approved",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4003",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Jane Smith",
-    accountType: "Dependent",
-    claimType: "Consultation",
-    claimNumber: "4005",
-    dateOfRequest: "29-JAN-2025",
-    status: "Approved",
-  },
-  {
-    memberName: "Jane Smith",
-    accountType: "Dependent",
-    claimType: "Consultation",
-    claimNumber: "4006",
-    dateOfRequest: "29-JAN-2025",
-    status: "Approved",
-  },
-  //
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4007",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4008",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4009",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4010",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
-  {
-    memberName: "Mike Johnson",
-    accountType: "Primary",
-    claimType: "Procedure",
-    claimNumber: "4011",
-    dateOfRequest: "29-JAN-2025",
-    status: "Declined",
-  },
+  // {
+  //   memberName: "Joshua Miguel Abordo",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4001",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Submitted",
+  // },
+  // {
+  //   memberName: "Jane Smith",
+  //   accountType: "Dependent",
+  //   claimType: "Consultation",
+  //   claimNumber: "4002",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Approved",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4003",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Jane Smith",
+  //   accountType: "Dependent",
+  //   claimType: "Consultation",
+  //   claimNumber: "4005",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Approved",
+  // },
+  // {
+  //   memberName: "Jane Smith",
+  //   accountType: "Dependent",
+  //   claimType: "Consultation",
+  //   claimNumber: "4006",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Approved",
+  // },
+  // //
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4007",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4008",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4009",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4010",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
+  // {
+  //   memberName: "Mike Johnson",
+  //   accountType: "Primary",
+  //   claimType: "Procedure",
+  //   claimNumber: "4011",
+  //   dateOfRequest: "29-JAN-2025",
+  //   status: "Declined",
+  // },
 ];
 
 const coverageType = [
@@ -176,17 +181,27 @@ const LoaTable = () => {
   //   console.log("breakpoint:", breakpoint);
   // }, [isMobile, breakpoint]);
 
-  const renderNoData = (
+  // const renderNoData = (
+  //   <>
+  //     <div className="mn-flex gap-8 column loa-no-data">
+  //       <MNNoDataAvailable
+  //         icon={<NoLoaFound />}
+  //         text="No reimbursement request available."
+  //         isLoaReimbursement={true}
+  //       />
+  //     </div>
+  //   </>
+  // );
+
+  const renderNoResults = (
     <>
       <div className="mn-flex gap-8 column loa-no-data">
-        <MNNoDataAvailable
-          icon={<NoLoaFound />}
-          text="LOA Not Found"
-          description="Would you like to Request LOA?"
+        <MNNoResultsAvailable
+          icon={<NoResultsLoaReimbursement />}
+          text="No results found."
+          description="Please adjust your search criteria and filters, then try again."
+          isLoaReimbursement={true}
         />
-        <MNButton className="neutral" fill="outline" size="medium">
-          <IonLabel className="previous-text">Yes, Request LOA</IonLabel>
-        </MNButton>
       </div>
     </>
   );
@@ -201,47 +216,80 @@ const LoaTable = () => {
     });
   };
 
-  const renderTable = isMobile ? (
-    <>
-      {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
-      <div className="mm-loa-search mn-flex row item-center between gap-8">
-        <IonSearchbar
-          placeholder="Search Member Name"
-          className={`mn-search-input at-search-input ${breakpoint}`}
-          onIonInput={({ detail: { value } }) => {
-            handleSetPage(1);
-            handleSetSearchValue(value ?? "");
-          }}
-          value={searchValue}
-          maxlength={DEFAULT_MAX}
-        />
+  const searchbar = (
+    <IonSearchbar
+      placeholder="Search Member Name"
+      className={`mn-search-input at-search-input ${breakpoint}`}
+      value={searchValue}
+      maxlength={DEFAULT_MAX}
+      onIonInput={({ detail: { value } }) => {
+        handleSetPage(1);
+        handleSetSearchValue(value ?? "");
+      }}
+    />
+  );
 
-        <MNDataTableFilterV2
-          topChkBoxList={coverageType}
-          bottomChkBoxList={statusType}
-          hideDateRange={true}
-          onFilterSubmitted={(filters) => {
-            console.log(filters);
-            // Handle filter submission
-          }}
-          handleSelectedSort={(sortOption) => {
-            // Handle sort selection
-            console.log(sortOption);
-          }}
-        />
-        <MNButton
-          className={`loa-button ${breakpoint}`}
-          onClick={() => {
-            goTo(ROUTES_URL.loa.request);
-          }}
-        >
-          <LoaRequestIcon className="loa-request-icon" />
-          Request LOA
-        </MNButton>
-      </div>
-      <div className="mn-flex gap-16 column">
-        {sampleLoaData?.length ? ( // to do: update when api is ready
+  const filter = (
+    <MNDataTableFilterV2
+      topChkBoxList={coverageType}
+      bottomChkBoxList={statusType}
+      hideDateRange
+      onFilterSubmitted={(filters) => console.log(filters)}
+      handleSelectedSort={(sortOption) => console.log(sortOption)}
+    />
+  );
+
+  const requestButton = (
+    <MNButton
+      className={`loa-button ${breakpoint}`}
+      onClick={() => goTo(ROUTES_URL.loa.request)}
+    >
+      <LoaRequestIcon className="loa-request-icon" />
+      Request LOA
+    </MNButton>
+  );
+
+  const pagination = (
+    <MNPagination
+      totalRows={200}
+      currentPage={page ?? 1}
+      totalPages={10}
+      displayPerPage={10}
+      onNextPage={handleNextPage}
+      onPrevPage={handlePrevPage}
+      onPageClick={handPageClick}
+    />
+  );
+
+  const renderTable = (
+    <>
+      <div
+        className={
+          isMobile
+            ? "mm-loa-search mn-flex row item-center between gap-8"
+            : "mm-loa-search mn-flex item-center between"
+        }
+      >
+        {isMobile ? (
           <>
+            {searchbar}
+            {filter}
+            {requestButton}
+          </>
+        ) : (
+          <>
+            <div className="mm-loa-search-left mn-flex row">
+              {searchbar}
+              {filter}
+            </div>
+            {requestButton}
+          </>
+        )}
+      </div>
+
+      {sampleLoaData?.length ? (
+        isMobile ? (
+          <div className="mn-flex gap-16 column">
             {sampleLoaData.map((loa, index) => (
               <MNButton
                 key={index}
@@ -263,7 +311,6 @@ const LoaTable = () => {
                     {loa.dateOfRequest}
                   </IonLabel>
                 </div>
-
                 <IonLabel
                   className={`mn-status-container ${loa.status.toLowerCase()}`}
                 >
@@ -271,73 +318,17 @@ const LoaTable = () => {
                 </IonLabel>
               </MNButton>
             ))}
-
-            <MNPagination
-              totalRows={200}
-              currentPage={page ?? 1}
-              totalPages={10}
-              onNextPage={handleNextPage}
-              onPrevPage={handlePrevPage}
-              onPageClick={handPageClick}
-              displayPerPage={10}
-            />
-          </>
+            {pagination}
+          </div>
         ) : (
-          renderNoData
-        )}
-      </div>
-    </>
-  ) : (
-    <>
-      <div className="reimbursement-search mn-flex item-center between">
-        <div className="mm-loa-search-left mn-flex row">
-          <IonSearchbar
-            placeholder="Search Member Name"
-            className="mn-search-input at-search-input"
-            onIonInput={({ detail: { value } }) => {
-              handleSetPage(1);
-              handleSetSearchValue(value ?? "");
-            }}
-            value={searchValue}
-            maxlength={DEFAULT_MAX}
-          />
-
-          <MNDataTableFilterV2
-            topChkBoxList={coverageType}
-            bottomChkBoxList={statusType}
-            hideDateRange={true}
-            onFilterSubmitted={(filters) => {
-              console.log(filters);
-              // Handle filter submission
-            }}
-            handleSelectedSort={(sortOption) => {
-              // Handle sort selection
-              console.log(sortOption);
-            }}
-          />
-        </div>
-
-        <MNButton
-          className={`loa-button ${breakpoint}`}
-          onClick={() => {
-            goTo(ROUTES_URL.loa.request);
-          }}
-        >
-          <LoaRequestIcon className="loa-request-icon" />
-          Request LOA
-        </MNButton>
-      </div>
-      <MNDataTable columns={ViewLoaColumns} data={sampleLoaData} />
-
-      <MNPagination
-        totalRows={200}
-        currentPage={page ?? 1}
-        totalPages={10}
-        onNextPage={handleNextPage}
-        onPrevPage={handlePrevPage}
-        onPageClick={handPageClick}
-        displayPerPage={10}
-      ></MNPagination>
+          <>
+            <MNDataTable columns={ViewLoaColumns} data={sampleLoaData} />
+            {pagination}
+          </>
+        )
+      ) : (
+        renderNoResults
+      )}
     </>
   );
 
