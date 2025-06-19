@@ -29,6 +29,7 @@ import TransactionNoDataIcon from "./transaction-no-data-icon.svg?react";
 import SortUpDownArrowIcon from "./sort-updown-arrow.svg?react";
 import InfoBlueCircleIcon from "./info-blue-icon.svg?react";
 import InfoYellowCircleIcon from "./info-yellow-icon.svg?react";
+import InfoRedCircleIcon from "./info-red-icon.svg?react";
 import SettingNoDataIcon from "./setting-no-data-icon.svg?react";
 import NoSearchResult from "./no-search-result.svg?react";
 import DisburseCoinNumber from "./disburse-coin-number.svg?react";
@@ -118,6 +119,7 @@ export {
   SortUpDownArrowIcon,
   InfoBlueCircleIcon,
   InfoYellowCircleIcon,
+  InfoRedCircleIcon,
   SettingNoDataIcon,
   NoSearchResult,
   DisburseCoinNumber,
