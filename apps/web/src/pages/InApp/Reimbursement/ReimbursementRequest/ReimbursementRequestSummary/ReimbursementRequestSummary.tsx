@@ -1,7 +1,6 @@
 import "./ReimbursementRequestSummary.scss";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
-// import { iReimbursementMemberDetails, dummyMemberDetails } from "../dummy";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import {
   iSubmitReimbursementForm,
@@ -58,7 +57,6 @@ const ReimbursementRequestSummary = ({
     submitReimbursementBEInfo,
     selectedExternalId,
   } = useReimbursementRequestInfoStore();
-  //const memberDetails: iReimbursementMemberDetails = dummyMemberDetails[0];
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
@@ -105,9 +103,6 @@ const ReimbursementRequestSummary = ({
     uploadedDocuments,
   ]);
 
-  // useEffect(() => {
-  //   console.log(submitReimbursementInfo);
-  // }, [submitReimbursementInfo]);
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
@@ -229,6 +224,7 @@ const ReimbursementRequestSummary = ({
       if (result.success) {
         const emailTemplate = `
       <p><b>Test Reimbursement Request</b></p>
+      <p><b>Reimbursement ID (for Backend): ${result.reimbursementId}</b></p>
       <p>Payor Code: ${authUser?.accountDetails?.payor?.code}</p>
       <p>Payor Name: ${authUser?.accountDetails?.payor?.description}</p>
       <p>Reimbursement Type: ${data?.reimbursementType}</p>
@@ -297,6 +293,7 @@ const ReimbursementRequestSummary = ({
             url: doc.url,
             base64: documentsWithBase64[index].base64,
           })),
+          reimbursementId: result.reimbursementId,
         });
         setCurrentStep(currentStep + 1);
         setDisplayCurrentStep(displayCurrentStep + 1);
@@ -321,9 +318,6 @@ const ReimbursementRequestSummary = ({
     }
   };
 
-  const handles = () => {
-    console.log(submitReimbursementBEInfo, "--hararharhar");
-  };
   return (
     <div
       className={`reimbursement-request-summary-container mn-flex column  ${breakpoint}`}
@@ -422,10 +416,7 @@ const ReimbursementRequestSummary = ({
             className={!isMobile ? "desktop-continue-button" : ""}
             onClick={() => {
               handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
-              handles();
               // setCurrentStep(currentStep + 1);
-              // console.log(submitReimbursementInfo,'--1');
-              // console.log(reimbursementConfirmDetailsInfo,'--2');
             }}
           >
             <IonLabel className="next-text"> Submit </IonLabel>

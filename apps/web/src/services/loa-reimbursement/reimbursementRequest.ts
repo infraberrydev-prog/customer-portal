@@ -81,6 +81,7 @@ export const sendReimbursementRequest = async ({
   principalAccount,
   reimbursementType,
   documents,
+  reimbursementId,
 }: {
   from: string;
   subject: string;
@@ -103,6 +104,7 @@ export const sendReimbursementRequest = async ({
   principalAccount?: string | null;
   reimbursementType: string;
   documents?: Array<DocumentWithS3Url>;
+  reimbursementId:string,
 }) => {
   const response = await axios.post(`${API_URL}/api/reimbursement`, {
     from,
@@ -132,6 +134,7 @@ export const sendReimbursementRequest = async ({
       url: doc.url,
       content: doc.base64, // Map base64 to content
     })),
+    reimbursementId,
   });
 
   return response;
