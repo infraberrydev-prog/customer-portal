@@ -24,7 +24,9 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const breakpoint = useBreakpoint();
   const { 
     reimbursementRequestType,
-    setUploadedDocuments, 
+    setUploadedDocuments,
+    changeReimbursementType,
+    setChangeReimbursementType,
   } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
@@ -80,7 +82,10 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           isFormComponent
           updateSwiperHeight={updateSwiperHeight}
           onUploadStart={() => setIsUploading(true)}
-          onUploadComplete={() => setIsUploading(false)}
+          onUploadComplete={() => {
+            setIsUploading(false);
+            setChangeReimbursementType(false);
+          }}
           rules={{
             required: "Please upload required documents",
           }}
@@ -91,7 +96,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             size="medium"
             color="primary"
             className={!isMobile ? "desktop-continue-button" : ""}
-            disabled={!isValid || isUploading}
+            disabled={!isValid || isUploading || changeReimbursementType }
             onClick={onNext}
           >
             <IonLabel className="next-text">Next</IonLabel>

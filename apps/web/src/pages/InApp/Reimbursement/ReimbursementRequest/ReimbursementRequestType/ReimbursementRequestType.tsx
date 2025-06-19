@@ -18,6 +18,7 @@ const ReimbursementRequestType = () => {
   const { 
     setReimbursementRequestType,
     setUploadedDocuments,
+    setChangeReimbursementType,
   } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
@@ -28,13 +29,11 @@ const ReimbursementRequestType = () => {
   };
 
   const handleSelectType = (index: number) => {
-    setSelectedIndex(index);
+    setSelectedIndex(index);    
     const selectedType = Reimbursement_TYPES[index];
-    setReimbursementRequestType({
-      value: selectedType.value,
-      title: selectedType.title,
-      documents: selectedType.documents,
-    });
+    setReimbursementRequestType(selectedType);
+    setChangeReimbursementType(true);
+    setUploadedDocuments(null);
   };
 
   return (
@@ -58,10 +57,7 @@ const ReimbursementRequestType = () => {
               selectedIndex === index ? "selected" : ""
             }`}
             fill="outline"
-            onClick={() => {
-                handleSelectType(index);
-                setUploadedDocuments(null);
-              }}
+            onClick={() => handleSelectType(index)}
           >
             <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
               <IonLabel className="mn-text no-weight-16 bold">
