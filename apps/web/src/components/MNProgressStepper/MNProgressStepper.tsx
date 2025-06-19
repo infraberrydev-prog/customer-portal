@@ -4,16 +4,21 @@ import "./MNProgressStepper.scss";
 import { useMNProgressStepperStore } from "./useMNProgressStepperStore";
 
 const MNProgressStepper = () => {
-  const { currentStep, totalSteps } = useMNProgressStepperStore();
+  const {
+    // currentStep, 
+    // totalSteps,
+    displayCurrentStep,
+    displayTotalSteps,
+  } = useMNProgressStepperStore();
 
   return (
     <div className="mn-progress-stepper mn-default-holder-container">
       <IonProgressBar
         className="mn-progress-bar"
-        value={(currentStep) / (totalSteps)}
+        value={(displayCurrentStep) / (displayTotalSteps)}
       />
       <IonLabel className="mn-progress-stepper-label">
-        {`${currentStep} / ${totalSteps}`}
+        {`${displayCurrentStep} / ${displayTotalSteps}`}
       </IonLabel>
     </div>
   );

@@ -2,11 +2,11 @@ import { IonLabel } from "@ionic/react";
 import "./RequestSummaryParent.scss";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
-import MemberInformation from "./MemberInformation/MemberInformation";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import CardInformation from "./CardInformation/CardInformation";
+import MemberInfo from "./MemberInfo/MemberInfo";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -55,8 +55,30 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
           </div>
         </div>
       </div>
-      <MemberInformation updateSwiperHeight={updateSwiperHeight} />
-      <CardInformation updateSwiperHeight={updateSwiperHeight} />
+      <div className="mn-flex accordion member-info">
+        <MNAccordionWrapper
+          title="Member Information"
+          defaultOpen={false}
+          updateSwiperHeight={updateSwiperHeight}
+        >
+          <div className="mn-flex column gap-16">
+            <b>Requesting For</b>
+            <MemberInfo type={"member"} />
+          </div>
+        </MNAccordionWrapper>
+      </div>
+
+      <div className="mn-flex accordion card-info">
+        <MNAccordionWrapper
+          title="Card Information"
+          defaultOpen={false}
+          updateSwiperHeight={updateSwiperHeight}
+        >
+          <div className="mn-flex column gap-16">
+            <MemberInfo type={"card"} />
+          </div>
+        </MNAccordionWrapper>
+      </div>
       <LoaRequestInformation updateSwiperHeight={updateSwiperHeight} />
       <RequestSummaryButtons />
     </div>

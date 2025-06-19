@@ -23,7 +23,7 @@ const BankInfo = () => {
       value: reimbursementBankDetails?.accountHolder,
     },
   ];
-  console.log("REIMBURSMENTBANKDETAILS ", reimbursementBankDetails);
+  // console.log("REIMBURSMENTBANKDETAILS ", reimbursementBankDetails);
   return (
     <div className="mn-flex column gap-16 bank-info">
       <div className="mn-flex gap-16 column bank-info-details">

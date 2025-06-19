@@ -9,7 +9,7 @@ import { DEFAULT_MAX } from "utils/lib/validations";
 import "./LoaTable.scss";
 // import MNDataTable from "components/Table/MNDataTable/MNDataTable";
 // import { ViewLoaColumns } from "./Columns";
-import { useEffect } from "react";
+// import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
@@ -171,10 +171,10 @@ const LoaTable = () => {
   const { goTo } = useNavigateAnimation();
   const navigate = useNavigate();
 
-  useEffect(() => {
-    console.log(`ismobile: ${isMobile}`);
-    console.log("breakpoint:", breakpoint);
-  }, [isMobile, breakpoint]);
+  // useEffect(() => {
+  //   console.log(`ismobile: ${isMobile}`);
+  //   console.log("breakpoint:", breakpoint);
+  // }, [isMobile, breakpoint]);
 
   const renderNoData = (
     <>
@@ -217,8 +217,8 @@ const LoaTable = () => {
         />
 
         <MNDataTableFilterV2
-          topChkBoxList={statusType}
-          bottomChkBoxList={coverageType}
+          topChkBoxList={coverageType}
+          bottomChkBoxList={statusType}
           hideDateRange={true}
           onFilterSubmitted={(filters) => {
             console.log(filters);
@@ -303,8 +303,8 @@ const LoaTable = () => {
           />
 
           <MNDataTableFilterV2
-            topChkBoxList={statusType}
-            bottomChkBoxList={coverageType}
+            topChkBoxList={coverageType}
+            bottomChkBoxList={statusType}
             hideDateRange={true}
             onFilterSubmitted={(filters) => {
               console.log(filters);

@@ -2,7 +2,7 @@ import { IonLabel } from "@ionic/react";
 import "./ConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { useEffect, useState } from "react";
+import { /*useEffect,*/ useState } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -44,9 +44,17 @@ interface ConsultationRequestProps {
 const ConsultationRequest = ({
   updateSwiperHeight,
 }: ConsultationRequestProps) => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { loaRequestInfo, setLoaRequestInfo, loaRequestType } =
-    useLoaRequestInfoStore();
+  const { 
+    currentStep, 
+    setCurrentStep,
+    displayCurrentStep,
+    setDisplayCurrentStep, 
+  } = useMNProgressStepperStore();
+  const { 
+    loaRequestInfo, 
+    setLoaRequestInfo, 
+    loaRequestType,
+  } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const [isUploading, setIsUploading] = useState(false);
 
@@ -56,14 +64,13 @@ const ConsultationRequest = ({
   });
 
   const { watch } = useFormMethods;
-
   const isMobile = breakpoint !== "laptop";
 
   const hospitalNameField: MNFormSelectInputProps = {
     label: "Hospital Name",
     name: "hospitalName",
     type: "text",
-    placeholder: "Select Hospital",
+    placeholder: "Select Hospital Name",
     selectOptions: Object.entries(HOSPITAL_DUMMY).map(([key, value]) => {
       return {
         value: value.id,
@@ -72,7 +79,7 @@ const ConsultationRequest = ({
       };
     }),
     rules: {
-      required: "Select Hospital",
+      required: "Select Hospital Name",
     },
     showRequiredMarker: true,
   };
@@ -81,7 +88,7 @@ const ConsultationRequest = ({
     label: "Doctor's Specialization",
     name: "specialization",
     type: "text",
-    placeholder: "Select Specialization",
+    placeholder: "Select Doctor's Specialization",
     selectOptions: Object.entries(SPECIALIZATION_DUMMY).map(([key, value]) => {
       return {
         value: value.id,
@@ -100,7 +107,7 @@ const ConsultationRequest = ({
     label: "Physician",
     name: "physician",
     type: "text",
-    placeholder: "Select Doctor",
+    placeholder: "Select Physician",
     selectOptions: Object.entries(PHYSICIAN_DUMMY).map(([key, value]) => {
       return {
         value: value.id,
@@ -176,13 +183,13 @@ const ConsultationRequest = ({
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
     setLoaRequestInfo(loaRequestInfoData);
-
     setCurrentStep(currentStep + 1);
+    setDisplayCurrentStep(displayCurrentStep + 1);
   };
 
-  useEffect(() => {
-    console.log("loaRequestInfo--", loaRequestType);
-  });
+  // useEffect(() => {
+  //   console.log("loaRequestInfo--", loaRequestType);
+  // });
 
   return (
     <div
@@ -283,6 +290,7 @@ const ConsultationRequest = ({
           size="medium"
           onClick={() => {
             setCurrentStep(currentStep - 1);
+            setDisplayCurrentStep(displayCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>

@@ -11,6 +11,41 @@
   .mn-flex.gap-8.column {
     width: 100%;
   }
+
+  
+  .member-info,
+  .card-info {
+    display: contents;
+  }
+
+  .requestor {
+    border: 1px solid #D6D7D8;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 16px;
+
+    .requestor-title {
+      padding: 12px 16px;
+      border-bottom: 1px solid #D6D7D8;
+      font-weight: 700;
+    }
+
+    .requestor-content {
+      padding: 16px;
+      background-color: #ffffff;
+      gap: 8px;
+      .requestor-name {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .next-text {
+    color: #ffffff;
+  }
+  .previous-text {
+    color: #383f49;
+  }
 }
 
 .request-summary-form-title-desc {
