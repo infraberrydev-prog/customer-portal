@@ -421,7 +421,10 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           >
             <IonHeader translucent>
               <IonToolbar className="mn-dt-filter-modal-header">
-                <IonTitle slot="start" className="mn-dt-filter-modal-title">
+                <IonTitle
+                  slot="start"
+                  className={`mn-dt-filter-modal-title ${isOona && "isOona"}`}
+                >
                   Filter
                 </IonTitle>
                 <IonButton
