@@ -1,3 +1,4 @@
+import { iReimbursementResponse } from "types/Reimbursement/Reimbursement";
 import { doGet, doPost, getRequestHeaders } from "../api/api";
 import { iApiResponse, iAppConfigSettings } from "../types/Global/global";
 
@@ -56,5 +57,50 @@ export const getPayorInfo = async ({
     data,
   });
   const apiData = response.data;
+  return apiData;
+};
+
+export const getReimburementList = async ({
+  externalId,
+  searchValue = "",
+  status = [],
+  claimType = [],
+  pageNumber = 1,
+  displayPerPage = 10,
+  orderBy = "asc",
+  dateFrom,
+  dateTo,
+}: {
+  externalId: string;
+  searchValue?: string;
+  status?: string[];
+  claimType?: string[];
+  pageNumber?: number;
+  displayPerPage?: number;
+  orderBy?: string;
+  dateFrom?: string;
+  dateTo?: string;
+}) => {
+  const data = {
+    externalId,
+    searchValue,
+    status,
+    claimType,
+    pageNumber,
+    displayPerPage,
+    orderBy,
+    dateFrom,
+    dateTo,
+  };
+  const url = `${USER_API_URL}/reimbursement/get-reimbursement-list`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  const apiData = response.data as iReimbursementResponse;
+  //console.log("API Response in service:", apiData); // Add this debug log
   return apiData;
 };

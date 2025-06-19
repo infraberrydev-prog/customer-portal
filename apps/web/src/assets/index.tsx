@@ -80,6 +80,7 @@ import NoLoaFound from "./no-loa-found.svg?react";
 import RequestReimbursementIcon from "./request-reimbursement.svg?react";
 import DatePicker from "./date-picker.svg?react";
 import VerifiedCheck from "./verified-check-icon.svg?react";
+import NoResultsLoaReimbursement from "./no-results-loa-reimbursement.svg?react";
 
 export {
   MNIWatermark,
@@ -159,4 +160,5 @@ export {
   RequestReimbursementIcon,
   DatePicker,
   VerifiedCheck,
+  NoResultsLoaReimbursement,
 };

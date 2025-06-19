@@ -34,6 +34,31 @@ export interface SaveBankDetailsRequest {
   accountNumber: string;
 }
 
+export interface SubmitReimbursementBEFile {
+  filename: string;
+  filepath: string;
+}
+
+export interface SubmitReimbursementBERequest {
+  requestorExternalId: string;
+  requestorName: string;
+  patientExternalId: string;
+  patientName: string;
+  planCode: string;
+  hmoCardNumber: string;
+  accountType: string;
+  mobileNumber: string;
+  email: string;
+  coverage: string;
+  files: SubmitReimbursementBEFile[];
+}
+
+export interface SubmitReimbursementBEResponse {
+  success: boolean;
+  message: string;
+  reimbursementId: string;
+}
+
 export const sendReimbursementRequest = async ({
   from,
   subject,
@@ -56,6 +81,7 @@ export const sendReimbursementRequest = async ({
   principalAccount,
   reimbursementType,
   documents,
+  reimbursementId,
 }: {
   from: string;
   subject: string;
@@ -78,6 +104,7 @@ export const sendReimbursementRequest = async ({
   principalAccount?: string | null;
   reimbursementType: string;
   documents?: Array<DocumentWithS3Url>;
+  reimbursementId:string,
 }) => {
   const response = await axios.post(`${API_URL}/api/reimbursement`, {
     from,
@@ -107,6 +134,7 @@ export const sendReimbursementRequest = async ({
       url: doc.url,
       content: doc.base64, // Map base64 to content
     })),
+    reimbursementId,
   });
 
   return response;
@@ -147,4 +175,19 @@ export const saveBankDetails = async (
     headers,
     data: bankDetails as unknown as Record<string, unknown>,
   });
+};
+
+export const submitReimbursementBERequest = async (
+  data: SubmitReimbursementBERequest
+): Promise<SubmitReimbursementBEResponse> => {
+  const url = `${USER_API_URL}/reimbursement/submit-reimbursement-request`;
+  const headers = await getRequestHeaders();
+
+  const response = await doPost({ 
+    url, 
+    headers, 
+    data: data as unknown as Record<string, unknown>
+  });
+
+  return response.data as SubmitReimbursementBEResponse;
 };

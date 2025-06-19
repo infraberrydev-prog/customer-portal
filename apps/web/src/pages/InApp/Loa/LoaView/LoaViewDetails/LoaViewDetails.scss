@@ -39,6 +39,47 @@
       // padding: 12px 16px;
       gap: 12px;
 
+      .mn-flex.row {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px !important;
+  
+        .mn-button {
+          min-width: 0;
+          flex: auto;
+          &.mobile {
+            .button-native {
+
+              padding-inline-start: 0 !important;
+              padding-inline-end: 0 !important;
+
+            }
+            &:first-child {
+              .next-text {
+                font-size: 12px !important;
+              }
+            }
+            &:last-child {
+              .next-text {
+                font-size: 11px !important;
+              }
+            }
+            .custom-margin {
+              margin-right: 4px !important;
+              width: 16px !important;
+              height: 16px !important;
+    
+              &.custom-style {
+                path {
+                  stroke-width: 2.5; // Adjust stroke width for better visibility
+                }
+              }
+            }
+          }
+          
+        }
+      }
     }
     .custom-margin{
       margin-right: 8px;
@@ -59,3 +100,18 @@
       line-height: 38px;
     }
   }  
+
+  // @media screen and (max-width: 380px) {
+  //   .loa-view-details-container {
+  //     .loa-view-details-container-content {
+  //       .mn-flex.row {
+  //         flex-direction: column;
+  //         width: 100%;
+  
+  //         .mn-button {
+  //           width: 100%; // Full width buttons on very small screens
+  //         }
+  //       }
+  //     }
+  //   }
+  // }
