@@ -9,6 +9,7 @@ import { HeaderLogo } from "../../../../assets";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useAppSettingsStore } from "stores/global/appSettings";
 import { isEmpty } from "lodash";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface iMobileHeader {
   hideItems?: boolean;
@@ -24,6 +25,7 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
     setIsMenuOpen(!isMenuOpen);
   };
   const { appSettings } = useAppSettingsStore();
+  const { isOona } = useSubdomainStore();
 
   const handleClickOutside = (event: MouseEvent) => {
     if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
@@ -66,7 +68,7 @@ const Header: React.FC<iMobileHeader> = ({ hideItems }) => {
             src={appSettings.profileSettings.logoUrl}
           />
         ) : (
-          <HeaderLogo />
+          !isOona && <HeaderLogo />
         )}
       </div>
       {!validSubDomain && (

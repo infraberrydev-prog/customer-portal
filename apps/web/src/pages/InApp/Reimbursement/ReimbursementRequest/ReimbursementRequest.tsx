@@ -4,7 +4,6 @@ import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { useBreakpoint } from "utils/global";
 import { useReimbursementRequestInfoStore } from "./useReimbursmentRequestInfoStore";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import ReimbursementHome from "./ReimbursementHome/ReimbursementHome";
@@ -23,9 +22,7 @@ import { arrowBack } from "ionicons/icons";
 const ReimbursementRequest = () => {
   const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
-    null
-  );
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const {
@@ -50,7 +47,7 @@ const ReimbursementRequest = () => {
     ReimbursementRequestSummary,
     ReimbursementRequestSent,
   ];
-   const [requestSent, setRequestSent] = useState(false);
+  const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
     if (swiperInstance && currentStep >= 0) {

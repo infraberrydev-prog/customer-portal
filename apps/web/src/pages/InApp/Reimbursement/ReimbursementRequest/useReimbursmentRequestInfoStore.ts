@@ -206,7 +206,7 @@ export interface State {
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
 
   uploadedDocuments: ReimbursementDocuments | null;
-  setUploadedDocuments: (documents: ReimbursementDocuments) => void;
+  setUploadedDocuments: (documents: ReimbursementDocuments | null) => void;
 
   submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
@@ -216,6 +216,9 @@ export interface State {
 
   selectedExternalId: string | null;
   setSelectedExternalId: (selectedExternalId: string | null) => void;
+
+  changeReimbursementType: boolean;
+  setChangeReimbursementType: (changeReimbursementType: boolean) => void;
 
   cleanUpStore: () => void;
 }
@@ -273,6 +276,10 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setSelectedExternalId: (selectedExternalId: string | null) =>
       set({ selectedExternalId }),
 
+    changeReimbursementType: false,
+    setChangeReimbursementType: (changeReimbursementType) =>
+      set({ changeReimbursementType: changeReimbursementType }),
+
     cleanUpStore: () =>
       set({
         reimbursementSteps: [],
@@ -287,6 +294,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         generateIsClicked: false,
         selectedExternalId: null,
         isEditingBanks: false,
+        changeReimbursementType: false,
       }),
   })
 );
