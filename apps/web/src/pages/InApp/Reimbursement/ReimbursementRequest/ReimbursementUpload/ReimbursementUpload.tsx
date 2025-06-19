@@ -10,21 +10,24 @@ import {
   ReimbursementDocuments,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
-
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);
-  const { 
-    currentStep, 
+  const {
+    currentStep,
     setCurrentStep,
     displayCurrentStep,
-    setDisplayCurrentStep, 
+    setDisplayCurrentStep,
   } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
-  const { reimbursementRequestType, setUploadedDocuments } =
-    useReimbursementRequestInfoStore();
+  const { 
+    reimbursementRequestType,
+    setUploadedDocuments,
+    changeReimbursementType,
+    setChangeReimbursementType,
+  } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   const methods = useForm<ReimbursementDocuments>({
@@ -73,12 +76,16 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
         </div>
 
         <MNMultiFileUploader
+          key={reimbursementRequestType?.value}
           name="documents"
           label="Upload file:"
           isFormComponent
           updateSwiperHeight={updateSwiperHeight}
           onUploadStart={() => setIsUploading(true)}
-          onUploadComplete={() => setIsUploading(false)}
+          onUploadComplete={() => {
+            setIsUploading(false);
+            setChangeReimbursementType(false);
+          }}
           rules={{
             required: "Please upload required documents",
           }}
@@ -89,7 +96,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             size="medium"
             color="primary"
             className={!isMobile ? "desktop-continue-button" : ""}
-            disabled={!isValid || isUploading}
+            disabled={!isValid || isUploading || changeReimbursementType }
             onClick={onNext}
           >
             <IonLabel className="next-text">Next</IonLabel>

@@ -12,9 +12,9 @@ export interface LoaRequestor {
 
 export interface LoaRequestInfoType {
   hospitalName: string;
-  specialization: string | null;
-  physician?: string | null;
-  dateOfAvailment: number;
+  specialization: string;
+  physician: string;
+  dateOfAvailment?: number;
   chiefComplaint: string;
   procedure?: string | null;
   documents?: File[] | null;
@@ -51,6 +51,37 @@ export interface iGetLoaPayorInfo {
     principalAccount?: string;
   };
 }
+export interface iSubmitLoaForm extends LoaRequestInfoType {
+  requestor: {
+    name: string;
+    accountType: string;
+  };
+  memberInformation: {
+    firstName: string;
+    middleName: string;
+    lastName: string;
+    suffix: string;
+    gender: string;
+    dateOfBirth: string;
+  };
+  cardInformation: {
+    policyNumber: string;
+    cardNumber: string;
+    planType: string;
+    accountType: string;
+    mobileNumber: string;
+    emailAddress: string;
+    principalAccount?: string;
+  };
+  // LoaRequestInfoType fields are inherited:
+  // hospitalName: string;
+  // specialization: string;
+  // physician: string;
+  // dateOfAvailment?: number;
+  // chiefComplaint: string;
+  // procedure?: string | null;
+  // documents?: File[] | null;
+}
 
 type StepComponent = React.ComponentType<StepComponentProps>;
 
@@ -78,6 +109,9 @@ export interface State {
 
   selectedExternalId: string | null;
   setSelectedExternalId: (selectedExternalId: string | null) => void;
+
+  submitLoaInfo: iSubmitLoaForm | null;
+  setsubmitLoaInfo: (summary: iSubmitLoaForm) => void;
 
   cleanUpStore: () => void;
 }
@@ -109,6 +143,9 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
     setSelectedExternalId: (selectedExternalId: string | null) =>
       set({ selectedExternalId }),
 
+  submitLoaInfo: null,
+  setsubmitLoaInfo: (summary) => set({ submitLoaInfo: summary }),
+
   cleanUpStore: () =>
     set({
       loaRequestor: null,
@@ -117,6 +154,8 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       loaRequestType: null,
       confirmDetailsInfo: null,
       generateIsClicked: false,
+      selectedExternalId: null,
+      submitLoaInfo: null,
       loaSteps: [],
     }),
 }));

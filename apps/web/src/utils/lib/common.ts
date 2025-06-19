@@ -201,16 +201,16 @@ export const awsUploadPhotoToS3 = async ({
   }
 };
 
-// export const fileToBase64 = (file: File): Promise<string> => {
-//   return new Promise((resolve, reject) => {
-//     const reader = new FileReader();
-//     reader.readAsDataURL(file);
-//     reader.onload = () => resolve(reader.result as string);
-//     reader.onerror = (error) => reject(error);
-//   });
-// };
-
 export const fileToBase64 = (file: File): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = (error) => reject(error);
+  });
+};
+
+export const fileToBase64Reimbursement = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -362,4 +362,9 @@ export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
   if (!/[0-9]/.test(e.key)) {
     e.preventDefault();
   }
+};
+
+export const formatFileSize = (size: number) => {
+  const fileSizeInKB = (size / 1024).toFixed(2);
+  return `${fileSizeInKB} KB`;
 };

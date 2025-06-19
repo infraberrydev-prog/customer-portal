@@ -15,7 +15,11 @@ const ReimbursementRequestType = () => {
     displayCurrentStep,
     setDisplayCurrentStep,
   } = useMNProgressStepperStore();  
-  const { setReimbursementRequestType } = useReimbursementRequestInfoStore();
+  const { 
+    setReimbursementRequestType,
+    setUploadedDocuments,
+    setChangeReimbursementType,
+  } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
@@ -25,13 +29,11 @@ const ReimbursementRequestType = () => {
   };
 
   const handleSelectType = (index: number) => {
-    setSelectedIndex(index);
+    setSelectedIndex(index);    
     const selectedType = Reimbursement_TYPES[index];
-    setReimbursementRequestType({
-      value: selectedType.value,
-      title: selectedType.title,
-      documents: selectedType.documents,
-    });
+    setReimbursementRequestType(selectedType);
+    setChangeReimbursementType(true);
+    setUploadedDocuments(null);
   };
 
   return (

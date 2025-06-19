@@ -5,10 +5,10 @@ import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNPro
 import { /*useEffect,*/ useState } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
-import {
-  MNFormDateInputV2,
-  MNFormDateInputV2Props,
-} from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
+// import {
+//   MNFormDateInputV2,
+//   MNFormDateInputV2Props,
+// } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
@@ -96,10 +96,10 @@ const ConsultationRequest = ({
         label: value.name,
       };
     }),
-    // rules: {
-    //   required: "Select Specialization",
-    // },
-    // showRequiredMarker: false,
+    rules: {
+      required: "Select Specialization",
+    },
+    showRequiredMarker: true,
     // showOptionalMarker: true,
   };
 
@@ -115,21 +115,21 @@ const ConsultationRequest = ({
         label: value.name,
       };
     }),
-    // rules: {
-    //     required: "Select Doctor",
-    //   },
-    showRequiredMarker: false,
-    showOptionalMarker: true,
+    rules: {
+        required: "Select Physician",
+      },
+    showRequiredMarker: true,
+    // showOptionalMarker: true,
   };
 
-  const dateOfAvailmentField: MNFormDateInputV2Props = {
-    label: "Expected Date of Availment",
-    name: "dateOfAvailment",
-    rules: {
-      required: "This field is required.",
-    },
-    showRequiredMarker: true,
-  };
+  // const dateOfAvailmentField: MNFormDateInputV2Props = {
+  //   label: "Expected Date of Availment",
+  //   name: "dateOfAvailment",
+  //   rules: {
+  //     required: "This field is required.",
+  //   },
+  //   showRequiredMarker: true,
+  // };
 
   const chiefComplaintField: MNFormTextAreaProps = {
     label: "Chief Complaint",
@@ -163,8 +163,9 @@ const ConsultationRequest = ({
   const formValues = watch();
   const isFormValid =
     formValues.hospitalName &&
-    // formValues.specialization &&
-    formValues.dateOfAvailment &&
+    formValues.specialization &&
+    formValues.physician &&
+    // formValues.dateOfAvailment &&
     formValues.chiefComplaint &&
     (loaRequestType?.value === "procedure"
       ? formValues.documents?.length > 0
@@ -175,9 +176,9 @@ const ConsultationRequest = ({
     const loaRequestInfoData = {
       ...loaRequestInfo,
       hospitalName: formData.hospitalName.label,
-      specialization: formData.specialization?.label || null,
-      physician: formData.physician?.label || null,
-      dateOfAvailment: formData.dateOfAvailment,
+      specialization: formData.specialization?.label,
+      physician: formData.physician?.label,
+      // dateOfAvailment: formData.dateOfAvailment,
       chiefComplaint: formData.chiefComplaint,
       documents:
         loaRequestType?.value === "procedure" ? formData.documents : [],
@@ -199,7 +200,7 @@ const ConsultationRequest = ({
         <IonLabel className="consultation-request-type-form-title bold mn-font-lg">
           {" "}
           {loaRequestType?.value === "consultation"
-            ? "Request LOA Outpatient Consult"
+            ? "Request LOA Consultation"
             : loaRequestType?.value === "maternity"
             ? "Request LOA Maternity"
             : "Request Details"}
@@ -237,11 +238,11 @@ const ConsultationRequest = ({
               isFormComponent
               useCustomLabel={true}
             />
-            <MNFormDateInputV2
+            {/* <MNFormDateInputV2
               {...dateOfAvailmentField}
               isFormComponent
               useCustomLabel={true}
-            />
+            /> */}
             <MNFormTextArea {...chiefComplaintField} isFormComponent />
             {loaRequestType?.value === "procedure" && (
               <>

@@ -1,6 +1,4 @@
 .loa-view-details-container{
-  display: flex;
-  flex-direction: column;
   width: 100%;
   max-width: 80dvw;
   height: 100%;
@@ -41,6 +39,14 @@
       // padding: 12px 16px;
       gap: 12px;
 
+    }
+    .custom-margin{
+      margin-right: 8px;
+    }
+    .custom-style{
+      path {
+        stroke: var(--ion-color-base);
+      }
     }
   }
 
