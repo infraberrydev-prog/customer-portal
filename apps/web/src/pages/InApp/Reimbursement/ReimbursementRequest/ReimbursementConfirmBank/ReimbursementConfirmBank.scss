@@ -1,7 +1,7 @@
 .confirm-reimbursement-bank-container {
   padding: 16px 24px;
   height: auto;
-  
+
   &.laptop {
     padding: 24px 36px;
   }
@@ -29,12 +29,12 @@
       font-size: 16px;
     }
   }
-  
+
   .confim-bank-edit a {
-    color: #13ADEA;
+    color: #13adea;
     cursor: pointer;
   }
-  
+
   .confirm-bank-details {
     .mn-input-label {
       font-size: 14px;
@@ -45,10 +45,16 @@
     font-size: 13px;
   }
 
+  .confirm-bank-details {
+    .bank-name-field {
+      padding-bottom: 5px;
+    }
+  }
+
   .confirm-bank-acknowledge {
     .chk-lbl-ctnr {
       display: flex;
-      column-gap: 4px;    
+      column-gap: 4px;
       .mn-checkbox-content.share-info-consent-chkbox {
         .mn-chk-label-container ion-checkbox {
           padding-top: 2px;
@@ -67,7 +73,7 @@
           font-weight: 600;
           text-decoration: none;
           cursor: pointer;
-          color: #13ADEA;
+          color: #13adea;
         }
       }
     }

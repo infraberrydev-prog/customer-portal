@@ -1,20 +1,20 @@
-import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import { useBreakpoint } from "utils/global";
 import "./LoaRequest.scss";
-import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-
+import { useBreakpoint } from "utils/global";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
+import { IonLabel, IonIcon } from "@ionic/react";
+import { arrowBack } from "ionicons/icons";
+import { useAuthStore } from "stores/global/auth";
+import { useMNDialogStore } from "components/MNDialog/store";
 import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import { useLoaRequestInfoStore } from "./useLoaRequestInfoStore";
+import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import LoaHome from "./LoaHome/LoaHome";
 import ConfirmDetails from "./ConfirmDetails/ConfirmDetails";
 import LoaRequestType from "./LoaRequestType/LoaRequestType";
-import { useAuthStore } from "stores/global/auth";
-import { useMNDialogStore } from "components/MNDialog/store";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
-import { IonLabel, IonIcon } from "@ionic/react";
-import { arrowBack } from "ionicons/icons";
+
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
@@ -31,11 +31,14 @@ const LoaRequest = () => {
     displayTotalSteps,
     setDisplayTotalSteps,
   } = useMNProgressStepperStore();
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
-    null
-  );
-  const { loaSteps, setLoaSteps, cleanUpStore } = useLoaRequestInfoStore();
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
+  const { 
+    loaSteps, 
+    setLoaSteps,
+    cleanUpStore 
+  } = useLoaRequestInfoStore();
   const defaultSteps = [LoaHome, ConfirmDetails, LoaRequestType];
+  const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
     if (swiperInstance && currentStep >= 0) {
@@ -68,6 +71,11 @@ const LoaRequest = () => {
         setDisplayTotalSteps(3);
       }
     }
+    if (currentStep > totalSteps) {
+      setRequestSent(true);
+    } else {
+      setRequestSent(false);
+    }
   }, [defaultSteps, loaSteps]);
 
   const swiperSlides = useMemo(() => {
@@ -96,7 +104,10 @@ const LoaRequest = () => {
           Back 
         </IonLabel>
         <div className="mm-loa-container">
-        <div className={`mm-loa-container-swiper ${breakpoint}`}>
+          <div className={
+              `mm-loa-container-swiper
+              ${requestSent ? "request-sent" : ""} ${breakpoint}`}
+          >
             {((isDependentAccount&& currentStep <= totalSteps) ||
               (currentStep !== 0 && currentStep <= totalSteps)) && 
               (displayCurrentStep > 0 && displayCurrentStep <= displayTotalSteps) && (

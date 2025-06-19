@@ -195,6 +195,9 @@ export interface State {
   loadingBanks: boolean;
   setLoadingBanks: (loadingBanks: boolean) => void;
 
+  isEditingBanks: boolean;
+  setIsEditingBanks: (isEditingBanks: boolean) => void;
+
   reimbursementRequestType: ReimbursementType | null;
   setReimbursementRequestType: (summary: ReimbursementType) => void;
 
@@ -240,6 +243,9 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     loadingBanks: false,
     setLoadingBanks: (loadingBanks: boolean) => set({ loadingBanks }),
 
+    isEditingBanks: false,
+    setIsEditingBanks: (isEditingBanks: boolean) => set({ isEditingBanks }),
+
     reimbursementRequestType: null,
     setReimbursementRequestType: (summary) =>
       set({ reimbursementRequestType: summary }),
@@ -271,6 +277,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         uploadedDocuments: null,
         generateIsClicked: false,
         selectedExternalId: null,
+        isEditingBanks: false,
       }),
   })
 );

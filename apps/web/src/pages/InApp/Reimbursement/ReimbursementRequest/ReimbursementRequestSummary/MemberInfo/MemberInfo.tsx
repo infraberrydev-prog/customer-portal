@@ -2,23 +2,22 @@ import "./MemberInfo.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useBreakpoint } from "utils/global";
 import { useReimbursementRequestInfoStore } from "../../useReimbursmentRequestInfoStore";
-import { 
-  formatToTitleCase, 
-  formatToTitleCaseExtensionName 
+import {
+  formatToTitleCase,
+  formatToTitleCaseExtensionName,
 } from "utils/lib/common";
 
-const MemberInfo = ({
-  type,
-}: {
-  type: string;
-}) => {
-  const { reimbursementConfirmDetailsInfo } = useReimbursementRequestInfoStore();
+const MemberInfo = ({ type }: { type: string }) => {
+  const { reimbursementConfirmDetailsInfo } =
+    useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
-  const member = reimbursementConfirmDetailsInfo && 
-                 reimbursementConfirmDetailsInfo.memberInformation;
-  const card = reimbursementConfirmDetailsInfo &&
-               reimbursementConfirmDetailsInfo.cardInformation;
-console.log("confirm info: ", reimbursementConfirmDetailsInfo);
+  const member =
+    reimbursementConfirmDetailsInfo &&
+    reimbursementConfirmDetailsInfo.memberInformation;
+  const card =
+    reimbursementConfirmDetailsInfo &&
+    reimbursementConfirmDetailsInfo.cardInformation;
+
   if (type === "member") {
     return (
       <div className={`member-info ${breakpoint}`}>
@@ -36,59 +35,59 @@ console.log("confirm info: ", reimbursementConfirmDetailsInfo);
         </div>
         {breakpoint === "laptop" ? (
           <>
-          <div className="mn-flex gap-8 confirm-identity-row">
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Last Name"}
-              value={formatToTitleCase(member?.lastName)}
-            />
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Extension / Suffix"}
-              value={formatToTitleCaseExtensionName(member?.suffix)}
-            />
-          </div>
-          <div className="mn-flex gap-8 confirm-identity-row">
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Extension / Suffix"}
-              value={member?.gender === "M" ? "Male" : "Female"}
-            />
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Date of Birth"}
-              value={member?.dateOfBirth}
-            />
-          </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Last Name"}
+                value={formatToTitleCase(member?.lastName)}
+              />
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Extension / Suffix"}
+                value={formatToTitleCaseExtensionName(member?.suffix)}
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Gender"}
+                value={member?.gender === "M" ? "Male" : "Female"}
+              />
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Date of Birth"}
+                value={member?.dateOfBirth}
+              />
+            </div>
           </>
         ) : (
           <>
-          <div className="mn-flex gap-8 confirm-identity-row">
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Last Name"}
-              value={formatToTitleCase(member?.lastName)}
-            />
-          </div>
-          <div className="mn-flex gap-8 confirm-identity-row custom-change">
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Extension / Suffix"}
-              value={formatToTitleCaseExtensionName(member?.suffix)}
-            />
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Gender"}
-              value={member?.gender === "M" ? "Male" : "Female"}
-            />
-          </div>
-          <div className="mn-flex gap-8 confirm-identity-row">
-            <MNKeyValuePair
-              className="row-item mn-flex gap-8"
-              keyText={"Date of Birth"}
-              value={member?.dateOfBirth}
-            />
-          </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Last Name"}
+                value={formatToTitleCase(member?.lastName)}
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row custom-change">
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Extension / Suffix"}
+                value={formatToTitleCaseExtensionName(member?.suffix)}
+              />
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Gender"}
+                value={member?.gender === "M" ? "Male" : "Female"}
+              />
+            </div>
+            <div className="mn-flex gap-8 confirm-identity-row">
+              <MNKeyValuePair
+                className="row-item mn-flex gap-8"
+                keyText={"Date of Birth"}
+                value={member?.dateOfBirth}
+              />
+            </div>
           </>
         )}
       </div>
@@ -120,7 +119,7 @@ console.log("confirm info: ", reimbursementConfirmDetailsInfo);
             value={formatToTitleCase(card?.accountType)}
           />
         </div>
-        { card?.accountType === "Dependent" && ( 
+        {card?.accountType === "Dependent" && (
           <div className="mn-flex gap-8 confirm-identity-row">
             <MNKeyValuePair
               className="row-item mn-flex gap-8"
