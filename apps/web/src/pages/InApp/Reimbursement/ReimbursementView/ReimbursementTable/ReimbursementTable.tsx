@@ -16,10 +16,14 @@ import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import "./ReimbursementTable.scss";
 // import { useNavigate } from "react-router-dom";
 import ROUTES_URL from "routes/constants/routes";
-import { RequestReimbursementIcon, NoLoaFound } from "assets/index";
+import {
+  RequestReimbursementIcon,
+  NoResultsLoaReimbursement,
+} from "assets/index";
+// import {  NoLoaFound, } from "assets/index";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
-import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+// import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useQuery } from "@tanstack/react-query";
@@ -29,6 +33,7 @@ import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import dayjs from "dayjs";
 import { useEncountersStore } from "pages/InApp/KonsultaProfile/MemberView/EncountersTable/store";
+import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 
 const claimType = [
   {
@@ -113,20 +118,29 @@ const ReimbursementTable = () => {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useEncountersStore();
+  const dummyData = 0;
 
-  const renderNoData = (
+  // const renderNoData = (
+  //   <>
+  //     <div className="mn-flex gap-8 column loa-no-data">
+  //       <MNNoDataAvailable
+  //         icon={<NoLoaFound />}
+  //         text="No reimbursement request available."
+  //         isLoaReimbursement={true}
+  //       />
+  //     </div>
+  //   </>
+  // );
+
+  const renderNoResults = (
     <>
       <div className="mn-flex gap-8 column loa-no-data">
-        <MNNoDataAvailable
-          icon={<NoLoaFound />}
-          text="Reimbursement Not Found"
-          description="Would you like to Request Reimbursement?"
+        <MNNoResultsAvailable
+          icon={<NoResultsLoaReimbursement />}
+          text="No results found."
+          description="Please adjust your search criteria and filters, then try again."
+          isLoaReimbursement={true}
         />
-        <MNButton className="neutral" fill="outline" size="medium">
-          <IonLabel className="previous-text">
-            Yes, Request Reimbursement
-          </IonLabel>
-        </MNButton>
       </div>
     </>
   );
@@ -244,150 +258,130 @@ const ReimbursementTable = () => {
     });
   }, [selectedFilters]);
 
-  const renderTable = isMobile ? (
+  const renderSearchBar = (
+    <IonSearchbar
+      placeholder={
+        memberAccountDetails?.accountType === "Primary"
+          ? "Search claim type or member name"
+          : "Search claim type"
+      }
+      className={`mn-search-input at-search-input ${breakpoint}`}
+      onIonInput={({ detail: { value } }) =>
+        isMobile ? handleSearch(value ?? "") : handleSetSearchValue(value ?? "")
+      }
+      value={searchValue}
+      maxlength={DEFAULT_MAX}
+    />
+  );
+
+  const renderFilter = (
+    <MNDataTableFilterV2
+      topChkBoxList={claimType}
+      bottomChkBoxList={statusType}
+      onFilterSubmitted={(filters) => {
+        console.log(filters, "testFilters");
+        setSelectedFilters?.(filters);
+      }}
+      handleSelectedSort={(sortOption) => {
+        setSelectedSort(sortOption);
+      }}
+    />
+  );
+
+  const renderRequestButton = (
+    <MNButton
+      className={`reimbursement-button ${breakpoint}`}
+      onClick={() => goTo(ROUTES_URL.reimbursement.request)}
+    >
+      <RequestReimbursementIcon className="reimbursement-request-icon" />
+      Request Reimbursement
+    </MNButton>
+  );
+
+  const renderPagination = (
+    <MNPagination
+      totalRows={isMobile ? 200 : totalRows}
+      currentPage={page ?? 1}
+      totalPages={totalPages || 1}
+      onNextPage={handleNextPage}
+      onPrevPage={handlePrevPage}
+      onPageClick={handPageClick}
+      displayPerPage={10}
+    />
+  );
+
+  const hasData =
+    dummyData !== 0 &&
+    (!isMobile
+      ? dataTable?.length > 0 && !isLoading
+      : Array.isArray(reimbursementData) && reimbursementData.length > 0);
+
+  const renderTable = (
     <>
-      {/* <MNMobileDataCard columns={ViewLoaColumnsMobile} data={sampleLoaData} /> */}
-      <div className="mm-reimbursement-search mn-flex row item-center between gap-8">
-        <IonSearchbar
-          placeholder={
-            memberAccountDetails?.accountType === "Primary"
-              ? "Search claim type or member name"
-              : "Search claim type"
-          }
-          className={`mn-search-input at-search-input ${breakpoint}`}
-          onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
-          value={searchValue}
-          maxlength={DEFAULT_MAX}
-        />
-        <MNDataTableFilterV2
-          topChkBoxList={claimType}
-          bottomChkBoxList={statusType}
-          onFilterSubmitted={(filters) => {
-            console.log(filters, "testFilters");
-            setSelectedFilters(filters);
-          }}
-          handleSelectedSort={(sortOption) => {
-            setSelectedSort(sortOption);
-          }}
-        />
-      </div>
-      <MNButton
-        className={`reimbursement-button ${breakpoint}`}
-        onClick={() => {
-          goTo(ROUTES_URL.reimbursement.request);
-        }}
+      <div
+        className={
+          isMobile
+            ? "mm-reimbursement-search mn-flex row item-center between gap-8"
+            : `mm-reimbursement-search mn-flex item-center between ${breakpoint}`
+        }
       >
-        <RequestReimbursementIcon className="reimbursement-request-icon" />
-        Request Reimbursement
-      </MNButton>
-
-      <div className="mn-flex gap-16 column">
-        {Array.isArray(reimbursementData) &&
-          reimbursementData.map((reim, index) => (
-            <MNButton
-              key={index}
-              className={`mm-reimbursement-view-button`}
-              fill="outline"
-              onClick={() => handleButtonClick(reim)}
-            >
-              <div className="mn-flex column gap-4 button-content-wrapper align-left">
-                <IonLabel className="mn-text no-weight-16 bold">
-                  {`${reim.claimType} #${reim.claimNumber}`}
-                </IonLabel>
-                <IonLabel className="medium mn-key-text-no-weight ellipsis">
-                  {reim.memberName}
-                  {/* todo: add isDependent here to remove when dependent login */}
-                </IonLabel>
-                <IonLabel className="medium mn-key-text-no-weight">
-                  {dayjs(reim.dateOfRequest)
-                    .format("YYYY-MMM-DD")
-                    .toUpperCase()}
-                </IonLabel>
-              </div>
-
-              <IonLabel
-                className={`mn-status-container ${reim.status.toLocaleLowerCase()}`}
-              >
-                {reim.status}
-              </IonLabel>
-            </MNButton>
-          ))}
-      </div>
-      <MNPagination
-        totalRows={200}
-        currentPage={page ?? 1}
-        totalPages={10}
-        onNextPage={handleNextPage}
-        onPrevPage={handlePrevPage}
-        onPageClick={handPageClick}
-        displayPerPage={10}
-      />
-    </>
-  ) : (
-    <>
-      {dataTable?.length && !isLoading ? (
-        <>
-          <div
-            className={`mm-reimbursement-search mn-flex item-center between ${breakpoint}`}
-          >
-            <div className="mm-reimbursement-search-left mn-flex row">
-              <IonSearchbar
-                placeholder={
-                  memberAccountDetails?.accountType === "Primary"
-                    ? "Search claim type or member name"
-                    : "Search claim type"
-                }
-                className="mn-search-input at-search-input"
-                onIonInput={({ detail: { value } }) => {
-                  handleSetPage(1);
-                  handleSetSearchValue(value ?? "");
-                }}
-                value={searchValue}
-                maxlength={DEFAULT_MAX}
-              />
-
-              <MNDataTableFilterV2
-                topChkBoxList={claimType}
-                bottomChkBoxList={statusType}
-                onFilterSubmitted={(filters) => {
-                  console.log(filters);
-                }}
-                handleSelectedSort={(sortOption) => {
-                  setSelectedSort(sortOption);
-                }}
-              />
-            </div>
-            <MNButton
-              className={`reimbursement-button ${breakpoint}`}
-              onClick={() => {
-                goTo(ROUTES_URL.reimbursement.request);
-              }}
-            >
-              <RequestReimbursementIcon className="reimbursement-request-icon" />
-              Request Reimbursement
-            </MNButton>
-            {dataTable?.length > 0 ? (
-              <MNDataTable
-                columns={ReimbursementViewColumns}
-                data={dataTable}
-                isLoading={isLoading}
-              />
-            ) : (
-              renderNoData
-            )}
+        {isMobile ? (
+          <>
+            {renderSearchBar}
+            {renderFilter}
+          </>
+        ) : (
+          <div className="mm-reimbursement-search-left mn-flex row">
+            {renderSearchBar}
+            {renderFilter}
           </div>
-          <MNPagination
-            totalRows={totalRows}
-            currentPage={page}
-            totalPages={totalPages ? totalPages : 1}
-            onNextPage={handleNextPage}
-            onPrevPage={handlePrevPage}
-            onPageClick={handPageClick}
-            displayPerPage={10}
-          />
+        )}
+        {renderRequestButton}
+      </div>
+
+      {hasData ? (
+        <>
+          {isMobile ? (
+            <div className="mn-flex gap-16 column">
+              {reimbursementData?.map((reim, index) => (
+                <MNButton
+                  key={index}
+                  className="mm-reimbursement-view-button"
+                  fill="outline"
+                  onClick={() => handleButtonClick(reim)}
+                >
+                  <div className="mn-flex column gap-4 button-content-wrapper align-left">
+                    <IonLabel className="mn-text no-weight-16 bold">
+                      {`${reim.claimType} #${reim.claimNumber}`}
+                    </IonLabel>
+                    <IonLabel className="medium mn-key-text-no-weight ellipsis">
+                      {reim.memberName}
+                    </IonLabel>
+                    <IonLabel className="medium mn-key-text-no-weight">
+                      {dayjs(reim.dateOfRequest)
+                        .format("YYYY-MMM-DD")
+                        .toUpperCase()}
+                    </IonLabel>
+                  </div>
+                  <IonLabel
+                    className={`mn-status-container ${reim.status.toLowerCase()}`}
+                  >
+                    {reim.status}
+                  </IonLabel>
+                </MNButton>
+              ))}
+            </div>
+          ) : (
+            <MNDataTable
+              columns={ReimbursementViewColumns}
+              data={dataTable}
+              isLoading={isLoading}
+            />
+          )}
+          {renderPagination}
         </>
       ) : (
-        renderNoData
+        renderNoResults
       )}
     </>
   );

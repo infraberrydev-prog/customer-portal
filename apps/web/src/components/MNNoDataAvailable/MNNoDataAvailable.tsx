@@ -2,13 +2,14 @@ import { ReactNode } from "react";
 import "./MNNoDataAvailable.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { IonLabel } from "@ionic/react";
-import { LoaSidebarIcon } from "assets/index";
+import { LoaSidebarIcon, ReimbursementSidebarIcon } from "assets/index";
 interface iProps {
   icon?: ReactNode;
   text: string;
   description?: string;
   className?: string;
   isLoaReimbursement?: boolean;
+  isLoa?: boolean;
 }
 const MNNoDataAvailable = ({
   icon,
@@ -16,6 +17,7 @@ const MNNoDataAvailable = ({
   description,
   className,
   isLoaReimbursement,
+  isLoa,
 }: iProps) => {
   return (
     <div className={`mn-no-data-available ${className ?? ""}`}>
@@ -37,8 +39,14 @@ const MNNoDataAvailable = ({
             fill="outline"
             size="medium"
           >
-            <LoaSidebarIcon className="loa-sidebar-icon" />
-            <IonLabel className="previous-text">Request LOA</IonLabel>
+            {isLoa ? (
+              <LoaSidebarIcon className="loa-sidebar-icon" />
+            ) : (
+              <ReimbursementSidebarIcon className="reimbursement-sidebar-icon" />
+            )}
+            <IonLabel className="previous-text">
+              {isLoa ? "Request LOA" : "Request Reimbursement"}
+            </IonLabel>
           </MNButton>
         )}
       </div>

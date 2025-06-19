@@ -188,6 +188,7 @@ const LoaTable = () => {
   //         icon={<NoLoaFound />}
   //         text="No reimbursement request available."
   //         isLoaReimbursement={true}
+  //         isLoa={true}
   //       />
   //     </div>
   //   </>
