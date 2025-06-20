@@ -282,7 +282,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                     <div className="mn-search-item">
                       <IonLabel className="mn-search-item-label dark">
                         {isEditingBanks
-                          ? "Invalid Account Number"
+                          ? "Invalid Bank Name"
                           : "No results found"}
                       </IonLabel>
                     </div>
