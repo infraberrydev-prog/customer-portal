@@ -3,29 +3,23 @@ import { useState } from "react";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { 
-    currentStep, 
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();  
-  const { 
     setReimbursementRequestType,
     setUploadedDocuments,
     setChangeReimbursementType,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };
 
   const handleSelectType = (index: number) => {
@@ -87,8 +81,7 @@ const ReimbursementRequestType = () => {
           fill="outline"
           size="medium"
           onClick={() => {
-            setCurrentStep(currentStep - 1);
-            setDisplayCurrentStep(displayCurrentStep - 1);
+            setReimbursementCurrentStep(reimbursementCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text"> Previous </IonLabel>

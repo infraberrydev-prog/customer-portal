@@ -36,14 +36,14 @@
     }
   }
 
-  .search-input-loa{
+  .search-input-loa {
     padding: 0px;
     .searchbar-input.sc-ion-searchbar-md {
-      border: 1px solid #C3C5C7;
+      border: 1px solid #c3c5c7;
       border-radius: 12px;
       height: 48px;
       box-shadow: none;
-      display:flex;
+      display: flex;
       text-align: left;
       font-weight: 400;
       font-size: 16px;
@@ -51,22 +51,22 @@
     }
   }
 
-  .selected-procedure-container{
-    border: 1px solid #C3C5C7;
+  .selected-procedure-container {
+    border: 1px solid #c3c5c7;
     border-radius: 12px;
     height: 80px;
-    padding:16px;
+    padding: 16px;
     gap: 2px;
   }
   .no-selection {
-    color: #ACADB0;
+    color: #acadb0;
   }
   // .procedure-table {
   //   padding: 0;
   //   border: none;
   //   flex: 1;
   //   overflow-y: auto;
-    
+
   //   .procedure-item {
   //     min-height: 56px;
   //     --background: #ffffff;
@@ -95,14 +95,14 @@
 
     .pagination-wrapper {
       padding-top: 16px;
-      border-top: 1px solid #E6E7E8;
+      border-top: 1px solid #e6e7e8;
     }
     .procedure-table {
       padding: 0;
       border: none;
       flex: 1;
       overflow-y: auto;
-      
+
       .procedure-item {
         min-height: 56px;
         --background: #ffffff;
@@ -110,22 +110,29 @@
         margin: 0;
         border-radius: 8px;
         text-align: left;
-  
+
         &.selected {
           --background: #e7f7fd;
           --border-color: #13adea !important;
         }
-  
+
         .procedure-name {
           width: 100%;
           align-items: flex-start;
           font-size: 16px;
           line-height: 24px;
-          color: #1F2328;
+          color: #1f2328;
           font-weight: 700;
         }
       }
     }
   }
+}
 
+@media screen and (max-width: 768px) {
+  .mm-loa-upload {
+    .procedure-container {
+      height: 480px; // or even 400px depending on how much space you want
+    }
+  }
 }

@@ -9,8 +9,18 @@
   &.mobile,
   &.tablet {
     max-width: 100%;
-    //max-width: fit-content;
     padding: 16px;
+
+    .reimbursement-view-details-container {
+      background-color: red;
+      .mn-flex.column.w-full.gap-32 {
+        .mn-flex.gap-16.column {
+          .mn-accordion-title {
+            font-size: 14px !important;
+          }
+        }
+      }
+    }
   }
 
   .reimbursement-page-container {

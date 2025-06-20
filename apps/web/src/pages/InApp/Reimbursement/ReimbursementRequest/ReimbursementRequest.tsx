@@ -3,7 +3,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { useBreakpoint } from "utils/global";
 import { useReimbursementRequestInfoStore } from "./useReimbursmentRequestInfoStore";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import ReimbursementHome from "./ReimbursementHome/ReimbursementHome";
@@ -26,16 +25,12 @@ const ReimbursementRequest = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const {
-    currentStep,
-    setCurrentStep,
-    totalSteps,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-    displayTotalSteps,
-  } = useMNProgressStepperStore();
-  const {
     reimbursementSteps,
     setReimbursementSteps,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
+    reimbursementTotalSteps,
+    setReimbursementTotalSteps,
     cleanUpStore,
   } = useReimbursementRequestInfoStore();
   const defaultSteps = [
@@ -50,15 +45,14 @@ const ReimbursementRequest = () => {
   const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
-    if (swiperInstance && currentStep >= 0) {
-      swiperInstance.slideTo(currentStep);
+    if (swiperInstance && reimbursementCurrentStep >= 0) {
+      swiperInstance.slideTo(reimbursementCurrentStep);
     }
-  }, [currentStep, swiperInstance]);
+  }, [reimbursementCurrentStep, swiperInstance]);
 
   useEffect(() => {
     return () => {
-      setCurrentStep(0);
-      setDisplayCurrentStep(1);
+      setReimbursementCurrentStep(0);
       cleanUpStore();
     };
   }, []);
@@ -77,16 +71,27 @@ const ReimbursementRequest = () => {
     if (reimbursementSteps.length === 0) {
       setReimbursementSteps(defaultSteps);
       if (isDependentAccount) {
-        setCurrentStep(1);
-        setDisplayCurrentStep(1);
+        setReimbursementTotalSteps(4);
+        setReimbursementCurrentStep(1);
+      } else {
+        setReimbursementTotalSteps(5);
+        setReimbursementCurrentStep(0);
       }
     }
-    if (currentStep > totalSteps) {
-      setRequestSent(true);
-    } else {
-      setRequestSent(false);
-    }
   }, [defaultSteps, reimbursementSteps]);
+
+  useEffect(() => {
+    if (isDependentAccount) {
+      setRequestSent(
+        reimbursementCurrentStep > (reimbursementTotalSteps + 1) ? 
+        true : false
+      );
+    } else {
+      setRequestSent(
+        reimbursementCurrentStep > reimbursementTotalSteps ? 
+        true : false);
+    }
+  }, [reimbursementCurrentStep, reimbursementTotalSteps]);
 
   const swiperSlides = useMemo(() => {
     return reimbursementSteps.map((StepComponent, stepIndex) => (
@@ -99,8 +104,7 @@ const ReimbursementRequest = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-reimbursement-page ${breakpoint}`}>
-        {((isDependentAccount && currentStep <= totalSteps) ||
-          (currentStep != 0 && currentStep <= totalSteps)) && (
+        {(reimbursementCurrentStep <= reimbursementTotalSteps) && (
           <IonLabel
             className="mm-reimbursement-back-btn"
             onClick={() => {
@@ -113,18 +117,20 @@ const ReimbursementRequest = () => {
             <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
             Back
           </IonLabel>
-        )}        
+        )}
         <div className="mm-reimbursement-container">
           <div
             className={
               `mm-reimbursement-container-swiper 
               ${requestSent ? "request-sent" : ""} ${breakpoint}`}
           >
-            {((isDependentAccount && currentStep <= totalSteps) ||
-              (currentStep != 0 && currentStep <= totalSteps)) &&
-              displayCurrentStep <= displayTotalSteps && (
+            {(reimbursementCurrentStep != 0 && 
+              reimbursementCurrentStep <= reimbursementTotalSteps) && (
                 <div className="mm-progress-stepper-wrapper">
-                  <MNProgressStepper />
+                  <MNProgressStepper 
+                    displayCurrentStep={reimbursementCurrentStep}
+                    displayTotalSteps={reimbursementTotalSteps}
+                  />
                 </div>
               )}
             <Swiper

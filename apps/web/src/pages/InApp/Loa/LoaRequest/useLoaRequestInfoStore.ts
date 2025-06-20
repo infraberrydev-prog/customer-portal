@@ -18,6 +18,7 @@ export interface LoaRequestInfoType {
   chiefComplaint: string;
   procedure?: string | null;
   documents?: File[] | null;
+  cptCode?: string;
 }
 
 export interface LoaDocuments {
@@ -116,6 +117,12 @@ export interface State {
   changeProcedureType: boolean;
   setChangeProcedureType: (changeProcedureType: boolean) => void;
 
+  loaCurrentStep: number;
+  setLoaCurrentStep: (loaCurrentStep: number) => void;
+
+  loaTotalSteps: number;
+  setLoaTotalSteps: (loaTotalSteps: number) => void;
+
   cleanUpStore: () => void;
 }
 
@@ -143,15 +150,21 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
 
   selectedExternalId: null,
-    setSelectedExternalId: (selectedExternalId: string | null) =>
-      set({ selectedExternalId }),
+  setSelectedExternalId: (selectedExternalId: string | null) =>
+    set({ selectedExternalId }),
 
   submitLoaInfo: null,
   setsubmitLoaInfo: (summary) => set({ submitLoaInfo: summary }),
 
   changeProcedureType: false,
-    setChangeProcedureType: (changeProcedureType) =>
-      set({ changeProcedureType: changeProcedureType }),
+  setChangeProcedureType: (changeProcedureType) =>
+    set({ changeProcedureType: changeProcedureType }),
+
+  loaCurrentStep: 0,
+  setLoaCurrentStep: (loaCurrentStep: number) => set({ loaCurrentStep }),
+
+  loaTotalSteps: 0,
+  setLoaTotalSteps: (loaTotalSteps: number) => set({ loaTotalSteps }),
 
   cleanUpStore: () =>
     set({
@@ -165,5 +178,7 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       submitLoaInfo: null,
       loaSteps: [],
       changeProcedureType: false,
+      loaCurrentStep: 0,
+      loaTotalSteps: 0,
     }),
 }));

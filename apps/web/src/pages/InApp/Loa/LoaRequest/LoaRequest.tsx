@@ -6,7 +6,6 @@ import { IonLabel, IonIcon } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useLoaRequestInfoStore } from "./useLoaRequestInfoStore";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import LoaHome from "./LoaHome/LoaHome";
@@ -15,41 +14,33 @@ import LoaRequestType from "./LoaRequestType/LoaRequestType";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
 
-
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
   const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
   const swiper = useRef<SwiperRef>(null);
-  const { 
-    currentStep, 
-    setCurrentStep, 
-    totalSteps, 
-    setTotalSteps,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-    displayTotalSteps,
-    setDisplayTotalSteps,
-  } = useMNProgressStepperStore();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
   const { 
     loaSteps, 
     setLoaSteps,
-    cleanUpStore 
+    loaCurrentStep,
+    setLoaCurrentStep,
+    loaTotalSteps,
+    setLoaTotalSteps,
+    cleanUpStore,
   } = useLoaRequestInfoStore();
   const defaultSteps = [LoaHome, ConfirmDetails, LoaRequestType];
   const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
-    if (swiperInstance && currentStep >= 0) {
-      swiperInstance.slideTo(currentStep);
+    if (swiperInstance && loaCurrentStep >= 0) {
+      swiperInstance.slideTo(loaCurrentStep);
     }
-  }, [currentStep, swiperInstance]);
+  }, [loaCurrentStep, swiperInstance]);
 
   useEffect(() => {
     return () => {
-      setCurrentStep(0);
-      setDisplayCurrentStep(-2);
+      setLoaCurrentStep(0);
       cleanUpStore();
     };
   }, []);
@@ -65,23 +56,26 @@ const LoaRequest = () => {
     if (loaSteps.length === 0) {
       setLoaSteps(defaultSteps);
       if (isDependentAccount) {
-        setCurrentStep(1);
-        setTotalSteps(4);
-        setDisplayCurrentStep(-1);
-        setDisplayTotalSteps(2);
+        setLoaCurrentStep(1);
+        setLoaTotalSteps(3);
       } else {
-        setCurrentStep(0);
-        setTotalSteps(5);
-        setDisplayCurrentStep(-2);
-        setDisplayTotalSteps(3);
+        setLoaCurrentStep(0);
+        setLoaTotalSteps(4);
       }
     }
-    if (currentStep > totalSteps) {
-      setRequestSent(true);
-    } else {
-      setRequestSent(false);
-    }
   }, [defaultSteps, loaSteps]);
+
+  useEffect(() => {
+   setRequestSent(
+        loaCurrentStep > loaTotalSteps ? 
+        true : false);
+ 
+  }, [loaCurrentStep, loaTotalSteps]);
+
+   useEffect(() => {
+    console.log("current: ", loaCurrentStep);
+    console.log("total: ", loaTotalSteps);
+  }, [loaCurrentStep, loaTotalSteps]);
 
   const swiperSlides = useMemo(() => {
     return loaSteps.map((StepComponent, stepIndex) => (
@@ -94,8 +88,7 @@ const LoaRequest = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-loa-page ${breakpoint}`}>
-        {((isDependentAccount&& currentStep <= totalSteps) ||
-          (currentStep !== 0 && currentStep <= totalSteps)) && (
+        {(loaCurrentStep <= loaTotalSteps) && (
           <IonLabel
             className="mm-loa-back-btn"
             onClick={() => {
@@ -113,16 +106,19 @@ const LoaRequest = () => {
         )}
         <div className="mm-loa-container">
           <div className={
-              `mm-loa-container-swiper
-              ${requestSent ? "request-sent" : ""} ${breakpoint}`}
+            `mm-loa-container-swiper
+            ${requestSent ? "request-sent" : ""} ${breakpoint}`}
           >
-            {((isDependentAccount&& currentStep <= totalSteps) ||
-              (currentStep !== 0 && currentStep <= totalSteps)) && 
-              (displayCurrentStep > 0 && displayCurrentStep <= displayTotalSteps) && (
+            {((loaCurrentStep - 2) > 0) &&
+             (loaCurrentStep <= loaTotalSteps) && (
               <div className="mm-progress-stepper-wrapper">
-                <MNProgressStepper />
+                <MNProgressStepper 
+                  displayCurrentStep={loaCurrentStep - 2}
+                  displayTotalSteps={loaTotalSteps - 2}
+                />
               </div>
             )}
+            {/* )} */}
             <Swiper
               className="swiper-setup-profile"
               ref={swiper}

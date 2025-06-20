@@ -1,23 +1,12 @@
 import "./ConfirmDetails.scss";
 import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
-// import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-// import {
-//   CARD_FIELDS,
-//   dummyMemberDetails,
-//   iLoaMemberDetails,
-//   MEMBER_FIELDS,
-// } from "../dummy";
-import { useBreakpoint/*, getApiErrorMsg */} from "utils/global";
+import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { getPayorInfo } from "services/payors";
-// import { showToast } from "components/MNToastMessage/MNToastMessage";
-// import { AxiosError } from "axios";
-// import { queryClient } from "routes/RouterQuery";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import ROUTES_URL from "routes/constants/routes";
 import MemberInfo from "../RequestSummary/MemberInfo/MemberInfo";
@@ -32,16 +21,11 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const { authUser, isDependentAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { 
-    currentStep, 
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep, 
-  } = useMNProgressStepperStore();
-  const { 
-    // loaRequestor,
     selectedExternalId,
     confirmDetailsInfo, 
     setConfirmDetailsInfo,
+    loaCurrentStep,
+    setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   // const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
@@ -70,10 +54,10 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   });
 
   useEffect(() => {
-    if (currentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
+    if (loaCurrentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
       setConfirmDetailsInfo(payorInfoDetails);
     }
-  }, [currentStep, payorInfoDetails]);
+  }, [loaCurrentStep, payorInfoDetails]);
 
   // const renderMemberFields = () => {
   //   if (!memberDetails) {
@@ -82,131 +66,8 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   //     );
   //   }
 
-  //   const formatValue = (value: string | number | null | undefined): string => {
-  //     if (value === null || value === undefined) return "";
-  //     return String(value);
-  //   };
-
-  //   if (isMobile) {
-  //     return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-  //       if (field.group === "special") {
-  //         const nextField = MEMBER_FIELDS[index + 1];
-  //         if (nextField?.group === "special") {
-  //           acc.push(
-  //             <div
-  //               key={`special-row-${index}`}
-  //               className="mn-flex confirm-identity-row"
-  //             >
-  //               <MNKeyValuePair
-  //                 className="row-item mn-flex"
-  //                 keyText={field.keyText}
-  //                 value={formatValue(memberDetails[field.field])}
-  //                 useCustomStyle={true}
-  //               />
-  //               <MNKeyValuePair
-  //                 className="row-item mn-flex"
-  //                 keyText={nextField.keyText}
-  //                 value={formatValue(memberDetails[nextField.field])}
-  //                 useCustomStyle={true}
-  //               />
-  //             </div>
-  //           );
-  //         }
-  //       } else if (!field.group) {
-  //         acc.push(
-  //           <MNKeyValuePair
-  //             key={`field-${index}`}
-  //             className="row-item mn-flex"
-  //             keyText={field.keyText}
-  //             value={formatValue(memberDetails[field.field])}
-  //             useCustomStyle={true}
-  //           />
-  //         );
-  //       }
-  //       return acc;
-  //     }, []);
-  //   }
-
-  //   // Laptop view - pair all fields regardless of group
-  //   return MEMBER_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-  //     if (index % 2 === 0) {
-  //       const nextField = MEMBER_FIELDS[index + 1];
-  //       acc.push(
-  //         <div key={`row-${index}`} className="mn-flex row between">
-  //           <MNKeyValuePair
-  //             className="custom-item mn-flex"
-  //             keyText={field.keyText}
-  //             value={formatValue(memberDetails[field.field])}
-  //             useCustomStyle={true}
-  //           />
-  //           {nextField && (
-  //             <MNKeyValuePair
-  //               className="custom-item mn-flex"
-  //               keyText={nextField.keyText}
-  //               value={formatValue(memberDetails[nextField.field])}
-  //               useCustomStyle={true}
-  //             />
-  //           )}
-  //         </div>
-  //       );
-  //     }
-  //     return acc;
-  //   }, []);
-  // };
-
-  // const renderCardFields = () => {
-  //   if (!memberDetails) {
-  //     return (
-  //       <IonLabel className="mn-text">No member details available</IonLabel>
-  //     );
-  //   }
-
-  //   const formatValue = (value: string | number | null | undefined): string => {
-  //     if (value === null || value === undefined) return "";
-  //     return String(value);
-  //   };
-
-  //   if (isMobile) {
-  //     return CARD_FIELDS.map((field, index) => (
-  //       <MNKeyValuePair
-  //         key={index}
-  //         className="row-item mn-flex"
-  //         keyText={field.keyText}
-  //         value={formatValue(memberDetails[field.field])}
-  //         useCustomStyle={true}
-  //       />
-  //     ));
-  //   }
-
-  //   return CARD_FIELDS.reduce((acc: JSX.Element[], field, index) => {
-  //     if (index % 2 === 0) {
-  //       const nextField = CARD_FIELDS[index + 1];
-  //       acc.push(
-  //         <div key={`row-${index}`} className="mn-flex row between">
-  //           <MNKeyValuePair
-  //             className="custom-item mn-flex"
-  //             keyText={field.keyText}
-  //             value={formatValue(memberDetails[field.field])}
-  //             useCustomStyle={true}
-  //           />
-  //           {nextField && (
-  //             <MNKeyValuePair
-  //               className="custom-item mn-flex"
-  //               keyText={nextField.keyText}
-  //               value={formatValue(memberDetails[nextField.field])}
-  //               useCustomStyle={true}
-  //             />
-  //           )}
-  //         </div>
-  //       );
-  //     }
-  //     return acc;
-  //   }, []);
-  // };
-
   const handleNext = () => {
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    setLoaCurrentStep(loaCurrentStep + 1);
   };
 
   useEffect(() => {
@@ -289,7 +150,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           onClick={() => {
             isDependentAccount
               ? goTo(ROUTES_URL.home.index)
-              : setCurrentStep(currentStep - 1);
+              : setLoaCurrentStep(loaCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>
