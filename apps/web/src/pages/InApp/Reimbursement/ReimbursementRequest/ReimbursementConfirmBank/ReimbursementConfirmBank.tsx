@@ -212,9 +212,7 @@ const ReimbursementConfirmBank = ({
     return (
       <FormProvider {...useFormMethods}>
         <div className="mn-flex gap-16 column confirm-bank-details">
-          <div className="bank-name-field">
-            <MNFormSearchAutoComplete {...bankNameField} />
-          </div>
+          <MNFormSearchAutoComplete {...bankNameField} />
           <MNFormInput {...accountNumberField} />
           <MNFormInput {...accountNameField} />
         </div>
