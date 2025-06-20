@@ -1,7 +1,6 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import "./LoaUpload.scss";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useBreakpoint } from "utils/global";
 import { useForm, FormProvider } from "react-hook-form";
 import {
@@ -26,14 +25,8 @@ interface LoaUploadForm {
   documents: File[];
 }
 
-const LoaUpload = () => {
-  const {
-    currentStep,
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();
 
+const LoaUpload = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
@@ -42,6 +35,8 @@ const LoaUpload = () => {
     setLoaRequestInfo,
     setUploadedDocuments,
     setChangeProcedureType,
+    loaCurrentStep,
+    setLoaCurrentStep,
   } = useLoaRequestInfoStore();
 
   const itemsPerPage = isMobile ? 5 : 10;
@@ -63,8 +58,8 @@ const LoaUpload = () => {
   const { handleSubmit } = methods;
 
   const onNext = handleSubmit(() => {
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    // console.log(data, "--uploaded");
+    setLoaCurrentStep(loaCurrentStep + 1);
     setChangeProcedureType(true);
     setUploadedDocuments(null);
   });
@@ -189,8 +184,7 @@ const LoaUpload = () => {
             fill="outline"
             size="medium"
             onClick={() => {
-              setCurrentStep(currentStep - 1);
-              setDisplayCurrentStep(displayCurrentStep - 1);
+              setLoaCurrentStep(loaCurrentStep - 1);
             }}
           >
             <IonLabel className="previous-text">Previous</IonLabel>

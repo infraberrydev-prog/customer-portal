@@ -1,7 +1,6 @@
 import { IonLabel } from "@ionic/react";
 import "./LoaRequestType.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { LOA_TYPES } from "../dummy";
 import { useState } from "react";
 import { useBreakpoint } from "utils/global";
@@ -13,14 +12,6 @@ import RequestSent from "../RequestSummary/RequestSent/RequestSent";
 import LOA_REQUEST_TYPES from "../config";
 
 const LoaRequestType = () => {
-  const { 
-    currentStep, 
-    setCurrentStep, 
-    setTotalSteps,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-    setDisplayTotalSteps,
-  } = useMNProgressStepperStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
   const { 
@@ -29,19 +20,19 @@ const LoaRequestType = () => {
     setLoaRequestType,
     loaSteps, 
     setLoaSteps,
+    loaCurrentStep,
+    setLoaCurrentStep,
+    setLoaTotalSteps,
   } = useLoaRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   const handleNext = () => {
     if (loaRequestType?.value === LOA_REQUEST_TYPES.procedure.code) {
-      setTotalSteps(5);
-      setDisplayTotalSteps(3);
+      setLoaTotalSteps(5);
     } else {
-      setTotalSteps(4);
-      setDisplayTotalSteps(2);
+      setLoaTotalSteps(4);
     }
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    setLoaCurrentStep(loaCurrentStep + 1);
   };
 
   const handleSelectType = (index: number) => {
@@ -52,7 +43,6 @@ const LoaRequestType = () => {
       title: selectedType.title,
     });
     
-
     const baseSteps = loaSteps.slice(0, 3);
 
     if (selectedType.value === LOA_REQUEST_TYPES.procedure.code) {
@@ -129,8 +119,7 @@ const LoaRequestType = () => {
           fill="outline"
           size="medium"
           onClick={() => {
-            setCurrentStep(currentStep - 1);
-            setDisplayCurrentStep(displayCurrentStep - 1);
+            setLoaCurrentStep(loaCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>

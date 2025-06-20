@@ -3,8 +3,6 @@ import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-// import { dummyMemberDetails, iReimbursementMemberDetails } from "../dummy";
 import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
@@ -17,9 +15,6 @@ import ROUTES_URL from "routes/constants/routes";
 import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimbursementRequest";
 import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
-// import { queryClient } from "routes/RouterQuery";
-// import { AxiosError } from "axios";
-// import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useQuery } from "@tanstack/react-query";
 
 const ReimbursementConfirmDetails = ({
@@ -27,17 +22,13 @@ const ReimbursementConfirmDetails = ({
 }: StepComponentProps) => {
   const { isDependentAccount, authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
-  const { 
-    currentStep, 
-    setCurrentStep, 
-    displayCurrentStep, 
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();
   const {
     reimbursementConfirmDetailsInfo,
     setReimbursementBankDetails,
     selectedExternalId,
     setReimbursementConfirmDetailsInfo,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
 
   const breakpoint = useBreakpoint();
@@ -73,45 +64,18 @@ const ReimbursementConfirmDetails = ({
     } catch (error) {
       console.error("Error fetching bank details:", error);
     }
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };
 
   // useEffect(() => {
   //   console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
   // }, [reimbursementConfirmDetailsInfo]);
 
-  // const handleGetPayorInfo = async () => {
-  //   try {
-  //     const externalId = isDependentAccount
-  //       ? authUser?.profile?.id
-  //       : selectedExternalId;
-  //     if (externalId) {
-  //       const response = await getPayorInfo({
-  //         // externalId: authUser.profile.id,
-  //         externalId: externalId,
-  //       });
-  //       if (response && response.success) {
-  //         queryClient.invalidateQueries({
-  //           queryKey: ["GET_PAYOR_PROFILE_DETAILS"],
-  //         });
-  //         setReimbursementConfirmDetailsInfo(response.data);
-  //       }
-  //     }
-  //   } catch (error) {
-  //     console.log("Error Confirm Data -- ", error);
-  //     const errorMsg = getApiErrorMsg(error as AxiosError);
-  //     showToast("error", {
-  //       message: errorMsg.toString(),
-  //     });
-  //   }
-  // };
-
   useEffect(() => {
-    if (currentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
+    if (reimbursementCurrentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
       setReimbursementConfirmDetailsInfo(payorInfoDetails);
     }
-  }, [currentStep, payorInfoDetails]);
+  }, [reimbursementCurrentStep, payorInfoDetails]);
 
   return (
     <div
@@ -188,8 +152,7 @@ const ReimbursementConfirmDetails = ({
           onClick={() => {
             isDependentAccount
               ? goTo(ROUTES_URL.home.index)
-              : setCurrentStep(currentStep - 1), 
-                setDisplayCurrentStep(displayCurrentStep - 1);
+              : setReimbursementCurrentStep(reimbursementCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>

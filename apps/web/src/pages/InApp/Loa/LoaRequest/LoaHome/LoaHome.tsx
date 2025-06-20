@@ -3,7 +3,6 @@ import "../../loacsslibrary.scss";
 import { FC, useEffect, useState } from "react";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useAuthStore } from "stores/global/auth";
@@ -16,18 +15,12 @@ interface LoaHomeProps {
 
 const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { 
-    setCurrentStep, 
-    setTotalSteps,
-    setDisplayCurrentStep,
-    setDisplayTotalSteps,
-  } = useMNProgressStepperStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { 
-    // loaRequestor, 
+  const {
     setLoaRequestor,
     setSelectedExternalId,
+    setLoaCurrentStep,
   } = useLoaRequestInfoStore();
 
   const { data: memberAccountDetails } = useQuery({
@@ -54,10 +47,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
 
   const handleNext = () => {
     if (selectedIndex !== null) {
-      setCurrentStep(1);
-      setTotalSteps(4);
-      setDisplayCurrentStep(-1);
-      setDisplayTotalSteps(3);
+      setLoaCurrentStep(1);
     }
   };
 
