@@ -134,6 +134,7 @@ const ReimbursementConfirmBank = ({
     },
     onKeyDown: allowOnlyCustomAlpha,
     onPaste: handlePasteCustomAlpha,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   const accountNumberField: MNFormInputProps = {
@@ -149,6 +150,7 @@ const ReimbursementConfirmBank = ({
     },
     onKeyDown: allowOnlyNumbers,
     onPaste: handlePasteOnlyNumbers,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   const bankNameField: MNFormSearchAutoCompleteProps = useMemo(() => {
