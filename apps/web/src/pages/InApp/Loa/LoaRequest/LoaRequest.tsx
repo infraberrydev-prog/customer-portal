@@ -94,20 +94,23 @@ const LoaRequest = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-loa-page ${breakpoint}`}>
-        <IonLabel
-          className="mm-loa-back-btn"
-          onClick={() => {
-            showDialog({
-              dialogComponent: (
-                <CancelRequestDialog />
-              ),
-              hideCloseBtn: true,
-            });
-          }}
-        >
-          <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
-          Back 
-        </IonLabel>
+        {((isDependentAccount&& currentStep <= totalSteps) ||
+          (currentStep !== 0 && currentStep <= totalSteps)) && (
+          <IonLabel
+            className="mm-loa-back-btn"
+            onClick={() => {
+              showDialog({
+                dialogComponent: (
+                  <CancelRequestDialog />
+                ),
+                hideCloseBtn: true,
+              });
+            }}
+          >
+            <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
+            Back 
+          </IonLabel>
+        )}
         <div className="mm-loa-container">
           <div className={
               `mm-loa-container-swiper
