@@ -6,3 +6,14 @@ export interface iLoaDetails {
   dateOfRequest: string;
   status: string;
 }
+
+export interface Procedure {
+  cpt_code: string;
+  description: string;
+}
+
+export interface ProcedureResponse {
+  success: boolean;
+  message: string;
+  data: Procedure[];
+}

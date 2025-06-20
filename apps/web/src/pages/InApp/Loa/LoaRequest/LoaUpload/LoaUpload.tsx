@@ -8,78 +8,87 @@ import {
   LoaRequestInfoType,
   useLoaRequestInfoStore,
 } from "../useLoaRequestInfoStore";
-import { PROCEDURE_DUMMY } from "../dummy";
-import { useEffect, useState } from "react";
+import { useState, useMemo } from "react";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import MNPagination from "components/MNPagination/MNPagination";
 import { isEmpty } from "lodash";
+import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
+import { useQuery } from "@tanstack/react-query";
+import { getProcedures } from "services/loa-reimbursement/loaRequest";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
 
 interface LoaUploadForm {
   documents: File[];
 }
-// interface LoaUploadProps {
-//   updateSwiperHeight?: () => void;
-// }
+
 const LoaUpload = () => {
-  const { 
-    currentStep, 
+  const {
+    currentStep,
     setCurrentStep,
     displayCurrentStep,
     setDisplayCurrentStep,
   } = useMNProgressStepperStore();
+
   const breakpoint = useBreakpoint();
-  const { 
-    loaRequestInfo, 
-    setLoaRequestInfo, 
+  const isMobile = breakpoint !== "laptop";
+
+  const {
+    loaRequestInfo,
+    setLoaRequestInfo,
     setUploadedDocuments,
     setChangeProcedureType,
   } = useLoaRequestInfoStore();
-  const {
-    page,
-    handleSetPage,
-    handPageClick,
-    handleNextPage,
-    handlePrevPage,
-  } = useMNPagination();
+
+  const itemsPerPage = isMobile ? 5 : 10;
+  const { page, handleSetPage, handPageClick, handleNextPage, handlePrevPage } =
+    useMNPagination();
+
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
-  const [selectedProcedureId, setSelectedProcedureId] = useState<number | null>(null);
-  const isMobile = breakpoint !== "laptop";
+  const debouncedSearchValue = useDebouncedValue(searchValue, 300);
+
+  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(
+    null
+  );
 
   const methods = useForm<LoaUploadForm>({
     mode: "onChange",
     reValidateMode: "onChange",
   });
 
-  const {
-    handleSubmit,
-    // formState: { isValid },
-  } = methods;
+  const { handleSubmit } = methods;
 
   const onNext = handleSubmit(() => {
-    // console.log(data, "--uploaded");
     setCurrentStep(currentStep + 1);
     setDisplayCurrentStep(displayCurrentStep + 1);
     setChangeProcedureType(true);
     setUploadedDocuments(null);
   });
 
-  const handleSelectProcedure = (procedure: { id: number; name: string }) => {
+  const handleSelectProcedure = (procedure: { id: string; name: string }) => {
     setSelectedProcedureId(procedure.id);
     setLoaRequestInfo({
       ...(loaRequestInfo || {}),
       procedure: procedure.name,
+      cptCode: procedure.id,
     } as LoaRequestInfoType);
   };
 
-  useEffect(() => {
-    console.log("loaRequestInfo--", loaRequestInfo);
-  }, [loaRequestInfo]);
+  const { data: procedures = [], isLoading } = useQuery({
+    queryKey: ["procedures", debouncedSearchValue],
+    queryFn: () => getProcedures(debouncedSearchValue, 100),
+    enabled: !!debouncedSearchValue || searchValue === "",
+  });
 
-  const startIndex = (page - 1) * 10;
-  const endIndex = startIndex + 10;
-  const displayedProcedures = PROCEDURE_DUMMY.slice(startIndex, endIndex); //for POC only. not the correct approach in integration
+  const startIndex = (page - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const displayedProcedures = useMemo(() => {
+    return procedures.slice(startIndex, endIndex);
+  }, [procedures, page, itemsPerPage]);
 
   return (
     <FormProvider {...methods}>
@@ -89,54 +98,64 @@ const LoaUpload = () => {
             Request LOA Procedure
           </IonLabel>
           <IonLabel className="mn-text description">
-            {" "}
-            Select a procedure you want to avail{" "}
+            Select a procedure you want to avail
           </IonLabel>
         </div>
-        <div>
-          <div className="mn-flex w-full procedure-search-container">
-            <IonSearchbar
-              placeholder="Search Procedure Name"
-              className="search-input-loa"
-              onIonInput={({ detail: { value } }) => {
-                handleSetPage(1);
-                handleSetSearchValue(value ?? "");
-              }}
-              value={searchValue}
-              maxlength={DEFAULT_MAX}
-            />
-          </div>
+
+        <div className="mn-flex w-full procedure-search-container">
+          <IonSearchbar
+            placeholder="Search Procedure Name"
+            className="search-input-loa"
+            onIonInput={({ detail: { value } }) => {
+              handleSetPage(1);
+              handleSetSearchValue(value ?? "");
+            }}
+            value={searchValue}
+            maxlength={DEFAULT_MAX}
+            onKeyDown={allowAlphaNumericWithSymbols}
+            onPaste={handlePasteAlphaNumericWithSymbols}
+          />
         </div>
 
         <div className="procedure-container mn-flex column gap-16">
           <div className="procedure-table mn-flex column gap-16">
-            {displayedProcedures.map((procedure) => (
-              <MNButton
-                key={procedure.id}
-                className={`procedure-item ${
-                  selectedProcedureId === procedure.id ? "selected" : ""
-                }`}
-                fill="outline"
-                onClick={() => handleSelectProcedure(procedure)}
-              >
-                <div className="mn-flex w-full">
-                  <IonLabel className="procedure-name">
-                    {procedure.name}
-                  </IonLabel>
-                </div>
-              </MNButton>
-            ))}
+            {isLoading ? (
+              <IonLabel>Loading procedures...</IonLabel>
+            ) : (
+              displayedProcedures.map((procedure) => (
+                <MNButton
+                  key={procedure.cpt_code}
+                  className={`procedure-item ${
+                    selectedProcedureId === procedure.cpt_code ? "selected" : ""
+                  }`}
+                  fill="outline"
+                  onClick={() =>
+                    handleSelectProcedure({
+                      id: procedure.cpt_code,
+                      name: procedure.description,
+                    })
+                  }
+                >
+                  <div className="mn-flex w-full">
+                    <IonLabel className="procedure-name">
+                      {procedure.description}
+                    </IonLabel>
+                  </div>
+                </MNButton>
+              ))
+            )}
           </div>
+
           <div className="pagination-wrapper-section">
             <MNPagination
-              totalRows={PROCEDURE_DUMMY.length}
+              totalRows={procedures.length}
               currentPage={page ?? 1}
-              totalPages={Math.ceil(PROCEDURE_DUMMY.length / 10)}
+              totalPages={Math.ceil(procedures.length / itemsPerPage)}
               onNextPage={handleNextPage}
               onPrevPage={handlePrevPage}
               onPageClick={handPageClick}
-              displayPerPage={10}
-            ></MNPagination>
+              displayPerPage={itemsPerPage}
+            />
           </div>
         </div>
 
