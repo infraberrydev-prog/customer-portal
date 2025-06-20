@@ -214,11 +214,11 @@ export const fileToBase64Reimbursement = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        const base64Content = reader.result.split(',')[1];
+      if (typeof reader.result === "string") {
+        const base64Content = reader.result.split(",")[1];
         resolve(base64Content);
       } else {
-        reject(new Error('FileReader result is not a string'));
+        reject(new Error("FileReader result is not a string"));
       }
     };
     reader.onerror = (error) => {
@@ -360,6 +360,12 @@ export const formatCardNumberSpace = (cardNumber: string): string => {
 
 export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
   if (!/[0-9]/.test(e.key)) {
+    e.preventDefault();
+  }
+};
+
+export const allowOnlyAlphabets = (e: React.KeyboardEvent) => {
+  if (!/^[a-zA-Z]$/.test(e.key)) {
     e.preventDefault();
   }
 };
