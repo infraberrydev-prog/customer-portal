@@ -1,14 +1,9 @@
 import { IonLabel } from "@ionic/react";
 import "./ConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-import { /*useEffect,*/ useState } from "react";
+import { useState } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
-// import {
-//   MNFormDateInputV2,
-//   MNFormDateInputV2Props,
-// } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
@@ -17,9 +12,7 @@ import {
   HOSPITAL_DUMMY,
   SPECIALIZATION_DUMMY,
   PHYSICIAN_DUMMY,
-  // PROCEDURE_DUMMY,
 } from "../dummy";
-// import { DEFAULT_MAX } from "utils/lib/validations";
 import {
   MNFormTextArea,
   MNFormTextAreaProps,
@@ -45,17 +38,13 @@ const ConsultationRequest = ({
   updateSwiperHeight,
 }: ConsultationRequestProps) => {
   const { 
-    currentStep, 
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();
-  const { 
     loaRequestInfo, 
     setLoaRequestInfo, 
     loaRequestType,
     changeProcedureType,
     setChangeProcedureType,
+    loaCurrentStep,
+    setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const [isUploading, setIsUploading] = useState(false);
@@ -143,7 +132,7 @@ const ConsultationRequest = ({
       pattern: {
         value: /^[A-Za-z0-9 ñÑ.,'&-]*$/,
         message:
-          "Only letters, numbers, spaces, commas, periods, apostrophes, ampersands, dashes, and 'ñ' are allowed.",
+          "Invalid input value",
       },
     },
     showRequiredMarker: true,
@@ -191,8 +180,7 @@ const ConsultationRequest = ({
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
     setLoaRequestInfo(loaRequestInfoData);
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    setLoaCurrentStep(loaCurrentStep + 1);
   };
 
   // useEffect(() => {
@@ -258,7 +246,6 @@ const ConsultationRequest = ({
                   isFormComponent
                   useCustomLabel={true}
                 /> */}
-
                 <MNMultiFileUploader
                   key={loaRequestInfo?.procedure}
                   name="documents"
@@ -302,8 +289,7 @@ const ConsultationRequest = ({
           fill="outline"
           size="medium"
           onClick={() => {
-            setCurrentStep(currentStep - 1);
-            setDisplayCurrentStep(displayCurrentStep - 1);
+            setLoaCurrentStep(loaCurrentStep - 1);
           }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>

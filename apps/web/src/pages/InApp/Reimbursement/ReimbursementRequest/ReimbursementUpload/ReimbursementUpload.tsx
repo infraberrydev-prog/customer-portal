@@ -4,7 +4,6 @@ import { useForm, FormProvider } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import {
   StepComponentProps,
   ReimbursementDocuments,
@@ -15,18 +14,14 @@ import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFil
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);
-  const {
-    currentStep,
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();
   const breakpoint = useBreakpoint();
   const { 
     reimbursementRequestType,
     setUploadedDocuments,
     changeReimbursementType,
     setChangeReimbursementType,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
@@ -43,8 +38,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const onNext = handleSubmit((data) => {
     // console.log(data, "--uploaded");
     setUploadedDocuments({ documents: data.documents });
-    setCurrentStep(currentStep + 1);
-    setDisplayCurrentStep(displayCurrentStep + 1);
+    setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   });
 
   return (
@@ -108,8 +102,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             fill="outline"
             size="medium"
             onClick={() => {
-              setCurrentStep(currentStep - 1);
-              setDisplayCurrentStep(displayCurrentStep - 1);
+              setReimbursementCurrentStep(reimbursementCurrentStep - 1);
             }}
           >
             <IonLabel className="previous-text">Previous</IonLabel>
