@@ -18,6 +18,7 @@ export interface LoaRequestInfoType {
   chiefComplaint: string;
   procedure?: string | null;
   documents?: File[] | null;
+  cptCode?: string;
 }
 
 export interface FileWithUrl extends File {
@@ -148,15 +149,15 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   setUploadedDocuments: (documents) => set({ uploadedDocuments: documents }),
 
   selectedExternalId: null,
-    setSelectedExternalId: (selectedExternalId: string | null) =>
-      set({ selectedExternalId }),
+  setSelectedExternalId: (selectedExternalId: string | null) =>
+    set({ selectedExternalId }),
 
   submitLoaInfo: null,
   setsubmitLoaInfo: (summary) => set({ submitLoaInfo: summary }),
 
   changeProcedureType: false,
-    setChangeProcedureType: (changeProcedureType) =>
-      set({ changeProcedureType: changeProcedureType }),
+  setChangeProcedureType: (changeProcedureType) =>
+    set({ changeProcedureType: changeProcedureType }),
 
   cleanUpStore: () =>
     set({
