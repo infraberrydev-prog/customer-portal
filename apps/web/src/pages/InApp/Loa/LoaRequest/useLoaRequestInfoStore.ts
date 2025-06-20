@@ -105,13 +105,16 @@ export interface State {
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
 
   uploadedDocuments: LoaDocuments | null;
-  setUploadedDocuments: (documents: LoaDocuments) => void;
+  setUploadedDocuments: (documents: LoaDocuments | null) => void;
 
   selectedExternalId: string | null;
   setSelectedExternalId: (selectedExternalId: string | null) => void;
 
   submitLoaInfo: iSubmitLoaForm | null;
   setsubmitLoaInfo: (summary: iSubmitLoaForm) => void;
+
+  changeProcedureType: boolean;
+  setChangeProcedureType: (changeProcedureType: boolean) => void;
 
   cleanUpStore: () => void;
 }
@@ -146,6 +149,10 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   submitLoaInfo: null,
   setsubmitLoaInfo: (summary) => set({ submitLoaInfo: summary }),
 
+  changeProcedureType: false,
+    setChangeProcedureType: (changeProcedureType) =>
+      set({ changeProcedureType: changeProcedureType }),
+
   cleanUpStore: () =>
     set({
       loaRequestor: null,
@@ -157,5 +164,6 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       selectedExternalId: null,
       submitLoaInfo: null,
       loaSteps: [],
+      changeProcedureType: false,
     }),
 }));

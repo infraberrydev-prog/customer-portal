@@ -33,7 +33,8 @@ const LoaUpload = () => {
   const { 
     loaRequestInfo, 
     setLoaRequestInfo, 
-    setUploadedDocuments 
+    setUploadedDocuments,
+    setChangeProcedureType,
   } = useLoaRequestInfoStore();
   const {
     page,
@@ -56,11 +57,12 @@ const LoaUpload = () => {
     // formState: { isValid },
   } = methods;
 
-  const onNext = handleSubmit((data) => {
+  const onNext = handleSubmit(() => {
     // console.log(data, "--uploaded");
-    setUploadedDocuments({ documents: data.documents });
     setCurrentStep(currentStep + 1);
     setDisplayCurrentStep(displayCurrentStep + 1);
+    setChangeProcedureType(true);
+    setUploadedDocuments(null);
   });
 
   const handleSelectProcedure = (procedure: { id: number; name: string }) => {

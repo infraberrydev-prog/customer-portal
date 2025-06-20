@@ -1,0 +1,14 @@
+.mn-flex.gap-16.column.loa-request-info {
+  .mn-flex.gap-16.column {
+    .mn-key-pair-container {
+      width: 100%;
+      &.row-item.mn-flex.gap-8 {
+        .mn-ellipsis {
+          &.mn-text {
+            text-wrap: wrap;
+          }          
+        }
+      }
+    }
+  }
+}
