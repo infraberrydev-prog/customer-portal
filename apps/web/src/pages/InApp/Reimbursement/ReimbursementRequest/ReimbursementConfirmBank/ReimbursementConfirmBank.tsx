@@ -29,13 +29,20 @@ import {
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
-import { allowOnlyAlphabets, allowOnlyNumbers } from "utils/lib/common";
+import {
+  allowOnlyCustomAlpha,
+  allowOnlyNumbers,
+  handlePasteCustomAlpha,
+  handlePasteOnlyNumbers,
+} from "utils/lib/common";
 import {
   getBanks,
   saveBankDetails,
 } from "services/loa-reimbursement/reimbursementRequest";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { useAuthStore } from "stores/global/auth";
+import { useMNDialogStore } from "components/MNDialog/store";
+import CancelBankEditDialog from "./CancelBankEditDialog/CancelBankEditDialog";
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
@@ -54,6 +61,7 @@ const ReimbursementConfirmBank = ({
     isEditingBanks,
     setIsEditingBanks,
   } = useReimbursementRequestInfoStore();
+  const { showDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { authUser } = useAuthStore();
@@ -62,6 +70,18 @@ const ReimbursementConfirmBank = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
+
+  const handleEditReimbursementBankInfo = () => {
+    useFormMethods.reset({
+      bankName: {
+        value: reimbursementBankDetails?.bankName,
+        label: reimbursementBankDetails?.bankName,
+      },
+      accountNumber: reimbursementBankDetails?.accountNumber,
+      accountHolder: reimbursementBankDetails?.accountHolder,
+    });
+    setIsEditingBanks(true);
+  };
 
   const debouncedSearch = useMemo(() => {
     return debounce(
@@ -112,7 +132,9 @@ const ReimbursementConfirmBank = ({
       ...DEFAULT_MIN_MAX,
       ...DEFAULT_NAME_PATTERN("Account Name"),
     },
-    onKeyPress: allowOnlyAlphabets,
+    onKeyDown: allowOnlyCustomAlpha,
+    onPaste: handlePasteCustomAlpha,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   const accountNumberField: MNFormInputProps = {
@@ -126,7 +148,9 @@ const ReimbursementConfirmBank = ({
       required: "This field is required",
       ...DEFAULT_BANK_ID_MIN_MAX,
     },
-    onKeyPress: allowOnlyNumbers,
+    onKeyDown: allowOnlyNumbers,
+    onPaste: handlePasteOnlyNumbers,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   const bankNameField: MNFormSearchAutoCompleteProps = useMemo(() => {
@@ -137,6 +161,7 @@ const ReimbursementConfirmBank = ({
       showRequiredMarker: true,
       hideArrows: true,
       queryLoading: loadingBanks,
+      restrictToAlphaOnly: true,
       rules: {
         required: "Invalid Bank Name",
       },
@@ -189,9 +214,7 @@ const ReimbursementConfirmBank = ({
     return (
       <FormProvider {...useFormMethods}>
         <div className="mn-flex gap-16 column confirm-bank-details">
-          <div className="bank-name-field">
-            <MNFormSearchAutoComplete {...bankNameField} />
-          </div>
+          <MNFormSearchAutoComplete {...bankNameField} />
           <MNFormInput {...accountNumberField} />
           <MNFormInput {...accountNameField} />
         </div>
@@ -259,7 +282,7 @@ const ReimbursementConfirmBank = ({
           <div className="confim-bank-edit">
             <a
               onClick={() => {
-                setIsEditingBanks(true);
+                handleEditReimbursementBankInfo();
               }}
             >
               Edit my bank information{" "}
@@ -289,11 +312,16 @@ const ReimbursementConfirmBank = ({
           fill="outline"
           size="medium"
           onClick={() => {
+            if (isEditingBanks) {
+              showDialog({
+                dialogComponent: <CancelBankEditDialog />,
+                hideCloseBtn: true,
+              });
+            }
             if (!isEditingBanks) {
               setCurrentStep(currentStep - 1);
               setDisplayCurrentStep(displayCurrentStep - 1);
             }
-            setIsEditingBanks(false);
           }}
         >
           {" "}

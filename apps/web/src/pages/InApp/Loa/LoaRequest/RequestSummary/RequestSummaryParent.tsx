@@ -19,46 +19,43 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
     loaRequestInfo, 
     loaRequestType,
     setsubmitLoaInfo 
-  }
-= useLoaRequestInfoStore();
+  } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
-    useEffect(() => {
-      if (confirmDetailsInfo && loaRequestInfo) {
-        setsubmitLoaInfo({
-
-          requestor: {
-            name: confirmDetailsInfo.requestor.name,
-            accountType: confirmDetailsInfo.requestor.accountType
-          },
-          memberInformation: {
-            firstName: confirmDetailsInfo.memberInformation.firstName,
-            middleName: confirmDetailsInfo.memberInformation.middleName,
-            lastName: confirmDetailsInfo.memberInformation.lastName,
-            suffix: confirmDetailsInfo.memberInformation.suffix,
-            gender: confirmDetailsInfo.memberInformation.gender,
-            dateOfBirth: confirmDetailsInfo.memberInformation.dateOfBirth
-          },
-          cardInformation: {
-            policyNumber: confirmDetailsInfo.cardInformation.policyNumber,
-            cardNumber: confirmDetailsInfo.cardInformation.cardNumber,
-            planType: confirmDetailsInfo.cardInformation.planType,
-            accountType: confirmDetailsInfo.cardInformation.accountType,
-            mobileNumber: confirmDetailsInfo.cardInformation.mobileNumber,
-            emailAddress: confirmDetailsInfo.cardInformation.emailAddress,
-            principalAccount: confirmDetailsInfo.cardInformation.principalAccount
-          },
-
-          hospitalName: loaRequestInfo.hospitalName,
-          specialization: loaRequestInfo.specialization,
-          physician: loaRequestInfo.physician,
-          dateOfAvailment: loaRequestInfo.dateOfAvailment,
-          chiefComplaint: loaRequestInfo.chiefComplaint,
-          procedure: loaRequestInfo.procedure,
-          documents: loaRequestInfo.documents
-        });
-      }
-    }, [confirmDetailsInfo, loaRequestInfo]);
+  useEffect(() => {
+    if (confirmDetailsInfo && loaRequestInfo) {
+      setsubmitLoaInfo({
+        requestor: {
+          name: confirmDetailsInfo.requestor.name,
+          accountType: confirmDetailsInfo.requestor.accountType
+        },
+        memberInformation: {
+          firstName: confirmDetailsInfo.memberInformation.firstName,
+          middleName: confirmDetailsInfo.memberInformation.middleName,
+          lastName: confirmDetailsInfo.memberInformation.lastName,
+          suffix: confirmDetailsInfo.memberInformation.suffix,
+          gender: confirmDetailsInfo.memberInformation.gender,
+          dateOfBirth: confirmDetailsInfo.memberInformation.dateOfBirth
+        },
+        cardInformation: {
+          policyNumber: confirmDetailsInfo.cardInformation.policyNumber,
+          cardNumber: confirmDetailsInfo.cardInformation.cardNumber,
+          planType: confirmDetailsInfo.cardInformation.planType,
+          accountType: confirmDetailsInfo.cardInformation.accountType,
+          mobileNumber: confirmDetailsInfo.cardInformation.mobileNumber,
+          emailAddress: confirmDetailsInfo.cardInformation.emailAddress,
+          principalAccount: confirmDetailsInfo.cardInformation.principalAccount
+        },
+        hospitalName: loaRequestInfo.hospitalName,
+        specialization: loaRequestInfo.specialization,
+        physician: loaRequestInfo.physician,
+        dateOfAvailment: loaRequestInfo.dateOfAvailment,
+        chiefComplaint: loaRequestInfo.chiefComplaint,
+        procedure: loaRequestInfo.procedure,
+        documents: loaRequestInfo.documents
+      });
+    }
+  }, [confirmDetailsInfo, loaRequestInfo]);
 
   return (
     <div className={`request-summary-container mn-flex column  ${breakpoint}`}>

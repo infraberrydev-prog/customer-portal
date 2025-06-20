@@ -48,12 +48,14 @@ const ConsultationRequest = ({
     currentStep, 
     setCurrentStep,
     displayCurrentStep,
-    setDisplayCurrentStep, 
+    setDisplayCurrentStep,
   } = useMNProgressStepperStore();
   const { 
     loaRequestInfo, 
     setLoaRequestInfo, 
     loaRequestType,
+    changeProcedureType,
+    setChangeProcedureType,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const [isUploading, setIsUploading] = useState(false);
@@ -138,6 +140,11 @@ const ConsultationRequest = ({
     maxlength: 500,
     rules: {
       required: "This field is required.",
+      pattern: {
+        value: /^[A-Za-z0-9 ñÑ.,'&-]*$/,
+        message:
+          "Only letters, numbers, spaces, commas, periods, apostrophes, ampersands, dashes, and 'ñ' are allowed.",
+      },
     },
     showRequiredMarker: true,
   };
@@ -253,12 +260,16 @@ const ConsultationRequest = ({
                 /> */}
 
                 <MNMultiFileUploader
+                  key={loaRequestInfo?.procedure}
                   name="documents"
                   label="Doctor's Request"
                   isFormComponent
                   updateSwiperHeight={updateSwiperHeight}
                   onUploadStart={() => setIsUploading(true)}
-                  onUploadComplete={() => setIsUploading(false)}
+                  onUploadComplete={() => {
+                    setIsUploading(false);
+                    setChangeProcedureType(false);
+                  }}
                   useCustomLabel={true}
                   rules={{
                     required: "Please upload required documents",
@@ -277,7 +288,8 @@ const ConsultationRequest = ({
           className={!isMobile ? "desktop-continue-button" : ""}
           disabled={
             !isFormValid ||
-            (loaRequestType?.value === "procedure" && isUploading)
+            (loaRequestType?.value === "procedure" && isUploading) || 
+            changeProcedureType
           }
           onClick={() => {
             handleNext();

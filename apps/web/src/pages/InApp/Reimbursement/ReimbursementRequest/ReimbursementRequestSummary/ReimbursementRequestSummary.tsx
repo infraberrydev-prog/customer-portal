@@ -318,6 +318,11 @@ const ReimbursementRequestSummary = ({
     }
   };
 
+  // const handleNextTest = () => {   // for testing UI without submit to SDP
+  //   setCurrentStep(currentStep + 1);
+  //   setDisplayCurrentStep(displayCurrentStep + 1);
+  // }
+
   return (
     <div
       className={`reimbursement-request-summary-container mn-flex column  ${breakpoint}`}
@@ -416,7 +421,7 @@ const ReimbursementRequestSummary = ({
             className={!isMobile ? "desktop-continue-button" : ""}
             onClick={() => {
               handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
-              // setCurrentStep(currentStep + 1);
+              //handleNextTest();   // for testing UI without submit request
             }}
           >
             <IonLabel className="next-text"> Submit </IonLabel>
