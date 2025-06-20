@@ -23,8 +23,7 @@ export interface LoaRequestDTO {
   }
   
   export interface LoaFileAttachment {
-    filename: string;
-    filepath: string;
+    file: File[];
   }
   
   export interface SubmitLoaRequest {
@@ -39,20 +38,52 @@ export interface LoaRequestDTO {
     }
   }
 
+  export interface DocumentReference {
+    file_name: string;
+    file_category?: string;
+    file_url: string;
+    file_size?: string;
+    file_created?: string;
+  }
+
+  export interface UploadedSingleFile {
+    id: string;
+    name: string;
+    size: number;
+    file: File;
+    progress: number;
+  }
+
 
   export const sendLoaRequest = async (
     request: SubmitLoaRequest
   ): Promise<LoaRequestResponse> => {
     const url = `${MEMBER_SERVICE_API_URL}/loa/request`;
     const headers = await getRequestHeaders();
+    
+    const formData = new FormData();
+    
+    // Append DTO data
+    Object.entries(request.dto).forEach(([key, value]) => {
+      formData.append(`dto[${key}]`, value.toString());
+    });
+    
+    // Append files if they exist
+    if (request.fileAttachment && request.fileAttachment.length > 0) {
+      request.fileAttachment.forEach(attachment => {
+        attachment.file.forEach(file => {
+          formData.append('files', file);
+        });
+      });
+    }
   
     const response = await doPost({
       url,
-      headers,
-      data: { ...request }
-    });
+      headers: headers,
+      data: formData as unknown as Record<string, unknown>
+    }) as { data: LoaRequestResponse };
   
-    return response.data as LoaRequestResponse;
+    return response.data;
   };
 
 export const getProcedures = async (

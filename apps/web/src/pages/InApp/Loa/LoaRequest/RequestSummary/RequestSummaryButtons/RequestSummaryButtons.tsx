@@ -4,34 +4,49 @@ import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNPro
 import "./RequestSummaryButtons.scss";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
+import {
+  sendLoaRequest,
+  SubmitLoaRequest,
+} from "services/loa-reimbursement/loaRequest";
 
 const RequestSummaryButtons = () => {
-  const { currentStep, setCurrentStep, } = useMNProgressStepperStore();
-  const {submitLoaInfo} = useLoaRequestInfoStore();
+  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
+  const { submitLoaAPIInfo } =
+    useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
-  const handleNext = () => {
-console.log(submitLoaInfo,'--submitted loa structure')
-    setCurrentStep(currentStep + 1);
+  const handleNext = async (data: SubmitLoaRequest | null) => {
+    console.log(submitLoaAPIInfo, "--submitted loa structureasasdasd");
+    console.log(data, "--submitted loa structure");
+    if (!data) {
+      return;
+    }
+
+    try {
+      await sendLoaRequest(data);
+      setCurrentStep(currentStep + 1);
+    } catch (error) {
+      console.error("LOA submission failed:", error);
+    }
   };
 
   const isMobile = breakpoint !== "laptop";
 
   return (
-    <div className={`mn-flex ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
+    <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
       <MNButton
         size="medium"
         color="primary"
-        className={!isMobile ? 'desktop-continue-button' : ''}
+        className={!isMobile ? "desktop-continue-button" : ""}
         onClick={() => {
-          handleNext();
-          setCurrentStep(currentStep + 1);
+          handleNext(submitLoaAPIInfo);
+          // setCurrentStep(currentStep + 1);
         }}
       >
         <IonLabel className="next-text">Submit</IonLabel>
       </MNButton>
       <MNButton
-        className={!isMobile ? 'desktop-continue-button neutral' : 'neutral'}
+        className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
         fill="outline"
         size="medium"
         onClick={() => {
