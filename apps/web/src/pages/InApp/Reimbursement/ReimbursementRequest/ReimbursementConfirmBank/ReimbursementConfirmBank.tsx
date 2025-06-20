@@ -29,7 +29,7 @@ import {
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
-import { allowOnlyNumbers } from "utils/lib/common";
+import { allowOnlyAlphabets, allowOnlyNumbers } from "utils/lib/common";
 import {
   getBanks,
   saveBankDetails,
@@ -112,6 +112,7 @@ const ReimbursementConfirmBank = ({
       ...DEFAULT_MIN_MAX,
       ...DEFAULT_NAME_PATTERN("Account Name"),
     },
+    onKeyPress: allowOnlyAlphabets,
   };
 
   const accountNumberField: MNFormInputProps = {
@@ -296,7 +297,7 @@ const ReimbursementConfirmBank = ({
           }}
         >
           {" "}
-          <IonLabel className="previous-text"> 
+          <IonLabel className="previous-text">
             {" "}
             {isEditingBanks ? "Cancel" : "Previous"}{" "}
           </IonLabel>
