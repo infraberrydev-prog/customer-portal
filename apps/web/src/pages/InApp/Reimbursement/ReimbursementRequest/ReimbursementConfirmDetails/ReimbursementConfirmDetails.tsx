@@ -133,7 +133,7 @@ const ReimbursementConfirmDetails = ({
             <div className="requestor-title"> Requestor </div>
             <div className="mn-flex column requestor-content">
               <IonLabel className="mn-text">
-                {isDependentAccount ? "Dependent" : "Principal"}
+                {isDependentAccount ? "Dependent" : "Principal Account"}
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
                 {isDependentAccount
