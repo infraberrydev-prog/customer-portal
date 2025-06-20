@@ -117,6 +117,7 @@
   }
   &.ion-invalid {
     transition: all 100ms ease-out;
+    margin-bottom: 16px;
   }
 
   &.no-margin {
@@ -171,4 +172,8 @@
   cursor: pointer;
   color: var(--ion-color-medium);
   margin-right: 8px;
+}
+
+.mn-input-cta.has-error {
+  margin-bottom: 16px;
 }
