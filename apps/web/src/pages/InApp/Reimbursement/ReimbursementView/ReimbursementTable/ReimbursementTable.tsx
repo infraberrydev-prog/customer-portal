@@ -35,6 +35,10 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import { useEncountersStore } from "pages/InApp/KonsultaProfile/MemberView/EncountersTable/store";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
 
 dayjs.extend(utc);
 
@@ -222,7 +226,11 @@ const ReimbursementTable = () => {
           : "Search claim type"
       }
       className={`mn-search-input at-search-input ${breakpoint}`}
-      onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
+      onKeyDown={allowAlphaNumericWithSymbols}
+      onPaste={handlePasteAlphaNumericWithSymbols}
+      onIonInput={({ detail: { value } }) =>
+        isMobile ? handleSearch(value ?? "") : handleSetSearchValue(value ?? "")
+      }
       value={searchValue}
       maxlength={DEFAULT_MAX}
     />

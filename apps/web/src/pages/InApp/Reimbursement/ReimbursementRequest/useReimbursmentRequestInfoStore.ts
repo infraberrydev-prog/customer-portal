@@ -22,7 +22,7 @@ export interface ReimbursementBankInfo {
   bankName: iFormSearchDropdownProps;
   accountNumber: string;
   accountHolder: string;
-  chkTerms: boolean;
+  chkTerms?: boolean;
 }
 
 export interface ReimbursementBankDetails {

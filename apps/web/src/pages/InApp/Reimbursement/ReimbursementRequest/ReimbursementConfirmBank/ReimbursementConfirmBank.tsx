@@ -29,7 +29,12 @@ import {
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
 import BankInfo from "../ReimbursementRequestSummary/BankInfo/BankInfo";
-import { allowOnlyAlphabets, allowOnlyNumbers } from "utils/lib/common";
+import {
+  allowOnlyCustomAlpha,
+  allowOnlyNumbers,
+  handlePasteCustomAlpha,
+  handlePasteOnlyNumbers,
+} from "utils/lib/common";
 import {
   getBanks,
   saveBankDetails,
@@ -65,6 +70,18 @@ const ReimbursementConfirmBank = ({
     mode: "onChange",
     reValidateMode: "onChange",
   });
+
+  const handleEditReimbursementBankInfo = () => {
+    useFormMethods.reset({
+      bankName: {
+        value: reimbursementBankDetails?.bankName,
+        label: reimbursementBankDetails?.bankName,
+      },
+      accountNumber: reimbursementBankDetails?.accountNumber,
+      accountHolder: reimbursementBankDetails?.accountHolder,
+    });
+    setIsEditingBanks(true);
+  };
 
   const debouncedSearch = useMemo(() => {
     return debounce(
@@ -115,7 +132,8 @@ const ReimbursementConfirmBank = ({
       ...DEFAULT_MIN_MAX,
       ...DEFAULT_NAME_PATTERN("Account Name"),
     },
-    onKeyPress: allowOnlyAlphabets,
+    onKeyDown: allowOnlyCustomAlpha,
+    onPaste: handlePasteCustomAlpha,
   };
 
   const accountNumberField: MNFormInputProps = {
@@ -129,7 +147,8 @@ const ReimbursementConfirmBank = ({
       required: "This field is required",
       ...DEFAULT_BANK_ID_MIN_MAX,
     },
-    onKeyPress: allowOnlyNumbers,
+    onKeyDown: allowOnlyNumbers,
+    onPaste: handlePasteOnlyNumbers,
   };
 
   const bankNameField: MNFormSearchAutoCompleteProps = useMemo(() => {
@@ -140,6 +159,7 @@ const ReimbursementConfirmBank = ({
       showRequiredMarker: true,
       hideArrows: true,
       queryLoading: loadingBanks,
+      restrictToAlphaOnly: true,
       rules: {
         required: "Invalid Bank Name",
       },
@@ -262,7 +282,7 @@ const ReimbursementConfirmBank = ({
           <div className="confim-bank-edit">
             <a
               onClick={() => {
-                setIsEditingBanks(true);
+                handleEditReimbursementBankInfo();
               }}
             >
               Edit my bank information{" "}
