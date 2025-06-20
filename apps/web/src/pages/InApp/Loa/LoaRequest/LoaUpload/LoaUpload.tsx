@@ -17,6 +17,10 @@ import { isEmpty } from "lodash";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { useQuery } from "@tanstack/react-query";
 import { getProcedures } from "services/loa-reimbursement/loaRequest";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
 
 interface LoaUploadForm {
   documents: File[];
@@ -108,6 +112,8 @@ const LoaUpload = () => {
             }}
             value={searchValue}
             maxlength={DEFAULT_MAX}
+            onKeyDown={allowAlphaNumericWithSymbols}
+            onPaste={handlePasteAlphaNumericWithSymbols}
           />
         </div>
 
