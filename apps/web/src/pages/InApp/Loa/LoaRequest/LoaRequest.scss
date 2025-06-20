@@ -13,21 +13,7 @@
   &.mobile,
   &.tablet {
     max-width: 100%;
-    //max-width: fit-content;
     padding: 16px;
-    // .mm-linked-ids-container {
-    //   .mm-linked-ids-container-swiper {
-    //     .mm-linked-ids-tabs {
-    //       display: flex;
-    //       padding: 0 8px;
-    //       flex-wrap: wrap;
-    //       .tab-btn {
-    //         flex-wrap: nowrap;
-    //         margin-bottom: 0;
-    //       }
-    //     }
-    //   }
-    // }
   }
 
   .mn-back-btn {
@@ -78,14 +64,11 @@
         &.tablet {
           max-width: 80%;
         }
-      }
-
-     
+      }     
 
       .mm-progress-stepper-wrapper {
         width: 100%;
         padding: 0 16px;
-        // margin-bottom: 16px;
       }
 
       .swiper-setup-profile {
