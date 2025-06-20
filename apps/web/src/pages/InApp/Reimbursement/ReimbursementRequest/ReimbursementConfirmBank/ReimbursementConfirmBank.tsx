@@ -36,6 +36,8 @@ import {
 } from "services/loa-reimbursement/reimbursementRequest";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { useAuthStore } from "stores/global/auth";
+import { useMNDialogStore } from "components/MNDialog/store";
+import CancelBankEditDialog from "./CancelBankEditDialog/CancelBankEditDialog";
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
@@ -54,6 +56,7 @@ const ReimbursementConfirmBank = ({
     isEditingBanks,
     setIsEditingBanks,
   } = useReimbursementRequestInfoStore();
+  const { showDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { authUser } = useAuthStore();
@@ -289,11 +292,16 @@ const ReimbursementConfirmBank = ({
           fill="outline"
           size="medium"
           onClick={() => {
+            if (isEditingBanks) {
+              showDialog({
+                dialogComponent: <CancelBankEditDialog />,
+                hideCloseBtn: true,
+              });
+            }
             if (!isEditingBanks) {
               setCurrentStep(currentStep - 1);
               setDisplayCurrentStep(displayCurrentStep - 1);
             }
-            setIsEditingBanks(false);
           }}
         >
           {" "}

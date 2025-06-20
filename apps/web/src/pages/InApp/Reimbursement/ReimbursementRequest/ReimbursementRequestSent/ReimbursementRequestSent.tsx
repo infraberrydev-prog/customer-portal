@@ -22,8 +22,8 @@ const ReimbursementRequestSent = () => {
           Your request has been sent
         </IonLabel>
         <IonLabel className="mn-key-value">
-          We will notify you by email about your request status. You can also
-          track it on the Reimbursements page.
+          We'll notify you by email about your request status. 
+          You can also track it on the Reimbursements page.
         </IonLabel>
       </div>
       <div className={`mn-flex row-reverse btns ${breakpoint}`}>

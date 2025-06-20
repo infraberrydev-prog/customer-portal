@@ -74,7 +74,7 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
   };
 
   return (
-    <div className="mn-flex gap-16 column">
+    <div className="mn-flex gap-16 column loa-request-info">
       <MNAccordionWrapper
         title="LOA Request Information"
         defaultOpen={false}

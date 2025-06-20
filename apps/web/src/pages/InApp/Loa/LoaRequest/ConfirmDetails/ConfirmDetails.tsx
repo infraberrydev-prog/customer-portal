@@ -234,7 +234,7 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
               <div className="requestor-title"> Requestor </div>
               <div className="mn-flex column requestor-content">
                 <IonLabel className="mn-text">
-                  {"Principal"}
+                  {"Principal Account"}
                 </IonLabel>
                 <IonLabel className="mn-text no-weight requestor-name">
                   {confirmDetailsInfo.requestor.accountType === "Dependent"
