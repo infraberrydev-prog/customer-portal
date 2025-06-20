@@ -51,6 +51,15 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    .test-shit {
+      width: 100%;
+
+      .label-name {
+        white-space: normal;
+        text-align: left;
+      }
+    }
   }
 }
 
