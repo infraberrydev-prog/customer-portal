@@ -20,8 +20,12 @@ export interface LoaRequestInfoType {
   documents?: File[] | null;
 }
 
+export interface FileWithUrl extends File {
+  url: string;
+}
+
 export interface LoaDocuments {
-  documents: File[];
+  documents: FileWithUrl[];
 }
 
 interface StepComponentProps {
@@ -115,6 +119,7 @@ export interface State {
 
   changeProcedureType: boolean;
   setChangeProcedureType: (changeProcedureType: boolean) => void;
+  
 
   cleanUpStore: () => void;
 }

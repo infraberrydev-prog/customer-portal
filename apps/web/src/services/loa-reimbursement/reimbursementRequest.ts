@@ -5,7 +5,7 @@ const API_URL = import.meta.env.VITE_CMS_API_URL;
 console.log("API_URL:", API_URL);
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
-interface DocumentWithS3Url {
+export interface DocumentWithS3Url {
   name: string;
   size: number;
   type: string;

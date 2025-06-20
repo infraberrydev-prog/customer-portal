@@ -8,9 +8,28 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MemberInfo from "./MemberInfo/MemberInfo";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import { useEffect } from "react";
+import { SubmitLoaRequest } from "services/loa-reimbursement/loaRequest";
+import { useAuthStore } from "stores/global/auth";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
+}
+
+interface DocumentWithUrl {
+  id: string;
+  name: string;
+  size: number;
+  file: File;
+  progress: number;
+  url: string;
+}
+
+export interface UploadedSingleFile {
+  id: string;
+  name: string;
+  size: number;
+  file: File;
+  progress: number;
 }
 
 const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
@@ -18,9 +37,14 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
     confirmDetailsInfo,
     loaRequestInfo, 
     loaRequestType,
-    setsubmitLoaInfo 
+    submitLoaInfo,
+    setsubmitLoaInfo,
+    selectedExternalId,
   } = useLoaRequestInfoStore();
+    const { isDependentAccount, authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
+
+  console.log(submitLoaInfo,'--pqpqpqpq')
 
   useEffect(() => {
     if (confirmDetailsInfo && loaRequestInfo) {
@@ -56,6 +80,35 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
       });
     }
   }, [confirmDetailsInfo, loaRequestInfo]);
+
+  const dummyLoaRequest: SubmitLoaRequest = {
+    dto: {
+      requestType: loaRequestInfo?.procedure || '' ,
+      policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
+      externalMediflexId: isDependentAccount
+      ? authUser?.profile?.id || ""
+      : selectedExternalId || "",
+      requestorExternalId: authUser?.profile.id || "",
+      procedureCode: "CPT001",
+      procedureDescription: loaRequestInfo?.procedure || '' ,
+      diagnosesCode: "ICD10-001",
+      diagnosesDescription: "Acute bronchitis",
+      chiefComplaint: loaRequestInfo?.chiefComplaint || '' ,
+      facilityCode: loaRequestInfo?.hospitalName || '' ,
+      physicianCode: "1111",
+      physicianName: loaRequestInfo?.physician || '',
+      physicianSpecialization: loaRequestInfo?.specialization || '',
+      amount: 0,
+      coverageCode: "Outpatient",
+      planCode: confirmDetailsInfo?.cardInformation.planType || '',
+    },
+    fileAttachment: (submitLoaInfo?.documents as DocumentWithUrl[] | undefined)?.map(doc => ({
+          filename: doc.name,
+          filepath: doc.url
+    })) || []
+};
+
+  console.log(dummyLoaRequest,'--hgnggg')
 
   return (
     <div className={`request-summary-container mn-flex column  ${breakpoint}`}>
