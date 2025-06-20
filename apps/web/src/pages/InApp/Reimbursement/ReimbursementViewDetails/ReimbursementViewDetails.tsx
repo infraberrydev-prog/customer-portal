@@ -2,25 +2,62 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import "./ReimbursementViewDetails.scss";
 import { useBreakpoint } from "utils/global";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { useLocation } from "react-router-dom";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 
 import { IonLabel } from "@ionic/react";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-
-interface ReimbursementViewDetailsProps {
-  requestType: string;
-  requestId: string;
-  status: string;
-}
+import { useQuery } from "@tanstack/react-query";
+import { viewReimbursementDetails } from "services/loa-reimbursement/reimbursementRequest";
+import { useParams } from "react-router-dom";
+import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 
 const ReimbursementViewDetails: React.FC = () => {
-  const location = useLocation();
-  const { requestType, requestId, status } =
-    location.state as ReimbursementViewDetailsProps;
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
+  const { id } = useParams();
+
+  const {
+    // isLoading,
+    // isRefetching,
+    // isError,
+    // error,
+    data: reimbursementData,
+  } = useQuery({
+    queryKey: ["VIEW_REIMBURSEMENT"],
+    queryFn: async () => {
+      if (!id) return null;
+      const fetchData = await viewReimbursementDetails({
+        reimbursementId: id,
+      });
+      if (fetchData) {
+        //console.log(fetchData, "--fetchData");
+      }
+
+      return fetchData;
+    },
+    retry: 0,
+  });
+
+  const renderDocuments = () => {
+    if (
+      !reimbursementData ||
+      !reimbursementData.attachments ||
+      reimbursementData.attachments.length === 0
+    ) {
+      return <IonLabel>No documents uploaded.</IonLabel>;
+    }
+    return reimbursementData.attachments.map(
+      (attachment: { fileName: string; filePath: string }, idx: number) => (
+        <MNPreviewFileS3
+          key={idx}
+          file={{
+            fileName: attachment.fileName,
+            filePath: attachment.filePath,
+          }}
+        />
+      )
+    );
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`reimbursement-details-page ${breakpoint}`}>
@@ -30,14 +67,16 @@ const ReimbursementViewDetails: React.FC = () => {
         >
           <div className="mn-flex column">
             <IonLabel className="confirm-details-form-title mn-font-lg bold">
-              {requestType}
+              {reimbursementData?.claimType}
             </IonLabel>
             <IonLabel className="confirm-details-form-title mn-font-lg bold">
-              {`#${requestId}`}
+              {`#${id}`}
             </IonLabel>
 
-            <div className={` mn-status-container ${status.toLowerCase()}`}>
-              {status}
+            <div
+              className={` mn-status-container ${reimbursementData?.status.toLowerCase()}`}
+            >
+              {reimbursementData?.status}
             </div>
           </div>
           <MNAccordionWrapper title="Requestor" defaultOpen={true}>
@@ -45,19 +84,19 @@ const ReimbursementViewDetails: React.FC = () => {
               <MNKeyValuePair
                 keyText="Principal Account"
                 className="no-ellipsis"
-                value="Juan S. Dela Cruz"
+                value={reimbursementData?.principalDependentInfo.requestor.name}
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Reimbursement Type"
                 className="no-ellipsis"
-                value={requestType}
+                value={reimbursementData?.claimType}
                 useCustomStyle={true}
               />
             </div>
           </MNAccordionWrapper>
 
-          {status.toLowerCase() === "approved" && (
+          {reimbursementData?.status.toLowerCase() === "approved" && (
             <MNAccordionWrapper
               title="Reimbursement Information"
               defaultOpen={false}
@@ -90,39 +129,57 @@ const ReimbursementViewDetails: React.FC = () => {
               <MNKeyValuePair
                 keyText="First Name"
                 className="no-ellipsis"
-                value="Juan"
+                value={
+                  reimbursementData?.principalDependentInfo.memberInformation
+                    .firstName
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Middle Name"
                 className="no-ellipsis"
-                value="Santos"
+                value={
+                  reimbursementData?.principalDependentInfo.memberInformation
+                    .middleName
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Last Name"
                 className="no-ellipsis"
-                value="Dela Cruz"
+                value={
+                  reimbursementData?.principalDependentInfo.memberInformation
+                    .lastName
+                }
                 useCustomStyle={true}
               />
               <div className="mn-flex gap-32">
                 <MNKeyValuePair
                   keyText="Extension / Suffix"
                   className="no-ellipsis"
-                  value=""
+                  value={
+                    reimbursementData?.principalDependentInfo.memberInformation
+                      .suffix
+                  }
                   useCustomStyle={true}
                 />
                 <MNKeyValuePair
                   keyText="Gender"
                   className="no-ellipsis"
-                  value="Male"
+                  value={
+                    reimbursementData?.principalDependentInfo.memberInformation
+                      .gender
+                  }
                   useCustomStyle={true}
                 />
               </div>
               <MNKeyValuePair
                 keyText="Date of Birth"
                 className="no-ellipsis"
-                value="02-JAN-2000"
+                value={
+                  reimbursementData?.principalDependentInfo.memberInformation
+                    .dateOfBirth
+                }
                 useCustomStyle={true}
               />
             </div>
@@ -133,37 +190,55 @@ const ReimbursementViewDetails: React.FC = () => {
               <MNKeyValuePair
                 keyText="Policy Number"
                 className="no-ellipsis"
-                value="121250500001"
+                value={
+                  reimbursementData?.principalDependentInfo.cardInformation
+                    .policyNumber
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="HMO Card Number"
                 className="no-ellipsis"
-                value="3245 2359 8284 8231"
+                value={
+                  reimbursementData?.principalDependentInfo.cardInformation
+                    .cardNumber
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Plan Type"
                 className="no-ellipsis"
-                value="Gold Dollar"
+                value={
+                  reimbursementData?.principalDependentInfo.cardInformation
+                    .planType
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Account Type"
                 className="no-ellipsis"
-                value="Principal"
+                value={
+                  reimbursementData?.principalDependentInfo.cardInformation
+                    .accountType
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Mobile Number"
                 className="no-ellipsis"
-                value="+63 934 255 5234"
+                value={
+                  reimbursementData?.principalDependentInfo.cardInformation
+                    .mobileNumber
+                }
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Email Address"
                 className="no-ellipsis"
-                value="jhsantos@gmail.com"
+                value={
+                  reimbursementData?.principalDependentInfo.cardInformation
+                    .emailAddress
+                }
                 useCustomStyle={true}
               />
             </div>
@@ -174,26 +249,28 @@ const ReimbursementViewDetails: React.FC = () => {
               <MNKeyValuePair
                 keyText="Bank Name"
                 className="no-ellipsis"
-                value="Bank Sentro"
+                value={reimbursementData?.bankInfo.bankName}
                 useCustomStyle={true}
               />
               <MNKeyValuePair
-                keyText={isOona ? "Policy Number" : "Account Number"}
+                // keyText={isOona ? "Policy Number" : "Account Number"}
+                keyText={"Account Number"}
                 className="no-ellipsis"
-                value="3425235983228346"
+                value={reimbursementData?.bankInfo.accountNumber}
                 useCustomStyle={true}
               />
               <MNKeyValuePair
                 keyText="Account Name"
                 className="no-ellipsis"
-                value="Juan S. Dela Cruz"
+                value={reimbursementData?.bankInfo.accountHolder}
                 useCustomStyle={true}
               />
             </div>
           </MNAccordionWrapper>
 
           <MNAccordionWrapper title="Uploaded Documents" defaultOpen={false}>
-            <div className="mn-flex column gap-8"></div>
+            {/* <div className="mn-flex column gap-8"></div> */}
+            {renderDocuments()}
           </MNAccordionWrapper>
         </div>
       </div>

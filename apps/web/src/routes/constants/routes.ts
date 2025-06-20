@@ -61,7 +61,7 @@ const ROUTES_URL = {
   reimbursement: {
     request: "/reimbursement/request",
     view: "/reimbursement/view",
-    viewDetails: "/reimbursement/view/details",
+    viewDetails: "/reimbursement/view/details/:id",
   },
   notAllowed: "/403",
   signUp: "/sign-up",
