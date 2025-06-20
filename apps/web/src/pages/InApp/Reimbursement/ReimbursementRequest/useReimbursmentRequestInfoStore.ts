@@ -22,7 +22,7 @@ export interface ReimbursementBankInfo {
   bankName: iFormSearchDropdownProps;
   accountNumber: string;
   accountHolder: string;
-  chkTerms: boolean;
+  chkTerms?: boolean;
 }
 
 export interface ReimbursementBankDetails {
@@ -111,7 +111,7 @@ export const Reimbursement_TYPES: ReimbursementType[] = [
   {
     title: "Consultation",
     value: "consultation",
-    description: "Clinic assessment, and care planning",
+    description: "Clinical assessment, and care planning",
     documents: [
       "Official receipt/s",
       "Doctor's Prescription (for Meds)",

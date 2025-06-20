@@ -26,7 +26,7 @@ const LoaRequestType = () => {
   const { 
     confirmDetailsInfo,
     loaRequestType, 
-    setLoaRequestType, 
+    setLoaRequestType,
     loaSteps, 
     setLoaSteps,
   } = useLoaRequestInfoStore();
@@ -51,6 +51,7 @@ const LoaRequestType = () => {
       value: selectedType.value,
       title: selectedType.title,
     });
+    
 
     const baseSteps = loaSteps.slice(0, 3);
 

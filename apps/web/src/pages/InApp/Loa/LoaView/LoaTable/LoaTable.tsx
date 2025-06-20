@@ -1,8 +1,8 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import {
   LoaRequestIcon,
-  // NoLoaFound,
-  NoResultsLoaReimbursement,
+  NoLoaFound,
+  // NoResultsLoaReimbursement,
 } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 // import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
@@ -16,7 +16,7 @@ import "./LoaTable.scss";
 // import { useEffect } from "react";
 import { iLoaDetails } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
-// import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { iCategoryType } from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import MNDataTable from "components/Table/MNDataTable/MNDataTable";
@@ -24,7 +24,11 @@ import { ViewLoaColumns } from "./Columns";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigate } from "react-router-dom";
-import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
+// import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 
 const sampleLoaData: iLoaDetails[] = [
   // {
@@ -181,31 +185,31 @@ const LoaTable = () => {
   //   console.log("breakpoint:", breakpoint);
   // }, [isMobile, breakpoint]);
 
-  // const renderNoData = (
-  //   <>
-  //     <div className="mn-flex gap-8 column loa-no-data">
-  //       <MNNoDataAvailable
-  //         icon={<NoLoaFound />}
-  //         text="No reimbursement request available."
-  //         isLoaReimbursement={true}
-  //         isLoa={true}
-  //       />
-  //     </div>
-  //   </>
-  // );
-
-  const renderNoResults = (
+  const renderNoData = (
     <>
       <div className="mn-flex gap-8 column loa-no-data">
-        <MNNoResultsAvailable
-          icon={<NoResultsLoaReimbursement />}
-          text="No results found."
-          description="Please adjust your search criteria and filters, then try again."
+        <MNNoDataAvailable
+          icon={<NoLoaFound />}
+          text="No reimbursement request available."
           isLoaReimbursement={true}
+          isLoa={true}
         />
       </div>
     </>
   );
+
+  // const renderNoResults = (
+  //   <>
+  //     <div className="mn-flex gap-8 column loa-no-data">
+  //       <MNNoResultsAvailable
+  //         icon={<NoResultsLoaReimbursement />}
+  //         text="No results found."
+  //         description="Please adjust your search criteria and filters, then try again."
+  //         isLoaReimbursement={true}
+  //       />
+  //     </div>
+  //   </>
+  // );
 
   const handleButtonClick = (loa: iLoaDetails) => {
     navigate(ROUTES_URL.reimbursement.viewDetails, {
@@ -223,6 +227,8 @@ const LoaTable = () => {
       className={`mn-search-input at-search-input ${breakpoint}`}
       value={searchValue}
       maxlength={DEFAULT_MAX}
+      onKeyDown={allowAlphaNumericWithSymbols}
+      onPaste={handlePasteAlphaNumericWithSymbols}
       onIonInput={({ detail: { value } }) => {
         handleSetPage(1);
         handleSetSearchValue(value ?? "");
@@ -328,7 +334,7 @@ const LoaTable = () => {
           </>
         )
       ) : (
-        renderNoResults
+        renderNoData
       )}
     </>
   );

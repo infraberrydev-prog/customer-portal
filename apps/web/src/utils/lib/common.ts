@@ -214,11 +214,11 @@ export const fileToBase64Reimbursement = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        const base64Content = reader.result.split(',')[1];
+      if (typeof reader.result === "string") {
+        const base64Content = reader.result.split(",")[1];
         resolve(base64Content);
       } else {
-        reject(new Error('FileReader result is not a string'));
+        reject(new Error("FileReader result is not a string"));
       }
     };
     reader.onerror = (error) => {
@@ -358,13 +358,94 @@ export const formatCardNumberSpace = (cardNumber: string): string => {
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
 };
 
-export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
-  if (!/[0-9]/.test(e.key)) {
+export const formatFileSize = (size: number) => {
+  const fileSizeInKB = (size / 1024).toFixed(2);
+  return `${fileSizeInKB} KB`;
+};
+
+export const isControlKey = (e: React.KeyboardEvent): boolean => {
+  const key = e.key;
+  return (
+    key === "Backspace" ||
+    key === "Tab" ||
+    key === "ArrowLeft" ||
+    key === "ArrowRight" ||
+    key === "Delete" ||
+    key === "Enter" ||
+    e.ctrlKey ||
+    e.metaKey
+  );
+};
+
+export const allowOnlyAlpha = (e: React.KeyboardEvent) => {
+  const key = e.key;
+  const isAlpha = /^[a-zA-Z\s]$/.test(key);
+
+  if (!isAlpha && !isControlKey(e)) {
     e.preventDefault();
   }
 };
 
-export const formatFileSize = (size: number) => {
-  const fileSizeInKB = (size / 1024).toFixed(2);
-  return `${fileSizeInKB} KB`;
+export const handlePasteOnlyAlpha = (e: React.ClipboardEvent) => {
+  const pasted = e.clipboardData.getData("text");
+  const isValid = /^[a-zA-Z\s]+$/.test(pasted);
+
+  if (!isValid) {
+    e.preventDefault();
+  }
+};
+
+export const allowOnlyCustomAlpha = (e: React.KeyboardEvent) => {
+  const key = e.key;
+  const isAllowedChar = /^[a-zA-ZñÑ\s.,'-]$/.test(key); // dash moved to the end
+
+  if (!isAllowedChar && !isControlKey(e)) {
+    e.preventDefault();
+  }
+};
+
+export const handlePasteCustomAlpha = (e: React.ClipboardEvent) => {
+  const pasted = e.clipboardData.getData("text");
+  const isValid = /^[a-zA-ZñÑ\s.,'&-]+$/.test(pasted); // dash at end, no escape
+
+  if (!isValid) {
+    e.preventDefault();
+  }
+};
+
+export const allowOnlyNumbers = (e: React.KeyboardEvent) => {
+  const key = e.key;
+  const isNumber = /^[0-9]$/.test(key);
+
+  if (!isNumber && !isControlKey(e)) {
+    e.preventDefault();
+  }
+};
+
+export const handlePasteOnlyNumbers = (e: React.ClipboardEvent) => {
+  const pasted = e.clipboardData.getData("text");
+  const isValid = /^[0-9]+$/.test(pasted);
+
+  if (!isValid) {
+    e.preventDefault();
+  }
+};
+
+export const allowAlphaNumericWithSymbols = (e: React.KeyboardEvent) => {
+  const key = e.key;
+
+  const isAllowedChar = /^[a-zA-ZñÑ0-9\s.,'&-]$/.test(key);
+
+  if (!isAllowedChar && !isControlKey(e)) {
+    e.preventDefault();
+  }
+};
+
+export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
+  const pasted = e.clipboardData.getData("text");
+  const isValid = /^[a-zA-ZñÑ0-9\s.,'&-]+$/.test(pasted);
+
+  if (!isValid) {
+    e.preventDefault();
+  }
 };

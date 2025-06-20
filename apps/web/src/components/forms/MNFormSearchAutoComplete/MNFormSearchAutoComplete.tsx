@@ -23,8 +23,15 @@ import { useFormsStore } from "../../../stores/global/forms";
 import { get } from "lodash";
 import { iFormSearchDropdownProps } from "../../../types/Global/global";
 import { useReimbursementRequestInfoStore } from "pages/InApp/Reimbursement/ReimbursementRequest/useReimbursmentRequestInfoStore";
+import { allowOnlyAlpha, handlePasteOnlyAlpha } from "utils/lib/common";
 
-export interface MNFormSearchAutoCompleteProps {
+type OverriddentIonInputProps = Omit<
+  React.ComponentProps<typeof IonInput>,
+  "className" | "onIonChange" | "value"
+>;
+
+export interface MNFormSearchAutoCompleteProps
+  extends Partial<OverriddentIonInputProps> {
   name: string;
   label?: string;
   placeholder?: string;
@@ -39,6 +46,7 @@ export interface MNFormSearchAutoCompleteProps {
   showOptionalMarker?: boolean;
   hideArrows?: boolean;
   queryLoading?: boolean;
+  restrictToAlphaOnly?: boolean;
 }
 
 const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
@@ -56,6 +64,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   showOptionalMarker,
   hideArrows,
   queryLoading,
+  restrictToAlphaOnly,
 }) => {
   const {
     control,
@@ -193,10 +202,17 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   if (!selectedItem && typeof value !== "object") {
                     if (rules && rules.required) {
                       if (typeof value === "string" && !isEmpty(value)) {
-                        setError(name, {
-                          type: "custom",
-                          message: "Invalid Input Value.",
-                        });
+                        if (isEditingBanks) {
+                          setError(name, {
+                            type: "custom",
+                            message: "Invalid Bank Name",
+                          });
+                        } else {
+                          setError(name, {
+                            type: "custom",
+                            message: "Invalid Input Value.",
+                          });
+                        }
                       } else {
                         setError(name, {
                           type: "required",
@@ -214,6 +230,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 }}
                 placeholder={placeholder}
                 value={inputVal}
+                onKeyDown={restrictToAlphaOnly ? allowOnlyAlpha : undefined}
+                onPaste={restrictToAlphaOnly ? handlePasteOnlyAlpha : undefined}
                 onIonInput={({ detail: { value } }) => {
                   setShowDropdown(true);
                   setSearchTerm(value || "");
@@ -281,7 +299,9 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   {!queryLoading && options.length === 0 && (
                     <div className="mn-search-item">
                       <IonLabel className="mn-search-item-label dark">
-                        {isEditingBanks ? "Invalid bank name" : "No results found" }
+                        {isEditingBanks
+                          ? "Invalid Bank Name"
+                          : "No results found"}
                       </IonLabel>
                     </div>
                   )}

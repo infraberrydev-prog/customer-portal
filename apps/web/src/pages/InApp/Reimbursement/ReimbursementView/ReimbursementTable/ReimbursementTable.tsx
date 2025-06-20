@@ -35,6 +35,10 @@ import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import { useEncountersStore } from "pages/InApp/KonsultaProfile/MemberView/EncountersTable/store";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
 
 dayjs.extend(utc);
 
@@ -100,7 +104,6 @@ const statusType = [
 ] as iCategoryType[];
 
 const ReimbursementTable = () => {
-  // const { handleSetSearchValue, searchValue } =
   const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
     useMNTableUtil();
   const {
@@ -121,19 +124,6 @@ const ReimbursementTable = () => {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useEncountersStore();
-  // const dummyData = 0;
-
-  // const renderNoData = (
-  //   <>
-  //     <div className="mn-flex gap-8 column loa-no-data">
-  //       <MNNoDataAvailable
-  //         icon={<NoLoaFound />}
-  //         text="No reimbursement request available."
-  //         isLoaReimbursement={true}
-  //       />
-  //     </div>
-  //   </>
-  // );
 
   const renderNoResults = (
     <>
@@ -148,44 +138,12 @@ const ReimbursementTable = () => {
     </>
   );
 
-  // useEffect(() => {
-  //   console.log(`ismobile: ${isMobile}`);
-  //   console.log("breakpoint:", breakpoint);
-  // }, [isMobile, breakpoint]);
-
   const handleButtonClick = (loa: iReimbursementList) => {
-    // navigate(ROUTES_URL.reimbursement.viewDetails, {
-    //   state: {
-    //     requestType: loa.claimType,
-    //     requestId: loa.claimNumber,
-    //     status: loa.status,
-    //   },
-    // });
+    //todo: passed the claimId to next page and redirect to it
     console.log(loa);
   };
 
   const { memberAccountDetails } = useMemberAccountDetailsStore();
-  // const generateFilterResult = () => {
-  //   const result: { [key: string]: string[] } = {};
-  //   return result;
-  // };
-
-  // const filter = useMemo(() => {
-  //   //const list = generateFilterResult();
-  //   return {
-  //     externalId: authUser?.profile?.id || "",
-  //     searchValue,
-  //     pageNumber: page,
-  //     displayPerPage: 10,
-  //     // orderBy: selectedSort || "asc",
-  //     orderBy: "asc",
-  //     // status: list?.Status?.length ? list.Status[0] : undefined,
-  //     status: undefined,
-  //     // claimType: list?.ClaimType?.length ? list.ClaimType[0] : undefined
-  //     claimType: undefined,
-  //   };
-  //   // }, [searchValue, selectedFilters, page, selectedSort]);
-  // }, [searchValue, page]);
 
   const filter = useMemo(() => {
     const splitAndFilter = (value: string | undefined) => {
@@ -203,15 +161,11 @@ const ReimbursementTable = () => {
       status: splitAndFilter(selectedFilters?.statusTypes),
       claimType: splitAndFilter(selectedFilters?.claimTypes),
       dateFrom: selectedFilters?.dateFrom
-        ? `${dayjs(selectedFilters?.dateFrom).format(
-            "YYYY-MM-DD"
-          )}T00:00:00.000Z`
+        ? dayjs(selectedFilters?.dateFrom).format("YYYY-MM-DD").toUpperCase()
         : undefined,
-      dateTo: selectedFilters?.dateFrom
-        ? dayjs(selectedFilters?.dateTo).endOf("day").toISOString()
+      dateTo: selectedFilters?.dateTo
+        ? dayjs(selectedFilters?.dateTo).format("YYYY-MM-DD").toUpperCase()
         : undefined,
-      // dateFrom: selectedFilters?.dateFrom || undefined,
-      // dateTo: selectedFilters?.dateTo || undefined,
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
@@ -264,19 +218,6 @@ const ReimbursementTable = () => {
     }, 500); // 500ms delay
   };
 
-  useEffect(() => {
-    console.log(selectedFilters, "--selectedFilters");
-
-    // Get claimTypes as array
-    const claimTypesArray = selectedFilters?.claimTypes?.split(",") || [];
-    console.log("Claim Types:", claimTypesArray);
-
-    // If you need individual claim types
-    claimTypesArray.forEach((claimType) => {
-      console.log("Individual claim type:", claimType);
-    });
-  }, [selectedFilters]);
-
   const renderSearchBar = (
     <IonSearchbar
       placeholder={
@@ -285,6 +226,8 @@ const ReimbursementTable = () => {
           : "Search claim type"
       }
       className={`mn-search-input at-search-input ${breakpoint}`}
+      onKeyDown={allowAlphaNumericWithSymbols}
+      onPaste={handlePasteAlphaNumericWithSymbols}
       onIonInput={({ detail: { value } }) =>
         isMobile ? handleSearch(value ?? "") : handleSetSearchValue(value ?? "")
       }
@@ -293,6 +236,10 @@ const ReimbursementTable = () => {
     />
   );
 
+  const handleResetFilter = () => {
+    setSelectedFilters(null);
+  };
+
   const renderFilter = (
     <MNDataTableFilterV2
       topChkBoxList={claimType}
@@ -300,12 +247,22 @@ const ReimbursementTable = () => {
       onFilterSubmitted={(filters) => {
         console.log(filters, "testFilters");
         setSelectedFilters?.(filters);
+        handleSetPage(1);
       }}
       handleSelectedSort={(sortOption) => {
         setSelectedSort(sortOption);
+        handleSetPage(1);
       }}
+      onResetFilter={handleResetFilter}
     />
   );
+
+  useEffect(() => {
+    return () => {
+      handleResetFilter();
+      setSelectedSort(null);
+    };
+  }, []);
 
   const renderRequestButton = (
     <MNButton
@@ -356,7 +313,7 @@ const ReimbursementTable = () => {
         {renderRequestButton}
       </div>
 
-      {hasData ? (
+      {hasData || isLoading ? (
         <>
           {isMobile ? (
             <div className="mn-flex gap-16 column">
@@ -367,24 +324,29 @@ const ReimbursementTable = () => {
                   fill="outline"
                   onClick={() => handleButtonClick(reim)}
                 >
-                  <div className="mn-flex column gap-4 button-content-wrapper align-left">
+                  <div className="mn-flex column button-content-wrapper align-left ellipsis">
                     <IonLabel className="mn-text no-weight-16 bold">
                       {`${reim.claimType} #${reim.claimNumber}`}
                     </IonLabel>
-                    <IonLabel className="medium mn-key-text-no-weight ellipsis">
-                      {reim.memberName}
-                    </IonLabel>
+                    <div className="mn-flex center-details between item-center">
+                      <div className="label-name">
+                        <IonLabel className="medium mn-key-text-no-weight test-michole">
+                          {reim.memberName}
+                        </IonLabel>
+                      </div>
+
+                      <IonLabel
+                        className={`mn-status-container ${reim.status.toLowerCase()}`}
+                      >
+                        {reim.status}
+                      </IonLabel>
+                    </div>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {dayjs(reim.dateOfRequest)
                         .format("YYYY-MMM-DD")
                         .toUpperCase()}
                     </IonLabel>
                   </div>
-                  <IonLabel
-                    className={`mn-status-container ${reim.status.toLowerCase()}`}
-                  >
-                    {reim.status}
-                  </IonLabel>
                 </MNButton>
               ))}
             </div>

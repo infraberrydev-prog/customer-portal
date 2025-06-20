@@ -99,18 +99,21 @@ const ReimbursementRequest = () => {
   return (
     <MNPageNavAnimation>
       <div className={`mm-reimbursement-page ${breakpoint}`}>
-        <IonLabel
-          className="mm-reimbursement-back-btn"
-          onClick={() => {
-            showDialog({
-              dialogComponent: <CancelRequestDialog />,
-              hideCloseBtn: true,
-            });
-          }}
-        >
-          <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
-          Back
-        </IonLabel>
+        {((isDependentAccount && currentStep <= totalSteps) ||
+          (currentStep != 0 && currentStep <= totalSteps)) && (
+          <IonLabel
+            className="mm-reimbursement-back-btn"
+            onClick={() => {
+              showDialog({
+                dialogComponent: <CancelRequestDialog />,
+                hideCloseBtn: true,
+              });
+            }}
+          >
+            <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
+            Back
+          </IonLabel>
+        )}        
         <div className="mm-reimbursement-container">
           <div
             className={
@@ -133,6 +136,12 @@ const ReimbursementRequest = () => {
               initialSlide={0}
               autoHeight={true}
               onSwiper={(instance) => setSwiperInstance(instance)}
+              onSlideChange={() => {
+                document.querySelector('.mm-reimbursement-container')?.scrollIntoView({
+                  behavior: 'auto',
+                  block: 'start',
+                });
+              }}
             >
               {swiperSlides}
             </Swiper>
