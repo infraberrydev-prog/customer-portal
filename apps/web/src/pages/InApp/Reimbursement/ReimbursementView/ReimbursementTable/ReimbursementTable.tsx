@@ -246,9 +246,7 @@ const ReimbursementTable = () => {
       className={`mn-search-input at-search-input ${breakpoint}`}
       onKeyDown={allowAlphaNumericWithSymbols}
       onPaste={handlePasteAlphaNumericWithSymbols}
-      onIonInput={({ detail: { value } }) =>
-        isMobile ? handleSearch(value ?? "") : handleSetSearchValue(value ?? "")
-      }
+      onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
       value={searchValue}
       maxlength={DEFAULT_MAX}
     />
