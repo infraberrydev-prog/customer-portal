@@ -136,6 +136,12 @@ const ReimbursementRequest = () => {
               initialSlide={0}
               autoHeight={true}
               onSwiper={(instance) => setSwiperInstance(instance)}
+              onSlideChange={() => {
+                document.querySelector('.mm-reimbursement-container')?.scrollIntoView({
+                  behavior: 'auto',
+                  block: 'start',
+                });
+              }}
             >
               {swiperSlides}
             </Swiper>
