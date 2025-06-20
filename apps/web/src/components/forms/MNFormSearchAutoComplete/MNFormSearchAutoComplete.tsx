@@ -174,7 +174,9 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
           value && typeof value === "object" ? value.label : value ? value : "";
         return (
           <div
-            className={`mn-input-cta ${className}`}
+            className={`mn-input-cta ${className} ${
+              hasErrors ? "has-error" : ""
+            }`}
             role="combobox"
             aria-expanded={showDropdown}
           >

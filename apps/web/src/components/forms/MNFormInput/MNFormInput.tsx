@@ -50,6 +50,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   noInputChck?: boolean;
   noInputChckDescription?: string;
   prefix?: string;
+  updateSwiperHeight?: () => void;
 }
 
 /**
@@ -85,6 +86,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     noInputChck,
     noInputChckDescription,
     prefix,
+    updateSwiperHeight,
     ...remainingProps
   } = props;
 
@@ -141,6 +143,12 @@ export const MNFormInput = (props: MNFormInputProps) => {
       setValue(name, DEFAULT_NO_VALUE, { shouldDirty: true });
     }
   }, [inputWithNoCheckValue, noInputChck]);
+
+  useEffect(() => {
+    if (hasErrors) {
+      updateSwiperHeight?.();
+    }
+  }, [hasErrors, updateSwiperHeight]);
 
   return (
     <Controller
