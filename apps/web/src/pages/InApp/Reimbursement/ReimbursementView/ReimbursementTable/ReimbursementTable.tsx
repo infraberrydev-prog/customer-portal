@@ -316,11 +316,11 @@ const ReimbursementTable = () => {
                   fill="outline"
                   onClick={() => handleButtonClick(reim)}
                 >
-                  <div className="mn-flex column button-content-wrapper align-left ellipsis test-column">
+                  <div className="mn-flex column button-content-wrapper align-left ellipsis">
                     <IonLabel className="mn-text no-weight-16 bold">
                       {`${reim.claimType} #${reim.claimNumber}`}
                     </IonLabel>
-                    <div className="mn-flex test-shit between item-center">
+                    <div className="mn-flex center-details between item-center">
                       <div className="label-name">
                         <IonLabel className="medium mn-key-text-no-weight test-michole">
                           {reim.memberName}
