@@ -19,6 +19,7 @@ import ROUTES_URL from "routes/constants/routes";
 import {
   RequestReimbursementIcon,
   NoResultsLoaReimbursement,
+  NoLoaFound,
 } from "assets/index";
 // import {  NoLoaFound, } from "assets/index";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
@@ -39,6 +40,8 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import { isEmpty } from "lodash";
 
 dayjs.extend(utc);
 
@@ -138,6 +141,17 @@ const ReimbursementTable = () => {
     </>
   );
 
+  const renderNoData = (
+    <>
+      <div className="mn-flex gap-8 column loa-no-data">
+        <MNNoDataAvailable
+          icon={<NoLoaFound />}
+          text="No Reimbursement Request Available"
+        />
+      </div>
+    </>
+  );
+
   const handleButtonClick = (loa: iReimbursementList) => {
     //todo: passed the claimId to next page and redirect to it
     console.log(loa);
@@ -169,8 +183,12 @@ const ReimbursementTable = () => {
     };
   }, [searchValue, selectedFilters, page, selectedSort]);
 
+  const hasFilterItems =
+    !isEmpty(searchValue) || selectedFilters || selectedSort;
+
   const {
     isLoading,
+    isRefetching,
     isError,
     error,
     data: reimbursementData,
@@ -228,9 +246,7 @@ const ReimbursementTable = () => {
       className={`mn-search-input at-search-input ${breakpoint}`}
       onKeyDown={allowAlphaNumericWithSymbols}
       onPaste={handlePasteAlphaNumericWithSymbols}
-      onIonInput={({ detail: { value } }) =>
-        isMobile ? handleSearch(value ?? "") : handleSetSearchValue(value ?? "")
-      }
+      onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
       value={searchValue}
       maxlength={DEFAULT_MAX}
     />
@@ -313,7 +329,7 @@ const ReimbursementTable = () => {
         {renderRequestButton}
       </div>
 
-      {hasData || isLoading ? (
+      {hasData || isLoading || isRefetching ? (
         <>
           {isMobile ? (
             <div className="mn-flex gap-16 column">
@@ -354,13 +370,15 @@ const ReimbursementTable = () => {
             <MNDataTable
               columns={ReimbursementViewColumns}
               data={dataTable}
-              isLoading={isLoading}
+              isLoading={isLoading || isRefetching}
             />
           )}
           {renderPagination}
         </>
-      ) : (
+      ) : hasFilterItems ? (
         renderNoResults
+      ) : (
+        renderNoData
       )}
     </>
   );

@@ -188,12 +188,7 @@ const LoaTable = () => {
   const renderNoData = (
     <>
       <div className="mn-flex gap-8 column loa-no-data">
-        <MNNoDataAvailable
-          icon={<NoLoaFound />}
-          text="No reimbursement request available."
-          isLoaReimbursement={true}
-          isLoa={true}
-        />
+        <MNNoDataAvailable icon={<NoLoaFound />} text="LOA Not Found" />
       </div>
     </>
   );
