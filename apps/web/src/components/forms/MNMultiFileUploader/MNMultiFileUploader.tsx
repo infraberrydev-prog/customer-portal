@@ -226,7 +226,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                     (max. 10mb of total files)
                   </IonLabel>
                 </div>
-                <MNButton
+                {/* <MNButton
                   className="mn-multi-file-upload-btn"
                   disabled={
                     (isFormComponent && formLoading) ||
@@ -234,6 +234,25 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                   }
                   onClick={() => {
                     if (uploadInputRef.current) {
+                      uploadInputRef.current.click();
+                    }
+                  }}
+                >
+                  <IonIcon src={add} className="add-icon" size="large" />
+                  Add Files
+                </MNButton> */}
+                <MNButton
+                  className="mn-multi-file-upload-btn"
+                  disabled={
+                    (isFormComponent && formLoading) ||
+                    uploadedFiles.length >= 20
+                  }
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    if (uploadInputRef.current) {
+                      e.currentTarget.blur();
                       uploadInputRef.current.click();
                     }
                   }}
