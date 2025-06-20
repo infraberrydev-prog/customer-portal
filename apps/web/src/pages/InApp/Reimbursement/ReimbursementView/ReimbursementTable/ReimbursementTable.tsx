@@ -153,8 +153,13 @@ const ReimbursementTable = () => {
   );
 
   const handleButtonClick = (loa: iReimbursementList) => {
-    //todo: passed the claimId to next page and redirect to it
-    console.log(loa);
+    // goTo(`${ROUTES_URL.reimbursement.viewDetails}`);
+    goTo(
+      ROUTES_URL.reimbursement.viewDetails.replace(
+        ":id",
+        loa.reimbursementId.toString()
+      )
+    );
   };
 
   const { memberAccountDetails } = useMemberAccountDetailsStore();

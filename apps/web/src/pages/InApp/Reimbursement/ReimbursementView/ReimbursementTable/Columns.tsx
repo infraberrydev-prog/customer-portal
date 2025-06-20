@@ -1,12 +1,12 @@
 import { IonLabel } from "@ionic/react";
 import ROUTES_URL from "routes/constants/routes";
-import { Link } from "react-router-dom";
 import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
 import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import dayjs from "dayjs";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
   {
@@ -14,18 +14,23 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     header: "Member Name",
     enableSorting: false,
     cell: ({ row }: CustomRow<iReimbursementList>) => {
+      const { goTo } = useNavigateAnimation();
       return (
-        <Link
-          className="mn-link-style"
-          to={ROUTES_URL.reimbursement.viewDetails}
-          state={{
-            requestType: row.original.claimType,
-            requestId: row.original.claimNumber,
-            status: row.original.status,
-          }}
-        >
-          <IonLabel>{row.original.memberName}</IonLabel>
-        </Link>
+        <div>
+          <IonLabel
+            className="mn-redirect-link"
+            onClick={() => {
+              goTo(
+                ROUTES_URL.reimbursement.viewDetails.replace(
+                  ":id",
+                  row.original.reimbursementId.toString()
+                )
+              );
+            }}
+          >
+            {row.original.memberName}
+          </IonLabel>
+        </div>
       );
     },
   },
