@@ -193,10 +193,18 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   if (!selectedItem && typeof value !== "object") {
                     if (rules && rules.required) {
                       if (typeof value === "string" && !isEmpty(value)) {
-                        setError(name, {
-                          type: "custom",
-                          message: "Invalid Input Value.",
-                        });
+                        if (isEditingBanks) {
+                          setError(name, {
+                            type: "custom",
+                            message: "Invalid Bank Name",
+                          });
+                        } else {
+                          setError(name, {
+                            type: "custom",
+                            message: "Invalid Input Value.",
+                          });
+                        }
+                        
                       } else {
                         setError(name, {
                           type: "required",
