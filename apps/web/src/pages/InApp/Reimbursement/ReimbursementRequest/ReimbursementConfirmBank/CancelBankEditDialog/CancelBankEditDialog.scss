@@ -1,0 +1,46 @@
+.reimbursement-bank-edit-discard-id-dialog {
+  padding: 24px;
+  //width: 250px;
+  text-align: center;
+
+  .cancel-content {
+    margin: 12px 24px 20px 24px;
+  }
+
+  .consent-action-btns {
+    display: flex;
+    flex-direction: row;
+    column-gap: 16px;
+  }
+
+  .mn-discard-id-btn {
+    --background-hover-opacity: 0;
+    --background: #00ADEE;
+  }
+
+  .mn-discard-id-btn-red {
+    --background-hover-opacity: 0;
+    --background: #B70000;
+  }
+
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+
+  &.mobile {
+    padding: 12px 8px 8px 8px;
+    width: 100%;
+    .cancel-content {
+      .mn-flex.column.gap-8.item-center {
+        .mn-content-title.warning {
+          font-size: 20px;
+        }
+      }
+    }
+    .consent-action-btns {
+      padding: 0 12px 4px 12px;
+      column-gap: 4px;
+    }
+  }
+}
