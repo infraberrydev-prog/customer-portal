@@ -26,6 +26,9 @@
     .button-content-wrapper {
       width: 100%;
       align-items: flex-start;
+      word-break: break-word;
+      white-space: normal;
+      text-align: left;
     }
 
     .test-set {

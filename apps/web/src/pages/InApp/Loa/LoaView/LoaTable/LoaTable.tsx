@@ -255,7 +255,7 @@ const LoaTable = () => {
     <MNPagination
       totalRows={200}
       currentPage={page ?? 1}
-      totalPages={10}
+      totalPages={200}
       displayPerPage={10}
       onNextPage={handleNextPage}
       onPrevPage={handlePrevPage}

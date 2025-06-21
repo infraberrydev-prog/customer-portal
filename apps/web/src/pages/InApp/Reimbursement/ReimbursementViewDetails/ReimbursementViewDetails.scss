@@ -12,7 +12,6 @@
     padding: 16px;
 
     .reimbursement-view-details-container {
-      background-color: red;
       .mn-flex.column.w-full.gap-32 {
         .mn-flex.gap-16.column {
           .mn-accordion-title {
@@ -48,6 +47,7 @@
         text-align: center;
       }
     }
+
     // background-color: red;
 
     // .mm-loa-container-swiper {
@@ -60,4 +60,8 @@
     //   // padding: 16px;
     // }
   }
+}
+
+.bank-custom {
+  width: 100%;
 }

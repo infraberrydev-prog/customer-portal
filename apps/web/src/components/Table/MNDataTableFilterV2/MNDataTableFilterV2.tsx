@@ -94,8 +94,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
 
   const DEFAULT_SORT_OPTIONS = useMemo(() => {
     const options: iFormSearchDropdownProps[] = [
-      { label: "Newest to oldest", value: "asc" },
-      { label: "Oldest to newest", value: "desc" },
+      { label: "Newest to oldest", value: "desc" },
+      { label: "Oldest to newest", value: "asc" },
     ];
 
     if (!isOona) {

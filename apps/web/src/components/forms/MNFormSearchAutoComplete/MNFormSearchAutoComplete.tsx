@@ -218,8 +218,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                       } else {
                         setError(name, {
                           type: "required",
-                          // message: "Select Bank Name",
-                          message: "No matching results",
+                          message: "Select Bank Name",
+                          // message: "No matching results",
                         });
                       }
                     } else if (!isEmpty(value) && typeof value === "string") {
@@ -301,9 +301,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   {!queryLoading && options.length === 0 && (
                     <div className="mn-search-item">
                       <IonLabel className="mn-search-item-label dark">
-                        {isEditingBanks
-                          ? "Invalid Bank Name"
-                          : "No results found"}
+                        No Matching results
                       </IonLabel>
                     </div>
                   )}
