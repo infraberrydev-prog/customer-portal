@@ -218,8 +218,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                       } else {
                         setError(name, {
                           type: "required",
-                          // message: "Select Bank Name",
-                          message: "No matching results",
+                          message: "Select Bank Name",
+                          // message: "No matching results",
                         });
                       }
                     } else if (!isEmpty(value) && typeof value === "string") {
