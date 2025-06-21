@@ -83,7 +83,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
         <IonToolbar className={`mn-pagination-toolbar ${breakpoint}`}>
           <IonButtons slot="start">
             <IonButton
-              className="mn-pagination-btn prev ion-no-padding ion-no-margin"
+              className={`mn-pagination-btn prev ion-no-padding ion-no-margin ${breakpoint}`}
               onClick={onPrevPage}
               disabled={currentPage === 1}
             >
@@ -95,7 +95,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
               (pageNum, index) => {
                 return pageNum === null ? (
                   <IonButton
-                    className="mn-pagination-btn num dark ion-no-padding ion-no-margin"
+                    className={`mn-pagination-btn num dark ion-no-padding ion-no-margin ${breakpoint}`}
                     key={`ellipsis-${index}`}
                     disabled={true}
                   >
@@ -104,7 +104,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
                 ) : (
                   <IonButton
                     key={pageNum}
-                    className="mn-pagination-btn num ion-no-padding ion-no-margin"
+                    className={`mn-pagination-btn num ion-no-padding ion-no-margin ${breakpoint}`}
                     onClick={() => {
                       onPageClick(pageNum);
                     }}
@@ -118,7 +118,7 @@ const MNPagination: React.FC<MNPaginationProps> = ({
           </IonButtons>
           <IonButtons slot="end">
             <IonButton
-              className="mn-pagination-btn next ion-no-padding ion-no-margin"
+              className={`mn-pagination-btn next ion-no-padding ion-no-margin ${breakpoint}`}
               onClick={onNextPage}
               disabled={currentPage === totalPages}
             >
