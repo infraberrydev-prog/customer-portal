@@ -18,8 +18,8 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { 
-    setReimbursementRequestor, 
+  const {
+    setReimbursementRequestor,
     setSelectedExternalId,
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
@@ -46,7 +46,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   const handleNext = () => {
     if (selectedIndex !== null) {
       setReimbursementCurrentStep(1);
-      setReimbursementTotalSteps(5);      
+      setReimbursementTotalSteps(5);
     }
   };
 
@@ -55,8 +55,14 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
       setTimeout(() => {
         updateSwiperHeight?.();
       }, 300);
-    } console.log("selectedIndex: ", selectedIndex);
-  }, [memberAccountDetails, updateSwiperHeight, reimbursementCurrentStep, reimbursementTotalSteps]);
+    }
+    console.log("selectedIndex: ", selectedIndex);
+  }, [
+    memberAccountDetails,
+    updateSwiperHeight,
+    reimbursementCurrentStep,
+    reimbursementTotalSteps,
+  ]);
 
   return (
     <div
@@ -85,9 +91,10 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                 setSelectedExternalId(person.externalId);
               }}
             >
-              <div className="mn-flex column gap-4 button-content-wrapper align-left">
+              <div className="mn-flex column button-content-wrapper align-left">
                 <IonLabel className="mn-text no-weight-16 bold">
-                  {person.name}
+                  {/* {person.name} */}
+                  Joshua Miguel Ancheta Abordo Abordo abordo abordo
                 </IonLabel>
                 <IonLabel className="mn-text no-weight-16 medium">
                   {person.planType}
