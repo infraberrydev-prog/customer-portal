@@ -66,6 +66,9 @@ export interface viewReimbursementResponse {
   status: string;
   dateOfRequest: string;
   remarks: string;
+  dateUpdated: string;
+  reimbursementExternalId: string;
+  amount: string;
   principalDependentInfo: {
     requestor: {
       name: string;
