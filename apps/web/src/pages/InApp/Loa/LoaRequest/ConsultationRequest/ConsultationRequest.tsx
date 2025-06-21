@@ -20,6 +20,10 @@ import {
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useBreakpoint } from "utils/global";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
   specialization: iFormSearchDropdownProps;
@@ -37,9 +41,9 @@ interface ConsultationRequestProps {
 const ConsultationRequest = ({
   updateSwiperHeight,
 }: ConsultationRequestProps) => {
-  const { 
-    loaRequestInfo, 
-    setLoaRequestInfo, 
+  const {
+    loaRequestInfo,
+    setLoaRequestInfo,
     loaRequestType,
     changeProcedureType,
     setChangeProcedureType,
@@ -107,8 +111,8 @@ const ConsultationRequest = ({
       };
     }),
     rules: {
-        required: "Select Physician",
-      },
+      required: "Select Physician",
+    },
     showRequiredMarker: true,
     // showOptionalMarker: true,
   };
@@ -129,12 +133,13 @@ const ConsultationRequest = ({
     maxlength: 500,
     rules: {
       required: "This field is required.",
-      pattern: {
-        value: /^[A-Za-z0-9 ñÑ.,'&-]*$/,
-        message:
-          "Invalid input value",
-      },
+      // pattern: {
+      //   value: /^[A-Za-z0-9 ñÑ.,'&-]*$/,
+      //   message: "Invalid input value",
+      // },
     },
+    onKeyDown: allowAlphaNumericWithSymbols,
+    onPaste: handlePasteAlphaNumericWithSymbols,
     showRequiredMarker: true,
   };
 
@@ -275,7 +280,7 @@ const ConsultationRequest = ({
           className={!isMobile ? "desktop-continue-button" : ""}
           disabled={
             !isFormValid ||
-            (loaRequestType?.value === "procedure" && isUploading) || 
+            (loaRequestType?.value === "procedure" && isUploading) ||
             changeProcedureType
           }
           onClick={() => {

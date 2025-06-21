@@ -45,6 +45,10 @@
   border-style: solid;
   border-width: 1px;
 
+  &.mobile {
+    min-width: 28px;
+  }
+
   &.button-solid {
     font-weight: 800;
     --color: #383f49;

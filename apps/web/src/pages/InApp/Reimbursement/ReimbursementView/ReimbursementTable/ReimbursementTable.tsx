@@ -79,6 +79,16 @@ const claimType = [
         name: "dental",
         className: "ion-no-padding ion-no-margin",
       },
+      {
+        label: `Emergency`,
+        name: "emergency",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Procedure`,
+        name: "procedure",
+        className: "ion-no-padding ion-no-margin",
+      },
     ],
   },
 ] as iCategoryType[];
@@ -176,7 +186,7 @@ const ReimbursementTable = () => {
       searchValue,
       pageNumber: page,
       displayPerPage: isMobile ? 5 : 10,
-      orderBy: selectedSort || "asc",
+      orderBy: selectedSort || "desc",
       status: splitAndFilter(selectedFilters?.statusTypes),
       claimType: splitAndFilter(selectedFilters?.claimTypes),
       dateFrom: selectedFilters?.dateFrom
