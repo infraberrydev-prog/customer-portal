@@ -79,6 +79,22 @@ const ReimbursementViewDetails: React.FC = () => {
               {reimbursementData?.status}
             </div>
           </div>
+          {reimbursementData?.status.toLowerCase() === "declined" && (
+            <div className="mn-flex column gap-8">
+              <MNKeyValuePair
+                keyText="Requested Date"
+                className="no-ellipsis"
+                value={reimbursementData.dateOfRequest}
+                useCustomStyle={true}
+              />
+              <MNKeyValuePair
+                keyText="Reason for Decline"
+                className="no-ellipsis"
+                value={reimbursementData.remarks}
+                useCustomStyle={true}
+              />
+            </div>
+          )}
           <div className="loa-request-details-container">
             <div className="loa-request-details-container-title-section">
               <IonLabel className="loa-request-details-container-title">
@@ -110,19 +126,22 @@ const ReimbursementViewDetails: React.FC = () => {
                 <MNKeyValuePair
                   keyText="Amount"
                   className="no-ellipsis"
-                  value="₱ 54,000.00"
+                  value={`₱ ${Number(reimbursementData.amount).toLocaleString(
+                    "en-US",
+                    { minimumFractionDigits: 2, maximumFractionDigits: 2 }
+                  )}`}
                   useCustomStyle={true}
                 />
                 <MNKeyValuePair
                   keyText="Reference Number"
                   className="no-ellipsis"
-                  value="284239485"
+                  value={reimbursementData.reimbursementExternalId}
                   useCustomStyle={true}
                 />
                 <MNKeyValuePair
                   keyText="Date"
                   className="no-ellipsis"
-                  value="02-JAN-2025 "
+                  value={reimbursementData.dateUpdated}
                   useCustomStyle={true}
                 />
               </div>
@@ -253,7 +272,7 @@ const ReimbursementViewDetails: React.FC = () => {
             <div className="mn-flex column gap-8">
               <MNKeyValuePair
                 keyText="Bank Name"
-                className="no-ellipsis"
+                className="no-ellipsis bank-custom"
                 value={reimbursementData?.bankInfo.bankName}
                 useCustomStyle={true}
               />
@@ -274,8 +293,7 @@ const ReimbursementViewDetails: React.FC = () => {
           </MNAccordionWrapper>
 
           <MNAccordionWrapper title="Uploaded Documents" defaultOpen={false}>
-            {/* <div className="mn-flex column gap-8"></div> */}
-            {renderDocuments()}
+            <div className="mn-flex column gap-8">{renderDocuments()}</div>
           </MNAccordionWrapper>
         </div>
       </div>
