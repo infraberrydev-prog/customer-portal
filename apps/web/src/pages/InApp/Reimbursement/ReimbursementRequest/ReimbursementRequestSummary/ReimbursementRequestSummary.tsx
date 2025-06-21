@@ -334,7 +334,7 @@ const ReimbursementRequestSummary = ({
           <div className="requestor-title"> Requestor </div>
           <div className="mn-flex column gap-8 requestor-content">
             <MNKeyValuePair
-              className="custom-item mn-flex gap-8"
+              className="custom-item mn-flex gap-8 no-ellipsis"
               keyText={isDependentAccount ? "Dependent" : "Principal"}
               value={
                 isDependentAccount
@@ -344,7 +344,7 @@ const ReimbursementRequestSummary = ({
               useCustomStyle={true}
             />
             <MNKeyValuePair
-              className="row-item mn-flex gap-8"
+              className="row-item mn-flex gap-8 no-ellipsis"
               keyText={"Reimbursement Type"}
               value={reimbursementRequestType?.title}
               useCustomStyle={true}

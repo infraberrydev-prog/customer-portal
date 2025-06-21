@@ -186,7 +186,7 @@ const ReimbursementTable = () => {
       searchValue,
       pageNumber: page,
       displayPerPage: isMobile ? 5 : 10,
-      orderBy: selectedSort || "asc",
+      orderBy: selectedSort || "desc",
       status: splitAndFilter(selectedFilters?.statusTypes),
       claimType: splitAndFilter(selectedFilters?.claimTypes),
       dateFrom: selectedFilters?.dateFrom

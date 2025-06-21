@@ -14,7 +14,7 @@
   }
 
   .mm-loa-home-button {
-    min-height: 80px;
+    min-height: 108px;
     --background: #ffffff;
     --border-color: #d6d7d8 !important;
 
@@ -26,9 +26,12 @@
     .button-content-wrapper {
       width: 100%;
       align-items: flex-start;
+      word-break: break-word;
+      white-space: normal;
+      text-align: left;
     }
   }
-  .mm-loa-page .mm-loa-container .mm-loa-container-swiper{
-    padding:16px;
+  .mm-loa-page .mm-loa-container .mm-loa-container-swiper {
+    padding: 16px;
   }
 }

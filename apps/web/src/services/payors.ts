@@ -67,7 +67,7 @@ export const getReimburementList = async ({
   claimType = [],
   pageNumber = 1,
   displayPerPage = 10,
-  orderBy = "asc",
+  orderBy = "desc",
   dateFrom,
   dateTo,
 }: {
