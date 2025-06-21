@@ -79,6 +79,16 @@ const claimType = [
         name: "dental",
         className: "ion-no-padding ion-no-margin",
       },
+      {
+        label: `Emergency`,
+        name: "emergency",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Procedure`,
+        name: "procedure",
+        className: "ion-no-padding ion-no-margin",
+      },
     ],
   },
 ] as iCategoryType[];
