@@ -93,8 +93,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
             >
               <div className="mn-flex column button-content-wrapper align-left">
                 <IonLabel className="mn-text no-weight-16 bold">
-                  {/* {person.name} */}
-                  Joshua Miguel Ancheta Abordo Abordo abordo abordo
+                  {person.name}
                 </IonLabel>
                 <IonLabel className="mn-text no-weight-16 medium">
                   {person.planType}
