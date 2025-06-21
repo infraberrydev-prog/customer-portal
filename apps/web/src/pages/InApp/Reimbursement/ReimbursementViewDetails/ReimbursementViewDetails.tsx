@@ -79,8 +79,13 @@ const ReimbursementViewDetails: React.FC = () => {
               {reimbursementData?.status}
             </div>
           </div>
-          <MNAccordionWrapper title="Requestor" defaultOpen={true}>
-            <div className="mn-flex column gap-8">
+          <div className="loa-request-details-container">
+            <div className="loa-request-details-container-title-section">
+              <IonLabel className="loa-request-details-container-title">
+                Requestor
+              </IonLabel>
+            </div>
+            <div className="loa-request-details-container-content mn-flex column">
               <MNKeyValuePair
                 keyText="Principal Account"
                 className="no-ellipsis"
@@ -94,7 +99,7 @@ const ReimbursementViewDetails: React.FC = () => {
                 useCustomStyle={true}
               />
             </div>
-          </MNAccordionWrapper>
+          </div>
 
           {reimbursementData?.status.toLowerCase() === "approved" && (
             <MNAccordionWrapper

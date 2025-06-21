@@ -13,6 +13,7 @@ import { useFormsStore } from "../../../stores/global/forms";
 import { MNButton } from "../../MNButton/MNButton";
 import { TrashIcon, UploadCloud } from "assets/index";
 import { formatFileSize } from "utils/lib/common";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 export interface UploadedFile {
   id: string;
@@ -125,6 +126,11 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     setTimeout(() => {
       updateSwiperHeight?.();
     }, 300);
+
+    showToast("success", {
+      message: "Successfully deleted a file!",
+      hideIcon: true,
+    });
 
     // Clear file input value to allow re-upload of the same file
     if (uploadInputRef.current) {
