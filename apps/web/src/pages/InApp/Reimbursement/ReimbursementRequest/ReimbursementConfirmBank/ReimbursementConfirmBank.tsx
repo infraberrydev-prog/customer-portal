@@ -318,9 +318,7 @@ const ReimbursementConfirmBank = ({
           {" "}
           <IonLabel className="previous-text">
             {" "}
-            {isEmpty(reimbursementBankDetails) ? 
-              isEditingBanks ? "Cancel" : "Previous"
-              : "Previous"}{" "}
+            {isEditingBanks ? "Cancel" : "Previous"}{" "}
           </IonLabel>
         </MNButton>
       </div>

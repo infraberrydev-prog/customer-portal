@@ -365,9 +365,11 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               className="mn-sort-mobile-btn"
               onClick={() => setOpenSortModal(true)}
             >
-              <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
-              Sort
-              {sort && <div className="mn-sort-marker" />}
+              <div className="mn-sort-mobile-btn-wrapper">
+                <SortUpDownArrowIcon className="mn-dt-sort-arrow" />
+                Sort
+                {sort && <div className="mn-sort-marker" />}
+              </div>
             </MNButton>
 
             <IonModal

@@ -13,11 +13,11 @@ import { useAuthStore } from "stores/global/auth";
 import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
-import { 
-  maskNumber, 
-  //formatCardNumber, 
-  formatCardNumberSpace, 
-  formatToTitleCase 
+import {
+  maskNumber,
+  //formatCardNumber,
+  formatCardNumberSpace,
+  formatToTitleCase,
 } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowSize } from "react-use";
@@ -38,6 +38,7 @@ const MemberCard = ({
   const { isOona } = useSubdomainStore();
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
+  const isSmallestDevice = width == 360;
 
   // const maskNumber = (text: string) => {
   //   return text && !isEmpty(text)
@@ -46,9 +47,13 @@ const MemberCard = ({
   // };
 
   return (
-    <div className={`mediflex-card-content ${breakpoint} ${mode}`}>
+    <div
+      className={`mediflex-card-content ${breakpoint} ${mode} ${
+        isOona && "isOona"
+      }`}
+    >
       <IonImg
-        className="mdeflex-img-bg"
+        className={`mdeflex-img-bg ${isOona && "isOona"}`}
         src={isOona ? oonaCard : mediflexCard}
       />
 
@@ -65,8 +70,10 @@ const MemberCard = ({
           <IonImg
             className={
               isOona
-                ? `mdeflex-img-company oona ${breakpoint}`
-                : `mdeflex-img-company ${breakpoint}`
+                ? `mdeflex-img-company oona ${breakpoint} ${
+                    isSmallestDevice && "isSmallestDevice"
+                  }`
+                : `mdeflex-img-company ${breakpoint} `
             }
             src={data.logoUrl}
           />
