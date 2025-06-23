@@ -10,6 +10,11 @@
         flex-direction: column;
         &.custom-change {
           flex-direction: row;
+          .mn-ellipsis {
+            &.mn-key-text {
+              text-wrap: nowrap;
+            }
+          }
         }
         .row-item {
           &.suffix-gender {
