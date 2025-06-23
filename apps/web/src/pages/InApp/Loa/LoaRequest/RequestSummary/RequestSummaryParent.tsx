@@ -8,12 +8,14 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MemberInfo from "./MemberInfo/MemberInfo";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import { useEffect } from "react";
+import { useAuthStore } from "stores/global/auth";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
 }
 
 const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
+  const { isDependentAccount } = useAuthStore();
   const { 
     confirmDetailsInfo,
     loaRequestInfo, 
@@ -77,6 +79,15 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
             </IonLabel>
           </div>
           <div className="loa-request-details-container-content mn-flex column">
+            
+          <MNKeyValuePair
+              className="custom-item"
+              keyText={isDependentAccount? "Dependent Account":"Principal Account"}
+              value={
+                confirmDetailsInfo?.requestor.name
+              }
+              useCustomStyle={true}
+            />
             <MNKeyValuePair
               className="custom-item"
               keyText={"LOA Request Type"}
