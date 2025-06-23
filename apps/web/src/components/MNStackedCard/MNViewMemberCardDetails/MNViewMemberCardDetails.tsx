@@ -267,6 +267,9 @@ const MNViewMemberCardDetails = ({
                 } ${cards.length >= 5 && "smallest"}`}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
+                  if (!card.backSrc) {
+                    setShowFrontView(true);
+                  }
                 }}
               >
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
@@ -297,6 +300,9 @@ const MNViewMemberCardDetails = ({
                 src={card.frontSrc}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
+                  if (!card.backSrc) {
+                    setShowFrontView(true);
+                  }
                 }}
               />
             ) : (
