@@ -190,7 +190,14 @@ const ReimbursementRequestSummary = ({
           ? authUser?.profile?.id || ""
           : selectedExternalId || "",
         patientName: isDependentAccount
-          ? authUser?.account?.name || ""
+          ? [
+            authUser?.profile?.personal.firstName ||
+              "",
+              authUser?.profile?.personal.middleName ||
+              "",
+              authUser?.profile?.personal.lastName || "",
+              authUser?.profile?.personal.suffix || null,
+          ].join(" ") || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -311,6 +318,8 @@ const ReimbursementRequestSummary = ({
   // const handleNextTest = () => {   // for testing UI without submit to SDP
   //   setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   // }
+
+  // console.log(authUser,'hasyyy')
 
   return (
     <div
