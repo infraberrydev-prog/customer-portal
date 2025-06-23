@@ -38,6 +38,7 @@ export interface MemberDataForm {
   accountNumber: string;
   accountType?: string;
   principalName?: string;
+  policyNumber?: string;
 }
 
 export const useMemberData = () => {
@@ -92,5 +93,9 @@ export const useMemberData = () => {
         ? authUser?.accountDetails?.accountNumber.toString()
         : "",
     accountType: authUser?.accountDetails?.accountType,
+    policyNumber:
+      authUser?.accountDetails && authUser?.accountDetails?.policyNumber
+        ? authUser?.accountDetails?.policyNumber.toString()
+        : "", 
   };
 };
