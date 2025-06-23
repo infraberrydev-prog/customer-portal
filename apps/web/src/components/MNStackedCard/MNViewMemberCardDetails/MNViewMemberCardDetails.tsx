@@ -39,8 +39,9 @@ const MNViewMemberCardDetails = ({
   index?: number;
 }) => {
   const [isVisible, setIsVisible] = useState(false);
-  const [showFrontView, setShowFrontView] = useState(true);
-  const [flipMemberCardFrontView, setFlipMemberCardFrontView] = useState(true);
+  //const [showFrontView, setShowFrontView] = useState(true);
+  //const [flipMemberCardFrontView, setFlipMemberCardFrontView] = useState(true);
+  const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const [selectedThumbnail, setSelectedThumbnail] = useState(index ?? 1);
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
@@ -50,6 +51,16 @@ const MNViewMemberCardDetails = ({
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
+
+  const toggleFlip = (index: number) => {
+    setFlippedCards((prev) => ({
+      ...prev,
+      [index]: !(prev[index] ?? true),
+    }));
+  };
+
+  const isFlipped = flippedCards[selectedThumbnail - 1] ?? true;
+  const currentCard = cards[selectedThumbnail - 1];
 
   return (
     <div className={`mn-main-card-parent-container ${breakpoint}`}>
@@ -71,13 +82,14 @@ const MNViewMemberCardDetails = ({
               selectedThumbnail > 1 ? selectedThumbnail - 1 : 1
             );
           }
-
-          if (!showFrontView) setShowFrontView(!showFrontView);
+          // if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
-      {cards[selectedThumbnail - 1] &&
-      cards[selectedThumbnail - 1].type === "MemberCard" ? (
-        flipMemberCardFrontView ? (
+      {/* {cards[selectedThumbnail - 1] &&
+      cards[selectedThumbnail - 1].type === "MemberCard" ? ( */}
+      {currentCard?.type === "MemberCard" ? (
+        // flipMemberCardFrontView ? (
+        isFlipped ? (
           <div className={`mn-main-card-details-container ${breakpoint}`}>
             <div className={`mn-vmc-details-main-bg `}>
               <div className="mn-main-vmc-details-cntr">
@@ -113,22 +125,19 @@ const MNViewMemberCardDetails = ({
                     <div className="mn-vmc-personal-card-info">
                       <IonLabel className="mn-vmc-member-name">
                         {formatToTitleCase(data.firstName)}{" "}
-                        {`${
-                          data.middleName
-                            ? `${formatToTitleCase(data.middleName?.charAt(0))}.`
-                            : ""
-                        }`}{" "}
+                        {`${data.middleName ? 
+                          `${formatToTitleCase(data.middleName?.charAt(0))}.` 
+                          : ""}`}{" "}
                         {formatToTitleCase(data.lastName)}
                       </IonLabel>
                       <IonLabel className="mn-vmc-member-id">
                         <span>
                           {isVisible
                             ? formatCardNumber(
-                                memberAccountDetails?.cardNumber || ""
-                              )
-                            : maskNumber(
-                                memberAccountDetails?.cardNumber || ""
-                              )}
+                              memberAccountDetails?.cardNumber || ""
+                            ) : maskNumber(
+                              memberAccountDetails?.cardNumber || ""
+                            )}
                         </span>
 
                         <IonIcon
@@ -143,9 +152,8 @@ const MNViewMemberCardDetails = ({
                     </div>
                   </div>
                 </div>
-
-                {flipMemberCardFrontView && <CardFrontView data={data} />}
-
+                {/* {flipMemberCardFrontView && <CardFrontView data={data} />} */}
+                <CardFrontView data={data} />
                 <div className="mn-vmc-details-footer">
                   <MedilinkSmallLogo className="verified-icon" />
                   <IonLabel className="mn-vmc-member-id-label">
@@ -159,7 +167,8 @@ const MNViewMemberCardDetails = ({
                   <MNButton
                     className="member-card-flip-btn ion-no-margin"
                     onClick={() =>
-                      setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                      // setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                      toggleFlip(selectedThumbnail - 1)
                     }
                   >
                     <IonIcon src={repeatOutline} />
@@ -200,7 +209,8 @@ const MNViewMemberCardDetails = ({
                 <MNButton
                   className="member-card-flip-btn ion-no-margin"
                   onClick={() =>
-                    setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                    // setFlipMemberCardFrontView(!flipMemberCardFrontView)
+                    toggleFlip(selectedThumbnail - 1)
                   }
                 >
                   <IonIcon src={repeatOutline} />
@@ -216,16 +226,22 @@ const MNViewMemberCardDetails = ({
             <IonImg
               className="mn-card-image-content"
               src={
-                cards[selectedThumbnail - 1][
-                  showFrontView ? "frontSrc" : "backSrc"
-                ]
+                // cards[selectedThumbnail - 1][
+                //   showFrontView ? "frontSrc" : "backSrc"
+                // ]
+                isFlipped || !currentCard.backSrc
+                  ? currentCard.frontSrc
+                  : currentCard.backSrc
               }
               title={"image"}
               onClick={() => {}}
             />
             {cards[selectedThumbnail - 1].backSrc && (
               <MNButton
-                onClick={() => setShowFrontView(!showFrontView)}
+                onClick={() => 
+                  // setShowFrontView(!showFrontView)
+                  toggleFlip(selectedThumbnail - 1)
+                }
                 className="id-img-flip-btn"
               >
                 <IonIcon src={repeatOutline} />
@@ -249,8 +265,7 @@ const MNViewMemberCardDetails = ({
                 : cards.length
             );
           }
-
-          if (!showFrontView) setShowFrontView(!showFrontView);
+          // if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
       <div
@@ -267,6 +282,13 @@ const MNViewMemberCardDetails = ({
                 } ${cards.length >= 5 && "smallest"}`}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
+                  if (!card.backSrc) {
+                    // setShowFrontView(true);
+                    setFlippedCards((prev) => ({
+                      ...prev,
+                      [index]: prev[index] !== undefined ? prev[index] : true,
+                    }));
+                  }
                 }}
               >
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
@@ -297,6 +319,13 @@ const MNViewMemberCardDetails = ({
                 src={card.frontSrc}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
+                  if (!card.backSrc) {
+                    // setShowFrontView(true);
+                    setFlippedCards((prev) => ({
+                      ...prev,
+                      [index]: prev[index] !== undefined ? prev[index] : true,
+                    }));
+                  }
                 }}
               />
             ) : (
