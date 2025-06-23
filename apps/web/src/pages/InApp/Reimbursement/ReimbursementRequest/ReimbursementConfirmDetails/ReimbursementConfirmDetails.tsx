@@ -16,6 +16,7 @@ import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimburse
 import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
+import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
@@ -33,6 +34,7 @@ const ReimbursementConfirmDetails = ({
 
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
+  const memberData = useMemberData();
 
   const { data: payorInfoDetails } = useQuery({
     queryKey: ["GET_PAYOR_PROFILE_DETAILS", authUser?.profile?.id, selectedExternalId],
@@ -67,9 +69,10 @@ const ReimbursementConfirmDetails = ({
     setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };
 
-  // useEffect(() => {
-  //   console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
-  // }, [reimbursementConfirmDetailsInfo]);
+  useEffect(() => {
+    console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
+    console.log("authUser: ", authUser);
+  }, [reimbursementConfirmDetailsInfo, authUser]);
 
   useEffect(() => {
     if (reimbursementCurrentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
@@ -102,7 +105,7 @@ const ReimbursementConfirmDetails = ({
               <IonLabel className="mn-text no-weight requestor-name">
                 {isDependentAccount
                   ? reimbursementConfirmDetailsInfo.requestor.name
-                  : authUser?.account.name}
+                  : memberData.fullName}
               </IonLabel>
             </div>
           </div>

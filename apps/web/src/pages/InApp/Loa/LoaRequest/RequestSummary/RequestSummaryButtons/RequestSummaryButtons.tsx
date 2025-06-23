@@ -3,6 +3,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import "./RequestSummaryButtons.scss";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
+import { useFormsStore } from "stores/global/forms";
 
 const RequestSummaryButtons = () => {
   const {
@@ -11,9 +12,11 @@ const RequestSummaryButtons = () => {
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
+  const { setFormLoading } = useFormsStore();
 
   const handleNext = () => {
-console.log(submitLoaInfo,'--submitted loa structure')
+    console.log(submitLoaInfo,'--submitted loa structure');
+    setFormLoading(false);
     setLoaCurrentStep(loaCurrentStep + 1);
   };
 

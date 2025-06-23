@@ -26,6 +26,7 @@ import {
   fileToBase64Reimbursement,
 } from "utils/lib/common";
 import { useFormsStore } from "stores/global/forms";
+import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 interface ProcessedDocument {
   file: File;
@@ -55,6 +56,7 @@ const ReimbursementRequestSummary = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
+  const memberData = useMemberData();
   // console.log("documents: ", uploadedDocuments);
 
   useEffect(() => {
@@ -87,7 +89,7 @@ const ReimbursementRequestSummary = ({
       documents: Array.isArray(uploadedDocuments?.documents)
         ? uploadedDocuments.documents
         : [],
-      principalAccount: authUser?.account.name,
+      principalAccount: memberData.fullName,
       reimbursementType: reimbursementRequestType?.title ?? "",
     });
   }, [
@@ -154,12 +156,12 @@ const ReimbursementRequestSummary = ({
         requestorExternalId: authUser?.profile.id || "",
         requestorName: isDependentAccount
           ? reimbursementConfirmDetailsInfo?.requestor?.name || ""
-          : authUser?.account?.name || "",
+          : memberData.fullName || "",
         patientExternalId: isDependentAccount
           ? authUser?.profile?.id || ""
           : selectedExternalId || "",
         patientName: isDependentAccount
-          ? authUser?.account?.name || ""
+          ? memberData.fullName || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -264,7 +266,7 @@ const ReimbursementRequestSummary = ({
           } Reimbursement Request of ${
             isDependentAccount
               ? reimbursementConfirmDetailsInfo?.requestor.name
-              : authUser?.account.name
+              : memberData.fullName
           }`,
           html: emailTemplate,
           firstName: data.firstName,
@@ -348,7 +350,7 @@ const ReimbursementRequestSummary = ({
               value={
                 isDependentAccount
                   ? reimbursementConfirmDetailsInfo?.requestor.name
-                  : authUser?.account.name
+                  : memberData.fullName
               }
               useCustomStyle={true}
             />

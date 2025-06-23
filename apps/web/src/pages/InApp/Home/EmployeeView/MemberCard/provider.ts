@@ -1,5 +1,6 @@
 import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 
 export interface MemberDataForm {
   faceUrl: string;
@@ -96,6 +97,17 @@ export const useMemberData = () => {
     policyNumber:
       authUser?.accountDetails && authUser?.accountDetails?.policyNumber
         ? authUser?.accountDetails?.policyNumber.toString()
-        : "", 
+        : "",
+    fullName: [
+      formatToTitleCase(authUser?.profile?.personal?.firstName) || "",
+      formatToTitleCase(
+        authUser?.profile?.personal?.middleName 
+          ? authUser?.profile?.personal?.middleName.charAt(0) + "." : "") || "",
+      formatToTitleCase(authUser?.profile?.personal?.lastName) || "",
+      formatToTitleCaseExtensionName(
+        authUser?.profile?.personal?.suffix
+          ? authUser?.profile?.personal?.suffix.charAt(0) : "") || "",
+      authUser?.account.orgAddress.zipCode || "",
+    ].join(" "),
   };
 };
