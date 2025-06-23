@@ -46,6 +46,11 @@
       font-weight: 600;
       color: rgb(0, 0, 0);
     }
+    &.middle-name {
+      .mn-not-available {
+        font-size: 1.2rem;
+      }
+    }
   }
   .content-details-container {
     .confirm-description {
@@ -80,6 +85,14 @@
     }
     .mn-key-value {
       font-size: 14px;
+    }
+    .row-item,
+    .row-item-empty {
+      &.middle-name {
+        .mn-not-available {
+          font-size: 14px;
+        }
+      }
     }
     .mn-flex.row.gap-8 {
       display: flex;
