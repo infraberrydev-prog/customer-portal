@@ -5,27 +5,26 @@ import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
-import { iLoaDetails } from "types/Loa/Loa";
+import { iLoaList } from "types/Loa/Loa";
 
-export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
+export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
   {
     accessorKey: "name",
     header: "Member Name",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaDetails>) => {
-
+    cell: ({ row }: CustomRow<iLoaList>) => {
       return (
         <Link
-        className="mn-link-style"
-        to={ROUTES_URL.loa.viewDetails}
-        state={{
-          // requestType: row.original.claimType,
-          requestId: row.original.claimNumber,
-          status: row.original.status,
-        }}
-      >
-        <IonLabel>{row.original.memberName}</IonLabel>
-      </Link>
+          className="mn-link-style"
+          to={ROUTES_URL.loa.viewDetails}
+          state={{
+            // requestType: row.original.claimType,
+            requestId: row.original.claimNumber,
+            status: row.original.status,
+          }}
+        >
+          <IonLabel>{row.original.memberName}</IonLabel>
+        </Link>
       );
     },
   },
@@ -33,7 +32,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
     accessorKey: "accountType",
     header: "Account Type",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaDetails>) => (
+    cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
         <IonLabel>{row.original.accountType}</IonLabel>
       </div>
@@ -43,9 +42,9 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
     accessorKey: "claimType",
     header: "Claim Type",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaDetails>) => (
+    cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
-        <IonLabel>{row.original.claimType}</IonLabel>
+        <IonLabel>{row.original.coverageType}</IonLabel>
       </div>
     ),
   },
@@ -53,7 +52,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
     accessorKey: "claimNumber",
     header: "Claim Number",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaDetails>) => (
+    cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
         <IonLabel>{row.original.claimNumber}</IonLabel>
       </div>
@@ -63,7 +62,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
     accessorKey: "dateRequest",
     header: "Date of Request",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaDetails>) => (
+    cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
         <IonLabel>{row.original.dateOfRequest}</IonLabel>
       </div>
@@ -73,7 +72,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaDetails>[] = [
     accessorKey: "status",
     header: "Status",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaDetails>) => (
+    cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
         <IonLabel
           className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}

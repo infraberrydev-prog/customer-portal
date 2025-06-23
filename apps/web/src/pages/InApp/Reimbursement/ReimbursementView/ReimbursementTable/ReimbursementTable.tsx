@@ -34,7 +34,6 @@ import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
-import { useEncountersStore } from "pages/InApp/KonsultaProfile/MemberView/EncountersTable/store";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 import {
   allowAlphaNumericWithSymbols,
@@ -42,6 +41,7 @@ import {
 } from "utils/lib/common";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { isEmpty } from "lodash";
+import { useReimbursementTableStore } from "./ReimbursementTableStore";
 
 dayjs.extend(utc);
 
@@ -61,7 +61,7 @@ const claimType = [
       },
       {
         label: `Pharmacy / Medicine`,
-        name: "pharmacy",
+        name: "pharmacy / medicine",
         className: "ion-no-padding ion-no-margin",
       },
       {
@@ -136,7 +136,8 @@ const ReimbursementTable = () => {
   const { authUser } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
-    useEncountersStore();
+    useReimbursementTableStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   const renderNoResults = (
     <>
@@ -171,8 +172,6 @@ const ReimbursementTable = () => {
       )
     );
   };
-
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   const filter = useMemo(() => {
     const splitAndFilter = (value: string | undefined) => {
@@ -307,7 +306,7 @@ const ReimbursementTable = () => {
 
   const renderPagination = (
     <MNPagination
-      totalRows={isMobile ? 200 : totalRows}
+      totalRows={totalRows}
       currentPage={page ?? 1}
       totalPages={totalPages || 1}
       onNextPage={handleNextPage}
