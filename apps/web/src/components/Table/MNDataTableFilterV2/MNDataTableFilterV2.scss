@@ -25,7 +25,22 @@
 
     .mn-sort-mobile-btn {
       color: #475467;
+      .mn-sort-mobile-btn-wrapper {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+      }
+      .mn-sort-marker {
+        position: absolute;
+        right: 39px;
+        top: 1px;
+        height: 6px;
+        width: 6px;
+        border-radius: 50%;
+        background-color: var(--ion-color-success);
+      }
       .mn-dt-sort-arrow {
+        margin-right: 8px;
         path {
           fill: #60656d;
         }
@@ -54,8 +69,8 @@
           position: relative;
           .mn-sort-marker {
             position: absolute;
-            right: 1px;
-            top: 4px;
+            right: 38px;
+            top: 1px;
             height: 6px;
             width: 6px;
             border-radius: 50%;
@@ -63,6 +78,7 @@
           }
         }
         .mn-dt-sort-arrow {
+          margin-right: 8px;
           path {
             fill: #60656d;
           }
@@ -97,11 +113,11 @@
         justify-content: center;
         position: relative;
         color: var(--ion-color-medium);
-        margin-left: 4px;
+        margin-left: 8px;
         .mn-filter-marker {
           position: absolute;
-          right: -4px;
-          top: 2px;
+          right: 40px;
+          top: -4px;
           height: 6px;
           width: 6px;
           border-radius: 50%;

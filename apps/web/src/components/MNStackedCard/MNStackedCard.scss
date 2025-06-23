@@ -59,6 +59,10 @@
     border: 0.9px solid #60656d;
     border-radius: 20px;
 
+    &.isOona {
+      background: white !important;
+    }
+
     .member-id-card-info {
       display: flex;
       flex-direction: column;
