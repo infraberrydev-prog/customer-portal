@@ -2,6 +2,7 @@ import { IonLabel, IonSearchbar } from "@ionic/react";
 import {
   LoaRequestIcon,
   NoLoaFound,
+  NoResultsLoaReimbursement,
   // NoResultsLoaReimbursement,
 } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
@@ -9,12 +10,15 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useBreakpoint } from "utils/global";
 import { useMNPagination } from "utils/hooks/useMNPagination";
-import { DEFAULT_MAX } from "utils/lib/validations";
+import {
+  DEFAULT_MAX,
+  DEFAULT_REGEX_SEARCH_VALIDATION,
+} from "utils/lib/validations";
 import "./LoaTable.scss";
 // import MNDataTable from "components/Table/MNDataTable/MNDataTable";
 // import { ViewLoaColumns } from "./Columns";
 // import { useEffect } from "react";
-import { iLoaDetails } from "types/Loa/Loa";
+import { iLoaList } from "types/Loa/Loa";
 import MNPagination from "components/MNPagination/MNPagination";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
@@ -28,91 +32,16 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
+import { useEffect, useMemo, useRef } from "react";
+import { useAuthStore } from "stores/global/auth";
+import { useLoaTableStore } from "./LoaTableStore";
+import dayjs from "dayjs";
+import { isEmpty } from "lodash";
+import { useQuery } from "@tanstack/react-query";
+import { getLoaList } from "services/loa-reimbursement/loaRequest";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 // import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
-
-const sampleLoaData: iLoaDetails[] = [
-  // {
-  //   memberName: "Joshua Miguel Abordo",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4001",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Submitted",
-  // },
-  // {
-  //   memberName: "Jane Smith",
-  //   accountType: "Dependent",
-  //   claimType: "Consultation",
-  //   claimNumber: "4002",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Approved",
-  // },
-  // {
-  //   memberName: "Mike Johnson",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4003",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Declined",
-  // },
-  // {
-  //   memberName: "Jane Smith",
-  //   accountType: "Dependent",
-  //   claimType: "Consultation",
-  //   claimNumber: "4005",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Approved",
-  // },
-  // {
-  //   memberName: "Jane Smith",
-  //   accountType: "Dependent",
-  //   claimType: "Consultation",
-  //   claimNumber: "4006",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Approved",
-  // },
-  // //
-  // {
-  //   memberName: "Mike Johnson",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4007",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Declined",
-  // },
-  // {
-  //   memberName: "Mike Johnson",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4008",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Declined",
-  // },
-  // {
-  //   memberName: "Mike Johnson",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4009",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Declined",
-  // },
-  // {
-  //   memberName: "Mike Johnson",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4010",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Declined",
-  // },
-  // {
-  //   memberName: "Mike Johnson",
-  //   accountType: "Primary",
-  //   claimType: "Procedure",
-  //   claimNumber: "4011",
-  //   dateOfRequest: "29-JAN-2025",
-  //   status: "Declined",
-  // },
-];
 
 const coverageType = [
   {
@@ -161,16 +90,15 @@ const statusType = [
 ] as iCategoryType[];
 
 const LoaTable = () => {
-  const { handleSetSearchValue, searchValue } =
-    // const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
+  const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
     useMNTableUtil();
   const {
     page,
-    // handleSetTotalPages,
-    // totalPages,
-    // totalRows,
+    handleSetTotalPages,
+    totalPages,
+    totalRows,
     handleSetPage,
-    // handleSetTotalRows,
+    handleSetTotalRows,
     handPageClick,
     handleNextPage,
     handlePrevPage,
@@ -179,6 +107,10 @@ const LoaTable = () => {
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
   const navigate = useNavigate();
+  const { authUser } = useAuthStore();
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
+    useLoaTableStore();
 
   // useEffect(() => {
   //   console.log(`ismobile: ${isMobile}`);
@@ -193,28 +125,122 @@ const LoaTable = () => {
     </>
   );
 
-  // const renderNoResults = (
-  //   <>
-  //     <div className="mn-flex gap-8 column loa-no-data">
-  //       <MNNoResultsAvailable
-  //         icon={<NoResultsLoaReimbursement />}
-  //         text="No results found."
-  //         description="Please adjust your search criteria and filters, then try again."
-  //         isLoaReimbursement={true}
-  //       />
-  //     </div>
-  //   </>
-  // );
+  const renderNoResults = (
+    <>
+      <div className="mn-flex gap-8 column loa-no-data">
+        <MNNoResultsAvailable
+          icon={<NoResultsLoaReimbursement />}
+          text="No results found."
+          description="Please adjust your search criteria and filters, then try again."
+          isLoaReimbursement={true}
+        />
+      </div>
+    </>
+  );
 
-  const handleButtonClick = (loa: iLoaDetails) => {
-    navigate(ROUTES_URL.reimbursement.viewDetails, {
+  //todo: check reimbursement handlebuttonclick for logic once api is avialable
+  const handleButtonClick = (loa: iLoaList) => {
+    navigate(ROUTES_URL.loa.viewDetails, {
       state: {
-        requestType: loa.claimType,
+        requestType: loa.coverageType,
         requestId: loa.claimNumber,
         status: loa.status,
       },
     });
   };
+
+  const filter = useMemo(() => {
+    const splitAndFilter = (value: string | undefined) => {
+      if (!value) return [];
+      const split = value.split(",");
+      return split.filter((item) => item.trim() !== "");
+    };
+
+    return {
+      externalId: authUser?.profile?.id || "",
+      //externalId: "GXwEOgHlB9",
+      searchValue,
+      pageNumber: page,
+      displayPerPage: isMobile ? 5 : 10,
+      orderBy: selectedSort || "desc",
+      status: splitAndFilter(selectedFilters?.statusTypes),
+      claimType: splitAndFilter(selectedFilters?.claimTypes),
+      dateFrom: selectedFilters?.dateFrom
+        ? dayjs(selectedFilters?.dateFrom).format("YYYY-MM-DD").toUpperCase()
+        : undefined,
+      dateTo: selectedFilters?.dateTo
+        ? dayjs(selectedFilters?.dateTo).format("YYYY-MM-DD").toUpperCase()
+        : undefined,
+    };
+  }, [searchValue, selectedFilters, page, selectedSort]);
+
+  const hasFilterItems =
+    !isEmpty(searchValue) || selectedFilters || selectedSort;
+
+  const {
+    isLoading,
+    isRefetching,
+    isError,
+    error,
+    data: loaData,
+  } = useQuery({
+    queryKey: ["GET_LOA_LIST", page, filter],
+    queryFn: async () => {
+      if (
+        !!filter.searchValue &&
+        !DEFAULT_REGEX_SEARCH_VALIDATION.test(filter.searchValue ?? "")
+      ) {
+        console.log("Search validation failed, returning null");
+        return null;
+      }
+      const fetchData = await getLoaList({ ...filter });
+
+      if (fetchData) {
+        handleSetTotalPages(fetchData.meta.totalPages);
+        handleSetTotalRows(fetchData.meta.totalNumber);
+        handleSetTableData(fetchData.data as []);
+        return fetchData.data;
+      } else {
+        handleSetTableData([]);
+        return null;
+      }
+    },
+    retry: 0,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
+    callBackFn: () => {
+      handleSetTableData([]);
+    },
+  });
+
+  const handleSearch = (value: string) => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    debounceRef.current = setTimeout(() => {
+      handleSetPage(1);
+      handleSetSearchValue(value ?? "");
+    }, 500); // 500ms delay
+  };
+
+  const handleResetFilter = () => {
+    setSelectedFilters(null);
+  };
+
+  const hasData = !isMobile
+    ? dataTable?.length > 0 && !isLoading
+    : Array.isArray(loaData) && loaData.length > 0;
+
+  useEffect(() => {
+    return () => {
+      handleResetFilter();
+      setSelectedSort(null);
+    };
+  }, []);
 
   const searchbar = (
     <IonSearchbar
@@ -224,20 +250,25 @@ const LoaTable = () => {
       maxlength={DEFAULT_MAX}
       onKeyDown={allowAlphaNumericWithSymbols}
       onPaste={handlePasteAlphaNumericWithSymbols}
-      onIonInput={({ detail: { value } }) => {
-        handleSetPage(1);
-        handleSetSearchValue(value ?? "");
-      }}
+      onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
     />
   );
 
-  const filter = (
+  const filterComponent = (
     <MNDataTableFilterV2
       topChkBoxList={coverageType}
       bottomChkBoxList={statusType}
       hideDateRange
-      onFilterSubmitted={(filters) => console.log(filters)}
-      handleSelectedSort={(sortOption) => console.log(sortOption)}
+      onFilterSubmitted={(filters) => {
+        console.log(filters, "testFilters");
+        setSelectedFilters?.(filters);
+        handleSetPage(1);
+      }}
+      handleSelectedSort={(sortOption) => {
+        setSelectedSort(sortOption);
+        handleSetPage(1);
+      }}
+      onResetFilter={handleResetFilter}
     />
   );
 
@@ -253,13 +284,13 @@ const LoaTable = () => {
 
   const pagination = (
     <MNPagination
-      totalRows={200}
+      totalRows={totalRows}
       currentPage={page ?? 1}
-      totalPages={10}
-      displayPerPage={10}
+      totalPages={totalPages || 1}
       onNextPage={handleNextPage}
       onPrevPage={handlePrevPage}
       onPageClick={handPageClick}
+      displayPerPage={10}
     />
   );
 
@@ -275,24 +306,24 @@ const LoaTable = () => {
         {isMobile ? (
           <>
             {searchbar}
-            {filter}
+            {filterComponent}
             {requestButton}
           </>
         ) : (
           <>
             <div className="mm-loa-search-left mn-flex row">
               {searchbar}
-              {filter}
+              {filterComponent}
             </div>
             {requestButton}
           </>
         )}
       </div>
 
-      {sampleLoaData?.length ? (
+      {hasData || isLoading || isRefetching ? (
         isMobile ? (
           <div className="mn-flex gap-16 column">
-            {sampleLoaData.map((loa, index) => (
+            {loaData?.map((loa, index) => (
               <MNButton
                 key={index}
                 className="mm-loa-view-button"
@@ -301,7 +332,7 @@ const LoaTable = () => {
               >
                 <div className="mn-flex column gap-4 button-content-wrapper align-left">
                   <IonLabel className="mn-text no-weight-16 bold">
-                    {`${loa.claimType} #${loa.claimNumber}`}
+                    {`${loa.coverageType} #${loa.claimNumber}`}
                   </IonLabel>
                   <IonLabel className="medium mn-key-text-no-weight ellipsis">
                     {loa.memberName}
@@ -324,10 +355,12 @@ const LoaTable = () => {
           </div>
         ) : (
           <>
-            <MNDataTable columns={ViewLoaColumns} data={sampleLoaData} />
+            <MNDataTable columns={ViewLoaColumns} data={dataTable} />
             {pagination}
           </>
         )
+      ) : hasFilterItems ? (
+        renderNoResults
       ) : (
         renderNoData
       )}

@@ -19,6 +19,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
+  
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -83,7 +84,9 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <div className="mn-flex wrap fields">
               <KeyValuePair
                 keyText={isOona ? "Policy Number" : "Account Number"}
-                value={memberAccountDetails?.accountNumber?.toString() || "--"}
+                value={isOona ? 
+                  memberAccountDetails?.policyNumber?.toString() || "--" :
+                  memberAccountDetails?.accountNumber?.toString() || "--"}
               />
             </div>
 

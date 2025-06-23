@@ -220,6 +220,12 @@ export interface State {
   changeReimbursementType: boolean;
   setChangeReimbursementType: (changeReimbursementType: boolean) => void;
 
+  reimbursementCurrentStep: number,
+  setReimbursementCurrentStep: (reimbursementCurrentStep: number) => void,
+
+  reimbursementTotalSteps: number,
+  setReimbursementTotalSteps: (reimbursementTotalSteps: number) => void,
+
   cleanUpStore: () => void;
 }
 
@@ -280,6 +286,12 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setChangeReimbursementType: (changeReimbursementType) =>
       set({ changeReimbursementType: changeReimbursementType }),
 
+    reimbursementCurrentStep: 0,
+    setReimbursementCurrentStep: (reimbursementCurrentStep: number) => set({ reimbursementCurrentStep }),
+
+    reimbursementTotalSteps: 0,
+    setReimbursementTotalSteps: (reimbursementTotalSteps: number) => set({ reimbursementTotalSteps }),
+
     cleanUpStore: () =>
       set({
         reimbursementSteps: [],
@@ -295,6 +307,8 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         selectedExternalId: null,
         isEditingBanks: false,
         changeReimbursementType: false,
+        reimbursementCurrentStep: 0,
+        reimbursementTotalSteps: 0,
       }),
   })
 );

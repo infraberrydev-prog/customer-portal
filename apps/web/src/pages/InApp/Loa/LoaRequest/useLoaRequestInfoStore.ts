@@ -126,6 +126,12 @@ export interface State {
   setChangeProcedureType: (changeProcedureType: boolean) => void;
   
 
+  loaCurrentStep: number;
+  setLoaCurrentStep: (loaCurrentStep: number) => void;
+
+  loaTotalSteps: number;
+  setLoaTotalSteps: (loaTotalSteps: number) => void;
+
   cleanUpStore: () => void;
 }
 
@@ -166,6 +172,12 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   setChangeProcedureType: (changeProcedureType) =>
     set({ changeProcedureType: changeProcedureType }),
 
+  loaCurrentStep: 0,
+  setLoaCurrentStep: (loaCurrentStep: number) => set({ loaCurrentStep }),
+
+  loaTotalSteps: 0,
+  setLoaTotalSteps: (loaTotalSteps: number) => set({ loaTotalSteps }),
+
   cleanUpStore: () =>
     set({
       loaRequestor: null,
@@ -179,5 +191,7 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       submitLoaAPIInfo: null,
       loaSteps: [],
       changeProcedureType: false,
+      loaCurrentStep: 0,
+      loaTotalSteps: 0,
     }),
 }));

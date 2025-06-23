@@ -1,15 +1,20 @@
-import { IonLabel, IonProgressBar } from "@ionic/react";
-
 import "./MNProgressStepper.scss";
-import { useMNProgressStepperStore } from "./useMNProgressStepperStore";
+import { IonLabel, IonProgressBar } from "@ionic/react";
+// import { useMNProgressStepperStore } from "./useMNProgressStepperStore";
 
-const MNProgressStepper = () => {
-  const {
-    // currentStep, 
-    // totalSteps,
-    displayCurrentStep,
-    displayTotalSteps,
-  } = useMNProgressStepperStore();
+const MNProgressStepper = ({
+  displayCurrentStep, 
+  displayTotalSteps,
+}:{
+  displayCurrentStep: number,
+  displayTotalSteps: number,
+}) => {
+  // const {
+  //   // currentStep, 
+  //   // totalSteps,
+  //   displayCurrentStep,
+  //   displayTotalSteps,
+  // } = useMNProgressStepperStore();
 
   return (
     <div className="mn-progress-stepper mn-default-holder-container">

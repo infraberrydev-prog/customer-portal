@@ -1,7 +1,6 @@
 import "./ReimbursementRequestSummary.scss";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import {
   iSubmitReimbursementForm,
   StepComponentProps,
@@ -26,6 +25,7 @@ import {
   fileToBase64,
   fileToBase64Reimbursement,
 } from "utils/lib/common";
+import { useFormsStore } from "stores/global/forms";
 
 interface ProcessedDocument {
   file: File;
@@ -36,14 +36,7 @@ interface ProcessedDocument {
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const {
-    currentStep,
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();
   const { isDependentAccount, authUser } = useAuthStore();
-  // const {authUser} = useAuthStore();
   const {
     reimbursementBankDetails,
     reimbursementBankDetailsInfo,
@@ -56,10 +49,12 @@ const ReimbursementRequestSummary = ({
     setSubmitReimbursementBEInfo,
     submitReimbursementBEInfo,
     selectedExternalId,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-
+  const { setFormLoading } = useFormsStore();
   // console.log("documents: ", uploadedDocuments);
 
   useEffect(() => {
@@ -103,27 +98,23 @@ const ReimbursementRequestSummary = ({
     uploadedDocuments,
   ]);
 
-
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       // Convert documents to base64
       const documentsWithBase64 = await Promise.all(
         data.documents.map(async (doc): Promise<ProcessedDocument> => {
           const docType = doc.type || "image/png";
-
           if ("url" in doc) {
             const response = await fetch(doc.url);
             const blob = await response.blob();
             const file = new File([blob], doc.name, { type: docType });
             const base64Content = await fileToBase64Reimbursement(file);
-
             return {
               file,
               base64: base64Content,
               type: docType,
             };
           }
-
           // Handle direct File object
           return {
             file: doc,
@@ -199,7 +190,14 @@ const ReimbursementRequestSummary = ({
           ? authUser?.profile?.id || ""
           : selectedExternalId || "",
         patientName: isDependentAccount
-          ? authUser?.account?.name || ""
+          ? [
+            authUser?.profile?.personal.firstName ||
+              "",
+              authUser?.profile?.personal.middleName ||
+              "",
+              authUser?.profile?.personal.lastName || "",
+              authUser?.profile?.personal.suffix || null,
+          ].join(" ") || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -295,13 +293,12 @@ const ReimbursementRequestSummary = ({
           })),
           reimbursementId: result.reimbursementId,
         });
-        setCurrentStep(currentStep + 1);
-        setDisplayCurrentStep(displayCurrentStep + 1);
+        setReimbursementCurrentStep(reimbursementCurrentStep + 1);
         // showToast("success", {
         //   message: `Successfully submitted`,
         // });
         // reset();
-        // setFormLoading(false);
+        setFormLoading(false);
       } else {
         throw new Error(
           result.message || "Failed to submit reimbursement request"
@@ -319,9 +316,10 @@ const ReimbursementRequestSummary = ({
   };
 
   // const handleNextTest = () => {   // for testing UI without submit to SDP
-  //   setCurrentStep(currentStep + 1);
-  //   setDisplayCurrentStep(displayCurrentStep + 1);
+  //   setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   // }
+
+  // console.log(authUser,'hasyyy')
 
   return (
     <div
@@ -341,12 +339,11 @@ const ReimbursementRequestSummary = ({
         </div>
       </div>
       <div className="mn-flex column gap-16 reimbursement-request-summary-content">
-        {/* {reimbursementRequestor && reimbursementRequestType && ( */}
         <div className="requestor">
           <div className="requestor-title"> Requestor </div>
           <div className="mn-flex column gap-8 requestor-content">
             <MNKeyValuePair
-              className="custom-item mn-flex gap-8"
+              className="custom-item mn-flex gap-8 no-ellipsis"
               keyText={isDependentAccount ? "Dependent" : "Principal"}
               value={
                 isDependentAccount
@@ -356,15 +353,13 @@ const ReimbursementRequestSummary = ({
               useCustomStyle={true}
             />
             <MNKeyValuePair
-              className="row-item mn-flex gap-8"
+              className="row-item mn-flex gap-8 no-ellipsis"
               keyText={"Reimbursement Type"}
               value={reimbursementRequestType?.title}
               useCustomStyle={true}
             />
           </div>
         </div>
-        {/* )} */}
-
         <div className="mn-flex accordion member-info">
           <MNAccordionWrapper
             title="Member Information"
@@ -377,7 +372,6 @@ const ReimbursementRequestSummary = ({
             </div>
           </MNAccordionWrapper>
         </div>
-
         <div className="mn-flex accordion card-info">
           <MNAccordionWrapper
             title="Card Information"
@@ -389,7 +383,6 @@ const ReimbursementRequestSummary = ({
             </div>
           </MNAccordionWrapper>
         </div>
-
         <div className="mn-flex accordion card-info">
           <MNAccordionWrapper
             title="Bank Information"
@@ -401,7 +394,6 @@ const ReimbursementRequestSummary = ({
             </div>
           </MNAccordionWrapper>
         </div>
-
         <div className="mn-flex accordion file-upload">
           <MNAccordionWrapper
             title="Uploaded Documents"
@@ -413,7 +405,6 @@ const ReimbursementRequestSummary = ({
             </div>
           </MNAccordionWrapper>
         </div>
-
         <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
           <MNButton
             size="medium"
@@ -433,8 +424,7 @@ const ReimbursementRequestSummary = ({
             fill="outline"
             size="medium"
             onClick={() => {
-              setCurrentStep(currentStep - 1);
-              setDisplayCurrentStep(displayCurrentStep - 1);
+              setReimbursementCurrentStep(reimbursementCurrentStep - 1);
             }}
           >
             <IonLabel className="previous-text"> Previous </IonLabel>

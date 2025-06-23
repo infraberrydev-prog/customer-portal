@@ -3,7 +3,6 @@ import "../../loacsslibrary.scss";
 import { FC, useEffect, useState } from "react";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useAuthStore } from "stores/global/auth";
@@ -16,19 +15,10 @@ interface LoaHomeProps {
 
 const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { 
-    setCurrentStep, 
-    setTotalSteps,
-    setDisplayCurrentStep,
-    setDisplayTotalSteps,
-  } = useMNProgressStepperStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { 
-    // loaRequestor, 
-    setLoaRequestor,
-    setSelectedExternalId,
-  } = useLoaRequestInfoStore();
+  const { setLoaRequestor, setSelectedExternalId, setLoaCurrentStep } =
+    useLoaRequestInfoStore();
 
   const { data: memberAccountDetails } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
@@ -54,10 +44,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
 
   const handleNext = () => {
     if (selectedIndex !== null) {
-      setCurrentStep(1);
-      setTotalSteps(4);
-      setDisplayCurrentStep(-1);
-      setDisplayTotalSteps(3);
+      setLoaCurrentStep(1);
     }
   };
 
@@ -78,7 +65,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
         </IonLabel>
       </div>
 
-      <div className="mn-flex gap-8 column">
+      <div className="mn-flex gap-16 column">
         {Array.isArray(memberAccountDetails) &&
           memberAccountDetails?.map((person, index) => (
             <MNButton
@@ -97,14 +84,12 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
                 <IonLabel className="mn-text no-weight-16 bold">
                   {person.name}
                 </IonLabel>
-                <div className="mn-flex row between w-full">
-                  <IonLabel className="medium mn-key-text-no-weight">
-                    {person.accountType}
-                  </IonLabel>
-                  <IonLabel className="mn-text no-weight-16 bold">
-                    {person.planType}
-                  </IonLabel>
-                </div>
+                <IonLabel className="mn-text no-weight-16 medium">
+                  {person.planType}
+                </IonLabel>
+                <IonLabel className="medium mn-key-text-no-weight">
+                  {person.accountType}
+                </IonLabel>
               </div>
             </MNButton>
           ))}

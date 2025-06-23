@@ -1,7 +1,9 @@
+import dayjs from "dayjs";
 import { doPost, getRequestHeaders } from "src/api/api";
-import { Procedure } from "types/Loa/Loa";
+import { iLoaListResponse, Procedure } from "types/Loa/Loa";
 
 const MEMBER_SERVICE_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
+const MEDIFLEX_USER_API = import.meta.env.VITE_USER_API_URL;
 
 export interface LoaRequestDTO {
     requestType: string;
@@ -98,4 +100,48 @@ export const getProcedures = async (
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Procedure[];
+};
+
+export const getLoaList = async ({
+  externalId,
+  searchValue = "",
+  status = [],
+  claimType = [],
+  pageNumber = 1,
+  displayPerPage = 10,
+  orderBy = "desc",
+  dateFrom = "1900-01-01",
+  dateTo = dayjs().format("YYYY-MM-DD"),
+}: {
+  externalId: string;
+  searchValue?: string;
+  status?: string[];
+  claimType?: string[];
+  pageNumber?: number;
+  displayPerPage?: number;
+  orderBy?: string;
+  dateFrom?: string;
+  dateTo?: string;
+}) => {
+  const data = {
+    externalId,
+    searchValue,
+    status,
+    claimType,
+    pageNumber,
+    displayPerPage,
+    orderBy,
+    dateFrom,
+    dateTo,
+  };
+  const url = `${MEDIFLEX_USER_API}/loa/get-loa-list`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  const apiData = response.data as iLoaListResponse;
+  return apiData;
 };

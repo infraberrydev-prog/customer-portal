@@ -229,7 +229,6 @@ const LoaViewDetails: React.FC = () => {
               <div className={` mn-status-container ${status.toLowerCase()}`}>
                 {status}
               </div>
-
               {/* <IonLabel className="mn-text description">
                   {" "}
                   Review your LOA request details and submit the request.{" "}
@@ -241,7 +240,6 @@ const LoaViewDetails: React.FC = () => {
                     LOA Request Details
                   </IonLabel>
                 </div> */}
-
               <div className="loa-view-details-container-content mn-flex column gap-16">
                 <MNKeyValuePair
                   className="custom-item"

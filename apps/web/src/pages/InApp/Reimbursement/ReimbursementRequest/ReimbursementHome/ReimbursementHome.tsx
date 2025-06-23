@@ -3,7 +3,6 @@ import { FC, useEffect, useState } from "react";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import { useQuery } from "@tanstack/react-query";
 import { getMembers } from "services/payors";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
@@ -17,17 +16,15 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   updateSwiperHeight,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { 
-    setCurrentStep, 
-    setTotalSteps,
-    setDisplayCurrentStep,
-    setDisplayTotalSteps,
-  } = useMNProgressStepperStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const { 
-    setReimbursementRequestor, 
+  const {
+    setReimbursementRequestor,
     setSelectedExternalId,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
+    reimbursementTotalSteps,
+    setReimbursementTotalSteps,
   } = useReimbursementRequestInfoStore();
 
   const isMobile = breakpoint !== "laptop";
@@ -48,10 +45,8 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
 
   const handleNext = () => {
     if (selectedIndex !== null) {
-      setCurrentStep(1);
-      setTotalSteps(5);
-      setDisplayCurrentStep(1);
-      setDisplayTotalSteps(5);
+      setReimbursementCurrentStep(1);
+      setReimbursementTotalSteps(5);
     }
   };
 
@@ -61,7 +56,13 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
         updateSwiperHeight?.();
       }, 300);
     }
-  }, [memberAccountDetails, updateSwiperHeight]);
+    console.log("selectedIndex: ", selectedIndex);
+  }, [
+    memberAccountDetails,
+    updateSwiperHeight,
+    reimbursementCurrentStep,
+    reimbursementTotalSteps,
+  ]);
 
   return (
     <div
@@ -90,7 +91,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                 setSelectedExternalId(person.externalId);
               }}
             >
-              <div className="mn-flex column gap-4 button-content-wrapper align-left">
+              <div className="mn-flex column button-content-wrapper align-left">
                 <IonLabel className="mn-text no-weight-16 bold">
                   {person.name}
                 </IonLabel>

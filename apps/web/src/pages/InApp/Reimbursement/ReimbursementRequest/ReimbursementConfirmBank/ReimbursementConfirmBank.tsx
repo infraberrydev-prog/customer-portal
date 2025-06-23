@@ -21,8 +21,6 @@ import {
 } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
-// import { BANK_DUMMY } from "../dummy";
 import {
   StepComponentProps,
   ReimbursementBankInfo,
@@ -48,18 +46,13 @@ const ReimbursementConfirmBank = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
   const {
-    currentStep,
-    setCurrentStep,
-    displayCurrentStep,
-    setDisplayCurrentStep,
-  } = useMNProgressStepperStore();
-  const {
     reimbursementBankDetails,
     setReimbursementBankDetails,
     loadingBanks,
-    // setSearchBank,
     isEditingBanks,
     setIsEditingBanks,
+    reimbursementCurrentStep,
+    setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
   const { showDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
@@ -204,8 +197,7 @@ const ReimbursementConfirmBank = ({
     }
 
     if (!isEditingBanks) {
-      setCurrentStep(currentStep + 1);
-      setDisplayCurrentStep(displayCurrentStep + 1);
+      setReimbursementCurrentStep(reimbursementCurrentStep + 1);
     }
     setIsEditingBanks(false);
   });
@@ -319,8 +311,7 @@ const ReimbursementConfirmBank = ({
               });
             }
             if (!isEditingBanks) {
-              setCurrentStep(currentStep - 1);
-              setDisplayCurrentStep(displayCurrentStep - 1);
+              setReimbursementCurrentStep(reimbursementCurrentStep - 1);
             }
           }}
         >

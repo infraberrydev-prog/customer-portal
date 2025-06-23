@@ -11,11 +11,11 @@ import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
-import { 
-  formatCardNumberSpace, 
-  maskNumber, 
-//  formatCardNumber, 
-  formatToTitleCase 
+import {
+  formatCardNumberSpace,
+  maskNumber,
+  //  formatCardNumber,
+  formatToTitleCase,
 } from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
@@ -66,7 +66,9 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
             <Fragment key={index}>
               {card.type === "MemberCard" ? (
                 <div
-                  className={`mediflex-card-content ${breakpoint} 
+                  className={`mediflex-card-content ${breakpoint}  ${
+                    isOona && "isOona"
+                  }
                               ${cards.length > 1 ? "stack-card" : ""}`}
                   {...(cards.length > 1 && { style: commonStyle })}
                   onClick={() => {

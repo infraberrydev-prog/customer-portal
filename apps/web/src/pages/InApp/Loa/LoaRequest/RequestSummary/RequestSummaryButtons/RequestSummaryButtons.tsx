@@ -1,6 +1,5 @@
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import { useMNProgressStepperStore } from "components/MNProgressStepper/useMNProgressStepperStore";
 import "./RequestSummaryButtons.scss";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
@@ -10,8 +9,11 @@ import {
 } from "services/loa-reimbursement/loaRequest";
 
 const RequestSummaryButtons = () => {
-  const { currentStep, setCurrentStep } = useMNProgressStepperStore();
-  const { submitLoaAPIInfo } =
+  const { 
+    submitLoaAPIInfo,
+    loaCurrentStep,
+    setLoaCurrentStep,
+   } =
     useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
 
@@ -24,12 +26,11 @@ const RequestSummaryButtons = () => {
 
     try {
       await sendLoaRequest(data);
-      setCurrentStep(currentStep + 1);
+      setLoaCurrentStep(loaCurrentStep + 1);
     } catch (error) {
       console.error("LOA submission failed:", error);
     }
-  };
-
+  }
   const isMobile = breakpoint !== "laptop";
 
   return (
@@ -50,7 +51,7 @@ const RequestSummaryButtons = () => {
         fill="outline"
         size="medium"
         onClick={() => {
-          setCurrentStep(currentStep - 1);
+          setLoaCurrentStep(loaCurrentStep - 1);
         }}
       >
         <IonLabel className="previous-text">Previous</IonLabel>

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { doPost, getRequestHeaders } from "src/api/api";
+import { iApiResponse } from "types/Global/global";
 
 const API_URL = import.meta.env.VITE_CMS_API_URL;
 console.log("API_URL:", API_URL);
@@ -59,6 +60,49 @@ export interface SubmitReimbursementBEResponse {
   reimbursementId: string;
 }
 
+export interface viewReimbursementResponse {
+  claimType: string;
+  accountType: string;
+  status: string;
+  dateOfRequest: string;
+  remarks: string;
+  dateUpdated: string;
+  reimbursementExternalId: string;
+  amount: string;
+  principalDependentInfo: {
+    requestor: {
+      name: string;
+      accountType: string;
+    };
+    memberInformation: {
+      firstName: string;
+      middleName: string;
+      lastName: string;
+      suffix: string;
+      gender: string;
+      dateOfBirth: string;
+    };
+    cardInformation: {
+      policyNumber: string;
+      cardNumber: string;
+      planType: string;
+      accountType: string;
+      principalAccount: string;
+      mobileNumber: string;
+      emailAddress: string;
+    };
+  };
+  bankInfo: {
+    accountHolder: string;
+    bankName: string;
+    accountNumber: string;
+  };
+  attachments: Array<{
+    fileName: string;
+    filePath: string;
+  }>;
+}
+
 export const sendReimbursementRequest = async ({
   from,
   subject,
@@ -104,7 +148,7 @@ export const sendReimbursementRequest = async ({
   principalAccount?: string | null;
   reimbursementType: string;
   documents?: Array<DocumentWithS3Url>;
-  reimbursementId:string,
+  reimbursementId: string;
 }) => {
   const response = await axios.post(`${API_URL}/api/reimbursement`, {
     from,
@@ -183,11 +227,31 @@ export const submitReimbursementBERequest = async (
   const url = `${USER_API_URL}/reimbursement/submit-reimbursement-request`;
   const headers = await getRequestHeaders();
 
-  const response = await doPost({ 
-    url, 
-    headers, 
-    data: data as unknown as Record<string, unknown>
+  const response = await doPost({
+    url,
+    headers,
+    data: data as unknown as Record<string, unknown>,
   });
 
   return response.data as SubmitReimbursementBEResponse;
+};
+
+export const viewReimbursementDetails = async ({
+  reimbursementId,
+}: {
+  reimbursementId: string;
+}) => {
+  const data = {
+    reimbursementId,
+  };
+  const url = `${USER_API_URL}/reimbursement/get-reimbursement-full-details`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  const apiData = response.data as iApiResponse<viewReimbursementResponse>;
+  return apiData.data;
 };

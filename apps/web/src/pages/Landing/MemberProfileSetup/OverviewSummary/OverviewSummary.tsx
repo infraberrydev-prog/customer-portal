@@ -213,7 +213,7 @@ const OverviewSummary = () => {
         </div>
         <div className="mn-flex gap-8 confirm-details-row">
           <MNKeyValuePair
-            className="row-item"
+            className="row-item middle-name"
             keyText="Middle Name"
             value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal

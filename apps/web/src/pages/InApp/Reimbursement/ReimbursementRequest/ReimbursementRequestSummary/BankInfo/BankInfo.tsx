@@ -30,7 +30,7 @@ const BankInfo = () => {
         {bankFields.map((field, index) => (
           <MNKeyValuePair
             key={index}
-            className="row-item mn-flex gap-8"
+            className="row-item mn-flex gap-8 no-ellipsis"
             keyText={field.keyText}
             value={field.value}
             useCustomStyle={true}
