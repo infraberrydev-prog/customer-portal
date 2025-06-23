@@ -61,7 +61,7 @@ const claimType = [
       },
       {
         label: `Pharmacy / Medicine`,
-        name: "pharmacy",
+        name: "pharmacy / medicine",
         className: "ion-no-padding ion-no-margin",
       },
       {
