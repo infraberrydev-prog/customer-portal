@@ -90,21 +90,17 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
       </div>
       {confirmDetailsInfo && (
         <div className="mn-flex column gap-16">
-          { !isDependentAccount && (
             <div className="requestor">
               <div className="requestor-title"> Requestor </div>
               <div className="mn-flex column requestor-content">
                 <IonLabel className="mn-text">
-                  {"Principal Account"}
+                  {isDependentAccount ? "Dependent Account" : "Principal Account"}
                 </IonLabel>
                 <IonLabel className="mn-text no-weight requestor-name">
-                  {confirmDetailsInfo.requestor.accountType === "Dependent"
-                    ? confirmDetailsInfo.cardInformation.principalAccount
-                    : confirmDetailsInfo.requestor.name}
+                  {confirmDetailsInfo.requestor.name}
                 </IonLabel>
               </div>
             </div>
-          )}
           <div className="mn-flex accordion member-info">
             <MNAccordionWrapper
               title="Member Information"
