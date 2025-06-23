@@ -83,9 +83,7 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
           <MNKeyValuePair
               className="custom-item"
               keyText={isDependentAccount? "Dependent Account":"Principal Account"}
-              value={
-                confirmDetailsInfo?.requestor.name
-              }
+              value={confirmDetailsInfo?.requestor.name}
               useCustomStyle={true}
             />
             <MNKeyValuePair
