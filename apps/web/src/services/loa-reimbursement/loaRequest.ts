@@ -77,14 +77,14 @@ export const sendLoaRequest = async (
   }
 
   // Remove Content-Type header if present (let browser set it for FormData)
-  if (headers["Content-Type"]) {
-    delete headers["Content-Type"];
-  }
+  // if (headers["Content-Type"]) {
+  //   delete headers["Content-Type"];
+  // }
 
   const response = (await doPost({
     url,
     headers: headers,
-    data: formData
+    data: formData,
   })) as { data: LoaRequestResponse };
 
   return response.data;
