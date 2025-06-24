@@ -1,4 +1,4 @@
-import { IonLabel, IonSearchbar } from "@ionic/react";
+import { IonLabel, IonSearchbar, IonSpinner } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 // import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
@@ -343,56 +343,61 @@ const ReimbursementTable = () => {
         {renderRequestButton}
       </div>
 
-      {hasData || isLoading || isRefetching ? (
-        <>
-          {isMobile ? (
-            <div className="mn-flex gap-16 column">
-              {reimbursementData?.map((reim, index) => (
-                <MNButton
-                  key={index}
-                  className="mm-reimbursement-view-button"
-                  fill="outline"
-                  onClick={() => handleButtonClick(reim)}
-                >
-                  <div className="mn-flex column button-content-wrapper align-left ellipsis">
-                    <IonLabel className="mn-text no-weight-16 bold">
-                      {`${reim.claimType} #${reim.claimNumber}`}
-                    </IonLabel>
-                    <div className="mn-flex center-details between item-center">
-                      <div className="label-name">
-                        <IonLabel className="medium mn-key-text-no-weight test-michole">
-                          {reim.memberName}
+      {!isLoading && !isRefetching ? (
+        hasData ? (
+          <>
+            {isMobile ? (
+              <div className="mn-flex gap-16 column">
+                {reimbursementData?.map((reim, index) => (
+                  <MNButton
+                    key={index}
+                    className="mm-reimbursement-view-button"
+                    fill="outline"
+                    onClick={() => handleButtonClick(reim)}
+                  >
+                    <div className="mn-flex column button-content-wrapper align-left ellipsis">
+                      <IonLabel className="mn-text no-weight-16 bold">
+                        {`${reim.claimType} #${reim.claimNumber}`}
+                      </IonLabel>
+                      <div className="mn-flex center-details between item-center">
+                        <div className="label-name">
+                          <IonLabel className="medium mn-key-text-no-weight test-michole">
+                            {reim.memberName}
+                          </IonLabel>
+                        </div>
+                        <IonLabel
+                          className={`mn-status-container ${reim.status.toLowerCase()}`}
+                        >
+                          {reim.status}
                         </IonLabel>
                       </div>
-
-                      <IonLabel
-                        className={`mn-status-container ${reim.status.toLowerCase()}`}
-                      >
-                        {reim.status}
+                      <IonLabel className="medium mn-key-text-no-weight">
+                        {dayjs(reim.dateOfRequest)
+                          .format("YYYY-MMM-DD")
+                          .toUpperCase()}
                       </IonLabel>
                     </div>
-                    <IonLabel className="medium mn-key-text-no-weight">
-                      {dayjs(reim.dateOfRequest)
-                        .format("YYYY-MMM-DD")
-                        .toUpperCase()}
-                    </IonLabel>
-                  </div>
-                </MNButton>
-              ))}
-            </div>
-          ) : (
-            <MNDataTable
-              columns={ReimbursementViewColumns}
-              data={dataTable}
-              isLoading={isLoading || isRefetching}
-            />
-          )}
-          {renderPagination}
-        </>
-      ) : hasFilterItems ? (
-        renderNoResults
+                  </MNButton>
+                ))}
+              </div>
+            ) : (
+              <MNDataTable
+                columns={ReimbursementViewColumns}
+                data={dataTable}
+                isLoading={false}
+              />
+            )}
+            {renderPagination}
+          </>
+        ) : hasFilterItems ? (
+          renderNoResults
+        ) : (
+          renderNoData
+        )
       ) : (
-        renderNoData
+        <div className="center-spinner">
+          <IonSpinner color="primary" />
+        </div>
       )}
     </>
   );
