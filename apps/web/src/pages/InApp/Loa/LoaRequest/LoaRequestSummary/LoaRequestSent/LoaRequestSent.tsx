@@ -1,4 +1,4 @@
-import "./RequestSent.scss";
+import "./LoaRequestSent.scss";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
@@ -6,7 +6,7 @@ import { EmailIcon } from "assets/index";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
-const RequestSent = () => {
+const LoaRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
   const isMobile = breakpoint !== "laptop";
@@ -48,4 +48,4 @@ const RequestSent = () => {
   );
 };
 
-export default RequestSent;
+export default LoaRequestSent;
