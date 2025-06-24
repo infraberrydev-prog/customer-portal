@@ -31,71 +31,6 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
   const { isDependentAccount, authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
 
-  // console.log(submitLoaInfo,'--pqpqpqpq')
-
-  // useEffect(() => {
-  //   if (confirmDetailsInfo && loaRequestInfo) {
-  //     setSubmitLoaInfo({
-  //       requestor: {
-  //         name: confirmDetailsInfo.requestor.name,
-  //         accountType: confirmDetailsInfo.requestor.accountType
-  //       },
-  //       memberInformation: {
-  //         firstName: confirmDetailsInfo.memberInformation.firstName,
-  //         middleName: confirmDetailsInfo.memberInformation.middleName,
-  //         lastName: confirmDetailsInfo.memberInformation.lastName,
-  //         suffix: confirmDetailsInfo.memberInformation.suffix,
-  //         gender: confirmDetailsInfo.memberInformation.gender,
-  //         dateOfBirth: confirmDetailsInfo.memberInformation.dateOfBirth
-  //       },
-  //       cardInformation: {
-  //         policyNumber: confirmDetailsInfo.cardInformation.policyNumber,
-  //         cardNumber: confirmDetailsInfo.cardInformation.cardNumber,
-  //         planType: confirmDetailsInfo.cardInformation.planType,
-  //         accountType: confirmDetailsInfo.cardInformation.accountType,
-  //         mobileNumber: confirmDetailsInfo.cardInformation.mobileNumber,
-  //         emailAddress: confirmDetailsInfo.cardInformation.emailAddress,
-  //         principalAccount: confirmDetailsInfo.cardInformation.principalAccount
-  //       },
-  //       hospitalName: loaRequestInfo.hospitalName,
-  //       specialization: loaRequestInfo.specialization,
-  //       physician: loaRequestInfo.physician,
-  //       dateOfAvailment: loaRequestInfo.dateOfAvailment,
-  //       chiefComplaint: loaRequestInfo.chiefComplaint,
-  //       procedure: loaRequestInfo.procedure,
-  //       documents: loaRequestInfo.documents
-  //     });
-  //   }
-  // }, [confirmDetailsInfo, loaRequestInfo]);
-
-  //   const dummyLoaRequest: SubmitLoaRequest = {
-  //     dto: {
-  //       requestType: loaRequestInfo?.procedure || '' ,
-  //       policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
-  //       externalMediflexId: isDependentAccount
-  //       ? authUser?.profile?.id || ""
-  //       : selectedExternalId || "",
-  //       requestorExternalId: authUser?.profile.id || "",
-  //       procedureCode: loaRequestInfo?.cptCode || '',
-  //       procedureDescription: loaRequestInfo?.procedure || '' ,
-  //       diagnosesCode: "",
-  //       diagnosesDescription: "",
-  //       chiefComplaint: loaRequestInfo?.chiefComplaint || '' ,
-  //       facilityCode: loaRequestInfo?.hospitalName || '' ,
-  //       physicianCode: "",
-  //       physicianName: loaRequestInfo?.physician || '',
-  //       physicianSpecialization: loaRequestInfo?.specialization || '',
-  //       amount: 0,
-  //       coverageCode: "",
-  //       planCode: confirmDetailsInfo?.cardInformation.planType || '',
-  //     },
-  //     fileAttachment: Array.isArray(loaRequestInfo?.documents) && loaRequestInfo.documents.length > 0
-  //     ? [{ file: loaRequestInfo.documents }]
-  //     : undefined,
-  // };
-
-  // console.log(dummyLoaRequest,'--hgnggg')
-
   const isLoaDocument = (doc: unknown): doc is LoaDocument => {
     return Boolean(
       doc &&
@@ -109,23 +44,45 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
-          requestType: "procedures",
-          policyNumber: "MJV123",
-          externalMediflexId: "lOC0bpYGef",
-          requestorExternalId: "lOC0bpYGef",
-          procedureCode: "LAB0007",
-          procedureDescription: "test",
+          requestType: loaRequestType?.value+'s' || '',
+          policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
+          externalMediflexId: isDependentAccount
+            ? authUser?.profile?.id || ''
+            : selectedExternalId || '',
+          requestorExternalId: authUser?.profile.id || '',
+          procedureCode: loaRequestInfo?.cptCode || '',
+          procedureDescription: loaRequestInfo?.procedure || '',
           diagnosesCode: "123123",
           diagnosesDescription: "test",
-          chiefComplaint: "asd",
-          facilityCode: "880000000000357",
+          chiefComplaint: loaRequestInfo?.chiefComplaint || '',
+          facilityCode: 9898,
           physicianCode: "1111",
-          physicianName: "test",
-          physicianSpecialization: "Internal Medicine",
+          physicianName: loaRequestInfo?.physician || '',
+          physicianSpecialization: loaRequestInfo?.specialization || '',
           amount: 0,
           coverageCode: "123123",
-          planCode: "SILVER",
+          planCode: confirmDetailsInfo?.cardInformation.planType || '',
         },
+        //         dto: {
+        //   requestType: loaRequestType?.title || '',
+        //   policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
+        //   externalMediflexId: isDependentAccount
+        //   ? authUser?.profile?.id || ''
+        //   : selectedExternalId || '',
+        //   requestorExternalId: authUser?.profile.id || '',
+        //   procedureCode: loaRequestInfo?.cptCode || '',
+        //   procedureDescription: loaRequestInfo?.procedure || '',
+        //   diagnosesCode: "123123",
+        //   diagnosesDescription: "test",
+        //   chiefComplaint: loaRequestInfo?.chiefComplaint || '',
+        //   facilityCode: loaRequestInfo?.hospitalName || '',
+        //   physicianCode: "1111",
+        //   physicianName: loaRequestInfo?.physician || '',
+        //   physicianSpecialization: loaRequestInfo?.specialization || '',
+        //   amount: 0,
+        //   coverageCode: "123123",
+        //   planCode: confirmDetailsInfo?.cardInformation.planType || '',
+        // },
         fileAttachment:
           Array.isArray(loaRequestInfo?.documents) &&
           loaRequestInfo.documents.length > 0

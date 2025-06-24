@@ -15,7 +15,7 @@ export interface LoaRequestDTO {
   diagnosesCode: string;
   diagnosesDescription: string;
   chiefComplaint: string;
-  facilityCode: string;
+  facilityCode: number;
   physicianCode: string;
   physicianName: string;
   physicianSpecialization: string;
@@ -64,10 +64,8 @@ export const sendLoaRequest = async (
 
   const formData = new FormData();
 
-  // Append DTO as a single JSON string under 'dto'
   formData.append("dto", JSON.stringify(request.dto));
 
-  // Append files if they exist
   if (request.fileAttachment && request.fileAttachment.length > 0) {
     request.fileAttachment.forEach((attachment) => {
       attachment.file.forEach((file) => {
@@ -77,9 +75,9 @@ export const sendLoaRequest = async (
   }
 
   // Remove Content-Type header if present (let browser set it for FormData)
-  // if (headers["Content-Type"]) {
-  //   delete headers["Content-Type"];
-  // }
+  if (headers["Content-Type"]) {
+    delete headers["Content-Type"];
+  }
 
   const response = (await doPost({
     url,

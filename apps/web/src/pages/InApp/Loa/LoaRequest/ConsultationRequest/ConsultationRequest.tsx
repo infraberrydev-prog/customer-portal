@@ -1,7 +1,10 @@
 import { IonLabel } from "@ionic/react";
 import "./ConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { useEffect, useState } from "react";
+import { 
+  // useEffect, 
+  useState 
+} from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -189,9 +192,9 @@ const ConsultationRequest = ({
     setLoaCurrentStep(loaCurrentStep + 1);
   };
 
-  useEffect(() => {
-    console.log("loaRequestInfo--", loaRequestInfo);
-  });
+  // useEffect(() => {
+  //   console.log("loaRequestInfo--", loaRequestInfo);
+  // });
 
   return (
     <div

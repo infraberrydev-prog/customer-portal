@@ -20,8 +20,6 @@ const RequestSummaryButtons = () => {
   const { setFormLoading } = useFormsStore();
 
   const handleNext = async (data: SubmitLoaRequest | null) => {
-    console.log(submitLoaAPIInfo, "--submitted loa structureasasdasd");
-    console.log(data, "--submitted loa structure");
     if (!data) {
       return;
     }
