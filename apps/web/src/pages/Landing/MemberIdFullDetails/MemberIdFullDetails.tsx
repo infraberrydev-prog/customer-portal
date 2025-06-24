@@ -150,10 +150,10 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                     <span>
                                       {isVisible
                                         ? formatCardNumber(
-                                            dependentData?.card_number
+                                            dependentData?.cardNumber
                                           )
                                         : maskNumber(
-                                            String(dependentData?.card_number)
+                                            String(dependentData?.cardNumber)
                                           )}
                                     </span>
 
@@ -182,7 +182,10 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 keyText={
                                   isOona ? "Policy Number" : "Account Number"
                                 }
-                                value={dependentData?.account_number || "N/A"}
+                                value={
+                                  isOona 
+                                  ? dependentData?.policyNumber || "N/A"
+                                    : dependentData?.accountNumber || "N/A"}
                               />
                             </div>
 
@@ -191,7 +194,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Coverage Start Date"
                                   value={
-                                    dependentData?.coverage_start_date || "N/A"
+                                    dependentData?.coverageStartDate || "N/A"
                                   }
                                 />
                               </div>
@@ -199,7 +202,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Coverage End Date"
                                   value={
-                                    dependentData?.coverage_end_date || "N/A"
+                                    dependentData?.coverageEndDate || "N/A"
                                   }
                                 />
                               </div>
@@ -209,7 +212,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText={isOona ? "Plan" : "Plan Type"}
-                                  value={dependentData?.plan_type || "N/A"}
+                                  value={dependentData?.planType || "N/A"}
                                 />
                               </div>
                               <div className="col-6">
@@ -217,7 +220,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   keyText="Maximum Coverage Limit"
                                   value={
                                     formatCurrency(
-                                      dependentData?.max_coverage_limit.toString() ??
+                                      dependentData?.maxCoverageLimit.toString() ??
                                         ""
                                     ) || "N/A"
                                   }
@@ -229,7 +232,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Account Type"
-                                  value={dependentData?.account_type || "N/A"}
+                                  value={dependentData?.accountType || "N/A"}
                                 />
                               </div>
                               <div className="col-6">

@@ -7,6 +7,7 @@ import {
   sendLoaRequest,
   SubmitLoaRequest,
 } from "services/loa-reimbursement/loaRequest";
+import { useFormsStore } from "stores/global/forms";
 
 const RequestSummaryButtons = () => {
   const { 
@@ -16,6 +17,7 @@ const RequestSummaryButtons = () => {
    } =
     useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
+  const { setFormLoading } = useFormsStore();
 
   const handleNext = async (data: SubmitLoaRequest | null) => {
     console.log(submitLoaAPIInfo, "--submitted loa structureasasdasd");
@@ -26,6 +28,7 @@ const RequestSummaryButtons = () => {
 
     try {
       await sendLoaRequest(data);
+      setFormLoading(false);
       setLoaCurrentStep(loaCurrentStep + 1);
     } catch (error) {
       console.error("LOA submission failed:", error);
