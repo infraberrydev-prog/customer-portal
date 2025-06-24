@@ -27,7 +27,6 @@ import MNDataTable from "components/Table/MNDataTable/MNDataTable";
 import { ViewLoaColumns } from "./Columns";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
-import { useNavigate } from "react-router-dom";
 import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
@@ -106,16 +105,10 @@ const LoaTable = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
-  const navigate = useNavigate();
   const { authUser } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useLoaTableStore();
-
-  // useEffect(() => {
-  //   console.log(`ismobile: ${isMobile}`);
-  //   console.log("breakpoint:", breakpoint);
-  // }, [isMobile, breakpoint]);
 
   const renderNoData = (
     <>
@@ -140,13 +133,7 @@ const LoaTable = () => {
 
   //todo: check reimbursement handlebuttonclick for logic once api is avialable
   const handleButtonClick = (loa: iLoaList) => {
-    navigate(ROUTES_URL.loa.viewDetails, {
-      state: {
-        requestType: loa.coverageType,
-        requestId: loa.claimNumber,
-        status: loa.status,
-      },
-    });
+    goTo(ROUTES_URL.loa.viewDetails.replace(":id", loa.loaId.toString()));
   };
 
   const filter = useMemo(() => {
@@ -332,7 +319,7 @@ const LoaTable = () => {
               >
                 <div className="mn-flex column gap-4 button-content-wrapper align-left">
                   <IonLabel className="mn-text no-weight-16 bold">
-                    {`${loa.coverageType} #${loa.claimNumber}`}
+                    {`${loa.coverageType} #${loa.loaId}`}
                   </IonLabel>
                   <IonLabel className="medium mn-key-text-no-weight ellipsis">
                     {loa.memberName}
@@ -345,9 +332,15 @@ const LoaTable = () => {
                   </IonLabel>
                 </div>
                 <IonLabel
-                  className={`mn-status-container ${loa.status.toLowerCase()}`}
+                  className={`mn-status-container ${
+                    loa.status.toLowerCase() === "for approval"
+                      ? "submitted"
+                      : loa.status.toLowerCase()
+                  }`}
                 >
-                  {loa.status}
+                  {loa.status.toLowerCase() === "for approval"
+                    ? "submitted"
+                    : loa.status}
                 </IonLabel>
               </MNButton>
             ))}
