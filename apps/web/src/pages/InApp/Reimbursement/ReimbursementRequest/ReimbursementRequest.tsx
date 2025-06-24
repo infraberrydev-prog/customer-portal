@@ -14,7 +14,7 @@ import ReimbursementRequestSummary from "./ReimbursementRequestSummary/Reimburse
 import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRequestSent";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
-import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
+import ReimbursementCancelRequestDialog from "./ReimbursementCancelRequestDialog/ReimbursementCancelRequestDialog";
 import { IonLabel, IonIcon } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
 
@@ -109,7 +109,7 @@ const ReimbursementRequest = () => {
             className="mm-reimbursement-back-btn"
             onClick={() => {
               showDialog({
-                dialogComponent: <CancelRequestDialog />,
+                dialogComponent: <ReimbursementCancelRequestDialog />,
                 hideCloseBtn: true,
               });
             }}

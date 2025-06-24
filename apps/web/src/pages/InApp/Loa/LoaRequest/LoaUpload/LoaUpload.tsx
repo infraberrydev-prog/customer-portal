@@ -25,11 +25,9 @@ interface LoaUploadForm {
   documents: File[];
 }
 
-
 const LoaUpload = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-
   const {
     loaRequestInfo,
     setLoaRequestInfo,
@@ -38,17 +36,17 @@ const LoaUpload = () => {
     loaCurrentStep,
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
-
   const itemsPerPage = isMobile ? 5 : 10;
-  const { page, handleSetPage, handPageClick, handleNextPage, handlePrevPage } =
-    useMNPagination();
-
+  const { 
+    page, 
+    handleSetPage, 
+    handPageClick, 
+    handleNextPage, 
+    handlePrevPage 
+  } = useMNPagination();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const debouncedSearchValue = useDebouncedValue(searchValue, 300);
-
-  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(
-    null
-  );
+  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(null);
 
   const methods = useForm<LoaUploadForm>({
     mode: "onChange",

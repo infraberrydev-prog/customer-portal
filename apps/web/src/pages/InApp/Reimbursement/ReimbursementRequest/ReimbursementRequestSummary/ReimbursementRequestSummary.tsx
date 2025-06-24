@@ -9,7 +9,7 @@ import {
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import MemberInfo from "./MemberInfo/MemberInfo";
+import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
 import { useEffect } from "react";

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import get from "lodash/get";
 import {
   IonInput,
@@ -37,6 +37,7 @@ export interface MNFormSelectInputProps
   isFormComponent?: boolean;
   formMode?: "editable";
   useCustomLabel?: boolean;
+  updateSwiperHeight?: () => void;
 }
 
 /**
@@ -66,6 +67,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
     labelIcon,
     formMode,
     useCustomLabel = false,
+    updateSwiperHeight,
   } = props;
 
   const {
@@ -81,6 +83,12 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
   const hasErrors = !!errors && errorMsg;
 
   const formLoading = useFormsStore((state) => state.formLoading);
+
+  useEffect(() => {
+    if (hasErrors) {
+      updateSwiperHeight?.();
+    }
+  }, [hasErrors, updateSwiperHeight]);
 
   return (
     <Controller

@@ -6,9 +6,9 @@ import { useState } from "react";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import LoaUpload from "../LoaUpload/LoaUpload";
-import ConsultationRequest from "../ConsultationRequest/ConsultationRequest";
-import RequestSummaryParent from "../RequestSummary/RequestSummaryParent";
-import RequestSent from "../RequestSummary/RequestSent/RequestSent";
+import LoaConsultationRequest from "../LoaConsultationRequest/LoaConsultationRequest";
+import LoaRequestSummary from "../LoaRequestSummary/LoaRequestSummary";
+import LoaRequestSent from "../LoaRequestSummary/LoaRequestSent/LoaRequestSent";
 import LOA_REQUEST_TYPES from "../config";
 
 const LoaRequestType = () => {
@@ -49,16 +49,16 @@ const LoaRequestType = () => {
       setLoaSteps([
         ...baseSteps,
         LoaUpload,
-        ConsultationRequest,
-        RequestSummaryParent,
-        RequestSent,
+        LoaConsultationRequest,
+        LoaRequestSummary,
+        LoaRequestSent,
       ]);
     } else {
       setLoaSteps([
         ...baseSteps,
-        ConsultationRequest,
-        RequestSummaryParent,
-        RequestSent,
+        LoaConsultationRequest,
+        LoaRequestSummary,
+        LoaRequestSent,
       ]);
     }
   };
