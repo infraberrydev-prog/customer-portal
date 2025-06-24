@@ -16,7 +16,11 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import { MNButton } from "components/MNButton/MNButton";
 import { DownloadIcon } from "assets/index";
 import { eyeOutline } from "ionicons/icons";
+// import { useAuthStore } from "stores/global/auth";
+import { useQuery } from "@tanstack/react-query";
+import { getViewLoaDetails } from "services/loa-reimbursement/loaRequest";
 // import { sampleDocuments } from "../../LoaRequest/dummy";
+
 
 interface LOAViewDetailsProps {
   //   requestType: string;
@@ -26,6 +30,7 @@ interface LOAViewDetailsProps {
 
 const LoaViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
+  // const { authUser } = useAuthStore();
   const location = useLocation();
   const { requestId, status } = location.state as LOAViewDetailsProps;
   const memberDetails = dummyMemberDetails[0]; // Using first member for example
@@ -38,23 +43,50 @@ const LoaViewDetails: React.FC = () => {
   //   return dayjs(date).format("DD-MMM-YYYY").toUpperCase();
   // };
 
+  const { 
+    data: loaDetails, 
+    // isLoading 
+  } = useQuery({
+    queryKey: ['loaDetails', requestId],
+    queryFn: () => 
+      getViewLoaDetails({
+        // requestorExternalId: authUser?.profile?.id || '',
+        // loaId: parseInt(requestId)
+        requestorExternalId: "GXwEOgHlB9",
+        loaId: parseInt(requestId)
+      }),
+    // enabled: !!authUser?.profile?.id && !!requestId,
+    enabled: true,
+  });
+
+  console.log(loaDetails,'himothy')
+
+
   const renderLoaRequestInfo = () => {
     const loaFieldsConsult = [
-      { keyText: "Hospital Name", value: "Quezon City General Hospital" },
+      { keyText: "Hospital Name", 
+        value: loaDetails?.data?.requestInformation?.hospital?.name || "" 
+      },
       {
         keyText: "Doctor's Specialization",
-        value: "Internal Medicine",
+        value: loaDetails?.data?.requestInformation?.specialization || "",
       },
       {
         keyText: "Physician",
-        value: "Dr. Jacob Trinidad",
+        value: loaDetails?.data?.requestInformation?.physician?.name || "",
       },
-      {
-        keyText: "Expected Date of Availment",
-        value: "01-JAN-2024",
+      // {
+      //   keyText: "Expected Date of Availment",
+      //   value: "01-JAN-2024",
+      // },
+      { 
+        keyText: "Chief Complaint", 
+        value: loaDetails?.data?.requestInformation.chiefComplaint || "" 
       },
-      { keyText: "Chief Complaint", value: "Frequent Nosebleed" },
-      { keyText: "Procedure", value: "Laboratory Tests" },
+      { 
+        keyText: "Procedure", 
+        value: loaDetails?.data?.requestInformation.procedure.cptDescription || "" 
+      },
     ];
 
     // const procedureFields = [
@@ -226,7 +258,8 @@ const LoaViewDetails: React.FC = () => {
                 {" "}
                 Procedure #{requestId}{" "}
               </IonLabel>
-              <div className={` mn-status-container ${status.toLowerCase()}`}>
+              {/* <div className={` mn-status-container ${status.toLowerCase()}`}> */}
+              <div className={` mn-status-container ${status}`}>
                 {status}
               </div>
               {/* <IonLabel className="mn-text description">
@@ -251,28 +284,30 @@ const LoaViewDetails: React.FC = () => {
                   <MNKeyValuePair
                     className="custom-item"
                     keyText={"Requested By"}
-                    value={"Juan S. Dela Cruz"}
+                    value={loaDetails?.data?.requestedBy.name || "" }
                     useCustomStyle={true}
                   />
                   <IonLabel className="mn-text description">
-                    Principal Account
+                  {loaDetails?.data?.requestedBy.memberType || ""} Account
                   </IonLabel>
                 </div>
                 <MNKeyValuePair
                   className="custom-item"
                   keyText={"Requested Date"}
-                  value={"02-JAN-2025"}
+                  value={loaDetails?.data?.requestedDate || ""}
                   useCustomStyle={true}
                 />
-                {status.toLowerCase() === "declined" && (
+                {/* {status.toLowerCase() === "declined" && ( */}
+                {status === "declined" && (
                   <MNKeyValuePair
                     className="custom-item"
                     keyText={"Reason for Decline"}
-                    value={"Attached Doctor's order not readable."}
+                    value={loaDetails?.data?.statusReason || ""}
                     useCustomStyle={true}
                   />
                 )}
-                {status.toLowerCase() === "approved" && (
+                {/* {status.toLowerCase() === "approved" && ( */}
+                {status === "approved" && (
                   <div className="mn-flex column gap-8">
                     <IonLabel className="mn-text no-weight-16 medium">
                     You can view your LOA by clicking on the “View LOA” button.

@@ -35,3 +35,45 @@ export interface iLoaListResponse {
   data: iLoaList[];
   meta: ResponseMetaData;
 }
+
+export interface LoaDetailsResponse {
+  status: {
+    success: boolean;
+    message: string;
+  };
+  data: {
+    loaId: number;
+    requestedBy: {
+      externalId: string;
+      name: string;
+      memberType: string;
+    };
+    requestedDate: string;
+    status: {
+      code: string;
+      description: string;
+    };
+    statusReason: string;
+    requestInformation: {
+      hospital: {
+        code: string;
+        name: string;
+      };
+      specialization: string;
+      physician: {
+        code: string;
+        name: string;
+      };
+      chiefComplaint: string;
+      procedure: {
+        cptCode: string;
+        cptDescription: string;
+        icdCode: string;
+      };
+      attachments: Array<{
+        filename: string;
+        fileUrl: string;
+      }>;
+    };
+  };
+}

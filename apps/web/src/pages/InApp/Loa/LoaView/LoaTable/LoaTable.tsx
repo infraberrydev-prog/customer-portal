@@ -33,7 +33,7 @@ import {
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
 import { useEffect, useMemo, useRef } from "react";
-import { useAuthStore } from "stores/global/auth";
+// import { useAuthStore } from "stores/global/auth";
 import { useLoaTableStore } from "./LoaTableStore";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
@@ -107,7 +107,7 @@ const LoaTable = () => {
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
   const navigate = useNavigate();
-  const { authUser } = useAuthStore();
+  // const { authUser } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useLoaTableStore();
@@ -157,8 +157,8 @@ const LoaTable = () => {
     };
 
     return {
-      externalId: authUser?.profile?.id || "",
-      //externalId: "GXwEOgHlB9",
+      // externalId: authUser?.profile?.id || "",
+      externalId: "GXwEOgHlB9",
       searchValue,
       pageNumber: page,
       displayPerPage: isMobile ? 5 : 10,

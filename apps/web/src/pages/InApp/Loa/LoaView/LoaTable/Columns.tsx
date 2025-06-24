@@ -75,7 +75,8 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
         <IonLabel
-          className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
+          // className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
+          className={`mn-status-container ${row.original.status}`}
         >
           {row.original.status}
         </IonLabel>

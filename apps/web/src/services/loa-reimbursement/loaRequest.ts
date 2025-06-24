@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { doPost, getRequestHeaders } from "src/api/api";
-import { iLoaListResponse, Procedure } from "types/Loa/Loa";
+import { iLoaListResponse, LoaDetailsResponse, Procedure } from "types/Loa/Loa";
 const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
 const MEDIFLEX_USER_API = import.meta.env.VITE_USER_API_URL;
@@ -61,4 +61,27 @@ export const getLoaList = async ({
 
   const apiData = response.data as iLoaListResponse;
   return apiData;
+};
+
+
+export const getViewLoaDetails = async ({
+    requestorExternalId,
+    loaId,
+  }: {
+    requestorExternalId: string;
+    loaId: number;
+  }): Promise<LoaDetailsResponse> => {
+    const data = {
+      requestorExternalId,
+      loaId,
+    };
+    const url = `${MEDIFLEX_USER_API}/loa/view-loa-details`;
+    const headers = await getRequestHeaders(true, "authUser", "authToken");
+    const response = await doPost({
+      url,
+      headers,
+      data,
+    });
+  
+    return response.data as LoaDetailsResponse;
 };
