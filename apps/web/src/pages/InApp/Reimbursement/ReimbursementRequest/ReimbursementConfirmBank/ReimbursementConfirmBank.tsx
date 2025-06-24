@@ -64,7 +64,7 @@ const ReimbursementConfirmBank = ({
     reValidateMode: "onChange",
   });
 
-  const handleEditReimbursementBankInfo = () => {
+  const resetBankForm = () => {
     useFormMethods.reset({
       bankName: {
         value: reimbursementBankDetails?.bankName,
@@ -73,7 +73,16 @@ const ReimbursementConfirmBank = ({
       accountNumber: reimbursementBankDetails?.accountNumber,
       accountHolder: reimbursementBankDetails?.accountHolder,
     });
+  };
+
+  const handleEditReimbursementBankInfo = () => {
+    resetBankForm();
     setIsEditingBanks(true);
+  };
+
+  const handleCancelEdit = () => {
+    resetBankForm();
+    setIsEditingBanks(false);
   };
 
   const debouncedSearch = useMemo(() => {
@@ -306,7 +315,9 @@ const ReimbursementConfirmBank = ({
           onClick={() => {
             if (isEditingBanks) {
               showDialog({
-                dialogComponent: <CancelBankEditDialog />,
+                dialogComponent: (
+                  <CancelBankEditDialog onConfirm={handleCancelEdit} />
+                ),
                 hideCloseBtn: true,
               });
             }

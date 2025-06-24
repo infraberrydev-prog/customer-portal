@@ -56,7 +56,7 @@ const claimType = [
       },
       {
         label: `Inpatient (IP)`,
-        name: "inpatient",
+        name: "inpatient (ip)",
         className: "ion-no-padding ion-no-margin",
       },
       {

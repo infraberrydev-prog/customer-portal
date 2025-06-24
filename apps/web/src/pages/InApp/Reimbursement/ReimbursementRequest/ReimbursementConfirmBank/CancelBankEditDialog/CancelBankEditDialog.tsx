@@ -4,12 +4,16 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { InfoRedCircleIcon } from "assets/index";
 import { IonLabel } from "@ionic/react";
-import { useReimbursementRequestInfoStore } from "../../useReimbursmentRequestInfoStore";
+// import { useReimbursementRequestInfoStore } from "../../useReimbursmentRequestInfoStore";
 
-const CancelBankEditDialog = () => {
+interface CancelBankEditDialogProps {
+  onConfirm: () => void;
+}
+
+const CancelBankEditDialog = ({ onConfirm }: CancelBankEditDialogProps) => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
-  const { setIsEditingBanks } = useReimbursementRequestInfoStore();
+  // const { setIsEditingBanks } = useReimbursementRequestInfoStore();
 
   return (
     <div className={`reimbursement-bank-edit-discard-id-dialog ${breakpoint}`}>
@@ -24,18 +28,21 @@ const CancelBankEditDialog = () => {
         <div> Are you sure you want to proceed? </div>
       </div>
       <div className="consent-action-btns">
-        <MNButton 
-          fill="outline" 
-          color="primary" 
-          onClick={() => {hideDialog();}}>
+        <MNButton
+          fill="outline"
+          color="primary"
+          onClick={() => {
+            hideDialog();
+          }}
+        >
           No
         </MNButton>
         <MNButton
           className="mn-discard-id-btn-red"
           isFormComponent
-          onClick={() => { 
-            setIsEditingBanks(false);
-            hideDialog(); 
+          onClick={() => {
+            onConfirm();
+            hideDialog();
           }}
         >
           Yes
