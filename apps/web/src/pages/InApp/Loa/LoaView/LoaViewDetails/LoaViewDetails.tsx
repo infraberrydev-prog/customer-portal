@@ -96,9 +96,9 @@ const LoaViewDetails: React.FC = () => {
   //   );
 
   const loaStatus =
-    loaDetails?.data?.status?.description === "For Approval"
+    loaDetails?.data?.status?.description.toLocaleLowerCase() === "For Approval"
       ? "submitted"
-      : loaDetails?.data?.status?.description;
+      : loaDetails?.data?.status?.description.toLocaleLowerCase();
 
   return (
     <MNPageNavAnimation>
@@ -155,7 +155,7 @@ const LoaViewDetails: React.FC = () => {
                   useCustomStyle={true}
                 />
                 {/* {status.toLowerCase() === "declined" && ( */}
-                {status === "declined" && (
+                {loaStatus === "declined" && (
                   <MNKeyValuePair
                     className="custom-item"
                     keyText={"Reason for Decline"}
@@ -164,7 +164,7 @@ const LoaViewDetails: React.FC = () => {
                   />
                 )}
                 {/* {status.toLowerCase() === "approved" && ( */}
-                {status === "approved" && (
+                {loaStatus === "approved" && (
                   <div className="mn-flex column gap-8">
                     <IonLabel className="mn-text no-weight-16 medium">
                       You can view your LOA by clicking on the “View LOA”
@@ -176,7 +176,15 @@ const LoaViewDetails: React.FC = () => {
                         color="primary"
                         fill="outline"
                         className={breakpoint}
-                        onClick={() => {}}
+                        onClick={() => {
+                          const attachments =
+                            loaDetails?.data?.requestInformation?.attachments;
+                          if (attachments && attachments.length > 0) {
+                            const latestAttachment =
+                              attachments[attachments.length - 1];
+                            window.open(latestAttachment.fileUrl, "_blank");
+                          }
+                        }}
                       >
                         <IonIcon className="custom-margin" icon={eyeOutline} />
                         <IonLabel className="next-text">View LOA</IonLabel>
@@ -186,7 +194,24 @@ const LoaViewDetails: React.FC = () => {
                         color="primary"
                         className={breakpoint}
                         // size="medium"
-                        onClick={() => {}}
+                        onClick={() => {
+                          const attachments =
+                            loaDetails?.data?.requestInformation?.attachments;
+                          if (attachments && attachments.length > 0) {
+                            const latestAttachment =
+                              attachments[attachments.length - 1];
+
+                            // Create a temporary anchor element to trigger download
+                            const link = document.createElement("a");
+                            link.href = latestAttachment.fileUrl;
+                            link.download =
+                              latestAttachment.filename || "LOA_document.pdf";
+                            link.target = "_blank";
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                          }
+                        }}
                       >
                         <DownloadIcon className="custom-margin custom-style" />
                         <IonLabel className="next-text">Download LOA</IonLabel>
