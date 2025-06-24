@@ -52,6 +52,8 @@ export interface SubmitReimbursementBERequest {
   email: string;
   coverage: string;
   policyNumber: string;
+  payorCode: string;
+  payorName: string;
   files: SubmitReimbursementBEFile[];
 }
 
