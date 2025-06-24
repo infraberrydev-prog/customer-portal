@@ -27,6 +27,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     loaRequestType,
     setSubmitLoaAPIInfo,
     selectedExternalId,
+    facilityCode,
   } = useLoaRequestInfoStore();
   const { isDependentAccount, authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
@@ -55,7 +56,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
           diagnosesCode: "123123",
           diagnosesDescription: "test",
           chiefComplaint: loaRequestInfo?.chiefComplaint || '',
-          facilityCode: 9898,
+          facilityCode: facilityCode || 0,
           physicianCode: "1111",
           physicianName: loaRequestInfo?.physician || '',
           physicianSpecialization: loaRequestInfo?.specialization || '',
