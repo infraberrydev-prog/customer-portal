@@ -1,7 +1,7 @@
 import { IonLabel } from "@ionic/react";
 import "./ConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -184,13 +184,14 @@ const ConsultationRequest = ({
       documents:
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
+    
     setLoaRequestInfo(loaRequestInfoData);
     setLoaCurrentStep(loaCurrentStep + 1);
   };
 
-  // useEffect(() => {
-  //   console.log("loaRequestInfo--", loaRequestType);
-  // });
+  useEffect(() => {
+    console.log("loaRequestInfo--", loaRequestInfo);
+  });
 
   return (
     <div

@@ -14,6 +14,12 @@ interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
 }
 
+interface LoaDocument {
+  file: File;
+  id?: string;
+  name?: string;
+}
+
 const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
   const { 
     confirmDetailsInfo,
@@ -90,6 +96,10 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
 
   // console.log(dummyLoaRequest,'--hgnggg')
 
+  const isLoaDocument = (doc: unknown): doc is LoaDocument => {
+    return Boolean(doc && typeof doc === 'object' && 'file' in doc && doc.file instanceof File);
+};
+
   useEffect(() => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
@@ -113,15 +123,24 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
           coverageCode: "",
           planCode: confirmDetailsInfo?.cardInformation.planType || "",
         },
-        // fileAttachment:
-        //   Array.isArray(loaRequestInfo?.documents) &&
-        //   loaRequestInfo.documents.length > 0
-        //     ? [{ file: loaRequestInfo.documents }]
-        //     : undefined, //multi
-        fileAttachment:
-  Array.isArray(loaRequestInfo?.documents) && loaRequestInfo.documents.length > 0
-    ? [{ file: [loaRequestInfo.documents[0]] }]
-    : undefined, //single
+        fileAttachment: 
+        Array.isArray(loaRequestInfo?.documents) && 
+        loaRequestInfo.documents.length > 0
+          ? [{
+              file: loaRequestInfo.documents.reduce<File[]>((acc, doc: File | LoaDocument | unknown) => {
+                if (doc instanceof File) {
+                  acc.push(doc);
+                } else if (isLoaDocument(doc)) {
+                  acc.push(doc.file);
+                }
+                return acc;
+              }, [])
+            }]
+          : undefined, //multi
+  //       fileAttachment:
+  // Array.isArray(loaRequestInfo?.documents) && loaRequestInfo.documents.length > 0
+  //   ? [{ file: [loaRequestInfo.documents[0]] }]
+  //   : undefined, //single
       });
     }
   }, [
