@@ -1,5 +1,5 @@
 import "./ReimbursementRequestSummary.scss";
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonSpinner } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import {
   iSubmitReimbursementForm,
@@ -12,7 +12,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import MemberInfo from "./MemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
 import {
   sendReimbursementRequest,
@@ -58,6 +58,7 @@ const ReimbursementRequestSummary = ({
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData();
   // console.log("documents: ", uploadedDocuments);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setSubmitReimbursementInfo({
@@ -101,6 +102,9 @@ const ReimbursementRequestSummary = ({
   ]);
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
+    if (isSubmitting) return; // Prevent double click
+    setIsSubmitting(true);
+
     try {
       // Convert documents to base64
       const documentsWithBase64 = await Promise.all(
@@ -193,13 +197,11 @@ const ReimbursementRequestSummary = ({
           : selectedExternalId || "",
         patientName: isDependentAccount
           ? [
-            authUser?.profile?.personal.firstName ||
-              "",
-              authUser?.profile?.personal.middleName ||
-              "",
+              authUser?.profile?.personal.firstName || "",
+              authUser?.profile?.personal.middleName || "",
               authUser?.profile?.personal.lastName || "",
               authUser?.profile?.personal.suffix || null,
-          ].join(" ") || ""
+            ].join(" ") || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -314,6 +316,7 @@ const ReimbursementRequestSummary = ({
         title: "Error",
         message: errorResponse.message,
       });
+      setIsSubmitting(false);
     }
   };
 
@@ -416,8 +419,16 @@ const ReimbursementRequestSummary = ({
               handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
               //handleNextTest();   // for testing UI without submit request
             }}
+            disabled={isSubmitting}
           >
-            <IonLabel className="next-text"> Submit </IonLabel>
+            {!isSubmitting ? (
+              <IonLabel className="next-text"> Submit </IonLabel>
+            ) : (
+              <div className="mn-flex gap-4">
+                <IonSpinner color={"light"} style={{ width: 18, height: 18 }} />
+                <IonLabel className="next-text"> Submit </IonLabel>
+              </div>
+            )}
           </MNButton>
           <MNButton
             className={
