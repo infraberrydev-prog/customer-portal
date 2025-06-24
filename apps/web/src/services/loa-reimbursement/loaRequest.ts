@@ -84,7 +84,7 @@ export const sendLoaRequest = async (
   const response = (await doPost({
     url,
     headers: headers,
-    data: formData as unknown as Record<string, unknown>,
+    data: formData
   })) as { data: LoaRequestResponse };
 
   return response.data;
