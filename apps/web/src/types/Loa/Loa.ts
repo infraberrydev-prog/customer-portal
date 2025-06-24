@@ -86,5 +86,22 @@ export interface LoaDetailsResponse {
         fileUrl: string;
       }>;
     };
+    memberInformation: {
+      firstName: string;
+      middleName: string;
+      lastName: string;
+      suffix: string;
+      gender: string;
+      birthDate: string;
+    };
+    cardInformation: {
+      policyNumber: string;
+      cardNumber: string;
+      accountType: string;
+      plan: string;
+      principalName: string;
+      mobileNumber: string;
+      emailAdress: string;
+    };
   };
 }

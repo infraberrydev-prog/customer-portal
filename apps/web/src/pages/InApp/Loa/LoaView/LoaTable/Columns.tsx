@@ -1,11 +1,11 @@
 import { IonLabel } from "@ionic/react";
 import ROUTES_URL from "routes/constants/routes";
-import { Link } from "react-router-dom";
 import {
   CustomColumnDef,
   CustomRow,
 } from "components/Table/MNDataTable/MNDataTable";
 import { iLoaList } from "types/Loa/Loa";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
   {
@@ -13,18 +13,23 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     header: "Member Name",
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => {
+      const { goTo } = useNavigateAnimation();
       return (
-        <Link
-          className="mn-link-style"
-          to={ROUTES_URL.loa.viewDetails}
-          state={{
-            // requestType: row.original.claimType,
-            requestId: row.original.loaId,
-            status: row.original.status,
-          }}
-        >
-          <IonLabel>{row.original.memberName}</IonLabel>
-        </Link>
+        <div>
+          <IonLabel
+            className="mn-redirect-link"
+            onClick={() => {
+              goTo(
+                ROUTES_URL.loa.viewDetails.replace(
+                  ":id",
+                  row.original.loaId.toString()
+                )
+              );
+            }}
+          >
+            {row.original.memberName}
+          </IonLabel>
+        </div>
       );
     },
   },
@@ -72,15 +77,21 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     accessorKey: "status",
     header: "Status",
     enableSorting: false,
-    cell: ({ row }: CustomRow<iLoaList>) => (
-      <div>
-        <IonLabel
-          // className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
-          className={`mn-status-container ${row.original.status}`}
-        >
-          {row.original.status}
-        </IonLabel>
-      </div>
-    ),
+    cell: ({ row }: CustomRow<iLoaList>) => {
+      const loaStatus =
+        row.original.status.toLocaleLowerCase() === "for approval"
+          ? "submitted"
+          : row.original.status;
+      return (
+        <div>
+          <IonLabel
+            // className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
+            className={`mn-status-container ${loaStatus}`}
+          >
+            {loaStatus}
+          </IonLabel>
+        </div>
+      );
+    },
   },
 ];

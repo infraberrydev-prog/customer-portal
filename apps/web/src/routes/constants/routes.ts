@@ -56,7 +56,7 @@ const ROUTES_URL = {
   loa: {
     request: "/loa/request",
     view: "/loa/view",
-    viewDetails: "/loa/view/details",
+    viewDetails: "/loa/view/details/:id",
   },
   reimbursement: {
     request: "/reimbursement/request",
