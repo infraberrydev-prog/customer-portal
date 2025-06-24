@@ -1,4 +1,4 @@
-import "./ConfirmDetails.scss";
+import "./LoaConfirmDetails.scss";
 import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
@@ -9,7 +9,7 @@ import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { getPayorInfo } from "services/payors";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import ROUTES_URL from "routes/constants/routes";
-import MemberInfo from "../RequestSummary/MemberInfo/MemberInfo";
+import MemberInfo from "../LoaRequestSummary/LoaMemberInfo/MemberInfo";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
 
@@ -17,7 +17,7 @@ interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
 }
 
-const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
+const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const { authUser, isDependentAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { 
@@ -156,4 +156,4 @@ const ConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   );
 };
 
-export default ConfirmDetails;
+export default LoaConfirmDetails;

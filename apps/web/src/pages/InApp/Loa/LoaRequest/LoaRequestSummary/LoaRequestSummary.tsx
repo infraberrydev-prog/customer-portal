@@ -1,11 +1,11 @@
 import { IonLabel } from "@ionic/react";
-import "./RequestSummaryParent.scss";
+import "./LoaRequestSummary.scss";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import MemberInfo from "./MemberInfo/MemberInfo";
+import MemberInfo from "./LoaMemberInfo/MemberInfo";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import { useEffect } from "react";
 import { useAuthStore } from "stores/global/auth";
@@ -14,7 +14,7 @@ interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
 }
 
-const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
+const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
   const { isDependentAccount } = useAuthStore();
   const { 
     confirmDetailsInfo,
@@ -135,4 +135,4 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
   );
 };
 
-export default RequestSummaryParent;
+export default LoaRequestSummary;
