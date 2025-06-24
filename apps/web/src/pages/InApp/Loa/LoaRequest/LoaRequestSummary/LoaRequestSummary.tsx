@@ -8,7 +8,6 @@ import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
 import MemberInfo from "./LoaMemberInfo/MemberInfo";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
-import "./RequestSummaryParent.scss";
 import "./LoaRequestSummary.scss";
 
 interface RequestSummaryProps {
