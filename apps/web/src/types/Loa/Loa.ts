@@ -20,6 +20,17 @@ export interface ProcedureResponse {
   data: Procedure[];
 }
 
+export interface Hospital {
+  facilityCode: string;
+  facilityName: string;
+}
+
+export interface HospitalResponse {
+  success: boolean;
+  message: string;
+  data: Hospital[];
+}
+
 export interface iLoaList {
   loaId: string;
   memberName: string;

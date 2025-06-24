@@ -1,6 +1,6 @@
 import dayjs from "dayjs";
 import { doPost, getRequestHeaders } from "src/api/api";
-import { iLoaListResponse, LoaDetailsResponse, Procedure } from "types/Loa/Loa";
+import { iLoaListResponse, LoaDetailsResponse, Procedure, Hospital } from "types/Loa/Loa";
 const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
 const MEDIFLEX_USER_API = import.meta.env.VITE_USER_API_URL;
@@ -18,6 +18,28 @@ export const getProcedures = async (
 
   return response.data.data as Procedure[];
 };
+
+export const getHospitalList = async ({
+  searchValue,
+  pageNumber,
+  displayPerPage, 
+}:{
+  searchValue: string,
+  pageNumber: number,
+  displayPerPage: number, 
+}) => {
+  const data = { 
+    searchValue,
+    pageNumber,
+    displayPerPage,
+  };
+
+  const url = `${USER_API_URL}/loa/get-facilities`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data.data as Hospital[];
+}
 
 export const getLoaList = async ({
   externalId,

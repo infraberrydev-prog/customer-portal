@@ -8,7 +8,7 @@ import {
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import MemberInfo from "../ReimbursementRequestSummary/MemberInfo/MemberInfo";
+import MemberInfo from "../ReimbursementRequestSummary/ReimnbursementMemberInfo/MemberInfo";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";

@@ -9,10 +9,10 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useLoaRequestInfoStore } from "./useLoaRequestInfoStore";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import LoaHome from "./LoaHome/LoaHome";
-import ConfirmDetails from "./ConfirmDetails/ConfirmDetails";
+import LoaConfirmDetails from "./LoaConfirmDetails/LoaConfirmDetails";
 import LoaRequestType from "./LoaRequestType/LoaRequestType";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import CancelRequestDialog from "./CancelRequestDialog/CancelRequestDialog";
+import LoaCancelRequestDialog from "./LoaCancelRequestDialog/LoaCancelRequestDialog";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
@@ -29,7 +29,7 @@ const LoaRequest = () => {
     setLoaTotalSteps,
     cleanUpStore,
   } = useLoaRequestInfoStore();
-  const defaultSteps = [LoaHome, ConfirmDetails, LoaRequestType];
+  const defaultSteps = [LoaHome, LoaConfirmDetails, LoaRequestType];
   const [requestSent, setRequestSent] = useState(false);
 
   useEffect(() => {
@@ -94,7 +94,7 @@ const LoaRequest = () => {
             onClick={() => {
               showDialog({
                 dialogComponent: (
-                  <CancelRequestDialog />
+                  <LoaCancelRequestDialog />
                 ),
                 hideCloseBtn: true,
               });

@@ -47,6 +47,7 @@ export interface MNFormSearchAutoCompleteProps
   hideArrows?: boolean;
   queryLoading?: boolean;
   restrictToAlphaOnly?: boolean;
+  updateSwiperHeight?: () => void;
 }
 
 const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
@@ -65,6 +66,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
   hideArrows,
   queryLoading,
   restrictToAlphaOnly,
+  updateSwiperHeight,
 }) => {
   const {
     control,
@@ -131,6 +133,12 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
       setOptions([]);
     }
   }, [searchTerm]);
+
+  useEffect(() => {
+    if (hasErrors) {
+      updateSwiperHeight?.();
+    }
+  }, [hasErrors, updateSwiperHeight]);
 
   const handleSelect = (option: iFormSearchDropdownProps) => {
     setSearchTerm(option.label);
@@ -207,7 +215,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                         if (isEditingBanks) {
                           setError(name, {
                             type: "custom",
-                            message: "Invalid Bank Name",
+                            message: "Invalid bank name.",
                           });
                         } else {
                           setError(name, {
@@ -215,19 +223,20 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                             message: "Invalid Input Value.",
                           });
                         }
-                      } else {
-                        setError(name, {
-                          type: "required",
-                          message: "Select Bank Name",
-                          // message: "No matching results",
-                        });
-                      }
+                      } 
                     } else if (!isEmpty(value) && typeof value === "string") {
                       setError(name, {
                         type: "custom",
                         message: "Invalid Input Value.",
                       });
-                    }
+                    } 
+                    // else {
+                    //   setError(name, {
+                    //     type: "required",
+                    //     message: "Select Bank Name",
+                    //     // message: "No matching results",
+                    //   });
+                    // }
                   }
                 }}
                 placeholder={placeholder}
