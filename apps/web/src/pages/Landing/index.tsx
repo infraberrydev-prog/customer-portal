@@ -76,6 +76,7 @@ const Landing: FC<iLanding> = ({ children }) => {
       }
     }
     checkingOona();
+    // setIsOona(true);   // testing Oona domain
   };
 
   useEffect(() => {
