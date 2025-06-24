@@ -1,6 +1,7 @@
 import axios from "axios";
 import { doPost, getRequestHeaders } from "src/api/api";
 import { iApiResponse } from "types/Global/global";
+import { ReimbursementTypeResponse } from "types/Reimbursement/Reimbursement";
 
 const API_URL = import.meta.env.VITE_CMS_API_URL;
 console.log("API_URL:", API_URL);
@@ -257,4 +258,16 @@ export const viewReimbursementDetails = async ({
 
   const apiData = response.data as iApiResponse<viewReimbursementResponse>;
   return apiData.data;
+};
+
+export const getReimbursementRequestTypes = async (): Promise<
+  ReimbursementTypeResponse[]
+> => {
+  const url = `${USER_API_URL}/reimbursement/get-reimbursement-request-type`;
+  const headers = await getRequestHeaders();
+  const data = {};
+
+  const response = await doPost({ url, headers, data });
+
+  return response.data as ReimbursementTypeResponse[];
 };

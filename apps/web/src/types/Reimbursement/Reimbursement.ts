@@ -32,3 +32,8 @@ export interface iReimbursementResponse {
   data: iReimbursementList[];
   meta: iReimbursementMeta;
 }
+
+export interface ReimbursementTypeResponse {
+  name: string;
+  description: string;
+}

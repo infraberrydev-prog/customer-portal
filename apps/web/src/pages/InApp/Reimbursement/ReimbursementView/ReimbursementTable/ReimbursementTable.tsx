@@ -89,6 +89,46 @@ const claimType = [
         name: "procedure",
         className: "ion-no-padding ion-no-margin",
       },
+      // {
+      //   label: "Annual Physical Examination (APE)",
+      //   name: "annual physical examination (ape)",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Antivenom",
+      //   name: "antivenom",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Auto Immune Benefits",
+      //   name: "auto immune benefits",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Companion Allowance",
+      //   name: "companion allowance",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Free Newborn Coverage",
+      //   name: "free newborn coverage",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Mental Health Care Benefit",
+      //   name: "mental health care benefit",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Prophylaxis Injection",
+      //   name: "prophylaxis injection",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Sports Coverage",
+      //   name: "sports coverage",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
     ],
   },
 ] as iCategoryType[];
