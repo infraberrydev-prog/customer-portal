@@ -65,20 +65,23 @@ const ReimbursementViewDetails: React.FC = () => {
         <div
           className={`reimbursement-details-container ${breakpoint} mn-flex column gap-16`}
         >
-          <div className="mn-flex column">
-            <IonLabel className="confirm-details-form-title mn-font-lg bold">
-              {reimbursementData?.claimType}
-            </IonLabel>
-            <IonLabel className="confirm-details-form-title mn-font-lg bold">
-              {`#${id}`}
-            </IonLabel>
+          <div className="mn-flex column gap-8">
+            <div className="mn-flex row wrap items-center gap-8">
+              <IonLabel className="confirm-details-form-title mn-font-lg bold">
+                {reimbursementData?.claimType}
+              </IonLabel>
+              <IonLabel className="confirm-details-form-title mn-font-lg bold">
+                {`#${id}`}
+              </IonLabel>
+            </div>
 
             <div
-              className={` mn-status-container ${reimbursementData?.status.toLowerCase()}`}
+              className={`mn-status-container ${reimbursementData?.status.toLowerCase()}`}
             >
               {reimbursementData?.status}
             </div>
           </div>
+
           {reimbursementData?.status.toLowerCase() === "declined" && (
             <div className="mn-flex column gap-8">
               <MNKeyValuePair
