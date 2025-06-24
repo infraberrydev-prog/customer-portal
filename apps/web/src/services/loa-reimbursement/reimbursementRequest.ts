@@ -51,6 +51,7 @@ export interface SubmitReimbursementBERequest {
   mobileNumber: string;
   email: string;
   coverage: string;
+  policyNumber: string;
   files: SubmitReimbursementBEFile[];
 }
 

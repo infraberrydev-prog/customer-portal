@@ -177,6 +177,8 @@ const ReimbursementRequestSummary = ({
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.planType || "",
         hmoCardNumber: data?.cardNumber,
+        policyNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
@@ -213,6 +215,8 @@ const ReimbursementRequestSummary = ({
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.planType || "",
         hmoCardNumber: data?.cardNumber,
+        policyNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
