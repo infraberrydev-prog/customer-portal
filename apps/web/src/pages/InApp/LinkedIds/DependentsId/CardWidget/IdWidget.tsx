@@ -147,15 +147,21 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
               <div className="di-details-contents">
                 {card.accountName &&
                   card.accountNumber &&
-                  !isEmpty(card.accountNumber) && (
+                  !isEmpty(card) && (
                     <MNKeyValuePair
                       keyText={isOona ? "Policy Number" : "Account Number"}
                       value={
+                        isOona ?
                         card.accountName &&
-                        card.accountNumber &&
-                        !isEmpty(card.accountNumber)
-                          ? maskNumber(card.accountNumber)
+                        card.policyNumber &&
+                        !isEmpty(card.policyNumber)
+                          ? maskNumber(card.policyNumber)
                           : "-"
+                        : card.accountName &&
+                          card.accountNumber &&
+                          !isEmpty(card.accountNumber)
+                            ? maskNumber(card.accountNumber)
+                            : "-"
                       }
                     />
                   )}

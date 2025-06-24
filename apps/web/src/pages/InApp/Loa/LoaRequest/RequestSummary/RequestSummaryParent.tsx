@@ -75,7 +75,7 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
         <div className="loa-request-details-container">
           <div className="loa-request-details-container-title-section">
             <IonLabel className="loa-request-details-container-title">
-              LOA Request Details
+              Requestor
             </IonLabel>
           </div>
           <div className="loa-request-details-container-content mn-flex column">
@@ -83,9 +83,7 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
           <MNKeyValuePair
               className="custom-item"
               keyText={isDependentAccount? "Dependent Account":"Principal Account"}
-              value={
-                confirmDetailsInfo?.requestor.name
-              }
+              value={confirmDetailsInfo?.requestor.name}
               useCustomStyle={true}
             />
             <MNKeyValuePair

@@ -30,6 +30,7 @@ export interface iAccountsPayorDetails {
   relationship: iGenericLookUpObj;
   dependents: iDependentsDetails[];
   payor?: iGenericLookUpObj<string>;
+  policyNumber: null | string | number;
 }
 
 export interface iDependentsDetails {
@@ -125,6 +126,7 @@ export interface iMemberLinkedId {
   description: string;
   idNo: string;
   accountNumber: string;
+  policyNumber?: string;
   frontIdUrl: string | null;
   backIdUrl: string | null;
   dateVerified: string | null;

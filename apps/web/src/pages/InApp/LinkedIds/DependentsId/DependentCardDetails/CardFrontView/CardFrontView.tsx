@@ -60,7 +60,9 @@ const CardFrontView = ({
         <div className="mn-flex fields">
           <KeyValuePair
             keyText={isOona ? "Policy Number" : "Account Number"}
-            value={data?.accountNumber?.toString() || "--"}
+            value={isOona ? 
+              data?.policyNumber?.toString() || "--"
+              : data?.accountNumber?.toString() || "--"}
           />
         </div>
 

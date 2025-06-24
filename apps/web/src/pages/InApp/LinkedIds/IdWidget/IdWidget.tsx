@@ -86,6 +86,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
         accountNumber: memberData.accountNumber.toString() ?? "",
+        policyNumber: memberData.policyNumber.toString() ?? "",
         type: "MemberCard",
         description:
           memberData.payor && isEmpty(authUser?.employmentInformation)
@@ -425,9 +426,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                         : "Account Number"
                                     }
                                     value={
-                                      !isEmpty(linkedId.accountNumber)
-                                        ? maskNumber(linkedId.accountNumber)
-                                        : "-"
+                                      isOona
+                                        ? !isEmpty(linkedId.policyNumber)
+                                          ? maskNumber(linkedId.policyNumber)
+                                          : "-"
+                                        : !isEmpty(linkedId.accountNumber)
+                                          ? maskNumber(linkedId.accountNumber)
+                                          : "-"                                  
                                     }
                                   />
                                 )}

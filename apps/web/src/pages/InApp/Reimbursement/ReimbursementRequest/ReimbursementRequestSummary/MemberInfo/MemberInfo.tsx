@@ -6,13 +6,13 @@ import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const MemberInfo = ({ type }: { type: string }) => {
   const { reimbursementConfirmDetailsInfo } =
     useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const member =
     reimbursementConfirmDetailsInfo &&
     reimbursementConfirmDetailsInfo.memberInformation;
@@ -125,7 +125,8 @@ const MemberInfo = ({ type }: { type: string }) => {
           <div className="mn-flex gap-8 confirm-identity-row">
             <MNKeyValuePair
               className="row-item mn-flex gap-8 no-ellipsis"
-              keyText={isOona ? "Principal Account" : "Principal"}
+              // keyText={isOona ? "Principal Account" : "Principal"}
+              keyText={"Principal Account"}
               value={formatToTitleCase(card?.principalAccount)}
             />
           </div>
