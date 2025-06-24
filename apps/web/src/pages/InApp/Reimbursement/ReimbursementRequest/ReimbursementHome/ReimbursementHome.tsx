@@ -56,7 +56,6 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
         updateSwiperHeight?.();
       }, 300);
     }
-    console.log("selectedIndex: ", selectedIndex);
   }, [
     memberAccountDetails,
     updateSwiperHeight,

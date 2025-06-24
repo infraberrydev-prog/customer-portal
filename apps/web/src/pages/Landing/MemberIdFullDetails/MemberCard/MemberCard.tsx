@@ -9,18 +9,19 @@ import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { formatCardNumberSpace, formatToTitleCase } from "utils/lib/common";
 
 export interface iDependentMemberCardProps {
-  account_number: string;
-  account_name: string;
-  account_type: string;
-  card_number: string;
-  coverage_end_date: string;
-  coverage_start_date: string;
+  accountNumber: string;
+  accountName: string;
+  accountType: string;
+  policyNumber: string;
+  cardNumber: string;
+  coverageEndDate: string;
+  coverageStartDate: string;
   dateIssued: string;
   faceUrl: string;
   logoUrl: string;
-  max_coverage_limit: string;
+  maxCoverageLimit: string;
   name: string;
-  plan_type: string;
+  planType: string;
   relationship: string;
   watermarkLogoUrl: string;
   principalName: string;
@@ -75,15 +76,15 @@ const MemberCard = ({
             className={isOona ? "copy-member-id oona" : "copy-member-id"}
           >
             {isOona
-              ? formatCardNumberSpace(String(dependentData?.card_number))
-              : maskNumber(String(dependentData?.card_number))}
+              ? formatCardNumberSpace(String(dependentData?.cardNumber))
+              : maskNumber(String(dependentData?.cardNumber))}
           </IonLabel>
           <IonLabel className="copy-member-id-name dependent-name">
             {dependentData?.name}
           </IonLabel>
         </div>
         <IonLabel className="copy-member-id-name mn-ellipsis">
-          {isOona ? "" : dependentData?.account_name}
+          {isOona ? "" : dependentData?.accountName}
         </IonLabel>
         {isOona && (
           <IonLabel className="copy-member-id-name mn-ellipsis">
