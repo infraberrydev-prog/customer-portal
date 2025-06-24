@@ -1,7 +1,10 @@
 import { IonLabel } from "@ionic/react";
 import "./LoaConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { useState, useEffect } from "react";
+import { 
+  useEffect, 
+  useState 
+} from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
 import {
@@ -208,14 +211,14 @@ const LoaConsultationRequest = ({
       documents:
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
+    
     setLoaRequestInfo(loaRequestInfoData);
     setLoaCurrentStep(loaCurrentStep + 1);
   };
 
-  useEffect(() => {
-    console.log("hospitals: ", hospitals);
-    console.log("loaRequestInfo--", loaRequestType);
-  });
+  // useEffect(() => {
+  //   console.log("loaRequestInfo--", loaRequestInfo);
+  // });
 
   useEffect(() => {
     const searchTerm = debouncedSearchValue.toLowerCase();

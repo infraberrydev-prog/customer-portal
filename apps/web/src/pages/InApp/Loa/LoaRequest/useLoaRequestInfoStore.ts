@@ -1,5 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { LoaType } from "./dummy";
+import { SubmitLoaRequest } from "services/loa-reimbursement/loaRequest";
 
 export interface LoaRequestor {
   accountType: string;
@@ -21,8 +22,12 @@ export interface LoaRequestInfoType {
   cptCode?: string;
 }
 
+export interface FileWithUrl extends File {
+  url: string;
+}
+
 export interface LoaDocuments {
-  documents: File[];
+  documents: FileWithUrl[];
 }
 
 interface StepComponentProps {
@@ -112,10 +117,14 @@ export interface State {
   setSelectedExternalId: (selectedExternalId: string | null) => void;
 
   submitLoaInfo: iSubmitLoaForm | null;
-  setsubmitLoaInfo: (summary: iSubmitLoaForm) => void;
+  setSubmitLoaInfo: (summary: iSubmitLoaForm) => void;
+
+  submitLoaAPIInfo: SubmitLoaRequest | null;
+  setSubmitLoaAPIInfo: (summary: SubmitLoaRequest) => void;
 
   changeProcedureType: boolean;
   setChangeProcedureType: (changeProcedureType: boolean) => void;
+  
 
   loaCurrentStep: number;
   setLoaCurrentStep: (loaCurrentStep: number) => void;
@@ -154,7 +163,10 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
     set({ selectedExternalId }),
 
   submitLoaInfo: null,
-  setsubmitLoaInfo: (summary) => set({ submitLoaInfo: summary }),
+  setSubmitLoaInfo: (summary) => set({ submitLoaInfo: summary }),
+
+  submitLoaAPIInfo: null,
+  setSubmitLoaAPIInfo: (summary) => set({ submitLoaAPIInfo: summary }),
 
   changeProcedureType: false,
   setChangeProcedureType: (changeProcedureType) =>
@@ -176,6 +188,7 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       generateIsClicked: false,
       selectedExternalId: null,
       submitLoaInfo: null,
+      submitLoaAPIInfo: null,
       loaSteps: [],
       changeProcedureType: false,
       loaCurrentStep: 0,

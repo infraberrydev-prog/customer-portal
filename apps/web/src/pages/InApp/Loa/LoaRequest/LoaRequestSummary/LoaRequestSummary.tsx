@@ -1,63 +1,120 @@
 import { IonLabel } from "@ionic/react";
-import "./LoaRequestSummary.scss";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { useEffect } from "react";
+import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
-import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MemberInfo from "./LoaMemberInfo/MemberInfo";
-import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import { useEffect } from "react";
-import { useAuthStore } from "stores/global/auth";
+import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
+import "./LoaRequestSummary.scss";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
 }
 
+interface LoaDocument {
+  file: File;
+  id?: string;
+  name?: string;
+}
+
 const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
-  const { isDependentAccount } = useAuthStore();
   const { 
     confirmDetailsInfo,
-    loaRequestInfo, 
+    loaRequestInfo,
     loaRequestType,
-    setsubmitLoaInfo 
+    setSubmitLoaAPIInfo,
+    selectedExternalId,
   } = useLoaRequestInfoStore();
+  const { isDependentAccount, authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
+
+  const isLoaDocument = (doc: unknown): doc is LoaDocument => {
+    return Boolean(
+      doc &&
+        typeof doc === "object" &&
+        "file" in doc &&
+        doc.file instanceof File
+    );
+  };
 
   useEffect(() => {
     if (confirmDetailsInfo && loaRequestInfo) {
-      setsubmitLoaInfo({
-        requestor: {
-          name: confirmDetailsInfo.requestor.name,
-          accountType: confirmDetailsInfo.requestor.accountType
+      setSubmitLoaAPIInfo({
+        dto: {
+          requestType: loaRequestType?.value+'s' || '',
+          policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
+          externalMediflexId: isDependentAccount
+            ? authUser?.profile?.id || ''
+            : selectedExternalId || '',
+          requestorExternalId: authUser?.profile.id || '',
+          procedureCode: loaRequestInfo?.cptCode || '',
+          procedureDescription: loaRequestInfo?.procedure || '',
+          diagnosesCode: "123123",
+          diagnosesDescription: "test",
+          chiefComplaint: loaRequestInfo?.chiefComplaint || '',
+          facilityCode: 9898,
+          physicianCode: "1111",
+          physicianName: loaRequestInfo?.physician || '',
+          physicianSpecialization: loaRequestInfo?.specialization || '',
+          amount: 0,
+          coverageCode: "123123",
+          planCode: confirmDetailsInfo?.cardInformation.planType || '',
         },
-        memberInformation: {
-          firstName: confirmDetailsInfo.memberInformation.firstName,
-          middleName: confirmDetailsInfo.memberInformation.middleName,
-          lastName: confirmDetailsInfo.memberInformation.lastName,
-          suffix: confirmDetailsInfo.memberInformation.suffix,
-          gender: confirmDetailsInfo.memberInformation.gender,
-          dateOfBirth: confirmDetailsInfo.memberInformation.dateOfBirth
-        },
-        cardInformation: {
-          policyNumber: confirmDetailsInfo.cardInformation.policyNumber,
-          cardNumber: confirmDetailsInfo.cardInformation.cardNumber,
-          planType: confirmDetailsInfo.cardInformation.planType,
-          accountType: confirmDetailsInfo.cardInformation.accountType,
-          mobileNumber: confirmDetailsInfo.cardInformation.mobileNumber,
-          emailAddress: confirmDetailsInfo.cardInformation.emailAddress,
-          principalAccount: confirmDetailsInfo.cardInformation.principalAccount
-        },
-        hospitalName: loaRequestInfo.hospitalName,
-        specialization: loaRequestInfo.specialization,
-        physician: loaRequestInfo.physician,
-        dateOfAvailment: loaRequestInfo.dateOfAvailment,
-        chiefComplaint: loaRequestInfo.chiefComplaint,
-        procedure: loaRequestInfo.procedure,
-        documents: loaRequestInfo.documents
+        //         dto: {
+        //   requestType: loaRequestType?.title || '',
+        //   policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
+        //   externalMediflexId: isDependentAccount
+        //   ? authUser?.profile?.id || ''
+        //   : selectedExternalId || '',
+        //   requestorExternalId: authUser?.profile.id || '',
+        //   procedureCode: loaRequestInfo?.cptCode || '',
+        //   procedureDescription: loaRequestInfo?.procedure || '',
+        //   diagnosesCode: "123123",
+        //   diagnosesDescription: "test",
+        //   chiefComplaint: loaRequestInfo?.chiefComplaint || '',
+        //   facilityCode: loaRequestInfo?.hospitalName || '',
+        //   physicianCode: "1111",
+        //   physicianName: loaRequestInfo?.physician || '',
+        //   physicianSpecialization: loaRequestInfo?.specialization || '',
+        //   amount: 0,
+        //   coverageCode: "123123",
+        //   planCode: confirmDetailsInfo?.cardInformation.planType || '',
+        // },
+        fileAttachment:
+          Array.isArray(loaRequestInfo?.documents) &&
+          loaRequestInfo.documents.length > 0
+            ? [
+                {
+                  file: loaRequestInfo.documents.reduce<File[]>(
+                    (acc, doc: File | LoaDocument | unknown) => {
+                      if (doc instanceof File) {
+                        acc.push(doc);
+                      } else if (isLoaDocument(doc)) {
+                        acc.push(doc.file);
+                      }
+                      return acc;
+                    },
+                    []
+                  ),
+                },
+              ]
+            : undefined, //multi
+        //       fileAttachment:
+        // Array.isArray(loaRequestInfo?.documents) && loaRequestInfo.documents.length > 0
+        //   ? [{ file: [loaRequestInfo.documents[0]] }]
+        //   : undefined, //single
       });
     }
-  }, [confirmDetailsInfo, loaRequestInfo]);
+  }, [
+    confirmDetailsInfo,
+    loaRequestInfo,
+    isDependentAccount,
+    authUser,
+    selectedExternalId,
+  ]);
 
   return (
     <div className={`request-summary-container mn-flex column  ${breakpoint}`}>
@@ -79,10 +136,11 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
             </IonLabel>
           </div>
           <div className="loa-request-details-container-content mn-flex column">
-            
-          <MNKeyValuePair
+            <MNKeyValuePair
               className="custom-item"
-              keyText={isDependentAccount? "Dependent Account":"Principal Account"}
+              keyText={
+                isDependentAccount ? "Dependent Account" : "Principal Account"
+              }
               value={confirmDetailsInfo?.requestor.name}
               useCustomStyle={true}
             />

@@ -72,7 +72,7 @@ export const doPost = ({
 }: {
   url: string;
   headers: AxiosRequestHeaders;
-  data: MNRequestBody;
+  data: MNRequestBody | FormData;
 }) => {
   return axios.post(url, data, {
     headers: headers,
