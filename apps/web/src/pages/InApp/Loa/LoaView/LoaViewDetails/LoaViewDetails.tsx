@@ -60,6 +60,7 @@ const LoaViewDetails: React.FC = () => {
   });
 
   console.log(loaDetails,'himothy')
+  console.log(requestId,'huh')
 
 
   const renderLoaRequestInfo = () => {

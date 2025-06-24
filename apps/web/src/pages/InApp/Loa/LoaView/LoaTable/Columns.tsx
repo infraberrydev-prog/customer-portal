@@ -19,7 +19,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
           to={ROUTES_URL.loa.viewDetails}
           state={{
             // requestType: row.original.claimType,
-            requestId: row.original.claimNumber,
+            requestId: row.original.loaId,
             status: row.original.status,
           }}
         >
