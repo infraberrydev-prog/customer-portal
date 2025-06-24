@@ -60,6 +60,7 @@ const LoaConsultationRequest = ({
     changeProcedureType,
     setChangeProcedureType,
     loaCurrentStep,
+    setFacilityCode,
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
@@ -212,12 +213,14 @@ const LoaConsultationRequest = ({
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
     
+    console.log("loaRequestInfo--", formData.hospitalName);
+    setFacilityCode(Number(formData.hospitalName.value))
     setLoaRequestInfo(loaRequestInfoData);
     setLoaCurrentStep(loaCurrentStep + 1);
   };
 
   // useEffect(() => {
-  //   console.log("loaRequestInfo--", loaRequestInfo);
+  //   console.log("loaRequestInfo--", formData.hospitalName.label);
   // });
 
   useEffect(() => {
