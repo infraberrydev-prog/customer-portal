@@ -1,4 +1,4 @@
-import "./CancelRequestDialog.scss";
+import "./ReimbursementCancelRequestDialog.scss";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -7,7 +7,7 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
 import ROUTES_URL from "routes/constants/routes";
 
-const CancelRequestDialog = () => {
+const ReimbursementCancelRequestDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
@@ -47,4 +47,4 @@ const CancelRequestDialog = () => {
   );
 };
 
-export default CancelRequestDialog;
+export default ReimbursementCancelRequestDialog;

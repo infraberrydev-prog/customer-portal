@@ -15,7 +15,7 @@ import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFil
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);
   const breakpoint = useBreakpoint();
-  const { 
+  const {
     reimbursementRequestType,
     setUploadedDocuments,
     changeReimbursementType,
@@ -61,7 +61,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
           >
             <div className="reimbursement-upload-description">
               <ol>
-                {reimbursementRequestType?.documents.map((doc, index) => (
+                {reimbursementRequestType?.documents?.map((doc, index) => (
                   <li key={index}>{doc}</li>
                 ))}
               </ol>
@@ -90,7 +90,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             size="medium"
             color="primary"
             className={!isMobile ? "desktop-continue-button" : ""}
-            disabled={!isValid || isUploading || changeReimbursementType }
+            disabled={!isValid || isUploading || changeReimbursementType}
             onClick={onNext}
           >
             <IonLabel className="next-text">Next</IonLabel>

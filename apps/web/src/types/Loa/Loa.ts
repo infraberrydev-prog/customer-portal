@@ -20,6 +20,17 @@ export interface ProcedureResponse {
   data: Procedure[];
 }
 
+export interface Hospital {
+  facilityCode: string;
+  facilityName: string;
+}
+
+export interface HospitalResponse {
+  success: boolean;
+  message: string;
+  data: Hospital[];
+}
+
 export interface iLoaList {
   loaId: string;
   memberName: string;
@@ -34,4 +45,63 @@ export interface iLoaList {
 export interface iLoaListResponse {
   data: iLoaList[];
   meta: ResponseMetaData;
+}
+
+export interface LoaDetailsResponse {
+  status: {
+    success: boolean;
+    message: string;
+  };
+  data: {
+    loaId: number;
+    requestedBy: {
+      externalId: string;
+      name: string;
+      memberType: string;
+    };
+    requestedDate: string;
+    status: {
+      code: string;
+      description: string;
+    };
+    statusReason: string;
+    requestInformation: {
+      hospital: {
+        code: string;
+        name: string;
+      };
+      specialization: string;
+      physician: {
+        code: string;
+        name: string;
+      };
+      chiefComplaint: string;
+      procedure: {
+        cptCode: string;
+        cptDescription: string;
+        icdCode: string;
+      };
+      attachments: Array<{
+        filename: string;
+        fileUrl: string;
+      }>;
+    };
+    memberInformation: {
+      firstName: string;
+      middleName: string;
+      lastName: string;
+      suffix: string;
+      gender: string;
+      birthDate: string;
+    };
+    cardInformation: {
+      policyNumber: string;
+      cardNumber: string;
+      accountType: string;
+      plan: string;
+      principalName: string;
+      mobileNumber: string;
+      emailAdress: string;
+    };
+  };
 }

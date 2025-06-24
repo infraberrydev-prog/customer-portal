@@ -1,8 +1,8 @@
 import { IonLabel } from "@ionic/react";
-import "./ConsultationRequest.scss";
+import "./LoaConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { 
-  // useEffect, 
+  useEffect, 
   useState 
 } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
@@ -12,7 +12,7 @@ import {
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import {
-  HOSPITAL_DUMMY,
+  // HOSPITAL_DUMMY,
   SPECIALIZATION_DUMMY,
   PHYSICIAN_DUMMY,
 } from "../dummy";
@@ -27,6 +27,15 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
+import { useMNTableUtil } from "components/Table/useMNTableUtil";
+import 
+  MNFormSearchAutoComplete, 
+  { MNFormSearchAutoCompleteProps } 
+from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
+import { useQuery } from "@tanstack/react-query";
+import { getHospitalList } from "services/loa-reimbursement/loaRequest";
+
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
   specialization: iFormSearchDropdownProps;
@@ -41,7 +50,7 @@ interface ConsultationRequestProps {
   updateSwiperHeight?: () => void;
 }
 
-const ConsultationRequest = ({
+const LoaConsultationRequest = ({
   updateSwiperHeight,
 }: ConsultationRequestProps) => {
   const {
@@ -55,6 +64,8 @@ const ConsultationRequest = ({
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const [isUploading, setIsUploading] = useState(false);
+  const { searchValue } = useMNTableUtil();
+  const debouncedSearchValue = useDebouncedValue(searchValue, 300);
 
   const useFormMethods = useForm<iLoaRequestForm>({
     mode: "all",
@@ -64,22 +75,33 @@ const ConsultationRequest = ({
   const { watch } = useFormMethods;
   const isMobile = breakpoint !== "laptop";
 
-  const hospitalNameField: MNFormSelectInputProps = {
+  const { data: hospitals = [] } = useQuery({
+    queryKey: ["hospitals", debouncedSearchValue],
+    queryFn: () => getHospitalList({
+      searchValue: debouncedSearchValue, 
+      pageNumber: 1,
+      displayPerPage: 757,
+    }),
+    enabled: !!debouncedSearchValue || searchValue === "",
+  });
+
+  const hospitalNameField: MNFormSearchAutoCompleteProps = {
     label: "Hospital Name",
     name: "hospitalName",
     type: "text",
     placeholder: "Select Hospital Name",
-    selectOptions: Object.entries(HOSPITAL_DUMMY).map(([key, value]) => {
+    selectOptions: Object.entries(hospitals).map(([key, value]) => {
       return {
-        value: value.id,
+        value: value.facilityCode,
         key: key,
-        label: value.name,
+        label: value.facilityName,
       };
     }),
     rules: {
       required: "Select Hospital Name",
     },
     showRequiredMarker: true,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   const specializationField: MNFormSelectInputProps = {
@@ -99,6 +121,7 @@ const ConsultationRequest = ({
     },
     showRequiredMarker: true,
     // showOptionalMarker: true,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   const physicianField: MNFormSelectInputProps = {
@@ -118,6 +141,7 @@ const ConsultationRequest = ({
     },
     showRequiredMarker: true,
     // showOptionalMarker: true,
+    updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
   // const dateOfAvailmentField: MNFormDateInputV2Props = {
@@ -196,6 +220,12 @@ const ConsultationRequest = ({
   //   console.log("loaRequestInfo--", loaRequestInfo);
   // });
 
+  useEffect(() => {
+    const searchTerm = debouncedSearchValue.toLowerCase();
+    // Exit if there's no search value or hospitals
+    if (!searchTerm || hospitals.length === 0) return;
+  }, [hospitals, debouncedSearchValue]);
+
   return (
     <div
       className={`consultation-request-type-container mn-flex column gap-24 ${breakpoint}`}
@@ -227,10 +257,10 @@ const ConsultationRequest = ({
       <div className="mn-flex gap-16 column">
         <FormProvider {...useFormMethods}>
           <div className="mn-flex gap-24 column">
-            <MNFormSelectInput
+            <MNFormSearchAutoComplete
               {...hospitalNameField}
-              isFormComponent
-              useCustomLabel={true}
+              // isFormComponent
+              // useCustomLabel={true}
             />
             <MNFormSelectInput
               {...specializationField}
@@ -308,4 +338,4 @@ const ConsultationRequest = ({
   );
 };
 
-export default ConsultationRequest;
+export default LoaConsultationRequest;

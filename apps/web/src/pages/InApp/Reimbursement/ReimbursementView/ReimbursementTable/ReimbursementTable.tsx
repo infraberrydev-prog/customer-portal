@@ -1,4 +1,4 @@
-import { IonLabel, IonSearchbar } from "@ionic/react";
+import { IonLabel, IonSearchbar, IonSpinner } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 // import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
@@ -89,6 +89,46 @@ const claimType = [
         name: "procedure",
         className: "ion-no-padding ion-no-margin",
       },
+      // {
+      //   label: "Annual Physical Examination (APE)",
+      //   name: "annual physical examination (ape)",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Antivenom",
+      //   name: "antivenom",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Auto Immune Benefits",
+      //   name: "auto immune benefits",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Companion Allowance",
+      //   name: "companion allowance",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Free Newborn Coverage",
+      //   name: "free newborn coverage",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Mental Health Care Benefit",
+      //   name: "mental health care benefit",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Prophylaxis Injection",
+      //   name: "prophylaxis injection",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
+      // {
+      //   label: "Sports Coverage",
+      //   name: "sports coverage",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
     ],
   },
 ] as iCategoryType[];
@@ -343,56 +383,61 @@ const ReimbursementTable = () => {
         {renderRequestButton}
       </div>
 
-      {hasData || isLoading || isRefetching ? (
-        <>
-          {isMobile ? (
-            <div className="mn-flex gap-16 column">
-              {reimbursementData?.map((reim, index) => (
-                <MNButton
-                  key={index}
-                  className="mm-reimbursement-view-button"
-                  fill="outline"
-                  onClick={() => handleButtonClick(reim)}
-                >
-                  <div className="mn-flex column button-content-wrapper align-left ellipsis">
-                    <IonLabel className="mn-text no-weight-16 bold">
-                      {`${reim.claimType} #${reim.claimNumber}`}
-                    </IonLabel>
-                    <div className="mn-flex center-details between item-center">
-                      <div className="label-name">
-                        <IonLabel className="medium mn-key-text-no-weight test-michole">
-                          {reim.memberName}
+      {!isLoading && !isRefetching ? (
+        hasData ? (
+          <>
+            {isMobile ? (
+              <div className="mn-flex gap-16 column">
+                {reimbursementData?.map((reim, index) => (
+                  <MNButton
+                    key={index}
+                    className="mm-reimbursement-view-button"
+                    fill="outline"
+                    onClick={() => handleButtonClick(reim)}
+                  >
+                    <div className="mn-flex column button-content-wrapper align-left ellipsis">
+                      <IonLabel className="mn-text no-weight-16 bold">
+                        {`${reim.claimType} #${reim.claimNumber}`}
+                      </IonLabel>
+                      <div className="mn-flex center-details between item-center">
+                        <div className="label-name">
+                          <IonLabel className="medium mn-key-text-no-weight test-michole">
+                            {reim.memberName}
+                          </IonLabel>
+                        </div>
+                        <IonLabel
+                          className={`mn-status-container ${reim.status.toLowerCase()}`}
+                        >
+                          {reim.status}
                         </IonLabel>
                       </div>
-
-                      <IonLabel
-                        className={`mn-status-container ${reim.status.toLowerCase()}`}
-                      >
-                        {reim.status}
+                      <IonLabel className="medium mn-key-text-no-weight">
+                        {dayjs(reim.dateOfRequest)
+                          .format("YYYY-MMM-DD")
+                          .toUpperCase()}
                       </IonLabel>
                     </div>
-                    <IonLabel className="medium mn-key-text-no-weight">
-                      {dayjs(reim.dateOfRequest)
-                        .format("YYYY-MMM-DD")
-                        .toUpperCase()}
-                    </IonLabel>
-                  </div>
-                </MNButton>
-              ))}
-            </div>
-          ) : (
-            <MNDataTable
-              columns={ReimbursementViewColumns}
-              data={dataTable}
-              isLoading={isLoading || isRefetching}
-            />
-          )}
-          {renderPagination}
-        </>
-      ) : hasFilterItems ? (
-        renderNoResults
+                  </MNButton>
+                ))}
+              </div>
+            ) : (
+              <MNDataTable
+                columns={ReimbursementViewColumns}
+                data={dataTable}
+                isLoading={false}
+              />
+            )}
+            {renderPagination}
+          </>
+        ) : hasFilterItems ? (
+          renderNoResults
+        ) : (
+          renderNoData
+        )
       ) : (
-        renderNoData
+        <div className="center-spinner">
+          <IonSpinner color="primary" />
+        </div>
       )}
     </>
   );

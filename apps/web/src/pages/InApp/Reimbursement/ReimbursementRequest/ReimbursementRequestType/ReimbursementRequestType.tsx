@@ -5,10 +5,12 @@ import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import { useQuery } from "@tanstack/react-query";
+import { getReimbursementRequestTypes } from "services/loa-reimbursement/reimbursementRequest";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { 
+  const {
     setReimbursementRequestType,
     setUploadedDocuments,
     setChangeReimbursementType,
@@ -18,14 +20,28 @@ const ReimbursementRequestType = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
+  const { data: requestTypes = [] } = useQuery({
+    queryKey: ["GET_REIMBURSEMENT_REQUEST_TYPES"],
+    queryFn: async () => {
+      const fetchData = await getReimbursementRequestTypes();
+      return fetchData;
+    },
+    retry: 0,
+  });
+
   const handleNext = () => {
     setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };
 
   const handleSelectType = (index: number) => {
-    setSelectedIndex(index);    
-    const selectedType = Reimbursement_TYPES[index];
-    setReimbursementRequestType(selectedType);
+    setSelectedIndex(index);
+    const selectedType = requestTypes[index];
+    setReimbursementRequestType({
+      title: selectedType.name,
+      value: selectedType.name.toLowerCase(),
+      description: selectedType.description,
+      documents: Reimbursement_TYPES[index].documents,
+    });
     setChangeReimbursementType(true);
     setUploadedDocuments(null);
   };
@@ -44,25 +60,31 @@ const ReimbursementRequestType = () => {
         </IonLabel>
       </div>
       <div className="mn-flex column gap-8">
-        {Reimbursement_TYPES.map((reimbursement, index) => (
-          <MNButton
-            key={index}
-            className={`reimbursement-request-type-mm-reimbursement-home-button ${
-              selectedIndex === index ? "selected" : ""
-            }`}
-            fill="outline"
-            onClick={() => handleSelectType(index)}
-          >
-            <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
-              <IonLabel className="mn-text no-weight-16 bold">
-                {reimbursement.title}
-              </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight">
-                {reimbursement.description}
-              </IonLabel>
-            </div>
-          </MNButton>
-        ))}
+        {requestTypes && requestTypes.length > 0 ? (
+          requestTypes.map((reimbursement, index) => (
+            <MNButton
+              key={index}
+              className={`reimbursement-request-type-mm-reimbursement-home-button ${
+                selectedIndex === index ? "selected" : ""
+              }`}
+              fill="outline"
+              onClick={() => handleSelectType(index)}
+            >
+              <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
+                <IonLabel className="mn-text no-weight-16 bold">
+                  {reimbursement.name}
+                </IonLabel>
+                <IonLabel className="medium mn-key-text-no-weight">
+                  {reimbursement.description}
+                </IonLabel>
+              </div>
+            </MNButton>
+          ))
+        ) : (
+          <IonLabel className="mn-text">
+            Loading reimbursement types...
+          </IonLabel>
+        )}
       </div>
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton

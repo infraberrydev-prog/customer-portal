@@ -6,9 +6,10 @@ import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation";
-import MemberInfo from "./MemberInfo/MemberInfo";
+import MemberInfo from "./LoaMemberInfo/MemberInfo";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import "./RequestSummaryParent.scss";
+import "./LoaRequestSummary.scss";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -20,8 +21,8 @@ interface LoaDocument {
   name?: string;
 }
 
-const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
-  const {
+const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
+  const { 
     confirmDetailsInfo,
     loaRequestInfo,
     loaRequestType,
@@ -193,4 +194,4 @@ const RequestSummaryParent = ({ updateSwiperHeight }: RequestSummaryProps) => {
   );
 };
 
-export default RequestSummaryParent;
+export default LoaRequestSummary;

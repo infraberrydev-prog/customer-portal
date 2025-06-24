@@ -1,5 +1,5 @@
 import "./ReimbursementRequestSummary.scss";
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonSpinner } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import {
   iSubmitReimbursementForm,
@@ -9,15 +9,12 @@ import {
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNButton } from "components/MNButton/MNButton";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import MemberInfo from "./MemberInfo/MemberInfo";
+import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
-import {
-  sendReimbursementRequest,
-  submitReimbursementBERequest,
-} from "services/loa-reimbursement/reimbursementRequest";
+import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import {
@@ -48,7 +45,6 @@ const ReimbursementRequestSummary = ({
     submitReimbursementInfo,
     setSubmitReimbursementInfo,
     setSubmitReimbursementBEInfo,
-    submitReimbursementBEInfo,
     selectedExternalId,
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
@@ -58,6 +54,7 @@ const ReimbursementRequestSummary = ({
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData();
   // console.log("documents: ", uploadedDocuments);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setSubmitReimbursementInfo({
@@ -101,6 +98,9 @@ const ReimbursementRequestSummary = ({
   ]);
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
+    if (isSubmitting) return; // Prevent double click
+    setIsSubmitting(true);
+
     try {
       // Convert documents to base64
       const documentsWithBase64 = await Promise.all(
@@ -142,15 +142,6 @@ const ReimbursementRequestSummary = ({
         })
       );
 
-      const documentsList = uploadedDocuments
-        .map(
-          (doc, index) =>
-            `<p>${index + 1}. ${doc.name} (${(doc.size / 1024 / 1024).toFixed(
-              2
-            )} MB)</p>`
-        )
-        .join("");
-
       // BE part
       setSubmitReimbursementBEInfo({
         requestorExternalId: authUser?.profile.id || "",
@@ -173,6 +164,10 @@ const ReimbursementRequestSummary = ({
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.planType || "",
         hmoCardNumber: data?.cardNumber,
+        policyNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
+        payorCode: authUser?.accountDetails?.payor?.code || "",
+        payorName: authUser?.accountDetails?.payor?.description || "",
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
@@ -193,13 +188,11 @@ const ReimbursementRequestSummary = ({
           : selectedExternalId || "",
         patientName: isDependentAccount
           ? [
-            authUser?.profile?.personal.firstName ||
-              "",
-              authUser?.profile?.personal.middleName ||
-              "",
+              authUser?.profile?.personal.firstName || "",
+              authUser?.profile?.personal.middleName || "",
               authUser?.profile?.personal.lastName || "",
               authUser?.profile?.personal.suffix || null,
-          ].join(" ") || ""
+            ].join(" ") || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -211,6 +204,10 @@ const ReimbursementRequestSummary = ({
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.planType || "",
         hmoCardNumber: data?.cardNumber,
+        policyNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
+        payorCode: authUser?.accountDetails?.payor?.code || "",
+        payorName: authUser?.accountDetails?.payor?.description || "",
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
@@ -222,89 +219,8 @@ const ReimbursementRequestSummary = ({
       });
 
       if (result.success) {
-        const emailTemplate = `
-      <p><b>Test Reimbursement Request</b></p>
-      <p><b>Reimbursement ID: ${result.reimbursementId}</b></p>
-      <p>Payor Code: ${authUser?.accountDetails?.payor?.code}</p>
-      <p>Payor Name: ${authUser?.accountDetails?.payor?.description}</p>
-      <p>Reimbursement Type: ${data?.reimbursementType}</p>
-      <br/>
-      <p><b>Member Information:</b></p>
-      <p>First Name: ${data?.firstName}</p>
-      <p>Middle Name: ${data?.middleName}</p>
-      <p>Last Name: ${data?.lastName}</p>
-      <p>Suffix: ${data?.suffix}</p>
-      <p>Gender: ${data?.gender}</p>
-      <p>Birth Date: ${data?.birthDate}</p>
-      <br/>
-      <p><b>Card Information:</b></p>
-      <p>Card Number: ${data?.cardNumber}</p>
-      <p>Plan Type: ${data?.planType}</p>
-      <p>Account Type: ${data?.accountType}</p>
-      <p>Mobile Number: ${data?.mobileNumber}</p>
-      <p>Email Address: ${data?.emailAddress}</p>
-      <br/>
-      <p><b>Bank Information:</b></p>
-      <p>Bank Name: ${data?.bankName}</p>
-      <p>Account Number: ${data?.accountNumber}</p>
-      <p>Account Name: ${data?.accountName}</p>
-      <br/>
-      <p><b>Uploaded Documents:</b></p>
-      ${documentsList || "<p>No documents uploaded</p>"}
-      <br/>
-      <p>Regards,</p>
-      <p>Mediflex Team</p>
-      `;
-
-        console.log(emailTemplate, "huasd");
-        console.log(submitReimbursementBEInfo, "huasdaaaa");
-
-        await sendReimbursementRequest({
-          from: "testmdflx@yopmail.com",
-          subject: `${
-            authUser?.accountDetails?.payor?.description
-          } Reimbursement Request of ${
-            isDependentAccount
-              ? reimbursementConfirmDetailsInfo?.requestor.name
-              : memberData.fullName
-          }`,
-          html: emailTemplate,
-          firstName: data.firstName,
-          middleName: data.middleName,
-          lastName: data.lastName,
-          suffix: data.suffix,
-          gender: data.gender,
-          birthDate: data.birthDate,
-          policyNumber: data.policyNumber,
-          cardNumber: data.cardNumber,
-          planType: data.planType,
-          accountType: data.accountType,
-          mobileNumber: data.mobileNumber,
-          emailAddress: data.emailAddress,
-          bankName: data.bankName,
-          accountNumber: data.accountNumber,
-          accountName: data.accountName,
-          principalAccount: data.principalAccount,
-          reimbursementType: data.reimbursementType,
-          documents: uploadedDocuments.map((doc, index) => ({
-            name: doc.name,
-            size: doc.size,
-            type: doc.type,
-            url: doc.url,
-            base64: documentsWithBase64[index].base64,
-          })),
-          reimbursementId: result.reimbursementId,
-        });
         setFormLoading(false);
         setReimbursementCurrentStep(reimbursementCurrentStep + 1);
-        // showToast("success", {
-        //   message: `Successfully submitted`,
-        // });
-        // reset();
-      } else {
-        throw new Error(
-          result.message || "Failed to submit reimbursement request"
-        );
       }
     } catch (error) {
       console.error("Error sending email:", error);
@@ -314,6 +230,7 @@ const ReimbursementRequestSummary = ({
         title: "Error",
         message: errorResponse.message,
       });
+      setIsSubmitting(false);
     }
   };
 
@@ -416,8 +333,16 @@ const ReimbursementRequestSummary = ({
               handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
               //handleNextTest();   // for testing UI without submit request
             }}
+            disabled={isSubmitting}
           >
-            <IonLabel className="next-text"> Submit </IonLabel>
+            {!isSubmitting ? (
+              <IonLabel className="next-text"> Submit </IonLabel>
+            ) : (
+              <div className="mn-flex gap-4">
+                <IonSpinner color={"light"} style={{ width: 18, height: 18 }} />
+                <IonLabel className="next-text"> Submit </IonLabel>
+              </div>
+            )}
           </MNButton>
           <MNButton
             className={
