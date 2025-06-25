@@ -257,10 +257,11 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
                     e.preventDefault();
                     e.stopPropagation();
 
-                    if (uploadInputRef.current) {
-                      e.currentTarget.blur();
-                      uploadInputRef.current.click();
-                    }
+                    setTimeout(() => {
+                      if (uploadInputRef.current) {
+                        uploadInputRef.current.click();
+                      }
+                    }, 100);
                   }}
                 >
                   <IonIcon src={add} className="add-icon" size="large" />
