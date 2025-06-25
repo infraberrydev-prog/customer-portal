@@ -102,6 +102,12 @@
       border: none;
       flex: 1;
       overflow-y: auto;
+      .center-spinner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+      }
 
       .procedure-item {
         min-height: 56px;

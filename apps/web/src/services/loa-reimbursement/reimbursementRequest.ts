@@ -271,3 +271,15 @@ export const getReimbursementRequestTypes = async (): Promise<
 
   return response.data as ReimbursementTypeResponse[];
 };
+
+export const getReimbursementRequiredDocs = async (
+  coverage: string
+): Promise<string[]> => {
+  const url = `${USER_API_URL}/reimbursement/get-required-docs`;
+  const headers = await getRequestHeaders();
+  const data = { coverage };
+
+  const response = await doPost({ url, headers, data });
+
+  return response.data as string[];
+};
