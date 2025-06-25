@@ -6,6 +6,7 @@ import {
 } from "components/Table/MNDataTable/MNDataTable";
 import { iLoaList } from "types/Loa/Loa";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import dayjs from "dayjs";
 
 export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
   {
@@ -69,7 +70,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
-        <IonLabel>{row.original.dateOfRequest}</IonLabel>
+        <IonLabel>{dayjs(row.original.dateOfRequest).format("YYYY-MMM-DD").toUpperCase()}</IonLabel>
       </div>
     ),
   },

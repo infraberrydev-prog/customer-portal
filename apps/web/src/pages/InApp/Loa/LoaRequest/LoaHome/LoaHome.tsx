@@ -8,6 +8,7 @@ import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { useAuthStore } from "stores/global/auth";
 import { getMembers } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface LoaHomeProps {
   updateSwiperHeight?: () => void;
@@ -48,10 +49,6 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
     }
   };
 
-  // useEffect(() => {
-  //   console.log(loaRequestor, "--testselected");
-  // }, [loaRequestor, setLoaRequestor]);
-
   const isMobile = breakpoint !== "laptop";
 
   return (
@@ -82,7 +79,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
             >
               <div className="mn-flex column gap-4 button-content-wrapper align-left">
                 <IonLabel className="mn-text no-weight-16 bold">
-                  {person.name}
+                  {formatToTitleCase(person.name)}
                 </IonLabel>
                 <IonLabel className="mn-text no-weight-16 medium">
                   {person.planType}

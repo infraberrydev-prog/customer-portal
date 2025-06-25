@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getMembers } from "services/payors";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { useAuthStore } from "stores/global/auth";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface ReimbursementHomeProps {
   updateSwiperHeight?: () => void;
@@ -92,7 +93,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
             >
               <div className="mn-flex column button-content-wrapper align-left">
                 <IonLabel className="mn-text no-weight-16 bold">
-                  {person.name}
+                  {formatToTitleCase(person.name)}
                 </IonLabel>
                 <IonLabel className="mn-text no-weight-16 medium">
                   {person.planType}
