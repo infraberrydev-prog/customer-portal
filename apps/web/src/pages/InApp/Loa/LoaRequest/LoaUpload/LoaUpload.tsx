@@ -7,7 +7,7 @@ import {
   LoaRequestInfoType,
   useLoaRequestInfoStore,
 } from "../useLoaRequestInfoStore";
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { DEFAULT_MAX } from "utils/lib/validations";
@@ -37,16 +37,13 @@ const LoaUpload = () => {
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const itemsPerPage = isMobile ? 5 : 10;
-  const { 
-    page, 
-    handleSetPage, 
-    handPageClick, 
-    handleNextPage, 
-    handlePrevPage 
-  } = useMNPagination();
+  const { page, handleSetPage, handPageClick, handleNextPage, handlePrevPage } =
+    useMNPagination();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const debouncedSearchValue = useDebouncedValue(searchValue, 300);
-  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(null);
+  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(
+    null
+  );
 
   const methods = useForm<LoaUploadForm>({
     mode: "onChange",
@@ -71,17 +68,15 @@ const LoaUpload = () => {
     } as LoaRequestInfoType);
   };
 
-  const { data: procedures = [], isLoading } = useQuery({
-    queryKey: ["procedures", debouncedSearchValue],
-    queryFn: () => getProcedures(debouncedSearchValue, 100),
+  const { data: procedureResponse, isLoading } = useQuery({
+    queryKey: ["procedures", debouncedSearchValue, page],
+    queryFn: () => getProcedures(debouncedSearchValue, itemsPerPage, page),
     enabled: !!debouncedSearchValue || searchValue === "",
   });
 
-  const startIndex = (page - 1) * itemsPerPage;
-  const endIndex = startIndex + itemsPerPage;
-  const displayedProcedures = useMemo(() => {
-    return procedures.slice(startIndex, endIndex);
-  }, [procedures, page, itemsPerPage]);
+  const procedures = procedureResponse?.data ?? [];
+  const totalRows = procedureResponse?.meta?.totalNumber ?? 0;
+  const totalPages = procedureResponse?.meta?.totalPages ?? 1;
 
   return (
     <FormProvider {...methods}>
@@ -115,7 +110,7 @@ const LoaUpload = () => {
             {isLoading ? (
               <IonLabel>Loading procedures...</IonLabel>
             ) : (
-              displayedProcedures.map((procedure) => (
+              procedures.map((procedure) => (
                 <MNButton
                   key={procedure.cpt_code}
                   className={`procedure-item ${
@@ -141,9 +136,9 @@ const LoaUpload = () => {
 
           <div className="pagination-wrapper-section">
             <MNPagination
-              totalRows={procedures.length}
-              currentPage={page ?? 1}
-              totalPages={Math.ceil(procedures.length / itemsPerPage)}
+              totalRows={totalRows}
+              currentPage={page}
+              totalPages={totalPages}
               onNextPage={handleNextPage}
               onPrevPage={handlePrevPage}
               onPageClick={handPageClick}

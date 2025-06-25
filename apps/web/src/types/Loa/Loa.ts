@@ -15,9 +15,13 @@ export interface Procedure {
 }
 
 export interface ProcedureResponse {
-  success: boolean;
-  message: string;
   data: Procedure[];
+  meta: {
+    totalPages: number;
+    totalNumber: number;
+    page: number;
+    displayPage: number;
+  };
 }
 
 export interface Hospital {
