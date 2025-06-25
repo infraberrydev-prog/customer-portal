@@ -21,7 +21,7 @@ interface LoaDocument {
 }
 
 const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
-  const { 
+  const {
     confirmDetailsInfo,
     loaRequestInfo,
     loaRequestType,
@@ -45,45 +45,26 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
-          requestType: loaRequestType?.value+'s' || '',
-          policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
+          requestType: loaRequestType?.value + "s" || "",
+          policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || "",
           externalMediflexId: isDependentAccount
-            ? authUser?.profile?.id || ''
-            : selectedExternalId || '',
-          requestorExternalId: authUser?.profile.id || '',
-          procedureCode: loaRequestInfo?.cptCode || '',
-          procedureDescription: loaRequestInfo?.procedure || '',
+            ? authUser?.profile?.id || ""
+            : selectedExternalId || "",
+          requestorExternalId: authUser?.profile.id || "",
+          procedureCode: loaRequestInfo?.cptCode || "",
+          procedureDescription: loaRequestInfo?.procedure || "",
           diagnosesCode: "123123",
           diagnosesDescription: "test",
-          chiefComplaint: loaRequestInfo?.chiefComplaint || '',
+          chiefComplaint: loaRequestInfo?.chiefComplaint || "",
           facilityCode: facilityCode || 0,
           physicianCode: "1111",
-          physicianName: loaRequestInfo?.physician || '',
-          physicianSpecialization: loaRequestInfo?.specialization || '',
+          physicianName: loaRequestInfo?.physician || "",
+          physicianSpecialization: loaRequestInfo?.specialization || "",
           amount: 0,
-          coverageCode: "123123",
-          planCode: confirmDetailsInfo?.cardInformation.planType || '',
+          coverageCode: loaRequestType?.title || "",
+          planCode: confirmDetailsInfo?.cardInformation.planType || "",
         },
-        //         dto: {
-        //   requestType: loaRequestType?.title || '',
-        //   policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || '',
-        //   externalMediflexId: isDependentAccount
-        //   ? authUser?.profile?.id || ''
-        //   : selectedExternalId || '',
-        //   requestorExternalId: authUser?.profile.id || '',
-        //   procedureCode: loaRequestInfo?.cptCode || '',
-        //   procedureDescription: loaRequestInfo?.procedure || '',
-        //   diagnosesCode: "123123",
-        //   diagnosesDescription: "test",
-        //   chiefComplaint: loaRequestInfo?.chiefComplaint || '',
-        //   facilityCode: loaRequestInfo?.hospitalName || '',
-        //   physicianCode: "1111",
-        //   physicianName: loaRequestInfo?.physician || '',
-        //   physicianSpecialization: loaRequestInfo?.specialization || '',
-        //   amount: 0,
-        //   coverageCode: "123123",
-        //   planCode: confirmDetailsInfo?.cardInformation.planType || '',
-        // },
+
         fileAttachment:
           Array.isArray(loaRequestInfo?.documents) &&
           loaRequestInfo.documents.length > 0
