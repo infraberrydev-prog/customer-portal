@@ -297,7 +297,8 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                         type="button"
                         key={`${option.value}_${index}`}
                         className={`mn-search-item`}
-                        onClick={() => {
+                        onClick={(e) => {
+                          e.preventDefault();
                           handleSelect(option);
                           onChange(option);
                         }}
