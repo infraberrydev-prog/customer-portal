@@ -17,6 +17,7 @@ import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
 import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { formatToTitleCase } from "utils/lib/common";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
@@ -70,11 +71,6 @@ const ReimbursementConfirmDetails = ({
   };
 
   useEffect(() => {
-    console.log("confirmDetailsInfo--", reimbursementConfirmDetailsInfo);
-    console.log("authUser: ", authUser);
-  }, [reimbursementConfirmDetailsInfo, authUser]);
-
-  useEffect(() => {
     if (reimbursementCurrentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
       setReimbursementConfirmDetailsInfo(payorInfoDetails);
     }
@@ -104,7 +100,7 @@ const ReimbursementConfirmDetails = ({
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
                 {isDependentAccount
-                  ? reimbursementConfirmDetailsInfo.requestor.name
+                  ? formatToTitleCase(reimbursementConfirmDetailsInfo.requestor.name)
                   : memberData.fullName}
               </IonLabel>
             </div>
