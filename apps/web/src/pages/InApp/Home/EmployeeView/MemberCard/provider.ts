@@ -1,6 +1,9 @@
 import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
-import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
+import {
+  formatToTitleCase,
+  formatToTitleCaseExtensionName,
+} from "utils/lib/common";
 
 export interface MemberDataForm {
   faceUrl: string;
@@ -8,6 +11,7 @@ export interface MemberDataForm {
   firstName: string;
   middleName: string;
   lastName: string;
+  suffix: string;
   cardNumber: string;
   gender: string;
   dateOfBirth: string;
@@ -51,6 +55,7 @@ export const useMemberData = () => {
     firstName: authUser?.profile.personal.firstName || "",
     middleName: authUser?.profile.personal.middleName || "",
     lastName: authUser?.profile.personal.lastName || "",
+    suffix: authUser?.profile?.personal?.suffix || "",
     cardNumber: authUser?.profile.cardInformation.cardNumber || "",
     gender: authUser?.profile.personal.gender.description || "",
     dateOfBirth: authUser?.profile.personal.dateOfBirth || "",
@@ -101,12 +106,16 @@ export const useMemberData = () => {
     fullName: [
       formatToTitleCase(authUser?.profile?.personal?.firstName) || "",
       formatToTitleCase(
-        authUser?.profile?.personal?.middleName 
-          ? authUser?.profile?.personal?.middleName.charAt(0) + "." : "") || "",
+        authUser?.profile?.personal?.middleName
+          ? authUser?.profile?.personal?.middleName.charAt(0) + "."
+          : ""
+      ) || "",
       formatToTitleCase(authUser?.profile?.personal?.lastName) || "",
       formatToTitleCaseExtensionName(
         authUser?.profile?.personal?.suffix
-          ? authUser?.profile?.personal?.suffix : "") || "",
+          ? authUser?.profile?.personal?.suffix
+          : ""
+      ) || "",
     ].join(" "),
   };
 };

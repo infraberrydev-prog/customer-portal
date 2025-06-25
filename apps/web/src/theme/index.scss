@@ -399,10 +399,6 @@ ion-content::part(scroll) {
   }
 }
 
-.mn-search-input input::placeholder {
-  font-size: clamp(11px, 3vw, 16px);
-}
-
 .mn-card {
   border-radius: 16px;
   border-width: 1px;
