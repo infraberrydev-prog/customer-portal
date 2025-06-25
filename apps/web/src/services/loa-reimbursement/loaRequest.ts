@@ -1,6 +1,11 @@
 import dayjs from "dayjs";
 import { doPost, getRequestHeaders } from "src/api/api";
-import { iLoaListResponse, LoaDetailsResponse, Procedure, Hospital } from "types/Loa/Loa";
+import {
+  iLoaListResponse,
+  LoaDetailsResponse,
+  Hospital,
+  ProcedureResponse,
+} from "types/Loa/Loa";
 const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
 const MEMBER_SERVICE_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
@@ -91,28 +96,31 @@ export const sendLoaRequest = async (
 
 export const getProcedures = async (
   searchValue = "",
-  limit = 40
-): Promise<Procedure[]> => {
+  displayPerPage = 10,
+  pageNumber = 1
+): Promise<ProcedureResponse> => {
   const url = `${MEMBER_SERVICE_API_URL}/loa/find-procedure`;
-
   const headers = await getRequestHeaders();
-  const data = { searchValue, limit };
 
-  const response = await doPost({ url, headers, data });
+  const response = await doPost({
+    url,
+    headers,
+    data: { searchValue, displayPerPage, pageNumber },
+  });
 
-  return response.data.data as Procedure[];
+  return response.data;
 };
 
 export const getHospitalList = async ({
   searchValue,
   pageNumber,
-  displayPerPage, 
-}:{
-  searchValue: string,
-  pageNumber: number,
-  displayPerPage: number, 
+  displayPerPage,
+}: {
+  searchValue: string;
+  pageNumber: number;
+  displayPerPage: number;
 }) => {
-  const data = { 
+  const data = {
     searchValue,
     pageNumber,
     displayPerPage,
@@ -123,7 +131,7 @@ export const getHospitalList = async ({
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Hospital[];
-}
+};
 
 export const getLoaList = async ({
   externalId,
@@ -169,25 +177,24 @@ export const getLoaList = async ({
   return apiData;
 };
 
-
 export const getViewLoaDetails = async ({
+  requestorExternalId,
+  loaId,
+}: {
+  requestorExternalId: string;
+  loaId: number;
+}): Promise<LoaDetailsResponse> => {
+  const data = {
     requestorExternalId,
     loaId,
-  }: {
-    requestorExternalId: string;
-    loaId: number;
-  }): Promise<LoaDetailsResponse> => {
-    const data = {
-      requestorExternalId,
-      loaId,
-    };
-    const url = `${MEDIFLEX_USER_API}/loa/view-loa-details`;
-    const headers = await getRequestHeaders(true, "authUser", "authToken");
-    const response = await doPost({
-      url,
-      headers,
-      data,
-    });
-  
-    return response.data as LoaDetailsResponse;
+  };
+  const url = `${MEDIFLEX_USER_API}/loa/view-loa-details`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  return response.data as LoaDetailsResponse;
 };

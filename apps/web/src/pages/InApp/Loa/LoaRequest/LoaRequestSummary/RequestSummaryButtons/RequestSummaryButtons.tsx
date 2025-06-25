@@ -10,11 +10,7 @@ import {
 import { useFormsStore } from "stores/global/forms";
 
 const RequestSummaryButtons = () => {
-  const { 
-    submitLoaAPIInfo,
-    loaCurrentStep,
-    setLoaCurrentStep,
-   } =
+  const { submitLoaAPIInfo, loaCurrentStep, setLoaCurrentStep } =
     useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const { setFormLoading } = useFormsStore();
@@ -25,13 +21,15 @@ const RequestSummaryButtons = () => {
     }
 
     try {
+      setFormLoading(true);
       await sendLoaRequest(data);
-      setFormLoading(false);
       setLoaCurrentStep(loaCurrentStep + 1);
     } catch (error) {
       console.error("LOA submission failed:", error);
+    } finally {
+      setFormLoading(false);
     }
-  }
+  };
   const isMobile = breakpoint !== "laptop";
 
   return (
@@ -40,6 +38,7 @@ const RequestSummaryButtons = () => {
         size="medium"
         color="primary"
         className={!isMobile ? "desktop-continue-button" : ""}
+        isFormComponent={true}
         onClick={() => {
           handleNext(submitLoaAPIInfo);
           // setCurrentStep(currentStep + 1);

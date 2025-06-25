@@ -12,6 +12,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MemberInfo from "../LoaRequestSummary/LoaMemberInfo/MemberInfo";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
@@ -20,58 +21,59 @@ interface ConfirmDetailsProps {
 const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const { authUser, isDependentAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
-  const { 
+  const {
     selectedExternalId,
-    confirmDetailsInfo, 
+    confirmDetailsInfo,
     setConfirmDetailsInfo,
     loaCurrentStep,
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
-  // const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
-  //   ? dummyMemberDetails[3] // Directly get dependent data
-  //   : loaRequestor?.externalId !== undefined
-  //   ? dummyMemberDetails[Number(loaRequestor.externalId)]
-  //   : undefined;
-  // -1 is implemented for array indexing, POC workaround will fix when integration
   const isMobile = breakpoint !== "laptop";
 
   const { data: payorInfoDetails } = useQuery({
-    queryKey: ["GET_PAYOR_PROFILE_DETAILS", authUser?.profile?.id, selectedExternalId],
+    queryKey: [
+      "GET_PAYOR_PROFILE_DETAILS",
+      authUser?.profile?.id,
+      selectedExternalId,
+    ],
     queryFn: async () => {
-      const id = isDependentAccount ? authUser?.profile?.id : selectedExternalId;
+      const id = isDependentAccount
+        ? authUser?.profile?.id
+        : selectedExternalId;
       if (id) {
         const resp = await getPayorInfo({
           requestorExternalId: authUser?.profile?.id || "",
           memberExternalId: id || "",
         });
-      return resp.data;
+        return resp.data;
       }
-    return null;
+      return null;
     },
     refetchOnWindowFocus: false,
     retry: 1,
   });
 
   useEffect(() => {
-    if (loaCurrentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
+    if (
+      loaCurrentStep === 1 &&
+      payorInfoDetails &&
+      !isEmpty(payorInfoDetails)
+    ) {
       setConfirmDetailsInfo(payorInfoDetails);
     }
   }, [loaCurrentStep, payorInfoDetails]);
-
-  // const renderMemberFields = () => {
-  //   if (!memberDetails) {
-  //     return (
-  //       <IonLabel className="mn-text">No member details available</IonLabel>
-  //     );
-  //   }
 
   const handleNext = () => {
     setLoaCurrentStep(loaCurrentStep + 1);
   };
 
   useEffect(() => {
-    console.log("confirmDetailsInfo--", confirmDetailsInfo);
+    if (updateSwiperHeight && confirmDetailsInfo) {
+      setTimeout(() => {
+        updateSwiperHeight();
+      }, 0);
+    }
   }, [confirmDetailsInfo]);
 
   return (
@@ -90,17 +92,17 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
       </div>
       {confirmDetailsInfo && (
         <div className="mn-flex column gap-16">
-            <div className="requestor">
-              <div className="requestor-title"> Requestor </div>
-              <div className="mn-flex column requestor-content">
-                <IonLabel className="mn-text">
-                  {isDependentAccount ? "Dependent Account" : "Principal Account"}
-                </IonLabel>
-                <IonLabel className="mn-text no-weight requestor-name">
-                  {confirmDetailsInfo.requestor.name}
-                </IonLabel>
-              </div>
+          <div className="requestor">
+            <div className="requestor-title"> Requestor </div>
+            <div className="mn-flex column requestor-content">
+              <IonLabel className="mn-text">
+                {isDependentAccount ? "Dependent Account" : "Principal Account"}
+              </IonLabel>
+              <IonLabel className="mn-text no-weight requestor-name">
+                {formatToTitleCase(confirmDetailsInfo.requestor.name)}
+              </IonLabel>
             </div>
+          </div>
           <div className="mn-flex accordion member-info">
             <MNAccordionWrapper
               title="Member Information"

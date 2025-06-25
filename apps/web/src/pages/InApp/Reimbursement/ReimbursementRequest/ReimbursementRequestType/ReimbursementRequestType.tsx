@@ -3,10 +3,13 @@ import { useState } from "react";
 import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
+// import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { useQuery } from "@tanstack/react-query";
-import { getReimbursementRequestTypes } from "services/loa-reimbursement/reimbursementRequest";
+import {
+  getReimbursementRequestTypes,
+  getReimbursementRequiredDocs,
+} from "services/loa-reimbursement/reimbursementRequest";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -33,14 +36,15 @@ const ReimbursementRequestType = () => {
     setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };
 
-  const handleSelectType = (index: number) => {
+  const handleSelectType = async (index: number) => {
     setSelectedIndex(index);
     const selectedType = requestTypes[index];
+    const documents = await getReimbursementRequiredDocs(selectedType.name);
     setReimbursementRequestType({
       title: selectedType.name,
       value: selectedType.name.toLowerCase(),
       description: selectedType.description,
-      documents: Reimbursement_TYPES[index].documents,
+      documents,
     });
     setChangeReimbursementType(true);
     setUploadedDocuments(null);

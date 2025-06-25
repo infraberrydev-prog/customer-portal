@@ -81,6 +81,7 @@ import RequestReimbursementIcon from "./request-reimbursement.svg?react";
 import DatePicker from "./date-picker.svg?react";
 import VerifiedCheck from "./verified-check-icon.svg?react";
 import NoResultsLoaReimbursement from "./no-results-loa-reimbursement.svg?react";
+import OonaOtherClaim from "./oona-other-claims-icon.svg?react";
 
 export {
   MNIWatermark,
@@ -161,4 +162,5 @@ export {
   DatePicker,
   VerifiedCheck,
   NoResultsLoaReimbursement,
+  OonaOtherClaim,
 };

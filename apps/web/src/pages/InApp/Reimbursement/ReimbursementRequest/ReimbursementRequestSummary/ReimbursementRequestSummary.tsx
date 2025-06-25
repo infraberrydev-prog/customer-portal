@@ -1,5 +1,5 @@
 import "./ReimbursementRequestSummary.scss";
-import { IonLabel, IonSpinner } from "@ionic/react";
+import { IonLabel } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import {
   iSubmitReimbursementForm,
@@ -12,7 +12,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import BankInfo from "./BankInfo/BankInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
@@ -54,7 +54,6 @@ const ReimbursementRequestSummary = ({
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData();
   // console.log("documents: ", uploadedDocuments);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
     setSubmitReimbursementInfo({
@@ -98,10 +97,8 @@ const ReimbursementRequestSummary = ({
   ]);
 
   const handleNext = async (data: iSubmitReimbursementForm) => {
-    if (isSubmitting) return; // Prevent double click
-    setIsSubmitting(true);
-
     try {
+      setFormLoading(true);
       // Convert documents to base64
       const documentsWithBase64 = await Promise.all(
         data.documents.map(async (doc): Promise<ProcessedDocument> => {
@@ -230,7 +227,8 @@ const ReimbursementRequestSummary = ({
         title: "Error",
         message: errorResponse.message,
       });
-      setIsSubmitting(false);
+    } finally {
+      setFormLoading(false);
     }
   };
 
@@ -333,16 +331,9 @@ const ReimbursementRequestSummary = ({
               handleNext(submitReimbursementInfo as iSubmitReimbursementForm);
               //handleNextTest();   // for testing UI without submit request
             }}
-            disabled={isSubmitting}
+            isFormComponent={true}
           >
-            {!isSubmitting ? (
-              <IonLabel className="next-text"> Submit </IonLabel>
-            ) : (
-              <div className="mn-flex gap-4">
-                <IonSpinner color={"light"} style={{ width: 18, height: 18 }} />
-                <IonLabel className="next-text"> Submit </IonLabel>
-              </div>
-            )}
+            Submit
           </MNButton>
           <MNButton
             className={
