@@ -299,7 +299,7 @@ const ReimbursementConfirmBank = ({
           size="medium"
           color="primary"
           className={!isMobile ? "desktop-continue-button" : ""}
-          disabled={!isFormReady}
+          disabled={!isFormReady || isEmpty(reimbursementBankDetails)}
           onClick={() => handleNext()}
         >
           {" "}

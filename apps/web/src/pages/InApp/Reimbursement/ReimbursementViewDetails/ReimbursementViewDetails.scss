@@ -1,4 +1,4 @@
-.reimbursement-page {
+.reimbursement-details-page {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -10,12 +10,15 @@
   &.tablet {
     max-width: 100%;
     padding: 16px;
-
-    .reimbursement-view-details-container {
-      .mn-flex.column.w-full.gap-32 {
-        .mn-flex.gap-16.column {
-          .mn-accordion-title {
-            font-size: 14px !important;
+    .no-ellipsis {      
+      .mn-ellipsis {
+        font-size: 14px;
+      }
+      &.extend {        
+        .mn-ellipsis {
+          font-size: 14px;
+          &.loa-custom-title {
+            text-wrap: nowrap;
           }
         }
       }
@@ -47,18 +50,6 @@
         text-align: center;
       }
     }
-
-    // background-color: red;
-
-    // .mm-loa-container-swiper {
-    //   background-color: #ffffff;
-    //   border-radius: 10px;
-    //   border: solid 1px #d6d7d8;
-    //   padding: 24px 0 4px 0;
-    //   width: 100%;
-    //   // max-width: 680px;
-    //   // padding: 16px;
-    // }
   }
 }
 
