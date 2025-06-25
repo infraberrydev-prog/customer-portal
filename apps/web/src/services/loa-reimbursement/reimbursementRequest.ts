@@ -260,12 +260,14 @@ export const viewReimbursementDetails = async ({
   return apiData.data;
 };
 
-export const getReimbursementRequestTypes = async (): Promise<
-  ReimbursementTypeResponse[]
-> => {
+export const getReimbursementRequestTypes = async (
+  externalId?: string
+): Promise<ReimbursementTypeResponse[]> => {
+  if (!externalId) throw new Error("Missing externalId");
+
   const url = `${USER_API_URL}/reimbursement/get-reimbursement-request-type`;
   const headers = await getRequestHeaders();
-  const data = {};
+  const data = { externalId };
 
   const response = await doPost({ url, headers, data });
 

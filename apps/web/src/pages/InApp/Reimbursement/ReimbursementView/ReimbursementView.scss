@@ -1,4 +1,4 @@
-.reimbursement-details-page {
+.reimbursement-page {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -9,11 +9,10 @@
   &.mobile,
   &.tablet {
     max-width: 100%;
-    //max-width: fit-content;
     padding: 16px;
   }
 
-  .reimbursement-details-container {
+  .reimbursement-page-container {
     background-color: #ffffff;
     margin-top: 20px;
     display: flex;
@@ -26,16 +25,5 @@
     &.tablet {
       padding: 16px;
     }
-    // background-color: red;
-
-    // .mm-loa-container-swiper {
-    //   background-color: #ffffff;
-    //   border-radius: 10px;
-    //   border: solid 1px #d6d7d8;
-    //   padding: 24px 0 4px 0;
-    //   width: 100%;
-    //   // max-width: 680px;
-    //   // padding: 16px;
-    // }
   }
 }

@@ -1,6 +1,6 @@
 import "./ReimbursementRequestType.scss";
 import { useState } from "react";
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonSpinner } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 // import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
@@ -10,6 +10,7 @@ import {
   getReimbursementRequestTypes,
   getReimbursementRequiredDocs,
 } from "services/loa-reimbursement/reimbursementRequest";
+import { useAuthStore } from "stores/global/auth";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -20,16 +21,17 @@ const ReimbursementRequestType = () => {
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
+  const externalId = authUser?.profile?.id;
+
   const { data: requestTypes = [] } = useQuery({
-    queryKey: ["GET_REIMBURSEMENT_REQUEST_TYPES"],
-    queryFn: async () => {
-      const fetchData = await getReimbursementRequestTypes();
-      return fetchData;
-    },
+    queryKey: ["GET_REIMBURSEMENT_REQUEST_TYPES", externalId],
+    queryFn: () => getReimbursementRequestTypes(externalId),
     retry: 0,
+    enabled: !!externalId,
   });
 
   const handleNext = () => {
@@ -85,9 +87,9 @@ const ReimbursementRequestType = () => {
             </MNButton>
           ))
         ) : (
-          <IonLabel className="mn-text">
-            Loading reimbursement types...
-          </IonLabel>
+          <div className="center-spinner">
+            <IonSpinner color="primary" />
+          </div>
         )}
       </div>
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
