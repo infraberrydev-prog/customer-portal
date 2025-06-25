@@ -26,9 +26,13 @@ import {
 import { validateLoginCredentials } from "services/auth";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
-import { iFormSearchDropdownProps } from "../../../../types/Global/global";
+import {
+  iExclusionFields,
+  iFormSearchDropdownProps,
+} from "../../../../types/Global/global";
 import { alertCircleOutline } from "ionicons/icons";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
 
 export interface iLogInCredentialsForm {
   first_name: string;
@@ -39,6 +43,7 @@ export interface iLogInCredentialsForm {
   birth_year: number;
   mother_maiden_first_name: string;
   mother_maiden_last_name: string;
+  mobile_no: string;
 }
 
 interface LoginCredentialsData {
@@ -48,8 +53,9 @@ interface LoginCredentialsData {
   extension_name?: string;
   gender: string;
   birth_year: number;
-  mother_maiden_first_name: string;
-  mother_maiden_last_name: string;
+  mother_maiden_first_name?: string;
+  mother_maiden_last_name?: string;
+  mobile_no?: string;
 }
 
 const LoginCredentialsForm = () => {
@@ -59,6 +65,8 @@ const LoginCredentialsForm = () => {
   const [notVerified, setNotVerified] = useState<boolean>(false);
   const breakpoint = useBreakpoint();
   const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
+  const excludedFields: iExclusionFields | null =
+    useExclusionFieldsBySubdomain();
 
   const useFormMethods = useForm<iLogInCredentialsForm>({
     mode: "onChange",
@@ -72,6 +80,7 @@ const LoginCredentialsForm = () => {
       birth_year: undefined,
       mother_maiden_first_name: "",
       mother_maiden_last_name: "",
+      mobile_no: "",
     },
   });
   const { handleSubmit, watch } = useFormMethods;
@@ -83,8 +92,13 @@ const LoginCredentialsForm = () => {
     formValues.last_name &&
     formValues.gender &&
     formValues.birth_year &&
-    formValues.mother_maiden_first_name &&
-    formValues.mother_maiden_last_name;
+    (!excludedFields?.motherMaidenName
+      ? formValues.mother_maiden_first_name
+      : true) &&
+    (!excludedFields?.motherMaidenName
+      ? formValues.mother_maiden_last_name
+      : true) &&
+    (!excludedFields?.mobileNumber ? formValues.mobile_no : true);
 
   const onSubmit: SubmitHandler<iLogInCredentialsForm> = async (data) => {
     const loginCredentialsData: LoginCredentialsData = {
@@ -93,8 +107,13 @@ const LoginCredentialsForm = () => {
       last_name: data.last_name,
       gender: String(data.gender.value),
       birth_year: data.birth_year,
-      mother_maiden_first_name: data.mother_maiden_first_name,
-      mother_maiden_last_name: data.mother_maiden_last_name,
+      mother_maiden_first_name: excludedFields?.motherMaidenName
+        ? undefined
+        : data.mother_maiden_first_name,
+      mother_maiden_last_name: excludedFields?.motherMaidenName
+        ? undefined
+        : data.mother_maiden_last_name,
+      mobile_no: excludedFields?.mobileNumber ? undefined : data.mobile_no,
       ...(data.extension_name?.trim()
         ? { extension_name: data.extension_name }
         : {}),
@@ -255,6 +274,21 @@ const LoginCredentialsForm = () => {
     },
   };
 
+  const mobileField: MNFormInputProps = {
+    label: "Mobile Number",
+    name: "mobile_no",
+    type: "tel",
+    showRequiredMarker: true,
+    prefix: "+63",
+    rules: {
+      required: "This field is required",
+      minLength: {
+        value: 10,
+        message: "Invalid mobile number",
+      },
+    },
+  };
+
   const errorBanner = useMemo(() => {
     return notVerified ? (
       <div className="login-warning">
@@ -284,9 +318,7 @@ const LoginCredentialsForm = () => {
 
   return (
     <div
-      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${
-        notVerified ? "error-visible" : ""
-      }`}
+      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${notVerified ? "error-visible" : ""}`}
     >
       <div className="form-title-desc dark">
         <div className="form-title">{`Can't Login?`}</div>
@@ -317,16 +349,30 @@ const LoginCredentialsForm = () => {
             </div>
           </div>
 
-          <div className="cant-login-form-fields-title">
-            {" "}
-            Mother's Maiden Name{" "}
-          </div>
-          <div className="cant-login-form-fields-content">
-            <div className="cant-login-form-fields-content column">
-              <MNFormInput {...mothersFirstNameField} />
-              <MNFormInput {...mothersLastNameField} />
+          {!excludedFields?.mobileNumber && (
+            <div className="cant-login-form-fields-content">
+              <div className="cant-login-form-fields-content column">
+                <div className="mn-flex gap-16 row">
+                  <MNFormInput {...mobileField} />
+                </div>
+              </div>
             </div>
-          </div>
+          )}
+
+          {!excludedFields?.motherMaidenName && (
+            <>
+              <div className="cant-login-form-fields-title">
+                {" "}
+                Mother's Maiden Name{" "}
+              </div>
+              <div className="cant-login-form-fields-content">
+                <div className="cant-login-form-fields-content column">
+                  <MNFormInput {...mothersFirstNameField} />
+                  <MNFormInput {...mothersLastNameField} />
+                </div>
+              </div>
+            </>
+          )}
 
           <div className="submit-btn">
             <MNButton

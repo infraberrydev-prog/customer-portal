@@ -11,9 +11,13 @@ import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
+import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
+import { iExclusionFields } from "types/Global/global";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
+  const excludedFields: iExclusionFields | null =
+    useExclusionFieldsBySubdomain();
   const isStatusActive =
     authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
 
@@ -38,23 +42,23 @@ const ProfileInfoWidget = () => {
               <div className="id-name">
                 <span className="id-name-label">
                   {`${formatToTitleCase(
-                    authUser?.profile?.personal?.firstName
+                    authUser?.profile?.personal?.firstName,
                   )} 
                     ${
                       authUser?.profile?.personal?.middleName
                         ? `${formatToTitleCase(
-                            authUser.profile.personal.middleName.charAt(0)
+                            authUser.profile.personal.middleName.charAt(0),
                           )}.` // Display only the first initial of middleName
                         : ""
                     } ${formatToTitleCase(
-                    authUser?.profile?.personal?.lastName
-                  )} ${
-                    authUser?.profile?.personal?.suffix
-                      ? formatToTitleCaseExtensionName(
-                          authUser.profile.personal.suffix
-                        )
-                      : ""
-                  }`}
+                      authUser?.profile?.personal?.lastName,
+                    )} ${
+                      authUser?.profile?.personal?.suffix
+                        ? formatToTitleCaseExtensionName(
+                            authUser.profile.personal.suffix,
+                          )
+                        : ""
+                    }`}
                 </span>
                 <IonLabel className={`mn-status-container ${accountStatus}`}>
                   {startCase(accountStatus)}
@@ -64,7 +68,7 @@ const ProfileInfoWidget = () => {
               <div className="id-num-value">
                 {isStatusActive
                   ? formatCardNumber(
-                      authUser?.profile?.cardInformation.cardNumber
+                      authUser?.profile?.cardInformation.cardNumber,
                     )
                   : "-"}
               </div>
@@ -90,7 +94,7 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Extension / Suffix"
             value={formatToTitleCaseExtensionName(
-              authUser?.profile?.personal?.suffix
+              authUser?.profile?.personal?.suffix,
             )}
           />
         </div>
@@ -117,7 +121,7 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Personal Contact Number"
             value={formatContactNumber(
-              authUser?.profile?.personal?.contactNumber
+              authUser?.profile?.personal?.contactNumber,
             )}
           />
           <MNKeyValuePair
@@ -131,25 +135,27 @@ const ProfileInfoWidget = () => {
         </div>
 
         <div className="mn-flex between wrap gap-8">
-          <MNKeyValuePair
-            keyText="Mother's Maiden Name"
-            value={
-              `${
-                formatToTitleCase(
-                  authUser?.profile?.personal?.motherFirstName
-                ) || ""
-              } 
+          {!excludedFields?.motherMaidenName && (
+            <MNKeyValuePair
+              keyText="Mother's Maiden Name"
+              value={
+                `${
+                  formatToTitleCase(
+                    authUser?.profile?.personal?.motherFirstName,
+                  ) || ""
+                } 
                ${
                  formatToTitleCase(
-                   authUser?.profile?.personal?.motherMiddleName
+                   authUser?.profile?.personal?.motherMiddleName,
                  ) || ""
                } ${
-                formatToTitleCase(
-                  authUser?.profile?.personal?.motherLastName
-                ) || ""
-              }`.trim() || ""
-            }
-          />
+                 formatToTitleCase(
+                   authUser?.profile?.personal?.motherLastName,
+                 ) || ""
+               }`.trim() || ""
+              }
+            />
+          )}
           <MNKeyValuePair
             keyText="Civil Status"
             value={authUser?.profile?.personal?.civilStatus?.description}
@@ -159,6 +165,9 @@ const ProfileInfoWidget = () => {
             value={authUser?.profile?.nationality?.description}
           />
           {/* Do not remove: Empty element to match responsive layout */}
+          {excludedFields?.motherMaidenName && (
+            <MNKeyValuePair keyText="" value={" "} />
+          )}
           <MNKeyValuePair keyText="" value={" "} />
         </div>
 
