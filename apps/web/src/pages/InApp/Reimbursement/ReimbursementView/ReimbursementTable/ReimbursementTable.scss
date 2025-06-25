@@ -16,6 +16,14 @@
     }
   }
 
+  .mn-search-input input::placeholder {
+    font-size: clamp(14px, 3vw, 16px);
+  }
+
+  .searchbar-input.sc-ion-searchbar-md {
+    padding-left: 40px;
+    padding-right: 26px;
+  }
   .reimbursement-button {
     &.laptop {
       max-width: 300px;

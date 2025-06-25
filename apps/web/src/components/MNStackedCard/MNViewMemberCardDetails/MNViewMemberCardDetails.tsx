@@ -125,19 +125,24 @@ const MNViewMemberCardDetails = ({
                     <div className="mn-vmc-personal-card-info">
                       <IonLabel className="mn-vmc-member-name">
                         {formatToTitleCase(data.firstName)}{" "}
-                        {`${data.middleName ? 
-                          `${formatToTitleCase(data.middleName?.charAt(0))}.` 
-                          : ""}`}{" "}
+                        {data.middleName
+                          ? `${formatToTitleCase(data.middleName?.charAt(0))}. `
+                          : ""}
                         {formatToTitleCase(data.lastName)}
+                        {data.suffix
+                          ? ` ${formatToTitleCase(data.suffix)}`
+                          : ""}
                       </IonLabel>
+
                       <IonLabel className="mn-vmc-member-id">
                         <span>
                           {isVisible
                             ? formatCardNumber(
-                              memberAccountDetails?.cardNumber || ""
-                            ) : maskNumber(
-                              memberAccountDetails?.cardNumber || ""
-                            )}
+                                memberAccountDetails?.cardNumber || ""
+                              )
+                            : maskNumber(
+                                memberAccountDetails?.cardNumber || ""
+                              )}
                         </span>
 
                         <IonIcon
@@ -238,7 +243,7 @@ const MNViewMemberCardDetails = ({
             />
             {cards[selectedThumbnail - 1].backSrc && (
               <MNButton
-                onClick={() => 
+                onClick={() =>
                   // setShowFrontView(!showFrontView)
                   toggleFlip(selectedThumbnail - 1)
                 }
