@@ -106,8 +106,7 @@ export const useMemberData = () => {
       formatToTitleCase(authUser?.profile?.personal?.lastName) || "",
       formatToTitleCaseExtensionName(
         authUser?.profile?.personal?.suffix
-          ? authUser?.profile?.personal?.suffix.charAt(0) : "") || "",
-      authUser?.account.orgAddress.zipCode || "",
+          ? authUser?.profile?.personal?.suffix : "") || "",
     ].join(" "),
   };
 };
