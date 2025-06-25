@@ -92,21 +92,21 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
       </div>
     ),
   },
-  {
-    accessorKey: "dateOfAvailment",
-    header: "Date of Availment",
-    enableSorting: false,
-    cell: ({ row }: CustomRow<iReimbursementList>) => (
-      <div>
-        {/* <IonLabel>{row.original.dateOfAvailment}</IonLabel> */}
-        <IonLabel>
-          {dayjs(row.original.dateOfAvailment)
-            .format("YYYY-MMM-DD")
-            .toUpperCase()}
-        </IonLabel>
-      </div>
-    ),
-  },
+  // {
+  //   accessorKey: "dateOfAvailment",
+  //   header: "Date of Availment",
+  //   enableSorting: false,
+  //   cell: ({ row }: CustomRow<iReimbursementList>) => (
+  //     <div>
+  //       {/* <IonLabel>{row.original.dateOfAvailment}</IonLabel> */}
+  //       <IonLabel>
+  //         {dayjs(row.original.dateOfAvailment)
+  //           .format("YYYY-MMM-DD")
+  //           .toUpperCase()}
+  //       </IonLabel>
+  //     </div>
+  //   ),
+  // },
   {
     accessorKey: "status",
     header: "Status",

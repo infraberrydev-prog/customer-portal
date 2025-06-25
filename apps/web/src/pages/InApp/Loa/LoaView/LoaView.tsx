@@ -11,7 +11,7 @@ const LoaView = () => {
     <MNPageNavAnimation>
       <div className={`mm-view-loa-page ${breakpoint}`}>
         <IonLabel className="custom-form-name mn-font-lg bold">
-          LOA Request
+          LOA Requests
         </IonLabel>
         <div className={`mm-view-loa-container ${breakpoint}`}>
           <LoaTable />
