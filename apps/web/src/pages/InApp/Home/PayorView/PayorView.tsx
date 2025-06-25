@@ -1,13 +1,10 @@
-import { IonLabel, IonSpinner } from "@ionic/react";
-import { useAuthStore } from "../../../../stores/global/auth";
 import "./PayorView.scss";
-import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
+import { useEffect, useState } from "react";
+import { IonLabel, IonSpinner, IonIcon, IonPopover, IonContent } from "@ionic/react";
 import { compact, isEmpty } from "lodash";
-import ROUTES_URL from "../../../../routes/constants/routes";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
-import { useEffect, useState } from "react";
-import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { useAuthStore } from "../../../../stores/global/auth";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -27,6 +24,11 @@ import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStor
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { formatToTitleCase } from "utils/lib/common";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { alertCircleOutline } from "ionicons/icons";
+import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
+import ROUTES_URL from "../../../../routes/constants/routes";
+import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 
 const HOME_OPTIONS_PAYOR = [
  {
@@ -64,6 +66,29 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
   },
 ];
 
+const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
+  {
+    title: "Request Reimbursement",
+    url: ROUTES_URL.reimbursement.request,
+    logo: ReimbursementIcon,
+  },
+  {
+    title: "Request LOA",
+    url: ROUTES_URL.loa.request,
+    logo: LoaIcon,
+  },
+  {
+    title: "Submit Other Claims",
+    url: "https://myoona.ph/claim/make-a-claim/",
+    logo: LoaIcon,
+  },
+  {
+    title: "Link IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: LinkIdIcon,
+  },
+];
+
 const DEFAULT_CARD = [
   {
     type: "MemberCard",
@@ -79,6 +104,7 @@ const PayorView = () => {
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { validSubDomain } = useSubdomainValidator();
+  const { isOona } = useSubdomainStore();
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -153,9 +179,9 @@ const PayorView = () => {
   }, [memberAccountDetails]);
 
   return (
-    <div className={`employee-home ${breakpoint}`}>
-      <div className="employee-welcome-options">
-        <div className="employee-welcome-ctnr">
+    <div className={`payor-home ${breakpoint}`}>
+      <div className="payor-welcome-options">
+        <div className="payor-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
             authUser && formatToTitleCase(authUser.profile.personal.firstName)
           }!`}</IonLabel>
@@ -171,11 +197,65 @@ const PayorView = () => {
               <MNStackedCard cards={stackCards} />
             )}
           </div>
-          <div className="employee-options secondary mn-bd-color">
-            {validSubDomain ? 
-              (HOME_OPTIONS_PAYOR_SUBDOMAIN.map(
-                (option, index) => (
-                  <div className="employee-option" key={index}>
+          <div className="payor-options secondary mn-bd-color">
+            {validSubDomain ?
+            //isOona ? 
+              isOona ? (
+                HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => (
+                  <div className="payor-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={(e) => {
+                        if (index === 2) {
+                          if ((e.target as HTMLElement).closest(`#click-trigger-${index}`)) return;
+                          window.open(option.url, "_blank");
+                          return;
+                        }
+                        if (index === 3) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      <div className={`home-option-text
+                        ${isOona && 
+                        (option.title === "Request LOA") ?
+                          "break-text-loa" : 
+                          (option.title === "Link IDs") ? 
+                            "break-text-ids" : ""}`}
+                        >
+                        {option.title} 
+                        {isOona && index === 2 && (
+                          <>
+                            <IonIcon
+                              id={`click-trigger-${index}`}
+                              src={alertCircleOutline}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                const trigger = document.getElementById(`click-trigger-${index}`);
+                                trigger?.click();
+                              }}
+                            />
+                            <IonPopover
+                              trigger={`click-trigger-${index}`}
+                              mode="ios"
+                              side="bottom"
+                              alignment="center"
+                            >
+                              <IonContent className="ion-padding">
+                                For Travel, Personal Accident, Private Duty Nurse, and others.
+                              </IonContent>
+                            </IonPopover>
+                          </>
+                        )}
+                      </div>
+                    </IonLabel>
+                  </div>
+                )) 
+              ) : ( 
+                HOME_OPTIONS_PAYOR_SUBDOMAIN.map((option, index) => (
+                  <div className="payor-option" key={index}>
                     <IonLabel
                       className="home-option-title"
                       onClick={() => {
@@ -189,30 +269,28 @@ const PayorView = () => {
                       {option.title}
                     </IonLabel>
                   </div>
-                )
-              ) 
+                )) 
             ) : (
-              HOME_OPTIONS_PAYOR.map(
-                (option, index) => (
-                  <div className="employee-option" key={index}>
-                    <IonLabel
-                      className="home-option-title"
-                      onClick={() => {
-                        if (index == 0) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
-                        if (index == 1) {
-                          setRenderPage(RENDER_PAGE_IDS.dependent);
-                        }
-                        goTo(option.url);
-                      }}
-                    >
-                      <option.logo />
-                      {option.title}
-                    </IonLabel>
-                  </div>
-                )
-              ))}
+              HOME_OPTIONS_PAYOR.map((option, index) => (
+                <div className="payor-option" key={index}>
+                  <IonLabel
+                    className="home-option-title"
+                    onClick={() => {
+                      if (index == 0) {
+                        setRenderPage(RENDER_PAGE_IDS.verified);
+                      }
+                      if (index == 1) {
+                        setRenderPage(RENDER_PAGE_IDS.dependent);
+                      }
+                      goTo(option.url);
+                    }}
+                  >
+                    <option.logo />
+                    {option.title}
+                  </IonLabel>
+                </div>
+              ))
+            )}
           </div>
         </div>
         <div className="mn-flex column gap-16">
