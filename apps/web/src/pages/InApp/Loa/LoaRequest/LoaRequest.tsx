@@ -72,10 +72,10 @@ const LoaRequest = () => {
  
   }, [loaCurrentStep, loaTotalSteps]);
 
-   useEffect(() => {
-    console.log("current: ", loaCurrentStep);
-    console.log("total: ", loaTotalSteps);
-  }, [loaCurrentStep, loaTotalSteps]);
+  // useEffect(() => {
+  //   console.log("current: ", loaCurrentStep);
+  //   console.log("total: ", loaTotalSteps);
+  // }, [loaCurrentStep, loaTotalSteps]);
 
   const swiperSlides = useMemo(() => {
     return loaSteps.map((StepComponent, stepIndex) => (

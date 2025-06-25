@@ -67,10 +67,10 @@ const ReimbursementViewDetails: React.FC = () => {
         >
           <div className="mn-flex column gap-8">
             <div className="mn-flex row wrap items-center gap-8">
-              <IonLabel className="confirm-details-form-title mn-font-lg bold">
+              <IonLabel className="reimbursement-details-form-title mn-font-lg bold">
                 {reimbursementData?.claimType}
               </IonLabel>
-              <IonLabel className="confirm-details-form-title mn-font-lg bold">
+              <IonLabel className="reimbursement-details-form-title mn-font-lg bold">
                 {`#${id}`}
               </IonLabel>
             </div>
@@ -98,13 +98,13 @@ const ReimbursementViewDetails: React.FC = () => {
               />
             </div>
           )}
-          <div className="loa-request-details-container">
-            <div className="loa-request-details-container-title-section">
-              <IonLabel className="loa-request-details-container-title">
+          <div className="reimbursement-view-details-container">
+            <div className="reimbursement-view-details-container-title-section">
+              <IonLabel className="reimbursement-request-details-container-title">
                 Requestor
               </IonLabel>
             </div>
-            <div className="loa-request-details-container-content mn-flex column">
+            <div className="reimbursement-view-details-container-content mn-flex column">
               <MNKeyValuePair
                 keyText="Principal Account"
                 className="no-ellipsis"
@@ -183,7 +183,7 @@ const ReimbursementViewDetails: React.FC = () => {
               <div className="mn-flex gap-32">
                 <MNKeyValuePair
                   keyText="Extension / Suffix"
-                  className="no-ellipsis"
+                  className="no-ellipsis extend"
                   value={
                     reimbursementData?.principalDependentInfo.memberInformation
                       .suffix
