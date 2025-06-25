@@ -27,7 +27,6 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import 
   MNFormSearchAutoComplete, 
   { MNFormSearchAutoCompleteProps } 
@@ -65,8 +64,8 @@ const LoaConsultationRequest = ({
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const [isUploading, setIsUploading] = useState(false);
-  const { searchValue } = useMNTableUtil();
-  const debouncedSearchValue = useDebouncedValue(searchValue, 300);
+  const [hospitalSearchValue/*, setHospitalSearchValue*/] = useState<string>("");
+  const debouncedHospitalSearch = useDebouncedValue(hospitalSearchValue, 300);
 
   const useFormMethods = useForm<iLoaRequestForm>({
     mode: "all",
@@ -76,14 +75,15 @@ const LoaConsultationRequest = ({
   const { watch } = useFormMethods;
   const isMobile = breakpoint !== "laptop";
 
-  const { data: hospitals = [] } = useQuery({
-    queryKey: ["hospitals", debouncedSearchValue],
-    queryFn: () => getHospitalList({
-      searchValue: debouncedSearchValue, 
-      pageNumber: 1,
-      displayPerPage: 757,
-    }),
-    enabled: !!debouncedSearchValue || searchValue === "",
+  const { data: hospitals = [], isLoading } = useQuery({
+    queryKey: ["hospitals", debouncedHospitalSearch],
+    queryFn: () =>
+      getHospitalList({
+        searchValue: debouncedHospitalSearch,
+        pageNumber: 1,
+        displayPerPage: 757,
+      }),
+    enabled: typeof debouncedHospitalSearch === "string",
   });
 
   const hospitalNameField: MNFormSearchAutoCompleteProps = {
@@ -91,13 +91,11 @@ const LoaConsultationRequest = ({
     name: "hospitalName",
     type: "text",
     placeholder: "Select Hospital Name",
-    selectOptions: Object.entries(hospitals).map(([key, value]) => {
-      return {
-        value: value.facilityCode,
-        key: key,
-        label: value.facilityName,
-      };
-    }),
+    selectOptions: hospitals.map((hospital, idx) => ({
+      key: `${hospital.facilityCode}-${idx}`,
+      value: hospital.facilityCode,
+      label: hospital.facilityName,
+    })),
     rules: {
       required: "Select Hospital Name",
     },
@@ -224,10 +222,11 @@ const LoaConsultationRequest = ({
   // });
 
   useEffect(() => {
-    const searchTerm = debouncedSearchValue.toLowerCase();
-    // Exit if there's no search value or hospitals
+    // console.log("hospitals--", hospitals);
+    if (typeof debouncedHospitalSearch !== "string") return;
+    const searchTerm = debouncedHospitalSearch.toLowerCase();
     if (!searchTerm || hospitals.length === 0) return;
-  }, [hospitals, debouncedSearchValue]);
+  }, [hospitals, debouncedHospitalSearch]);
 
   return (
     <div
@@ -262,8 +261,7 @@ const LoaConsultationRequest = ({
           <div className="mn-flex gap-24 column">
             <MNFormSearchAutoComplete
               {...hospitalNameField}
-              // isFormComponent
-              // useCustomLabel={true}
+              queryLoading={isLoading}
             />
             <MNFormSelectInput
               {...specializationField}
