@@ -154,7 +154,6 @@ const LoaViewDetails: React.FC = () => {
                   value={loaDetails?.data?.requestedDate || ""}
                   useCustomStyle={true}
                 />
-                {/* {status.toLowerCase() === "declined" && ( */}
                 {loaStatus === "declined" && (
                   <MNKeyValuePair
                     className="custom-item"
@@ -163,7 +162,6 @@ const LoaViewDetails: React.FC = () => {
                     useCustomStyle={true}
                   />
                 )}
-                {/* {status.toLowerCase() === "approved" && ( */}
                 {loaStatus === "approved" && (
                   <div className="mn-flex column gap-8">
                     <IonLabel className="mn-text no-weight-16 medium">
