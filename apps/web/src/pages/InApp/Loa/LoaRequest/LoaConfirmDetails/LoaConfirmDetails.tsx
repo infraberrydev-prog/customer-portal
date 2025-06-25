@@ -12,6 +12,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MemberInfo from "../LoaRequestSummary/LoaMemberInfo/MemberInfo";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
@@ -28,12 +29,6 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
-  // const memberDetails: iLoaMemberDetails | undefined = isDependentAccount
-  //   ? dummyMemberDetails[3] // Directly get dependent data
-  //   : loaRequestor?.externalId !== undefined
-  //   ? dummyMemberDetails[Number(loaRequestor.externalId)]
-  //   : undefined;
-  // -1 is implemented for array indexing, POC workaround will fix when integration
   const isMobile = breakpoint !== "laptop";
 
   const { data: payorInfoDetails } = useQuery({
@@ -69,20 +64,9 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
     }
   }, [loaCurrentStep, payorInfoDetails]);
 
-  // const renderMemberFields = () => {
-  //   if (!memberDetails) {
-  //     return (
-  //       <IonLabel className="mn-text">No member details available</IonLabel>
-  //     );
-  //   }
-
   const handleNext = () => {
     setLoaCurrentStep(loaCurrentStep + 1);
   };
-
-  useEffect(() => {
-    console.log("confirmDetailsInfo--", confirmDetailsInfo);
-  }, [confirmDetailsInfo]);
 
   useEffect(() => {
     if (updateSwiperHeight && confirmDetailsInfo) {
@@ -115,7 +99,7 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
                 {isDependentAccount ? "Dependent Account" : "Principal Account"}
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
-                {confirmDetailsInfo.requestor.name}
+                {formatToTitleCase(confirmDetailsInfo.requestor.name)}
               </IonLabel>
             </div>
           </div>
