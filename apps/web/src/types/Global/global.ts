@@ -85,3 +85,8 @@ export interface iConfigProfileSettings {
   webBannerUrl: string;
   mobileBannerUrl: string;
 }
+
+export interface iExclusionFields {
+  motherMaidenName?: boolean;
+  mobileNumber?: boolean;
+}
