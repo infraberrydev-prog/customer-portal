@@ -1,5 +1,5 @@
 import "./MNMultiFileUploader.scss";
-import React, { useEffect, useRef, useState } from "react";
+import React, { /*useEffect,*/ useRef, useState } from "react";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import {
   IonIcon,
@@ -138,9 +138,9 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     }
   };
 
-  useEffect(() => {
-    console.log(uploadedFiles.length);
-  }, [uploadedFiles.length]);
+  // useEffect(() => {
+  //   console.log(uploadedFiles.length);
+  // }, [uploadedFiles.length]);
 
   return (
     <Controller
