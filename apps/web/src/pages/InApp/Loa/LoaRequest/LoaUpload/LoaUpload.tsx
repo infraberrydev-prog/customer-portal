@@ -1,4 +1,4 @@
-import { IonLabel, IonSearchbar } from "@ionic/react";
+import { IonLabel, IonSearchbar, IonSpinner } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import "./LoaUpload.scss";
 import { useBreakpoint } from "utils/global";
@@ -108,7 +108,9 @@ const LoaUpload = () => {
         <div className="procedure-container mn-flex column gap-16">
           <div className="procedure-table mn-flex column gap-16">
             {isLoading ? (
-              <IonLabel>Loading procedures...</IonLabel>
+              <div className="center-spinner">
+                <IonSpinner color="primary" />
+              </div>
             ) : (
               procedures.map((procedure) => (
                 <MNButton
