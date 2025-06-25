@@ -10,11 +10,11 @@
   &.tablet {
     max-width: 100%;
     padding: 16px;
-    .no-ellipsis {      
+    .no-ellipsis {
       .mn-ellipsis {
         font-size: 14px;
       }
-      &.extend {        
+      &.extend {
         .mn-ellipsis {
           font-size: 14px;
           &.loa-custom-title {
@@ -25,7 +25,7 @@
     }
   }
 
-  .reimbursement-page-container {
+  .reimbursement-details-container {
     background-color: #ffffff;
     margin-top: 20px;
     display: flex;

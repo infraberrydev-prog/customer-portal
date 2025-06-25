@@ -4,7 +4,7 @@ import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useAuthStore } from "stores/global/auth";
-import { QRCode } from "react-qrcode-logo";
+// import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
@@ -12,6 +12,7 @@ import { formatCurrency } from "../../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
 import PersonalInfo from "./PersonalInfo";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { QRCodeSVG } from "qrcode.react";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -24,7 +25,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
     <>
       <div className="mn-vmc-details-body">
         <div className="mn-vmc-qr-card">
-          <QRCode
+          {/* <QRCode
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
               .replace(":id", data.id)}`}
@@ -32,7 +33,15 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             logoWidth={50}
             logoHeight={10}
             logoPadding={2}
-          />
+          /> */}
+          {/* currently import {QRCode} from "react-qrcode-logo" is not working changed it to QRCodeSVG */}
+          <QRCodeSVG
+            value={`${APP_URL}${ROUTES_URL.member.certificate
+              .replace(/^\//, "")
+              .replace(":id", data.id)}`}
+            imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
+            size={200}
+          ></QRCodeSVG>
         </div>
         {data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
         !isEmpty(authUser?.employmentInformation) ? (
