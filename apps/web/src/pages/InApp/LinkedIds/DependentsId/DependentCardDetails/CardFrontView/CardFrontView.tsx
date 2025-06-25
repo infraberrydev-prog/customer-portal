@@ -4,9 +4,10 @@ import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { QRCode } from "react-qrcode-logo";
+// import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
+import { QRCodeSVG } from "qrcode.react";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -22,7 +23,7 @@ const CardFrontView = ({
     <>
       <div className="mn-vmc-details-body">
         <div className="mn-vmc-qr-card">
-          <QRCode
+          {/* <QRCode
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
               .replace(":id", externalId)}`}
@@ -30,7 +31,15 @@ const CardFrontView = ({
             logoWidth={50}
             logoHeight={10}
             logoPadding={2}
-          />
+          /> */}
+          {/* currently Jun 25, 2025 import {QRCode} from "react-qrcode-logo" is not working changed it to QRCodeSVG */}
+          <QRCodeSVG
+            value={`${APP_URL}${ROUTES_URL.member.certificate
+              .replace(/^\//, "")
+              .replace(":id", externalId)}`}
+            imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
+            size={200}
+          ></QRCodeSVG>
         </div>
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
         <div className="mn-flex fields">
@@ -60,9 +69,11 @@ const CardFrontView = ({
         <div className="mn-flex fields">
           <KeyValuePair
             keyText={isOona ? "Policy Number" : "Account Number"}
-            value={isOona ? 
-              data?.policyNumber?.toString() || "--"
-              : data?.accountNumber?.toString() || "--"}
+            value={
+              isOona
+                ? data?.policyNumber?.toString() || "--"
+                : data?.accountNumber?.toString() || "--"
+            }
           />
         </div>
 
