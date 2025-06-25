@@ -183,9 +183,10 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   isOona ? "Policy Number" : "Account Number"
                                 }
                                 value={
-                                  isOona 
-                                  ? dependentData?.policyNumber || "N/A"
-                                    : dependentData?.accountNumber || "N/A"}
+                                  isOona
+                                    ? dependentData?.policyNumber || "N/A"
+                                    : dependentData?.accountNumber || "N/A"
+                                }
                               />
                             </div>
 
@@ -219,10 +220,13 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Maximum Coverage Limit"
                                   value={
-                                    formatCurrency(
-                                      dependentData?.maxCoverageLimit.toString() ??
-                                        ""
-                                    ) || "N/A"
+                                    dependentData?.maxCoverageLimit !==
+                                      undefined &&
+                                    dependentData?.maxCoverageLimit !== null
+                                      ? formatCurrency(
+                                          dependentData.maxCoverageLimit.toString()
+                                        )
+                                      : "N/A"
                                   }
                                 />
                               </div>
