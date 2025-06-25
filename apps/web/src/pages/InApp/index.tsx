@@ -98,7 +98,6 @@ const InApp: FC<iInApp> = ({ children }) => {
     setSideMenuItems(isPayor ? PAYOR_NAV_ITEMS : EMPLOYEE_NAV_ITEMS);
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
     setUserAllowedUrls(isPayor ? PAYOR_ALLOWED_URLS : EMPLOYEE_ALLOWED_URLS);
-    console.log("employee: ", EMPLOYEE_NAV_ITEMS);
   }, [isPayor]);
 
   return (

@@ -4,6 +4,8 @@ import {
   iLoaListResponse,
   LoaDetailsResponse,
   Hospital,
+  Specialization,
+  Doctor,
   ProcedureResponse,
 } from "types/Loa/Loa";
 const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
@@ -113,17 +115,17 @@ export const getProcedures = async (
 
 export const getHospitalList = async ({
   searchValue,
-  pageNumber,
-  displayPerPage,
+  // pageNumber,
+  // displayPerPage,
 }: {
   searchValue: string;
-  pageNumber: number;
-  displayPerPage: number;
+  // pageNumber: number;
+  // displayPerPage: number;
 }) => {
   const data = {
     searchValue,
-    pageNumber,
-    displayPerPage,
+    // pageNumber,
+    // displayPerPage,
   };
 
   const url = `${USER_API_URL}/loa/get-facilities`;
@@ -132,6 +134,57 @@ export const getHospitalList = async ({
 
   return response.data.data as Hospital[];
 };
+
+export const getSpecializationList = async ({
+  facilityCode,
+  searchValue,
+  // pageNumber,
+  // displayPerPage, 
+}:{
+  facilityCode: string,
+  searchValue: string,
+  // pageNumber: number,
+  // displayPerPage: number, 
+}) => {
+  const data = { 
+    facilityCode,
+    searchValue,
+    // pageNumber,
+    // displayPerPage,
+  };
+  const url = `${MEDIFLEX_USER_API}/loa/get-specializations`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data.data as Specialization[];
+}
+
+export const getDoctorList = async ({
+  facilityCode,
+  specialization,
+  searchValue,
+  // pageNumber,
+  // displayPerPage, 
+}:{
+  facilityCode: string;
+  specialization: string;
+  searchValue: string,
+  // pageNumber: number,
+  // displayPerPage: number, 
+}) => {
+  const data = { 
+    facilityCode,
+    specialization,
+    searchValue,
+    // pageNumber,
+    // displayPerPage,
+  };
+  const url = `${USER_API_URL}/loa/get-physicians`;
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  return response.data.data as Doctor[];
+}
 
 export const getLoaList = async ({
   externalId,
