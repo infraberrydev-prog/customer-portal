@@ -29,10 +29,23 @@ export interface Hospital {
   facilityName: string;
 }
 
-export interface HospitalResponse {
-  success: boolean;
-  message: string;
-  data: Hospital[];
+export interface Specialization {
+  id: number;
+  code: string;
+  description: string;
+}
+
+export interface Doctor {
+  externalId: string;
+  prc: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  birthDate: string;
+  gender: string;
+  email: string;
+  mobileNumber: string;
 }
 
 export interface iLoaList {

@@ -2,20 +2,11 @@ import { IonLabel } from "@ionic/react";
 import "./LoaConsultationRequest.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { 
-  useEffect, 
+  // useEffect, 
   useState 
 } from "react";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { FormProvider, useForm } from "react-hook-form";
-import {
-  MNFormSelectInput,
-  MNFormSelectInputProps,
-} from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import {
-  // HOSPITAL_DUMMY,
-  SPECIALIZATION_DUMMY,
-  PHYSICIAN_DUMMY,
-} from "../dummy";
 import {
   MNFormTextArea,
   MNFormTextAreaProps,
@@ -33,7 +24,12 @@ import
 from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { useQuery } from "@tanstack/react-query";
-import { getHospitalList } from "services/loa-reimbursement/loaRequest";
+import { 
+  getHospitalList,
+  getSpecializationList,
+  getDoctorList,
+} from "services/loa-reimbursement/loaRequest";
+import { isEmpty } from "lodash";
 
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
@@ -64,8 +60,13 @@ const LoaConsultationRequest = ({
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const [isUploading, setIsUploading] = useState(false);
+
   const [hospitalSearchValue/*, setHospitalSearchValue*/] = useState<string>("");
   const debouncedHospitalSearch = useDebouncedValue(hospitalSearchValue, 300);
+  const [specializationSearchValue/*, setSpecializationSearchValue*/] = useState<string>("");
+  const debouncedSpecializationSearch = useDebouncedValue(specializationSearchValue, 300);
+  const [physicianSearchValue/*, setHospitalSearchValue*/] = useState<string>("");
+  const debouncedPhysicianSearch = useDebouncedValue(physicianSearchValue, 300);
 
   const useFormMethods = useForm<iLoaRequestForm>({
     mode: "all",
@@ -75,15 +76,65 @@ const LoaConsultationRequest = ({
   const { watch } = useFormMethods;
   const isMobile = breakpoint !== "laptop";
 
-  const { data: hospitals = [], isLoading } = useQuery({
+  const formValues = watch();
+  const isFormValid =
+    formValues.hospitalName &&
+    formValues.specialization &&
+    formValues.physician &&
+    // formValues.dateOfAvailment &&
+    formValues.chiefComplaint &&
+    (loaRequestType?.value === "procedure"
+      ? formValues.documents?.length > 0
+      : true);
+
+  const { 
+    data: hospitals = [],
+    isLoading: isLoadingHospitals,
+  } = useQuery({
     queryKey: ["hospitals", debouncedHospitalSearch],
     queryFn: () =>
       getHospitalList({
         searchValue: debouncedHospitalSearch,
-        pageNumber: 1,
-        displayPerPage: 757,
+        // pageNumber: 1,
+        // displayPerPage: 757,
       }),
     enabled: typeof debouncedHospitalSearch === "string",
+  });
+
+  const { 
+    data: specializations = [],
+    isLoading: isLoadingSpecializations,
+  } = useQuery({
+    queryKey: ["specializations", debouncedSpecializationSearch],
+    queryFn: () => getSpecializationList({
+      facilityCode: formValues?.hospitalName?.value?.toString() || "",
+      //facilityCode: "880000000009092",
+      searchValue: debouncedSpecializationSearch, 
+      // pageNumber: 1,
+      // displayPerPage: 258,
+    }),
+    enabled: typeof debouncedSpecializationSearch === "string" 
+             && !isEmpty(formValues?.hospitalName?.value)
+             && !!isEmpty(formValues?.specialization?.value),
+  });
+
+  const { 
+    data: physicians = [],
+    isLoading: isLoadingPhysicians,
+  } = useQuery({
+    queryKey: ["physicians", debouncedPhysicianSearch],
+    queryFn: () => getDoctorList({
+      facilityCode: formValues?.hospitalName?.value?.toString() || "",
+      //facilityCode: "880000000009092",
+      specialization: formValues.specialization.label.toString() || "",
+      //specialization: "INTERNAL MEDICINE",
+      searchValue: debouncedPhysicianSearch, 
+      // pageNumber: 1,
+      // displayPerPage: 10,
+    }),
+    enabled: typeof debouncedPhysicianSearch === "string"
+             && !isEmpty(formValues?.specialization?.value)
+             && !!isEmpty(formValues?.physician?.value),
   });
 
   const hospitalNameField: MNFormSearchAutoCompleteProps = {
@@ -91,11 +142,14 @@ const LoaConsultationRequest = ({
     name: "hospitalName",
     type: "text",
     placeholder: "Select Hospital Name",
-    selectOptions: hospitals.map((hospital, idx) => ({
-      key: `${hospital.facilityCode}-${idx}`,
-      value: hospital.facilityCode,
-      label: hospital.facilityName,
-    })),
+    selectOptions: hospitals
+      .slice(0, 20)
+      .map((hospital, idx) => ({
+        key: `${hospital.facilityCode}-${idx}`,
+        value: hospital.facilityCode,
+        label: hospital.facilityName,
+      })
+    ),
     rules: {
       required: "Select Hospital Name",
     },
@@ -103,18 +157,20 @@ const LoaConsultationRequest = ({
     updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
-  const specializationField: MNFormSelectInputProps = {
+  const specializationField: MNFormSearchAutoCompleteProps = {
     label: "Doctor's Specialization",
     name: "specialization",
     type: "text",
     placeholder: "Select Doctor's Specialization",
-    selectOptions: Object.entries(SPECIALIZATION_DUMMY).map(([key, value]) => {
-      return {
-        value: value.id,
-        key: key,
-        label: value.name,
-      };
-    }),
+    disabled: !!isEmpty(formValues.hospitalName?.value),
+    selectOptions: specializations
+      .slice(0, 20)
+      .map((special, idx) => ({
+        key: `${special.id}-${idx}`,
+        value: special.code,
+        label: special.description,
+      })
+    ),
     rules: {
       required: "Select Specialization",
     },
@@ -123,18 +179,23 @@ const LoaConsultationRequest = ({
     updateSwiperHeight: () => updateSwiperHeight?.(),
   };
 
-  const physicianField: MNFormSelectInputProps = {
+  const physicianField: MNFormSearchAutoCompleteProps = {
     label: "Physician",
     name: "physician",
     type: "text",
     placeholder: "Select Physician",
-    selectOptions: Object.entries(PHYSICIAN_DUMMY).map(([key, value]) => {
-      return {
-        value: value.id,
-        key: key,
-        label: value.name,
-      };
-    }),
+    disabled: !!isEmpty(formValues.specialization?.value),
+    selectOptions: physicians
+      .slice(0, 20)
+      .map((doctor, idx) => ({
+      key: `${doctor.externalId}-${idx}`,
+        value: doctor.externalId,
+        label: doctor?.firstName + " " + 
+              doctor?.middleName + " " + 
+              doctor?.lastName + " " + 
+              doctor?.suffix,
+      })
+    ),
     rules: {
       required: "Select Physician",
     },
@@ -187,17 +248,6 @@ const LoaConsultationRequest = ({
   //   showRequiredMarker: true,
   // };
 
-  const formValues = watch();
-  const isFormValid =
-    formValues.hospitalName &&
-    formValues.specialization &&
-    formValues.physician &&
-    // formValues.dateOfAvailment &&
-    formValues.chiefComplaint &&
-    (loaRequestType?.value === "procedure"
-      ? formValues.documents?.length > 0
-      : true);
-
   const handleNext = () => {
     const formData = useFormMethods.getValues();
     const loaRequestInfoData = {
@@ -220,13 +270,6 @@ const LoaConsultationRequest = ({
   // useEffect(() => {
   //   console.log("loaRequestInfo--", formData.hospitalName.label);
   // });
-
-  useEffect(() => {
-    // console.log("hospitals--", hospitals);
-    if (typeof debouncedHospitalSearch !== "string") return;
-    const searchTerm = debouncedHospitalSearch.toLowerCase();
-    if (!searchTerm || hospitals.length === 0) return;
-  }, [hospitals, debouncedHospitalSearch]);
 
   return (
     <div
@@ -261,17 +304,15 @@ const LoaConsultationRequest = ({
           <div className="mn-flex gap-24 column">
             <MNFormSearchAutoComplete
               {...hospitalNameField}
-              queryLoading={isLoading}
+              queryLoading={isLoadingHospitals}
             />
-            <MNFormSelectInput
+            <MNFormSearchAutoComplete
               {...specializationField}
-              isFormComponent
-              useCustomLabel={true}
+              queryLoading={isLoadingSpecializations}
             />
-            <MNFormSelectInput
+            <MNFormSearchAutoComplete
               {...physicianField}
-              isFormComponent
-              useCustomLabel={true}
+              queryLoading={isLoadingPhysicians}
             />
             {/* <MNFormDateInputV2
               {...dateOfAvailmentField}
