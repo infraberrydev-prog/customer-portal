@@ -277,7 +277,7 @@ const LoaTable = () => {
       onNextPage={handleNextPage}
       onPrevPage={handlePrevPage}
       onPageClick={handPageClick}
-      displayPerPage={10}
+      displayPerPage={filter.displayPerPage}
     />
   );
 

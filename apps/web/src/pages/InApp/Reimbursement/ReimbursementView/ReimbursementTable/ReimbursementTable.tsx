@@ -208,8 +208,8 @@ const ReimbursementTable = () => {
     goTo(
       ROUTES_URL.reimbursement.viewDetails.replace(
         ":id",
-        loa.reimbursementId.toString()
-      )
+        loa.reimbursementId.toString(),
+      ),
     );
   };
 
@@ -352,7 +352,7 @@ const ReimbursementTable = () => {
       onNextPage={handleNextPage}
       onPrevPage={handlePrevPage}
       onPageClick={handPageClick}
-      displayPerPage={10}
+      displayPerPage={filter.displayPerPage}
     />
   );
 
