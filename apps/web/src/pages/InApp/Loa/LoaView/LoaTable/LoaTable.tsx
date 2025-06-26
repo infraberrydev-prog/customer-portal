@@ -319,7 +319,11 @@ const LoaTable = () => {
               >
                 <div className="mn-flex column gap-4 button-content-wrapper align-left">
                   <IonLabel className="mn-text no-weight-16 bold">
-                    {`${loa.coverageType} #${loa.loaId}`}
+                    {`${loa.coverageType} ${
+                      loa.loaNumber !== "-"
+                        ? `#${loa.loaNumber}`
+                        : loa.loaNumber
+                    }`}
                   </IonLabel>
                   <IonLabel className="medium mn-key-text-no-weight ellipsis">
                     {loa.memberName}
@@ -328,7 +332,9 @@ const LoaTable = () => {
                     {loa.accountType}
                   </IonLabel>
                   <IonLabel className="medium mn-key-text-no-weight">
-                    {loa.dateOfRequest}
+                    {dayjs(loa.dateOfRequest)
+                      .format("DD-MMM-YYYY")
+                      .toUpperCase()}
                   </IonLabel>
                 </div>
                 <IonLabel
