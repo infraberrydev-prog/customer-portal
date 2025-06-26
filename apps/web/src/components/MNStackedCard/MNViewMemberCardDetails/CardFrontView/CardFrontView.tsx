@@ -122,15 +122,15 @@ console.log("authUser: ", authUser);
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Plan"}
-                    // value={memberAccountDetails?.planType || "--"}
-                    value={"OONA GLOBAL SHIELD PLATINUM"}
+                    value={memberAccountDetails?.planType || "--"}
+                    // value={"OONA GLOBAL SHIELD PLATINUM"}
                 />                  
                 </div>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    // value={memberAccountDetails?.planType || "--"}
-                    value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
+                    value={memberAccountDetails?.planType || "--"}
+                    // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                 />                  
                 </div>
                 <div className="mn-flex fields">
