@@ -94,7 +94,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
 
       if (invalidFiles.length > 0) {
         return `Invalid file${invalidFiles.length > 1 ? "s" : ""}${
-          invalidFiles.length > 1 ? ` (${invalidFiles.join(", ")})` : ""
+          files.length > 1 ? ` (${invalidFiles.join(", ")})` : ""
         }.`;
       }
     }
@@ -193,11 +193,14 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
             }
           } else {
             setErrorMessage(validationError);
-            setError(name, { type: "manual", message: validationError });
 
             setTimeout(() => {
               updateSwiperHeight?.();
             }, 300);
+          }
+
+          if (!uploadedFiles.length && validationError !== true) {
+            setError(name, { type: "manual", message: validationError });
           }
 
           // Clear file input value after each upload
