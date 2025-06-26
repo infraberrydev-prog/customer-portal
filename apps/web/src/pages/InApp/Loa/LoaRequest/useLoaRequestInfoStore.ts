@@ -131,6 +131,9 @@ export interface State {
   facilityCode: number;
   setFacilityCode: (facilityCode: number) => void;
 
+  physicianCode: string | null;
+  setPhysicianCode: (physicianCode: string | null) => void;
+
   loaTotalSteps: number;
   setLoaTotalSteps: (loaTotalSteps: number) => void;
 
@@ -180,6 +183,9 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   facilityCode: 0,
   setFacilityCode: (facilityCode: number) => set({ facilityCode }),
 
+  physicianCode: null,
+  setPhysicianCode: (physicianCode: string | null) => set({ physicianCode }),
+
   loaTotalSteps: 0,
   setLoaTotalSteps: (loaTotalSteps: number) => set({ loaTotalSteps }),
 
@@ -197,6 +203,7 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
       loaSteps: [],
       changeProcedureType: false,
       facilityCode: 0,
+      physicianCode: null,
       loaCurrentStep: 0,
       loaTotalSteps: 0,
     }),

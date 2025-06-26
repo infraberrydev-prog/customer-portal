@@ -52,6 +52,7 @@ const LoaConsultationRequest = ({
     setChangeProcedureType,
     loaCurrentStep,
     setFacilityCode,
+    setPhysicianCode,
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
@@ -179,7 +180,7 @@ const LoaConsultationRequest = ({
     disabled: !!isEmpty(formValues.specialization?.value),
     selectOptions: physicians.slice(0, 20).map((doctor, idx) => ({
       key: `${doctor.externalId}-${idx}`,
-      value: doctor.externalId,
+      value: doctor.externalId.toString(),
       label:
         doctor?.firstName +
         " " +
@@ -254,8 +255,9 @@ const LoaConsultationRequest = ({
         loaRequestType?.value === "procedure" ? formData.documents : [],
     };
 
-    console.log("loaRequestInfo--", formData.hospitalName);
+    // console.log("loaRequestInfo--", formData.specialization);
     setFacilityCode(Number(formData.hospitalName.value));
+    setPhysicianCode(formData.physician?.value?.toString() || null);
     setLoaRequestInfo(loaRequestInfoData);
     setLoaCurrentStep(loaCurrentStep + 1);
   };
@@ -276,6 +278,8 @@ const LoaConsultationRequest = ({
       previousTypeRef.current = loaRequestType?.value ?? null;
     }
   }, [loaRequestType?.value]);
+
+  console.log("loaRequestInfxzxzxo--", specializations);
 
   return (
     <div
