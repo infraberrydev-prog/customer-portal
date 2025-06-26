@@ -208,8 +208,8 @@ const ReimbursementTable = () => {
     goTo(
       ROUTES_URL.reimbursement.viewDetails.replace(
         ":id",
-        loa.reimbursementId.toString(),
-      ),
+        loa.reimbursementId.toString()
+      )
     );
   };
 
@@ -397,7 +397,7 @@ const ReimbursementTable = () => {
                   >
                     <div className="mn-flex column button-content-wrapper align-left ellipsis">
                       <IonLabel className="mn-text no-weight-16 bold">
-                        {`${reim.claimType} #${reim.claimNumber}`}
+                        {`${reim.claimType} #${reim.reimbursementId}`}
                       </IonLabel>
                       <div className="mn-flex center-details between item-center">
                         <div className="label-name">
@@ -413,7 +413,7 @@ const ReimbursementTable = () => {
                       </div>
                       <IonLabel className="medium mn-key-text-no-weight">
                         {dayjs(reim.dateOfRequest)
-                          .format("YYYY-MMM-DD")
+                          .format("DD-MMM-YYYY")
                           .toUpperCase()}
                       </IonLabel>
                     </div>
