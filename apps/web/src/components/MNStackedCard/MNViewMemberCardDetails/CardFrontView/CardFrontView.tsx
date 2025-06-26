@@ -20,7 +20,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
-
+console.log("authUser: ", authUser);
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -90,103 +90,195 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-details-title">
               Benefits Information
             </IonLabel>
-            <div className="mn-flex wrap fields">
-              <KeyValuePair
-                keyText={isOona ? "Policy Number" : "Account Number"}
-                value={
-                  isOona
-                    ? memberAccountDetails?.policyNumber?.toString() || "--"
-                    : memberAccountDetails?.accountNumber?.toString() || "--"
-                }
-              />
-            </div>
-
-            <div className="mn-flex fields">
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Coverage Start Date"
-                  value={
-                    memberAccountDetails?.coverageStartDate.toUpperCase() ||
-                    "--"
-                  }
-                />
-              </div>
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Coverage End Date"
-                  value={
-                    memberAccountDetails?.coverageEndDate.toUpperCase() || "--"
-                  }
-                />
-              </div>
-            </div>
-
-            <div className="mn-flex fields">
-              <div className="col-6">
-                <KeyValuePair
-                  keyText={isOona ? "Plan" : "Plan Type"}
-                  value={memberAccountDetails?.planType || "--"}
-                />
-              </div>
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Maximum Coverage Limit"
-                  value={
-                    memberAccountDetails?.maxCoverageLimit
-                      ? `${formatCurrency(
-                          memberAccountDetails?.maxCoverageLimit.toString() ??
-                            ""
-                        )}`
-                      : "--"
-                  }
-                />
-              </div>
-            </div>
-
-            <div className="mn-flex fields">
-              <div className="col-6">
-                <KeyValuePair
-                  keyText="Account Type"
-                  value={
-                    isOona
-                      ? memberAccountDetails?.accountType === "Primary"
-                        ? "Principal"
-                        : memberAccountDetails?.accountType
-                      : memberAccountDetails?.accountType
-                  }
-                />
-              </div>
-              {!isOona && (
-                <div className="col-6">
+            {isOona ? (
+              <>
+                <div className="mn-flex wrap fields">
                   <KeyValuePair
-                    keyText="Organization Name"
-                    className="no-ellipsis"
-                    value={authUser?.account.name || "--"}
+                    keyText={"Policy Number" }
+                    value={
+                      memberAccountDetails?.policyNumber?.toString() || "--"
+                    }
                   />
                 </div>
-              )}
-              {isOona && memberAccountDetails?.accountType === "Dependent" && (
-                <div className="col-6">
-                  <KeyValuePair
-                    keyText="Relationship"
-                    className="no-ellipsis"
-                    value={memberAccountDetails?.relationship || "--"}
-                  />
-                </div>
-              )}
-            </div>
-            <div className="mn-flex fields">
-              {memberAccountDetails &&
-              memberAccountDetails.accountType === "Dependent" ? (
-                <>
-                  <div className={isOona ? "col-12" : "col-6"}>
+                <div className="mn-flex fields">
+                  <div className="col-6">
                     <KeyValuePair
-                      keyText="Principal Account"
-                      className="no-ellipsis"
-                      value={memberAccountDetails?.principalName || "--"}
+                      keyText="Coverage Start Date"
+                      value={
+                        memberAccountDetails?.coverageStartDate.toUpperCase() ||
+                        "--"
+                      }
+                    />
+                  </div>
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Coverage End Date"
+                      value={
+                        memberAccountDetails?.coverageEndDate.toUpperCase() || "--"
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="mn-flex wrap fields">
+                  <KeyValuePair
+                    keyText={"Plan"}
+                    // value={memberAccountDetails?.planType || "--"}
+                    value={"OONA GLOBAL SHIELD PLATINUM"}
+                />                  
+                </div>
+                <div className="mn-flex wrap fields">
+                  <KeyValuePair
+                    keyText={"Add-On"}
+                    // value={memberAccountDetails?.planType || "--"}
+                    value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
+                />                  
+                </div>
+                <div className="mn-flex fields">
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Account Type"
+                      value={
+                        memberAccountDetails?.accountType === "Primary"
+                          ? "Principal"
+                          : memberAccountDetails?.accountType
+                      }
+                    />
+                  </div>
+                  <div className="col-6">
+                  <KeyValuePair
+                      keyText="Maximum Coverage Limit"
+                      value={
+                        memberAccountDetails?.maxCoverageLimit
+                          ? `${formatCurrency(
+                              memberAccountDetails?.maxCoverageLimit.toString() ??
+                                ""
+                            )}`
+                          : "--"
+                      }
+                    />
+                  </div>
+                  {/* {memberAccountDetails?.accountType === "Dependent" && (
+                    <div className="col-6">
+                      <KeyValuePair
+                        keyText="Relationship"
+                        className="no-ellipsis"
+                        value={memberAccountDetails?.relationship || "--"}
+                      />
+                    </div>
+                  )} */}
+                </div>
+                <div className="mn-flex fields">
+                  {memberAccountDetails &&
+                  memberAccountDetails.accountType === "Dependent" ? (
+                    <>
+                      <div className={isOona ? "col-12" : "col-6"}>
+                        <KeyValuePair
+                          keyText="Principal Account"
+                          className="no-ellipsis"
+                          value={memberAccountDetails?.principalName || "--"}
+                        />
+                      </div>
+                      <div className="col-6">
+                        <KeyValuePair
+                          keyText="Relationship"
+                          className="no-ellipsis"
+                          value={memberAccountDetails?.relationship || "--"}
+                        />
+                      </div>
+                    </>
+                ) : (
+                  <>
+                    <div className="col-12">
+                      <IonLabel className="dependents-label">Dependents</IonLabel>
+                      {!isEmpty(memberAccountDetails?.dependentNames) ? (
+                        <>
+                          {memberAccountDetails?.dependentNames.map(
+                            (name, index) => (
+                              <KeyValuePair
+                                keyText=""
+                                value={`${name}`}
+                                key={index}
+                              />
+                            )
+                          )}
+                        </>
+                      ) : (
+                        <div>--</div>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            </>
+            ) : (
+              <>
+                <div className="mn-flex wrap fields">
+                  <KeyValuePair
+                    keyText={isOona ? "Policy Number" : "Account Number"}
+                    value={
+                      memberAccountDetails?.accountNumber?.toString() || "--"
+                    }
+                  />
+                </div>
+                <div className="mn-flex fields">
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Coverage Start Date"
+                      value={
+                        memberAccountDetails?.coverageStartDate.toUpperCase() ||
+                        "--"
+                      }
+                    />
+                  </div>
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Coverage End Date"
+                      value={
+                        memberAccountDetails?.coverageEndDate.toUpperCase() || "--"
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="mn-flex fields">
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText={isOona ? "Plan" : "Plan Type"}
+                      value={memberAccountDetails?.planType || "--"}
+                    />
+                  </div>
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Maximum Coverage Limit"
+                      value={
+                        memberAccountDetails?.maxCoverageLimit
+                          ? `${formatCurrency(
+                              memberAccountDetails?.maxCoverageLimit.toString() ??
+                                ""
+                            )}`
+                          : "--"
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="mn-flex fields">
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Account Type"
+                      value={
+                        memberAccountDetails?.accountType
+                      }
                     />
                   </div>
                   {!isOona && (
+                    <div className="col-6">
+                      <KeyValuePair
+                        keyText="Organization Name"
+                        className="no-ellipsis"
+                        value={authUser?.account.name || "--"}
+                      />
+                    </div>
+                  )}
+                  {isOona && memberAccountDetails?.accountType === "Dependent" && (
                     <div className="col-6">
                       <KeyValuePair
                         keyText="Relationship"
@@ -195,30 +287,44 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                       />
                     </div>
                   )}
-                </>
-              ) : (
-                <>
-                  <div className="col-12">
-                    <IonLabel className="dependents-label">Dependents</IonLabel>
-                    {!isEmpty(memberAccountDetails?.dependentNames) ? (
-                      <>
-                        {memberAccountDetails?.dependentNames.map(
-                          (name, index) => (
-                            <KeyValuePair
-                              keyText=""
-                              value={`${name}`}
-                              key={index}
-                            />
-                          )
+                </div>
+                <div className="mn-flex fields">
+                  {memberAccountDetails &&
+                  memberAccountDetails.accountType === "Dependent" ? (
+                    <>
+                      <div className={isOona ? "col-12" : "col-6"}>
+                        <KeyValuePair
+                          keyText="Principal Account"
+                          className="no-ellipsis"
+                          value={memberAccountDetails?.principalName || "--"}
+                        />
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="col-12">
+                        <IonLabel className="dependents-label">Dependents</IonLabel>
+                        {!isEmpty(memberAccountDetails?.dependentNames) ? (
+                          <>
+                            {memberAccountDetails?.dependentNames.map(
+                              (name, index) => (
+                                <KeyValuePair
+                                  keyText=""
+                                  value={`${name}`}
+                                  key={index}
+                                />
+                              )
+                            )}
+                          </>
+                        ) : (
+                          <div>--</div>
                         )}
-                      </>
-                    ) : (
-                      <div>--</div>
-                    )}
-                  </div>
-                </>
-              )}
-            </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
           </div>
         )}
     </>
