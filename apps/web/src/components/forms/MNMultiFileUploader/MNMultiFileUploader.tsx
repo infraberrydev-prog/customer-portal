@@ -14,6 +14,7 @@ import { MNButton } from "../../MNButton/MNButton";
 import { TrashIcon, UploadCloud } from "assets/index";
 import { formatFileSize } from "utils/lib/common";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { isCorruptFile } from "components/forms/MNMultiFileUploader/validations";
 
 export interface UploadedFile {
   id: string;
@@ -62,7 +63,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
     ...remainingProps
   } = props;
 
-  const validateFiles = (files: FileList | null) => {
+  const validateFiles = async (files: FileList | null) => {
     if (files) {
       const currentTotalSize = uploadedFiles.reduce(
         (sum, file) => sum + file.size,
@@ -79,11 +80,22 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
         return "File size too large, upload a smaller file";
       }
 
+      const invalidFiles: string[] = [];
       for (let i = 0; i < files.length; i++) {
         const file = files[i];
         if (!ALLOWED_FILE_TYPES.includes(file.type)) {
           return "File type not supported, upload a valid file format (e.g. PDF, PNG, JPG)";
         }
+
+        if (await isCorruptFile(file)) {
+          invalidFiles.push(file.name);
+        }
+      }
+
+      if (invalidFiles.length > 0) {
+        return `Invalid file${invalidFiles.length > 1 ? "s" : ""}${
+          invalidFiles.length > 1 ? ` (${invalidFiles.join(", ")})` : ""
+        }.`;
       }
     }
     return true;
@@ -149,11 +161,11 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
       defaultValue={[]}
       rules={rules}
       render={({ field: { onChange } }) => {
-        const handleInputChange = (
+        const handleInputChange = async (
           event: React.ChangeEvent<HTMLInputElement>
         ) => {
           const files = event.target.files;
-          const validationError = validateFiles(files);
+          const validationError = await validateFiles(files);
 
           if (validationError === true) {
             if (files) {
