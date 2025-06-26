@@ -160,7 +160,7 @@ const ContactInformation = () => {
     label: "Email Address",
     name: "emailAddress",
     type: "email",
-    placeholder: "email@domain.com",
+    placeholder: "email@domain.ph",
     showRequiredMarker: true,
     maxlength: DEFAULT_MAX,
     onKeyDown: (event: React.KeyboardEvent) => {
