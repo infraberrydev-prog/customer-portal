@@ -1,6 +1,6 @@
 .reimbursement-ctnr {
   .mn-table-container {
-    height: 732px;
+    min-height: 732px;
   }
   .mm-reimbursement-search {
     &.laptop {
@@ -39,7 +39,7 @@
   }
 
   .mm-reimbursement-view-button {
-    min-height: 124px;
+    min-height: max-content;
     // padding: 16px;
     --background: #ffffff;
     --border-color: #d6d7d8 !important;

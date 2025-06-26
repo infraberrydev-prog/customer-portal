@@ -158,7 +158,7 @@ const MNMultiFileUploader = (props: MNMultiFileUploaderProps) => {
           if (validationError === true) {
             if (files) {
               const newFiles = Array.from(files).map((file) => ({
-                id: `${file.name}-${Date.now()}`, // Unique ID using name and timestamp
+                id: `${file.name}`, // Unique ID using name and timestamp
                 name: file.name,
                 size: file.size,
                 file: file,

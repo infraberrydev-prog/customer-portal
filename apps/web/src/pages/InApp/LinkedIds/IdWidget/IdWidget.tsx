@@ -428,7 +428,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                     value={
                                       isOona
                                         ? !isEmpty(linkedId.policyNumber)
-                                          ? maskNumber(linkedId.policyNumber)
+                                          ? linkedId.policyNumber
                                           : "-"
                                         : !isEmpty(linkedId.accountNumber)
                                           ? maskNumber(linkedId.accountNumber)
@@ -445,6 +445,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                 value={dayjs(
                                   linkedId.dateVerified || ""
                                 ).format(DEFAULT_DATE_FORMAT)}
+                              />
+                              <MNKeyValuePair
+                                keyText=""
+                                value={" "}
                               />
                             </div>
                           ) : (

@@ -11,16 +11,33 @@
     max-width: 100%;
     padding: 16px;
     .no-ellipsis {
-      .mn-ellipsis {
-        font-size: 14px;
-      }
       &.extend {
-        .mn-ellipsis {
-          font-size: 14px;
-          &.loa-custom-title {
-            text-wrap: nowrap;
-          }
+        .loa-custom-title {
+          text-wrap: nowrap;
         }
+      }
+    }
+  }
+
+  .no-ellipsis.email {
+    width: 100%;
+  }
+
+  .member-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+
+    .no-ellipsis {
+      flex: 1 1 45%;
+      max-width: 50%;
+    }
+
+    // Apply only on laptop and up
+    @media (min-width: 769px) {
+      .second-column {
+        margin-left: auto;
       }
     }
   }

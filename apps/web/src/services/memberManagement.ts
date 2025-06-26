@@ -112,7 +112,11 @@ export interface iMemberAccountDetailsResponse {
   accountName: string;
   coverageStartDate: string;
   coverageEndDate: string;
-  planType: string; // need to verify the types on BE
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  } // need to verify the types on BE
   maxCoverageLimit: number;
   accountType: string; // need to verify the types on BE
   relationship: string;

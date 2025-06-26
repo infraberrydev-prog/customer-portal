@@ -16,6 +16,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
+import { useSubdomainStore } from "../LogIn/useSubdomainStore";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -26,6 +27,7 @@ const LoginCredentials = () => {
   const [isVerifyError, setIsVerifyError] = useState(false);
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
+  const { isOona } = useSubdomainStore();
   // TODO: refactor this - use swiper, follow the login of Login, if submit should slide to OTP screen
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -85,7 +87,7 @@ const LoginCredentials = () => {
             slidesPerView={1}
             initialSlide={renderPage}
           >
-            <SiteLogo className="login-credentials-form-logo" />
+            {!isOona && <SiteLogo className="login-credentials-form-logo" />}
             <SwiperSlide>
               <LoginCredentialsForm />
             </SwiperSlide>

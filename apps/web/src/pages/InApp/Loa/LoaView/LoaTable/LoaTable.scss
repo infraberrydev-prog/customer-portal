@@ -10,7 +10,7 @@
     color: #60656d;
   }
   .mn-table-container {
-    max-height: 732px;
+    min-height: 732px;
   }
   .mm-loa-search {
     //flex-wrap: wrap;
@@ -42,7 +42,7 @@
   }
 
   .mm-loa-view-button {
-    min-height: 124px;
+    min-height: max-content;
     // padding: 16px;
     --background: #ffffff;
     --border-color: #d6d7d8 !important;
@@ -61,6 +61,13 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .center-details {
+      width: 100%;
+      .label-name {
+        white-space: normal;
+        text-align: left;
+      }
     }
   }
 }
