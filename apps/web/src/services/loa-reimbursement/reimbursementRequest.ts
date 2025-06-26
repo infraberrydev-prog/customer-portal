@@ -89,7 +89,11 @@ export interface viewReimbursementResponse {
     cardInformation: {
       policyNumber: string;
       cardNumber: string;
-      planType: string;
+      plan: {
+        code: string;
+        description: string;
+        addOn: string;
+      }
       accountType: string;
       principalAccount: string;
       mobileNumber: string;
@@ -119,7 +123,7 @@ export const sendReimbursementRequest = async ({
   birthDate,
   policyNumber,
   cardNumber,
-  planType,
+  plan,
   accountType,
   mobileNumber,
   emailAddress,
@@ -142,7 +146,11 @@ export const sendReimbursementRequest = async ({
   birthDate: string;
   policyNumber: string;
   cardNumber: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   accountType: string;
   mobileNumber: string;
   emailAddress: string;
@@ -166,7 +174,7 @@ export const sendReimbursementRequest = async ({
     birthDate,
     policyNumber,
     cardNumber,
-    planType,
+    plan,
     accountType,
     mobileNumber,
     emailAddress,

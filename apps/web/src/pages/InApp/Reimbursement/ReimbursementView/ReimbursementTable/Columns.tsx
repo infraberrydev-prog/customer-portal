@@ -86,7 +86,7 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
       <div>
         <IonLabel>
           {dayjs(row.original.dateOfRequest)
-            .format("YYYY-MMM-DD")
+            .format("DD-MMM-YYYY")
             .toUpperCase()}
         </IonLabel>
       </div>

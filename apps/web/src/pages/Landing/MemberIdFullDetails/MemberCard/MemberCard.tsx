@@ -21,7 +21,11 @@ export interface iDependentMemberCardProps {
   logoUrl: string;
   maxCoverageLimit: string;
   name: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   relationship: string;
   watermarkLogoUrl: string;
   principalName: string;

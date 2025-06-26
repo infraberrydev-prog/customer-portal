@@ -213,7 +213,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText={isOona ? "Plan" : "Plan Type"}
-                                  value={dependentData?.planType || "N/A"}
+                                  value={dependentData?.plan?.description || "N/A"}
                                 />
                               </div>
                               <div className="col-6">

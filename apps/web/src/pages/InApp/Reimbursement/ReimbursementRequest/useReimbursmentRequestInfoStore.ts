@@ -14,7 +14,11 @@ export interface ReimbursementRequestor {
   externalId: string;
   isDependent: boolean;
   name: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   principalId: string;
 }
 
@@ -59,7 +63,11 @@ export interface iSubmitReimbursementForm {
   birthDate: string;
   policyNumber: string;
   cardNumber: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   accountType: string;
   mobileNumber: string;
   emailAddress: string;
@@ -87,7 +95,11 @@ export interface iGetReimbursementPayorInfo {
   cardInformation: {
     policyNumber: string;
     cardNumber: string;
-    planType: string;
+    plan: {
+      code: string;
+      description: string;
+      addOn: string;
+    }
     accountType: string;
     mobileNumber: string;
     emailAddress: string;

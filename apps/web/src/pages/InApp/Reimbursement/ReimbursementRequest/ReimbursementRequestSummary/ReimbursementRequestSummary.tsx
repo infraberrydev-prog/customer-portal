@@ -71,8 +71,11 @@ const ReimbursementRequestSummary = ({
         reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? "",
       cardNumber:
         reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? "",
-      planType:
-        reimbursementConfirmDetailsInfo?.cardInformation?.planType ?? "",
+      plan: {
+        code: reimbursementConfirmDetailsInfo?.cardInformation?.plan?.code ?? "",
+        description: reimbursementConfirmDetailsInfo?.cardInformation?.plan?.description ?? "",
+        addOn: reimbursementConfirmDetailsInfo?.cardInformation?.plan?.addOn ?? "",
+      },
       accountType:
         reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? "",
       mobileNumber:
@@ -159,7 +162,7 @@ const ReimbursementRequestSummary = ({
               reimbursementConfirmDetailsInfo?.memberInformation.suffix || null,
             ].join(" ") || "",
         planCode:
-          reimbursementConfirmDetailsInfo?.cardInformation.planType || "",
+          reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
@@ -199,7 +202,7 @@ const ReimbursementRequestSummary = ({
               reimbursementConfirmDetailsInfo?.memberInformation.suffix || null,
             ].join(" ") || "",
         planCode:
-          reimbursementConfirmDetailsInfo?.cardInformation.planType || "",
+          reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
