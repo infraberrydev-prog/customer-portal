@@ -428,7 +428,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                     value={
                                       isOona
                                         ? !isEmpty(linkedId.policyNumber)
-                                          ? maskNumber(linkedId.policyNumber)
+                                          ? linkedId.policyNumber
                                           : "-"
                                         : !isEmpty(linkedId.accountNumber)
                                           ? maskNumber(linkedId.accountNumber)
