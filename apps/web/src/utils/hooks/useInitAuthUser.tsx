@@ -107,7 +107,6 @@ export const useInitAuthUser = () => {
             //   includes(ALLOWED_ADMIN_ROLES_ID, role.id)
             // );
             // setAuthUser({ ...respUserDetails.data });
-            //fix from Sarath
             const filteredRoles = userRoles.filter(
               (role) => !includes(ALLOWED_ADMIN_ROLES_ID, role.id)
             );

@@ -39,7 +39,7 @@ const MemberInfo = ({ type }: { type: string }) => {
                 value={formatToTitleCase(member?.lastName)}
               />
               <MNKeyValuePair
-                className="row-item mn-flex gap-8"
+                className="row-item mn-flex gap-8 suffix-gender"
                 keyText={"Extension / Suffix"}
                 value={formatToTitleCaseExtensionName(member?.suffix)}
               />

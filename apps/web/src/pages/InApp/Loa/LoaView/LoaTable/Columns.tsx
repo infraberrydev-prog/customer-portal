@@ -46,7 +46,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
   },
   {
     accessorKey: "claimType",
-    header: "Claim Type",
+    header: "Coverage Type",
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
@@ -70,7 +70,11 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
-        <IonLabel>{dayjs(row.original.dateOfRequest).format("YYYY-MMM-DD").toUpperCase()}</IonLabel>
+        <IonLabel>
+          {dayjs(row.original.dateOfRequest)
+            .format("DD-MMM-YYYY")
+            .toUpperCase()}
+        </IonLabel>
       </div>
     ),
   },

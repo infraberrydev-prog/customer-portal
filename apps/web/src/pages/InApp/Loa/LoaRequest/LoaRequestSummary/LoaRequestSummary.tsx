@@ -9,6 +9,7 @@ import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation
 import MemberInfo from "./LoaMemberInfo/MemberInfo";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import "./LoaRequestSummary.scss";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -28,6 +29,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     setSubmitLoaAPIInfo,
     selectedExternalId,
     facilityCode,
+    physicianCode,
   } = useLoaRequestInfoStore();
   const { isDependentAccount, authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
@@ -41,11 +43,16 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     );
   };
 
+  // console.log("loaRequestInfoaaaa--", loaRequestInfo?.specialization);
+
   useEffect(() => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
-          requestType: loaRequestType?.value + "s" || "",
+          requestType: 
+          (loaRequestType?.value?.toLowerCase() === 'procedure' 
+            ? loaRequestType.value + 's' 
+            : formatToTitleCase(loaRequestType?.value)) || "",
           policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || "",
           externalMediflexId: isDependentAccount
             ? authUser?.profile?.id || ""
@@ -57,7 +64,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
           diagnosesDescription: "test",
           chiefComplaint: loaRequestInfo?.chiefComplaint || "",
           facilityCode: facilityCode || 0,
-          physicianCode: "1111",
+          physicianCode: physicianCode || "",
           physicianName: loaRequestInfo?.physician || "",
           physicianSpecialization: loaRequestInfo?.specialization || "",
           amount: 0,
