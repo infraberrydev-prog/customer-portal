@@ -24,6 +24,11 @@
       }
     }
   }
+  .suffix-gender .mn-key-text {
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
   .mn-flex.gap-8 {
     width: 100%;
   }
@@ -33,9 +38,9 @@
         color: #666668;
       }
       &.mn-key-value {
-        color: #21272A;
+        color: #21272a;
         font-weight: 600;
       }
     }
-  }  
+  }
 }

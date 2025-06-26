@@ -54,9 +54,12 @@
   .selected-procedure-container {
     border: 1px solid #c3c5c7;
     border-radius: 12px;
-    height: 80px;
     padding: 16px;
     gap: 2px;
+    min-height: 80px;
+    height: auto;
+    word-break: break-word;
+    overflow-wrap: break-word;
   }
   .no-selection {
     color: #acadb0;
