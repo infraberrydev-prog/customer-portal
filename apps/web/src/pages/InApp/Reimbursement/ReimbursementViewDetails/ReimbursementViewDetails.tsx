@@ -194,8 +194,10 @@ const ReimbursementViewDetails: React.FC = () => {
                   keyText="Gender"
                   className="no-ellipsis"
                   value={
-                    reimbursementData?.principalDependentInfo.memberInformation
-                      .gender
+                    reimbursementData?.principalDependentInfo.memberInformation.gender?.toLowerCase() ===
+                    "m"
+                      ? "Male"
+                      : "Female"
                   }
                   useCustomStyle={true}
                 />

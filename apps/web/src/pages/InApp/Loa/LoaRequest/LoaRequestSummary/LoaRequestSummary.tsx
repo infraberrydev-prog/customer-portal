@@ -29,6 +29,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     setSubmitLoaAPIInfo,
     selectedExternalId,
     facilityCode,
+    physicianCode,
   } = useLoaRequestInfoStore();
   const { isDependentAccount, authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
@@ -41,6 +42,8 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
         doc.file instanceof File
     );
   };
+
+  // console.log("loaRequestInfoaaaa--", loaRequestInfo?.specialization);
 
   useEffect(() => {
     if (confirmDetailsInfo && loaRequestInfo) {
@@ -61,7 +64,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
           diagnosesDescription: "test",
           chiefComplaint: loaRequestInfo?.chiefComplaint || "",
           facilityCode: facilityCode || 0,
-          physicianCode: "1111",
+          physicianCode: physicianCode || "",
           physicianName: loaRequestInfo?.physician || "",
           physicianSpecialization: loaRequestInfo?.specialization || "",
           amount: 0,
