@@ -162,18 +162,21 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
               {labelIcon && (
                 <IonIcon slot="start" icon={labelIcon} aria-hidden="true" />
               )}
-              {selectOptions &&
-                selectOptions.map((option, index) => {
-                  return (
-                    <IonSelectOption
-                      key={`select-option-${option.value}-${index}`}
-                      value={option.value}
-                      disabled={option.disabled}
-                    >
-                      {option.label}
-                    </IonSelectOption>
-                  );
-                })}
+              {selectOptions && selectOptions.length > 0 ? (
+                selectOptions.map((option, index) => (
+                  <IonSelectOption
+                    key={`select-option-${option.value}-${index}`}
+                    value={option.value}
+                    disabled={option.disabled}
+                  >
+                    {option.label}
+                  </IonSelectOption>
+                ))
+              ) : (
+                <IonSelectOption value="" disabled>
+                  No matches found
+                </IonSelectOption>
+              )}
             </IonSelect>
             {hasErrors && (
               <span className="mn-select-error-helper">
