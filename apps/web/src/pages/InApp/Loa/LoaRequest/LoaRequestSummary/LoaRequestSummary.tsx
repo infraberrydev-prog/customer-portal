@@ -9,6 +9,7 @@ import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation
 import MemberInfo from "./LoaMemberInfo/MemberInfo";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import "./LoaRequestSummary.scss";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -45,7 +46,10 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
-          requestType: loaRequestType?.value + "s" || "",
+          requestType: 
+          (loaRequestType?.value?.toLowerCase() === 'procedure' 
+            ? loaRequestType.value + 's' 
+            : formatToTitleCase(loaRequestType?.value)) || "",
           policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || "",
           externalMediflexId: isDependentAccount
             ? authUser?.profile?.id || ""
