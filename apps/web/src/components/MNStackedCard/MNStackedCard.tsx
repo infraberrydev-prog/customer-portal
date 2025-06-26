@@ -151,6 +151,9 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                             )}.`
                           : ""}{" "}
                         {formatToTitleCase(memberData.lastName)}
+                        {memberData.suffix
+                          ? ` ${formatToTitleCase(memberData.suffix)}`
+                          : ""}
                       </IonLabel>
                     </div>
 
