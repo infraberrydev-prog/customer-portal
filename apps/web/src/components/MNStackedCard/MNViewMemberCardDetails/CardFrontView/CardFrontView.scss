@@ -60,5 +60,12 @@
       font-weight: 400;
       font-size: 12px;
     }
+    &.wrap {
+      .mn-flex.column {
+        .mn-key-value {
+          text-wrap: auto;
+        }
+      }
+    }
   }
 }
