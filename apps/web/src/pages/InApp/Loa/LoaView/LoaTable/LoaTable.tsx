@@ -317,7 +317,7 @@ const LoaTable = () => {
                 fill="outline"
                 onClick={() => handleButtonClick(loa)}
               >
-                <div className="mn-flex column gap-4 button-content-wrapper align-left">
+                <div className="mn-flex column button-content-wrapper align-left ellipsis">
                   <IonLabel className="mn-text no-weight-16 bold">
                     {`${loa.coverageType} ${
                       loa.loaNumber !== "-"
@@ -325,9 +325,24 @@ const LoaTable = () => {
                         : loa.loaNumber
                     }`}
                   </IonLabel>
-                  <IonLabel className="medium mn-key-text-no-weight ellipsis">
-                    {loa.memberName}
-                  </IonLabel>
+                  <div className="mn-flex center-details between item-center gap-4">
+                    <div className="label-name">
+                      <IonLabel className="medium mn-key-text-no-weight">
+                        {loa.memberName}
+                      </IonLabel>
+                    </div>
+                    <IonLabel
+                      className={`mn-status-container ${
+                        loa.status.toLowerCase() === "for approval"
+                          ? "submitted"
+                          : loa.status.toLowerCase()
+                      }`}
+                    >
+                      {loa.status.toLowerCase() === "for approval"
+                        ? "submitted"
+                        : loa.status}
+                    </IonLabel>
+                  </div>
                   <IonLabel className="medium mn-key-text-no-weight">
                     {loa.accountType}
                   </IonLabel>
@@ -337,17 +352,6 @@ const LoaTable = () => {
                       .toUpperCase()}
                   </IonLabel>
                 </div>
-                <IonLabel
-                  className={`mn-status-container ${
-                    loa.status.toLowerCase() === "for approval"
-                      ? "submitted"
-                      : loa.status.toLowerCase()
-                  }`}
-                >
-                  {loa.status.toLowerCase() === "for approval"
-                    ? "submitted"
-                    : loa.status}
-                </IonLabel>
               </MNButton>
             ))}
             {pagination}

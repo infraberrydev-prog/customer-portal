@@ -120,7 +120,7 @@ const ReimbursementConfirmBank = ({
   } = useFormMethods;
 
   const chkTermsValue = watch("chkTerms");
-  const isFormReady = !isEditingBanks || (isValid && chkTermsValue);
+  const isFormReady = isValid && chkTermsValue;
 
   const accountNameField: MNFormInputProps = {
     label: "Account Name",
@@ -299,13 +299,20 @@ const ReimbursementConfirmBank = ({
           size="medium"
           color="primary"
           className={!isMobile ? "desktop-continue-button" : ""}
-          disabled={!isFormReady || isEmpty(reimbursementBankDetails)}
+          disabled={
+            isEditingBanks || isEmpty(reimbursementBankDetails)
+              ? !isFormReady
+              : false
+          }
           onClick={() => handleNext()}
         >
           {" "}
           <IonLabel className="next-text">
             {" "}
-            {isEditingBanks ? "Save" : "Next"}{" "}
+            {isEditingBanks ||
+            (!isEditingBanks && isEmpty(reimbursementBankDetails))
+              ? "Save"
+              : "Next"}{" "}
           </IonLabel>
         </MNButton>
         <MNButton

@@ -401,7 +401,7 @@ const ReimbursementTable = () => {
                       </IonLabel>
                       <div className="mn-flex center-details between item-center">
                         <div className="label-name">
-                          <IonLabel className="medium mn-key-text-no-weight test-michole">
+                          <IonLabel className="medium mn-key-text-no-weight">
                             {reim.memberName}
                           </IonLabel>
                         </div>
