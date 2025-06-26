@@ -122,14 +122,14 @@ console.log("authUser: ", authUser);
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Plan"}
-                    value={memberAccountDetails?.planType || "--"}
+                    value={memberAccountDetails?.plan?.description || "--"}
                     // value={"OONA GLOBAL SHIELD PLATINUM"}
                 />                  
                 </div>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={memberAccountDetails?.planType || "--"}
+                    value={memberAccountDetails?.plan?.description || "--"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                 />                  
                 </div>
@@ -243,7 +243,7 @@ console.log("authUser: ", authUser);
                   <div className="col-6">
                     <KeyValuePair
                       keyText={isOona ? "Plan" : "Plan Type"}
-                      value={memberAccountDetails?.planType || "--"}
+                      value={memberAccountDetails?.plan?.description || "--"}
                     />
                   </div>
                   <div className="col-6">

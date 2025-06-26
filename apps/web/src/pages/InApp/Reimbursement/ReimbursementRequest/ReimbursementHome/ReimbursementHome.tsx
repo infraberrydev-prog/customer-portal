@@ -8,7 +8,7 @@ import { getMembers } from "services/payors";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
-// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface ReimbursementHomeProps {
   updateSwiperHeight?: () => void;
@@ -19,7 +19,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { authUser } = useAuthStore();
-  // const { isOona } = useSubdomainStore();
+  const { isOona } = useSubdomainStore();
   const breakpoint = useBreakpoint();
   const {
     setReimbursementRequestor,
@@ -98,19 +98,19 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                   {formatToTitleCase(person.name)}                                    
                 </IonLabel>
                 {/* to remove when plan decriptuion is deployed */}
-                <IonLabel className="mn-text no-weight-16 medium">
+                {/* <IonLabel className="mn-text no-weight-16 medium">
                   {person.planType}
                 </IonLabel>
                 <IonLabel className="medium mn-key-text-no-weight">
                   {person.accountType}
-                </IonLabel>
-                {/* {isOona ? (
+                </IonLabel> */}
+                {isOona ? (
                   <>
                     <IonLabel className="Medium mn-key-text-no-weight">
-                      {"OONA GLOBAL SHIELD PLATINUM"}
+                      {person?.plan?.description}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
-                      {"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
+                      {person?.plan?.addOn}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {person.accountType}
@@ -119,13 +119,13 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                 ) : (
                   <>
                     <IonLabel className="mn-text no-weight-16 medium">
-                      {person.planType}
+                      {person.plan?.description}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {person.accountType}
                     </IonLabel>
                   </>
-                )} */}
+                )}
               </div>
             </MNButton>
           ))}

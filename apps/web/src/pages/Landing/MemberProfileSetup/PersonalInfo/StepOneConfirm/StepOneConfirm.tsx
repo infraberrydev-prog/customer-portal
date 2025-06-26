@@ -262,7 +262,7 @@ const StepOneConfirm = () => {
                       keyText={isOona ? "Plan" : "Plan Type"}
                       value={
                         memberProfileDetails?.memberProfile.accountDetails
-                          ?.planType
+                          ?.plan?.description
                       }
                     />
                   </div>

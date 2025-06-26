@@ -8,59 +8,63 @@ export interface iReimbursementMemberDetails {
   birthDate: string;
   policyNumber: string;
   cardNumber: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   accountType: "Principal" | "Dependent" | "Dependent (Minor)";
   mobileNumber: string;
   emailAddress: string;
 }
 
-export const dummyMemberDetails: iReimbursementMemberDetails[] = [
-  {
-    id: 1,
-    firstName: "Juan",
-    middleName: "Santos",
-    lastName: "Dela Cruz",
-    suffix: "Jr.",
-    gender: "Male",
-    birthDate: "01-JAN-1990",
-    policyNumber: "121250500001",
-    cardNumber: "3245 2359 8284 8231",
-    planType: "Gold Dollar",
-    accountType: "Principal",
-    mobileNumber: "+63 934 255 5234",
-    emailAddress: "jsantos@gmail.com",
-  },
-  {
-    id: 2,
-    firstName: "Maria",
-    middleName: "Cruz",
-    lastName: "Garcia",
-    suffix: null,
-    gender: "Female",
-    birthDate: "01-DEC-1990",
-    policyNumber: "121250510101",
-    cardNumber: "3245 2359 8284 8232",
-    planType: "Silver Peso",
-    accountType: "Dependent",
-    mobileNumber: "+63 945 123 4567",
-    emailAddress: "mgarcia@gmail.com",
-  },
-  {
-    id: 3,
-    firstName: "Antonio",
-    middleName: "Reyes",
-    lastName: "Santos",
-    suffix: null,
-    gender: "Male",
-    birthDate: "01-JAN-2000",
-    policyNumber: "121250501111",
-    cardNumber: "3245 2359 8284 8233",
-    planType: "Platinum Dollar",
-    accountType: "Dependent (Minor)",
-    mobileNumber: "+63 918 765 4321",
-    emailAddress: "asantos@gmail.com",
-  },
-];
+// export const dummyMemberDetails: iReimbursementMemberDetails[] = [
+//   {
+//     id: 1,
+//     firstName: "Juan",
+//     middleName: "Santos",
+//     lastName: "Dela Cruz",
+//     suffix: "Jr.",
+//     gender: "Male",
+//     birthDate: "01-JAN-1990",
+//     policyNumber: "121250500001",
+//     cardNumber: "3245 2359 8284 8231",
+//     planType: "Gold Dollar",
+//     accountType: "Principal",
+//     mobileNumber: "+63 934 255 5234",
+//     emailAddress: "jsantos@gmail.com",
+//   },
+//   {
+//     id: 2,
+//     firstName: "Maria",
+//     middleName: "Cruz",
+//     lastName: "Garcia",
+//     suffix: null,
+//     gender: "Female",
+//     birthDate: "01-DEC-1990",
+//     policyNumber: "121250510101",
+//     cardNumber: "3245 2359 8284 8232",
+//     planType: "Silver Peso",
+//     accountType: "Dependent",
+//     mobileNumber: "+63 945 123 4567",
+//     emailAddress: "mgarcia@gmail.com",
+//   },
+//   {
+//     id: 3,
+//     firstName: "Antonio",
+//     middleName: "Reyes",
+//     lastName: "Santos",
+//     suffix: null,
+//     gender: "Male",
+//     birthDate: "01-JAN-2000",
+//     policyNumber: "121250501111",
+//     cardNumber: "3245 2359 8284 8233",
+//     planType: "Platinum Dollar",
+//     accountType: "Dependent (Minor)",
+//     mobileNumber: "+63 918 765 4321",
+//     emailAddress: "asantos@gmail.com",
+//   },
+// ];
 
 interface ConfirmMemberDetailsFieldConfig {
   keyText: string;
@@ -83,7 +87,7 @@ export const MEMBER_FIELDS: ConfirmMemberDetailsFieldConfig[] = [
   { keyText: "Date of Birth", field: "birthDate", group: "member" },
   { keyText: "Policy Number", field: "policyNumber", group: "card" },
   { keyText: "HMO Card Number", field: "cardNumber", group: "card" },
-  { keyText: "Plan Type", field: "planType", group: "card" },
+  { keyText: "Plan Type", field: "plan", group: "card" },
   { keyText: "Account Type", field: "accountType", group: "card" },
   { keyText: "Mobile Number", field: "mobileNumber", group: "card" },
   { keyText: "Email Address", field: "emailAddress", group: "card" },
