@@ -263,11 +263,12 @@ const ReimbursementViewDetails: React.FC = () => {
               />
               <MNKeyValuePair
                 keyText="Email Address"
-                className="no-ellipsis"
-                value={
-                  reimbursementData?.principalDependentInfo.cardInformation
-                    .emailAddress
-                }
+                className="no-ellipsis email"
+                // value={
+                //   reimbursementData?.principalDependentInfo.cardInformation
+                //     .emailAddress
+                // }
+                value={"cabanerorealynkelly@yopmail.com"}
                 useCustomStyle={true}
               />
             </div>
