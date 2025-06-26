@@ -96,7 +96,7 @@ const CardFrontView = ({
           <div className="col-6">
             <KeyValuePair
               keyText={isOona ? "Plan" : "Plan Type"}
-              value={data?.planType || "--"}
+              value={data?.plan?.description || "--"}
             />
           </div>
           <div className="col-6">

@@ -108,7 +108,7 @@ const MemberInfo = ({ type }: { type: string }) => {
           <MNKeyValuePair
             className="row-item mn-flex gap-8"
             keyText={"Plan"}
-            value={formatToTitleCase(card?.planType)}
+            value={formatToTitleCase(card?.plan?.description)}
           />
           <MNKeyValuePair
             className="row-item mn-flex gap-8"

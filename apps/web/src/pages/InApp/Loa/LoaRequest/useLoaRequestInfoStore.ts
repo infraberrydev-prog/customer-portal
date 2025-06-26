@@ -7,7 +7,11 @@ export interface LoaRequestor {
   externalId: string;
   isDependent: boolean;
   name: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   principalId: string;
 }
 
@@ -50,7 +54,11 @@ export interface iGetLoaPayorInfo {
   cardInformation: {
     policyNumber: string;
     cardNumber: string;
-    planType: string;
+    plan: {
+      code: string;
+      description: string;
+      addOn: string;
+    }
     accountType: string;
     mobileNumber: string;
     emailAddress: string;
@@ -73,7 +81,11 @@ export interface iSubmitLoaForm extends LoaRequestInfoType {
   cardInformation: {
     policyNumber: string;
     cardNumber: string;
-    planType: string;
+    plan: {
+      code: string;
+      description: string;
+      addOn: string;
+    }
     accountType: string;
     mobileNumber: string;
     emailAddress: string;

@@ -257,7 +257,7 @@ const ReimbursementViewDetails: React.FC = () => {
                     className="no-ellipsis"
                     value={
                       reimbursementData?.principalDependentInfo.cardInformation
-                        .planType
+                        .plan?.description
                     }
                     useCustomStyle={true}
                   />
@@ -456,7 +456,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       className="no-ellipsis"
                       value={
                         reimbursementData?.principalDependentInfo
-                          .cardInformation.planType
+                          .cardInformation.plan?.description
                       }
                       useCustomStyle={true}
                     />

@@ -9,7 +9,7 @@ import { useAuthStore } from "stores/global/auth";
 import { getMembers } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
 import { formatToTitleCase } from "utils/lib/common";
-// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface LoaHomeProps {
   updateSwiperHeight?: () => void;
@@ -18,7 +18,7 @@ interface LoaHomeProps {
 const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const { authUser } = useAuthStore();
-  // const { isOona } = useSubdomainStore();
+  const { isOona } = useSubdomainStore();
   const breakpoint = useBreakpoint();
   const { setLoaRequestor, setSelectedExternalId, setLoaCurrentStep } =
     useLoaRequestInfoStore();
@@ -84,19 +84,19 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
                   {formatToTitleCase(person.name)}
                 </IonLabel>
                 {/* to remove when plan decriptuion is deployed */}
-                <IonLabel className="mn-text no-weight-16 medium">
+                {/* <IonLabel className="mn-text no-weight-16 medium">
                   {person.planType}
                 </IonLabel>
                 <IonLabel className="medium mn-key-text-no-weight">
                   {person.accountType}
-                </IonLabel>
-                {/* {isOona ? (
+                </IonLabel> */}
+                {isOona ? (
                   <>
                     <IonLabel className="Medium mn-key-text-no-weight">
-                      {"OONA GLOBAL SHIELD PLATINUM"}
+                      {person.plan?.description}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
-                      {"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
+                      {person.plan?.addOn}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {person.accountType}
@@ -105,13 +105,13 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
                 ) : (
                   <>
                     <IonLabel className="mn-text no-weight-16 medium">
-                      {person.planType}
+                      {person.plan?.description}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {person.accountType}
                     </IonLabel>
                   </>
-                )} */}
+                )}
               </div>
             </MNButton>
           ))}

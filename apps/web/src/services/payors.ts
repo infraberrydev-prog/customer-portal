@@ -9,7 +9,11 @@ export interface iMemberDetailsResponse {
   externalId: string;
   isDependent: boolean;
   name: string;
-  planType: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  }
   principalId: string;
 }
 
