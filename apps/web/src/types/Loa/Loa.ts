@@ -72,6 +72,8 @@ export interface LoaDetailsResponse {
   };
   data: {
     loaId: number;
+    coverageType: string;
+    loaNumber: string;
     requestedBy: {
       externalId: string;
       name: string;

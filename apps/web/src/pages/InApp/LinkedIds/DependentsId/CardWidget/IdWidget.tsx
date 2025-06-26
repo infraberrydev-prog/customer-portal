@@ -155,7 +155,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                         card.accountName &&
                         card.policyNumber &&
                         !isEmpty(card.policyNumber)
-                          ? maskNumber(card.policyNumber)
+                          ? card.policyNumber
                           : "-"
                         : card.accountName &&
                           card.accountNumber &&

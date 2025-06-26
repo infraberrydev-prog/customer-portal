@@ -99,25 +99,35 @@ const ReimbursementViewDetails: React.FC = () => {
             </div>
           )}
           <div className="reimbursement-view-details-container">
-            <div className="reimbursement-view-details-container-title-section">
+            {/* <div className="reimbursement-view-details-container-title-section">
               <IonLabel className="reimbursement-request-details-container-title">
                 Requestor
               </IonLabel>
-            </div>
-            <div className="reimbursement-view-details-container-content mn-flex column">
-              <MNKeyValuePair
-                keyText="Principal Account"
-                className="no-ellipsis"
-                value={reimbursementData?.principalDependentInfo.requestor.name}
-                useCustomStyle={true}
-              />
-              <MNKeyValuePair
-                keyText="Reimbursement Type"
-                className="no-ellipsis"
-                value={reimbursementData?.claimType}
-                useCustomStyle={true}
-              />
-            </div>
+            </div> */}
+            <MNAccordionWrapper title="Requestor" defaultOpen={true}>
+              <div className="reimbursement-view-details-container-content mn-flex column">
+                <MNKeyValuePair
+                  keyText={
+                    reimbursementData?.principalDependentInfo.requestor.accountType.toLocaleLowerCase() ===
+                    "principal"
+                      ? `${reimbursementData?.principalDependentInfo.requestor.accountType} Account`
+                      : reimbursementData?.principalDependentInfo.requestor
+                          .accountType ?? ""
+                  }
+                  className="no-ellipsis"
+                  value={
+                    reimbursementData?.principalDependentInfo.requestor.name
+                  }
+                  useCustomStyle={true}
+                />
+                <MNKeyValuePair
+                  keyText="Reimbursement Type"
+                  className="no-ellipsis"
+                  value={reimbursementData?.claimType}
+                  useCustomStyle={true}
+                />
+              </div>
+            </MNAccordionWrapper>
           </div>
 
           {reimbursementData?.status.toLowerCase() === "approved" && (
@@ -263,11 +273,12 @@ const ReimbursementViewDetails: React.FC = () => {
               />
               <MNKeyValuePair
                 keyText="Email Address"
-                className="no-ellipsis"
-                value={
-                  reimbursementData?.principalDependentInfo.cardInformation
-                    .emailAddress
-                }
+                className="no-ellipsis email"
+                // value={
+                //   reimbursementData?.principalDependentInfo.cardInformation
+                //     .emailAddress
+                // }
+                value={"cabanerorealynkelly@yopmail.com"}
                 useCustomStyle={true}
               />
             </div>

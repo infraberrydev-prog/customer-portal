@@ -3,7 +3,7 @@ import "./LoaViewDetails.scss";
 import { IonIcon, IonLabel } from "@ionic/react";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-// import dayjs from "dayjs";
+import dayjs from "dayjs";
 // import MNPreviewFile from "components/MNPreviewFile/MNPreviewFile";
 import { useParams } from "react-router-dom";
 import MNBackButton from "components/MNBackButton/MNBackButton";
@@ -112,8 +112,11 @@ const LoaViewDetails: React.FC = () => {
           <div className="loa-view-details-title-desc mn-flex gap-32 dark">
             <div className="mn-flex column gap-8">
               <IonLabel className="loa-view-details-title mn-font-lg bold">
-                {" "}
-                Procedure #{id}{" "}
+                {`${loaDetails?.data.coverageType} ${
+                  loaDetails?.data.loaNumber !== "-"
+                    ? `#${loaDetails?.data.loaNumber}`
+                    : loaDetails?.data.loaNumber
+                }`}
               </IonLabel>
               {/* <div className={` mn-status-container ${status.toLowerCase()}`}> */}
               <div className={` mn-status-container ${loaStatus}`}>
@@ -126,10 +129,10 @@ const LoaViewDetails: React.FC = () => {
             </div>
             <div className="mn-flex column w-full gap-32">
               {/* <div className="loa-request-details-container-title-section">
-                  <IonLabel className="loa-request-details-container-title">
-                    LOA Request Details
-                  </IonLabel>
-                </div> */}
+                <IonLabel className="loa-request-details-container-title">
+                  LOA Request Details
+                </IonLabel>
+              </div> */}
               <div className="loa-view-details-container-content mn-flex column gap-16">
                 <MNKeyValuePair
                   className="custom-item"
@@ -145,13 +148,23 @@ const LoaViewDetails: React.FC = () => {
                     useCustomStyle={true}
                   />
                   <IonLabel className="mn-text description">
-                    {loaDetails?.data?.requestedBy.memberType || ""} Account
+                    {loaDetails?.data?.requestedBy.memberType || ""}
+                    {loaDetails?.data?.requestedBy.memberType?.toLowerCase() ===
+                    "principal"
+                      ? " Account"
+                      : ""}
                   </IonLabel>
                 </div>
                 <MNKeyValuePair
                   className="custom-item"
                   keyText={"Requested Date"}
-                  value={loaDetails?.data?.requestedDate || ""}
+                  value={
+                    loaDetails?.data?.requestedDate
+                      ? dayjs(loaDetails.data.requestedDate)
+                          .format("DD-MMM-YYYY")
+                          .toUpperCase()
+                      : ""
+                  }
                   useCustomStyle={true}
                 />
                 {loaStatus === "declined" && (

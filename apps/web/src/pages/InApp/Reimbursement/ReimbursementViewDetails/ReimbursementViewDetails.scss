@@ -11,18 +11,16 @@
     max-width: 100%;
     padding: 16px;
     .no-ellipsis {
-      .mn-ellipsis {
-        font-size: 14px;
-      }
       &.extend {
-        .mn-ellipsis {
-          font-size: 14px;
-          &.loa-custom-title {
-            text-wrap: nowrap;
-          }
+        .loa-custom-title {
+          text-wrap: nowrap;
         }
       }
     }
+  }
+
+  .no-ellipsis.email {
+    width: 100%;
   }
 
   .reimbursement-details-container {
