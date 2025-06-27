@@ -1,6 +1,6 @@
 import { useBreakpoint } from "utils/global";
 import "./LoaViewDetails.scss";
-import { IonIcon, IonLabel } from "@ionic/react";
+import { IonIcon, IonLabel, IonSpinner } from "@ionic/react";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import dayjs from "dayjs";
@@ -28,7 +28,11 @@ const LoaViewDetails: React.FC = () => {
   const isMobile = breakpoint !== "laptop";
   const { isOona } = useSubdomainStore();
 
-  const { data: loaDetails } = useQuery({
+  const {
+    isLoading,
+    isRefetching,
+    data: loaDetails,
+  } = useQuery({
     queryKey: ["loaDetails", id],
     queryFn: () =>
       getViewLoaDetails({
@@ -105,143 +109,149 @@ const LoaViewDetails: React.FC = () => {
 
   return (
     <MNPageNavAnimation>
-      <div
-        className={`loa-view-details-container mn-flex column ${breakpoint}`}
-      >
-        <MNBackButton label="Back" />
+      {!isLoading && !isRefetching ? (
         <div
-          className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}
+          className={`loa-view-details-container mn-flex column ${breakpoint}`}
         >
-          <div className="loa-view-details-title-desc mn-flex gap-32 dark">
-            <div className="mn-flex column gap-8">
-              <IonLabel className="loa-view-details-title mn-font-lg bold">
-                {`${loaDetails?.data.coverageType} ${
-                  loaDetails?.data.loaNumber !== "-"
-                    ? `#${loaDetails?.data.loaNumber}`
-                    : loaDetails?.data.loaNumber
-                }`}
-              </IonLabel>
-              {/* <div className={` mn-status-container ${status.toLowerCase()}`}> */}
-              <div className={` mn-status-container ${loaStatus}`}>
-                {loaStatus}
-              </div>
-              {/* <IonLabel className="mn-text description">
+          <MNBackButton label="Back" />
+          <div
+            className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}
+          >
+            <div className="loa-view-details-title-desc mn-flex gap-32 dark">
+              <div className="mn-flex column gap-8">
+                <IonLabel className="loa-view-details-title mn-font-lg bold">
+                  {`${loaDetails?.data.coverageType} ${
+                    loaDetails?.data.loaNumber !== "-"
+                      ? `#${loaDetails?.data.loaNumber}`
+                      : loaDetails?.data.loaNumber
+                  }`}
+                </IonLabel>
+                {/* <div className={` mn-status-container ${status.toLowerCase()}`}> */}
+                <div className={` mn-status-container ${loaStatus}`}>
+                  {loaStatus}
+                </div>
+                {/* <IonLabel className="mn-text description">
                   {" "}
                   Review your LOA request details and submit the request.{" "}
                 </IonLabel> */}
-            </div>
-            <div className="mn-flex column w-full gap-32">
-              {/* <div className="loa-request-details-container-title-section">
+              </div>
+              <div className="mn-flex column w-full gap-32">
+                {/* <div className="loa-request-details-container-title-section">
                 <IonLabel className="loa-request-details-container-title">
                   LOA Request Details
                 </IonLabel>
               </div> */}
-              <div className="loa-view-details-container-content mn-flex column gap-16">
-                <MNKeyValuePair
-                  className="custom-item"
-                  keyText={"LOA Request Type"}
-                  value={loaDetails?.data.coverageType}
-                  useCustomStyle={true}
-                />
-                <div className="mn-flex column gap-4">
+                <div className="loa-view-details-container-content mn-flex column gap-16">
                   <MNKeyValuePair
                     className="custom-item"
-                    keyText={"Requested By"}
-                    value={loaDetails?.data?.requestedBy.name || ""}
+                    keyText={"LOA Request Type"}
+                    value={loaDetails?.data.coverageType}
                     useCustomStyle={true}
                   />
-                  <IonLabel className="mn-text description">
-                    {loaDetails?.data?.requestedBy.memberType || ""}
-                    {loaDetails?.data?.requestedBy.memberType?.toLowerCase() ===
-                    "principal"
-                      ? " Account"
-                      : ""}
-                  </IonLabel>
-                </div>
-                <MNKeyValuePair
-                  className="custom-item"
-                  keyText={"Requested Date"}
-                  value={
-                    loaDetails?.data?.requestedDate
-                      ? dayjs(loaDetails.data.requestedDate)
-                          .format("DD-MMM-YYYY")
-                          .toUpperCase()
-                      : ""
-                  }
-                  useCustomStyle={true}
-                />
-                {loaStatus === "declined" && (
-                  <MNKeyValuePair
-                    className="custom-item"
-                    keyText={"Reason for Decline"}
-                    value={loaDetails?.data?.statusReason || ""}
-                    useCustomStyle={true}
-                  />
-                )}
-                {loaStatus === "approved" && (
-                  <div className="mn-flex column gap-8">
-                    <IonLabel className="mn-text no-weight-16 medium">
-                      You can view your LOA by clicking on the “View LOA”
-                      button.
+                  <div className="mn-flex column gap-4">
+                    <MNKeyValuePair
+                      className="custom-item"
+                      keyText={"Requested By"}
+                      value={loaDetails?.data?.requestedBy.name || ""}
+                      useCustomStyle={true}
+                    />
+                    <IonLabel className="mn-text description">
+                      {loaDetails?.data?.requestedBy.memberType || ""}
+                      {loaDetails?.data?.requestedBy.memberType?.toLowerCase() ===
+                      "principal"
+                        ? " Account"
+                        : ""}
                     </IonLabel>
-                    <div className={`mn-flex row gap-4`}>
-                      <MNButton
-                        // size="medium"
-                        color="primary"
-                        fill="outline"
-                        className={breakpoint}
-                        onClick={() => {
-                          const attachments =
-                            loaDetails?.data?.requestInformation?.attachments;
-                          if (attachments && attachments.length > 0) {
-                            const latestAttachment =
-                              attachments[attachments.length - 1];
-                            window.open(latestAttachment.fileUrl, "_blank");
-                          }
-                        }}
-                      >
-                        <IonIcon className="custom-margin" icon={eyeOutline} />
-                        <IonLabel className="next-text">View LOA</IonLabel>
-                      </MNButton>
-                      <MNButton
-                        fill="outline"
-                        color="primary"
-                        className={breakpoint}
-                        // size="medium"
-                        onClick={() => {
-                          const attachments =
-                            loaDetails?.data?.requestInformation?.attachments;
-                          if (attachments && attachments.length > 0) {
-                            const latestAttachment =
-                              attachments[attachments.length - 1];
-
-                            // Create a temporary anchor element to trigger download
-                            const link = document.createElement("a");
-                            link.href = latestAttachment.fileUrl;
-                            link.download =
-                              latestAttachment.filename || "LOA_document.pdf";
-                            link.target = "_blank";
-                            document.body.appendChild(link);
-                            link.click();
-                            document.body.removeChild(link);
-                          }
-                        }}
-                      >
-                        <DownloadIcon className="custom-margin custom-style" />
-                        <IonLabel className="next-text">Download LOA</IonLabel>
-                      </MNButton>
-                    </div>
                   </div>
-                )}
-              </div>
-              <div className="mn-flex gap-16 column">
-                <MNAccordionWrapper
-                  title="LOA Request Information"
-                  defaultOpen={false}
-                >
-                  <div className="mn-flex gap-16 column">
-                    {renderLoaRequestInfo()}
-                    {/* {loaRequestType?.value === "procedure" && (
+                  <MNKeyValuePair
+                    className="custom-item"
+                    keyText={"Requested Date"}
+                    value={
+                      loaDetails?.data?.requestedDate
+                        ? dayjs(loaDetails.data.requestedDate)
+                            .format("DD-MMM-YYYY")
+                            .toUpperCase()
+                        : ""
+                    }
+                    useCustomStyle={true}
+                  />
+                  {loaStatus === "declined" && (
+                    <MNKeyValuePair
+                      className="custom-item"
+                      keyText={"Reason for Decline"}
+                      value={loaDetails?.data?.statusReason || ""}
+                      useCustomStyle={true}
+                    />
+                  )}
+                  {loaStatus === "approved" && (
+                    <div className="mn-flex column gap-8">
+                      <IonLabel className="mn-text no-weight-16 medium">
+                        You can view your LOA by clicking on the “View LOA”
+                        button.
+                      </IonLabel>
+                      <div className={`mn-flex row gap-4`}>
+                        <MNButton
+                          // size="medium"
+                          color="primary"
+                          fill="outline"
+                          className={breakpoint}
+                          onClick={() => {
+                            const attachments =
+                              loaDetails?.data?.requestInformation?.attachments;
+                            if (attachments && attachments.length > 0) {
+                              const latestAttachment =
+                                attachments[attachments.length - 1];
+                              window.open(latestAttachment.fileUrl, "_blank");
+                            }
+                          }}
+                        >
+                          <IonIcon
+                            className="custom-margin"
+                            icon={eyeOutline}
+                          />
+                          <IonLabel className="next-text">View LOA</IonLabel>
+                        </MNButton>
+                        <MNButton
+                          fill="outline"
+                          color="primary"
+                          className={breakpoint}
+                          // size="medium"
+                          onClick={() => {
+                            const attachments =
+                              loaDetails?.data?.requestInformation?.attachments;
+                            if (attachments && attachments.length > 0) {
+                              const latestAttachment =
+                                attachments[attachments.length - 1];
+
+                              // Create a temporary anchor element to trigger download
+                              const link = document.createElement("a");
+                              link.href = latestAttachment.fileUrl;
+                              link.download =
+                                latestAttachment.filename || "LOA_document.pdf";
+                              link.target = "_blank";
+                              document.body.appendChild(link);
+                              link.click();
+                              document.body.removeChild(link);
+                            }
+                          }}
+                        >
+                          <DownloadIcon className="custom-margin custom-style" />
+                          <IonLabel className="next-text">
+                            Download LOA
+                          </IonLabel>
+                        </MNButton>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="mn-flex gap-16 column">
+                  <MNAccordionWrapper
+                    title="LOA Request Information"
+                    defaultOpen={false}
+                  >
+                    <div className="mn-flex gap-16 column">
+                      {renderLoaRequestInfo()}
+                      {/* {loaRequestType?.value === "procedure" && (
                         <MNKeyValuePair
                           className="mn-flex gap-8 custom-item"
                           keyText={"Uploaded Documents"}
@@ -249,76 +259,86 @@ const LoaViewDetails: React.FC = () => {
                           value={renderDocuments()}
                         />
                       )} */}
-                  </div>
-                </MNAccordionWrapper>
-                <MNAccordionWrapper
-                  title="Member Information"
-                  defaultOpen={false}
-                >
-                  <div
-                    className={`mn-flex column ${
-                      isMobile ? "gap-8" : "gap-16"
-                    }`}
+                    </div>
+                  </MNAccordionWrapper>
+                  <MNAccordionWrapper
+                    title="Member Information"
+                    defaultOpen={false}
                   >
                     <div
-                      className={
-                        isMobile ? "mn-flex column gap-8" : "member-info-row"
-                      }
+                      className={`mn-flex column ${
+                        isMobile ? "gap-8" : "gap-16"
+                      }`}
                     >
-                      <MNKeyValuePair
-                        keyText="First Name"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.memberInformation.firstName}
-                        useCustomStyle
-                      />
-                      <MNKeyValuePair
-                        keyText="Middle Name"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.memberInformation.middleName}
-                        useCustomStyle
-                      />
-                    </div>
-
-                    <div className={isMobile ? "" : "member-info-row"}>
-                      <MNKeyValuePair
-                        keyText="Last Name"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.memberInformation.lastName}
-                        useCustomStyle
-                      />
-
-                      {!isMobile && (
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
                         <MNKeyValuePair
-                          keyText="Extension / Suffix"
-                          className="no-ellipsis extend"
-                          value={loaDetails?.data.memberInformation.suffix}
+                          keyText="First Name"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.memberInformation.firstName}
                           useCustomStyle
                         />
-                      )}
-                    </div>
+                        <MNKeyValuePair
+                          keyText="Middle Name"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.memberInformation.middleName}
+                          useCustomStyle
+                        />
+                      </div>
 
-                    <div
-                      className={
-                        isMobile ? "mn-flex gap-32" : "member-info-row"
-                      }
-                    >
+                      <div className={isMobile ? "" : "member-info-row"}>
+                        <MNKeyValuePair
+                          keyText="Last Name"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.memberInformation.lastName}
+                          useCustomStyle
+                        />
+
+                        {!isMobile && (
+                          <MNKeyValuePair
+                            keyText="Extension / Suffix"
+                            className="no-ellipsis extend"
+                            value={loaDetails?.data.memberInformation.suffix}
+                            useCustomStyle
+                          />
+                        )}
+                      </div>
+
+                      <div
+                        className={
+                          isMobile ? "mn-flex gap-32" : "member-info-row"
+                        }
+                      >
+                        {isMobile && (
+                          <MNKeyValuePair
+                            keyText="Extension / Suffix"
+                            className="no-ellipsis extend"
+                            value={loaDetails?.data.memberInformation.suffix}
+                            useCustomStyle
+                          />
+                        )}
+
+                        <MNKeyValuePair
+                          keyText="Gender"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.memberInformation.gender}
+                          useCustomStyle
+                        />
+
+                        {!isMobile && (
+                          <MNKeyValuePair
+                            keyText="Date of Birth"
+                            className="no-ellipsis"
+                            value={loaDetails?.data.memberInformation.birthDate}
+                            useCustomStyle
+                          />
+                        )}
+                      </div>
+
                       {isMobile && (
-                        <MNKeyValuePair
-                          keyText="Extension / Suffix"
-                          className="no-ellipsis extend"
-                          value={loaDetails?.data.memberInformation.suffix}
-                          useCustomStyle
-                        />
-                      )}
-
-                      <MNKeyValuePair
-                        keyText="Gender"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.memberInformation.gender}
-                        useCustomStyle
-                      />
-
-                      {!isMobile && (
                         <MNKeyValuePair
                           keyText="Date of Birth"
                           className="no-ellipsis"
@@ -327,87 +347,82 @@ const LoaViewDetails: React.FC = () => {
                         />
                       )}
                     </div>
-
-                    {isMobile && (
-                      <MNKeyValuePair
-                        keyText="Date of Birth"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.memberInformation.birthDate}
-                        useCustomStyle
-                      />
-                    )}
-                  </div>
-                </MNAccordionWrapper>
-                <MNAccordionWrapper
-                  title="Card Information"
-                  defaultOpen={false}
-                >
-                  <div
-                    className={`mn-flex column ${
-                      isMobile ? "gap-8" : "gap-16"
-                    }`}
+                  </MNAccordionWrapper>
+                  <MNAccordionWrapper
+                    title="Card Information"
+                    defaultOpen={false}
                   >
                     <div
-                      className={
-                        isMobile ? "mn-flex column gap-8" : "member-info-row"
-                      }
+                      className={`mn-flex column ${
+                        isMobile ? "gap-8" : "gap-16"
+                      }`}
                     >
-                      <MNKeyValuePair
-                        keyText="Policy Number"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.cardInformation.policyNumber}
-                        useCustomStyle
-                      />
-                      <MNKeyValuePair
-                        keyText="HMO Card Number"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.cardInformation.cardNumber}
-                        useCustomStyle
-                      />
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
+                        <MNKeyValuePair
+                          keyText="Policy Number"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.cardInformation.policyNumber}
+                          useCustomStyle
+                        />
+                        <MNKeyValuePair
+                          keyText="HMO Card Number"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.cardInformation.cardNumber}
+                          useCustomStyle
+                        />
+                      </div>
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
+                        <MNKeyValuePair
+                          keyText="Account Type"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.cardInformation.accountType}
+                          useCustomStyle
+                        />
+                        <MNKeyValuePair
+                          keyText={isOona ? "Plan" : "Plan Type"}
+                          className="no-ellipsis"
+                          value={loaDetails?.data.cardInformation.plan}
+                          useCustomStyle
+                        />
+                      </div>
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
+                        <MNKeyValuePair
+                          keyText="Mobile Number"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.cardInformation.mobileNumber}
+                          useCustomStyle
+                        />
+                        <MNKeyValuePair
+                          keyText="Email Address"
+                          className="no-ellipsis email"
+                          value={loaDetails?.data.cardInformation.emailAdress}
+                          useCustomStyle
+                        />
+                      </div>
                     </div>
-                    <div
-                      className={
-                        isMobile ? "mn-flex column gap-8" : "member-info-row"
-                      }
-                    >
-                      <MNKeyValuePair
-                        keyText="Account Type"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.cardInformation.accountType}
-                        useCustomStyle
-                      />
-                      <MNKeyValuePair
-                        keyText={isOona ? "Plan" : "Plan Type"}
-                        className="no-ellipsis"
-                        value={loaDetails?.data.cardInformation.plan}
-                        useCustomStyle
-                      />
-                    </div>
-                    <div
-                      className={
-                        isMobile ? "mn-flex column gap-8" : "member-info-row"
-                      }
-                    >
-                      <MNKeyValuePair
-                        keyText="Mobile Number"
-                        className="no-ellipsis"
-                        value={loaDetails?.data.cardInformation.mobileNumber}
-                        useCustomStyle
-                      />
-                      <MNKeyValuePair
-                        keyText="Email Address"
-                        className="no-ellipsis email"
-                        value={loaDetails?.data.cardInformation.emailAdress}
-                        useCustomStyle
-                      />
-                    </div>
-                  </div>
-                </MNAccordionWrapper>
+                  </MNAccordionWrapper>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="center-spinner">
+          <IonSpinner color="primary" />
+        </div>
+      )}
     </MNPageNavAnimation>
   );
 };
