@@ -20,7 +20,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
-console.log("authUser: ", authUser);
+
   return (
     <>
       <div className="mn-vmc-details-body">

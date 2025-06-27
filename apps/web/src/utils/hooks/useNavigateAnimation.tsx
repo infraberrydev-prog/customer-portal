@@ -6,7 +6,7 @@ export const useNavigateAnimation = () => {
   const navigate = useNavigate();
 
   const goTo = (url: string | number, backUrl?: string | number) => {
-    console.log(`goTo hook - url: ${url} | backUrl: ${backUrl}`);
+    // console.log(`goTo hook - url: ${url} | backUrl: ${backUrl}`);
     if (typeof backUrl === "number" || typeof backUrl === "string") {
       setPrevUrl(backUrl);
     } else {

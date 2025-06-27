@@ -170,7 +170,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         memberId: String(authUser?.profile?.id),
         module: module,
       });
-      console.log("check id consent", checkIDconsent);
+      // console.log("check id consent", checkIDconsent);
       if (checkIDconsent?.status) {
         handleRedirect();
       } /* else {   // TODO: no error handling on BE side for now
@@ -320,7 +320,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                     <div
                       className="id-photo"
                       onClick={() => {
-                        console.log(paginatedMemberLinkedIds);
+                        // console.log(paginatedMemberLinkedIds);
                         showDialog({
                           dialogComponent: (
                             <MNViewMemberCardDetails

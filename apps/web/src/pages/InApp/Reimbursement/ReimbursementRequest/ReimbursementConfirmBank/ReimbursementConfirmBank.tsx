@@ -248,9 +248,9 @@ const ReimbursementConfirmBank = ({
     );
   };
 
-  useEffect(() => {
-    console.log("bankDetailsInfo--", reimbursementBankDetails);
-  }, [reimbursementBankDetails]);
+  // useEffect(() => {
+  //   console.log("bankDetailsInfo--", reimbursementBankDetails);
+  // }, [reimbursementBankDetails]);
 
   useEffect(() => {
     const timeout = setTimeout(() => {

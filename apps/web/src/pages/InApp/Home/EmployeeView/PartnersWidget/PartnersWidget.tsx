@@ -27,7 +27,7 @@ const PartnersWidget = () => {
     retry: 1,
   });
 
-  console.log("merchants --- ", merchants);
+  // console.log("merchants --- ", merchants);
   return (
     <div className={`partner-widget ${breakpoint}`}>
       <div className="partner-title-forward mn-flex item-center between">

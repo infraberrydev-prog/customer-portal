@@ -24,7 +24,7 @@ const HealthConfigTable = () => {
   const {
     dataTable,
     handleSetTableData,
-    page,
+    // page,
     handleLoadMoreData,
     searchValue,
     handleSetSearchValue,
@@ -61,7 +61,7 @@ const HealthConfigTable = () => {
     });
   };
 
-  console.log("dataTable, page --- ", dataTable, page, dummyData);
+  // console.log("dataTable, page --- ", dataTable, page, dummyData);
 
   const RenderTableView = () => {
     return breakpoint === "laptop" ? (

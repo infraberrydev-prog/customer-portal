@@ -45,7 +45,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
 
       copyToClipboard(url);
       showToast("success", { message: "Digital ID Link Copied" });
-      console.log("Dependent Digital ID URL copied:", url);
+      // console.log("Dependent Digital ID URL copied:", url);
     },
     onError: (err) => {
       console.error("Failed to generate token:", err);

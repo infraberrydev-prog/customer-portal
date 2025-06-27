@@ -23,7 +23,7 @@ const HomeBanner = () => {
   const { appSettings } = useAppSettingsStore();
   const [imgError, setImgError] = useState(false);
 
-  console.log("imgError -- ", imgError);
+  // console.log("imgError -- ", imgError);
   return (
     <div className={`home-banner ${breakpoint}`}>
       {breakpoint === "laptop" ? (
