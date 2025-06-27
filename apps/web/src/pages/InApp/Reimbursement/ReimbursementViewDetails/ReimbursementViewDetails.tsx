@@ -10,10 +10,12 @@ import { useQuery } from "@tanstack/react-query";
 import { viewReimbursementDetails } from "services/loa-reimbursement/reimbursementRequest";
 import { useParams } from "react-router-dom";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 const ReimbursementViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
+  const { isOona } = useSubdomainStore();
   const { id } = useParams();
 
   const {
@@ -238,7 +240,7 @@ const ReimbursementViewDetails: React.FC = () => {
 
                   <MNKeyValuePair
                     keyText="Gender"
-                    className="no-ellipsis"
+                    className="no-ellipsis email"
                     value={
                       reimbursementData?.principalDependentInfo.memberInformation.gender?.toLowerCase() ===
                       "m"
@@ -309,7 +311,7 @@ const ReimbursementViewDetails: React.FC = () => {
                   }
                 >
                   <MNKeyValuePair
-                    keyText="Plan Type"
+                    keyText={isOona ? "Plan" : "Plan Type"}
                     className="no-ellipsis"
                     value={
                       reimbursementData?.principalDependentInfo.cardInformation

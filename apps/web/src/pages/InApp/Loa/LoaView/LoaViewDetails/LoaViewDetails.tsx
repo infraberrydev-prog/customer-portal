@@ -14,6 +14,7 @@ import { eyeOutline } from "ionicons/icons";
 import { useAuthStore } from "stores/global/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getViewLoaDetails } from "services/loa-reimbursement/loaRequest";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 // import { sampleDocuments } from "../../LoaRequest/dummy";
 
 const LoaViewDetails: React.FC = () => {
@@ -24,6 +25,8 @@ const LoaViewDetails: React.FC = () => {
     return String(value);
   };
   const { id } = useParams();
+  const isMobile = breakpoint !== "laptop";
+  const { isOona } = useSubdomainStore();
 
   const { data: loaDetails } = useQuery({
     queryKey: ["loaDetails", id],
@@ -252,88 +255,152 @@ const LoaViewDetails: React.FC = () => {
                   title="Member Information"
                   defaultOpen={false}
                 >
-                  <div className="mn-flex column gap-8">
-                    <MNKeyValuePair
-                      keyText="First Name"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.memberInformation.firstName}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="Middle Name"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.memberInformation.middleName}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="Last Name"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.memberInformation.lastName}
-                      useCustomStyle={true}
-                    />
-                    <div className="mn-flex gap-32">
+                  <div
+                    className={`mn-flex column ${
+                      isMobile ? "gap-8" : "gap-16"
+                    }`}
+                  >
+                    <div
+                      className={
+                        isMobile ? "mn-flex column gap-8" : "member-info-row"
+                      }
+                    >
                       <MNKeyValuePair
-                        keyText="Extension / Suffix"
+                        keyText="First Name"
                         className="no-ellipsis"
-                        value={loaDetails?.data.memberInformation.suffix}
-                        useCustomStyle={true}
+                        value={loaDetails?.data.memberInformation.firstName}
+                        useCustomStyle
                       />
+                      <MNKeyValuePair
+                        keyText="Middle Name"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.memberInformation.middleName}
+                        useCustomStyle
+                      />
+                    </div>
+
+                    <div className={isMobile ? "" : "member-info-row"}>
+                      <MNKeyValuePair
+                        keyText="Last Name"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.memberInformation.lastName}
+                        useCustomStyle
+                      />
+
+                      {!isMobile && (
+                        <MNKeyValuePair
+                          keyText="Extension / Suffix"
+                          className="no-ellipsis extend"
+                          value={loaDetails?.data.memberInformation.suffix}
+                          useCustomStyle
+                        />
+                      )}
+                    </div>
+
+                    <div
+                      className={
+                        isMobile ? "mn-flex gap-32" : "member-info-row"
+                      }
+                    >
+                      {isMobile && (
+                        <MNKeyValuePair
+                          keyText="Extension / Suffix"
+                          className="no-ellipsis extend"
+                          value={loaDetails?.data.memberInformation.suffix}
+                          useCustomStyle
+                        />
+                      )}
+
                       <MNKeyValuePair
                         keyText="Gender"
                         className="no-ellipsis"
                         value={loaDetails?.data.memberInformation.gender}
-                        useCustomStyle={true}
+                        useCustomStyle
                       />
+
+                      {!isMobile && (
+                        <MNKeyValuePair
+                          keyText="Date of Birth"
+                          className="no-ellipsis"
+                          value={loaDetails?.data.memberInformation.birthDate}
+                          useCustomStyle
+                        />
+                      )}
                     </div>
-                    <MNKeyValuePair
-                      keyText="Date of Birth"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.memberInformation.birthDate}
-                      useCustomStyle={true}
-                    />
+
+                    {isMobile && (
+                      <MNKeyValuePair
+                        keyText="Date of Birth"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.memberInformation.birthDate}
+                        useCustomStyle
+                      />
+                    )}
                   </div>
                 </MNAccordionWrapper>
                 <MNAccordionWrapper
                   title="Card Information"
                   defaultOpen={false}
                 >
-                  <div className="mn-flex column gap-8">
-                    <MNKeyValuePair
-                      keyText="Policy Number"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.cardInformation.policyNumber}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="HMO Card Number"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.cardInformation.cardNumber}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="Account Type"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.cardInformation.accountType}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="Plan"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.cardInformation.plan}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="Mobile Number"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.cardInformation.mobileNumber}
-                      useCustomStyle={true}
-                    />
-                    <MNKeyValuePair
-                      keyText="Email Address"
-                      className="no-ellipsis"
-                      value={loaDetails?.data.cardInformation.emailAdress}
-                      useCustomStyle={true}
-                    />
+                  <div
+                    className={`mn-flex column ${
+                      isMobile ? "gap-8" : "gap-16"
+                    }`}
+                  >
+                    <div
+                      className={
+                        isMobile ? "mn-flex column gap-8" : "member-info-row"
+                      }
+                    >
+                      <MNKeyValuePair
+                        keyText="Policy Number"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.cardInformation.policyNumber}
+                        useCustomStyle
+                      />
+                      <MNKeyValuePair
+                        keyText="HMO Card Number"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.cardInformation.cardNumber}
+                        useCustomStyle
+                      />
+                    </div>
+                    <div
+                      className={
+                        isMobile ? "mn-flex column gap-8" : "member-info-row"
+                      }
+                    >
+                      <MNKeyValuePair
+                        keyText="Account Type"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.cardInformation.accountType}
+                        useCustomStyle
+                      />
+                      <MNKeyValuePair
+                        keyText={isOona ? "Plan" : "Plan Type"}
+                        className="no-ellipsis"
+                        value={loaDetails?.data.cardInformation.plan}
+                        useCustomStyle
+                      />
+                    </div>
+                    <div
+                      className={
+                        isMobile ? "mn-flex column gap-8" : "member-info-row"
+                      }
+                    >
+                      <MNKeyValuePair
+                        keyText="Mobile Number"
+                        className="no-ellipsis"
+                        value={loaDetails?.data.cardInformation.mobileNumber}
+                        useCustomStyle
+                      />
+                      <MNKeyValuePair
+                        keyText="Email Address"
+                        className="no-ellipsis email"
+                        value={loaDetails?.data.cardInformation.emailAdress}
+                        useCustomStyle
+                      />
+                    </div>
                   </div>
                 </MNAccordionWrapper>
               </div>
