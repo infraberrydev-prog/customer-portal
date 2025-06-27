@@ -89,4 +89,7 @@ export interface iConfigProfileSettings {
 export interface iExclusionFields {
   motherMaidenName?: boolean;
   mobileNumber?: boolean;
+  placeOfBirthCountry?: boolean;
+  placeOfBirthProvince?: boolean;
+  placeOfBirthCity?: boolean;
 }
