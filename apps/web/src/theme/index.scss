@@ -124,6 +124,11 @@ ion-content::part(scroll) {
     line-height: 24px;
     letter-spacing: 0%;
   }
+  &.no-weight-14 {
+    font-size: 14px;
+    line-height: 24px;
+    letter-spacing: 0%;
+  }
   &.no-weight-16 {
     font-size: 16px;
     line-height: 24px;

@@ -80,7 +80,13 @@ const ReimbursementRequestType = () => {
               onClick={() => handleSelectType(index)}
             >
               <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
-                <IonLabel className="mn-text no-weight-16 bold">
+                <IonLabel
+                  className={
+                    isMobile
+                      ? "mn-text no-weight-14 bold"
+                      : "mn-text no-weight-16 bold"
+                  }
+                >
                   {reimbursement.name}
                 </IonLabel>
                 <IonLabel className="medium mn-key-text-no-weight">

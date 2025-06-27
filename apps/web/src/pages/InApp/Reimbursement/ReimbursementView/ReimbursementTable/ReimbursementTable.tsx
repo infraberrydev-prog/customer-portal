@@ -50,6 +50,11 @@ const claimType = [
     categoryFilterLabel: "Claim Type",
     categoriesCheck: [
       {
+        label: `Procedure`,
+        name: "procedure",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
         label: `Consultation`,
         name: "consultation",
         className: "ion-no-padding ion-no-margin",
@@ -65,13 +70,13 @@ const claimType = [
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `Optical`,
-        name: "optical",
+        label: `Emergency`,
+        name: "emergency",
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `Maternity`,
-        name: "maternity",
+        label: `Optical`,
+        name: "optical",
         className: "ion-no-padding ion-no-margin",
       },
       {
@@ -80,55 +85,61 @@ const claimType = [
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `Emergency`,
-        name: "emergency",
+        label: `Maternity`,
+        name: "maternity",
+        className: "ion-no-padding ion-no-margin",
+      },
+
+      {
+        label: `Auto Immune Benefits`,
+        name: "auto immune benefits",
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `Procedure`,
-        name: "procedure",
+        label: `Mental Health Care Benefits`,
+        name: "mental health care benefits",
         className: "ion-no-padding ion-no-margin",
       },
-      // {
-      //   label: "Annual Physical Examination (APE)",
-      //   name: "annual physical examination (ape)",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Antivenom",
-      //   name: "antivenom",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Auto Immune Benefits",
-      //   name: "auto immune benefits",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Companion Allowance",
-      //   name: "companion allowance",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Free Newborn Coverage",
-      //   name: "free newborn coverage",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Mental Health Care Benefit",
-      //   name: "mental health care benefit",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Prophylaxis Injection",
-      //   name: "prophylaxis injection",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
-      // {
-      //   label: "Sports Coverage",
-      //   name: "sports coverage",
-      //   className: "ion-no-padding ion-no-margin",
-      // },
+      {
+        label: "Annual Physical Examination (APE)",
+        name: "annual physical examination (ape)",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Sports coverage",
+        name: "sports coverage",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Free Newborn Coverage",
+        name: "free newbord coverage",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Antivenom",
+        name: "antivenom",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Prophylaxis Injection",
+        name: "prophylaxis Injection",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Mental Health Care Benefit",
+        name: "mental health care benefit",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Prophylaxis Injection",
+        name: "prophylaxis injection",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: "Sports Coverage",
+        name: "sports coverage",
+        className: "ion-no-padding ion-no-margin",
+      },
     ],
   },
 ] as iCategoryType[];
