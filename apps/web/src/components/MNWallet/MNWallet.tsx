@@ -24,7 +24,7 @@ const MNWallet: FC = () => {
       <IonInput
         className="mn-wallet-input"
         mode="ios"
-        value={formatCurrency(walletValue.toString())}
+        value={formatCurrency(walletValue.toString())}  // TODO: PHILG-5225 - BE should give currency
         type={isVisible ? "text" : "password"}
         readonly={true}
       />

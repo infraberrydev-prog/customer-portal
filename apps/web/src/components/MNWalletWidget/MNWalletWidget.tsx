@@ -58,7 +58,7 @@ const MNWalletWidget = ({
         <div className="mn-wallet-widget-container">
           <div className={`mn-wallet-widget-value ${type}`}>
             {type === "currency"
-              ? formatCurrency(value, !isVisible)
+              ? formatCurrency(value, !isVisible) // TODO: PHILG-5225 - BE should give currency
               : formatCardNumber(value, !isVisible)}
           </div>
           {enableToggleHiddenValue && (

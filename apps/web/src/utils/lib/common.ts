@@ -66,7 +66,7 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
 
   return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
 };
-
+// TODO: PHILG-5225 - BE should give currency
 export const formatCurrency = (value: string, hidden?: boolean): string => {
   if (!value || value.trim() === "") return "0";
 

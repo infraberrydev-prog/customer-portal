@@ -149,7 +149,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                       keyText="Maximum Coverage Limit"
                       value={
                         memberAccountDetails?.maxCoverageLimit
-                          ? `${formatCurrency(
+                          ? `${formatCurrency(  // TODO: PHILG-5225 - BE should give currency
                               memberAccountDetails?.maxCoverageLimit.toString() ??
                                 ""
                             )}`
