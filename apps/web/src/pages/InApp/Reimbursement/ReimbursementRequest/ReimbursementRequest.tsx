@@ -71,7 +71,7 @@ const ReimbursementRequest = () => {
     if (reimbursementSteps.length === 0) {
       setReimbursementSteps(defaultSteps);
       if (isDependentAccount) {
-        setReimbursementTotalSteps(5);
+        setReimbursementTotalSteps(4);
         setReimbursementCurrentStep(1);
       } else {
         setReimbursementTotalSteps(5);
