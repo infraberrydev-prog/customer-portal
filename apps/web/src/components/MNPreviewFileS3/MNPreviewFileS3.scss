@@ -35,9 +35,8 @@
       font-weight: 400;
       font-size: 14px;
       line-height: 20px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      white-space: normal;
+      text-wrap: wrap;
     }
     .file-size {
       color: #60656d;

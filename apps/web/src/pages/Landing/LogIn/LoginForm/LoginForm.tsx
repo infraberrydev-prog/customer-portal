@@ -43,7 +43,7 @@ const LoginForm = ({
     notVerified,
     setNotVerified,
   } = useLoginStore();
-  
+
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -58,7 +58,7 @@ const LoginForm = ({
     label: "Email Address",
     name: "emailAddress",
     type: "email",
-    placeholder: "email@domain.com",
+    placeholder: "email@domain.ph",
     maxlength: DEFAULT_MAX,
     onKeyDown: (event: React.KeyboardEvent) => {
       const charCode = event.key;
