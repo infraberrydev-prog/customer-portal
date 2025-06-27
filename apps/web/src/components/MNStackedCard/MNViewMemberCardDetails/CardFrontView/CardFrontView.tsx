@@ -129,7 +129,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={memberAccountDetails?.plan?.addOn || "--"}
+                    value={memberAccountDetails?.plan?.description || "--"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                 />                  
                 </div>
@@ -149,7 +149,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                       keyText="Maximum Coverage Limit"
                       value={
                         memberAccountDetails?.maxCoverageLimit
-                          ? `${formatCurrency(
+                          ? `${formatCurrency(  // TODO: PHILG-5225 - BE should give currency
                               memberAccountDetails?.maxCoverageLimit.toString() ??
                                 ""
                             )}`
