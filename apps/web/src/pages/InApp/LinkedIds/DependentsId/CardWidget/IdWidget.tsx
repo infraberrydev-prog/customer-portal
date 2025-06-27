@@ -93,6 +93,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   middleName: card?.middleName,
                   cardNumber: card?.idNo,
                   principalName: card?.principalName,
+                  policyNumber: card?.policyNumber,
                   accountType: "Dependent",
                   logoUrl: authUser?.account.logoUrl ?? "",
                   watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
@@ -151,17 +152,17 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                     <MNKeyValuePair
                       keyText={isOona ? "Policy Number" : "Account Number"}
                       value={
-                        isOona ?
-                        card.accountName &&
-                        card.policyNumber &&
-                        !isEmpty(card.policyNumber)
+                        isOona
+                        ? card.accountName &&
+                          card.policyNumber &&
+                          !isEmpty(card.policyNumber)
                           ? card.policyNumber
                           : "-"
                         : card.accountName &&
                           card.accountNumber &&
                           !isEmpty(card.accountNumber)
-                            ? maskNumber(card.accountNumber)
-                            : "-"
+                          ? maskNumber(card.accountNumber)
+                          : "-"
                       }
                     />
                   )}
