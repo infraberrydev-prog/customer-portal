@@ -177,7 +177,7 @@ const LoaTable = () => {
         !!filter.searchValue &&
         !DEFAULT_REGEX_SEARCH_VALIDATION.test(filter.searchValue ?? "")
       ) {
-        console.log("Search validation failed, returning null");
+        // console.log("Search validation failed, returning null");
         return null;
       }
       const fetchData = await getLoaList({ ...filter });
@@ -247,7 +247,7 @@ const LoaTable = () => {
       bottomChkBoxList={statusType}
       hideDateRange
       onFilterSubmitted={(filters) => {
-        console.log(filters, "testFilters");
+        // console.log(filters, "testFilters");
         setSelectedFilters?.(filters);
         handleSetPage(1);
       }}

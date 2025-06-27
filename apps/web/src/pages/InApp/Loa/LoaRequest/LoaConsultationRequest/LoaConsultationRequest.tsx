@@ -278,7 +278,7 @@ const LoaConsultationRequest = ({
     }
   }, [loaRequestType?.value]);
 
-  console.log("loaRequestInfxzxzxo--", specializations);
+  // console.log("loaRequestInfxzxzxo--", specializations);
 
   return (
     <div

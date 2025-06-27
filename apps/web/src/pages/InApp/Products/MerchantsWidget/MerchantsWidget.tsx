@@ -97,7 +97,7 @@ const MerchantsWidget = () => {
           justify="start"
           value={sort}
           onIonChange={({ detail: { value } }) => {
-            console.log("calling internal change --", value);
+            // console.log("calling internal change --", value);
             setSort(value);
           }}
         >

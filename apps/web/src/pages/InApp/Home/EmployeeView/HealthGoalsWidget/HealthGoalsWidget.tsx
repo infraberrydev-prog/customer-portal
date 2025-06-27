@@ -18,7 +18,7 @@ const HealthGoalsWidget = () => {
     queryFn: getHealthGoals,
   });
 
-  console.log("healthGoals -- ", healthGoals);
+  // console.log("healthGoals -- ", healthGoals);
   return (
     <div className={`home-health-goals ${breakpoint}`}>
       <div className="hhg-title-forward mn-flex item-center between">

@@ -143,7 +143,7 @@ const LinkAnId = () => {
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
     setFormLoading(true);
     try {
-      console.log("API call here", data);
+      // console.log("API call here", data);
       const frontImgBase64 = await fileToBase64(data.idPhotoFront);
       const backImgBase64 = data.idPhotoBack
         ? await fileToBase64(data.idPhotoBack)

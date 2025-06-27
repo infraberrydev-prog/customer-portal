@@ -26,7 +26,7 @@ const MemberKppIdCard = () => {
       ? `${authUser?.profile.personal.firstName} ${authUser?.profile.personal.lastName}`
       : "-";
 
-  console.log("user kpp profile card: ", userKppProfile);
+  // console.log("user kpp profile card: ", userKppProfile);
 
   return (
     <div className={`kpp-member-id ${breakpoint}`}>

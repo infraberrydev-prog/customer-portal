@@ -189,8 +189,8 @@ const PayorView = () => {
             How can we help you today?
           </IonLabel>
         </div>
-        <div className="card-container">
-          <div className="card-stacks-container">
+        <div className={`card-container ${isOona ? "isOona" : ""}`}>
+          <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
             {isLoading && memberDetailsLoading ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
@@ -199,10 +199,10 @@ const PayorView = () => {
           </div>
           <div className="payor-options secondary mn-bd-color">
             {validSubDomain ?
-            //isOona ? 
+            // isOona ? 
               isOona ? (
                 HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => (
-                  <div className="payor-option" key={index}>
+                  <div className="payor-option isOona" key={index}>
                     <IonLabel
                       className="home-option-title"
                       onClick={(e) => {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { /*useEffect,*/ useMemo } from "react";
 import "./EncountersTable.scss";
 import { useMNTableUtil } from "../../../../../components/Table/useMNTableUtil";
 import { useQuery } from "@tanstack/react-query";
@@ -58,7 +58,7 @@ const EncountersTable = () => {
     handleLoadMoreData,
     handleSetSearchValue,
     searchValue,
-    selectedRows,
+    // selectedRows,
     handleRowSelection,
   } = useMNTableUtil();
 
@@ -92,9 +92,9 @@ const EncountersTable = () => {
     };
   }, [searchValue, dummyData]);
 
-  useEffect(() => {
-    console.log("Selected Rows:", selectedRows);
-  }, [selectedRows]);
+  // useEffect(() => {
+  //   console.log("Selected Rows:", selectedRows);
+  // }, [selectedRows]);
 
   const RenderNoDataView = () => {
     return searchValue ? (

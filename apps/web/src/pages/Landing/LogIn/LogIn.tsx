@@ -35,7 +35,7 @@ import { useSubdomainStore } from "./useSubdomainStore";
 export const handleGetAppConfig = async (
   payor: iGenericLookUpObj<string>,
 ) => {
-  console.log("payor code: ", payor.code);
+  // console.log("payor code: ", payor.code);
   try {
     const configResp = await getAppConfig({ payorCode: payor.code });
     if (
