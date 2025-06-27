@@ -257,8 +257,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                 )}
               {idWidgetType === "verified" && !hideActionBtn && (
                 <MNButton
-                  className="add-ids-btn"
-                  fill="outline"
+                  className={`add-ids-btn verified ${isPhilHealthVerified ? "disabled" : ""}`}
+                  fill={isPhilHealthVerified ? "default" : "outline"}
                   disabled={isPhilHealthVerified}
                   color="primary"
                   onClick={() => {

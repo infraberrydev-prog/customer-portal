@@ -30,7 +30,7 @@ import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 
-const HOME_OPTIONS_PAYOR = [
+const HOME_OPTIONS_PAYOR_PRINCIPAL = [
  {
     title: "View Your Verified IDs",
     url: ROUTES_URL.memberLinkedIds.index,
@@ -47,6 +47,24 @@ const HOME_OPTIONS_PAYOR = [
     logo: Profile,
   },
 ];
+
+const HOME_OPTIONS_PAYOR_DEPENDENT = [
+  {
+     title: "View Your Verified IDs",
+     url: ROUTES_URL.memberLinkedIds.index,
+     logo: IdCard,
+   },
+   {
+     title: "View Your Other IDs",
+     url: ROUTES_URL.memberLinkedIds.index,
+     logo: DependentCard,
+   },
+   {
+     title: "View Your Profile",
+     url: ROUTES_URL.profile.index,
+     logo: Profile,
+   },
+ ];
 
 const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
   {
@@ -98,6 +116,7 @@ const DEFAULT_CARD = [
 const PayorView = () => {
   const {
     authUser,
+    isDependentAccount,
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { setRenderPage } = useIdWidgetStore();
@@ -271,25 +290,47 @@ const PayorView = () => {
                   </div>
                 )) 
             ) : (
-              HOME_OPTIONS_PAYOR.map((option, index) => (
-                <div className="payor-option" key={index}>
-                  <IonLabel
-                    className="home-option-title"
-                    onClick={() => {
-                      if (index == 0) {
-                        setRenderPage(RENDER_PAGE_IDS.verified);
-                      }
-                      if (index == 1) {
-                        setRenderPage(RENDER_PAGE_IDS.dependent);
-                      }
-                      goTo(option.url);
-                    }}
-                  >
-                    <option.logo />
-                    {option.title}
-                  </IonLabel>
-                </div>
-              ))
+              isDependentAccount ? (
+                HOME_OPTIONS_PAYOR_DEPENDENT.map((option, index) => (
+                  <div className="payor-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={() => {
+                        if (index == 0) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
+                        if (index == 1) {
+                          setRenderPage(RENDER_PAGE_IDS.other);
+                        }
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      {option.title}
+                    </IonLabel>
+                  </div>
+                ))
+              ) : (
+                HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
+                  <div className="payor-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={() => {
+                        if (index == 0) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
+                        if (index == 1) {
+                          setRenderPage(RENDER_PAGE_IDS.dependent);
+                        }
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      {option.title}
+                    </IonLabel>
+                  </div>
+                ))
+              )
             )}
           </div>
         </div>
