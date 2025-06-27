@@ -223,7 +223,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                     dependentData?.maxCoverageLimit !==
                                       undefined &&
                                     dependentData?.maxCoverageLimit !== null
-                                      ? formatCurrency(
+                                      ? formatCurrency( // TODO: PHILG-5225 - BE should give currency
                                           dependentData.maxCoverageLimit.toString()
                                         )
                                       : "N/A"

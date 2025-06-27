@@ -18,6 +18,9 @@ const defaultExclusion: iExclusionFields = {
  */
 const oona: iExclusionFields = {
   motherMaidenName: true,
+  placeOfBirthCountry: true,
+  placeOfBirthCity: true,
+  placeOfBirthProvince: true,  
 };
 
 export const useExclusionFieldsBySubdomain = (): iExclusionFields | null => {
