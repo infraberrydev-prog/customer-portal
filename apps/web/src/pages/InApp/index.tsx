@@ -19,6 +19,7 @@ import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMen
 // import ROUTES_URL from "../../routes/constants/routes";
 // import { isEmpty } from "lodash";
 // import { iSideMenuItem } from "../../types/Global/global";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 interface iInApp {
   children: React.ReactNode;
@@ -28,8 +29,6 @@ const InApp: FC<iInApp> = ({ children }) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
-  //const authUser = useAuthStore();
-  //const isPayor = isEmpty(authUser.authUser?.employmentInformation);
   const {
     authUser,
     setIsPayor,
@@ -37,11 +36,10 @@ const InApp: FC<iInApp> = ({ children }) => {
     setIsPrincipalAccount,
     isPayor,
   } = useAuthStore();
+  const { validSubDomain } = useSubdomainValidator();
 
   useEffect(() => {
-    const newIsPayor = Boolean(
-      authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
-    );
+    const newIsPayor = !!validSubDomain;
     setIsPayor(newIsPayor);
 
     const newIsDependentAccount = Boolean(
