@@ -10,7 +10,6 @@ import {
   getReimbursementRequestTypes,
   getReimbursementRequiredDocs,
 } from "services/loa-reimbursement/reimbursementRequest";
-import { useAuthStore } from "stores/global/auth";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -20,16 +19,16 @@ const ReimbursementRequestType = () => {
     setChangeReimbursementType,
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
+    selectedExternalId,
   } = useReimbursementRequestInfoStore();
-  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  const externalId = authUser?.profile?.id;
+  const externalId = selectedExternalId;
 
   const { data: requestTypes = [] } = useQuery({
     queryKey: ["GET_REIMBURSEMENT_REQUEST_TYPES", externalId],
-    queryFn: () => getReimbursementRequestTypes(externalId),
+    queryFn: () => getReimbursementRequestTypes(externalId || ""),
     retry: 0,
     enabled: !!externalId,
   });

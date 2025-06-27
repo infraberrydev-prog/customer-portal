@@ -49,10 +49,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
-          requestType: 
-          (loaRequestType?.value?.toLowerCase() === 'procedure' 
-            ? loaRequestType.value + 's' 
-            : formatToTitleCase(loaRequestType?.value)) || "",
+          requestType: formatToTitleCase(loaRequestType?.value) || "",
           policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || "",
           externalMediflexId: isDependentAccount
             ? authUser?.profile?.id || ""

@@ -137,7 +137,7 @@ const LoaViewDetails: React.FC = () => {
                 <MNKeyValuePair
                   className="custom-item"
                   keyText={"LOA Request Type"}
-                  value={"Outpatient"}
+                  value={loaDetails?.data.coverageType}
                   useCustomStyle={true}
                 />
                 <div className="mn-flex column gap-4">

@@ -1,13 +1,15 @@
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import "./RequestSummaryButtons.scss";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 import {
   sendLoaRequest,
   SubmitLoaRequest,
 } from "services/loa-reimbursement/loaRequest";
 import { useFormsStore } from "stores/global/forms";
+import { AxiosError } from "axios";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 const RequestSummaryButtons = () => {
   const { submitLoaAPIInfo, loaCurrentStep, setLoaCurrentStep } =
@@ -25,7 +27,8 @@ const RequestSummaryButtons = () => {
       await sendLoaRequest(data);
       setLoaCurrentStep(loaCurrentStep + 1);
     } catch (error) {
-      console.error("LOA submission failed:", error);
+      const errorResp = getApiErrorMsg(error as AxiosError);
+      showToast("error", { message: errorResp });
     } finally {
       setFormLoading(false);
     }
