@@ -27,15 +27,6 @@
           .mn-key-pair-container {
             display: flex;
             column-gap: 10px;
-            //width: 100%;
-          }
-        }
-        .id-details-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr); // or 4 if thumbnails included
-          gap: 16px;
-          align-items: start;
-          .mn-key-pair-container {
             width: 100%;
           }
         }
@@ -43,7 +34,7 @@
           .mn-key-pair-container {
             display: flex;
             column-gap: 10px;
-            //width: 100%;
+            width: 100%;
           }
           .mn-flex.column.gap-8 {
             display: flex;
@@ -199,10 +190,6 @@
           .mn-flex.row.gap-16 {
             flex-direction: column;
             max-height: none;
-          }
-          .id-details-grid {
-            display: flex;
-            flex-direction: column;
           }
           .mn-flex.gap-16 {
             display: flex;

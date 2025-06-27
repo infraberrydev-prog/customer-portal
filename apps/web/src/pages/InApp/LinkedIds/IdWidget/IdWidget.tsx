@@ -416,7 +416,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                           {(idWidgetType === "verified" &&
                             linkedId.idNo === memberData.cardNumber) ||
                           idWidgetType === "dependent" ? (
-                            <div className={`id-details-grid ${breakpoint}`}>
+                            <div className={`mn-flex row gap-16 ${breakpoint}`}>
                               {linkedId.accountNumber &&
                                 !isEmpty(linkedId.accountNumber) && (
                                   <MNKeyValuePair
@@ -446,9 +446,15 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                   linkedId.dateVerified || ""
                                 ).format(DEFAULT_DATE_FORMAT)}
                               />
+                              {isEmpty(linkedId.accountNumber) && (
+                                <MNKeyValuePair
+                                  keyText=""
+                                  value={" "}
+                                />
+                              )}
                             </div>
                           ) : (
-                            <div className={`id-details-grid ${breakpoint}`}>
+                            <div className={`mn-flex row gap-16 ${breakpoint}`}>
                               <MNKeyValuePair
                                 keyText={
                                   linkedId.type ===
