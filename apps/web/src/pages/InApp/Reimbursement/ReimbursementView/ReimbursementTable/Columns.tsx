@@ -50,7 +50,7 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<iReimbursementList>) => (
       <div>
-        <IonLabel>{row.original.claimNumber}</IonLabel>
+        <IonLabel>{row.original.claimNumber || "-"}</IonLabel>
       </div>
     ),
   },

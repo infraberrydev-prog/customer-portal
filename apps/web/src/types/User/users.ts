@@ -145,6 +145,7 @@ export interface iDependentId extends iMemberLinkedId {
   middleName: string;
   accountName: string;
   principalName: string;
+  policyNumber: string;
 }
 
 export interface iAddress {

@@ -55,12 +55,12 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     ),
   },
   {
-    accessorKey: "claimNumber",
-    header: "Claim Number",
+    accessorKey: "loaNumber",
+    header: "LOA Number",
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => (
       <div>
-        <IonLabel>{row.original.claimNumber}</IonLabel>
+        <IonLabel>{row.original.loaNumber}</IonLabel>
       </div>
     ),
   },
