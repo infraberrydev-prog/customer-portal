@@ -197,7 +197,7 @@ const ReimbursementTable = () => {
       <div className="mn-flex gap-8 column loa-no-data">
         <MNNoDataAvailable
           icon={<NoLoaFound />}
-          text="No Reimbursement Request Available"
+          text="No reimbursement request available."
         />
       </div>
     </>
