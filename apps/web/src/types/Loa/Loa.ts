@@ -105,6 +105,10 @@ export interface LoaDetailsResponse {
         filename: string;
         fileUrl: string;
       }>;
+      approvedAttachement: Array<{
+        filename: string;
+        fileUrl: string;
+      }>;
     };
     memberInformation: {
       firstName: string;

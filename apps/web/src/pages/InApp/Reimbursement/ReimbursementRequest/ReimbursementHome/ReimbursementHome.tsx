@@ -95,7 +95,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
             >
               <div className="mn-flex column button-content-wrapper align-left">
                 <IonLabel className="mn-text no-weight-16 bold">
-                  {formatToTitleCase(person.name)}                                    
+                  {formatToTitleCase(person.name)}
                 </IonLabel>
                 {isOona ? (
                   <>
@@ -103,7 +103,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                       {person?.plan?.description}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
-                      {person?.plan?.addOn}
+                      {person?.plan?.addOn ? person.plan.addOn : "-"}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {person.accountType}

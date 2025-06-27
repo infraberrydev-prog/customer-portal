@@ -11,6 +11,7 @@ import { viewReimbursementDetails } from "services/loa-reimbursement/reimburseme
 import { useParams } from "react-router-dom";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import dayjs from "dayjs";
 
 const ReimbursementViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -164,7 +165,9 @@ const ReimbursementViewDetails: React.FC = () => {
                     <MNKeyValuePair
                       keyText="Date"
                       className="no-ellipsis"
-                      value={reimbursementData.dateUpdated}
+                      value={dayjs(reimbursementData.dateUpdated)
+                        .format("DD-MMM-YYYY")
+                        .toUpperCase()}
                       useCustomStyle
                     />
                   </div>
