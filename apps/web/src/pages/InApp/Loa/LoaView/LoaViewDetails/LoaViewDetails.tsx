@@ -197,7 +197,8 @@ const LoaViewDetails: React.FC = () => {
                           className={breakpoint}
                           onClick={() => {
                             const attachments =
-                              loaDetails?.data?.requestInformation?.attachments;
+                              loaDetails?.data?.requestInformation
+                                ?.approvedAttachement;
                             if (attachments && attachments.length > 0) {
                               const latestAttachment =
                                 attachments[attachments.length - 1];
@@ -218,7 +219,8 @@ const LoaViewDetails: React.FC = () => {
                           // size="medium"
                           onClick={() => {
                             const attachments =
-                              loaDetails?.data?.requestInformation?.attachments;
+                              loaDetails?.data?.requestInformation
+                                ?.approvedAttachement;
                             if (attachments && attachments.length > 0) {
                               const latestAttachment =
                                 attachments[attachments.length - 1];
