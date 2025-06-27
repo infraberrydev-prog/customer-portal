@@ -221,7 +221,9 @@ const ReimbursementViewDetails: React.FC = () => {
                   )}
                 </div>
 
-                <div className="member-info-row">
+                <div
+                  className={isMobile ? "mn-flex gap-32" : "member-info-row"}
+                >
                   {isMobile && (
                     <MNKeyValuePair
                       keyText="Extension / Suffix"

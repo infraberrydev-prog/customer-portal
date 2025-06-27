@@ -1,6 +1,6 @@
 import "./ReimbursementRequestSummary.scss";
 import { IonLabel } from "@ionic/react";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
   iSubmitReimbursementForm,
   StepComponentProps,
@@ -223,13 +223,11 @@ const ReimbursementRequestSummary = ({
         setReimbursementCurrentStep(reimbursementCurrentStep + 1);
       }
     } catch (error) {
-      console.error("Error sending email:", error);
-      const errorResponse = error as AxiosError;
-      console.log("contact us -- error -- ", errorResponse);
-      showToast("error", {
-        title: "Error",
-        message: errorResponse.message,
-      });
+      // console.error("Error sending email:", error);
+      // const errorResponse = error as AxiosError;
+      // console.log("contact us -- error -- ", errorResponse);
+      const errorResponse = getApiErrorMsg(error as AxiosError);
+      showToast("error", { message: errorResponse });
     } finally {
       setFormLoading(false);
     }
