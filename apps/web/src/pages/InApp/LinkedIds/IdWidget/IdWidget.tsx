@@ -446,10 +446,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                   linkedId.dateVerified || ""
                                 ).format(DEFAULT_DATE_FORMAT)}
                               />
-                              <MNKeyValuePair
-                                keyText=""
-                                value={" "}
-                              />
+                              {isEmpty(linkedId.accountNumber) && (
+                                <MNKeyValuePair
+                                  keyText=""
+                                  value={" "}
+                                />
+                              )}
                             </div>
                           ) : (
                             <div className={`mn-flex row gap-16 ${breakpoint}`}>
