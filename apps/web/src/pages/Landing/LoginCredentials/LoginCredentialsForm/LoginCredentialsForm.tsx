@@ -2,6 +2,7 @@ import "./LoginCredentialsForm.scss";
 import { useEffect, useMemo, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel, IonIcon } from "@ionic/react";
+import { AxiosError } from "axios";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import {
@@ -10,7 +11,7 @@ import {
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
 import { MNButton } from "components/MNButton/MNButton";
-import { useBreakpoint } from "utils/global";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { GENDER_CONFIG } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import {
@@ -62,7 +63,7 @@ const LoginCredentialsForm = () => {
   const { goTo } = useNavigateAnimation();
   const { setEmailAddressDisplay } = useLoginStore();
   const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
-  const [notVerified, setNotVerified] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<null | string>(null);
   const breakpoint = useBreakpoint();
   const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
   const excludedFields: iExclusionFields | null =
@@ -134,8 +135,8 @@ const LoginCredentialsForm = () => {
         setEmailAddressDisplay("");
       }
     } catch (error) {
-      console.log("error -- ", error);
-      setNotVerified(true);
+      const respErrorMsg = getApiErrorMsg(error as AxiosError);
+      setErrorMsg(respErrorMsg);
     }
   };
 
@@ -290,7 +291,7 @@ const LoginCredentialsForm = () => {
   };
 
   const errorBanner = useMemo(() => {
-    return notVerified ? (
+    return errorMsg ? (
       <div className="login-warning">
         <div className="warning-msg mn-flex row item-center gap-16">
           <IonIcon
@@ -299,26 +300,25 @@ const LoginCredentialsForm = () => {
             className="warning-icon"
             size={"large"}
           />
-          <IonLabel>
-            No member matches the Name, Gender, Year of Birth, and Mother's
-            Maiden Name.
-          </IonLabel>
+          <IonLabel>{errorMsg}</IonLabel>
         </div>
       </div>
     ) : (
       <></>
     );
-  }, [notVerified]);
+  }, [errorMsg]);
 
   useEffect(() => {
     return () => {
-      setNotVerified(false);
+      setErrorMsg(null);
     };
   }, []);
 
   return (
     <div
-      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${notVerified ? "error-visible" : ""}`}
+      className={`login-credentials-form-contents ${breakpoint} mn-card secondary mn-border-color ${
+        errorMsg ? "error-visible" : ""
+      }`}
     >
       <div className="form-title-desc dark">
         <div className="form-title">{`Can't Login?`}</div>
