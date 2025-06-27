@@ -66,7 +66,7 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
 
   return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
 };
-
+// TODO: PHILG-5225 - BE should give currency
 export const formatCurrency = (value: string, hidden?: boolean): string => {
   if (!value || value.trim() === "") return "0";
 
@@ -102,7 +102,7 @@ const s3Client = new S3Client({
 
 const acl: ObjectCannedACL = "public-read";
 
-const convertBase64ToUint8Array = (base64: string) => {
+export const convertBase64ToUint8Array = (base64: string) => {
   const binaryString = atob(base64.split(",")[1]);
   const len = binaryString.length;
   const bytes = new Uint8Array(len);
@@ -199,6 +199,25 @@ export const awsUploadPhotoToS3 = async ({
     );
     return;
   }
+};
+
+export const loadImage = (file: File): Promise<HTMLImageElement> => {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+
+    img.onload = () => {
+      URL.revokeObjectURL(url); // Clean up after load
+      resolve(img);
+    };
+
+    img.onerror = (error) => {
+      URL.revokeObjectURL(url); // Clean up even if it fails
+      reject(error);
+    };
+
+    img.src = url;
+  });
 };
 
 export const fileToBase64 = (file: File): Promise<string> => {

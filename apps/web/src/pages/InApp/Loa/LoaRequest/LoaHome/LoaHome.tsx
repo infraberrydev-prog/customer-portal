@@ -83,13 +83,6 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
                 <IonLabel className="mn-text no-weight-16 bold">
                   {formatToTitleCase(person.name)}
                 </IonLabel>
-                {/* to remove when plan decriptuion is deployed */}
-                {/* <IonLabel className="mn-text no-weight-16 medium">
-                  {person.planType}
-                </IonLabel>
-                <IonLabel className="medium mn-key-text-no-weight">
-                  {person.accountType}
-                </IonLabel> */}
                 {isOona ? (
                   <>
                     <IonLabel className="Medium mn-key-text-no-weight">

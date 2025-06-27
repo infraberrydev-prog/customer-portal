@@ -4,7 +4,7 @@ import { iApiResponse } from "types/Global/global";
 import { ReimbursementTypeResponse } from "types/Reimbursement/Reimbursement";
 
 const API_URL = import.meta.env.VITE_CMS_API_URL;
-console.log("API_URL:", API_URL);
+// console.log("API_URL:", API_URL);
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 export interface DocumentWithS3Url {

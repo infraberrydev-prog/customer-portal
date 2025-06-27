@@ -29,9 +29,22 @@
     padding: 24px;
     border-radius: 10px;
     border: solid 1px #d6d7d8;
+
+    .member-info-row {
+      display: flex;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+
+      .no-ellipsis {
+        flex: 1 1 45%;
+        max-width: 50%;
+      }
+    }
   }
 
-  .loa-view-details-container-title-section{
+  .loa-view-details-container-title-section {
     padding: 12px 16px;
   }
   // .loa-view-details-container-title{
@@ -41,7 +54,7 @@
   //   font-family: Nunito;
   //   letter-spacing: 0%;
   // }
-  .loa-view-details-container-content{
+  .loa-view-details-container-content {
     gap: 12px;
 
     .mn-flex.row {
@@ -55,10 +68,8 @@
         flex: auto;
         &.mobile {
           .button-native {
-
             padding-inline-start: 0 !important;
             padding-inline-end: 0 !important;
-
           }
           &:first-child {
             .next-text {
@@ -74,7 +85,7 @@
             margin-right: 4px !important;
             width: 16px !important;
             height: 16px !important;
-  
+
             &.custom-style {
               path {
                 stroke-width: 2.5; // Adjust stroke width for better visibility
@@ -85,13 +96,16 @@
       }
     }
   }
-  .custom-margin{
+  .custom-margin {
     margin-right: 8px;
   }
-  .custom-style{
+  .custom-style {
     path {
       stroke: var(--ion-color-base);
     }
+  }
+  .mn-key-pair-container {
+    width: unset;
   }
 }
 
@@ -103,4 +117,4 @@
   .loa-view-details-title {
     line-height: 38px;
   }
-}  
+}

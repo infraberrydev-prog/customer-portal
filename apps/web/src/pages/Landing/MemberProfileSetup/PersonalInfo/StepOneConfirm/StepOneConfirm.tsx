@@ -270,7 +270,7 @@ const StepOneConfirm = () => {
                     <MNKeyValuePair
                       className="row-item"
                       keyText="Maximum Coverage Limit"
-                      value={formatCurrency(
+                      value={formatCurrency(  // TODO: PHILG-5225 - BE should give currency
                         memberProfileDetails?.memberProfile.accountDetails
                           ?.maximumCoverageLimit
                       )}

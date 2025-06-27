@@ -170,8 +170,10 @@ const ProfileInfoWidget = () => {
           )}
           <MNKeyValuePair keyText="" value={" "} />
         </div>
-
-        <div className="mn-flex between wrap gap-8">
+        {!excludedFields?.placeOfBirthCountry && 
+         !excludedFields?.placeOfBirthProvince &&
+         !excludedFields?.placeOfBirthCity && (
+          <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Place of Birth - Country"
             value={authUser?.profile?.placeOfBirth?.country.description}
@@ -189,6 +191,7 @@ const ProfileInfoWidget = () => {
           {/* Do not remove: Empty element to match responsive layout */}
           <MNKeyValuePair keyText="" value={" "} />
         </div>
+         )}        
       </div>
     </div>
   );
