@@ -177,6 +177,9 @@
     margin-top: 32px;
     max-height: 750px;
     overflow-y: scroll;
+    // For Firefox
+    scrollbar-width: thin;
+    scrollbar-color: #d6d7d8 #ffffff;
 
     &::-webkit-scrollbar {
       width: 8px;
@@ -186,10 +189,6 @@
       background: #d6d7d8;
       border-radius: 4px;
     }
-
-    // For Firefox
-    scrollbar-width: thin;
-    scrollbar-color: #d6d7d8 #ffffff;
 
     .filter-by {
       padding-bottom: 16px;
