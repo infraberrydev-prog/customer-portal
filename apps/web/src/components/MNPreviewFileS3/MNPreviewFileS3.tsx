@@ -1,6 +1,8 @@
 import { IonIcon, IonLabel } from "@ionic/react";
 import { documentOutline, eyeOutline } from "ionicons/icons";
 import "./MNPreviewFileS3.scss";
+import { useFileSize } from "utils/hooks/useFileSize";
+import { formatFileSize } from "utils/lib/common";
 
 interface AttachmentFile {
   fileName: string;
@@ -18,6 +20,8 @@ const MNPreviewFileS3: React.FC<MNFilePreviewProps> = ({
 }) => {
   if (!file) return null;
 
+  const { data: fileSize } = useFileSize(file.filePath);
+
   const handlePreview = () => {
     if (file.filePath) {
       window.open(file.filePath, "_blank");
@@ -33,6 +37,9 @@ const MNPreviewFileS3: React.FC<MNFilePreviewProps> = ({
       </div>
       <div className="file-info mn-flex column">
         <IonLabel className="file-name">{file.fileName}</IonLabel>
+        {fileSize !== undefined && (
+          <IonLabel className="file-size">{formatFileSize(fileSize)}</IonLabel>
+        )}
       </div>
       {showPreviewButton && (
         <button className="preview-button" onClick={handlePreview}>
