@@ -118,10 +118,11 @@ const MemberInfo = ({ type }: { type: string }) => {
           <MNKeyValuePair
             className="row-item mn-flex gap-8 no-ellipsis"
             keyText={"Account Type"}
-            value={formatToTitleCase(card?.accountType)}
+            value={card?.accountType}
           />
         </div>
-        {card?.accountType === "Dependent" && (
+        {(card?.accountType === "Dependent" ||
+          card?.accountType === "Dependent (Minor)") && (
           <div className="mn-flex gap-8 confirm-identity-row">
             <MNKeyValuePair
               className="row-item mn-flex gap-8 no-ellipsis"

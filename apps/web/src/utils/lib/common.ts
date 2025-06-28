@@ -377,9 +377,13 @@ export const formatCardNumberSpace = (cardNumber: string): string => {
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
 };
 
-export const formatFileSize = (size: number) => {
-  const fileSizeInKB = (size / 1024).toFixed(2);
-  return `${fileSizeInKB} KB`;
+export const formatFileSize = (sizeInBytes: number): string => {
+  if (sizeInBytes >= 1024 * 1024) {
+    return `${(sizeInBytes / (1024 * 1024)).toFixed(2)} MB`;
+  } else if (sizeInBytes >= 1024) {
+    return `${(sizeInBytes / 1024).toFixed(2)} KB`;
+  }
+  return `${sizeInBytes} B`;
 };
 
 export const isControlKey = (e: React.KeyboardEvent): boolean => {
