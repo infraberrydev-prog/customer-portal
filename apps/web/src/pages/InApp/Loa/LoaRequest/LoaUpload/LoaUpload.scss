@@ -94,7 +94,6 @@
   // }
   .procedure-container {
     height: 824px;
-    overflow-y: auto;
 
     .pagination-wrapper {
       padding-top: 16px;
@@ -104,7 +103,7 @@
       padding: 0;
       border: none;
       flex: 1;
-      overflow-y: auto;
+      height: 100%;
       .center-spinner {
         display: flex;
         justify-content: center;
@@ -113,12 +112,13 @@
       }
 
       .procedure-item {
-        min-height: 56px;
+        height: 56px;
         --background: #ffffff;
         --border-color: #d6d7d8 !important;
         margin: 0;
         border-radius: 8px;
         text-align: left;
+        height: auto;
 
         &.selected {
           --background: #e7f7fd;
@@ -143,7 +143,7 @@
 @media screen and (max-width: 768px) {
   .mm-loa-upload {
     .procedure-container {
-      height: 480px; // or even 400px depending on how much space you want
+      height: auto; // or even 400px depending on how much space you want
     }
   }
 }

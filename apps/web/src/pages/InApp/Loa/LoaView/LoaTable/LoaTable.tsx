@@ -29,6 +29,7 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import {
   allowAlphaNumericWithSymbols,
+  formatToTitleCase,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
 import { useEffect, useMemo, useRef } from "react";
@@ -328,7 +329,7 @@ const LoaTable = () => {
                   <div className="mn-flex center-details between item-center gap-4">
                     <div className="label-name">
                       <IonLabel className="medium mn-key-text-no-weight">
-                        {loa.memberName}
+                        {formatToTitleCase(loa.memberName)}
                       </IonLabel>
                     </div>
                     <IonLabel
