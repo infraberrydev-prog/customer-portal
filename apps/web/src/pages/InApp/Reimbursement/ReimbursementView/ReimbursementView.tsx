@@ -15,7 +15,7 @@ const ReimbursementView = () => {
         </IonLabel>
         <div className={`reimbursement-page-container ${breakpoint}`}>
           {/* <LoaTable></LoaTable> */}
-          <ReimbursementTable></ReimbursementTable>
+          <ReimbursementTable />
         </div>
       </div>
     </MNPageNavAnimation>
