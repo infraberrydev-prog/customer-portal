@@ -37,6 +37,7 @@ import utc from "dayjs/plugin/utc";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 import {
   allowAlphaNumericWithSymbols,
+  formatToTitleCase,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
@@ -413,7 +414,7 @@ const ReimbursementTable = () => {
                       <div className="mn-flex center-details between item-center">
                         <div className="label-name">
                           <IonLabel className="medium mn-key-text-no-weight">
-                            {reim.memberName}
+                            {formatToTitleCase(reim.memberName)}
                           </IonLabel>
                         </div>
                         <IonLabel

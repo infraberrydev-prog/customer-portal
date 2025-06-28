@@ -15,6 +15,7 @@ import { useAuthStore } from "stores/global/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getViewLoaDetails } from "services/loa-reimbursement/loaRequest";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { formatToTitleCase } from "utils/lib/common";
 // import { sampleDocuments } from "../../LoaRequest/dummy";
 
 const LoaViewDetails: React.FC = () => {
@@ -152,7 +153,9 @@ const LoaViewDetails: React.FC = () => {
                     <MNKeyValuePair
                       className="custom-item"
                       keyText={"Requested By"}
-                      value={loaDetails?.data?.requestedBy.name || ""}
+                      value={formatToTitleCase(
+                        loaDetails?.data?.requestedBy.name || ""
+                      )}
                       useCustomStyle={true}
                     />
                     <IonLabel className="mn-text description">
@@ -280,13 +283,17 @@ const LoaViewDetails: React.FC = () => {
                         <MNKeyValuePair
                           keyText="First Name"
                           className="no-ellipsis"
-                          value={loaDetails?.data.memberInformation.firstName}
+                          value={formatToTitleCase(
+                            loaDetails?.data.memberInformation.firstName
+                          )}
                           useCustomStyle
                         />
                         <MNKeyValuePair
                           keyText="Middle Name"
                           className="no-ellipsis"
-                          value={loaDetails?.data.memberInformation.middleName}
+                          value={formatToTitleCase(
+                            loaDetails?.data.memberInformation.middleName
+                          )}
                           useCustomStyle
                         />
                       </div>
@@ -295,7 +302,9 @@ const LoaViewDetails: React.FC = () => {
                         <MNKeyValuePair
                           keyText="Last Name"
                           className="no-ellipsis"
-                          value={loaDetails?.data.memberInformation.lastName}
+                          value={formatToTitleCase(
+                            loaDetails?.data.memberInformation.lastName
+                          )}
                           useCustomStyle
                         />
 

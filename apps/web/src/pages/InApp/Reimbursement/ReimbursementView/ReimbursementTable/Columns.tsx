@@ -7,6 +7,7 @@ import {
 import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import dayjs from "dayjs";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { formatToTitleCase } from "utils/lib/common";
 
 export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
   {
@@ -28,7 +29,7 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
               );
             }}
           >
-            {row.original.memberName}
+            {formatToTitleCase(row.original.memberName)}
           </IonLabel>
         </div>
       );
