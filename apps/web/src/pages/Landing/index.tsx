@@ -17,7 +17,7 @@ import { MNDialog } from "../../components/MNDialog/MNDialog";
 import ROUTES_URL from "../../routes/constants/routes";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./LogIn/useSubdomainStore";
-//import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 import { handleGetAppConfig } from "./LogIn/LogIn";
 import { useAppSettingsStore } from "stores/global/appSettings";
 import { iGenericLookUpObj } from "types/Global/global";
@@ -58,10 +58,10 @@ const Landing: FC<iLanding> = ({ children }) => {
   const checkingOona = () => {
     cleanUpSubdomain();
     hostNamePrefix &&
-      // setIsOona(
-      //   hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
-      // );
-      setIsOona(true);
+      setIsOona(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
+      );
+    // setIsOona(true);
   };
 
   const fetchConfig = async () => {
