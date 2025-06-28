@@ -8,7 +8,6 @@ import { useAuthStore } from "stores/global/auth";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
-import { formatCurrency } from "../../../../utils/lib/common";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
 import PersonalInfo from "./PersonalInfo";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
@@ -20,7 +19,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const { isOona } = useSubdomainStore();
-console.log("authUser: ", authUser);
+  console.log("authUser: ", authUser);
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -94,7 +93,7 @@ console.log("authUser: ", authUser);
               <>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
-                    keyText={"Policy Number" }
+                    keyText={"Policy Number"}
                     value={
                       memberAccountDetails?.policyNumber?.toString() || "--"
                     }
@@ -114,7 +113,8 @@ console.log("authUser: ", authUser);
                     <KeyValuePair
                       keyText="Coverage End Date"
                       value={
-                        memberAccountDetails?.coverageEndDate.toUpperCase() || "--"
+                        memberAccountDetails?.coverageEndDate.toUpperCase() ||
+                        "--"
                       }
                     />
                   </div>
@@ -124,14 +124,14 @@ console.log("authUser: ", authUser);
                     keyText={"Plan"}
                     value={memberAccountDetails?.plan?.description || "--"}
                     // value={"OONA GLOBAL SHIELD PLATINUM"}
-                />                  
+                  />
                 </div>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={memberAccountDetails?.plan?.addOn || "--"}
+                    value={memberAccountDetails?.plan?.addOn || "-"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
-                />                  
+                  />
                 </div>
                 <div className="mn-flex fields">
                   <div className="col-6">
@@ -145,15 +145,15 @@ console.log("authUser: ", authUser);
                     />
                   </div>
                   <div className="col-6">
-                  <KeyValuePair
+                    <KeyValuePair
                       keyText="Maximum Coverage Limit"
                       value={
                         memberAccountDetails?.maxCoverageLimit
-                          ? `${formatCurrency(
+                          ? `${
                               memberAccountDetails?.maxCoverageLimit.toString() ??
-                                ""
-                            )}`
-                          : "--"
+                              ""
+                            }`
+                          : "-"
                       }
                     />
                   </div>
@@ -186,30 +186,32 @@ console.log("authUser: ", authUser);
                         />
                       </div>
                     </>
-                ) : (
-                  <>
-                    <div className="col-12">
-                      <IonLabel className="dependents-label">Dependents</IonLabel>
-                      {!isEmpty(memberAccountDetails?.dependentNames) ? (
-                        <>
-                          {memberAccountDetails?.dependentNames.map(
-                            (name, index) => (
-                              <KeyValuePair
-                                keyText=""
-                                value={`${name}`}
-                                key={index}
-                              />
-                            )
-                          )}
-                        </>
-                      ) : (
-                        <div>--</div>
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-            </>
+                  ) : (
+                    <>
+                      <div className="col-12">
+                        <IonLabel className="dependents-label">
+                          Dependents
+                        </IonLabel>
+                        {!isEmpty(memberAccountDetails?.dependentNames) ? (
+                          <>
+                            {memberAccountDetails?.dependentNames.map(
+                              (name, index) => (
+                                <KeyValuePair
+                                  keyText=""
+                                  value={`${name}`}
+                                  key={index}
+                                />
+                              )
+                            )}
+                          </>
+                        ) : (
+                          <div>-</div>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </>
             ) : (
               <>
                 <div className="mn-flex wrap fields">
@@ -234,7 +236,8 @@ console.log("authUser: ", authUser);
                     <KeyValuePair
                       keyText="Coverage End Date"
                       value={
-                        memberAccountDetails?.coverageEndDate.toUpperCase() || "--"
+                        memberAccountDetails?.coverageEndDate.toUpperCase() ||
+                        "--"
                       }
                     />
                   </div>
@@ -251,10 +254,10 @@ console.log("authUser: ", authUser);
                       keyText="Maximum Coverage Limit"
                       value={
                         memberAccountDetails?.maxCoverageLimit
-                          ? `${formatCurrency(
+                          ? `${
                               memberAccountDetails?.maxCoverageLimit.toString() ??
-                                ""
-                            )}`
+                              ""
+                            }`
                           : "--"
                       }
                     />
@@ -264,9 +267,7 @@ console.log("authUser: ", authUser);
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Account Type"
-                      value={
-                        memberAccountDetails?.accountType
-                      }
+                      value={memberAccountDetails?.accountType}
                     />
                   </div>
                   {!isOona && (
@@ -278,15 +279,16 @@ console.log("authUser: ", authUser);
                       />
                     </div>
                   )}
-                  {isOona && memberAccountDetails?.accountType === "Dependent" && (
-                    <div className="col-6">
-                      <KeyValuePair
-                        keyText="Relationship"
-                        className="no-ellipsis"
-                        value={memberAccountDetails?.relationship || "--"}
-                      />
-                    </div>
-                  )}
+                  {isOona &&
+                    memberAccountDetails?.accountType === "Dependent" && (
+                      <div className="col-6">
+                        <KeyValuePair
+                          keyText="Relationship"
+                          className="no-ellipsis"
+                          value={memberAccountDetails?.relationship || "--"}
+                        />
+                      </div>
+                    )}
                 </div>
                 <div className="mn-flex fields">
                   {memberAccountDetails &&
@@ -303,7 +305,9 @@ console.log("authUser: ", authUser);
                   ) : (
                     <>
                       <div className="col-12">
-                        <IonLabel className="dependents-label">Dependents</IonLabel>
+                        <IonLabel className="dependents-label">
+                          Dependents
+                        </IonLabel>
                         {!isEmpty(memberAccountDetails?.dependentNames) ? (
                           <>
                             {memberAccountDetails?.dependentNames.map(

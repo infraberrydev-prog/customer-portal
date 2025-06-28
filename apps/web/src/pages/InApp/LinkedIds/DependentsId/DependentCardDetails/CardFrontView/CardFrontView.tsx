@@ -96,18 +96,28 @@ const CardFrontView = ({
           <div className="col-6">
             <KeyValuePair
               keyText={isOona ? "Plan" : "Plan Type"}
-              value={data?.plan?.description || "--"}
+              value={data?.plan?.description || "-"}
             />
           </div>
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Maximum Coverage Limit"
-              value={
-                data?.maxCoverageLimit ? `₱ ${data?.maxCoverageLimit}` : "--"
-              }
-            />
-          </div>
+          {!isOona && (
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Maximum Coverage Limit"
+                value={
+                  data?.maxCoverageLimit ? `${data?.maxCoverageLimit}` : "--"
+                }
+              />
+            </div>
+          )}
         </div>
+
+        {isOona && (
+          <div className="mn-flex fields">
+            <div className="col-6">
+              <KeyValuePair keyText="Add-On" value={data?.plan?.addOn || "-"} />
+            </div>
+          </div>
+        )}
 
         <div className="mn-flex fields">
           <div className="col-6">
@@ -116,19 +126,36 @@ const CardFrontView = ({
               value={data?.accountType || "--"}
             />
           </div>
-          <div className="col-6">
-            <KeyValuePair
-              keyText="Relationship"
-              value={data?.relationship || "--"}
-            />
-          </div>
+          {!isOona ? (
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Relationship"
+                value={data?.relationship || "--"}
+              />
+            </div>
+          ) : (
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Maximum Coverage Limit"
+                value={
+                  data?.maxCoverageLimit ? `${data?.maxCoverageLimit}` : "--"
+                }
+              />
+            </div>
+          )}
         </div>
         {isOona && (
           <div className="mn-flex fields">
-            <div className="no-ellipsis">
+            <div className="col-6 no-ellipsis">
               <KeyValuePair
                 keyText="Principal Account"
                 value={data?.principalName || "--"}
+              />
+            </div>
+            <div className="col-6">
+              <KeyValuePair
+                keyText="Relationship"
+                value={data?.relationship || "--"}
               />
             </div>
           </div>

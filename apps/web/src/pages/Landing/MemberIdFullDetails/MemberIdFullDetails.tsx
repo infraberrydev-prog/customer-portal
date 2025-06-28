@@ -26,7 +26,6 @@ import { AxiosError } from "axios";
 import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
-import { formatCurrency } from "../../../utils/lib/common";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
 import { maskNumber, formatCardNumber } from "../../../utils/lib/common";
 
@@ -150,10 +149,10 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                     <span>
                                       {isVisible
                                         ? formatCardNumber(
-                                            dependentData?.cardNumber
+                                            dependentData?.card_number
                                           )
                                         : maskNumber(
-                                            String(dependentData?.cardNumber)
+                                            String(dependentData?.card_number)
                                           )}
                                     </span>
 
@@ -184,8 +183,8 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 }
                                 value={
                                   isOona
-                                    ? dependentData?.policyNumber || "N/A"
-                                    : dependentData?.accountNumber || "N/A"
+                                    ? dependentData?.policyNumber || "-"
+                                    : dependentData?.account_number || "N/A"
                                 }
                               />
                             </div>
@@ -195,7 +194,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Coverage Start Date"
                                   value={
-                                    dependentData?.coverageStartDate || "N/A"
+                                    dependentData?.coverage_start_date || "N/A"
                                   }
                                 />
                               </div>
@@ -203,7 +202,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Coverage End Date"
                                   value={
-                                    dependentData?.coverageEndDate || "N/A"
+                                    dependentData?.coverage_end_date || "N/A"
                                   }
                                 />
                               </div>
@@ -213,49 +212,79 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText={isOona ? "Plan" : "Plan Type"}
-                                  value={dependentData?.plan?.description || "N/A"}
-                                />
-                              </div>
-                              <div className="col-6">
-                                <KeyValuePair
-                                  keyText="Maximum Coverage Limit"
                                   value={
-                                    dependentData?.maxCoverageLimit !==
-                                      undefined &&
-                                    dependentData?.maxCoverageLimit !== null
-                                      ? formatCurrency( // TODO: PHILG-5225 - BE should give currency
-                                          dependentData.maxCoverageLimit.toString()
-                                        )
-                                      : "N/A"
+                                    dependentData?.plan?.description || "N/A"
                                   }
                                 />
                               </div>
+                              {!isOona && (
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Maximum Coverage Limit"
+                                    value={
+                                      dependentData?.max_coverage_limit !==
+                                        undefined &&
+                                      dependentData?.max_coverage_limit !== null
+                                        ? // TODO: PHILG-5225 - BE should give currency
+                                          dependentData.max_coverage_limit
+                                        : "N/A"
+                                    }
+                                  />
+                                </div>
+                              )}
                             </div>
+                            {isOona && (
+                              <div className="mn-flex wrap fields">
+                                <KeyValuePair
+                                  keyText="Add-On"
+                                  value={dependentData?.plan?.addOn || "-"}
+                                />
+                              </div>
+                            )}
 
                             <div className="mn-flex wrap fields">
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Account Type"
-                                  value={dependentData?.accountType || "N/A"}
+                                  value={dependentData?.account_type || "N/A"}
                                 />
                               </div>
-                              <div className="col-6">
-                                <KeyValuePair
-                                  keyText="Relationship"
-                                  value={dependentData?.relationship || "N/A"}
-                                />
-                              </div>
+                              {!isOona ? (
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Relationship"
+                                    value={dependentData?.relationship || "N/A"}
+                                  />
+                                </div>
+                              ) : (
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Maximum Coverage Limit"
+                                    value={
+                                      dependentData?.max_coverage_limit !==
+                                        undefined &&
+                                      dependentData?.max_coverage_limit !== null
+                                        ? dependentData.max_coverage_limit
+                                        : "N/A"
+                                    }
+                                  />
+                                </div>
+                              )}
                             </div>
                             {isOona && (
                               <div className="mn-flex wrap fields">
-                                <div
-                                  className={isOona ? "no-ellipsis" : "col-6"}
-                                >
+                                <div className="col-6 no-ellipsis">
                                   <KeyValuePair
                                     keyText="Principal Account"
                                     value={
                                       dependentData?.principalName || "N/A"
                                     }
+                                  />
+                                </div>
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Relationship"
+                                    value={dependentData?.relationship || "N/A"}
                                   />
                                 </div>
                               </div>

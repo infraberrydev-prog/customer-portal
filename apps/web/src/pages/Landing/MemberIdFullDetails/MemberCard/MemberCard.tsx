@@ -9,23 +9,23 @@ import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { formatCardNumberSpace, formatToTitleCase } from "utils/lib/common";
 
 export interface iDependentMemberCardProps {
-  accountNumber: string;
+  account_number: string;
   accountName: string;
-  accountType: string;
+  account_type: string;
   policyNumber: string;
-  cardNumber: string;
-  coverageEndDate: string;
-  coverageStartDate: string;
+  card_number: string;
+  coverage_end_date: string;
+  coverage_start_date: string;
   dateIssued: string;
   faceUrl: string;
   logoUrl: string;
-  maxCoverageLimit: string;
+  max_coverage_limit: string;
   name: string;
   plan: {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   relationship: string;
   watermarkLogoUrl: string;
   principalName: string;
@@ -46,7 +46,7 @@ const MemberCard = ({
   };
 
   return (
-    <div className={`member-card-content ${breakpoint}`}>
+    <div className={`member-card-content ${breakpoint} ${isOona && "oona"}`}>
       <IonImg
         className={isOona ? "mdeflex-img-bg oona" : "mdeflex-img-bg"}
         src={isOona ? oonaCard : mediflexCard}
@@ -80,8 +80,8 @@ const MemberCard = ({
             className={isOona ? "copy-member-id oona" : "copy-member-id"}
           >
             {isOona
-              ? formatCardNumberSpace(String(dependentData?.cardNumber))
-              : maskNumber(String(dependentData?.cardNumber))}
+              ? formatCardNumberSpace(String(dependentData?.card_number))
+              : maskNumber(String(dependentData?.card_number))}
           </IonLabel>
           <IonLabel className="copy-member-id-name dependent-name">
             {dependentData?.name}
