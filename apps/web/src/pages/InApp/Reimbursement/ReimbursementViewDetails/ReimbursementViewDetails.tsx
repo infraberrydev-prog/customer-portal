@@ -12,6 +12,7 @@ import { useParams } from "react-router-dom";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import dayjs from "dayjs";
+import { formatToTitleCase } from "utils/lib/common";
 
 const ReimbursementViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -124,9 +125,10 @@ const ReimbursementViewDetails: React.FC = () => {
                             .accountType ?? ""
                     }
                     className="no-ellipsis"
-                    value={
-                      reimbursementData?.principalDependentInfo.requestor.name
-                    }
+                    value={formatToTitleCase(
+                      reimbursementData?.principalDependentInfo.requestor
+                        .name || ""
+                    )}
                     useCustomStyle={true}
                   />
                   <MNKeyValuePair
@@ -188,19 +190,19 @@ const ReimbursementViewDetails: React.FC = () => {
                     <MNKeyValuePair
                       keyText="First Name"
                       className="no-ellipsis"
-                      value={
+                      value={formatToTitleCase(
                         reimbursementData?.principalDependentInfo
                           .memberInformation.firstName
-                      }
+                      )}
                       useCustomStyle
                     />
                     <MNKeyValuePair
                       keyText="Middle Name"
                       className="no-ellipsis"
-                      value={
+                      value={formatToTitleCase(
                         reimbursementData?.principalDependentInfo
                           .memberInformation.middleName
-                      }
+                      )}
                       useCustomStyle
                     />
                   </div>
@@ -209,10 +211,10 @@ const ReimbursementViewDetails: React.FC = () => {
                     <MNKeyValuePair
                       keyText="Last Name"
                       className="no-ellipsis"
-                      value={
+                      value={formatToTitleCase(
                         reimbursementData?.principalDependentInfo
                           .memberInformation.lastName
-                      }
+                      )}
                       useCustomStyle
                     />
 

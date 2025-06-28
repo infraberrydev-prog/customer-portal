@@ -7,6 +7,7 @@ import {
 import { iLoaList } from "types/Loa/Loa";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import dayjs from "dayjs";
+import { formatToTitleCase } from "utils/lib/common";
 
 export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
   {
@@ -28,7 +29,7 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
               );
             }}
           >
-            {row.original.memberName}
+            {formatToTitleCase(row.original.memberName)}
           </IonLabel>
         </div>
       );

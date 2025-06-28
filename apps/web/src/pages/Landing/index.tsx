@@ -61,6 +61,7 @@ const Landing: FC<iLanding> = ({ children }) => {
       setIsOona(
         hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
       );
+    // setIsOona(true);
   };
 
   const fetchConfig = async () => {

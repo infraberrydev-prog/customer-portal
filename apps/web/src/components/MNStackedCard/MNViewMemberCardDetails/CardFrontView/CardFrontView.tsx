@@ -129,7 +129,7 @@ console.log("authUser: ", authUser);
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={memberAccountDetails?.plan?.description || "--"}
+                    value={memberAccountDetails?.plan?.addOn || "--"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                 />                  
                 </div>
@@ -149,7 +149,7 @@ console.log("authUser: ", authUser);
                       keyText="Maximum Coverage Limit"
                       value={
                         memberAccountDetails?.maxCoverageLimit
-                          ? `${formatCurrency(  // TODO: PHILG-5225 - BE should give currency
+                          ? `${formatCurrency(
                               memberAccountDetails?.maxCoverageLimit.toString() ??
                                 ""
                             )}`

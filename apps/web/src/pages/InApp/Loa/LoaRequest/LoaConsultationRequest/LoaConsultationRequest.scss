@@ -6,12 +6,13 @@
   &.laptop {
     padding: 24px;
   }
-  .request-selected-procedure-container{
-    border: 1px solid #13ADEA;
+  .request-selected-procedure-container {
+    border: 1px solid #13adea;
     border-radius: 12px;
-    height: 80px;
-    padding:16px;
-    gap:2px;
+    //height: 80px;
+    height: auto;
+    padding: 16px;
+    gap: 2px;
   }
   .next-text {
     color: #ffffff;
