@@ -28,9 +28,6 @@ export interface iAccountsPayorDetails {
     code: string;
     description: string;
     addOn: string;
-    // windowPeriod: boolean;   // preparation for Window Period
-    // windowEndDate: string;
-    // windowInclusion: ?
   }
   maximumCoverageLimit: string;
   accountType: "Principal" | "Dependent" | "Primary";
