@@ -29,8 +29,23 @@ export const isCorruptFile = async (file: File) => {
     try {
       const loadedPdf = await getDocument({ data: dataAsUint8Array }).promise;
       await loadedPdf.getPage(1);
-    } catch (e) {
-      isCorrupt = true;
+    } catch (e: unknown) {
+      if (
+        typeof e === "object" &&
+        e !== null &&
+        "message" in e &&
+        typeof (e as { message: unknown }).message === "string"
+      ) {
+        const message = (e as { message: string }).message;
+    
+        if (message.toLowerCase().includes("password")) {
+          isCorrupt = false;
+        } else {
+          isCorrupt = true;
+        }
+      } else {
+        isCorrupt = true;
+      } //to check: catch line may be reworked depending on how should mediflex handle uploading password protected files
     }
   }
   // add else if for other type
