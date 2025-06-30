@@ -165,7 +165,7 @@ const ReimbursementConfirmBank = ({
       queryLoading: loadingBanks,
       restrictToAlphaOnly: true,
       rules: {
-        required: "This field is required",
+        required: "Select Bank Name",
       },
       selectOptions: [], // still empty by default
       onSearch: (query: string) =>

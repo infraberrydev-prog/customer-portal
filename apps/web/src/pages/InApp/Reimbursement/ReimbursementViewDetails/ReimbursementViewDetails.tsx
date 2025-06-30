@@ -165,7 +165,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                     <MNKeyValuePair
-                      keyText="Date"
+                      keyText="Date and Time"
                       className="no-ellipsis"
                       value={dayjs(reimbursementData.dateUpdated)
                         .format("DD-MMM-YYYY")
