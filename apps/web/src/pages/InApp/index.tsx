@@ -40,7 +40,7 @@ const InApp: FC<iInApp> = ({ children }) => {
 
   useEffect(() => {
     const newIsPayor = !!validSubDomain;
-    setIsPayor(newIsPayor);
+    setIsPayor(newIsPayor);   // setIsPayor(true) --> to test payor accounts
 
     const newIsDependentAccount = Boolean(
       authUser?.accountDetails?.payor &&
