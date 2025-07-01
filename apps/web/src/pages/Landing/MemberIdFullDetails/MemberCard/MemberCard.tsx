@@ -65,16 +65,16 @@ const MemberCard = ({
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
-        {dependentData && dependentData.watermarkLogoUrl ? (
-          <IonImg
-            className="mdeflex-img-company-watermark"
-            src={dependentData.watermarkLogoUrl}
-          />
-        ) : (
-          !isOona && (
-            <CardLogo className="mdeflex-img-company-watermark placeholder" />
-          )
-        )}
+        {dependentData && dependentData.watermarkLogoUrl
+          ? !isOona && (
+              <IonImg
+                className="mdeflex-img-company-watermark"
+                src={dependentData.watermarkLogoUrl}
+              />
+            )
+          : !isOona && (
+              <CardLogo className="mdeflex-img-company-watermark placeholder" />
+            )}
       </div>
       <div className="copy-member-id-card-info">
         <div className="copy-member-cntnr">
