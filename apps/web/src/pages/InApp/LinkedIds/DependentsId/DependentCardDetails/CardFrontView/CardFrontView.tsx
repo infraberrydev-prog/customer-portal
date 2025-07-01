@@ -8,6 +8,7 @@ import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import { QRCodeSVG } from "qrcode.react";
+import { formatToTitleCase } from "utils/lib/common";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -149,7 +150,8 @@ const CardFrontView = ({
             <div className="col-6 no-ellipsis">
               <KeyValuePair
                 keyText="Principal Account"
-                value={data?.principalName || "--"}
+                className="principal-name"
+                value={formatToTitleCase(data?.principalName) || "--"}
               />
             </div>
             <div className="col-6">

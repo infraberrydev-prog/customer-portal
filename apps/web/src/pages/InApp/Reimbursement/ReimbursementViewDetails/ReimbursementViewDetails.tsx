@@ -348,6 +348,8 @@ const ReimbursementViewDetails: React.FC = () => {
                       value={
                         reimbursementData?.principalDependentInfo
                           .cardInformation.mobileNumber
+                          ? `+${reimbursementData.principalDependentInfo.cardInformation.mobileNumber}`
+                          : ""
                       }
                       useCustomStyle
                     />

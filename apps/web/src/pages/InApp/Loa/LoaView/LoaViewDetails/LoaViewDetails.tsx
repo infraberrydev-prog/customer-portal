@@ -412,7 +412,11 @@ const LoaViewDetails: React.FC = () => {
                         <MNKeyValuePair
                           keyText="Mobile Number"
                           className="no-ellipsis"
-                          value={loaDetails?.data.cardInformation.mobileNumber}
+                          value={
+                            loaDetails?.data.cardInformation.mobileNumber
+                              ? `+${loaDetails.data.cardInformation.mobileNumber}`
+                              : ""
+                          }
                           useCustomStyle
                         />
                         <MNKeyValuePair

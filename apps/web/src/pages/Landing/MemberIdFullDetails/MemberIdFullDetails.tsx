@@ -27,7 +27,11 @@ import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
-import { maskNumber, formatCardNumber } from "../../../utils/lib/common";
+import {
+  maskNumber,
+  formatCardNumber,
+  formatToTitleCase,
+} from "../../../utils/lib/common";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -276,8 +280,11 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <div className="col-6 no-ellipsis">
                                   <KeyValuePair
                                     keyText="Principal Account"
+                                    className="principal-name"
                                     value={
-                                      dependentData?.principalName || "N/A"
+                                      formatToTitleCase(
+                                        dependentData?.principalName
+                                      ) || "N/A"
                                     }
                                   />
                                 </div>
