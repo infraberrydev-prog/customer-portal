@@ -12,6 +12,7 @@ import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../../types/Global/constants";
 import PersonalInfo from "./PersonalInfo";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { QRCodeSVG } from "qrcode.react";
+import { formatToTitleCase } from "utils/lib/common";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -175,7 +176,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={memberAccountDetails?.principalName || "--"}
+                          value={formatToTitleCase(memberAccountDetails?.principalName) || "--"}
                         />
                       </div>
                       <div className="col-6">
@@ -198,7 +199,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                               (name, index) => (
                                 <KeyValuePair
                                   keyText=""
-                                  value={`${name}`}
+                                  value={formatToTitleCase(name) || "--"}
                                   key={index}
                                 />
                               )
@@ -298,7 +299,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={memberAccountDetails?.principalName || "--"}
+                          value={formatToTitleCase(memberAccountDetails?.principalName) || "--"}
                         />
                       </div>
                     </>
@@ -314,7 +315,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                               (name, index) => (
                                 <KeyValuePair
                                   keyText=""
-                                  value={`${name}`}
+                                  value={formatToTitleCase(name) || "--"}
                                   key={index}
                                 />
                               )
