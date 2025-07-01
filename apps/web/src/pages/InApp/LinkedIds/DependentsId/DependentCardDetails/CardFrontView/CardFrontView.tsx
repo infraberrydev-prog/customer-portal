@@ -93,7 +93,7 @@ const CardFrontView = ({
         </div>
 
         <div className="mn-flex fields">
-          <div className="col-6">
+          <div className={isOona ? "col-12" : "col-6"}>
             <KeyValuePair
               keyText={isOona ? "Plan" : "Plan Type"}
               value={data?.plan?.description || "-"}

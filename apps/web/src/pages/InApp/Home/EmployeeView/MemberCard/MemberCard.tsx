@@ -88,19 +88,23 @@ const MemberCard = ({
         includes(authUser.account.name.toLowerCase(), "medilink") ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
         ) : data.watermarkLogoUrl && !isEmpty(data.watermarkLogoUrl) ? (
-          <IonImg
-            className="mdeflex-img-company-watermark"
-            src={isOona ? "" : data.watermarkLogoUrl}
-          />
+          !isOona && (
+            <IonImg
+              className="mdeflex-img-company-watermark"
+              src={data.watermarkLogoUrl}
+            />
+          )
         ) : data.logoUrl && !isEmpty(data.logoUrl) ? (
-          <IonImg
-            className="mdeflex-img-company-watermark"
-            src={isOona ? "" : data.logoUrl}
-          />
-        ) : isOona ? (
-          ""
+          !isOona && (
+            <IonImg
+              className="mdeflex-img-company-watermark"
+              src={data.logoUrl}
+            />
+          )
         ) : (
-          <CardLogo className="mdeflex-img-company-watermark placeholder" />
+          !isOona && (
+            <CardLogo className="mdeflex-img-company-watermark placeholder" />
+          )
         )}
       </div>
 
