@@ -60,7 +60,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
           Request LOA
         </IonLabel>
         <IonLabel className="mn-text description">
-          Who is this LOA request for??
+          Who is this LOA request for?
         </IonLabel>
       </div>
 
