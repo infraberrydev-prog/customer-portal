@@ -42,33 +42,33 @@ const ProfileInfoWidget = () => {
               <div className="id-name">
                 <span className="id-name-label">
                   {`${formatToTitleCase(
-                    authUser?.profile?.personal?.firstName,
+                    authUser?.profile?.personal?.firstName
                   )} 
                     ${
                       authUser?.profile?.personal?.middleName
                         ? `${formatToTitleCase(
-                            authUser.profile.personal.middleName.charAt(0),
+                            authUser.profile.personal.middleName.charAt(0)
                           )}.` // Display only the first initial of middleName
                         : ""
                     } ${formatToTitleCase(
-                      authUser?.profile?.personal?.lastName,
-                    )} ${
-                      authUser?.profile?.personal?.suffix
-                        ? formatToTitleCaseExtensionName(
-                            authUser.profile.personal.suffix,
-                          )
-                        : ""
-                    }`}
+                    authUser?.profile?.personal?.lastName
+                  )} ${
+                    authUser?.profile?.personal?.suffix
+                      ? formatToTitleCaseExtensionName(
+                          authUser.profile.personal.suffix
+                        )
+                      : ""
+                  }`}
                 </span>
                 <IonLabel className={`mn-status-container ${accountStatus}`}>
                   {startCase(accountStatus)}
                 </IonLabel>
               </div>
-              <div className="id-num-label">Card Number:</div>
+              <div className="id-num-label">Mediflex ID:</div>
               <div className="id-num-value">
                 {isStatusActive
                   ? formatCardNumber(
-                      authUser?.profile?.cardInformation.cardNumber,
+                      authUser?.profile?.cardInformation.cardNumber
                     )
                   : "-"}
               </div>
@@ -94,7 +94,7 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Extension / Suffix"
             value={formatToTitleCaseExtensionName(
-              authUser?.profile?.personal?.suffix,
+              authUser?.profile?.personal?.suffix
             )}
           />
         </div>
@@ -121,7 +121,7 @@ const ProfileInfoWidget = () => {
           <MNKeyValuePair
             keyText="Personal Contact Number"
             value={formatContactNumber(
-              authUser?.profile?.personal?.contactNumber,
+              authUser?.profile?.personal?.contactNumber
             )}
           />
           <MNKeyValuePair
@@ -141,18 +141,18 @@ const ProfileInfoWidget = () => {
               value={
                 `${
                   formatToTitleCase(
-                    authUser?.profile?.personal?.motherFirstName,
+                    authUser?.profile?.personal?.motherFirstName
                   ) || ""
                 } 
                ${
                  formatToTitleCase(
-                   authUser?.profile?.personal?.motherMiddleName,
+                   authUser?.profile?.personal?.motherMiddleName
                  ) || ""
                } ${
-                 formatToTitleCase(
-                   authUser?.profile?.personal?.motherLastName,
-                 ) || ""
-               }`.trim() || ""
+                  formatToTitleCase(
+                    authUser?.profile?.personal?.motherLastName
+                  ) || ""
+                }`.trim() || ""
               }
             />
           )}
@@ -170,28 +170,28 @@ const ProfileInfoWidget = () => {
           )}
           <MNKeyValuePair keyText="" value={" "} />
         </div>
-        {!excludedFields?.placeOfBirthCountry && 
-         !excludedFields?.placeOfBirthProvince &&
-         !excludedFields?.placeOfBirthCity && (
-          <div className="mn-flex between wrap gap-8">
-          <MNKeyValuePair
-            keyText="Place of Birth - Country"
-            value={authUser?.profile?.placeOfBirth?.country.description}
-          />
-          <MNKeyValuePair
-            keyText="Place of Birth - Province"
-            value={authUser?.profile?.placeOfBirth?.province?.description}
-          />
-          <MNKeyValuePair
-            keyText="Place of Birth - Municipality / City"
-            value={
-              authUser?.profile?.placeOfBirth?.cityMunicipality?.description
-            }
-          />
-          {/* Do not remove: Empty element to match responsive layout */}
-          <MNKeyValuePair keyText="" value={" "} />
-        </div>
-         )}        
+        {!excludedFields?.placeOfBirthCountry &&
+          !excludedFields?.placeOfBirthProvince &&
+          !excludedFields?.placeOfBirthCity && (
+            <div className="mn-flex between wrap gap-8">
+              <MNKeyValuePair
+                keyText="Place of Birth - Country"
+                value={authUser?.profile?.placeOfBirth?.country.description}
+              />
+              <MNKeyValuePair
+                keyText="Place of Birth - Province"
+                value={authUser?.profile?.placeOfBirth?.province?.description}
+              />
+              <MNKeyValuePair
+                keyText="Place of Birth - Municipality / City"
+                value={
+                  authUser?.profile?.placeOfBirth?.cityMunicipality?.description
+                }
+              />
+              {/* Do not remove: Empty element to match responsive layout */}
+              <MNKeyValuePair keyText="" value={" "} />
+            </div>
+          )}
       </div>
     </div>
   );
