@@ -130,7 +130,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={memberAccountDetails?.plan?.addOn || "-"}
+                    value={memberAccountDetails?.plan?.addOn || "No Add-ons"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                   />
                 </div>
@@ -176,7 +176,11 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={formatToTitleCase(memberAccountDetails?.principalName) || "--"}
+                          value={
+                            formatToTitleCase(
+                              memberAccountDetails?.principalName
+                            ) || "--"
+                          }
                         />
                       </div>
                       <div className="col-6">
@@ -299,7 +303,11 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={formatToTitleCase(memberAccountDetails?.principalName) || "--"}
+                          value={
+                            formatToTitleCase(
+                              memberAccountDetails?.principalName
+                            ) || "--"
+                          }
                         />
                       </div>
                     </>

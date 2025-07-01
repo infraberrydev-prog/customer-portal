@@ -241,7 +241,9 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="mn-flex wrap fields">
                                 <KeyValuePair
                                   keyText="Add-On"
-                                  value={dependentData?.plan?.addOn || "-"}
+                                  value={
+                                    dependentData?.plan?.addOn || "No Add-ons"
+                                  }
                                 />
                               </div>
                             )}
