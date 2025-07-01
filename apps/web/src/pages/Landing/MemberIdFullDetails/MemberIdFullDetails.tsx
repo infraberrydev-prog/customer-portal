@@ -209,7 +209,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             </div>
 
                             <div className="mn-flex wrap fields">
-                              <div className="col-6">
+                              <div className={isOona ? "col-12" : "col-6"}>
                                 <KeyValuePair
                                   keyText={isOona ? "Plan" : "Plan Type"}
                                   value={
