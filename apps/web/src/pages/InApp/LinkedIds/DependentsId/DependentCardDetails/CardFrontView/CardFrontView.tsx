@@ -150,6 +150,7 @@ const CardFrontView = ({
             <div className="col-6 no-ellipsis">
               <KeyValuePair
                 keyText="Principal Account"
+                className="principal-name"
                 value={formatToTitleCase(data?.principalName) || "--"}
               />
             </div>
