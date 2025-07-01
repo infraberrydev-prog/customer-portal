@@ -172,7 +172,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   {memberAccountDetails &&
                   memberAccountDetails.accountType === "Dependent" ? (
                     <>
-                      <div className={isOona ? "col-12" : "col-6"}>
+                      <div className={"col-6"}>
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
