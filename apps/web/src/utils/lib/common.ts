@@ -1,16 +1,16 @@
-import { marked } from "marked";
-import he from "he";
 import {
-  S3Client,
-  PutObjectCommand,
   ObjectCannedACL,
+  PutObjectCommand,
+  S3Client,
 } from "@aws-sdk/client-s3";
+import { maskitoNumberOptionsGenerator } from "@maskito/kit";
+import he from "he";
+import { isEmpty } from "lodash";
+import { marked } from "marked";
 import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../types/Global/global";
-import { isEmpty } from "lodash";
-import { maskitoNumberOptionsGenerator } from "@maskito/kit";
 
 export const stripMarkdown = (markdown: string): string => {
   // Convert markdown to HTML
