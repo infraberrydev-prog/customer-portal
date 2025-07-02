@@ -10,7 +10,10 @@ import { addOutline } from "ionicons/icons";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { iMemberLinkedId } from "../../../../types/User/users";
+import {
+  iMemberLinkedId,
+  iPrincipalMultipleId,
+} from "../../../../types/User/users";
 import { getIdUrlByType } from "../../Profile/config";
 import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
@@ -47,6 +50,7 @@ interface IdWidgetProps {
   hideActionBtn?: boolean;
   showButtonViewIds?: boolean;
   showPagination?: boolean;
+  data?: iPrincipalMultipleId[];
 }
 
 const IdWidget: React.FC<IdWidgetProps> = ({
@@ -56,6 +60,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
   hideActionBtn,
   showButtonViewIds,
   showPagination = true,
+  data: propsData,
 }) => {
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -257,7 +262,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                 )}
               {idWidgetType === "verified" && !hideActionBtn && (
                 <MNButton
-                  className={`add-ids-btn verified ${isPhilHealthVerified ? "disabled" : ""}`}
+                  className={`add-ids-btn verified ${
+                    isPhilHealthVerified ? "disabled" : ""
+                  }`}
                   fill={isPhilHealthVerified ? "default" : "outline"}
                   disabled={isPhilHealthVerified}
                   color="primary"
@@ -285,8 +292,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
             </div>
           </div>
 
-          {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
-            paginatedMemberLinkedIds.map((linkedId, index) => {
+          {propsData && propsData.length > 0 ? (
+            propsData.map((linkedId, index) => {
               const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
@@ -310,6 +317,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   },
                 },
               ];
+
+              console.log(linkedId, "--linkedID");
 
               return (
                 <div
@@ -338,7 +347,30 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                       <div className="id-photo-container">
                         {idWidgetType === "verified" &&
                         linkedId.type === "MemberCard" ? (
-                          <MemberCard data={memberData} mode="widget" />
+                          // <MemberCard data={card} mode="widget" />
+                          <MemberCard
+                            data={{
+                              firstName: linkedId?.firstName,
+                              lastName: linkedId?.lastName,
+                              middleName: linkedId?.middleName,
+                              cardNumber: linkedId?.idNo,
+                              principalName: linkedId?.principalName,
+                              policyNumber: linkedId?.policyNumber,
+                              accountType: "Principal",
+                              logoUrl: authUser?.account.logoUrl ?? "",
+                              watermarkLogoUrl:
+                                authUser?.account.watermarkLogoUrl ?? "",
+                              employmentCompany:
+                                linkedId && linkedId?.accountName
+                                  ? linkedId?.accountName
+                                  : authUser &&
+                                    authUser?.account &&
+                                    authUser?.account.name
+                                  ? authUser?.account.name
+                                  : "",
+                            }}
+                            mode="widget"
+                          />
                         ) : (
                           <>
                             {linkedId.frontIdUrl &&
@@ -413,8 +445,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               </div>
                             )}
                           </div>
-                          {(idWidgetType === "verified" &&
-                            linkedId.idNo === memberData.cardNumber) ||
+                          {/* todo: need to change logic on this */}
+                          {idWidgetType === "verified" ||
                           idWidgetType === "dependent" ? (
                             <div className={`id-details-grid ${breakpoint}`}>
                               {linkedId.accountNumber &&
@@ -431,8 +463,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                           ? linkedId.policyNumber
                                           : "-"
                                         : !isEmpty(linkedId.accountNumber)
-                                          ? maskNumber(linkedId.accountNumber)
-                                          : "-"                                  
+                                        ? maskNumber(linkedId.accountNumber)
+                                        : "-"
                                     }
                                   />
                                 )}

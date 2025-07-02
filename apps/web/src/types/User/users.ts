@@ -148,6 +148,15 @@ export interface iDependentId extends iMemberLinkedId {
   policyNumber: string;
 }
 
+export interface iPrincipalMultipleId extends iMemberLinkedId {
+  firstName: string;
+  lastName: string;
+  middleName: string;
+  accountName: string;
+  principalName: string;
+  policyNumber: string;
+}
+
 export interface iAddress {
   streetAddress: string;
   province: iGenericLookUpObj;
