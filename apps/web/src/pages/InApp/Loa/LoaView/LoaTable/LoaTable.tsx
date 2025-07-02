@@ -57,11 +57,11 @@ const coverageType = [
         name: "consultation",
         className: "ion-no-padding ion-no-margin",
       },
-      {
-        label: `Maternity`,
-        name: "maternity",
-        className: "ion-no-padding ion-no-margin",
-      },
+      // {
+      //   label: `Maternity`,
+      //   name: "maternity",
+      //   className: "ion-no-padding ion-no-margin",
+      // },
     ],
   },
 ] as iCategoryType[];
