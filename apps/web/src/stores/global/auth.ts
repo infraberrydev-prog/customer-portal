@@ -33,6 +33,9 @@ export interface State {
   isPrincipalAccount: boolean;
   setIsPrincipalAccount: (isDependentAccount: boolean) => void;
 
+  accountCode: string | null;
+  setAccountCode: (accountCode: string | null) => void;
+
   cleanUpAuth: () => void;
 }
 
@@ -60,12 +63,15 @@ export const useAuthStore = createWithEqualityFn<
       setIsPayor: (isPayor: boolean) => set({ isPayor }),
 
       isDependentAccount: false,
-      setIsDependentAccount: (isDependentAccount: boolean) => 
+      setIsDependentAccount: (isDependentAccount: boolean) =>
         set({ isDependentAccount }),
 
       isPrincipalAccount: false,
-      setIsPrincipalAccount: (isPrincipalAccount: boolean) => 
+      setIsPrincipalAccount: (isPrincipalAccount: boolean) =>
         set({ isPrincipalAccount }),
+
+      accountCode: null,
+      setAccountCode: (accountCode: string | null) => set({ accountCode }),
 
       cleanUpAuth: () =>
         set({
@@ -77,13 +83,12 @@ export const useAuthStore = createWithEqualityFn<
           isPayor: false,
           isDependentAccount: false,
           isPrincipalAccount: false,
+          accountCode: null,
         }),
 
       userAllowedUrls: [],
       setUserAllowedUrls: (userAllowedUrls: string[]) =>
         set({ userAllowedUrls }),
-
-      
     }),
     {
       name: "authUser", // name of the item in the storage (must be unique)

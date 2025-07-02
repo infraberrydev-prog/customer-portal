@@ -18,7 +18,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   updateSwiperHeight,
 }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { authUser } = useAuthStore();
+  const { authUser, setAccountCode } = useAuthStore();
   const { isOona } = useSubdomainStore();
   const breakpoint = useBreakpoint();
   const {
@@ -45,6 +45,12 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
     refetchOnWindowFocus: false,
     retry: 1,
   });
+
+  useEffect(() => {
+    if (Array.isArray(memberAccountDetails) && memberAccountDetails[0]) {
+      setAccountCode(memberAccountDetails[0].accountCode);
+    }
+  }, [memberAccountDetails]);
 
   const handleNext = () => {
     if (selectedIndex !== null) {
