@@ -22,7 +22,7 @@ import { formatToTitleCase } from "utils/lib/common";
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const { isDependentAccount, authUser } = useAuthStore();
+  const { isDependentAccount, authUser, accountCode } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const {
     reimbursementConfirmDetailsInfo,
@@ -38,17 +38,24 @@ const ReimbursementConfirmDetails = ({
   const memberData = useMemberData();
 
   const { data: payorInfoDetails } = useQuery({
-    queryKey: ["GET_PAYOR_PROFILE_DETAILS", authUser?.profile?.id, selectedExternalId],
+    queryKey: [
+      "GET_PAYOR_PROFILE_DETAILS",
+      authUser?.profile?.id,
+      selectedExternalId,
+    ],
     queryFn: async () => {
-      const id = isDependentAccount ? authUser?.profile?.id : selectedExternalId;
+      const id = isDependentAccount
+        ? authUser?.profile?.id
+        : selectedExternalId;
       if (id) {
         const resp = await getPayorInfo({
           requestorExternalId: authUser?.profile?.id || "",
           memberExternalId: id || "",
+          accountCode: accountCode || "",
         });
-      return resp.data;
+        return resp.data;
       }
-    return null;
+      return null;
     },
     refetchOnWindowFocus: false,
     retry: 1,
@@ -71,7 +78,11 @@ const ReimbursementConfirmDetails = ({
   };
 
   useEffect(() => {
-    if (reimbursementCurrentStep === 1 && payorInfoDetails && !isEmpty(payorInfoDetails)) {
+    if (
+      reimbursementCurrentStep === 1 &&
+      payorInfoDetails &&
+      !isEmpty(payorInfoDetails)
+    ) {
       setReimbursementConfirmDetailsInfo(payorInfoDetails);
     }
   }, [reimbursementCurrentStep, payorInfoDetails]);
@@ -100,7 +111,9 @@ const ReimbursementConfirmDetails = ({
               </IonLabel>
               <IonLabel className="mn-text no-weight requestor-name">
                 {isDependentAccount
-                  ? formatToTitleCase(reimbursementConfirmDetailsInfo.requestor.name)
+                  ? formatToTitleCase(
+                      reimbursementConfirmDetailsInfo.requestor.name
+                    )
                   : memberData.fullName}
               </IonLabel>
             </div>
