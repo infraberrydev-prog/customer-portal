@@ -218,10 +218,6 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     hideDialog();
   };
 
-  console.log(
-    dayjs(paginatedMemberLinkedIds[0].dateVerified).format(DEFAULT_DATE_FORMAT) || "","--asdasdasd"
-  )
-
   return (
     <div className={`id-widget ${breakpoint}`}>
       <div className="mn-flex column gap-8 mn-card card-padding-24">
@@ -261,7 +257,9 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                 )}
               {idWidgetType === "verified" && !hideActionBtn && (
                 <MNButton
-                  className={`add-ids-btn verified ${isPhilHealthVerified ? "disabled" : ""}`}
+                  className={`add-ids-btn verified ${
+                    isPhilHealthVerified ? "disabled" : ""
+                  }`}
                   fill={isPhilHealthVerified ? "default" : "outline"}
                   disabled={isPhilHealthVerified}
                   color="primary"
@@ -435,8 +433,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                           ? linkedId.policyNumber
                                           : "-"
                                         : !isEmpty(linkedId.accountNumber)
-                                          ? maskNumber(linkedId.accountNumber)
-                                          : "-"                                  
+                                        ? maskNumber(linkedId.accountNumber)
+                                        : "-"
                                     }
                                   />
                                 )}
@@ -446,10 +444,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               />
                               <MNKeyValuePair
                                 keyText="Date Verified"
-                                value={dayjs(linkedId.dateVerified).isValid() 
-                                  ? dayjs(linkedId.dateVerified).format(DEFAULT_DATE_FORMAT)
-                                  : "-"
-                              }
+                                value={
+                                  dayjs(linkedId.dateVerified).isValid()
+                                    ? dayjs(linkedId.dateVerified).format(
+                                        DEFAULT_DATE_FORMAT
+                                      )
+                                    : "-"
+                                }
                               />
                             </div>
                           ) : (
@@ -471,10 +472,13 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               {linkedId.isVerified && (
                                 <MNKeyValuePair
                                   keyText="Date Verified"
-                                  value={dayjs(linkedId.dateVerified).isValid() 
-                                    ? dayjs(linkedId.dateVerified).format(DEFAULT_DATE_FORMAT)
-                                    : "-"
-                                }
+                                  value={
+                                    dayjs(linkedId.dateVerified).isValid()
+                                      ? dayjs(linkedId.dateVerified).format(
+                                          DEFAULT_DATE_FORMAT
+                                        )
+                                      : "-"
+                                  }
                                 />
                               )}
 
