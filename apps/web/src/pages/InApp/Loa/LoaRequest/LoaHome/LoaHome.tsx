@@ -84,6 +84,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
                 setSelectedIndex(index);
                 setLoaRequestor(person);
                 setSelectedExternalId(person.externalId);
+                setAccountCode(person.accountCode);
               }}
             >
               <div className="mn-flex column gap-4 button-content-wrapper align-left">

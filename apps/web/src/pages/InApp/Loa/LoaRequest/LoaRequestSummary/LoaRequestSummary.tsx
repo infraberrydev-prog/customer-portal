@@ -31,7 +31,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     facilityCode,
     physicianCode,
   } = useLoaRequestInfoStore();
-  const { isDependentAccount, authUser } = useAuthStore();
+  const { isDependentAccount, authUser, accountCode } = useAuthStore();
   const breakpoint = useBreakpoint();
 
   const isLoaDocument = (doc: unknown): doc is LoaDocument => {
@@ -65,8 +65,9 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
           physicianName: loaRequestInfo?.physician || "",
           physicianSpecialization: loaRequestInfo?.specialization || "",
           amount: 0,
-          coverageCode: loaRequestType?.title || "",
+          coverageCode: formatToTitleCase(loaRequestType?.title) || "",
           planCode: confirmDetailsInfo?.cardInformation.plan?.code || "",
+          accountCode: accountCode || "",
         },
 
         fileAttachment:
