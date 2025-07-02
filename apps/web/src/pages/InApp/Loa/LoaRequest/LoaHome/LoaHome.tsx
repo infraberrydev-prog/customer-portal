@@ -96,7 +96,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
                       {person.plan?.description}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
-                      {person?.plan?.addOn ? person.plan.addOn : "-"}
+                      {person?.plan?.addOn ? person.plan.addOn : "No Add-ons"}
                     </IonLabel>
                     <IonLabel className="medium mn-key-text-no-weight">
                       {person.accountType}
