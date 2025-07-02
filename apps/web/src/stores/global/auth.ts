@@ -4,12 +4,17 @@ import {
   AuthToken,
   AuthUser,
   ViewKppInformation,
+  AuthUserMultiplePolicy,
 } from "../../types/User/users";
 import { iGenericLookUpObj } from "../../types/Global/global";
 
 export interface State {
   authUser: null | AuthUser;
   setAuthUser: (authUser: null | AuthUser) => void;
+
+  //mutiple policy
+  authMultiplePolicy: null | AuthUserMultiplePolicy;
+  setAuthMultiplePolicy: (authUser: null | AuthUserMultiplePolicy) => void;
 
   authToken: null | AuthToken;
   setAuthToken: (authToken: null | AuthToken) => void;
@@ -45,6 +50,12 @@ export const useAuthStore = createWithEqualityFn<
       authUser: null,
       setAuthUser: (authUser) => set({ authUser }),
 
+      // Add missing authMultiplePolicy and setAuthMultiplePolicy
+      authMultiplePolicy: null,
+      setAuthMultiplePolicy: (
+        authMultiplePolicy: null | AuthUserMultiplePolicy
+      ) => set({ authMultiplePolicy }),
+
       authUserPayor: null,
       setAuthUserPayor: (authUserPayor: null | iGenericLookUpObj<string>) =>
         set({ authUserPayor }),
@@ -60,16 +71,17 @@ export const useAuthStore = createWithEqualityFn<
       setIsPayor: (isPayor: boolean) => set({ isPayor }),
 
       isDependentAccount: false,
-      setIsDependentAccount: (isDependentAccount: boolean) => 
+      setIsDependentAccount: (isDependentAccount: boolean) =>
         set({ isDependentAccount }),
 
       isPrincipalAccount: false,
-      setIsPrincipalAccount: (isPrincipalAccount: boolean) => 
+      setIsPrincipalAccount: (isPrincipalAccount: boolean) =>
         set({ isPrincipalAccount }),
 
       cleanUpAuth: () =>
         set({
           authUser: null,
+          authMultiplePolicy: null,
           userKppProfile: null,
           authToken: null,
           userAllowedUrls: [],
@@ -82,8 +94,6 @@ export const useAuthStore = createWithEqualityFn<
       userAllowedUrls: [],
       setUserAllowedUrls: (userAllowedUrls: string[]) =>
         set({ userAllowedUrls }),
-
-      
     }),
     {
       name: "authUser", // name of the item in the storage (must be unique)

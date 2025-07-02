@@ -28,7 +28,7 @@ export interface iAccountsPayorDetails {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   maximumCoverageLimit: string;
   accountType: "Principal" | "Dependent" | "Primary";
   relationship: iGenericLookUpObj;
@@ -220,6 +220,9 @@ export type KppRegistrationType = "NEW" | "TRANSFER";
 
 export interface AuthUser extends iMemberDetails {}
 
+//for multiple policy currently only linkedIds will be touched to avoid bugs in profilepage
+export interface AuthUserMultiplePolicy extends iMultiplePolicyData {}
+
 export interface AuthToken {
   token: string;
   tokenExpiry: string;
@@ -369,4 +372,76 @@ export interface iDepedentLinkedId {
   lastName: string;
   middleName: string;
   accountName: string;
+}
+
+export interface iMultiplePersonalInfo {
+  gender: string;
+  dateOfBirth: string;
+  streetAddress: string;
+  barangay: string;
+  cityMunicipality: string;
+  province: string;
+  email: string;
+  mobileNo: string;
+}
+
+//interface for multiple policy
+export interface iMediflexIdInfo {
+  type: string;
+  cardNumber: string;
+  dateIssued: string;
+  personalInfo: iMultiplePersonalInfo;
+  employmentInfo: iMultipleEmploymentInfo;
+  emergencyInfo: iMultipleEmergencyInfo;
+}
+
+export interface iMultipleEmploymentInfo {
+  employeeNo: string | null;
+  position: string | null;
+  hireDate: string | null;
+  orgContactNo: string;
+  orgAddress: string;
+  authorizedSignatory: string | null;
+}
+
+export interface iMultipleEmergencyInfo {
+  name: string | null;
+  address: string | null;
+  mobileNo: string | null;
+}
+
+export interface iPayorIdInfo {
+  type: string;
+  cardNumber: string;
+  memberInfo: iMultipleMemberInfo;
+  benefitsInformation?: iMultipleBenefitsInfo;
+}
+
+export interface iMultipleMemberInfo {
+  nameOnCard: string;
+  gender: string;
+  dateOfBirth: string;
+}
+
+export interface iMultipleBenefitsInfo {
+  policyNo: string;
+  coverageStartDate: string;
+  coverageEndDate: string;
+  plan: iMultiplePlanInfo;
+  accountType: string;
+  maximumCoverageLimit: string;
+  principalName: string | null;
+  dependents: string[];
+  relationship: string | null;
+}
+
+export interface iMultiplePlanInfo {
+  code: string;
+  description: string;
+  addOn: string;
+}
+
+export interface iMultiplePolicyData {
+  mediflexId: iMediflexIdInfo;
+  payorId: iPayorIdInfo[];
 }

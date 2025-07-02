@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { AuthToken, UserRole } from "../../types/User/users";
 import { useQuery } from "@tanstack/react-query";
-import { getUserProfile } from "../../services/auth";
+import { getDigitalId, getUserProfile } from "../../services/auth";
 // import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
 import { useAuthStore } from "../../stores/global/auth";
 import { shallow } from "zustand/shallow";
@@ -18,12 +18,19 @@ const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 export const useInitAuthUser = () => {
   const { setRenderPage, resetLoginStore, emailAddress } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
+  const [
+    authUser,
+    authToken,
+    setAuthToken,
+    setAuthUser,
+    setAuthMultiplePolicy,
+  ] = useAuthStore(
     (store) => [
       store.authUser,
       store.authToken,
       store.setAuthToken,
       store.setAuthUser,
+      store.setAuthMultiplePolicy,
       // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
     ],
     shallow
@@ -47,6 +54,30 @@ export const useInitAuthUser = () => {
     refetchOnWindowFocus: false,
     retry: 1,
   });
+
+  const {
+    data: resDigitalId,
+    // isFetching: fetchingUserProfile,
+    // refetch: refetchUserProfile,
+  } = useQuery({
+    queryKey: ["GET_USER_ID"],
+    queryFn: async () => {
+      const authExternalId =
+        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+      if (!authExternalId) return null;
+      const resp = await getDigitalId({ externalId: authExternalId });
+      if (resp && resDigitalId && resDigitalId.data) {
+        setAuthMultiplePolicy({
+          ...resDigitalId.data,
+        });
+      }
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
+  console.log(resDigitalId?.data.payorId, "--data");
 
   // todo: enable this if konsulta feature is needed
   // const {
@@ -114,7 +145,6 @@ export const useInitAuthUser = () => {
               ...respUserDetails.data,
               roles: filteredRoles,
             });
-
           }
         }
       }
