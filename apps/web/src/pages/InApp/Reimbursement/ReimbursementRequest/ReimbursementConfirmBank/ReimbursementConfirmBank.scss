@@ -7,9 +7,12 @@
     .bank-info {
       .bank-info-details {
         .row-item {
+          width: 100%;
+          display: flex;
           .mn-ellipsis {
             &.mn-text {
-              width: max-content;
+              width: 100%;
+              white-space: nowrap;
             }
           }
         }
