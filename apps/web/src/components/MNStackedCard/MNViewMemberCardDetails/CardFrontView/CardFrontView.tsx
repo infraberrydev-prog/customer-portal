@@ -176,7 +176,11 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={formatToTitleCase(memberAccountDetails?.principalName) || "--"}
+                          value={
+                            formatToTitleCase(
+                              memberAccountDetails?.principalName
+                            ) || "--"
+                          }
                         />
                       </div>
                       <div className="col-6">
@@ -299,7 +303,11 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={formatToTitleCase(memberAccountDetails?.principalName) || "--"}
+                          value={
+                            formatToTitleCase(
+                              memberAccountDetails?.principalName
+                            ) || "--"
+                          }
                         />
                       </div>
                     </>
