@@ -173,10 +173,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                 <MNKeyValuePair
                   keyText="Date Verified"
                   value={
-                    card.dateVerified
-                      ? dayjs(card.dateVerified || "").format(
-                          DEFAULT_DATE_FORMAT
-                        )
+                    card.dateVerified && dayjs(card.dateVerified).isValid()
+                      ? dayjs(card.dateVerified).format(DEFAULT_DATE_FORMAT)
                       : "-"
                   }
                 />
