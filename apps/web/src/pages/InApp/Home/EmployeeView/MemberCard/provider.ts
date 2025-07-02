@@ -44,12 +44,14 @@ export interface MemberDataForm {
   accountType?: string;
   principalName?: string;
   policyNumber?: string;
+  showID?: string;
 }
 
 export const useMemberData = () => {
   const { authUser } = useAuthStore();
 
   return {
+    showID: authUser?.accountDetails?.cardNumber,
     faceUrl: authUser?.biometrics?.faceBiometricsUrl || "",
     id: authUser?.profile.id || "",
     firstName: authUser?.profile.personal.firstName || "",

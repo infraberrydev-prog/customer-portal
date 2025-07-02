@@ -151,7 +151,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         className={isOona ? `member-id oona` : `member-id`}
                       >
                         {isOona
-                          ? formatCardNumberSpace(memberData.cardNumber)
+                          ? formatCardNumberSpace(memberData.showID ?? "")
                           : maskNumber(memberData.cardNumber)}
                       </IonLabel>
                       <IonLabel className="member-id-name">
