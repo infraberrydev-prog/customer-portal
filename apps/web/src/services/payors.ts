@@ -13,8 +13,9 @@ export interface iMemberDetailsResponse {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   principalId: string;
+  accountCode: string;
 }
 
 export const getAppConfig = async ({ payorCode }: { payorCode: string }) => {
@@ -38,20 +39,23 @@ export const getMembers = async ({ externalId }: { externalId: string }) => {
     data,
   });
 
-  const apiData = response.data as iApiResponse<iMemberDetailsResponse>;
+  const apiData = response.data as iApiResponse<iMemberDetailsResponse[]>;
   return apiData.data;
 };
 
 export const getPayorInfo = async ({
   requestorExternalId,
   memberExternalId,
+  accountCode,
 }: {
   requestorExternalId: string;
   memberExternalId: string;
+  accountCode: string;
 }) => {
   const data = {
     requestorExternalId,
     memberExternalId,
+    accountCode,
   };
   const url = `${USER_API_URL}/users/get-principal-dependent-info`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");

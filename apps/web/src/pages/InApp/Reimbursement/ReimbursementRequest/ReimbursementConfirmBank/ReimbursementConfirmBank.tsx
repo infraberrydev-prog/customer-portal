@@ -166,17 +166,6 @@ const ReimbursementConfirmBank = ({
       restrictToAlphaOnly: true,
       rules: {
         required: "Select Bank Name",
-        validate: (value) => {
-          if (
-            !value ||
-            typeof value !== "object" ||
-            !value.label ||
-            !value.value
-          ) {
-            return "Select Bank Name";
-          }
-          return true;
-        },
       },
       selectOptions: [], // still empty by default
       onSearch: (query: string) =>
