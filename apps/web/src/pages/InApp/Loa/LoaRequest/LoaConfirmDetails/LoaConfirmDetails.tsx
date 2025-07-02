@@ -19,7 +19,7 @@ interface ConfirmDetailsProps {
 }
 
 const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
-  const { authUser, isDependentAccount } = useAuthStore();
+  const { authUser, isDependentAccount, accountCode } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const {
     selectedExternalId,
@@ -45,6 +45,7 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
         const resp = await getPayorInfo({
           requestorExternalId: authUser?.profile?.id || "",
           memberExternalId: id || "",
+          accountCode: accountCode || "",
         });
         return resp.data;
       }

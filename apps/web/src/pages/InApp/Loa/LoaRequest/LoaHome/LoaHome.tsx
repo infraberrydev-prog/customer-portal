@@ -17,7 +17,7 @@ interface LoaHomeProps {
 
 const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const { authUser } = useAuthStore();
+  const { authUser, setAccountCode } = useAuthStore();
   const { isOona } = useSubdomainStore();
   const breakpoint = useBreakpoint();
   const { setLoaRequestor, setSelectedExternalId, setLoaCurrentStep } =
@@ -36,6 +36,11 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
     refetchOnWindowFocus: false,
     retry: 1,
   });
+  useEffect(() => {
+    if (Array.isArray(memberAccountDetails) && memberAccountDetails[0]) {
+      setAccountCode(memberAccountDetails[0].accountCode);
+    }
+  }, [memberAccountDetails]);
 
   useEffect(() => {
     if (memberAccountDetails) {
@@ -52,6 +57,8 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   };
 
   const isMobile = breakpoint !== "laptop";
+
+  console.log(memberAccountDetails, "memberaccountDetials");
 
   return (
     <div className={`mm-loa-home mn-flex column gap-24 ${breakpoint}`}>
