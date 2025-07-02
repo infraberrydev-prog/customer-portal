@@ -30,6 +30,7 @@ export interface LoaRequestDTO {
   amount: number;
   coverageCode: string;
   planCode: string;
+  accountCode: string;
 }
 
 export interface LoaFileAttachment {
