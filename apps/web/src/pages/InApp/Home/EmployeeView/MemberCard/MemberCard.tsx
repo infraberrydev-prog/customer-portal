@@ -77,6 +77,13 @@ const MemberCard = ({
             }
             src={data.logoUrl}
           />
+        ) : isOona ? (
+          <IonImg
+            className={"mdeflex-img-company oona"}
+            src={
+              "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Organization_176/Logos/Oona%20Logo%203%20(1).png"
+            }
+          />
         ) : (
           <CardLogo className="mdeflex-img-company placeholder" />
         )}
@@ -113,7 +120,7 @@ const MemberCard = ({
           <IonLabel className={isOona ? "member-id oona" : "member-id"}>
             {data.cardNumber
               ? isOona
-                ? formatCardNumberSpace(data.cardNumber)
+                ? formatCardNumberSpace(data.showID ?? data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
           </IonLabel>

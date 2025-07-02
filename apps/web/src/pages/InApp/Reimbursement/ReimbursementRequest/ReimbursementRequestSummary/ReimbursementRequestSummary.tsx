@@ -1,29 +1,29 @@
-import "./ReimbursementRequestSummary.scss";
 import { IonLabel } from "@ionic/react";
-import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import {
-  iSubmitReimbursementForm,
-  StepComponentProps,
-  useReimbursementRequestInfoStore,
-} from "../useReimbursmentRequestInfoStore";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import { MNButton } from "components/MNButton/MNButton";
-import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
-import BankInfo from "./BankInfo/BankInfo";
-import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { useEffect } from "react";
-import { useAuthStore } from "stores/global/auth";
-import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import { MNButton } from "components/MNButton/MNButton";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useEffect } from "react";
+import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
+import { useAuthStore } from "stores/global/auth";
+import { useFormsStore } from "stores/global/forms";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
   awsUploadFileToS3,
   fileToBase64,
   fileToBase64Reimbursement,
 } from "utils/lib/common";
-import { useFormsStore } from "stores/global/forms";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import {
+  iSubmitReimbursementForm,
+  StepComponentProps,
+  useReimbursementRequestInfoStore,
+} from "../useReimbursmentRequestInfoStore";
+import BankInfo from "./BankInfo/BankInfo";
+import "./ReimbursementRequestSummary.scss";
+import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
+import UploadedFiles from "./UploadedFiles/UploadedFiles";
 
 interface ProcessedDocument {
   file: File;
@@ -72,9 +72,13 @@ const ReimbursementRequestSummary = ({
       cardNumber:
         reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? "",
       plan: {
-        code: reimbursementConfirmDetailsInfo?.cardInformation?.plan?.code ?? "",
-        description: reimbursementConfirmDetailsInfo?.cardInformation?.plan?.description ?? "",
-        addOn: reimbursementConfirmDetailsInfo?.cardInformation?.plan?.addOn ?? "",
+        code:
+          reimbursementConfirmDetailsInfo?.cardInformation?.plan?.code ?? "",
+        description:
+          reimbursementConfirmDetailsInfo?.cardInformation?.plan?.description ??
+          "",
+        addOn:
+          reimbursementConfirmDetailsInfo?.cardInformation?.plan?.addOn ?? "",
       },
       accountType:
         reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? "",
@@ -99,7 +103,7 @@ const ReimbursementRequestSummary = ({
     uploadedDocuments,
   ]);
 
-  const handleNext = async (data: iSubmitReimbursementForm) => {
+  const handleNext = async (data: iSubmitReimbursementForm) => {  
     try {
       setFormLoading(true);
       // Convert documents to base64
@@ -109,7 +113,8 @@ const ReimbursementRequestSummary = ({
           if ("url" in doc) {
             const response = await fetch(doc.url);
             const blob = await response.blob();
-            const file = new File([blob], doc.name, { type: docType });
+            const inferredType = blob.type || "application/octet-stream"; // fallback
+            const file = new File([blob], doc.name, { type: inferredType });
             const base64Content = await fileToBase64Reimbursement(file);
             return {
               file,

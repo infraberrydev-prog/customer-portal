@@ -21,6 +21,7 @@ export interface iMemberDetails {
 }
 
 export interface iAccountsPayorDetails {
+  cardNumber: string;
   accountNumber: null | string | number;
   coverageStartDate: string;
   coverageEndDate: string;
@@ -28,7 +29,7 @@ export interface iAccountsPayorDetails {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   maximumCoverageLimit: string;
   accountType: "Principal" | "Dependent" | "Primary";
   relationship: iGenericLookUpObj;

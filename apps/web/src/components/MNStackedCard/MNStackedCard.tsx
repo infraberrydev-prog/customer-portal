@@ -103,6 +103,13 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         }
                         src={memberData.logoUrl}
                       />
+                    ) : isOona ? (
+                      <IonImg
+                        className={"mdeflex-img-company oona"}
+                        src={
+                          "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Organization_176/Logos/Oona%20Logo%203%20(1).png"
+                        }
+                      />
                     ) : (
                       <SiteLogo className="mdeflex-img-company placeholder" />
                     )}
@@ -144,7 +151,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                         className={isOona ? `member-id oona` : `member-id`}
                       >
                         {isOona
-                          ? formatCardNumberSpace(memberData.cardNumber)
+                          ? formatCardNumberSpace(memberData.showID ?? "")
                           : maskNumber(memberData.cardNumber)}
                       </IonLabel>
                       <IonLabel className="member-id-name">

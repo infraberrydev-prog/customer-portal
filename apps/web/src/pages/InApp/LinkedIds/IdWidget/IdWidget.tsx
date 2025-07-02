@@ -440,7 +440,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                                 )}
                               <MNKeyValuePair
                                 keyText={"Card Number"}
-                                value={maskNumber(linkedId.idNo)}
+                                value={maskNumber(memberData.showID)}
                               />
                               <MNKeyValuePair
                                 keyText="Date Verified"
