@@ -172,11 +172,11 @@ export const LOA_TYPES: LoaType[] = [
     value: "consultation",
     description: "Clinical assessment and care planning",
   },
-  {
-    title: "Maternity",
-    value: "maternity",
-    description: "Pre-natal and post-natal consultation",
-  },
+  // {
+  //   title: "Maternity",
+  //   value: "maternity",
+  //   description: "Pre-natal and post-natal consultation",
+  // },
   // {
   //   title: "Optical",
   //   value: "optical",
