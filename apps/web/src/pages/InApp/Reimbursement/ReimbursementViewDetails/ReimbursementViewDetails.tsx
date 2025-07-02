@@ -168,7 +168,8 @@ const ReimbursementViewDetails: React.FC = () => {
                       keyText="Date and Time"
                       className="no-ellipsis"
                       value={dayjs(reimbursementData.dateUpdated)
-                        .format("DD-MMM-YYYY")
+                        .format("YYYY-MMM-DD HH:mm:ss")
+                        .replace(/-/g, "-")
                         .toUpperCase()}
                       useCustomStyle
                     />
