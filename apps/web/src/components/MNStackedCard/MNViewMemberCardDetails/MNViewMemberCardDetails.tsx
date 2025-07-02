@@ -163,7 +163,10 @@ const MNViewMemberCardDetails = ({
                   <MedilinkSmallLogo className="verified-icon" />
                   <IonLabel className="mn-vmc-member-id-label">
                     <span className="mn-vmc-label">Date Issued</span>
-                    {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
+                    {dayjs(data.dateIssued).isValid() 
+  ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
+  : "-"
+}
                   </IonLabel>
                 </div>
               </div>
@@ -207,7 +210,10 @@ const MNViewMemberCardDetails = ({
                     <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
                       <span className="mn-vmc-label">Date Issued</span>
-                      {`${dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)}`}
+                      {dayjs(data.dateIssued).isValid() 
+  ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
+  : "-"
+}
                     </IonLabel>
                   </div>
                 </div>
