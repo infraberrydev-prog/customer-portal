@@ -120,7 +120,7 @@ const MemberCard = ({
           <IonLabel className={isOona ? "member-id oona" : "member-id"}>
             {data.cardNumber
               ? isOona
-                ? formatCardNumberSpace(data.showID ?? "")
+                ? formatCardNumberSpace(data.showID ?? data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
           </IonLabel>

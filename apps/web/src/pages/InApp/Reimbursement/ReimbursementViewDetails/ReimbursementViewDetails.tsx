@@ -56,7 +56,7 @@ const ReimbursementViewDetails: React.FC = () => {
           key={idx}
           file={{
             fileName: attachment.fileName,
-            filePath: attachment.filePath,
+            filePath: attachment.filePath, //to do
           }}
         />
       )
