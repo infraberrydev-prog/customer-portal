@@ -36,6 +36,7 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
       "GET_PAYOR_PROFILE_DETAILS",
       authUser?.profile?.id,
       selectedExternalId,
+      accountCode,
     ],
     queryFn: async () => {
       const id = isDependentAccount

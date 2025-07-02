@@ -97,6 +97,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                 setSelectedIndex(index);
                 setReimbursementRequestor(person);
                 setSelectedExternalId(person.externalId);
+                setAccountCode(person.accountCode);
               }}
             >
               <div className="mn-flex column button-content-wrapper align-left">
