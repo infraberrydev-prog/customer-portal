@@ -21,6 +21,7 @@ export interface iMemberDetails {
 }
 
 export interface iAccountsPayorDetails {
+  cardNumber: string;
   accountNumber: null | string | number;
   coverageStartDate: string;
   coverageEndDate: string;
