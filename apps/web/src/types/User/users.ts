@@ -157,6 +157,22 @@ export interface iPrincipalMultipleId extends iMemberLinkedId {
   policyNumber: string;
   nameOnCard: string;
 }
+export interface iPayorMultipleId extends iMemberLinkedId {
+  idNo: string;
+  nameOnCard: string;
+  gender: string;
+  dateOfBirth: string;
+  principalName: string;
+  coverageStartDate: string;
+  coverageEndDate: string;
+  policyNo: string;
+  dependents: string[];
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  };
+}
 
 export interface iAddress {
   streetAddress: string;

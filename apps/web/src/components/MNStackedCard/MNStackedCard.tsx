@@ -19,8 +19,9 @@ import {
 } from "../../utils/lib/common";
 import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { iPayorMultipleId } from "types/User/users";
 
-type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
+export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
   type: CardTypes;
   frontSrc?: string;
@@ -29,11 +30,12 @@ export interface iMNStackedCardDetails {
 }
 interface iMNStackedCard {
   cards: iMNStackedCardDetails[];
+  data?: iPayorMultipleId[];
 }
 
-const MNStackedCard = ({ cards }: iMNStackedCard) => {
+const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
-  const { authUser } = useAuthStore();
+  const { authUser, isPayor } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
@@ -55,7 +57,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
         {sortedCards.map((card, index) => {
           const stackIndex = cards.length - 1 - index;
           const zIndex = index + 1;
-          const topOffset = stackIndex * -15;
+          const topOffset = stackIndex * -10;
 
           const commonStyle = {
             zIndex,
@@ -144,46 +146,78 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                       )
                     )}
                   </div>
+                  {!isPayor ? (
+                    <div className="member-id-card-info">
+                      <div className="id-card-number-name-cntnr">
+                        <IonLabel
+                          className={isOona ? `member-id oona` : `member-id`}
+                        >
+                          {isOona
+                            ? formatCardNumberSpace(memberData.cardNumber)
+                            : maskNumber(memberData.cardNumber)}
+                        </IonLabel>
+                        <IonLabel className="member-id-name">
+                          {formatToTitleCase(memberData.firstName)}{" "}
+                          {memberData.middleName
+                            ? `${formatToTitleCase(
+                                memberData.middleName?.charAt(0)
+                              )}.`
+                            : ""}{" "}
+                          {formatToTitleCase(memberData.lastName)}
+                          {memberData.suffix
+                            ? ` ${formatToTitleCase(memberData.suffix)}`
+                            : ""}
+                        </IonLabel>
+                      </div>
 
-                  <div className="member-id-card-info">
-                    <div className="id-card-number-name-cntnr">
-                      <IonLabel
-                        className={isOona ? `member-id oona` : `member-id`}
-                      >
-                        {isOona
-                          ? formatCardNumberSpace(memberData.showID ?? "")
-                          : maskNumber(memberData.cardNumber)}
-                      </IonLabel>
-                      <IonLabel className="member-id-name">
-                        {formatToTitleCase(memberData.firstName)}{" "}
-                        {memberData.middleName
-                          ? `${formatToTitleCase(
-                              memberData.middleName?.charAt(0)
-                            )}.`
-                          : ""}{" "}
-                        {formatToTitleCase(memberData.lastName)}
-                        {memberData.suffix
-                          ? ` ${formatToTitleCase(memberData.suffix)}`
-                          : ""}
-                      </IonLabel>
-                    </div>
-
-                    {!isOona && (
-                      <IonLabel className="member-id-org-name">
-                        {authUser?.account.name}{" "}
-                      </IonLabel>
-                    )}
-                    {authUser?.accountDetails &&
-                      authUser?.accountDetails?.accountType === "Dependent" && (
+                      {!isOona && (
                         <IonLabel className="member-id-org-name">
-                          {`Principal: ${
-                            formatToTitleCase(
-                              memberAccountDetails?.principalName
-                            ) ?? "-"
-                          }`}
+                          {authUser?.account.name}{" "}
                         </IonLabel>
                       )}
-                  </div>
+                      {authUser?.accountDetails &&
+                        authUser?.accountDetails?.accountType ===
+                          "Dependent" && (
+                          <IonLabel className="member-id-org-name">
+                            {`Principal: ${
+                              formatToTitleCase(
+                                memberAccountDetails?.principalName
+                              ) ?? "-"
+                            }`}
+                          </IonLabel>
+                        )}
+                    </div>
+                  ) : (
+                    <div className="member-id-card-info" key={index}>
+                      <div className="id-card-number-name-cntnr">
+                        <IonLabel
+                          className={isOona ? `member-id oona` : `member-id`}
+                        >
+                          {isOona
+                            ? formatCardNumberSpace(data?.[0]?.idNo ?? "")
+                            : maskNumber(data?.[0]?.idNo ?? "")}
+                        </IonLabel>
+                        <IonLabel className="member-id-name">
+                          {formatToTitleCase(data?.[0]?.nameOnCard ?? "")}
+                        </IonLabel>
+                      </div>
+
+                      {!isOona && (
+                        <IonLabel className="member-id-org-name">
+                          {authUser?.account.name || ""}
+                        </IonLabel>
+                      )}
+
+                      {authUser?.accountDetails?.accountType ===
+                        "Dependent" && (
+                        <IonLabel className="member-id-org-name">
+                          {`Principal: ${formatToTitleCase(
+                            memberAccountDetails?.principalName || "-"
+                          )}`}
+                        </IonLabel>
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
                 <IonImg

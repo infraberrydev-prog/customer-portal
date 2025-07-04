@@ -21,11 +21,7 @@ import {
   getMemberAccountDetails,
 } from "services/memberManagement";
 import { useMemberAccountDetailsStore } from "./store";
-import {
-  IdCard,
-  DependentCard,
-  Profile,
-} from "assets/index";
+import { IdCard, DependentCard, Profile } from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { formatToTitleCase } from "utils/lib/common";
@@ -219,28 +215,26 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {HOME_OPTIONS_EMPLOYEE.map(
-              (option, index) => (
-                <div className="employee-option" key={index}>
-                  <IonLabel
-                    className="home-option-title"
-                    onClick={() => {
-                      if (index == 0) {
-                        setRenderPage(RENDER_PAGE_IDS.verified);
-                      }
-                      if (index == 1) {
-                        setRenderPage(RENDER_PAGE_IDS.other);
-                      }
-                      goTo(option.url);
-                    }}
-                  >
-                    <option.logo />
-                    {option.title}
-                  </IonLabel>
-                  {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
-                </div>
-              )
-            )}
+            {HOME_OPTIONS_EMPLOYEE.map((option, index) => (
+              <div className="employee-option" key={index}>
+                <IonLabel
+                  className="home-option-title"
+                  onClick={() => {
+                    if (index == 0) {
+                      setRenderPage(RENDER_PAGE_IDS.verified);
+                    }
+                    if (index == 1) {
+                      setRenderPage(RENDER_PAGE_IDS.other);
+                    }
+                    goTo(option.url);
+                  }}
+                >
+                  <option.logo />
+                  {option.title}
+                </IonLabel>
+                {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
+              </div>
+            ))}
           </div>
         </div>
         <div className="mn-flex column gap-16">

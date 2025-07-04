@@ -4,6 +4,7 @@ import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
+import { useMemberAccountDetailsStore } from "../store";
 
 export interface MemberDataForm {
   faceUrl: string;
@@ -50,6 +51,7 @@ export interface MemberDataForm {
 
 export const useMemberData = () => {
   const { authUser } = useAuthStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   return {
     showID: authUser?.accountDetails?.cardNumber,
@@ -106,6 +108,7 @@ export const useMemberData = () => {
       authUser?.accountDetails && authUser?.accountDetails?.policyNumber
         ? authUser?.accountDetails?.policyNumber.toString()
         : "",
+    principalName: memberAccountDetails?.principalName,
     fullName: [
       formatToTitleCase(authUser?.profile?.personal?.firstName) || "",
       formatToTitleCase(
