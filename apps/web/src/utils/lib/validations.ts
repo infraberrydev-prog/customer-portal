@@ -39,6 +39,8 @@ export const DEFAULT_MIN_MAX = {
 };
 export const DEFAULT_DATE_FORMAT = "DD-MMM-YYYY";
 
+export const DEFAULT_DATE_TIME_FORMAT = "DD-MMM-YYYY HH:mm:ss";
+
 export const DEFAULT_NUMBER_ONLY = /^[0-9]+$/;
 export const DEFAULT_REGEX_VALIDATION =
   /^(?!\s*$)(?!.*\s{2,})(N\/A|[a-zA-Z0-9ñÑ'.,\- ]+)$/;
