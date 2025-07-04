@@ -13,6 +13,7 @@ import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import dayjs from "dayjs";
 import { formatToTitleCase } from "utils/lib/common";
+import { DEFAULT_DATE_TIME_FORMAT } from "utils/lib/validations";
 
 const ReimbursementViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -165,10 +166,10 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                     <MNKeyValuePair
-                      keyText="Date and Time"
+                      keyText = "Date and Time"
                       className="no-ellipsis"
                       value={dayjs(reimbursementData.dateUpdated)
-                        .format("YYYY-MMM-DD HH:mm:ss")
+                        .format(DEFAULT_DATE_TIME_FORMAT)
                         .replace(/-/g, "-")
                         .toUpperCase()}
                       useCustomStyle
