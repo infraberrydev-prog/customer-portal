@@ -125,13 +125,14 @@ const MemberCard = ({
               : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
-            {formatToTitleCase(data.firstName)}{" "}
+            {/* {formatToTitleCase(data.firstName)}{" "}
             {`${
               data.middleName
                 ? `${formatToTitleCase(data.middleName?.charAt(0))}.`
                 : ""
             }`}{" "}
-            {formatToTitleCase(data.lastName)}
+            {formatToTitleCase(data.lastName)} */}
+            {formatToTitleCase(data.nameOnCard)}
           </IonLabel>
         </div>
         {!isOona && (

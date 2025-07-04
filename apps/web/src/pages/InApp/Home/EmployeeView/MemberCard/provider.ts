@@ -8,10 +8,10 @@ import {
 export interface MemberDataForm {
   faceUrl: string;
   id: string;
-  firstName: string;
-  middleName: string;
-  lastName: string;
-  suffix: string;
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
+  suffix?: string;
   cardNumber: string;
   gender: string;
   dateOfBirth: string;
@@ -45,6 +45,7 @@ export interface MemberDataForm {
   principalName?: string;
   policyNumber?: string;
   showID?: string;
+  nameOnCard?: string;
 }
 
 export const useMemberData = () => {

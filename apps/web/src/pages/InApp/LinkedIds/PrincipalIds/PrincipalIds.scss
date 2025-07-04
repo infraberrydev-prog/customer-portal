@@ -1,0 +1,42 @@
+.di-slide-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  height: 100%;
+  width: 100%;
+  //   background-color: red;
+
+  &.mobile,
+  &.tablet {
+    .di-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+  .di-title {
+    font-size: 22px;
+    &.mobile,
+    &.tablet {
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  .di-loading-spinner {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mn-button.add-ids-btn {
+    width: 200px;
+
+    &.mobile,
+    &.tablet {
+      width: 100%;
+    }
+  }
+}

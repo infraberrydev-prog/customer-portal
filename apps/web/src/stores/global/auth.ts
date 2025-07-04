@@ -4,7 +4,9 @@ import {
   AuthToken,
   AuthUser,
   ViewKppInformation,
-  AuthUserMultiplePolicy,
+  // AuthUserMultiplePolicy,
+  // iPrincipalMultipleId,
+  iMultiplePolicyData,
 } from "../../types/User/users";
 import { iGenericLookUpObj } from "../../types/Global/global";
 
@@ -13,8 +15,8 @@ export interface State {
   setAuthUser: (authUser: null | AuthUser) => void;
 
   //mutiple policy
-  authMultiplePolicy: null | AuthUserMultiplePolicy;
-  setAuthMultiplePolicy: (authUser: null | AuthUserMultiplePolicy) => void;
+  authMultiplePolicy: null | iMultiplePolicyData[];
+  setAuthMultiplePolicy: (authUser: null | iMultiplePolicyData[]) => void;
 
   authToken: null | AuthToken;
   setAuthToken: (authToken: null | AuthToken) => void;
@@ -56,7 +58,7 @@ export const useAuthStore = createWithEqualityFn<
       // Add missing authMultiplePolicy and setAuthMultiplePolicy
       authMultiplePolicy: null,
       setAuthMultiplePolicy: (
-        authMultiplePolicy: null | AuthUserMultiplePolicy
+        authMultiplePolicy: null | iMultiplePolicyData[]
       ) => set({ authMultiplePolicy }),
 
       authUserPayor: null,

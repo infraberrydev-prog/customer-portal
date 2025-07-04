@@ -150,12 +150,12 @@ export interface iDependentId extends iMemberLinkedId {
 }
 
 export interface iPrincipalMultipleId extends iMemberLinkedId {
-  firstName: string;
-  lastName: string;
-  middleName: string;
+  firstName?: string;
+  lastName?: string;
+  middleName?: string;
   accountName: string;
-  principalName: string;
   policyNumber: string;
+  nameOnCard: string;
 }
 
 export interface iAddress {
@@ -374,6 +374,17 @@ export interface MemberProfileDisplay {
 }
 
 export interface iDepedentLinkedId {
+  accountNumber: string;
+  dateVerified: string;
+  externalId: string;
+  firstName: string;
+  idNo: string;
+  lastName: string;
+  middleName: string;
+  accountName: string;
+}
+
+export interface iPrincipalId {
   accountNumber: string;
   dateVerified: string;
   externalId: string;
