@@ -2,19 +2,15 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 import "./PrincipalIds.scss";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { getMemberDependents } from "../../../../services/kpp/members";
 import { useIdWidgetStore } from "../IdWidget/useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "../IdWidget/config";
 import { isEmpty } from "lodash";
-import MNPagination from "../../../../components/MNPagination/MNPagination";
-import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
-import { useEffect, useMemo } from "react";
+// import MNPagination from "../../../../components/MNPagination/MNPagination";
+// import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
+import { useMemo } from "react";
 import { NoIDsIcon } from "../../../../assets";
 import { useBreakpoint } from "../../../../utils/global";
-import {
-  iDepedentLinkedId,
-  iPrincipalMultipleId,
-} from "../../../../types/User/users";
+import { iPrincipalMultipleId } from "../../../../types/User/users";
 import IdWidgetMultiplePolicy from "./IdWidgetMultiplePolicy/IdWidgetMultiplePolicy";
 import { MNButton } from "components/MNButton/MNButton";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
@@ -24,39 +20,23 @@ import { getDigitalId } from "services/auth";
 const PrincipalIds = () => {
   const { authUser, setAuthMultiplePolicy } = useAuthStore();
   const breakpoint = useBreakpoint();
-  const {
-    page,
-    handleSetTotalPages,
-    totalPages,
-    totalRows,
-    handleSetTotalRows,
-    handPageClick,
-    handleNextPage,
-    handlePrevPage,
-  } = useMNPagination();
+  // const {
+  //   page,
+  //   handleSetTotalPages,
+  //   totalPages,
+  //   totalRows,
+  //   handleSetTotalRows,
+  //   handPageClick,
+  //   handleNextPage,
+  //   handlePrevPage,
+  // } = useMNPagination();
 
   const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
 
-  const { data: dependentDataResp, isLoading } = useQuery({
-    //queryKey: ["GET_MEMBER_DEPENDENTS", authUser?.profile?.id, renderPage],
-    queryKey: ["GET_ID", authUser?.profile?.id],
-    queryFn: async () => {
-      //   if (renderPage !== RENDER_PAGE_IDS.dependent) return null;
-      const response = await getMemberDependents({
-        principalExternalId: authUser?.profile?.id ?? "",
-        pageNumber: 1,
-        displayPerPage: 10,
-      });
-      return response?.data?.linkedIds ?? ([] as iDepedentLinkedId[]);
-
-      //return []; to test negative scenario
-    },
-    retry: 1,
-  });
-
   const {
     data: resDigitalId,
+    isLoading,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
@@ -76,28 +56,15 @@ const PrincipalIds = () => {
   });
 
   // useEffect(() => {
-  //   if (dependentDataResp && dependentDataResp.length) {
-  //     handleSetTotalRows(dependentDataResp.length);
-  //     handleSetTotalPages(Math.ceil(dependentDataResp.length / 3));
+  //   if (resDigitalId?.payorId && resDigitalId.payorId.length) {
+  //     handleSetTotalRows(resDigitalId.payorId.length);
+  //     handleSetTotalPages(Math.ceil(resDigitalId.payorId.length / 3));
   //   }
-  // }, [dependentDataResp, breakpoint]);
-
-  useEffect(() => {
-    if (resDigitalId?.payorId && resDigitalId.payorId.length) {
-      handleSetTotalRows(resDigitalId.payorId.length);
-      handleSetTotalPages(Math.ceil(resDigitalId.payorId.length / 3));
-    }
-  }, [resDigitalId?.payorId, breakpoint]);
+  // }, [resDigitalId?.payorId, breakpoint]);
 
   //   if (renderPage !== RENDER_PAGE_IDS.dependent) return;
 
   // !note: FE handle this -> Ask BE to Refactor their API
-  const paginatedIds = useMemo(() => {
-    return dependentDataResp && !isEmpty(dependentDataResp)
-      ? dependentDataResp.slice((page - 1) * 3, page * 3)
-      : [];
-  }, [page, dependentDataResp]);
-
   // const newPaginatedIds = useMemo(() => {
   //   return resDigitalId?.payorId && !isEmpty(resDigitalId?.payorId)
   //     ? resDigitalId?.payorId.slice((page - 1) * 3, page * 3)
@@ -109,14 +76,14 @@ const PrincipalIds = () => {
       return [];
     }
 
-    const paginatedPayorIds = resDigitalId.payorId.slice(
-      (page - 1) * 3,
-      page * 3
-    );
+    // const paginatedPayorIds = resDigitalId.payorId.slice(
+    //   (page - 1) * 3,
+    //   page * 3
+    // );
 
     // Transform iPayorIdInfo[] to iPrincipalMultipleId[]
-    const transformedData: iPrincipalMultipleId[] = paginatedPayorIds.map(
-      (payorInfo) => ({
+    const transformedDataForPayorId: iPrincipalMultipleId[] =
+      resDigitalId.payorId.map((payorInfo) => ({
         nameOnCard: payorInfo.memberInfo.nameOnCard,
         accountName: "",
         // accountNumber: payorInfo.accountNumber || "",
@@ -134,16 +101,13 @@ const PrincipalIds = () => {
         // backIdUrl: payorInfo.backIdUrl || "",
         backIdUrl: "",
         isVerified: true,
-      })
-    );
+      }));
 
-    return transformedData;
-  }, [page, resDigitalId?.payorId]);
-
-  console.log(newPaginatedIds, "new paginated");
+    return transformedDataForPayorId;
+  }, [resDigitalId?.payorId]);
 
   return (
-    <div className={`di-slide-container ${breakpoint} mn-card`}>
+    <div className={`di-slide-container ${breakpoint}`}>
       <div className={`mn-flex item-center between wrap gap-4 ${breakpoint}`}>
         <IonLabel className="di-title">Verified IDs</IonLabel>
 
@@ -164,7 +128,7 @@ const PrincipalIds = () => {
         <div className="di-loading-spinner">
           <IonSpinner color={"primary"} />
         </div>
-      ) : !isLoading && !isEmpty(paginatedIds) ? (
+      ) : !isLoading && !isEmpty(newPaginatedIds) ? (
         <IdWidgetMultiplePolicy cards={newPaginatedIds} />
       ) : (
         <div className={`no-ids ${breakpoint}`}>
@@ -172,7 +136,7 @@ const PrincipalIds = () => {
           <IonLabel className="no-ids-label">No Verified IDs yet</IonLabel>
         </div>
       )}
-      {!isEmpty(paginatedIds) ? (
+      {/* {!isEmpty(newPaginatedIds) ? (
         <MNPagination
           totalRows={totalRows}
           currentPage={page ?? 1}
@@ -184,7 +148,7 @@ const PrincipalIds = () => {
         />
       ) : (
         <></>
-      )}
+      )} */}
     </div>
   );
 };

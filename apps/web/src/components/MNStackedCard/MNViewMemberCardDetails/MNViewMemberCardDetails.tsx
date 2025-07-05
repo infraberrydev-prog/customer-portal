@@ -61,7 +61,6 @@ const MNViewMemberCardDetails = ({
 
   const isFlipped = flippedCards[selectedThumbnail - 1] ?? true;
   const currentCard = cards[selectedThumbnail - 1];
-  console.log(data, " data in view");
   return (
     <div className={`mn-main-card-parent-container ${breakpoint}`}>
       <IonIcon

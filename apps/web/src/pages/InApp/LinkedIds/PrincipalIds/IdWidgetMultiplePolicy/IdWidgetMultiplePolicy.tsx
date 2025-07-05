@@ -1,5 +1,5 @@
 import "./IdWidgetMultiplePolicy.scss";
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { IonLabel } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
@@ -11,12 +11,11 @@ import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useAuthStore } from "stores/global/auth";
-
-import DependentCardDetails, {
-  iDependentCardThumbnail,
-} from "../../DependentsId/DependentCardDetails/DependentCardDetails";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
+import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
+import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
+// import { useMNPagination } from "utils/hooks/useMNPagination";
 
 interface IdWidgetProps {
   cards: iPrincipalMultipleId[];
@@ -26,43 +25,266 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { isOona } = useSubdomainStore();
-  const { authUser } = useAuthStore();
+  const { authUser, authMultiplePolicy, isPayor } = useAuthStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
-  //   const copyGeneratedURL = useMutation({
-  //     mutationFn: (externalId: string) =>
-  //       dependentIdGenerateToken({ dependentExternalId: externalId }),
-  //     onSuccess: (generatedTokenData, externalId) => {
-  //       // const baseUrl = import.meta.env.VITE_APP_URL;
-  //       const baseUrl = window.location.origin;
-  //       const url = `${baseUrl}/${ROUTES_URL.idFullDetails
-  //         .replace(/^\//, "")
-  //         .replace(":dependentToken", generatedTokenData.dependent_token)
-  //         .replace(":dependentExternalId", externalId)}`;
+  // const { page } = useMNPagination();
 
-  //       copyToClipboard(url);
-  //       showToast("success", { message: "Digital ID Link Copied" });
-  //       // console.log("Dependent Digital ID URL copied:", url);
-  //     },
-  //     onError: (err) => {
-  //       console.error("Failed to generate token:", err);
-  //       showToast("error", { message: "Unable to copy link, please try again" });
-  //     },
-  //   });
+  // const transform = useMemo(() => {
+  //   if (!authMultiplePolicy) return [];
 
-  const handleClickDetails = (selectedIndex: number) => {
+  //   return authMultiplePolicy
+  //     .map((policy) => {
+  //       const mediflex = policy.mediflexId
+  //         ? {
+  //             faceUrl: "",
+  //             id: policy.mediflexId.cardNumber,
+  //             firstName: "",
+  //             middleName: "",
+  //             lastName: "",
+  //             suffix: "",
+  //             cardNumber: policy.mediflexId.cardNumber,
+  //             gender: policy.mediflexId.personalInfo?.gender ?? "",
+  //             dateOfBirth: policy.mediflexId.personalInfo?.dateOfBirth ?? "",
+  //             streetAddress: "",
+  //             barangay: "",
+  //             cityMunicipality: "",
+  //             province: "",
+  //             zipCode: "",
+  //             emailAddress: "",
+  //             mobileNumber: "",
+  //             eSign: "",
+  //             employmentCompany: "",
+  //             employeeNumber: "",
+  //             employeePosition: "",
+  //             dateHired: "",
+  //             employmentType: "",
+  //             orgContactNumber: "",
+  //             orgAddress: "",
+  //             authorizedESig: "",
+  //             authorizedSignatory: "",
+  //             logoUrl: "",
+  //             watermarkLogoUrl: "",
+  //             emergencyName: "",
+  //             emergencyAddress: "",
+  //             emergencyMobileNumber: "",
+  //             verifiedIds: [],
+  //             dateIssued: policy.mediflexId.dateIssued || "",
+  //             payor: "MEDIFLEX",
+  //             accountNumber: memberAccountDetails?.accountNumber || "-",
+  //             accountType: memberAccountDetails?.accountType || "-",
+  //             principalName: memberAccountDetails?.principalName || "",
+  //             policyNumber:
+  //               memberAccountDetails?.policyNumber?.toString() || "-",
+  //             showID: policy.mediflexId.cardNumber,
+  //             nameOnCard: policy.mediflexId.personalInfo?.nameOnCard ?? "",
+  //             coverageStartDate: memberAccountDetails?.coverageStartDate || "-",
+  //             coverageEndDate: memberAccountDetails?.coverageEndDate || "-",
+  //             maximumCoverageLimit:
+  //               memberAccountDetails?.maxCoverageLimit?.toString() || "-",
+  //             plan: {
+  //               code: memberAccountDetails?.plan?.code || "-",
+  //               description: memberAccountDetails?.plan?.description || "-",
+  //               addOn: memberAccountDetails?.plan?.addOn || "-",
+  //             },
+  //             dependents: memberAccountDetails?.dependentNames || [],
+  //           }
+  //         : null;
+
+  //       const payorIds =
+  //         policy.payorId?.map((item) => ({
+  //           faceUrl: "",
+  //           id: item.cardNumber,
+  //           firstName: "",
+  //           middleName: "",
+  //           lastName: "",
+  //           suffix: "",
+  //           cardNumber: item.cardNumber,
+  //           gender: item.memberInfo?.gender ?? "",
+  //           dateOfBirth: item.memberInfo?.dateOfBirth ?? "",
+  //           streetAddress: "",
+  //           barangay: "",
+  //           cityMunicipality: "",
+  //           province: "",
+  //           zipCode: "",
+  //           emailAddress: "",
+  //           mobileNumber: "",
+  //           eSign: "",
+  //           employmentCompany: "",
+  //           employeeNumber: "",
+  //           employeePosition: "",
+  //           dateHired: "",
+  //           employmentType: "",
+  //           orgContactNumber: "",
+  //           orgAddress: "",
+  //           authorizedESig: "",
+  //           authorizedSignatory: "",
+  //           logoUrl: "",
+  //           watermarkLogoUrl: "",
+  //           emergencyName: "",
+  //           emergencyAddress: "",
+  //           emergencyMobileNumber: "",
+  //           verifiedIds: [],
+  //           dateIssued: "",
+  //           payor: item.type === "OONA" ? "OONA INSURANCE" : item.type,
+  //           accountNumber: item.benefitsInformation?.policyNo ?? "",
+  //           accountType: item.benefitsInformation?.accountType ?? "",
+  //           principalName: item.benefitsInformation?.principalName ?? "",
+  //           policyNumber: item.benefitsInformation?.policyNo ?? "",
+  //           showID: item.cardNumber,
+  //           plan: {
+  //             code: item.benefitsInformation?.plan?.code ?? "",
+  //             description: item.benefitsInformation?.plan?.description ?? "",
+  //             addOn: item.benefitsInformation?.plan?.addOn ?? "",
+  //           },
+  //           coverageStartDate:
+  //             item.benefitsInformation?.coverageStartDate ?? "",
+  //           coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+  //           maximumCoverageLimit:
+  //             item.benefitsInformation?.maximumCoverageLimit ?? "",
+  //           nameOnCard: item.memberInfo?.nameOnCard ?? "",
+  //           dependents: item.benefitsInformation?.dependents || [],
+  //         })) ?? [];
+
+  //       return !isPayor ? [mediflex].filter(Boolean) : payorIds;
+
+  //       // console.log(mediflex, "");
+  //       // return [mediflex];
+  //     })
+  //     .flat();
+  // }, [authMultiplePolicy, memberAccountDetails]);
+
+  const transform = useMemo(() => {
+    if (!authMultiplePolicy) return [];
+
+    const mediflex = authMultiplePolicy?.[0]?.mediflexId
+      ? {
+          faceUrl: "",
+          id: authMultiplePolicy[0].mediflexId.cardNumber,
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          suffix: "",
+          cardNumber: authMultiplePolicy[0].mediflexId.cardNumber,
+          gender: authMultiplePolicy[0].mediflexId.personalInfo?.gender ?? "",
+          dateOfBirth:
+            authMultiplePolicy[0].mediflexId.personalInfo?.dateOfBirth ?? "",
+          streetAddress: "",
+          barangay: "",
+          cityMunicipality: "",
+          province: "",
+          zipCode: "",
+          emailAddress: "",
+          mobileNumber: "",
+          eSign: "",
+          employmentCompany: "",
+          employeeNumber: "",
+          employeePosition: "",
+          dateHired: "",
+          employmentType: "",
+          orgContactNumber: "",
+          orgAddress: "",
+          authorizedESig: "",
+          authorizedSignatory: "",
+          logoUrl: "",
+          watermarkLogoUrl: "",
+          emergencyName: "",
+          emergencyAddress: "",
+          emergencyMobileNumber: "",
+          verifiedIds: [],
+          dateIssued: authMultiplePolicy[0].mediflexId.dateIssued || "",
+          payor: "MEDIFLEX",
+          accountNumber: memberAccountDetails?.accountNumber?.toString() || "-",
+          accountType: memberAccountDetails?.accountType || "-",
+          principalName: memberAccountDetails?.principalName || "",
+          policyNumber: memberAccountDetails?.policyNumber?.toString() || "-",
+          showID: authMultiplePolicy[0].mediflexId.cardNumber,
+          nameOnCard:
+            authMultiplePolicy[0].mediflexId.personalInfo?.nameOnCard ?? "",
+          coverageStartDate: memberAccountDetails?.coverageStartDate || "-",
+          coverageEndDate: memberAccountDetails?.coverageEndDate || "-",
+          maximumCoverageLimit:
+            memberAccountDetails?.maxCoverageLimit?.toString() || "-",
+          plan: {
+            code: memberAccountDetails?.plan?.code || "-",
+            description: memberAccountDetails?.plan?.description || "-",
+            addOn: memberAccountDetails?.plan?.addOn || "-",
+          },
+          dependents: memberAccountDetails?.dependentNames || [],
+        }
+      : null;
+
+    const payorIds =
+      authMultiplePolicy?.[0]?.payorId?.map((item) => ({
+        faceUrl: "",
+        id: item.cardNumber,
+        firstName: "",
+        middleName: "",
+        lastName: "",
+        suffix: "",
+        cardNumber: item.cardNumber,
+        gender: item.memberInfo?.gender ?? "",
+        dateOfBirth: item.memberInfo?.dateOfBirth ?? "",
+        streetAddress: "",
+        barangay: "",
+        cityMunicipality: "",
+        province: "",
+        zipCode: "",
+        emailAddress: "",
+        mobileNumber: "",
+        eSign: "",
+        employmentCompany: "",
+        employeeNumber: "",
+        employeePosition: "",
+        dateHired: "",
+        employmentType: "",
+        orgContactNumber: "",
+        orgAddress: "",
+        authorizedESig: "",
+        authorizedSignatory: "",
+        logoUrl: "",
+        watermarkLogoUrl: "",
+        emergencyName: "",
+        emergencyAddress: "",
+        emergencyMobileNumber: "",
+        verifiedIds: [],
+        dateIssued: "",
+        payor: item.type === "OONA" ? "OONA INSURANCE" : item.type,
+        accountNumber: item.benefitsInformation?.policyNo ?? "",
+        accountType: item.benefitsInformation?.accountType ?? "",
+        principalName: item.benefitsInformation?.principalName ?? "",
+        policyNumber: item.benefitsInformation?.policyNo ?? "",
+        showID: item.cardNumber,
+        nameOnCard: item.memberInfo?.nameOnCard ?? "",
+        coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
+        coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        maximumCoverageLimit:
+          item.benefitsInformation?.maximumCoverageLimit ?? "",
+        plan: {
+          code: item.benefitsInformation?.plan?.code ?? "",
+          description: item.benefitsInformation?.plan?.description ?? "",
+          addOn: item.benefitsInformation?.plan?.addOn ?? "",
+        },
+        dependents: item.benefitsInformation?.dependents || [],
+      })) ?? [];
+
+    return !isPayor ? [mediflex, ...payorIds] : payorIds;
+  }, [authMultiplePolicy, memberAccountDetails]);
+
+  const handleClickDetails = () => {
+    //const cardsPerPage = 3; // Since we're showing 3 cards per page
+    // const actualIndex = (page - 1) * cardsPerPage + selectedIndex;
+    const transformedCards = cards.map((card) => ({
+      ...card,
+      type: "MemberCard" as const,
+    }));
+
     showDialog({
       dialogComponent: (
-        <DependentCardDetails
-          cards={
-            cards.map((card) => {
-              return {
-                frontSrc: card.frontIdUrl ?? "",
-                type: "DependentCard",
-                externalId: card.externalId ?? "",
-              };
-            }) as iDependentCardThumbnail[]
-          }
-          selectedIndex={selectedIndex + 1}
+        <MNViewMemberCardDetails
+          cards={transformedCards}
+          memberDataArray={transform.filter((item) => item !== null)}
+          //initialIndex={actualIndex + 1}
         />
       ),
       hideCloseBtn: true,
@@ -77,9 +299,10 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
             <div
               className="dependent-card-container"
               onClick={() => {
-                if (card.externalId) {
-                  handleClickDetails(index);
-                }
+                // if (card.externalId) {
+                //   handleClickDetails(index);
+                // }
+                handleClickDetails();
               }}
             >
               <MemberCard
@@ -116,16 +339,21 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       ? authUser?.accountDetails?.payor?.description
                       : authUser?.account.name}
                   </IonLabel>
-                  {card.dateVerified && (
+                  {/* {card.dateVerified && (
                     <div className="di-verified">
                       Verified
                       <VerifiedIcon className="verified-icon" />
                     </div>
-                  )}
+                  )} */}
+
+                  <div className="di-verified">
+                    Verified
+                    <VerifiedIcon className="verified-icon" />
+                  </div>
                 </div>
               </div>
               <div className="di-details-contents">
-                {card.accountName &&
+                {/* {card.accountName &&
                   (card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
@@ -140,6 +368,21 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                           : card.accountName &&
                             card.accountNumber &&
                             !isEmpty(card.accountNumber)
+                          ? maskNumber(card.accountNumber)
+                          : "-"
+                      }
+                    />
+                  )} */}
+                {(card.accountNumber || card.policyNumber) &&
+                  !isEmpty(card) && (
+                    <MNKeyValuePair
+                      keyText={isOona ? "Policy Number" : "Account Number"}
+                      value={
+                        isOona
+                          ? card.policyNumber && !isEmpty(card.policyNumber)
+                            ? card.policyNumber
+                            : "-"
+                          : card.accountNumber && !isEmpty(card.accountNumber)
                           ? maskNumber(card.accountNumber)
                           : "-"
                       }
