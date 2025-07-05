@@ -4,11 +4,11 @@ import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+// import ROUTES_URL from "routes/constants/routes";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 import { getPayorInfo } from "services/payors";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import ROUTES_URL from "routes/constants/routes";
 import MemberInfo from "../LoaRequestSummary/LoaMemberInfo/MemberInfo";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
@@ -20,7 +20,7 @@ interface ConfirmDetailsProps {
 
 const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const { authUser, isDependentAccount, accountCode } = useAuthStore();
-  const { goTo } = useNavigateAnimation();
+  // const { goTo } = useNavigateAnimation();
   const {
     selectedExternalId,
     confirmDetailsInfo,
@@ -147,11 +147,14 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           fill="outline"
           size="medium"
           className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
+          // onClick={() => {
+          //   isDependentAccount
+          //     ? goTo(ROUTES_URL.home.index)
+          //     : setLoaCurrentStep(loaCurrentStep - 1);
+          // }} //single policy
           onClick={() => {
-            isDependentAccount
-              ? goTo(ROUTES_URL.home.index)
-              : setLoaCurrentStep(loaCurrentStep - 1);
-          }}
+            setLoaCurrentStep(loaCurrentStep - 1);
+          }} //multiple policy
         >
           <IonLabel className="previous-text">Previous</IonLabel>
         </MNButton>
