@@ -10,8 +10,8 @@ import {
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MemberInfo from "../ReimbursementRequestSummary/ReimnbursementMemberInfo/MemberInfo";
 import { useAuthStore } from "stores/global/auth";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
+// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+// import ROUTES_URL from "routes/constants/routes";
 import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimbursementRequest";
 import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
@@ -23,7 +23,7 @@ const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
   const { isDependentAccount, authUser, accountCode } = useAuthStore();
-  const { goTo } = useNavigateAnimation();
+  // const { goTo } = useNavigateAnimation();
   const {
     reimbursementConfirmDetailsInfo,
     setReimbursementBankDetails,
@@ -162,11 +162,14 @@ const ReimbursementConfirmDetails = ({
           className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           fill="outline"
           size="medium"
+          // onClick={() => {
+          //   isDependentAccount
+          //     ? goTo(ROUTES_URL.home.index)
+          //     : setReimbursementCurrentStep(reimbursementCurrentStep - 1);
+          // }} //single policy
           onClick={() => {
-            isDependentAccount
-              ? goTo(ROUTES_URL.home.index)
-              : setReimbursementCurrentStep(reimbursementCurrentStep - 1);
-          }}
+            setReimbursementCurrentStep(reimbursementCurrentStep - 1);
+          }} //multiple policy
         >
           <IonLabel className="previous-text">Previous</IonLabel>
         </MNButton>

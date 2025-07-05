@@ -131,7 +131,7 @@ const MemberInfo = ({ type }: { type: string }) => {
           <MNKeyValuePair
             className="row-item mn-flex gap-8 no-ellipsis"
             keyText={"Mobile Number"}
-            value={card?.mobileNumber}
+            value={card?.mobileNumber ? `+${card.mobileNumber}` : ""}
           />
           <MNKeyValuePair
             className="row-item mn-flex gap-8 no-ellipsis"
