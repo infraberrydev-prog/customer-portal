@@ -335,7 +335,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                             <MNViewMemberCardDetails
                               cards={cards}
                               memberDataArray={[memberData]}
-                              // index={index + 1}
+                              initialIndex={index + 1}
                             />
                           ),
                           hideCloseBtn: true,

@@ -193,21 +193,26 @@ const EmployeeView = () => {
           backIdUrl: "",
           dateVerified: "",
           dateCreated: "",
+          dateIssued: resDigitalId.mediflexId.dateIssued || "",
           nameOnCard: resDigitalId.mediflexId.personalInfo?.nameOnCard ?? "",
           gender: resDigitalId.mediflexId.personalInfo?.gender ?? "",
           dateOfBirth: resDigitalId.mediflexId.personalInfo?.dateOfBirth ?? "",
-          accountNumber: "", // no policyNo in mediflex
-          policyNo: "", // no policyNo in mediflex
-          principalName: "", // no principalName in mediflex
-          coverageStartDate: "", // no coverage dates in mediflex
-          coverageEndDate: "",
-          dependents: [],
-          accountType: "", // no accountType in mediflex
-          maximumCoverageLimit: "",
+          accountNumber:
+            memberAccountDetails?.data?.accountNumber?.toString() || "-",
+          policyNo:
+            memberAccountDetails?.data?.accountNumber?.toString() || "-",
+          principalName: memberAccountDetails?.data?.principalName || "",
+          coverageStartDate:
+            memberAccountDetails?.data?.coverageStartDate || "-",
+          coverageEndDate: memberAccountDetails?.data?.coverageEndDate || "-",
+          dependents: memberAccountDetails?.data?.dependentNames || [],
+          accountType: memberAccountDetails?.data?.accountType || "-",
+          maximumCoverageLimit:
+            memberAccountDetails?.data?.maxCoverageLimit?.toString() || "-",
           plan: {
-            code: "",
-            description: "",
-            addOn: "",
+            code: memberAccountDetails?.data?.plan?.code || "-",
+            description: memberAccountDetails?.data?.plan?.description || "-",
+            addOn: memberAccountDetails?.data?.plan?.addOn || "-",
           },
         }
       : null;
@@ -260,13 +265,14 @@ const EmployeeView = () => {
         ) as iMNStackedCardDetails[])
       : [];
 
-    const payorCards = transformedData.map<iMNStackedCardDetails>((item) => ({
+    const memberCards = transformedData.map<iMNStackedCardDetails>((item) => ({
       type: item.type,
       frontSrc: item.frontIdUrl || "",
       backSrc: item.backIdUrl || "",
     }));
 
-    setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]);
+    // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
+    setStackCards([...memberCards, ...otherCards]);
   }, [data, authUser, transformedData]);
 
   useEffect(() => {

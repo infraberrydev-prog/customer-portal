@@ -206,28 +206,20 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={isOona ? "Policy Number" : "Account Number"}
-                    value={
-                      memberAccountDetails?.accountNumber?.toString() || "--"
-                    }
+                    value={data?.accountNumber?.toString() || "--"}
                   />
                 </div>
                 <div className="mn-flex fields">
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Coverage Start Date"
-                      value={
-                        memberAccountDetails?.coverageStartDate.toUpperCase() ||
-                        "--"
-                      }
+                      value={data?.coverageStartDate?.toUpperCase() || "--"}
                     />
                   </div>
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Coverage End Date"
-                      value={
-                        memberAccountDetails?.coverageEndDate.toUpperCase() ||
-                        "--"
-                      }
+                      value={data?.coverageEndDate?.toUpperCase() || "--"}
                     />
                   </div>
                 </div>
@@ -235,18 +227,15 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   <div className="col-6">
                     <KeyValuePair
                       keyText={isOona ? "Plan" : "Plan Type"}
-                      value={memberAccountDetails?.plan?.description || "--"}
+                      value={data?.plan?.description || "--"}
                     />
                   </div>
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Maximum Coverage Limit"
                       value={
-                        memberAccountDetails?.maxCoverageLimit
-                          ? `${
-                              memberAccountDetails?.maxCoverageLimit.toString() ??
-                              ""
-                            }`
+                        data?.maximumCoverageLimit
+                          ? `${data?.maximumCoverageLimit?.toString() ?? ""}`
                           : "--"
                       }
                     />
@@ -256,7 +245,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Account Type"
-                      value={memberAccountDetails?.accountType}
+                      value={data?.accountType || "-"}
                     />
                   </div>
                   {!isOona && (
