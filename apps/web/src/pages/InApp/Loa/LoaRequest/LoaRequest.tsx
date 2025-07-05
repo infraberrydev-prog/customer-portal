@@ -4,7 +4,7 @@ import { useBreakpoint } from "utils/global";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { IonLabel, IonIcon } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
-import { useAuthStore } from "stores/global/auth";
+// import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useLoaRequestInfoStore } from "./useLoaRequestInfoStore";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
@@ -16,7 +16,7 @@ import LoaCancelRequestDialog from "./LoaCancelRequestDialog/LoaCancelRequestDia
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
-  const { isDependentAccount } = useAuthStore();
+  // const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
   const swiper = useRef<SwiperRef>(null);
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
@@ -52,18 +52,28 @@ const LoaRequest = () => {
     }
   };
 
+  // useEffect(() => {
+  //   if (loaSteps.length === 0) {
+  //     setLoaSteps(defaultSteps);
+  //     if (isDependentAccount) {
+  //       setLoaCurrentStep(1);
+  //       setLoaTotalSteps(3);
+  //     } else {
+  //       setLoaCurrentStep(0);
+  //       setLoaTotalSteps(4);
+  //     }
+  //   }
+  // }, [defaultSteps, loaSteps]); //single policy
+
   useEffect(() => {
     if (loaSteps.length === 0) {
       setLoaSteps(defaultSteps);
-      if (isDependentAccount) {
-        setLoaCurrentStep(1);
-        setLoaTotalSteps(3);
-      } else {
+
         setLoaCurrentStep(0);
         setLoaTotalSteps(4);
-      }
+      
     }
-  }, [defaultSteps, loaSteps]);
+  }, [defaultSteps, loaSteps]); //multiple policy
 
   useEffect(() => {
    setRequestSent(
