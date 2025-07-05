@@ -12,8 +12,10 @@ import { useBreakpoint } from "../../../../utils/global";
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { useEffect, useState } from "react";
-import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { useEffect, useMemo, useState } from "react";
+import MNStackedCard, {
+  CardTypes,
+} from "components/MNStackedCard/MNStackedCard";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -25,6 +27,7 @@ import { IdCard, DependentCard, Profile } from "assets/index";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { formatToTitleCase } from "utils/lib/common";
+import { getDigitalId } from "services/auth";
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
@@ -55,6 +58,7 @@ const DEFAULT_CARD = [
 const EmployeeView = () => {
   const {
     authUser,
+    setAuthMultiplePolicy,
     // setIsPayor,
     // isDependentAccount,
     // setIsDependentAccount,
@@ -122,6 +126,25 @@ const EmployeeView = () => {
   //     logo: Profile,
   //   },
   // ];
+  const {
+    data: resDigitalId,
+    // isFetching: fetchingUserProfile,
+    // refetch: refetchUserProfile,
+  } = useQuery({
+    queryKey: ["GET_USER_ID"],
+    queryFn: async () => {
+      const authExternalId =
+        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+      if (!authExternalId) return null;
+      const resp = await getDigitalId({ externalId: authExternalId });
+      if (resp && resDigitalId) {
+        setAuthMultiplePolicy([{ ...resDigitalId }]);
+      }
+      return resp.data;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -157,33 +180,94 @@ const EmployeeView = () => {
       retry: 1,
     });
 
-  useEffect(() => {
-    if (data?.data.length) {
-      const otherCards =
-        data && !isEmpty(data?.data)
-          ? (compact(
-              data.data.map((card) => {
-                return (
-                  card &&
-                  card.frontIdUrl && {
-                    type: "OtherCard",
-                    frontSrc: card.frontIdUrl ? card.frontIdUrl : "",
-                    backSrc: card.backIdUrl ? card.backIdUrl : "",
-                  }
-                );
-              })
-            ) as iMNStackedCardDetails[])
-          : [];
+  const transformedData = useMemo(() => {
+    if (!resDigitalId) return [];
 
-      //prevent duplicates one the user added new or delete an ID
-      setStackCards([
-        {
-          type: "MemberCard",
+    const mediflex = resDigitalId.mediflexId
+      ? {
+          idNo: resDigitalId.mediflexId.cardNumber,
+          type: "MemberCard" as CardTypes,
+          description: "MEDIFLEX",
+          isVerified: true,
+          frontIdUrl: "",
+          backIdUrl: "",
+          dateVerified: "",
+          dateCreated: "",
+          nameOnCard: resDigitalId.mediflexId.personalInfo?.nameOnCard ?? "",
+          gender: resDigitalId.mediflexId.personalInfo?.gender ?? "",
+          dateOfBirth: resDigitalId.mediflexId.personalInfo?.dateOfBirth ?? "",
+          accountNumber: "", // no policyNo in mediflex
+          policyNo: "", // no policyNo in mediflex
+          principalName: "", // no principalName in mediflex
+          coverageStartDate: "", // no coverage dates in mediflex
+          coverageEndDate: "",
+          dependents: [],
+          accountType: "", // no accountType in mediflex
+          maximumCoverageLimit: "",
+          plan: {
+            code: "",
+            description: "",
+            addOn: "",
+          },
+        }
+      : null;
+
+    const payorIds =
+      resDigitalId.payorId?.map((item) => ({
+        idNo: item.cardNumber,
+        type: "MemberCard" as CardTypes,
+        description: item.type === "OONA" ? "OONA INSURANCE" : item.type,
+        isVerified: true,
+        frontIdUrl: "",
+        backIdUrl: "",
+        dateVerified: "",
+        dateCreated: "",
+        nameOnCard: item.memberInfo?.nameOnCard ?? "",
+        gender: item.memberInfo?.gender ?? "",
+        dateOfBirth: item.memberInfo?.dateOfBirth ?? "",
+        accountNumber: item.benefitsInformation?.policyNo ?? "",
+        policyNo: item.benefitsInformation?.policyNo ?? "",
+        principalName: item.benefitsInformation?.principalName ?? "",
+        coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
+        coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        dependents: item.benefitsInformation?.dependents || [],
+        accountType: item.benefitsInformation?.accountType ?? "",
+        maximumCoverageLimit:
+          item.benefitsInformation?.maximumCoverageLimit ?? "",
+        plan: {
+          code: item.benefitsInformation?.plan?.code ?? "",
+          description: item.benefitsInformation?.plan?.description ?? "",
+          addOn: item.benefitsInformation?.plan?.addOn ?? "",
         },
-        ...otherCards,
-      ]);
-    }
-  }, [data, authUser]);
+      })) ?? [];
+
+    return mediflex ? [mediflex, ...payorIds] : payorIds;
+  }, [resDigitalId]);
+
+  useEffect(() => {
+    const otherCards = data?.data?.length
+      ? (compact(
+          data.data.map((card) => {
+            return (
+              card &&
+              card.frontIdUrl && {
+                type: "OtherCard",
+                frontSrc: card.frontIdUrl,
+                backSrc: card.backIdUrl,
+              }
+            );
+          })
+        ) as iMNStackedCardDetails[])
+      : [];
+
+    const payorCards = transformedData.map<iMNStackedCardDetails>((item) => ({
+      type: item.type,
+      frontSrc: item.frontIdUrl || "",
+      backSrc: item.backIdUrl || "",
+    }));
+
+    setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]);
+  }, [data, authUser, transformedData]);
 
   useEffect(() => {
     return () => {
@@ -211,7 +295,7 @@ const EmployeeView = () => {
             {isLoading && memberDetailsLoading ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} />
+              <MNStackedCard cards={stackCards} data={transformedData} />
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">

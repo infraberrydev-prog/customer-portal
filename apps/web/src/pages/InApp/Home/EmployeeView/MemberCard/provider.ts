@@ -47,6 +47,15 @@ export interface MemberDataForm {
   policyNumber?: string;
   showID?: string;
   nameOnCard?: string;
+  coverageStartDate?: string;
+  coverageEndDate?: string;
+  maximumCoverageLimit?: string;
+  dependents?: string[];
+  plan?: {
+    code?: string;
+    description?: string;
+    addOn?: string;
+  };
 }
 
 export const useMemberData = () => {

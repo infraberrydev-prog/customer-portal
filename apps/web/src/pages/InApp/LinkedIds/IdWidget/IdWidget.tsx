@@ -334,8 +334,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                           dialogComponent: (
                             <MNViewMemberCardDetails
                               cards={cards}
-                              data={memberData}
-                              index={index + 1}
+                              memberDataArray={[memberData]}
+                              // index={index + 1}
                             />
                           ),
                           hideCloseBtn: true,

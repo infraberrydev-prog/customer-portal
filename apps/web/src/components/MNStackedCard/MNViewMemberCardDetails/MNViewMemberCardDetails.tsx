@@ -31,23 +31,23 @@ import CardBackView from "./CardBackView/CardBackView";
 
 const MNViewMemberCardDetails = ({
   cards,
-  data,
-  index,
+  memberDataArray,
+  initialIndex,
 }: {
   cards: iMNStackedCardDetails[];
-  data: MemberDataForm;
-  index?: number;
+  memberDataArray: MemberDataForm[];
+  initialIndex?: number;
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   //const [showFrontView, setShowFrontView] = useState(true);
   //const [flipMemberCardFrontView, setFlipMemberCardFrontView] = useState(true);
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
-  const [selectedThumbnail, setSelectedThumbnail] = useState(index ?? 1);
+  const [selectedThumbnail, setSelectedThumbnail] = useState(initialIndex ?? 1);
+  const data = memberDataArray[selectedThumbnail - 1];
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
-
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
@@ -61,7 +61,7 @@ const MNViewMemberCardDetails = ({
 
   const isFlipped = flippedCards[selectedThumbnail - 1] ?? true;
   const currentCard = cards[selectedThumbnail - 1];
-
+  console.log(data, " data in view");
   return (
     <div className={`mn-main-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -124,25 +124,22 @@ const MNViewMemberCardDetails = ({
                   <div className="mn-vmc-card-info">
                     <div className="mn-vmc-personal-card-info">
                       <IonLabel className="mn-vmc-member-name">
-                        {formatToTitleCase(data.firstName)}{" "}
+                        {/* {formatToTitleCase(data.firstName)}{" "}
                         {data.middleName
                           ? `${formatToTitleCase(data.middleName?.charAt(0))}. `
                           : ""}
                         {formatToTitleCase(data.lastName)}
                         {data.suffix
                           ? ` ${formatToTitleCase(data.suffix)}`
-                          : ""}
+                          : ""} */}
+                        {formatToTitleCase(data.nameOnCard)}
                       </IonLabel>
 
                       <IonLabel className="mn-vmc-member-id">
                         <span>
                           {isVisible
-                            ? formatCardNumber(
-                                memberAccountDetails?.cardNumber || ""
-                              )
-                            : maskNumber(
-                                memberAccountDetails?.cardNumber || ""
-                              )}
+                            ? formatCardNumber(data.cardNumber || "")
+                            : maskNumber(data.cardNumber || "")}
                         </span>
 
                         <IonIcon
@@ -163,10 +160,9 @@ const MNViewMemberCardDetails = ({
                   <MedilinkSmallLogo className="verified-icon" />
                   <IonLabel className="mn-vmc-member-id-label">
                     <span className="mn-vmc-label">Date Issued</span>
-                    {dayjs(data.dateIssued).isValid() 
-  ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
-  : "-"
-}
+                    {dayjs(data.dateIssued).isValid()
+                      ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
+                      : "-"}
                   </IonLabel>
                 </div>
               </div>
@@ -210,10 +206,9 @@ const MNViewMemberCardDetails = ({
                     <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
                       <span className="mn-vmc-label">Date Issued</span>
-                      {dayjs(data.dateIssued).isValid() 
-  ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
-  : "-"
-}
+                      {dayjs(data.dateIssued).isValid()
+                        ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
+                        : "-"}
                     </IonLabel>
                   </div>
                 </div>

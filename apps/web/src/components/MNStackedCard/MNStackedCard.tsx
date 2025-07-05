@@ -7,7 +7,10 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import {
+  MemberDataForm,
+  // useMemberData,
+} from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
@@ -37,16 +40,78 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
   const { authUser, isPayor } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
-  const memberData = useMemberData();
+  // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
 
-  const sortedCards = [...cards].sort((a, b) => {
-    if (a.type === "MemberCard") return 1;
-    if (b.type === "MemberCard") return -1;
+  const mapPayorMultipleIdToMemberDataForm = (
+    item: iPayorMultipleId
+  ): MemberDataForm => {
+    return {
+      faceUrl: "",
+      id: item.idNo ?? "",
+      firstName: "",
+      middleName: "",
+      lastName: "",
+      suffix: "",
+      cardNumber: item.idNo ?? "",
+      gender: item.gender ?? "",
+      dateOfBirth: item.dateOfBirth ?? "",
+      streetAddress: "",
+      barangay: "",
+      cityMunicipality: "",
+      province: "",
+      zipCode: "",
+      emailAddress: "",
+      mobileNumber: "",
+      eSign: "",
+      employmentCompany: "",
+      employeeNumber: "",
+      employeePosition: "",
+      dateHired: "",
+      employmentType: "",
+      orgContactNumber: "",
+      orgAddress: "",
+      authorizedESig: "",
+      authorizedSignatory: "",
+      logoUrl: "",
+      watermarkLogoUrl: "",
+      emergencyName: "",
+      emergencyAddress: "",
+      emergencyMobileNumber: "",
+      verifiedIds: [],
+      dateIssued: "",
+      payor: "",
+      accountNumber: item.accountNumber ?? "",
+      accountType: item.accountType ?? "",
+      principalName: item.principalName ?? "",
+      policyNumber: item.policyNo ?? "",
+      showID: "",
+      nameOnCard: item.nameOnCard ?? "",
+      coverageStartDate: item.coverageStartDate ?? "",
+      coverageEndDate: item.coverageEndDate ?? "",
+      maximumCoverageLimit: item.maximumCoverageLimit ?? "",
+      plan: item.plan ?? "",
+      dependents: item.dependents ?? [],
+    };
+  };
+
+  const memberDataArray: MemberDataForm[] = (data ?? []).map(
+    mapPayorMultipleIdToMemberDataForm
+  );
+
+  const pairedCards = cards.map((card, idx) => ({
+    card,
+    memberData: memberDataArray[idx] ?? {},
+  }));
+
+  const sortedPairedCards = [...pairedCards].sort((a, b) => {
+    if (a.card.type === "MemberCard") return 1;
+    if (b.card.type === "MemberCard") return -1;
     return -1;
   });
 
+  console.log(memberDataArray, "memberDataArray");
   return (
     <div className="all-stacked-cards-container">
       <div
@@ -54,7 +119,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
           cards.length > 1 && "stacked"
         }`}
       >
-        {sortedCards.map((card, index) => {
+        {sortedPairedCards.map(({ card, memberData }, index) => {
           const stackIndex = cards.length - 1 - index;
           const zIndex = index + 1;
           const topOffset = stackIndex * -10;
@@ -71,14 +136,14 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                   className={`mediflex-card-content ${breakpoint}  ${
                     isOona && "isOona"
                   }
-                              ${cards.length > 1 ? "stack-card" : ""}`}
+                            ${cards.length > 1 ? "stack-card" : ""}`}
                   {...(cards.length > 1 && { style: commonStyle })}
                   onClick={() => {
                     showDialog({
                       dialogComponent: (
                         <MNViewMemberCardDetails
                           cards={cards}
-                          data={memberData}
+                          memberDataArray={memberDataArray}
                         />
                       ),
                       hideCloseBtn: true,
@@ -96,7 +161,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                         : "mdeflex-img-company-container"
                     }
                   >
-                    {memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+                    {memberData?.logoUrl && !isEmpty(memberData.logoUrl) ? (
                       <IonImg
                         className={
                           isOona
@@ -125,7 +190,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       "medilink"
                     ) ? (
                       <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-                    ) : memberData.watermarkLogoUrl &&
+                    ) : memberData?.watermarkLogoUrl &&
                       !isEmpty(memberData.watermarkLogoUrl) ? (
                       !isOona && (
                         <IonImg
@@ -133,7 +198,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                           src={memberData.watermarkLogoUrl}
                         />
                       )
-                    ) : memberData.logoUrl && !isEmpty(memberData.logoUrl) ? (
+                    ) : memberData?.logoUrl && !isEmpty(memberData.logoUrl) ? (
                       !isOona && (
                         <IonImg
                           className="mdeflex-img-company-watermark"
@@ -153,8 +218,10 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                           className={isOona ? `member-id oona` : `member-id`}
                         >
                           {isOona
-                            ? formatCardNumberSpace(memberData.cardNumber)
-                            : maskNumber(memberData.cardNumber)}
+                            ? formatCardNumberSpace(
+                                memberData?.cardNumber || ""
+                              )
+                            : maskNumber(memberData?.cardNumber || "")}
                         </IonLabel>
                         <IonLabel className="member-id-name">
                           {formatToTitleCase(memberData.firstName)}{" "}

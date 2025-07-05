@@ -55,17 +55,12 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             </IonLabel>
             <div className="mn-flex fields">
               <div className="col-6">
-                <KeyValuePair
-                  keyText="Gender"
-                  value={memberAccountDetails?.gender || "--"}
-                />
+                <KeyValuePair keyText="Gender" value={data?.gender || "--"} />
               </div>
               <div className="col-6">
                 <KeyValuePair
                   keyText="Date of Birth"
-                  value={
-                    memberAccountDetails?.dateOfBirth.toUpperCase() || "--"
-                  }
+                  value={data?.dateOfBirth.toUpperCase() || "--"}
                 />
               </div>
             </div>
@@ -95,42 +90,34 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Policy Number"}
-                    value={
-                      memberAccountDetails?.policyNumber?.toString() || "--"
-                    }
+                    value={data?.policyNumber?.toString() || "--"}
                   />
                 </div>
                 <div className="mn-flex fields">
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Coverage Start Date"
-                      value={
-                        memberAccountDetails?.coverageStartDate.toUpperCase() ||
-                        "--"
-                      }
+                      value={data?.coverageStartDate?.toUpperCase() || "--"}
                     />
                   </div>
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Coverage End Date"
-                      value={
-                        memberAccountDetails?.coverageEndDate.toUpperCase() ||
-                        "--"
-                      }
+                      value={data?.coverageEndDate?.toUpperCase() || "--"}
                     />
                   </div>
                 </div>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Plan"}
-                    value={memberAccountDetails?.plan?.description || "--"}
+                    value={data?.plan?.description || "--"}
                     // value={"OONA GLOBAL SHIELD PLATINUM"}
                   />
                 </div>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={formatToTitleCase(memberAccountDetails?.plan?.addOn) || "-"}
+                    value={formatToTitleCase(data?.plan?.addOn) || "-"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                   />
                 </div>
@@ -139,9 +126,9 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                     <KeyValuePair
                       keyText="Account Type"
                       value={
-                        memberAccountDetails?.accountType === "Primary"
+                        data?.accountType === "Primary"
                           ? "Principal"
-                          : memberAccountDetails?.accountType
+                          : data?.accountType ?? "-"
                       }
                     />
                   </div>
@@ -149,12 +136,9 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                     <KeyValuePair
                       keyText="Maximum Coverage Limit"
                       value={
-                        memberAccountDetails?.maxCoverageLimit
-                          ? `${
-                              memberAccountDetails?.maxCoverageLimit.toString() ??
-                              ""
-                            }`
-                          : "-"
+                        data?.maximumCoverageLimit ?? "-"
+                        // ? `${data?.maximumCoverageLimit.toString() ?? ""}`
+                        // : "-"
                       }
                     />
                   </div>
@@ -197,7 +181,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <IonLabel className="dependents-label">
                           Dependents
                         </IonLabel>
-                        {!isEmpty(memberAccountDetails?.dependentNames) ? (
+                        {!isEmpty(data?.dependents) ? (
                           <>
                             {memberAccountDetails?.dependentNames.map(
                               (name, index) => (
@@ -317,20 +301,18 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         <IonLabel className="dependents-label">
                           Dependents
                         </IonLabel>
-                        {!isEmpty(memberAccountDetails?.dependentNames) ? (
+                        {!isEmpty(data?.dependents) ? (
                           <>
-                            {memberAccountDetails?.dependentNames.map(
-                              (name, index) => (
-                                <KeyValuePair
-                                  keyText=""
-                                  value={formatToTitleCase(name) || "--"}
-                                  key={index}
-                                />
-                              )
-                            )}
+                            {data?.dependents?.map((name, index) => (
+                              <KeyValuePair
+                                keyText=""
+                                value={formatToTitleCase(name) || "--"}
+                                key={index}
+                              />
+                            ))}
                           </>
                         ) : (
-                          <div>--</div>
+                          <div>-</div>
                         )}
                       </div>
                     </>

@@ -166,6 +166,8 @@ export interface iPayorMultipleId extends iMemberLinkedId {
   coverageStartDate: string;
   coverageEndDate: string;
   policyNo: string;
+  accountType: string;
+  maximumCoverageLimit: string;
   dependents: string[];
   plan: {
     code: string;
@@ -420,6 +422,7 @@ export interface iMultiplePersonalInfo {
   province: string;
   email: string;
   mobileNo: string;
+  nameOnCard: string;
 }
 
 //interface for multiple policy

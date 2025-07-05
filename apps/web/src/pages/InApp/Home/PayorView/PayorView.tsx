@@ -125,7 +125,7 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const PayorView = () => {
-  const { authUser, isDependentAccount, isPayor, setAuthMultiplePolicy } =
+  const { authUser, isDependentAccount, setAuthMultiplePolicy } =
     useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { setRenderPage } = useIdWidgetStore();
@@ -208,6 +208,9 @@ const PayorView = () => {
         coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
         dependents: item.benefitsInformation?.dependents || [],
+        accountType: item.benefitsInformation?.accountType ?? "",
+        maximumCoverageLimit:
+          item.benefitsInformation?.maximumCoverageLimit ?? "",
         plan: {
           code: item.benefitsInformation?.plan.code ?? "",
           description: item.benefitsInformation?.plan.description ?? "",
@@ -239,11 +242,7 @@ const PayorView = () => {
       backSrc: item.backIdUrl || "",
     }));
 
-    if (isPayor) {
-      setStackCards([...payorCards, ...otherCards]);
-    } else {
-      setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]);
-    }
+    setStackCards([...payorCards, ...otherCards]);
   }, [data, authUser, transformedData]);
 
   useEffect(() => {
