@@ -12,14 +12,14 @@ import ReimbursementRequestType from "./ReimbursementRequestType/ReimbursementRe
 import ReimbursementUpload from "./ReimbursementUpload/ReimbursementUpload";
 import ReimbursementRequestSummary from "./ReimbursementRequestSummary/ReimbursementRequestSummary";
 import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRequestSent";
-import { useAuthStore } from "stores/global/auth";
+// import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ReimbursementCancelRequestDialog from "./ReimbursementCancelRequestDialog/ReimbursementCancelRequestDialog";
 import { IonLabel, IonIcon } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
 
 const ReimbursementRequest = () => {
-  const { isDependentAccount } = useAuthStore();
+  // const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
   const swiper = useRef<SwiperRef>(null);
@@ -67,30 +67,48 @@ const ReimbursementRequest = () => {
     }
   };
 
+  // useEffect(() => {
+  //   if (reimbursementSteps.length === 0) {
+  //     setReimbursementSteps(defaultSteps);
+  //     if (isDependentAccount) {
+  //       setReimbursementTotalSteps(5);
+  //       setReimbursementCurrentStep(1);
+  //     } else {
+  //       setReimbursementTotalSteps(5);
+  //       setReimbursementCurrentStep(0);
+  //     }
+  //   }
+  // }, [defaultSteps, reimbursementSteps]);
+
+  // useEffect(() => {
+  //   if (isDependentAccount) {
+  //     setRequestSent(
+  //       reimbursementCurrentStep > (reimbursementTotalSteps + 1) ? 
+  //       true : false
+  //     );
+  //   } else {
+  //     setRequestSent(
+  //       reimbursementCurrentStep > reimbursementTotalSteps ? 
+  //       true : false);
+  //   }
+  // }, [reimbursementCurrentStep, reimbursementTotalSteps]);
+
   useEffect(() => {
     if (reimbursementSteps.length === 0) {
       setReimbursementSteps(defaultSteps);
-      if (isDependentAccount) {
-        setReimbursementTotalSteps(5);
-        setReimbursementCurrentStep(1);
-      } else {
+
         setReimbursementTotalSteps(5);
         setReimbursementCurrentStep(0);
-      }
+
     }
   }, [defaultSteps, reimbursementSteps]);
 
   useEffect(() => {
-    if (isDependentAccount) {
-      setRequestSent(
-        reimbursementCurrentStep > (reimbursementTotalSteps + 1) ? 
-        true : false
-      );
-    } else {
+
       setRequestSent(
         reimbursementCurrentStep > reimbursementTotalSteps ? 
         true : false);
-    }
+
   }, [reimbursementCurrentStep, reimbursementTotalSteps]);
 
   const swiperSlides = useMemo(() => {

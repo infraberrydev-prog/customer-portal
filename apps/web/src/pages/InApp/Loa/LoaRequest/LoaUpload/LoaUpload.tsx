@@ -105,7 +105,9 @@ const LoaUpload = () => {
           />
         </div>
 
-        <div className="procedure-container mn-flex column gap-16">
+        <div
+          className={`procedure-container mn-flex column gap-24 ${breakpoint}`}
+        >
           <div className="procedure-table mn-flex column gap-16">
             {isLoading ? (
               <div className="center-spinner">
@@ -137,15 +139,21 @@ const LoaUpload = () => {
           </div>
 
           <div className="pagination-wrapper-section">
-            <MNPagination
-              totalRows={totalRows}
-              currentPage={page}
-              totalPages={totalPages}
-              onNextPage={handleNextPage}
-              onPrevPage={handlePrevPage}
-              onPageClick={handPageClick}
-              displayPerPage={itemsPerPage}
-            />
+            {isLoading && !isMobile ? (
+              <div className="center-spinner">
+                <IonSpinner color="primary" />
+              </div>
+            ) : (
+              <MNPagination
+                totalRows={totalRows}
+                currentPage={page}
+                totalPages={totalPages}
+                onNextPage={handleNextPage}
+                onPrevPage={handlePrevPage}
+                onPageClick={handPageClick}
+                displayPerPage={itemsPerPage}
+              />
+            )}
           </div>
         </div>
 
