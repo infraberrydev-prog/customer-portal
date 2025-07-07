@@ -207,6 +207,8 @@ const EmployeeView = () => {
           coverageEndDate: memberAccountDetails?.data?.coverageEndDate || "-",
           dependents: memberAccountDetails?.data?.dependentNames || [],
           accountType: memberAccountDetails?.data?.accountType || "-",
+          payorType: resDigitalId.mediflexId.type ?? "-",
+          relationship: memberAccountDetails?.data.relationship || "-",
           maximumCoverageLimit:
             memberAccountDetails?.data?.maxCoverageLimit?.toString() || "-",
           plan: {
@@ -237,8 +239,11 @@ const EmployeeView = () => {
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
         dependents: item.benefitsInformation?.dependents || [],
         accountType: item.benefitsInformation?.accountType ?? "",
+        payorType: item.type ?? "",
+        relationship: item.benefitsInformation?.relationship ?? "",
         maximumCoverageLimit:
           item.benefitsInformation?.maximumCoverageLimit ?? "",
+
         plan: {
           code: item.benefitsInformation?.plan?.code ?? "",
           description: item.benefitsInformation?.plan?.description ?? "",

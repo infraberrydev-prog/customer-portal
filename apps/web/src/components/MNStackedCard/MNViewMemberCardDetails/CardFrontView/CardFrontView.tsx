@@ -84,7 +84,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-details-title">
               Benefits Information
             </IonLabel>
-            {isOona ? (
+            {data.payorType === "OONA" ? (
               <>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
@@ -152,25 +152,20 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   )} */}
                 </div>
                 <div className="mn-flex fields">
-                  {memberAccountDetails &&
-                  memberAccountDetails.accountType === "Dependent" ? (
+                  {data && data.accountType === "Dependent" ? (
                     <>
                       <div className={"col-6"}>
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={
-                            formatToTitleCase(
-                              memberAccountDetails?.principalName
-                            ) || "--"
-                          }
+                          value={formatToTitleCase(data?.principalName) || "--"}
                         />
                       </div>
                       <div className="col-6">
                         <KeyValuePair
                           keyText="Relationship"
                           className="no-ellipsis"
-                          value={memberAccountDetails?.relationship || "--"}
+                          value={data?.relationship || "--"}
                         />
                       </div>
                     </>
@@ -204,7 +199,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               <>
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
-                    keyText={isOona ? "Policy Number" : "Account Number"}
+                    keyText={"Account Number"}
                     value={data?.accountNumber?.toString() || "--"}
                   />
                 </div>
@@ -225,7 +220,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="mn-flex fields">
                   <div className="col-6">
                     <KeyValuePair
-                      keyText={isOona ? "Plan" : "Plan Type"}
+                      keyText={"Plan Type"}
                       value={data?.plan?.description || "--"}
                     />
                   </div>
@@ -244,42 +239,37 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   <div className="col-6">
                     <KeyValuePair
                       keyText="Account Type"
-                      value={data?.accountType || "-"}
+                      value={
+                        data?.accountType === "Primary"
+                          ? "Principal"
+                          : data?.accountType ?? "-"
+                      }
                     />
                   </div>
-                  {!isOona && (
-                    <div className="col-6">
-                      <KeyValuePair
-                        keyText="Organization Name"
-                        className="no-ellipsis"
-                        value={authUser?.account.name || "--"}
-                      />
-                    </div>
-                  )}
-                  {isOona &&
-                    memberAccountDetails?.accountType === "Dependent" && (
-                      <div className="col-6">
-                        <KeyValuePair
-                          keyText="Relationship"
-                          className="no-ellipsis"
-                          value={memberAccountDetails?.relationship || "--"}
-                        />
-                      </div>
-                    )}
+
+                  <div className="col-6">
+                    <KeyValuePair
+                      keyText="Organization Name"
+                      className="no-ellipsis"
+                      value={authUser?.account.name || "--"}
+                    />
+                  </div>
                 </div>
                 <div className="mn-flex fields">
-                  {memberAccountDetails &&
-                  memberAccountDetails.accountType === "Dependent" ? (
+                  {data && data.accountType === "Dependent" ? (
                     <>
-                      <div className={isOona ? "col-12" : "col-6"}>
+                      <div className={"col-6"}>
                         <KeyValuePair
                           keyText="Principal Account"
                           className="no-ellipsis"
-                          value={
-                            formatToTitleCase(
-                              memberAccountDetails?.principalName
-                            ) || "--"
-                          }
+                          value={data?.principalName || "--"}
+                        />
+                      </div>
+                      <div className={"col-6"}>
+                        <KeyValuePair
+                          keyText="Relationship"
+                          className="no-ellipsis"
+                          value={data?.relationship || "--"}
                         />
                       </div>
                     </>

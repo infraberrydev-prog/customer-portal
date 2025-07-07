@@ -50,6 +50,8 @@ export interface MemberDataForm {
   coverageStartDate?: string;
   coverageEndDate?: string;
   maximumCoverageLimit?: string;
+  payorType?: string;
+  relationship?: string;
   dependents?: string[];
   plan?: {
     code?: string;

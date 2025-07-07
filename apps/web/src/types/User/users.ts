@@ -169,6 +169,8 @@ export interface iPayorMultipleId extends iMemberLinkedId {
   accountType: string;
   maximumCoverageLimit: string;
   dependents: string[];
+  payorType: string;
+  relationship?: string;
   plan: {
     code: string;
     description: string;

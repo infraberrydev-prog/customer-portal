@@ -38,7 +38,7 @@ interface iMNStackedCard {
 
 const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
-  const { authUser } = useAuthStore();
+  const { authUser, isPayor } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
   // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
@@ -92,6 +92,8 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       coverageEndDate: item.coverageEndDate ?? "",
       maximumCoverageLimit: item.maximumCoverageLimit ?? "",
       plan: item.plan ?? "",
+      payorType: item.payorType ?? "",
+      relationship: item.relationship ?? "",
       dependents: item.dependents ?? [],
     };
   };
@@ -111,7 +113,11 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
     return -1;
   });
 
-  console.log(memberDataArray, "memberDataArray");
+  const lastOonaIndex = sortedPairedCards.findLastIndex(
+    ({ card, memberData }) =>
+      card.type === "MemberCard" && memberData.payorType === "OONA"
+  );
+
   return (
     <div className="all-stacked-cards-container">
       <div
@@ -128,6 +134,14 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
             zIndex,
             top: `${topOffset}px`,
           };
+
+          const imgSrc = !isPayor
+            ? index !== lastOonaIndex
+              ? oonaCard
+              : mediflexCard
+            : isOona
+            ? oonaCard
+            : mediflexCard;
 
           return (
             <Fragment key={index}>
@@ -150,10 +164,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                     });
                   }}
                 >
-                  <IonImg
-                    className="mdeflex-img-bg"
-                    src={isOona ? oonaCard : mediflexCard}
-                  />
+                  <IonImg className="mdeflex-img-bg" src={imgSrc} />
                   <div
                     className={
                       isOona

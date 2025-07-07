@@ -209,6 +209,8 @@ const PayorView = () => {
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
         dependents: item.benefitsInformation?.dependents || [],
         accountType: item.benefitsInformation?.accountType ?? "",
+        payorType: item.type ?? "",
+        relationship: item.benefitsInformation?.relationship ?? "",
         maximumCoverageLimit:
           item.benefitsInformation?.maximumCoverageLimit ?? "",
         plan: {
