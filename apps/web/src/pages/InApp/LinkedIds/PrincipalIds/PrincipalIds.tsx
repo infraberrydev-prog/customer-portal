@@ -18,7 +18,7 @@ import ROUTES_URL from "routes/constants/routes";
 import { getDigitalId } from "services/auth";
 
 const PrincipalIds = () => {
-  const { authUser, setAuthMultiplePolicy } = useAuthStore();
+  const { authUser, setAuthMultiplePolicy, isPayor } = useAuthStore();
   const breakpoint = useBreakpoint();
   // const {
   //   page,
@@ -106,6 +106,45 @@ const PrincipalIds = () => {
     return transformedDataForPayorId;
   }, [resDigitalId?.payorId]);
 
+  const transformedDataForMediflexId: iPrincipalMultipleId[] = useMemo(() => {
+    if (!resDigitalId?.mediflexId) {
+      return [];
+    }
+
+    // Check if mediflexId is an array, if not wrap it in an array
+    // const mediflexArray = Array.isArray(resDigitalId.mediflexId)
+    //   ? resDigitalId.mediflexId
+    //   : [resDigitalId.mediflexId];
+
+    const mediflexArray = [resDigitalId.mediflexId];
+
+    return mediflexArray.map((mediflexInfo) => ({
+      nameOnCard: mediflexInfo.personalInfo.nameOnCard,
+      accountName: "",
+      // accountNumber: payorInfo.accountNumber || "",
+      accountNumber: mediflexInfo.cardNumber,
+      policyNumber: "",
+      type: "",
+      description: "",
+      idNo: mediflexInfo.cardNumber || "",
+      // dateVerified: payorInfo.dateVerified || "",
+      dateVerified: "",
+      // dateCreated: payorInfo.dateCreated || "",
+      dateCreated: "",
+      //frontIdUrl: payorInfo.frontIdUrl || "",
+      frontIdUrl: "",
+      // backIdUrl: payorInfo.backIdUrl || "",
+      backIdUrl: "",
+      isVerified: true,
+    }));
+  }, [resDigitalId?.mediflexId]);
+
+  const combinedIds = useMemo(() => {
+    return !isPayor
+      ? [...transformedDataForMediflexId, ...newPaginatedIds]
+      : newPaginatedIds;
+  }, [isPayor, newPaginatedIds, transformedDataForMediflexId]);
+
   return (
     <div className={`di-slide-container ${breakpoint}`}>
       <div className={`mn-flex item-center between wrap gap-4 ${breakpoint}`}>
@@ -128,8 +167,8 @@ const PrincipalIds = () => {
         <div className="di-loading-spinner">
           <IonSpinner color={"primary"} />
         </div>
-      ) : !isLoading && !isEmpty(newPaginatedIds) ? (
-        <IdWidgetMultiplePolicy cards={newPaginatedIds} />
+      ) : !isLoading && !isEmpty(combinedIds) ? (
+        <IdWidgetMultiplePolicy cards={combinedIds} />
       ) : (
         <div className={`no-ids ${breakpoint}`}>
           <NoIDsIcon className="no-ids-image" />
