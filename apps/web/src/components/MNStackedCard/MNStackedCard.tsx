@@ -9,6 +9,7 @@ import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import {
   MemberDataForm,
+  useMemberData,
   // useMemberData,
 } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { MNIWatermark, SiteLogo } from "../../assets";
@@ -20,7 +21,7 @@ import {
   //  formatCardNumber,
   formatToTitleCase,
 } from "../../utils/lib/common";
-import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
+// import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { iPayorMultipleId } from "types/User/users";
 
@@ -39,8 +40,8 @@ interface iMNStackedCard {
 const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
   const { authUser, isPayor } = useAuthStore();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
-  // const memberData = useMemberData();
+  // const { memberAccountDetails } = useMemberAccountDetailsStore();
+  const memberDataEmployee = useMemberData();
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
 
@@ -98,9 +99,10 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
     };
   };
 
-  const memberDataArray: MemberDataForm[] = (data ?? []).map(
-    mapPayorMultipleIdToMemberDataForm
-  );
+  const memberDataArray: MemberDataForm[] =
+    Array.isArray(data) && data.length > 0
+      ? data.map(mapPayorMultipleIdToMemberDataForm)
+      : [memberDataEmployee];
 
   const pairedCards = cards.map((card, idx) => ({
     card,
@@ -118,6 +120,16 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       card.type === "MemberCard" && memberData.payorType === "OONA"
   );
 
+  const memberCardsReversed = sortedPairedCards
+    .filter(({ card }) => card.type === "MemberCard")
+    .reverse();
+
+  const otherCards = sortedPairedCards.filter(
+    ({ card }) => card.type !== "MemberCard"
+  );
+
+  const finalCards = [...otherCards, ...memberCardsReversed];
+
   return (
     <div className="all-stacked-cards-container">
       <div
@@ -125,7 +137,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
           cards.length > 1 && "stacked"
         }`}
       >
-        {sortedPairedCards.map(({ card, memberData }, index) => {
+        {finalCards.map(({ card, memberData }, index) => {
           const stackIndex = cards.length - 1 - index;
           const zIndex = index + 1;
           const topOffset = stackIndex * -10;
@@ -136,7 +148,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
           };
 
           const imgSrc = !isPayor
-            ? index !== lastOonaIndex
+            ? index !== lastOonaIndex && memberCardsReversed.length > 1
               ? oonaCard
               : mediflexCard
             : isOona
@@ -229,11 +241,11 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                         className={isOona ? `member-id oona` : `member-id`}
                       >
                         {isOona
-                          ? formatCardNumberSpace(data?.[0]?.idNo ?? "")
-                          : maskNumber(data?.[0]?.idNo ?? "")}
+                          ? formatCardNumberSpace(memberData?.cardNumber ?? "")
+                          : maskNumber(memberData?.cardNumber ?? "")}
                       </IonLabel>
                       <IonLabel className="member-id-name">
-                        {formatToTitleCase(data?.[0]?.nameOnCard ?? "")}
+                        {formatToTitleCase(memberData?.nameOnCard ?? "")}
                       </IonLabel>
                     </div>
 
@@ -243,10 +255,10 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       </IonLabel>
                     )}
 
-                    {authUser?.accountDetails?.accountType === "Dependent" && (
+                    {memberData?.accountType === "Dependent" && (
                       <IonLabel className="member-id-org-name">
                         {`Principal: ${formatToTitleCase(
-                          memberAccountDetails?.principalName || "-"
+                          memberData?.principalName || "-"
                         )}`}
                       </IonLabel>
                     )}
