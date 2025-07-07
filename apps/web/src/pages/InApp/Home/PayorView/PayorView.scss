@@ -63,6 +63,10 @@
           flex-direction: column;
           justify-content: center;
           align-items: center;
+
+          &.disabled {
+            color: #a6a8ab;
+          }
           .home-option-text {
             width: 100%;
             gap: 8px;
@@ -119,7 +123,7 @@
       .payor-welcome-ctnr {
         margin-left: 10px;
       }
-      .payor-options {        
+      .payor-options {
         flex-direction: column;
         max-height: unset;
         align-items: flex-start;
@@ -127,6 +131,10 @@
         width: 100%;
         border-radius: 0px;
         padding: 16px;
+
+        &.disabled {
+          color: #a6a8ab;
+        }
       }
       .card-container {
         flex-direction: column;
@@ -137,7 +145,7 @@
           min-height: 540px;
         }
 
-        .payor-option {          
+        .payor-option {
           width: 100%;
           padding-left: 16px;
           .home-option-title {
@@ -150,6 +158,10 @@
             line-height: 28px;
             width: 100%;
             text-align: left;
+
+            &.disabled {
+              color: #a6a8ab;
+            }
             .home-option-text {
               width: 100%;
               display: flex;
@@ -184,8 +196,8 @@
 }
 
 ion-popover ion-content {
-  --background: #181A1F;
-  --color: #FFFFFF;
+  --background: #181a1f;
+  --color: #ffffff;
   font-size: 12px;
 }
 

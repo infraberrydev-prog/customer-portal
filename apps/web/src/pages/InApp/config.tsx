@@ -84,6 +84,8 @@ export const PAYOR_ALLOWED_URLS = [
   ROUTES_URL.reimbursement.request,
   ROUTES_URL.reimbursement.view,
   ROUTES_URL.reimbursement.viewDetails,
+  // external URLs
+  ROUTES_URL.external.submitOtherClaims,
 ];
 
 export const PAYOR_NAV_ITEMS = [
@@ -96,6 +98,7 @@ export const PAYOR_NAV_ITEMS = [
     url: ROUTES_URL.loa.view,
     text: "LOA Requests",
     icon: <LoaSidebarIcon />,
+    disabled: false,
   },
   {
     url: ROUTES_URL.reimbursement.view,

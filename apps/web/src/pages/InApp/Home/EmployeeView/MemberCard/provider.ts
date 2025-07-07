@@ -4,14 +4,15 @@ import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
+import { useMemberAccountDetailsStore } from "../store";
 
 export interface MemberDataForm {
   faceUrl: string;
   id: string;
-  firstName: string;
-  middleName: string;
-  lastName: string;
-  suffix: string;
+  firstName?: string;
+  middleName?: string;
+  lastName?: string;
+  suffix?: string;
   cardNumber: string;
   gender: string;
   dateOfBirth: string;
@@ -45,10 +46,23 @@ export interface MemberDataForm {
   principalName?: string;
   policyNumber?: string;
   showID?: string;
+  nameOnCard?: string;
+  coverageStartDate?: string;
+  coverageEndDate?: string;
+  maximumCoverageLimit?: string;
+  payorType?: string;
+  relationship?: string;
+  dependents?: string[];
+  plan?: {
+    code?: string;
+    description?: string;
+    addOn?: string;
+  };
 }
 
 export const useMemberData = () => {
   const { authUser } = useAuthStore();
+  const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   return {
     showID: authUser?.accountDetails?.cardNumber,
@@ -105,6 +119,7 @@ export const useMemberData = () => {
       authUser?.accountDetails && authUser?.accountDetails?.policyNumber
         ? authUser?.accountDetails?.policyNumber.toString()
         : "",
+    principalName: memberAccountDetails?.principalName,
     fullName: [
       formatToTitleCase(authUser?.profile?.personal?.firstName) || "",
       formatToTitleCase(

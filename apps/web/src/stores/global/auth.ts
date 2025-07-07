@@ -4,12 +4,19 @@ import {
   AuthToken,
   AuthUser,
   ViewKppInformation,
+  // AuthUserMultiplePolicy,
+  // iPrincipalMultipleId,
+  iMultiplePolicyData,
 } from "../../types/User/users";
 import { iGenericLookUpObj } from "../../types/Global/global";
 
 export interface State {
   authUser: null | AuthUser;
   setAuthUser: (authUser: null | AuthUser) => void;
+
+  //mutiple policy
+  authMultiplePolicy: null | iMultiplePolicyData[];
+  setAuthMultiplePolicy: (authUser: null | iMultiplePolicyData[]) => void;
 
   authToken: null | AuthToken;
   setAuthToken: (authToken: null | AuthToken) => void;
@@ -48,6 +55,12 @@ export const useAuthStore = createWithEqualityFn<
       authUser: null,
       setAuthUser: (authUser) => set({ authUser }),
 
+      // Add missing authMultiplePolicy and setAuthMultiplePolicy
+      authMultiplePolicy: null,
+      setAuthMultiplePolicy: (
+        authMultiplePolicy: null | iMultiplePolicyData[]
+      ) => set({ authMultiplePolicy }),
+
       authUserPayor: null,
       setAuthUserPayor: (authUserPayor: null | iGenericLookUpObj<string>) =>
         set({ authUserPayor }),
@@ -76,6 +89,7 @@ export const useAuthStore = createWithEqualityFn<
       cleanUpAuth: () =>
         set({
           authUser: null,
+          authMultiplePolicy: null,
           userKppProfile: null,
           authToken: null,
           userAllowedUrls: [],

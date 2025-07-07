@@ -29,6 +29,9 @@ export interface iAccountsPayorDetails {
     code: string;
     description: string;
     addOn: string;
+    // windowPeriod: boolean;   // preparation for Window Period
+    // windowEndDate: string;
+    // windowInclusion: ?
   };
   maximumCoverageLimit: string;
   accountType: "Principal" | "Dependent" | "Primary";
@@ -149,6 +152,35 @@ export interface iDependentId extends iMemberLinkedId {
   policyNumber: string;
 }
 
+export interface iPrincipalMultipleId extends iMemberLinkedId {
+  firstName?: string;
+  lastName?: string;
+  middleName?: string;
+  accountName: string;
+  policyNumber: string;
+  nameOnCard: string;
+}
+export interface iPayorMultipleId extends iMemberLinkedId {
+  idNo: string;
+  nameOnCard: string;
+  gender: string;
+  dateOfBirth: string;
+  principalName: string;
+  coverageStartDate: string;
+  coverageEndDate: string;
+  policyNo: string;
+  accountType: string;
+  maximumCoverageLimit: string;
+  dependents: string[];
+  payorType: string;
+  relationship?: string;
+  plan: {
+    code: string;
+    description: string;
+    addOn: string;
+  };
+}
+
 export interface iAddress {
   streetAddress: string;
   province: iGenericLookUpObj;
@@ -220,6 +252,9 @@ export type KppMemberType = "MEMBER" | "DEPENDENT";
 export type KppRegistrationType = "NEW" | "TRANSFER";
 
 export interface AuthUser extends iMemberDetails {}
+
+//for multiple policy currently only linkedIds will be touched to avoid bugs in profilepage
+export interface AuthUserMultiplePolicy extends iMultiplePolicyData {}
 
 export interface AuthToken {
   token: string;
@@ -370,4 +405,88 @@ export interface iDepedentLinkedId {
   lastName: string;
   middleName: string;
   accountName: string;
+}
+
+export interface iPrincipalId {
+  accountNumber: string;
+  dateVerified: string;
+  externalId: string;
+  firstName: string;
+  idNo: string;
+  lastName: string;
+  middleName: string;
+  accountName: string;
+}
+
+export interface iMultiplePersonalInfo {
+  gender: string;
+  dateOfBirth: string;
+  streetAddress: string;
+  barangay: string;
+  cityMunicipality: string;
+  province: string;
+  email: string;
+  mobileNo: string;
+  nameOnCard: string;
+}
+
+//interface for multiple policy
+export interface iMediflexIdInfo {
+  type: string;
+  cardNumber: string;
+  dateIssued: string;
+  personalInfo: iMultiplePersonalInfo;
+  employmentInfo: iMultipleEmploymentInfo;
+  emergencyInfo: iMultipleEmergencyInfo;
+}
+
+export interface iMultipleEmploymentInfo {
+  employeeNo: string | null;
+  position: string | null;
+  hireDate: string | null;
+  orgContactNo: string;
+  orgAddress: string;
+  authorizedSignatory: string | null;
+}
+
+export interface iMultipleEmergencyInfo {
+  name: string | null;
+  address: string | null;
+  mobileNo: string | null;
+}
+
+export interface iPayorIdInfo {
+  type: string;
+  cardNumber: string;
+  memberInfo: iMultipleMemberInfo;
+  benefitsInformation?: iMultipleBenefitsInfo;
+}
+
+export interface iMultipleMemberInfo {
+  nameOnCard: string;
+  gender: string;
+  dateOfBirth: string;
+}
+
+export interface iMultipleBenefitsInfo {
+  policyNo: string;
+  coverageStartDate: string;
+  coverageEndDate: string;
+  plan: iMultiplePlanInfo;
+  accountType: string;
+  maximumCoverageLimit: string;
+  principalName: string | null;
+  dependents: string[];
+  relationship: string | null;
+}
+
+export interface iMultiplePlanInfo {
+  code: string;
+  description: string;
+  addOn: string;
+}
+
+export interface iMultiplePolicyData {
+  mediflexId: iMediflexIdInfo;
+  payorId: iPayorIdInfo[];
 }

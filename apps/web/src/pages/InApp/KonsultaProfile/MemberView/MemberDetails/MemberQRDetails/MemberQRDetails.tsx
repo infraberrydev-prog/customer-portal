@@ -1,4 +1,4 @@
-import QRCode from "react-qr-code";
+// import QRCode from "react-qr-code";
 import { KeyValuePair } from "../../../KeyValuePair/KeyValuePair";
 import "./MemberQRDetails.scss";
 import { useAuthStore } from "../../../../../../stores/global/auth";
@@ -20,7 +20,7 @@ const MemberQRDetails = () => {
         <div className="qr-code-cntr">
           {" "}
           {/* TODO: update this placeholder once QR implem okay */}
-          <QRCode
+          {/* <QRCode
             value={
               "https://memberinquiry.philhealth.gov.ph/member/"
               // (userKppProfile
@@ -31,7 +31,7 @@ const MemberQRDetails = () => {
             size={100}
             style={{ height: "auto", maxWidth: "100%" }}
             viewBox={`0 0 100 100`}
-          />
+          /> */}
         </div>
         <div className="qr-details-items">
           <div className="mn-flex">

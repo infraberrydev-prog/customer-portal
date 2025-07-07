@@ -6,7 +6,7 @@ import MNBackButton from "components/MNBackButton/MNBackButton";
 import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { iMemberLinkedId } from "../../../types/User/users";
-import { compact, concat, filter } from "lodash";
+// import { compact, concat, filter } from "lodash";
 import { useRef, useEffect } from "react";
 import { useIdWidgetStore } from "./IdWidget/useIdWidgetStore";
 import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
@@ -14,6 +14,7 @@ import "swiper/css";
 import { RENDER_PAGE_IDS } from "./IdWidget/config";
 import { IonButton } from "@ionic/react";
 import DependentsId from "./DependentsId/DependentsId";
+import PrincipalIds from "./PrincipalIds/PrincipalIds";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
@@ -27,14 +28,14 @@ const MemberLinkedIds = () => {
     }
   }, [renderPage, swiper]);
 
-  const allLinkIds = compact(
-    concat(authUser?.verifyIds, authUser?.linkedIds) || []
-  );
+  // const allLinkIds = compact(
+  //   concat(authUser?.verifyIds, authUser?.linkedIds) || []
+  // );
 
-  const filterVerifiedIds = filter(
-    allLinkIds,
-    (ids: iMemberLinkedId) => ids.isVerified
-  );
+  // const filterVerifiedIds = filter(
+  //   allLinkIds,
+  //   (ids: iMemberLinkedId) => ids.isVerified
+  // );
 
   const filterLinkedIds =
     authUser && authUser?.linkedIds ? authUser?.linkedIds : [];
@@ -105,11 +106,12 @@ const MemberLinkedIds = () => {
             >
               <SwiperSlide>
                 {renderPage === RENDER_PAGE_IDS.verified && (
-                  <IdWidget
-                    title="Verified IDs"
-                    idWidgetType="verified"
-                    memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
-                  />
+                  // <IdWidget
+                  //   title="Verified IDs"
+                  //   idWidgetType="verified"
+                  //   memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
+                  // />
+                  <PrincipalIds />
                 )}
               </SwiperSlide>
 

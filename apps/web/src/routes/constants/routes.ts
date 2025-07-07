@@ -73,6 +73,9 @@ const ROUTES_URL = {
   logInOtp: "/login/otp",
   notFound: "/404",
   idFullDetails: "/id-full-details/:dependentToken/:dependentExternalId",
+  external: {
+    submitOtherClaims: "https://myoona.ph/claim/make-a-claim/",
+  },
 };
 
 export default ROUTES_URL;

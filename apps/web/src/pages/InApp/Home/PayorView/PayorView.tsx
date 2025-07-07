@@ -1,11 +1,20 @@
 import "./PayorView.scss";
-import { useEffect, useState } from "react";
-import { IonLabel, IonSpinner, IonIcon, IonPopover, IonContent } from "@ionic/react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  IonLabel,
+  IonSpinner,
+  IonIcon,
+  IonPopover,
+  IonContent,
+} from "@ionic/react";
 import { compact, isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import {
+  CardTypes,
+  iMNStackedCardDetails,
+} from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
 import {
   getMemberLinkIdList,
@@ -18,6 +27,7 @@ import {
   Profile,
   ReimbursementIcon,
   LoaIcon,
+  LoaIconDisabled,
   LinkIdIcon,
 } from "assets/index";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
@@ -29,9 +39,15 @@ import { alertCircleOutline } from "ionicons/icons";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { getDigitalId } from "services/auth";
+// import { iPayorMultipleId } from "types/User/users";
+import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
+import { useWindowPeriodByListPrincipalDependent } from "utils/hooks/useWindowPeriod";
+import { getMembers } from "services/payors";
+import { useListPrincipalDependentStore } from "stores/global/listPrincipalDependent";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
- {
+  {
     title: "View Your Verified IDs",
     url: ROUTES_URL.memberLinkedIds.index,
     logo: IdCard,
@@ -50,21 +66,21 @@ const HOME_OPTIONS_PAYOR_PRINCIPAL = [
 
 const HOME_OPTIONS_PAYOR_DEPENDENT = [
   {
-     title: "View Your Verified IDs",
-     url: ROUTES_URL.memberLinkedIds.index,
-     logo: IdCard,
-   },
-   {
-     title: "View Your Other IDs",
-     url: ROUTES_URL.memberLinkedIds.index,
-     logo: DependentCard,
-   },
-   {
-     title: "View Your Profile",
-     url: ROUTES_URL.profile.index,
-     logo: Profile,
-   },
- ];
+    title: "View Your Verified IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: IdCard,
+  },
+  {
+    title: "View Your Other IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: DependentCard,
+  },
+  {
+    title: "View Your Profile",
+    url: ROUTES_URL.profile.index,
+    logo: Profile,
+  },
+];
 
 const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
   {
@@ -76,6 +92,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
     title: "Request LOA",
     url: ROUTES_URL.loa.request,
     logo: LoaIcon,
+    logoDisabled: LoaIconDisabled,
   },
   {
     title: "Link IDs",
@@ -94,10 +111,11 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
     title: "Request LOA",
     url: ROUTES_URL.loa.request,
     logo: LoaIcon,
+    logoDisabled: LoaIconDisabled,
   },
   {
     title: "Submit Other Claims",
-    url: "https://myoona.ph/claim/make-a-claim/",
+    url: ROUTES_URL.external.submitOtherClaims,
     logo: LoaIcon,
   },
   {
@@ -114,19 +132,37 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const PayorView = () => {
-  const {
-    authUser,
-    isDependentAccount,
-  } = useAuthStore();
+  const { authUser, isDependentAccount, userAllowedUrls } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
+  const { setListPrincipalDependent } = useListPrincipalDependentStore();
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
+
+  const {
+    data: resDigitalId,
+    // isFetching: fetchingUserProfile,
+    // refetch: refetchUserProfile,
+  } = useQuery({
+    queryKey: ["GET_USER_ID"],
+    queryFn: async () => {
+      const authExternalId =
+        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+      if (!authExternalId) return null;
+      const resp = await getDigitalId({ externalId: authExternalId });
+      // if (resp && resDigitalId) {
+      //   setAuthMultiplePolicy([{ ...resDigitalId }]);
+      // }
+      return resp.data;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
 
   const { isLoading, data } = useQuery({
     queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
@@ -159,33 +195,64 @@ const PayorView = () => {
       retry: 1,
     });
 
-  useEffect(() => {
-    if (data?.data.length) {
-      const otherCards =
-        data && !isEmpty(data?.data)
-          ? (compact(
-              data.data.map((card) => {
-                return (
-                  card &&
-                  card.frontIdUrl && {
-                    type: "OtherCard",
-                    frontSrc: card.frontIdUrl ? card.frontIdUrl : "",
-                    backSrc: card.backIdUrl ? card.backIdUrl : "",
-                  }
-                );
-              })
-            ) as iMNStackedCardDetails[])
-          : [];
-
-      //prevent duplicates one the user added new or delete an ID
-      setStackCards([
-        {
-          type: "MemberCard",
+  const transformedData = useMemo(() => {
+    return (
+      resDigitalId?.payorId?.map((item) => ({
+        idNo: item.cardNumber,
+        type: "MemberCard" as CardTypes,
+        description: item.type == "OONA" ? "OONA INSURANCE" : item.type,
+        isVerified: true,
+        frontIdUrl: "",
+        backIdUrl: "",
+        dateVerified: "",
+        dateCreated: "",
+        nameOnCard: item.memberInfo.nameOnCard ?? "",
+        gender: item.memberInfo.gender ?? "",
+        dateOfBirth: item.memberInfo.dateOfBirth ?? "",
+        accountNumber: item.benefitsInformation?.policyNo ?? "",
+        policyNo: item.benefitsInformation?.policyNo ?? "",
+        principalName: item.benefitsInformation?.principalName ?? "",
+        coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
+        coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        dependents: item.benefitsInformation?.dependents || [],
+        accountType: item.benefitsInformation?.accountType ?? "",
+        payorType: item.type ?? "",
+        relationship: item.benefitsInformation?.relationship ?? "",
+        maximumCoverageLimit:
+          item.benefitsInformation?.maximumCoverageLimit ?? "",
+        plan: {
+          code: item.benefitsInformation?.plan.code ?? "",
+          description: item.benefitsInformation?.plan.description ?? "",
+          addOn: item.benefitsInformation?.plan.addOn ?? "",
         },
-        ...otherCards,
-      ]);
-    }
-  }, [data, authUser]);
+      })) || []
+    );
+  }, [resDigitalId]);
+
+  useEffect(() => {
+    const otherCards = data?.data?.length
+      ? (compact(
+          data.data.map((card) => {
+            return (
+              card &&
+              card.frontIdUrl && {
+                type: "OtherCard",
+                frontSrc: card.frontIdUrl,
+                backSrc: card.backIdUrl,
+              }
+            );
+          })
+        ) as iMNStackedCardDetails[])
+      : [];
+
+    const payorCards = transformedData.map<iMNStackedCardDetails>((item) => ({
+      type: item.type,
+      frontSrc: item.frontIdUrl || "",
+      backSrc: item.backIdUrl || "",
+    }));
+
+    setStackCards([...payorCards, ...otherCards]);
+  }, [data, authUser, transformedData]);
 
   useEffect(() => {
     return () => {
@@ -196,6 +263,24 @@ const PayorView = () => {
   useEffect(() => {
     setMemberAccountDetails(memberAccountDetails?.data || null);
   }, [memberAccountDetails]);
+
+  // TODO: Remove this once the get-digital-ids are integrated.
+  // ? This is a temporary solution to prevent conflict with the implementation of multiple policy
+  useQuery({
+    queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMembers({
+        externalId: id || "",
+      });
+      setListPrincipalDependent([...resp]);
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
+  const { plansUnderWindowPeriod } = useWindowPeriodByListPrincipalDependent();
 
   return (
     <div className={`payor-home ${breakpoint}`}>
@@ -208,90 +293,122 @@ const PayorView = () => {
             How can we help you today?
           </IonLabel>
         </div>
+
+        <MNWindowPeriodBanner plans={plansUnderWindowPeriod} />
+
         <div className={`card-container ${isOona ? "isOona" : ""}`}>
           <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
             {isLoading && memberDetailsLoading ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} />
+              <MNStackedCard cards={stackCards} data={transformedData} />
             )}
           </div>
           <div className="payor-options secondary mn-bd-color">
-            {validSubDomain ?
-            // isOona ? 
-              isOona ? (
-                HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => (
-                  <div className="payor-option isOona" key={index}>
-                    <IonLabel
-                      className="home-option-title"
-                      onClick={(e) => {
-                        if (index === 2) {
-                          if ((e.target as HTMLElement).closest(`#click-trigger-${index}`)) return;
-                          window.open(option.url, "_blank");
-                          return;
-                        }
-                        if (index === 3) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
-                        goTo(option.url);
-                      }}
-                    >
-                      <option.logo />
-                      <div className={`home-option-text
-                        ${isOona && 
-                        (option.title === "Request LOA") ?
-                          "break-text-loa" : 
-                          (option.title === "Link IDs") ? 
-                            "break-text-ids" : ""}`}
+            {validSubDomain
+              ? // isOona ?
+                isOona
+                ? HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => {
+                    const isDisabled = !userAllowedUrls.includes(option.url);
+                    return (
+                      <div className="payor-option isOona" key={index}>
+                        <IonLabel
+                          className={`home-option-title ${
+                            isDisabled ? "disabled" : ""
+                          }`}
+                          onClick={(e) => {
+                            if (isDisabled) return;
+                            if (index === 2) {
+                              if (
+                                (e.target as HTMLElement).closest(
+                                  `#click-trigger-${index}`
+                                )
+                              )
+                                return;
+                              window.open(option.url, "_blank");
+                              return;
+                            }
+                            if (index === 3) {
+                              setRenderPage(RENDER_PAGE_IDS.verified);
+                            }
+                            goTo(option.url);
+                          }}
                         >
-                        {option.title} 
-                        {isOona && index === 2 && (
-                          <>
-                            <IonIcon
-                              id={`click-trigger-${index}`}
-                              src={alertCircleOutline}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                const trigger = document.getElementById(`click-trigger-${index}`);
-                                trigger?.click();
-                              }}
-                            />
-                            <IonPopover
-                              trigger={`click-trigger-${index}`}
-                              mode="ios"
-                              side="bottom"
-                              alignment="center"
-                            >
-                              <IonContent className="ion-padding">
-                                For Travel, Personal Accident, Private Duty Nurse, and others.
-                              </IonContent>
-                            </IonPopover>
-                          </>
-                        )}
+                          {isDisabled && option.logoDisabled ? (
+                            <option.logoDisabled />
+                          ) : (
+                            <option.logo />
+                          )}
+                          <div
+                            className={`home-option-text
+                        ${
+                          isOona && option.title === "Request LOA"
+                            ? "break-text-loa"
+                            : option.title === "Link IDs"
+                            ? "break-text-ids"
+                            : ""
+                        }`}
+                          >
+                            {option.title}
+                            {isOona && index === 2 && (
+                              <>
+                                <IonIcon
+                                  id={`click-trigger-${index}`}
+                                  src={alertCircleOutline}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    const trigger = document.getElementById(
+                                      `click-trigger-${index}`
+                                    );
+                                    trigger?.click();
+                                  }}
+                                />
+                                <IonPopover
+                                  trigger={`click-trigger-${index}`}
+                                  mode="ios"
+                                  side="bottom"
+                                  alignment="center"
+                                >
+                                  <IonContent className="ion-padding">
+                                    For Travel, Personal Accident, Private Duty
+                                    Nurse, and others.
+                                  </IonContent>
+                                </IonPopover>
+                              </>
+                            )}
+                          </div>
+                        </IonLabel>
                       </div>
-                    </IonLabel>
-                  </div>
-                )) 
-              ) : ( 
-                HOME_OPTIONS_PAYOR_SUBDOMAIN.map((option, index) => (
-                  <div className="payor-option" key={index}>
-                    <IonLabel
-                      className="home-option-title"
-                      onClick={() => {
-                        if (index == 2) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
-                        goTo(option.url);
-                      }}
-                    >
-                      <option.logo />
-                      {option.title}
-                    </IonLabel>
-                  </div>
-                )) 
-            ) : (
-              isDependentAccount ? (
-                HOME_OPTIONS_PAYOR_DEPENDENT.map((option, index) => (
+                    );
+                  })
+                : HOME_OPTIONS_PAYOR_SUBDOMAIN.map((option, index) => {
+                    const isDisabled = !userAllowedUrls.includes(option.url);
+                    return (
+                      <div className="payor-option" key={index}>
+                        <IonLabel
+                          className={`home-option-title ${
+                            isDisabled ? "disabled" : ""
+                          }`}
+                          onClick={() => {
+                            if (isDisabled) return;
+                            if (index == 2) {
+                              setRenderPage(RENDER_PAGE_IDS.verified);
+                            }
+                            goTo(option.url);
+                          }}
+                        >
+                          {isDisabled && option.logoDisabled ? (
+                            <option.logoDisabled />
+                          ) : (
+                            <option.logo />
+                          )}
+                          {option.title}
+                        </IonLabel>
+                      </div>
+                    );
+                  })
+              : isDependentAccount
+              ? HOME_OPTIONS_PAYOR_DEPENDENT.map((option, index) => (
                   <div className="payor-option" key={index}>
                     <IonLabel
                       className="home-option-title"
@@ -310,8 +427,7 @@ const PayorView = () => {
                     </IonLabel>
                   </div>
                 ))
-              ) : (
-                HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
+              : HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
                   <div className="payor-option" key={index}>
                     <IonLabel
                       className="home-option-title"
@@ -329,9 +445,7 @@ const PayorView = () => {
                       {option.title}
                     </IonLabel>
                   </div>
-                ))
-              )
-            )}
+                ))}
           </div>
         </div>
         <div className="mn-flex column gap-16">

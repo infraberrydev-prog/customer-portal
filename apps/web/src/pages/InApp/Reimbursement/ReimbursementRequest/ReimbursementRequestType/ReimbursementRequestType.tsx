@@ -11,6 +11,7 @@ import {
   getReimbursementRequiredDocs,
 } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
+import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -21,6 +22,7 @@ const ReimbursementRequestType = () => {
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
     selectedExternalId,
+    reimbursementRequestor,
   } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
@@ -55,6 +57,10 @@ const ReimbursementRequestType = () => {
     setUploadedDocuments(null);
   };
 
+  const isInWindowPeriod = isPlanUnderWindowPeriod(
+    reimbursementRequestor?.plan
+  );
+
   return (
     <div
       className={`reimbursement-request-type-container mn-flex column gap-24 ${breakpoint}`}
@@ -70,31 +76,41 @@ const ReimbursementRequestType = () => {
       </div>
       <div className="mn-flex column gap-8">
         {requestTypes && requestTypes.length > 0 ? (
-          requestTypes.map((reimbursement, index) => (
-            <MNButton
-              key={index}
-              className={`reimbursement-request-type-mm-reimbursement-home-button ${
-                selectedIndex === index ? "selected" : ""
-              }`}
-              fill="outline"
-              onClick={() => handleSelectType(index)}
-            >
-              <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
-                <IonLabel
-                  className={
-                    isMobile
-                      ? "mn-text no-weight-14 bold"
-                      : "mn-text no-weight-16 bold"
-                  }
-                >
-                  {reimbursement.name}
-                </IonLabel>
-                <IonLabel className="medium mn-key-text-no-weight">
-                  {reimbursement.description}
-                </IonLabel>
-              </div>
-            </MNButton>
-          ))
+          (isInWindowPeriod
+            ? [
+                requestTypes.find((type) =>
+                  type.name.toLowerCase().includes("emergency")
+                ),
+              ] // TODO: HARD CODED - This should be handled by BE as the list of types are retrieved from BE (index or name may change)
+            : requestTypes
+          ).map((reimbursement, index) => {
+            if (!reimbursement) return <></>;
+            return (
+              <MNButton
+                key={index}
+                className={`reimbursement-request-type-mm-reimbursement-home-button ${
+                  selectedIndex === index ? "selected" : ""
+                }`}
+                fill="outline"
+                onClick={() => handleSelectType(index)}
+              >
+                <div className="mn-flex column gap-4 reimbursement-request-type-button-content-wrapper">
+                  <IonLabel
+                    className={
+                      isMobile
+                        ? "mn-text no-weight-14 bold"
+                        : "mn-text no-weight-16 bold"
+                    }
+                  >
+                    {reimbursement.name}
+                  </IonLabel>
+                  <IonLabel className="medium mn-key-text-no-weight">
+                    {reimbursement.description}
+                  </IonLabel>
+                </div>
+              </MNButton>
+            );
+          })
         ) : (
           <div className="center-spinner">
             <IonSpinner color="primary" />
