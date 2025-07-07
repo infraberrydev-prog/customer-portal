@@ -1,5 +1,5 @@
 import "./PayorView.scss";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   IonLabel,
   IonSpinner,
@@ -11,7 +11,10 @@ import { compact, isEmpty } from "lodash";
 import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "../../../../utils/global";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import {
+  CardTypes,
+  iMNStackedCardDetails,
+} from "components/MNStackedCard/MNStackedCard";
 import { useQuery } from "@tanstack/react-query";
 import {
   getMemberLinkIdList,
@@ -36,6 +39,8 @@ import { alertCircleOutline } from "ionicons/icons";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import ROUTES_URL from "../../../../routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { getDigitalId } from "services/auth";
+// import { iPayorMultipleId } from "types/User/users";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import { useWindowPeriodByListPrincipalDependent } from "utils/hooks/useWindowPeriod";
 import { getMembers } from "services/payors";
@@ -139,6 +144,26 @@ const PayorView = () => {
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
+  const {
+    data: resDigitalId,
+    // isFetching: fetchingUserProfile,
+    // refetch: refetchUserProfile,
+  } = useQuery({
+    queryKey: ["GET_USER_ID"],
+    queryFn: async () => {
+      const authExternalId =
+        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+      if (!authExternalId) return null;
+      const resp = await getDigitalId({ externalId: authExternalId });
+      // if (resp && resDigitalId) {
+      //   setAuthMultiplePolicy([{ ...resDigitalId }]);
+      // }
+      return resp.data;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
   const { isLoading, data } = useQuery({
     queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
     queryFn: async () => {
@@ -170,6 +195,75 @@ const PayorView = () => {
       retry: 1,
     });
 
+  const transformedData = useMemo(() => {
+    return (
+      resDigitalId?.payorId?.map((item) => ({
+        idNo: item.cardNumber,
+        type: "MemberCard" as CardTypes,
+        description: item.type == "OONA" ? "OONA INSURANCE" : item.type,
+        isVerified: true,
+        frontIdUrl: "",
+        backIdUrl: "",
+        dateVerified: "",
+        dateCreated: "",
+        nameOnCard: item.memberInfo.nameOnCard ?? "",
+        gender: item.memberInfo.gender ?? "",
+        dateOfBirth: item.memberInfo.dateOfBirth ?? "",
+        accountNumber: item.benefitsInformation?.policyNo ?? "",
+        policyNo: item.benefitsInformation?.policyNo ?? "",
+        principalName: item.benefitsInformation?.principalName ?? "",
+        coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
+        coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        dependents: item.benefitsInformation?.dependents || [],
+        accountType: item.benefitsInformation?.accountType ?? "",
+        payorType: item.type ?? "",
+        relationship: item.benefitsInformation?.relationship ?? "",
+        maximumCoverageLimit:
+          item.benefitsInformation?.maximumCoverageLimit ?? "",
+        plan: {
+          code: item.benefitsInformation?.plan.code ?? "",
+          description: item.benefitsInformation?.plan.description ?? "",
+          addOn: item.benefitsInformation?.plan.addOn ?? "",
+        },
+      })) || []
+    );
+  }, [resDigitalId]);
+
+  useEffect(() => {
+    const otherCards = data?.data?.length
+      ? (compact(
+          data.data.map((card) => {
+            return (
+              card &&
+              card.frontIdUrl && {
+                type: "OtherCard",
+                frontSrc: card.frontIdUrl,
+                backSrc: card.backIdUrl,
+              }
+            );
+          })
+        ) as iMNStackedCardDetails[])
+      : [];
+
+    const payorCards = transformedData.map<iMNStackedCardDetails>((item) => ({
+      type: item.type,
+      frontSrc: item.frontIdUrl || "",
+      backSrc: item.backIdUrl || "",
+    }));
+
+    setStackCards([...payorCards, ...otherCards]);
+  }, [data, authUser, transformedData]);
+
+  useEffect(() => {
+    return () => {
+      setStackCards(DEFAULT_CARD);
+    };
+  }, []);
+
+  useEffect(() => {
+    setMemberAccountDetails(memberAccountDetails?.data || null);
+  }, [memberAccountDetails]);
+
   // TODO: Remove this once the get-digital-ids are integrated.
   // ? This is a temporary solution to prevent conflict with the implementation of multiple policy
   useQuery({
@@ -187,44 +281,6 @@ const PayorView = () => {
   });
 
   const { plansUnderWindowPeriod } = useWindowPeriodByListPrincipalDependent();
-
-  useEffect(() => {
-    if (data?.data.length) {
-      const otherCards =
-        data && !isEmpty(data?.data)
-          ? (compact(
-              data.data.map((card) => {
-                return (
-                  card &&
-                  card.frontIdUrl && {
-                    type: "OtherCard",
-                    frontSrc: card.frontIdUrl ? card.frontIdUrl : "",
-                    backSrc: card.backIdUrl ? card.backIdUrl : "",
-                  }
-                );
-              })
-            ) as iMNStackedCardDetails[])
-          : [];
-
-      //prevent duplicates one the user added new or delete an ID
-      setStackCards([
-        {
-          type: "MemberCard",
-        },
-        ...otherCards,
-      ]);
-    }
-  }, [data, authUser]);
-
-  useEffect(() => {
-    return () => {
-      setStackCards(DEFAULT_CARD);
-    };
-  }, []);
-
-  useEffect(() => {
-    setMemberAccountDetails(memberAccountDetails?.data || null);
-  }, [memberAccountDetails]);
 
   return (
     <div className={`payor-home ${breakpoint}`}>
@@ -245,7 +301,7 @@ const PayorView = () => {
             {isLoading && memberDetailsLoading ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} />
+              <MNStackedCard cards={stackCards} data={transformedData} />
             )}
           </div>
           <div className="payor-options secondary mn-bd-color">

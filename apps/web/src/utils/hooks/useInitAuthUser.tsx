@@ -48,6 +48,30 @@ export const useInitAuthUser = () => {
     retry: 1,
   });
 
+  // const {
+  //   data: resDigitalId,
+  //   // isFetching: fetchingUserProfile,
+  //   // refetch: refetchUserProfile,
+  // } = useQuery({
+  //   queryKey: ["GET_USER_ID"],
+  //   queryFn: async () => {
+  //     const authExternalId =
+  //       authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+  //     if (!authExternalId) return null;
+  //     const resp = await getDigitalId({ externalId: authExternalId });
+  //     if (resp && resDigitalId && resDigitalId.data) {
+  //       setAuthMultiplePolicy({
+  //         ...resDigitalId.data,
+  //       });
+  //     }
+  //     return resp;
+  //   },
+  //   refetchOnWindowFocus: false,
+  //   retry: 1,
+  // });
+
+  // console.log(resDigitalId?.data.payorId, "--data");
+
   // todo: enable this if konsulta feature is needed
   // const {
   //   data: respKonsultaProfile,
@@ -114,7 +138,6 @@ export const useInitAuthUser = () => {
               ...respUserDetails.data,
               roles: filteredRoles,
             });
-
           }
         }
       }

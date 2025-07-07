@@ -12,6 +12,7 @@ import {
   KPPInformation,
   iMemberDetails,
   iLogInCredentials,
+  iMultiplePolicyData,
 } from "../types/User/users";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -229,6 +230,21 @@ export const getUserProfile = async ({ email }: { email: string }) => {
     data,
   });
   const apiData = response.data as iApiResponse<iMemberDetails>;
+  return apiData;
+};
+
+export const getDigitalId = async ({ externalId }: { externalId: string }) => {
+  const data = {
+    externalId,
+  };
+  const url = `${USER_API_URL}/users/get-digital-ids`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+  const apiData = response.data as iApiResponse<iMultiplePolicyData>;
   return apiData;
 };
 
