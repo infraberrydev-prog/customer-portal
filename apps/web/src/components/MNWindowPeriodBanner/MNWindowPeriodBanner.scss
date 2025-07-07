@@ -1,0 +1,24 @@
+$window-period-warning-icon-color: #0257bd;
+
+.window-period-warning {
+  width: 100%;
+  .warning-msg.mn-flex.row.item-center.gap-16 {
+    padding: 16px;
+    background-color: #e7f8fe;
+    text-align: left;
+    color: #4586d0;
+    border: solid 1px #709ed8;
+    border-radius: 6px;
+    margin-bottom: 10px;
+
+    .warning-icon {
+      color: $window-period-warning-icon-color;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .label-highlight {
+      color: $window-period-warning-icon-color;
+      font-weight: 700;
+    }
+  }
+}
