@@ -17,15 +17,20 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import ReimbursementCancelRequestDialog from "./ReimbursementCancelRequestDialog/ReimbursementCancelRequestDialog";
 import { IonLabel, IonIcon } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
+import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
+import { getPlansUnderWindowPeriod } from "utils/lib/planUtils";
 
 const ReimbursementRequest = () => {
   // const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const {
     reimbursementSteps,
+    reimbursementRequestor,
     setReimbursementSteps,
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
@@ -59,9 +64,10 @@ const ReimbursementRequest = () => {
 
   // Function to update swiper height
   const updateSwiperHeight = () => {
-    if (swiperInstance && 
-        swiperInstance.params &&
-        typeof swiperInstance.updateAutoHeight === "function"
+    if (
+      swiperInstance &&
+      swiperInstance.params &&
+      typeof swiperInstance.updateAutoHeight === "function"
     ) {
       swiperInstance.updateAutoHeight();
     }
@@ -83,12 +89,12 @@ const ReimbursementRequest = () => {
   // useEffect(() => {
   //   if (isDependentAccount) {
   //     setRequestSent(
-  //       reimbursementCurrentStep > (reimbursementTotalSteps + 1) ? 
+  //       reimbursementCurrentStep > (reimbursementTotalSteps + 1) ?
   //       true : false
   //     );
   //   } else {
   //     setRequestSent(
-  //       reimbursementCurrentStep > reimbursementTotalSteps ? 
+  //       reimbursementCurrentStep > reimbursementTotalSteps ?
   //       true : false);
   //   }
   // }, [reimbursementCurrentStep, reimbursementTotalSteps]);
@@ -97,18 +103,15 @@ const ReimbursementRequest = () => {
     if (reimbursementSteps.length === 0) {
       setReimbursementSteps(defaultSteps);
 
-        setReimbursementTotalSteps(5);
-        setReimbursementCurrentStep(0);
-
+      setReimbursementTotalSteps(5);
+      setReimbursementCurrentStep(0);
     }
   }, [defaultSteps, reimbursementSteps]);
 
   useEffect(() => {
-
-      setRequestSent(
-        reimbursementCurrentStep > reimbursementTotalSteps ? 
-        true : false);
-
+    setRequestSent(
+      reimbursementCurrentStep > reimbursementTotalSteps ? true : false
+    );
   }, [reimbursementCurrentStep, reimbursementTotalSteps]);
 
   const swiperSlides = useMemo(() => {
@@ -119,10 +122,26 @@ const ReimbursementRequest = () => {
     ));
   }, [reimbursementSteps, updateSwiperHeight]);
 
+  let windowPeriodBanner = <></>;
+  if (reimbursementCurrentStep === 3 && reimbursementRequestor) {
+    const { plansUnderWindowPeriod } = getPlansUnderWindowPeriod([
+      {
+        ...reimbursementRequestor.plan,
+        policyNo: reimbursementRequestor.policyNo,
+      },
+    ]);
+    windowPeriodBanner = (
+      <MNWindowPeriodBanner
+        className="ion-margin-top"
+        plans={plansUnderWindowPeriod}
+      />
+    );
+  }
+
   return (
     <MNPageNavAnimation>
       <div className={`mm-reimbursement-page ${breakpoint}`}>
-        {(reimbursementCurrentStep <= reimbursementTotalSteps) && (
+        {reimbursementCurrentStep <= reimbursementTotalSteps && (
           <IonLabel
             className="mm-reimbursement-back-btn"
             onClick={() => {
@@ -136,16 +155,16 @@ const ReimbursementRequest = () => {
             Back
           </IonLabel>
         )}
+        {windowPeriodBanner}
         <div className="mm-reimbursement-container">
           <div
-            className={
-              `mm-reimbursement-container-swiper 
+            className={`mm-reimbursement-container-swiper 
               ${requestSent ? "request-sent" : ""} ${breakpoint}`}
           >
-            {(reimbursementCurrentStep != 0 && 
-              reimbursementCurrentStep <= reimbursementTotalSteps) && (
+            {reimbursementCurrentStep != 0 &&
+              reimbursementCurrentStep <= reimbursementTotalSteps && (
                 <div className="mm-progress-stepper-wrapper">
-                  <MNProgressStepper 
+                  <MNProgressStepper
                     displayCurrentStep={reimbursementCurrentStep}
                     displayTotalSteps={reimbursementTotalSteps}
                   />
@@ -161,10 +180,12 @@ const ReimbursementRequest = () => {
               autoHeight={true}
               onSwiper={(instance) => setSwiperInstance(instance)}
               onSlideChange={() => {
-                document.querySelector('.mm-reimbursement-container')?.scrollIntoView({
-                  behavior: 'auto',
-                  block: 'start',
-                });
+                document
+                  .querySelector(".mm-reimbursement-container")
+                  ?.scrollIntoView({
+                    behavior: "auto",
+                    block: "start",
+                  });
               }}
             >
               {swiperSlides}

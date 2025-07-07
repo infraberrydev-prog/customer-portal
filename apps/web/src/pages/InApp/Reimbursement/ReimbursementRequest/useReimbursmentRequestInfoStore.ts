@@ -1,6 +1,7 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { SubmitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
+import { iPlan } from "utils/lib/planUtils";
 
 export interface ReimbursementType {
   title: string;
@@ -14,11 +15,8 @@ export interface ReimbursementRequestor {
   externalId: string;
   isDependent: boolean;
   name: string;
-  plan: {
-    code: string;
-    description: string;
-    addOn: string;
-  }
+  policyNo: string;
+  plan: iPlan;
   principalId: string;
 }
 
@@ -67,7 +65,7 @@ export interface iSubmitReimbursementForm {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   accountType: string;
   mobileNumber: string;
   emailAddress: string;
@@ -99,7 +97,7 @@ export interface iGetReimbursementPayorInfo {
       code: string;
       description: string;
       addOn: string;
-    }
+    };
     accountType: string;
     mobileNumber: string;
     emailAddress: string;

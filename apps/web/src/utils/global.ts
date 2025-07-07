@@ -2,6 +2,8 @@ import { AxiosError } from "axios";
 import { isEmpty } from "lodash";
 import { createBreakpoint } from "react-use";
 import { iFormSearchDropdownProps } from "../types/Global/global";
+import dayjs from "dayjs";
+import { DEFAULT_DATE_FORMAT } from "./lib/validations";
 
 export const useBreakpoint = createBreakpoint({
   mobile: 340,
@@ -105,3 +107,8 @@ export const formatContactNumber = (
 //   }
 //   return cleaned.replace(/(\d{4})(?=\d)/g, "$1-");
 // };
+
+export const addDay = (date: string, day: number): string => {
+  if (!date) return "";
+  return dayjs(date).add(day, "day").format(DEFAULT_DATE_FORMAT);
+};
