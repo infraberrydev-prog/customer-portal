@@ -1,4 +1,10 @@
-import React, { FC, memo, Suspense, useEffect, /*useMemo,*/ useRef } from "react";
+import React, {
+  FC,
+  memo,
+  Suspense,
+  useEffect,
+  /*useMemo,*/ useRef,
+} from "react";
 import { useBreakpoint } from "utils/global";
 import MNDesktopLayout from "../../components/MNDesktopLayout/MNDesktopLayout";
 import { MNDialog } from "../../components/MNDialog/MNDialog";
@@ -7,11 +13,12 @@ import { usePageStore } from "../../stores/global/page";
 
 import "./InApp.scss";
 import { useMNSideMenuStore } from "../../components/MNSideMenu/store";
-import { 
-  EMPLOYEE_ALLOWED_URLS, 
+import {
+  EMPLOYEE_ALLOWED_URLS,
   EMPLOYEE_NAV_ITEMS,
   PAYOR_ALLOWED_URLS,
-  PAYOR_NAV_ITEMS } from "./config";
+  PAYOR_NAV_ITEMS,
+} from "./config";
 import { useAuthStore } from "../../stores/global/auth";
 // import { shallow } from "zustand/shallow";
 import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
@@ -20,6 +27,8 @@ import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMen
 // import { isEmpty } from "lodash";
 // import { iSideMenuItem } from "../../types/Global/global";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import ROUTES_URL from "routes/constants/routes";
+import { useWindowPeriodByListPrincipalDependent } from "utils/hooks/useWindowPeriod";
 
 interface iInApp {
   children: React.ReactNode;
@@ -37,11 +46,12 @@ const InApp: FC<iInApp> = ({ children }) => {
     isPayor,
   } = useAuthStore();
   const { validSubDomain } = useSubdomainValidator();
+  const { isAllPlansInWindowPeriod } =
+    useWindowPeriodByListPrincipalDependent();
 
   useEffect(() => {
     const newIsPayor = !!validSubDomain;
-    setIsPayor(newIsPayor); 
-    //setIsPayor(true) //for testing purposes
+    setIsPayor(newIsPayor); // setIsPayor(true) --> to test payor accounts
 
     const newIsDependentAccount = Boolean(
       authUser?.accountDetails?.payor &&
@@ -94,10 +104,30 @@ const InApp: FC<iInApp> = ({ children }) => {
 
   // TODO: RBAC move this - handle the HR / EMPLOYEE items here
   useEffect(() => {
-    setSideMenuItems(isPayor ? PAYOR_NAV_ITEMS : EMPLOYEE_NAV_ITEMS);
+    const LOA_URL = [
+      ROUTES_URL.loa.request,
+      ROUTES_URL.loa.view,
+      ROUTES_URL.loa.viewDetails,
+    ];
+    setSideMenuItems(
+      isPayor
+        ? PAYOR_NAV_ITEMS.map((item) => {
+            if (item.url === ROUTES_URL.loa.view && isAllPlansInWindowPeriod) {
+              return { ...item, ...{ disabled: true } };
+            }
+            return item;
+          })
+        : EMPLOYEE_NAV_ITEMS
+    );
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
-    setUserAllowedUrls(isPayor ? PAYOR_ALLOWED_URLS : EMPLOYEE_ALLOWED_URLS);
-  }, [isPayor]);
+    setUserAllowedUrls(
+      isPayor
+        ? PAYOR_ALLOWED_URLS.filter(
+            (item) => !LOA_URL.includes(item) || !isAllPlansInWindowPeriod
+          )
+        : EMPLOYEE_ALLOWED_URLS
+    );
+  }, [isPayor, isAllPlansInWindowPeriod]);
 
   return (
     <>

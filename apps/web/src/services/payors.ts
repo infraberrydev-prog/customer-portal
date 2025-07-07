@@ -1,19 +1,17 @@
 import { iReimbursementResponse } from "types/Reimbursement/Reimbursement";
 import { doGet, doPost, getRequestHeaders } from "../api/api";
 import { iApiResponse, iAppConfigSettings } from "../types/Global/global";
+import { iPlan } from "utils/lib/planUtils";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 export interface iMemberDetailsResponse {
+  policyNo: string;
   accountType: string;
   externalId: string;
   isDependent: boolean;
   name: string;
-  plan: {
-    code: string;
-    description: string;
-    addOn: string;
-  };
+  plan: iPlan;
   principalId: string;
   accountCode: string;
 }

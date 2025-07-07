@@ -72,6 +72,7 @@ import UploadCloud from "./upload-cloud-icon.svg?react";
 import TrashIcon from "./trash-icon.svg?react";
 import ReimbursementIcon from "./reimbursement-icon.svg?react";
 import LoaIcon from "./loa-icon.svg?react";
+import LoaIconDisabled from "./loa-icon-disabled.svg?react";
 import LinkIdIcon from "./link-id-icon.svg?react";
 import LoaRequestIcon from "./loa-request-icon.svg?react";
 import LoaSidebarIcon from "./loa-sidebar-icon.svg?react";
@@ -154,6 +155,7 @@ export {
   TrashIcon,
   ReimbursementIcon,
   LoaIcon,
+  LoaIconDisabled,
   LinkIdIcon,
   LoaRequestIcon,
   LoaSidebarIcon,
