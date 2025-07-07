@@ -125,7 +125,7 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const PayorView = () => {
-  const { authUser, isDependentAccount, setAuthMultiplePolicy } =
+  const { authUser, isDependentAccount /*setAuthMultiplePolicy*/ } =
     useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { setRenderPage } = useIdWidgetStore();
@@ -148,9 +148,9 @@ const PayorView = () => {
         authUser && !isEmpty(authUser) ? authUser.profile.id : "";
       if (!authExternalId) return null;
       const resp = await getDigitalId({ externalId: authExternalId });
-      if (resp && resDigitalId) {
-        setAuthMultiplePolicy([{ ...resDigitalId }]);
-      }
+      // if (resp && resDigitalId) {
+      //   setAuthMultiplePolicy([{ ...resDigitalId }]);
+      // }
       return resp.data;
     },
     refetchOnWindowFocus: false,
