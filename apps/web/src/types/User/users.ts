@@ -3,6 +3,7 @@ import {
   CivilStatusType,
   GenderType,
   MemberAccountType,
+  MemberPlanStatusType,
   MemberStatusType,
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
@@ -481,6 +482,7 @@ export interface iMultipleBenefitsInfo {
   principalName: string | null;
   dependents: string[];
   relationship: string | null;
+  status: MemberPlanStatusType;
 }
 
 export interface iMultiplePlanInfo extends iPlan {

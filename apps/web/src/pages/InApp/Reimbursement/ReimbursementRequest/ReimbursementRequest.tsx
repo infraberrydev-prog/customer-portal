@@ -19,6 +19,7 @@ import { IonLabel, IonIcon } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import { getPlansUnderWindowPeriod } from "utils/lib/planUtils";
+import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
 const ReimbursementRequest = () => {
   // const { isDependentAccount } = useAuthStore();
@@ -122,7 +123,7 @@ const ReimbursementRequest = () => {
     ));
   }, [reimbursementSteps, updateSwiperHeight]);
 
-  let windowPeriodBanner = <></>;
+  let windowPeriodBanner = null;
   if (reimbursementCurrentStep === 3 && reimbursementRequestor) {
     const { plansUnderWindowPeriod } = getPlansUnderWindowPeriod([
       {
@@ -156,6 +157,11 @@ const ReimbursementRequest = () => {
           </IonLabel>
         )}
         {windowPeriodBanner}
+        {reimbursementCurrentStep === 0 && (
+          <MNMemberPlanStatusBanner
+            className={windowPeriodBanner ? "" : "ion-margin-top"}
+          />
+        )}
         <div className="mm-reimbursement-container">
           <div
             className={`mm-reimbursement-container-swiper 

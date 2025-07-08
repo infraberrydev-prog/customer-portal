@@ -43,6 +43,7 @@ import { getDigitalId } from "services/auth";
 // import { iPayorMultipleId } from "types/User/users";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
+import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -281,7 +282,10 @@ const PayorView = () => {
           </IonLabel>
         </div>
 
-        <MNWindowPeriodBanner plans={plansUnderWindowPeriod} />
+        <div>
+          <MNWindowPeriodBanner plans={plansUnderWindowPeriod} />
+          <MNMemberPlanStatusBanner />
+        </div>
 
         <div className={`card-container ${isOona ? "isOona" : ""}`}>
           <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
