@@ -46,7 +46,7 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
     ];
 
     const loaFields =
-      loaRequestType?.value === "procedure"
+      loaRequestType?.name?.toLowerCase() === "procedure"
         ? [...loaFieldsConsult, ...procedureFields]
         : loaFieldsConsult;
 
@@ -84,7 +84,7 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
           {loaRequestInfo
             ? renderLoaRequestInfo()
             : "No request information available"}
-          {loaRequestType?.value === "procedure" && (
+          {loaRequestType?.name?.toLowerCase() === "procedure" && (
             <MNKeyValuePair
               className="mn-flex gap-8 custom-item"
               keyText={"Uploaded Documents"}
