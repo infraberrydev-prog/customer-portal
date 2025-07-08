@@ -1,7 +1,7 @@
 import "./MemberLinkedIds.scss";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { useBreakpoint } from "../../../utils/global";
-import IdWidget from "./IdWidget/IdWidget";
+// import IdWidget from "./IdWidget/IdWidget";
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import { useAuthStore } from "../../../stores/global/auth";
 import { shallow } from "zustand/shallow";
@@ -15,6 +15,7 @@ import { RENDER_PAGE_IDS } from "./IdWidget/config";
 import { IonButton } from "@ionic/react";
 import DependentsId from "./DependentsId/DependentsId";
 import PrincipalIds from "./PrincipalIds/PrincipalIds";
+import OtherIds from "./OthersId/OthersId";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
@@ -121,11 +122,12 @@ const MemberLinkedIds = () => {
               </SwiperSlide>
               <SwiperSlide>
                 {renderPage === RENDER_PAGE_IDS.other && (
-                  <IdWidget
-                    title="Other IDs"
-                    idWidgetType="other"
-                    memberLinkedIds={filterLinkedIds as iMemberLinkedId[]}
-                  />
+                  // <IdWidget
+                  //   title="Other IDs"
+                  //   idWidgetType="other"
+                  //   memberLinkedIds={filterLinkedIds as iMemberLinkedId[]}
+                  // />
+                  <OtherIds cards={filterLinkedIds as iMemberLinkedId[]}/>
                 )}
               </SwiperSlide>
             </Swiper>
