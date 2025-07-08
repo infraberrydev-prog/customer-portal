@@ -10,14 +10,18 @@ import { isEmpty } from "lodash";
 import { useMemo } from "react";
 import { NoIDsIcon } from "../../../../assets";
 import { useBreakpoint } from "../../../../utils/global";
-import { iPrincipalMultipleId } from "../../../../types/User/users";
+import { iMemberLinkedId, iPrincipalMultipleId } from "../../../../types/User/users";
 import IdWidgetMultiplePolicy from "./IdWidgetMultiplePolicy/IdWidgetMultiplePolicy";
 import { MNButton } from "components/MNButton/MNButton";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { getDigitalId } from "services/auth";
 
-const PrincipalIds = () => {
+interface iPrincipalIds {
+  verifiedIds?: iMemberLinkedId[];
+}
+
+const PrincipalIds = ({ verifiedIds }: iPrincipalIds) => {
   const { authUser, setAuthMultiplePolicy, isPayor } = useAuthStore();
   const breakpoint = useBreakpoint();
   // const {
@@ -139,11 +143,32 @@ const PrincipalIds = () => {
     }));
   }, [resDigitalId?.mediflexId]);
 
+  // const combinedIds = useMemo(() => {
+  //   return !isPayor
+  //     ? [...transformedDataForMediflexId, ...newPaginatedIds]
+  //     : newPaginatedIds;
+  // }, [isPayor, newPaginatedIds, transformedDataForMediflexId]);
+
   const combinedIds = useMemo(() => {
+    const transformedVerifiedIds = verifiedIds?.map(id => ({
+      nameOnCard: id.description || "",
+      accountName: "",
+      accountNumber: "",
+      policyNumber: "",
+      type: id.type || "",
+      description: id.description || "",
+      idNo: id.idNo || "",
+      dateVerified: id.dateVerified || "",
+      dateCreated: id.dateCreated || "",
+      frontIdUrl: id.frontIdUrl || "",
+      backIdUrl: id.backIdUrl || "",
+      isVerified: true,
+    })) || [];
+
     return !isPayor
-      ? [...transformedDataForMediflexId, ...newPaginatedIds]
-      : newPaginatedIds;
-  }, [isPayor, newPaginatedIds, transformedDataForMediflexId]);
+      ? [...transformedDataForMediflexId, ...newPaginatedIds, ...transformedVerifiedIds]
+      : [...newPaginatedIds, ...transformedVerifiedIds];
+  }, [isPayor, newPaginatedIds, transformedDataForMediflexId, verifiedIds]);
 
   return (
     <div className={`di-slide-container ${breakpoint}`}>

@@ -1,6 +1,6 @@
 import "./IdWidgetMultiplePolicy.scss";
 import { memo, useMemo } from "react";
-import { IonLabel } from "@ionic/react";
+import { IonImg, IonLabel } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
@@ -305,26 +305,36 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 handleClickDetails();
               }}
             >
-              <MemberCard
-                data={{
-                  // firstName: card?.firstName,
-                  // lastName: card?.lastName,
-                  // middleName: card?.middleName,
-                  nameOnCard: card?.nameOnCard,
-                  cardNumber: card?.idNo,
-                  policyNumber: card?.policyNumber,
-                  accountType: "MemberCard",
-                  logoUrl: authUser?.account.logoUrl ?? "",
-                  watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
-                  employmentCompany:
-                    card && card?.accountName
-                      ? card?.accountName
-                      : authUser && authUser?.account && authUser?.account.name
-                      ? authUser?.account.name
-                      : "",
-                }}
-                mode="widget"
-              />
+              {card.type !== "PHI" ? (
+                <MemberCard
+                  data={{
+                    // firstName: card?.firstName,
+                    // lastName: card?.lastName,
+                    // middleName: card?.middleName,
+                    nameOnCard: card?.nameOnCard,
+                    cardNumber: card?.idNo,
+                    policyNumber: card?.policyNumber,
+                    accountType: "MemberCard",
+                    logoUrl: authUser?.account.logoUrl ?? "",
+                    watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
+                    employmentCompany:
+                      card && card?.accountName
+                        ? card?.accountName
+                        : authUser &&
+                          authUser?.account &&
+                          authUser?.account.name
+                        ? authUser?.account.name
+                        : "",
+                  }}
+                  mode="widget"
+                />
+              ) : (
+                <>
+                  {card.frontIdUrl && !isEmpty(card.frontIdUrl) && (
+                    <IonImg className="mm-id" src={card.frontIdUrl || ""} />
+                  )}
+                </>
+              )}
             </div>
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
