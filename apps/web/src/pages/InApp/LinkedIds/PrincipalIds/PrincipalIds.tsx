@@ -110,8 +110,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         type: payorInfo.type || "",
         description: "",
         idNo: payorInfo.cardNumber || "",
-        // dateVerified: payorInfo.dateVerified || "",
-        dateVerified: "",
+        dateVerified: payorInfo.dateIssued || "",
         // dateCreated: payorInfo.dateCreated || "",
         dateCreated: "",
         //frontIdUrl: payorInfo.frontIdUrl || "",
@@ -196,7 +195,6 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
     )
   );
 
-  console.log(isPhilHealthVerified, "--philhealth");
 
   const handleRedirect = () => {
     goTo(ROUTES_URL.memberLinkedIds.verifyAnId);
