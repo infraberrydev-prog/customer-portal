@@ -11,7 +11,6 @@ import { useQuery } from "@tanstack/react-query";
 import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { useListPrincipalDependentStore } from "stores/global/listPrincipalDependent";
 
 interface LoaHomeProps {
   updateSwiperHeight?: () => void;
@@ -24,7 +23,6 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const breakpoint = useBreakpoint();
   const { setLoaRequestor, setSelectedExternalId, setLoaCurrentStep } =
     useLoaRequestInfoStore();
-  const { setListPrincipalDependent } = useListPrincipalDependentStore();
 
   const { data: memberAccountDetails } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
@@ -33,9 +31,6 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
       const resp = await getMembers({
         externalId: id || "",
       });
-      // TODO: Remove "setListPrincipalDependent" once the get-digital-ids are integrated.
-      // ? This is a temporary solution to prevent conflict with the implementation of multiple policy
-      setListPrincipalDependent([...resp]);
       return resp;
     },
     refetchOnWindowFocus: false,

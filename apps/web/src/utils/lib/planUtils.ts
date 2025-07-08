@@ -2,6 +2,7 @@ export interface iPlan {
   code: string;
   description: string;
   addOn: string;
+  isWithinTheWindowPeriod: boolean;
   windowPeriod: boolean;
   windowEndDate: string;
 }
@@ -12,20 +13,7 @@ export interface iPlanWithPolicyNo extends iPlan {
 
 export const isPlanUnderWindowPeriod = (plan: iPlan | null | undefined) => {
   if (!plan) return false;
-  if (plan.windowPeriod) {
-    try {
-      // TODO: SECURITY RISK: This checker date should be in BE as the date can be manipulated in the client side (by changing the date in user's device).
-      const now = new Date();
-      const endDate = new Date(plan.windowEndDate);
-      if (now >= endDate) return false;
-      return true;
-    } catch (e) {
-      console.error("Invalid window end date", e);
-      return false;
-    }
-  }
-
-  return false;
+  return plan.isWithinTheWindowPeriod;
 };
 
 export const getPlansUnderWindowPeriod = (

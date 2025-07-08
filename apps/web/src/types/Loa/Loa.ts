@@ -129,3 +129,16 @@ export interface LoaDetailsResponse {
     };
   };
 }
+
+export interface CoverageRequest {
+  accountCode: string;
+  memberId: string;
+  cardNo: string;
+  availmentType: string;
+}
+
+export interface Coverage {
+  code?: string | undefined;
+  name?: string | undefined;
+  description?: string | undefined;
+}

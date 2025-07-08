@@ -1,6 +1,6 @@
 import "./IdWidgetMultiplePolicy.scss";
 import { memo, useMemo } from "react";
-import { IonLabel } from "@ionic/react";
+import { IonImg, IonLabel } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
@@ -161,6 +161,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
       ? {
           faceUrl: "",
           id: authMultiplePolicy[0].mediflexId.cardNumber,
+          payorType: authMultiplePolicy[0].mediflexId.type,
           firstName: "",
           middleName: "",
           lastName: "",
@@ -211,6 +212,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
             addOn: memberAccountDetails?.plan?.addOn || "-",
           },
           dependents: memberAccountDetails?.dependentNames || [],
+          relationship: memberAccountDetails?.relationship || "",
         }
       : null;
 
@@ -218,6 +220,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
       authMultiplePolicy?.[0]?.payorId?.map((item) => ({
         faceUrl: "",
         id: item.cardNumber,
+        payorType: item.type,
         firstName: "",
         middleName: "",
         lastName: "",
@@ -248,7 +251,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         emergencyAddress: "",
         emergencyMobileNumber: "",
         verifiedIds: [],
-        dateIssued: "",
+        dateIssued: item.dateIssued || "",
         payor: item.type === "OONA" ? "OONA INSURANCE" : item.type,
         accountNumber: item.benefitsInformation?.policyNo ?? "",
         accountType: item.benefitsInformation?.accountType ?? "",
@@ -266,6 +269,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           addOn: item.benefitsInformation?.plan?.addOn ?? "",
         },
         dependents: item.benefitsInformation?.dependents || [],
+        relationship: item.benefitsInformation?.relationship || "",
       })) ?? [];
 
     return !isPayor ? [mediflex, ...payorIds] : payorIds;
@@ -305,26 +309,38 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 handleClickDetails();
               }}
             >
-              <MemberCard
-                data={{
-                  // firstName: card?.firstName,
-                  // lastName: card?.lastName,
-                  // middleName: card?.middleName,
-                  nameOnCard: card?.nameOnCard,
-                  cardNumber: card?.idNo,
-                  policyNumber: card?.policyNumber,
-                  accountType: "MemberCard",
-                  logoUrl: authUser?.account.logoUrl ?? "",
-                  watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
-                  employmentCompany:
-                    card && card?.accountName
-                      ? card?.accountName
-                      : authUser && authUser?.account && authUser?.account.name
-                      ? authUser?.account.name
-                      : "",
-                }}
-                mode="widget"
-              />
+              {card.type !== "PHI" ? (
+                <MemberCard
+                  data={{
+                    // firstName: card?.firstName,
+                    // lastName: card?.lastName,
+                    // middleName: card?.middleName,
+                    nameOnCard: card?.nameOnCard,
+                    cardNumber: card?.idNo,
+                    policyNumber: card?.policyNumber,
+                    accountType: "MemberCard",
+                    logoUrl: authUser?.account.logoUrl ?? "",
+                    watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
+                    employmentCompany:
+                      card && card?.accountName
+                        ? card?.accountName
+                        : authUser &&
+                          authUser?.account &&
+                          authUser?.account.name
+                        ? authUser?.account.name
+                        : "",
+                    principalName: memberAccountDetails?.principalName ?? "",
+                    relationship: memberAccountDetails?.relationship ?? "",
+                  }}
+                  mode="widget"
+                />
+              ) : (
+                <>
+                  {card.frontIdUrl && !isEmpty(card.frontIdUrl) && (
+                    <IonImg className="mm-id" src={card.frontIdUrl || ""} />
+                  )}
+                </>
+              )}
             </div>
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
@@ -336,7 +352,10 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       : authUser &&
                         authUser?.accountDetails &&
                         authUser?.accountDetails?.payor
-                      ? authUser?.accountDetails?.payor?.description
+                      ? 
+                      card.type === "PHI" ?
+                      card.description + " ID" :
+                      authUser?.accountDetails?.payor?.description
                       : authUser?.account.name}
                   </IonLabel>
                   {/* {card.dateVerified && (

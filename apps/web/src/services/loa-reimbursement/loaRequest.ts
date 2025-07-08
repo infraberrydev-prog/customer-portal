@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import { doPost, getRequestHeaders } from "src/api/api";
+import { iApiResponse } from "types/Global/global";
 import {
   iLoaListResponse,
   LoaDetailsResponse,
@@ -7,6 +8,8 @@ import {
   Specialization,
   Doctor,
   ProcedureResponse,
+  CoverageRequest,
+  Coverage,
 } from "types/Loa/Loa";
 const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
@@ -116,9 +119,9 @@ export const getProcedures = async (
 
 export const getHospitalList = async ({
   searchValue,
-  // pageNumber,
-  // displayPerPage,
-}: {
+}: // pageNumber,
+// displayPerPage,
+{
   searchValue: string;
   // pageNumber: number;
   // displayPerPage: number;
@@ -139,15 +142,15 @@ export const getHospitalList = async ({
 export const getSpecializationList = async ({
   facilityCode,
   searchValue,
-  // pageNumber,
-  // displayPerPage, 
-}:{
-  facilityCode: string,
-  searchValue: string,
+}: // pageNumber,
+// displayPerPage,
+{
+  facilityCode: string;
+  searchValue: string;
   // pageNumber: number,
-  // displayPerPage: number, 
+  // displayPerPage: number,
 }) => {
-  const data = { 
+  const data = {
     facilityCode,
     searchValue,
     // pageNumber,
@@ -158,22 +161,22 @@ export const getSpecializationList = async ({
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Specialization[];
-}
+};
 
 export const getDoctorList = async ({
   facilityCode,
   specialization,
   searchValue,
-  // pageNumber,
-  // displayPerPage, 
-}:{
+}: // pageNumber,
+// displayPerPage,
+{
   facilityCode: string;
   specialization: string;
-  searchValue: string,
+  searchValue: string;
   // pageNumber: number,
-  // displayPerPage: number, 
+  // displayPerPage: number,
 }) => {
-  const data = { 
+  const data = {
     facilityCode,
     specialization,
     searchValue,
@@ -185,7 +188,7 @@ export const getDoctorList = async ({
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Doctor[];
-}
+};
 
 export const getLoaList = async ({
   externalId,
@@ -251,4 +254,21 @@ export const getViewLoaDetails = async ({
   });
 
   return response.data as LoaDetailsResponse;
+};
+
+export const getCoverageData = async (
+  payload: CoverageRequest
+): Promise<Coverage[]> => {
+  const url = `${MEDIFLEX_USER_API}/users/get-member-coverage`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const data = { ...payload };
+
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  const apiData = response.data as iApiResponse<{ coverages: Coverage[] }>;
+  return apiData.data.coverages;
 };

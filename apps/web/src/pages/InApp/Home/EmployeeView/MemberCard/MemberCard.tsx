@@ -140,11 +140,15 @@ const MemberCard = ({
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
         )}
-        {isOona && data?.accountType && data?.accountType === "Dependent" && (
-          <IonLabel className="member-id-company-name">
-            {`Principal: ${formatToTitleCase(data?.principalName) ?? "-"}`}
-          </IonLabel>
-        )}
+        {isOona &&
+          (data?.accountType === "Dependent" ||
+            authUser?.accountDetails?.accountType === "Dependent") && (
+            <IonLabel className="member-id-company-name">
+              {`Principal: ${
+                formatToTitleCase(data?.principalName) || "-"
+              }`}
+            </IonLabel>
+          )}
       </div>
       {/* <div className="qr-container">
         <div className="mdeflex-img-qr">

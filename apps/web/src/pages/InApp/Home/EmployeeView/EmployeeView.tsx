@@ -137,8 +137,8 @@ const EmployeeView = () => {
         authUser && !isEmpty(authUser) ? authUser.profile.id : "";
       if (!authExternalId) return null;
       const resp = await getDigitalId({ externalId: authExternalId });
-      if (resp && resDigitalId) {
-        setAuthMultiplePolicy([{ ...resDigitalId }]);
+      if (resp && resp.data) {
+        setAuthMultiplePolicy([{ ...resp.data }]);
       }
       return resp.data;
     },
@@ -229,6 +229,7 @@ const EmployeeView = () => {
         backIdUrl: "",
         dateVerified: "",
         dateCreated: "",
+        dateIssued: item.dateIssued ?? "",
         nameOnCard: item.memberInfo?.nameOnCard ?? "",
         gender: item.memberInfo?.gender ?? "",
         dateOfBirth: item.memberInfo?.dateOfBirth ?? "",
@@ -243,7 +244,6 @@ const EmployeeView = () => {
         relationship: item.benefitsInformation?.relationship ?? "",
         maximumCoverageLimit:
           item.benefitsInformation?.maximumCoverageLimit ?? "",
-
         plan: {
           code: item.benefitsInformation?.plan?.code ?? "",
           description: item.benefitsInformation?.plan?.description ?? "",

@@ -81,7 +81,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       emergencyAddress: "",
       emergencyMobileNumber: "",
       verifiedIds: [],
-      dateIssued: "",
+      dateIssued: item.dateIssued,
       payor: "",
       accountNumber: item.accountNumber ?? "",
       accountType: item.accountType ?? "",

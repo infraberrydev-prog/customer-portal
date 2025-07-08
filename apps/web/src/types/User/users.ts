@@ -1,3 +1,4 @@
+import { iPlan } from "utils/lib/planUtils";
 import {
   CivilStatusType,
   GenderType,
@@ -168,6 +169,7 @@ export interface iPayorMultipleId extends iMemberLinkedId {
   principalName: string;
   coverageStartDate: string;
   coverageEndDate: string;
+  dateIssued: string;
   policyNo: string;
   accountType: string;
   maximumCoverageLimit: string;
@@ -458,6 +460,7 @@ export interface iMultipleEmergencyInfo {
 export interface iPayorIdInfo {
   type: string;
   cardNumber: string;
+  dateIssued: string;
   memberInfo: iMultipleMemberInfo;
   benefitsInformation?: iMultipleBenefitsInfo;
 }
@@ -480,10 +483,8 @@ export interface iMultipleBenefitsInfo {
   relationship: string | null;
 }
 
-export interface iMultiplePlanInfo {
-  code: string;
-  description: string;
-  addOn: string;
+export interface iMultiplePlanInfo extends iPlan {
+  // Add property specific for this
 }
 
 export interface iMultiplePolicyData {
