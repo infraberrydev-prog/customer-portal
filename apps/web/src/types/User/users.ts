@@ -1,3 +1,4 @@
+import { iPlan } from "utils/lib/planUtils";
 import {
   CivilStatusType,
   GenderType,
@@ -480,10 +481,8 @@ export interface iMultipleBenefitsInfo {
   relationship: string | null;
 }
 
-export interface iMultiplePlanInfo {
-  code: string;
-  description: string;
-  addOn: string;
+export interface iMultiplePlanInfo extends iPlan {
+  // Add property specific for this
 }
 
 export interface iMultiplePolicyData {

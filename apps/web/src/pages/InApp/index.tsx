@@ -28,7 +28,7 @@ import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMen
 // import { iSideMenuItem } from "../../types/Global/global";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import ROUTES_URL from "routes/constants/routes";
-import { useWindowPeriodByListPrincipalDependent } from "utils/hooks/useWindowPeriod";
+import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 
 interface iInApp {
   children: React.ReactNode;
@@ -46,8 +46,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     isPayor,
   } = useAuthStore();
   const { validSubDomain } = useSubdomainValidator();
-  const { isAllPlansInWindowPeriod } =
-    useWindowPeriodByListPrincipalDependent();
+  const { isAllPlansInWindowPeriod } = useWindowPeriodByAuth();
 
   useEffect(() => {
     const newIsPayor = !!validSubDomain;

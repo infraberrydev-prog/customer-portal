@@ -14,7 +14,7 @@ import LoaRequestType from "./LoaRequestType/LoaRequestType";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import LoaCancelRequestDialog from "./LoaCancelRequestDialog/LoaCancelRequestDialog";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
-import { useWindowPeriodByListPrincipalDependent } from "utils/hooks/useWindowPeriod";
+import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
@@ -95,7 +95,7 @@ const LoaRequest = () => {
     ));
   }, [loaSteps, updateSwiperHeight]);
 
-  const { plansUnderWindowPeriod } = useWindowPeriodByListPrincipalDependent();
+  const { plansUnderWindowPeriod } = useWindowPeriodByAuth();
 
   return (
     <MNPageNavAnimation>

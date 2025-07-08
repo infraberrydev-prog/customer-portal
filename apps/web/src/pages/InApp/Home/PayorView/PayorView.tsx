@@ -42,9 +42,7 @@ import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { getDigitalId } from "services/auth";
 // import { iPayorMultipleId } from "types/User/users";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
-import { useWindowPeriodByListPrincipalDependent } from "utils/hooks/useWindowPeriod";
-import { getMembers } from "services/payors";
-import { useListPrincipalDependentStore } from "stores/global/listPrincipalDependent";
+import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -132,14 +130,18 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const PayorView = () => {
-  const { authUser, isDependentAccount, userAllowedUrls } = useAuthStore();
+  const {
+    authUser,
+    isDependentAccount,
+    userAllowedUrls,
+    setAuthMultiplePolicy,
+  } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
-  const { setListPrincipalDependent } = useListPrincipalDependentStore();
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -155,9 +157,9 @@ const PayorView = () => {
         authUser && !isEmpty(authUser) ? authUser.profile.id : "";
       if (!authExternalId) return null;
       const resp = await getDigitalId({ externalId: authExternalId });
-      // if (resp && resDigitalId) {
-      //   setAuthMultiplePolicy([{ ...resDigitalId }]);
-      // }
+      if (resp && resp.data) {
+        setAuthMultiplePolicy([{ ...resp.data }]);
+      }
       return resp.data;
     },
     refetchOnWindowFocus: false,
@@ -264,23 +266,7 @@ const PayorView = () => {
     setMemberAccountDetails(memberAccountDetails?.data || null);
   }, [memberAccountDetails]);
 
-  // TODO: Remove this once the get-digital-ids are integrated.
-  // ? This is a temporary solution to prevent conflict with the implementation of multiple policy
-  useQuery({
-    queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
-    queryFn: async () => {
-      const id = authUser?.profile?.id;
-      const resp = await getMembers({
-        externalId: id || "",
-      });
-      setListPrincipalDependent([...resp]);
-      return resp;
-    },
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-
-  const { plansUnderWindowPeriod } = useWindowPeriodByListPrincipalDependent();
+  const { plansUnderWindowPeriod } = useWindowPeriodByAuth();
 
   return (
     <div className={`payor-home ${breakpoint}`}>
