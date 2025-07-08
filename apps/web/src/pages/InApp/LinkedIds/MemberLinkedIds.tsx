@@ -16,6 +16,7 @@ import { IonButton } from "@ionic/react";
 import DependentsId from "./DependentsId/DependentsId";
 import PrincipalIds from "./PrincipalIds/PrincipalIds";
 import OtherIds from "./OthersId/OthersId";
+import { compact, concat, filter } from "lodash";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
@@ -29,14 +30,14 @@ const MemberLinkedIds = () => {
     }
   }, [renderPage, swiper]);
 
-  // const allLinkIds = compact(
-  //   concat(authUser?.verifyIds, authUser?.linkedIds) || []
-  // );
+  const allLinkIds = compact(
+    concat(authUser?.verifyIds, authUser?.linkedIds) || []
+  );
 
-  // const filterVerifiedIds = filter(
-  //   allLinkIds,
-  //   (ids: iMemberLinkedId) => ids.isVerified
-  // );
+  const filterVerifiedIds = filter(
+    allLinkIds,
+    (ids: iMemberLinkedId) => ids.isVerified
+  );
 
   const filterLinkedIds =
     authUser && authUser?.linkedIds ? authUser?.linkedIds : [];
@@ -112,7 +113,9 @@ const MemberLinkedIds = () => {
                   //   idWidgetType="verified"
                   //   memberLinkedIds={filterVerifiedIds as iMemberLinkedId[]}
                   // />
-                  <PrincipalIds />
+                  <PrincipalIds
+                    verifiedIds={filterVerifiedIds as iMemberLinkedId[]}
+                  />
                 )}
               </SwiperSlide>
 
