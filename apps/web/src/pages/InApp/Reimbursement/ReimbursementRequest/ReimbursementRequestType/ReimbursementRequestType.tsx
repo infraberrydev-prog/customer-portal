@@ -76,15 +76,14 @@ const ReimbursementRequestType = () => {
       </div>
       <div className="mn-flex column gap-8">
         {requestTypes && requestTypes.length > 0 ? (
-          (isInWindowPeriod
-            ? [
-                requestTypes.find((type) =>
-                  type.name.toLowerCase().includes("emergency")
-                ),
-              ] // TODO: HARD CODED - This should be handled by BE as the list of types are retrieved from BE (index or name may change)
-            : requestTypes
-          ).map((reimbursement, index) => {
+          requestTypes.map((reimbursement, index) => {
             if (!reimbursement) return <></>;
+            if (
+              isInWindowPeriod &&
+              // TODO: HARD CODED - This should be handled by BE as the list of types are retrieved from BE (index or name may change)
+              !reimbursement.name.toLowerCase().includes("emergency")
+            )
+              return <></>;
             return (
               <MNButton
                 key={index}
