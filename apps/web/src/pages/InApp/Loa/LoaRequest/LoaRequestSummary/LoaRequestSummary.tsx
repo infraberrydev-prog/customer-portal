@@ -65,7 +65,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
           physicianName: loaRequestInfo?.physician || "",
           physicianSpecialization: loaRequestInfo?.specialization || "",
           amount: 0,
-          coverageCode: formatToTitleCase(loaRequestType?.code) || "",
+          coverageCode: formatToTitleCase(loaRequestType?.name) || "",
           planCode: confirmDetailsInfo?.cardInformation.plan?.code || "",
           accountCode: accountCode || "",
         },
