@@ -212,6 +212,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
             addOn: memberAccountDetails?.plan?.addOn || "-",
           },
           dependents: memberAccountDetails?.dependentNames || [],
+          relationship: memberAccountDetails?.relationship || "",
         }
       : null;
 
@@ -250,7 +251,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         emergencyAddress: "",
         emergencyMobileNumber: "",
         verifiedIds: [],
-        dateIssued: "",
+        dateIssued: item.dateIssued || "",
         payor: item.type === "OONA" ? "OONA INSURANCE" : item.type,
         accountNumber: item.benefitsInformation?.policyNo ?? "",
         accountType: item.benefitsInformation?.accountType ?? "",
@@ -268,6 +269,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           addOn: item.benefitsInformation?.plan?.addOn ?? "",
         },
         dependents: item.benefitsInformation?.dependents || [],
+        relationship: item.benefitsInformation?.relationship || "",
       })) ?? [];
 
     return !isPayor ? [mediflex, ...payorIds] : payorIds;
@@ -327,6 +329,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                           authUser?.account.name
                         ? authUser?.account.name
                         : "",
+                    principalName: memberAccountDetails?.principalName ?? "",
+                    relationship: memberAccountDetails?.relationship ?? "",
                   }}
                   mode="widget"
                 />
