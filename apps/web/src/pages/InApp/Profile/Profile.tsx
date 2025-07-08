@@ -7,22 +7,22 @@ import EmploymentInfoWidget from "./Details/EmploymentInfoWidget/EmploymentInfoW
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 import { useAuthStore } from "../../../stores/global/auth";
 // import IdWidget from "../LinkedIds/IdWidget/IdWidget";
-// import { compact, concat } from "lodash";
-// import { iMemberLinkedId } from "../../../types/User/users";
+import { compact, concat, filter } from "lodash";
+import { iMemberLinkedId } from "../../../types/User/users";
 import PrincipalIds from "../LinkedIds/PrincipalIds/PrincipalIds";
 
 const Profile = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
 
-  // const allLinkIds = compact(
-  //   concat(authUser?.verifyIds, authUser?.linkedIds) || []
-  // );
+  const allLinkIds = compact(
+    concat(authUser?.verifyIds, authUser?.linkedIds) || []
+  );
 
-  // const filterVerifiedIds = filter(
-  //   allLinkIds,
-  //   (ids: iMemberLinkedId) => ids.isVerified
-  // );
+  const filterVerifiedIds = filter(
+    allLinkIds,
+    (ids: iMemberLinkedId) => ids.isVerified
+  );
 
   return (
     <MNPageNavAnimation>
@@ -42,7 +42,10 @@ const Profile = () => {
             showPagination={false}
           /> */}
           <div className="mn-card">
-            <PrincipalIds />
+            <PrincipalIds
+              verifiedIds={filterVerifiedIds as iMemberLinkedId[]}
+              hideVerifyId={true}
+            />
           </div>
         </div>
       </div>
