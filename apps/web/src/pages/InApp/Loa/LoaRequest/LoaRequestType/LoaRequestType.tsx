@@ -1,7 +1,7 @@
 import { IonLabel } from "@ionic/react";
 import "./LoaRequestType.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { LOA_TYPES } from "../dummy";
+//import { LOA_TYPES } from "../dummy";
 import { useState } from "react";
 import { useBreakpoint } from "utils/global";
 import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
@@ -10,24 +10,41 @@ import LoaConsultationRequest from "../LoaConsultationRequest/LoaConsultationReq
 import LoaRequestSummary from "../LoaRequestSummary/LoaRequestSummary";
 import LoaRequestSent from "../LoaRequestSummary/LoaRequestSent/LoaRequestSent";
 import LOA_REQUEST_TYPES from "../config";
+import { CoverageRequest } from "types/Loa/Loa";
+import { useQuery } from "@tanstack/react-query";
+import { getCoverageData } from "services/loa-reimbursement/loaRequest";
 
 const LoaRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const breakpoint = useBreakpoint();
-  const { 
+  const {
     confirmDetailsInfo,
-    loaRequestType, 
+    loaRequestType,
     setLoaRequestType,
-    loaSteps, 
+    loaSteps,
     setLoaSteps,
     loaCurrentStep,
     setLoaCurrentStep,
     setLoaTotalSteps,
+    loaRequestor,
   } = useLoaRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
+  const payload: CoverageRequest = {
+    accountCode: loaRequestor?.accountCode ?? "",
+    memberId: loaRequestor?.externalId ?? "",
+    cardNo: loaRequestor?.cardNo ?? "",
+    availmentType: "LOA",
+  };
+
+  const { data: coverages } = useQuery({
+    queryKey: ["GET_COVERAGE_DATA", payload],
+    queryFn: () => getCoverageData(payload),
+    enabled: !!payload.accountCode && !!payload.memberId,
+  });
+
   const handleNext = () => {
-    if (loaRequestType?.value === LOA_REQUEST_TYPES.procedure.code) {
+    if (loaRequestType?.name === LOA_REQUEST_TYPES.procedure.description) {
       setLoaTotalSteps(5);
     } else {
       setLoaTotalSteps(4);
@@ -37,15 +54,18 @@ const LoaRequestType = () => {
 
   const handleSelectType = (index: number) => {
     setSelectedIndex(index);
-    const selectedType = LOA_TYPES[index];
+    const selectedType = coverages?.[index];
     setLoaRequestType({
-      value: selectedType.value,
-      title: selectedType.title,
+      code: selectedType?.code,
+      name: selectedType?.name,
     });
-    
+
     const baseSteps = loaSteps.slice(0, 3);
 
-    if (selectedType.value === LOA_REQUEST_TYPES.procedure.code) {
+    if (
+      selectedType?.name?.toLowerCase() ===
+      LOA_REQUEST_TYPES.procedure.description.toLowerCase()
+    ) {
       setLoaSteps([
         ...baseSteps,
         LoaUpload,
@@ -77,37 +97,39 @@ const LoaRequestType = () => {
         </IonLabel>
       </div>
       <div className="mn-flex column loa-request-type-custom-gap">
-      {LOA_TYPES.filter(loa => {
-          if (loa.value === 'maternity') {
-            return confirmDetailsInfo?.memberInformation?.gender === 'F';
-          }
-          return true;
-        }).map((loa, index) => (
-          <MNButton
-            key={index}
-            className={`loa-request-type-mm-loa-home-button ${
-              selectedIndex === index ? "selected" : ""
-            }`}
-            fill="outline"
-            onClick={() => handleSelectType(index)}
-          >
-            <div className="mn-flex column loa-request-type-button-content-wrapper align-left">
-              <IonLabel className="mn-text no-weight-16 bold">
-                {loa.title}
-              </IonLabel>
-              <IonLabel className="medium mn-key-text-no-weight">
-                {loa.description}
-              </IonLabel>
-            </div>
-          </MNButton>
-        ))}
+        {coverages
+          ?.filter((loa) => {
+            if (loa.code === "maternity") {
+              return confirmDetailsInfo?.memberInformation?.gender === "F";
+            }
+            return true;
+          })
+          .map((loa, index) => (
+            <MNButton
+              key={index}
+              className={`loa-request-type-mm-loa-home-button ${
+                selectedIndex === index ? "selected" : ""
+              }`}
+              fill="outline"
+              onClick={() => handleSelectType(index)}
+            >
+              <div className="mn-flex column loa-request-type-button-content-wrapper align-left">
+                <IonLabel className="mn-text no-weight-16 bold">
+                  {loa.name}
+                </IonLabel>
+                <IonLabel className="medium mn-key-text-no-weight">
+                  {loa.description}
+                </IonLabel>
+              </div>
+            </MNButton>
+          ))}
       </div>
-      <div className={`mn-flex ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
+      <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
           disabled={selectedIndex === null}
-          className={!isMobile ? 'desktop-continue-button' : ''}
+          className={!isMobile ? "desktop-continue-button" : ""}
           onClick={() => {
             handleNext();
           }}
@@ -115,7 +137,7 @@ const LoaRequestType = () => {
           <IonLabel className="next-text">Next</IonLabel>
         </MNButton>
         <MNButton
-          className={!isMobile ? 'desktop-continue-button neutral' : 'neutral'}
+          className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
           fill="outline"
           size="medium"
           onClick={() => {

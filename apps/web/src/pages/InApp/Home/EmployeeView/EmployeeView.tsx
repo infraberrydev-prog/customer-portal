@@ -229,6 +229,7 @@ const EmployeeView = () => {
         backIdUrl: "",
         dateVerified: "",
         dateCreated: "",
+        dateIssued: item.dateIssued ?? "",
         nameOnCard: item.memberInfo?.nameOnCard ?? "",
         gender: item.memberInfo?.gender ?? "",
         dateOfBirth: item.memberInfo?.dateOfBirth ?? "",
@@ -243,7 +244,6 @@ const EmployeeView = () => {
         relationship: item.benefitsInformation?.relationship ?? "",
         maximumCoverageLimit:
           item.benefitsInformation?.maximumCoverageLimit ?? "",
-
         plan: {
           code: item.benefitsInformation?.plan?.code ?? "",
           description: item.benefitsInformation?.plan?.description ?? "",

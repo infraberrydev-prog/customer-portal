@@ -214,6 +214,7 @@ const PayorView = () => {
         principalName: item.benefitsInformation?.principalName ?? "",
         coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        dateIssued: item.dateIssued ?? "",
         dependents: item.benefitsInformation?.dependents || [],
         accountType: item.benefitsInformation?.accountType ?? "",
         payorType: item.type ?? "",

@@ -168,6 +168,7 @@ export interface iPayorMultipleId extends iMemberLinkedId {
   principalName: string;
   coverageStartDate: string;
   coverageEndDate: string;
+  dateIssued: string;
   policyNo: string;
   accountType: string;
   maximumCoverageLimit: string;
@@ -458,6 +459,7 @@ export interface iMultipleEmergencyInfo {
 export interface iPayorIdInfo {
   type: string;
   cardNumber: string;
+  dateIssued: string;
   memberInfo: iMultipleMemberInfo;
   benefitsInformation?: iMultipleBenefitsInfo;
 }

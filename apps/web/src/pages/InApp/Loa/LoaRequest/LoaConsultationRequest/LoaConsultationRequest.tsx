@@ -16,8 +16,8 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import { 
-  MNFormSelectInput, 
+import {
+  MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { useQuery } from "@tanstack/react-query";
@@ -74,7 +74,7 @@ const LoaConsultationRequest = ({
     formValues.physician &&
     // formValues.dateOfAvailment &&
     formValues.chiefComplaint &&
-    (loaRequestType?.value === "procedure"
+    (loaRequestType?.name?.toLowerCase() === "procedure"
       ? formValues.documents?.length > 0
       : true);
 
@@ -82,7 +82,7 @@ const LoaConsultationRequest = ({
     control: useFormMethods.control,
     name: "hospitalName",
   });
-  
+
   useEffect(() => {
     useFormMethods.resetField("specialization", { defaultValue: undefined });
     useFormMethods.resetField("physician", { defaultValue: undefined });
@@ -92,7 +92,7 @@ const LoaConsultationRequest = ({
     control: useFormMethods.control,
     name: "specialization",
   });
-  
+
   useEffect(() => {
     useFormMethods.resetField("physician", { defaultValue: undefined });
   }, [watchedSpecialization?.value]);
@@ -117,7 +117,7 @@ const LoaConsultationRequest = ({
         // pageNumber: 1,
         // displayPerPage: 258,
       }),
-    enabled: !isEmpty(watchedHospital?.value?.toString())
+    enabled: !isEmpty(watchedHospital?.value?.toString()),
   });
 
   const { data: physicians = [] } = useQuery({
@@ -132,7 +132,7 @@ const LoaConsultationRequest = ({
         // pageNumber: 1,
         // displayPerPage: 10,
       }),
-    enabled: !isEmpty(watchedSpecialization?.label?.toString())
+    enabled: !isEmpty(watchedSpecialization?.label?.toString()),
   });
 
   const hospitalNameField: MNFormSelectInputProps = {
@@ -251,7 +251,9 @@ const LoaConsultationRequest = ({
       // dateOfAvailment: formData.dateOfAvailment,
       chiefComplaint: formData.chiefComplaint,
       documents:
-        loaRequestType?.value === "procedure" ? formData.documents : [],
+        loaRequestType?.name?.toLowerCase() === "procedure"
+          ? formData.documents
+          : [],
     };
 
     // console.log("loaRequestInfo--", formData.specialization);
@@ -266,7 +268,7 @@ const LoaConsultationRequest = ({
   // });
   const previousTypeRef = useRef<string | null>(null);
   useEffect(() => {
-    if (previousTypeRef.current !== loaRequestType?.value) {
+    if (previousTypeRef.current !== loaRequestType?.name?.toLowerCase()) {
       useFormMethods.reset({
         hospitalName: undefined,
         specialization: undefined,
@@ -274,9 +276,9 @@ const LoaConsultationRequest = ({
         chiefComplaint: "",
         documents: [],
       });
-      previousTypeRef.current = loaRequestType?.value ?? null;
+      previousTypeRef.current = loaRequestType?.name?.toLowerCase() ?? null;
     }
-  }, [loaRequestType?.value]);
+  }, [loaRequestType?.name?.toLowerCase()]);
 
   // console.log("loaRequestInfxzxzxo--", specializations);
 
@@ -287,9 +289,9 @@ const LoaConsultationRequest = ({
       <div className="dark mn-flex gap-8 column">
         <IonLabel className="consultation-request-type-form-title bold mn-font-lg">
           {" "}
-          {loaRequestType?.value === "consultation"
+          {loaRequestType?.name?.toLowerCase() === "consultation"
             ? "Request LOA Consultation"
-            : loaRequestType?.value === "maternity"
+            : loaRequestType?.name?.toLowerCase() === "maternity"
             ? "Request LOA Maternity"
             : "Request Details"}
         </IonLabel>
@@ -298,7 +300,7 @@ const LoaConsultationRequest = ({
           Please make sure that all details are correct{" "}
         </IonLabel>
       </div>
-      {loaRequestType?.value === "procedure" && (
+      {loaRequestType?.name?.toLowerCase() === "procedure" && (
         <div className="request-selected-procedure-container mn-flex column">
           <IonLabel className="mn-key-text-no-weight medium">
             Selected procedure
@@ -311,22 +313,16 @@ const LoaConsultationRequest = ({
       <div className="mn-flex gap-16 column">
         <FormProvider {...useFormMethods}>
           <div className="mn-flex gap-24 column">
-            <MNFormSelectInput
-              {...hospitalNameField}
-            />
-            <MNFormSelectInput
-              {...specializationField}
-            />
-            <MNFormSelectInput
-              {...physicianField}
-            />
+            <MNFormSelectInput {...hospitalNameField} />
+            <MNFormSelectInput {...specializationField} />
+            <MNFormSelectInput {...physicianField} />
             {/* <MNFormDateInputV2
               {...dateOfAvailmentField}
               isFormComponent
               useCustomLabel={true}
             /> */}
             <MNFormTextArea {...chiefComplaintField} isFormComponent />
-            {loaRequestType?.value === "procedure" && (
+            {loaRequestType?.name?.toLowerCase() === "procedure" && (
               <>
                 {/* <MNFormSelectInput
                   {...procedureField}
@@ -362,7 +358,7 @@ const LoaConsultationRequest = ({
           className={!isMobile ? "desktop-continue-button" : ""}
           disabled={
             !isFormValid ||
-            (loaRequestType?.value === "procedure" && isUploading)
+            (loaRequestType?.name?.toLowerCase() === "procedure" && isUploading)
             // changeProcedureType
           }
           onClick={() => {

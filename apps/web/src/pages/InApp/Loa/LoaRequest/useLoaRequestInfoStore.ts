@@ -1,6 +1,7 @@
 import { createWithEqualityFn } from "zustand/traditional";
-import { LoaType } from "./dummy";
+// import { LoaType } from "./dummy";
 import { SubmitLoaRequest } from "services/loa-reimbursement/loaRequest";
+import { Coverage } from "types/Loa/Loa";
 
 export interface LoaRequestor {
   accountType: string;
@@ -11,8 +12,10 @@ export interface LoaRequestor {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   principalId: string;
+  accountCode?: string;
+  cardNo?: string;
 }
 
 export interface LoaRequestInfoType {
@@ -58,7 +61,7 @@ export interface iGetLoaPayorInfo {
       code: string;
       description: string;
       addOn: string;
-    }
+    };
     accountType: string;
     mobileNumber: string;
     emailAddress: string;
@@ -85,7 +88,7 @@ export interface iSubmitLoaForm extends LoaRequestInfoType {
       code: string;
       description: string;
       addOn: string;
-    }
+    };
     accountType: string;
     mobileNumber: string;
     emailAddress: string;
@@ -116,8 +119,8 @@ export interface State {
   confirmDetailsInfo: iGetLoaPayorInfo | null;
   setConfirmDetailsInfo: (summary: iGetLoaPayorInfo) => void;
 
-  loaRequestType: LoaType | null;
-  setLoaRequestType: (summary: LoaType) => void;
+  loaRequestType: Coverage | null;
+  setLoaRequestType: (summary: Coverage) => void;
 
   generateIsClicked: boolean;
   setGenerateIsClicked: (generateIsClicked: boolean) => void;
@@ -136,7 +139,7 @@ export interface State {
 
   changeProcedureType: boolean;
   setChangeProcedureType: (changeProcedureType: boolean) => void;
-  
+
   loaCurrentStep: number;
   setLoaCurrentStep: (loaCurrentStep: number) => void;
 

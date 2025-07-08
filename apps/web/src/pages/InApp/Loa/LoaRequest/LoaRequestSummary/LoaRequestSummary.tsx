@@ -49,7 +49,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
-          requestType: formatToTitleCase(loaRequestType?.value) || "",
+          requestType: formatToTitleCase(loaRequestType?.name) || "",
           policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || "",
           externalMediflexId: isDependentAccount
             ? authUser?.profile?.id || ""
@@ -65,7 +65,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
           physicianName: loaRequestInfo?.physician || "",
           physicianSpecialization: loaRequestInfo?.specialization || "",
           amount: 0,
-          coverageCode: formatToTitleCase(loaRequestType?.title) || "",
+          coverageCode: formatToTitleCase(loaRequestType?.code) || "",
           planCode: confirmDetailsInfo?.cardInformation.plan?.code || "",
           accountCode: accountCode || "",
         },
@@ -134,12 +134,10 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
             <MNKeyValuePair
               className="custom-item"
               keyText={"LOA Request Type"}
-              value={
-                loaRequestType?.title === null ? "" : loaRequestType?.title
-              }
+              value={loaRequestType?.name === null ? "" : loaRequestType?.name}
               useCustomStyle={true}
             />
-            {loaRequestType?.value === "procedure" && (
+            {loaRequestType?.name?.toLowerCase() === "procedure" && (
               <MNKeyValuePair
                 className="custom-item"
                 keyText={"Selected Procedure"}
