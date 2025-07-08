@@ -42,7 +42,10 @@ const Profile = () => {
             showPagination={false}
           /> */}
           <div className="mn-card">
-          <PrincipalIds verifiedIds={filterVerifiedIds as iMemberLinkedId[]} />
+            <PrincipalIds
+              verifiedIds={filterVerifiedIds as iMemberLinkedId[]}
+              hideVerifyId={true}
+            />
           </div>
         </div>
       </div>

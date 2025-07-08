@@ -22,7 +22,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   const { isOona } = useSubdomainStore();
   const breakpoint = useBreakpoint();
   const {
-    reimbursementRequestor,
+    // reimbursementRequestor,
     setReimbursementRequestor,
     setSelectedExternalId,
     reimbursementCurrentStep,
@@ -54,7 +54,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   }, [memberAccountDetails]);
 
   const handleNext = () => {
-    if (selectedIndex !== null && !reimbursementRequestor) {
+    if (selectedIndex !== null) {
       setReimbursementCurrentStep(1);
       setReimbursementTotalSteps(5);
     }
