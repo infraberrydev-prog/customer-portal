@@ -296,12 +296,12 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   };
 
   return (
-    <div className={`dependents-id-widget ${breakpoint}`}>
+    <div className={`principal-id-widget ${breakpoint}`}>
       {cards.map((card, index) => {
         return (
-          <div className="dependent-card-widget" key={index}>
+          <div className="principal-card-widget" key={index}>
             <div
-              className="dependent-card-container"
+              className="principal-card-container"
               onClick={() => {
                 // if (card.externalId) {
                 //   handleClickDetails(index);
@@ -342,7 +342,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 </>
               )}
             </div>
-            <div className="dependent-widget">
+            <div className="principal-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
