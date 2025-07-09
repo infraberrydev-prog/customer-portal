@@ -149,7 +149,8 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
               <div className="profile-details-subtitle">
                 Other IDs
               </div>
-              <MNButton
+              {cards.length > 0 && (
+                <MNButton
                 className="add-ids-btn"
                 fill="outline"
                 color="primary"
@@ -164,6 +165,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
                   Link an ID
                 </>
               </MNButton>
+              )}
             </div>
           </div>
 
