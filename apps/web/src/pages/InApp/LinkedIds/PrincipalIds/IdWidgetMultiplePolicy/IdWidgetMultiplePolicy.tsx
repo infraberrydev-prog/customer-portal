@@ -9,13 +9,15 @@ import { iPrincipalMultipleId } from "types/User/users";
 import { maskNumber } from "utils/lib/common";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useAuthStore } from "stores/global/auth";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 // import { useMNPagination } from "utils/hooks/useMNPagination";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
+import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 
 interface IdWidgetProps {
   cards: iPrincipalMultipleId[];
@@ -24,135 +26,9 @@ interface IdWidgetProps {
 const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const { authUser, authMultiplePolicy, isPayor } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
-
-  // const { page } = useMNPagination();
-
-  // const transform = useMemo(() => {
-  //   if (!authMultiplePolicy) return [];
-
-  //   return authMultiplePolicy
-  //     .map((policy) => {
-  //       const mediflex = policy.mediflexId
-  //         ? {
-  //             faceUrl: "",
-  //             id: policy.mediflexId.cardNumber,
-  //             firstName: "",
-  //             middleName: "",
-  //             lastName: "",
-  //             suffix: "",
-  //             cardNumber: policy.mediflexId.cardNumber,
-  //             gender: policy.mediflexId.personalInfo?.gender ?? "",
-  //             dateOfBirth: policy.mediflexId.personalInfo?.dateOfBirth ?? "",
-  //             streetAddress: "",
-  //             barangay: "",
-  //             cityMunicipality: "",
-  //             province: "",
-  //             zipCode: "",
-  //             emailAddress: "",
-  //             mobileNumber: "",
-  //             eSign: "",
-  //             employmentCompany: "",
-  //             employeeNumber: "",
-  //             employeePosition: "",
-  //             dateHired: "",
-  //             employmentType: "",
-  //             orgContactNumber: "",
-  //             orgAddress: "",
-  //             authorizedESig: "",
-  //             authorizedSignatory: "",
-  //             logoUrl: "",
-  //             watermarkLogoUrl: "",
-  //             emergencyName: "",
-  //             emergencyAddress: "",
-  //             emergencyMobileNumber: "",
-  //             verifiedIds: [],
-  //             dateIssued: policy.mediflexId.dateIssued || "",
-  //             payor: "MEDIFLEX",
-  //             accountNumber: memberAccountDetails?.accountNumber || "-",
-  //             accountType: memberAccountDetails?.accountType || "-",
-  //             principalName: memberAccountDetails?.principalName || "",
-  //             policyNumber:
-  //               memberAccountDetails?.policyNumber?.toString() || "-",
-  //             showID: policy.mediflexId.cardNumber,
-  //             nameOnCard: policy.mediflexId.personalInfo?.nameOnCard ?? "",
-  //             coverageStartDate: memberAccountDetails?.coverageStartDate || "-",
-  //             coverageEndDate: memberAccountDetails?.coverageEndDate || "-",
-  //             maximumCoverageLimit:
-  //               memberAccountDetails?.maxCoverageLimit?.toString() || "-",
-  //             plan: {
-  //               code: memberAccountDetails?.plan?.code || "-",
-  //               description: memberAccountDetails?.plan?.description || "-",
-  //               addOn: memberAccountDetails?.plan?.addOn || "-",
-  //             },
-  //             dependents: memberAccountDetails?.dependentNames || [],
-  //           }
-  //         : null;
-
-  //       const payorIds =
-  //         policy.payorId?.map((item) => ({
-  //           faceUrl: "",
-  //           id: item.cardNumber,
-  //           firstName: "",
-  //           middleName: "",
-  //           lastName: "",
-  //           suffix: "",
-  //           cardNumber: item.cardNumber,
-  //           gender: item.memberInfo?.gender ?? "",
-  //           dateOfBirth: item.memberInfo?.dateOfBirth ?? "",
-  //           streetAddress: "",
-  //           barangay: "",
-  //           cityMunicipality: "",
-  //           province: "",
-  //           zipCode: "",
-  //           emailAddress: "",
-  //           mobileNumber: "",
-  //           eSign: "",
-  //           employmentCompany: "",
-  //           employeeNumber: "",
-  //           employeePosition: "",
-  //           dateHired: "",
-  //           employmentType: "",
-  //           orgContactNumber: "",
-  //           orgAddress: "",
-  //           authorizedESig: "",
-  //           authorizedSignatory: "",
-  //           logoUrl: "",
-  //           watermarkLogoUrl: "",
-  //           emergencyName: "",
-  //           emergencyAddress: "",
-  //           emergencyMobileNumber: "",
-  //           verifiedIds: [],
-  //           dateIssued: "",
-  //           payor: item.type === "OONA" ? "OONA INSURANCE" : item.type,
-  //           accountNumber: item.benefitsInformation?.policyNo ?? "",
-  //           accountType: item.benefitsInformation?.accountType ?? "",
-  //           principalName: item.benefitsInformation?.principalName ?? "",
-  //           policyNumber: item.benefitsInformation?.policyNo ?? "",
-  //           showID: item.cardNumber,
-  //           plan: {
-  //             code: item.benefitsInformation?.plan?.code ?? "",
-  //             description: item.benefitsInformation?.plan?.description ?? "",
-  //             addOn: item.benefitsInformation?.plan?.addOn ?? "",
-  //           },
-  //           coverageStartDate:
-  //             item.benefitsInformation?.coverageStartDate ?? "",
-  //           coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
-  //           maximumCoverageLimit:
-  //             item.benefitsInformation?.maximumCoverageLimit ?? "",
-  //           nameOnCard: item.memberInfo?.nameOnCard ?? "",
-  //           dependents: item.benefitsInformation?.dependents || [],
-  //         })) ?? [];
-
-  //       return !isPayor ? [mediflex].filter(Boolean) : payorIds;
-
-  //       // console.log(mediflex, "");
-  //       // return [mediflex];
-  //     })
-  //     .flat();
-  // }, [authMultiplePolicy, memberAccountDetails]);
 
   const transform = useMemo(() => {
     if (!authMultiplePolicy) return [];
@@ -271,24 +147,94 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         dependents: item.benefitsInformation?.dependents || [],
         relationship: item.benefitsInformation?.relationship || "",
       })) ?? [];
+    
+      const phiIDs = cards
+        ?.filter((item) => item.type === "PHI")
+        .map((item) => ({
+          faceUrl: "",
+          id: item.idNo || "",
+          payorType: item.type || "",
+          firstName: "",
+          middleName: "",
+          lastName: "",
+          suffix: "",
+          cardNumber: item.idNo || "",
+          gender: "",
+          dateOfBirth: "",
+          streetAddress: "",
+          barangay: "",
+          cityMunicipality: "",
+          province: "",
+          zipCode: "",
+          emailAddress: "",
+          mobileNumber: "",
+          eSign: "",
+          employmentCompany: "",
+          employeeNumber: "",
+          employeePosition: "",
+          dateHired: "",
+          employmentType: "",
+          orgContactNumber: "",
+          orgAddress: "",
+          authorizedESig: "",
+          authorizedSignatory: "",
+          logoUrl: "",
+          watermarkLogoUrl: "",
+          emergencyName: "",
+          emergencyAddress: "",
+          emergencyMobileNumber: "",
+          verifiedIds: [],
+          dateIssued: item.dateVerified || "",
+          payor: item.description || "PHI",
+          accountNumber: item.accountNumber || "-",
+          accountType: "OtherCard",
+          principalName: "",
+          policyNumber: "-",
+          showID: item.idNo || "",
+          nameOnCard: item.nameOnCard || "",
+          coverageStartDate: "",
+          coverageEndDate: "",
+          maximumCoverageLimit: "",
+          plan: {
+            code: "",
+            description: "",
+            addOn: "",
+          },
+          dependents: [],
+          relationship: "",
+          frontSrc: item.frontIdUrl || "",
+        })) ?? [];
 
-    return !isPayor ? [mediflex, ...payorIds] : payorIds;
+    return !isPayor
+      ? [mediflex, ...payorIds, ...phiIDs].filter(Boolean)
+      : [...payorIds, ...phiIDs].filter(Boolean);
   }, [authMultiplePolicy, memberAccountDetails]);
 
-  const handleClickDetails = () => {
+  const handleClickDetails = (selectedIndex: number) => {
     //const cardsPerPage = 3; // Since we're showing 3 cards per page
     // const actualIndex = (page - 1) * cardsPerPage + selectedIndex;
-    const transformedCards = cards.map((card) => ({
-      ...card,
-      type: "MemberCard" as const,
-    }));
+    const transformedCards = cards.map(card => {
+      if (card.type === "PHI") {
+        return {
+          ...card,
+          type: "OtherCard" as CardTypes,
+          frontSrc: card.frontIdUrl || "",
+          backSrc: card.backIdUrl || "",
+        };
+      } else {
+        return {
+          ...card,
+          type: "MemberCard" as CardTypes,
+        };
+      }
+    });
 
     showDialog({
       dialogComponent: (
         <MNViewMemberCardDetails
           cards={transformedCards}
           memberDataArray={transform.filter((item) => item !== null)}
-          //initialIndex={actualIndex + 1}
+          initialIndex={selectedIndex + 1}
         />
       ),
       hideCloseBtn: true,
@@ -296,17 +242,17 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   };
 
   return (
-    <div className={`dependents-id-widget ${breakpoint}`}>
+    <div className={`principal-id-widget ${breakpoint}`}>
       {cards.map((card, index) => {
         return (
-          <div className="dependent-card-widget" key={index}>
+          <div className="principal-card-widget" key={index}>
             <div
-              className="dependent-card-container"
+              className="principal-card-container"
               onClick={() => {
                 // if (card.externalId) {
                 //   handleClickDetails(index);
                 // }
-                handleClickDetails();
+                handleClickDetails(index);
               }}
             >
               {card.type !== "PHI" ? (
@@ -342,21 +288,23 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 </>
               )}
             </div>
-            <div className="dependent-widget">
+            <div className="principal-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
-                    {card.description &&
-                    !isEmpty(authUser?.employmentInformation)
-                      ? card.description
-                      : authUser &&
-                        authUser?.accountDetails &&
-                        authUser?.accountDetails?.payor
-                      ? 
-                      card.type === "PHI" ?
-                      card.description + " ID" :
-                      authUser?.accountDetails?.payor?.description
-                      : authUser?.account.name}
+                    {card.type === "" ? 
+                      "Mediflex ID"
+                      : card.description &&
+                      !isEmpty(authUser?.employmentInformation)
+                        ? card.description
+                        : authUser &&
+                          authUser?.accountDetails &&
+                          authUser?.accountDetails?.payor
+                        ? 
+                        card.type === "PHI" ?
+                        card.description + " ID" :
+                        authUser?.accountDetails?.payor?.description
+                        : authUser?.account.name}
                   </IonLabel>
                   {/* {card.dateVerified && (
                     <div className="di-verified">
@@ -395,14 +343,14 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 {(card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
-                      keyText={isOona ? "Policy Number" : "Account Number"}
+                      keyText={card.type === "" ? "Account Number" : "Policy Number"}
                       value={
-                        isOona
-                          ? card.policyNumber && !isEmpty(card.policyNumber)
-                            ? card.policyNumber
+                        card.type === ""
+                          ? card.accountNumber && !isEmpty(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
-                          : card.accountNumber && !isEmpty(card.accountNumber)
-                          ? maskNumber(card.accountNumber)
+                          : card.policyNumber && !isEmpty(card.policyNumber)
+                          ? maskNumber(card.policyNumber)
                           : "-"
                       }
                     />
@@ -419,6 +367,31 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       : "-"
                   }
                 />
+                {card.type === "PHI" && (
+                  <div className="mn-flex column gap-8">
+                    <div className="id-card-photo-display">
+                      ID Photos
+                    </div>
+                    <div className="mn-flex gap-8 id-photo">
+                      {card.frontIdUrl &&
+                        !isEmpty(card.frontIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={card.frontIdUrl || ""}
+                            title={card.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                      {card.backIdUrl &&
+                        !isEmpty(card.backIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={card.backIdUrl || ""}
+                            title={card.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

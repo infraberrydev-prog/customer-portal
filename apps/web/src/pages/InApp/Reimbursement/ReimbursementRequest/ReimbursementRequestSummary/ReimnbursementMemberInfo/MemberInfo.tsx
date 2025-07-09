@@ -113,7 +113,7 @@ const MemberInfo = ({ type }: { type: string }) => {
           <MNKeyValuePair
             className="row-item mn-flex gap-8 no-ellipsis"
             keyText={"Plan"}
-            value={formatToTitleCase(card?.plan?.description)}
+            value={(card?.plan?.description)?.toUpperCase()}
           />
           <MNKeyValuePair
             className="row-item mn-flex gap-8 no-ellipsis"
