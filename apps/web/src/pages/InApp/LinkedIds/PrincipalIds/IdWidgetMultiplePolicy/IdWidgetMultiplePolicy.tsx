@@ -16,6 +16,7 @@ import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 // import { useMNPagination } from "utils/hooks/useMNPagination";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 
 interface IdWidgetProps {
   cards: iPrincipalMultipleId[];
@@ -421,6 +422,31 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       : "-"
                   }
                 />
+                {card.type === "PHI" && (
+                  <div className="mn-flex column gap-8">
+                    <div className="id-card-photo-display">
+                      ID Photos
+                    </div>
+                    <div className="mn-flex gap-8 id-photo">
+                      {card.frontIdUrl &&
+                        !isEmpty(card.frontIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={card.frontIdUrl || ""}
+                            title={card.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                      {card.backIdUrl &&
+                        !isEmpty(card.backIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={card.backIdUrl || ""}
+                            title={card.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
