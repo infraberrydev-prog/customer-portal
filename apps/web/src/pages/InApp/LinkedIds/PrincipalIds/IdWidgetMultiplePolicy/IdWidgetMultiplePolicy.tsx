@@ -275,7 +275,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
     return !isPayor ? [mediflex, ...payorIds] : payorIds;
   }, [authMultiplePolicy, memberAccountDetails]);
 
-  const handleClickDetails = () => {
+  const handleClickDetails = (selectedIndex: number) => {
     //const cardsPerPage = 3; // Since we're showing 3 cards per page
     // const actualIndex = (page - 1) * cardsPerPage + selectedIndex;
     const transformedCards = cards.map((card) => ({
@@ -288,7 +288,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         <MNViewMemberCardDetails
           cards={transformedCards}
           memberDataArray={transform.filter((item) => item !== null)}
-          //initialIndex={actualIndex + 1}
+          initialIndex={selectedIndex + 1}
         />
       ),
       hideCloseBtn: true,
@@ -306,7 +306,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 // if (card.externalId) {
                 //   handleClickDetails(index);
                 // }
-                handleClickDetails();
+                handleClickDetails(index);
               }}
             >
               {card.type !== "PHI" ? (
