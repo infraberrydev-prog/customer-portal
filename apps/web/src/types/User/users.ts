@@ -463,6 +463,7 @@ export interface iPayorIdInfo {
   dateIssued: string;
   memberInfo: iMultipleMemberInfo;
   benefitsInformation?: iMultipleBenefitsInfo;
+  dateVerified?: string;
 }
 
 export interface iMultipleMemberInfo {

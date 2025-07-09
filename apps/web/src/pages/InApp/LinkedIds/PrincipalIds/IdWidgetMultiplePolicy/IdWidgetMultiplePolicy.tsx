@@ -9,13 +9,14 @@ import { iPrincipalMultipleId } from "types/User/users";
 import { maskNumber } from "utils/lib/common";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useAuthStore } from "stores/global/auth";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 // import { useMNPagination } from "utils/hooks/useMNPagination";
+import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 
 interface IdWidgetProps {
   cards: iPrincipalMultipleId[];
@@ -24,7 +25,7 @@ interface IdWidgetProps {
 const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const { authUser, authMultiplePolicy, isPayor } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
 
@@ -296,12 +297,12 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   };
 
   return (
-    <div className={`dependents-id-widget ${breakpoint}`}>
+    <div className={`principal-id-widget ${breakpoint}`}>
       {cards.map((card, index) => {
         return (
-          <div className="dependent-card-widget" key={index}>
+          <div className="principal-card-widget" key={index}>
             <div
-              className="dependent-card-container"
+              className="principal-card-container"
               onClick={() => {
                 // if (card.externalId) {
                 //   handleClickDetails(index);
@@ -342,21 +343,23 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 </>
               )}
             </div>
-            <div className="dependent-widget">
+            <div className="principal-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
-                    {card.description &&
-                    !isEmpty(authUser?.employmentInformation)
-                      ? card.description
-                      : authUser &&
-                        authUser?.accountDetails &&
-                        authUser?.accountDetails?.payor
-                      ? 
-                      card.type === "PHI" ?
-                      card.description + " ID" :
-                      authUser?.accountDetails?.payor?.description
-                      : authUser?.account.name}
+                    {card.type === "" ? 
+                      "Mediflex ID"
+                      : card.description &&
+                      !isEmpty(authUser?.employmentInformation)
+                        ? card.description
+                        : authUser &&
+                          authUser?.accountDetails &&
+                          authUser?.accountDetails?.payor
+                        ? 
+                        card.type === "PHI" ?
+                        card.description + " ID" :
+                        authUser?.accountDetails?.payor?.description
+                        : authUser?.account.name}
                   </IonLabel>
                   {/* {card.dateVerified && (
                     <div className="di-verified">
@@ -395,14 +398,14 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 {(card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
-                      keyText={isOona ? "Policy Number" : "Account Number"}
+                      keyText={card.type === "" ? "Account Number" : "Policy Number"}
                       value={
-                        isOona
-                          ? card.policyNumber && !isEmpty(card.policyNumber)
-                            ? card.policyNumber
+                        card.type === ""
+                          ? card.accountNumber && !isEmpty(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
-                          : card.accountNumber && !isEmpty(card.accountNumber)
-                          ? maskNumber(card.accountNumber)
+                          : card.policyNumber && !isEmpty(card.policyNumber)
+                          ? maskNumber(card.policyNumber)
                           : "-"
                       }
                     />
@@ -419,6 +422,31 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       : "-"
                   }
                 />
+                {card.type === "PHI" && (
+                  <div className="mn-flex column gap-8">
+                    <div className="id-card-photo-display">
+                      ID Photos
+                    </div>
+                    <div className="mn-flex gap-8 id-photo">
+                      {card.frontIdUrl &&
+                        !isEmpty(card.frontIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={card.frontIdUrl || ""}
+                            title={card.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                      {card.backIdUrl &&
+                        !isEmpty(card.backIdUrl) && (
+                          <MNThumbnailPhotoPreview
+                            image={card.backIdUrl || ""}
+                            title={card.description}
+                            className="profile-image-thumbnails"
+                          />
+                        )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
