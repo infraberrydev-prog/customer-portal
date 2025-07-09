@@ -168,6 +168,8 @@ const ReimbursementRequestSummary = ({
             ].join(" ") || "",
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
+        planDescription:
+          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description || "",
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
@@ -208,6 +210,8 @@ const ReimbursementRequestSummary = ({
             ].join(" ") || "",
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
+        planDescription:
+          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description || "",
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",

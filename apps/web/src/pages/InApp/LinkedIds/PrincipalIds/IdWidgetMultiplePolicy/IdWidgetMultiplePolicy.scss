@@ -1,4 +1,4 @@
-.dependents-id-widget {
+.principal-id-widget {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7,11 +7,11 @@
   width: 100%;
   &.mobile,
   &.tablet {
-    .dependent-card-widget {
+    .principal-card-widget {
       flex-direction: column;
       align-items: center;
       width: 100%;
-      .dependent-card-container {
+      .principal-card-container {
         width: 100%;
         height: 100%;
         border-radius: 10px;
@@ -22,16 +22,17 @@
           height: 180px;
         }
       }
-      .dependent-widget {
+      .principal-widget {
         width: 100%;
         .di-details-contents {
+          display: flex;
           flex-direction: column;
         }
       }
     }
   }
   &.mobile {
-    .dependent-card-widget {
+    .principal-card-widget {
       .di-id-label {
         width: 61%;
         flex-grow: 1;
@@ -46,8 +47,8 @@
     }
   }
   &.tablet {
-    .dependent-card-widget {
-      .dependent-card-container {
+    .principal-card-widget {
+      .principal-card-container {
         .mediflex-card-content {
           min-width: 290px;
           max-width: 300px;
@@ -55,14 +56,15 @@
       }
     }
   }
-  .dependent-card-widget {
+  .principal-card-widget {
     display: flex;
     align-items: center;
     gap: 16px;
     width: 100%;
-    height: 100%;
-    .dependent-card-container {
-      // width: 248px;
+    // height: 100%;
+    max-height: 150px;
+    .principal-card-container {
+      width: 248px;
       flex-shrink: 0;
       width: 100%;
       min-width: 200px;
@@ -71,7 +73,7 @@
       border-radius: 10px;
     }
 
-    .dependent-widget {
+    .principal-widget {
       flex: 1 1 auto;
       min-width: 0;
       max-width: 100%;
@@ -134,12 +136,22 @@
         }
       }
       .di-details-contents {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); // or 4 if thumbnails included
         gap: 16px;
-        // flex: 1;
-        // width: 100%;
+        align-items: start;
         .mn-key-pair-container {
           width: 100%;
+        }
+        .mn-flex.column.gap-8 {
+          display: flex;
+          column-gap: 10px;
+          width: 100%;
+          max-width: 250px;
+          .id-card-photo-display {
+            color: #60656d;
+            font-size: 14px;
+          }
         }
       }
     }
