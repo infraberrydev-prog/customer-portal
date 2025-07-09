@@ -20,6 +20,7 @@ import {
   RequestReimbursementIcon,
   NoResultsLoaReimbursement,
   NoLoaFound,
+  RequestReimbursementIconDisabled,
 } from "assets/index";
 // import {  NoLoaFound, } from "assets/index";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
@@ -185,7 +186,7 @@ const ReimbursementTable = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
-  const { authUser } = useAuthStore();
+  const { authUser, userAllowedUrls } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useReimbursementTableStore();
@@ -346,12 +347,21 @@ const ReimbursementTable = () => {
     };
   }, []);
 
+  const isRequestBtnDisabled = !userAllowedUrls.includes(
+    ROUTES_URL.reimbursement.request
+  );
+  const requestBtnIconClass = "reimbursement-request-icon";
   const renderRequestButton = (
     <MNButton
       className={`reimbursement-button ${breakpoint}`}
       onClick={() => goTo(ROUTES_URL.reimbursement.request)}
+      disabled={!userAllowedUrls.includes(ROUTES_URL.reimbursement.request)}
     >
-      <RequestReimbursementIcon className="reimbursement-request-icon" />
+      {isRequestBtnDisabled ? (
+        <RequestReimbursementIconDisabled className={requestBtnIconClass} />
+      ) : (
+        <RequestReimbursementIcon className={requestBtnIconClass} />
+      )}
       Request Reimbursement
     </MNButton>
   );

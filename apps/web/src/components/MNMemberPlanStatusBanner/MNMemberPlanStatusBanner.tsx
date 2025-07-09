@@ -6,22 +6,25 @@ import { ReactNode } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { MemberPlanStatusType } from "types/Global/constants";
 import { iPayorIdInfo } from "types/User/users";
+import { useCustomerServiceEmailByPayor } from "utils/hooks/usePayor";
 
 // TODO: Need to refactor with window period banner (create base banner component)
 
-// TODO: Should be in the BE as it depends on the payor
-const OONA_PAYOR_EMAIL_ADDRESS = "customerservice@oona.ph";
-
 const STATUS_MESSAGE_MAP: Record<
   MemberPlanStatusType,
-  (plan: string, policyNo: string, expiryDate?: string) => ReactNode
+  (
+    plan: string,
+    policyNo: string,
+    email?: string,
+    expiryDate?: string
+  ) => ReactNode
 > = {
-  S: (plan, policyNo) => (
+  S: (plan, policyNo, email) => (
     <>
       Your <span className="label-highlight">{plan}</span> under{" "}
       <span className="label-highlight">Policy No. {policyNo}</span> has been
       suspended. To reactivate your policy, please contact{" "}
-      <span className="label-highlight">{OONA_PAYOR_EMAIL_ADDRESS}</span>
+      <span className="label-highlight">{email}</span>
     </>
   ),
 
@@ -48,6 +51,7 @@ interface iProps {
 
 const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
   const { authMultiplePolicy } = useAuthStore();
+  const customerServiceEmail = useCustomerServiceEmailByPayor();
 
   const payorIds: iPayorIdInfo[] = authMultiplePolicy
     ? authMultiplePolicy[0].payorId
@@ -73,7 +77,11 @@ const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
           >
             <IonIcon src={warningOutline} className="warning-icon" />
             <IonLabel>
-              {getMessage(benefitsInfo.plan.description, benefitsInfo.policyNo)}
+              {getMessage(
+                benefitsInfo.plan.description,
+                benefitsInfo.policyNo,
+                customerServiceEmail
+              )}
             </IonLabel>
           </div>
         </div>

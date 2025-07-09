@@ -29,6 +29,7 @@ import {
   LoaIcon,
   LoaIconDisabled,
   LinkIdIcon,
+  ReimbursementIconDisabled,
 } from "assets/index";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
@@ -86,6 +87,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
     title: "Request Reimbursement",
     url: ROUTES_URL.reimbursement.request,
     logo: ReimbursementIcon,
+    logoDisabled: ReimbursementIconDisabled,
   },
   {
     title: "Request LOA",
@@ -105,6 +107,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
     title: "Request Reimbursement",
     url: ROUTES_URL.reimbursement.request,
     logo: ReimbursementIcon,
+    logoDisabled: ReimbursementIconDisabled,
   },
   {
     title: "Request LOA",
@@ -116,6 +119,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
     title: "Submit Other Claims",
     url: ROUTES_URL.external.submitOtherClaims,
     logo: LoaIcon,
+    logoDisabled: LoaIconDisabled,
   },
   {
     title: "Link IDs",

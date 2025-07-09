@@ -1,6 +1,7 @@
 import { IonLabel, IonSearchbar } from "@ionic/react";
 import {
   LoaRequestIcon,
+  LoaRequestIconDisabled,
   NoLoaFound,
   NoResultsLoaReimbursement,
   // NoResultsLoaReimbursement,
@@ -106,7 +107,7 @@ const LoaTable = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
-  const { authUser } = useAuthStore();
+  const { authUser, userAllowedUrls } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
     useLoaTableStore();
@@ -260,12 +261,21 @@ const LoaTable = () => {
     />
   );
 
+  const isRequestBtnDisabled = !userAllowedUrls.includes(
+    ROUTES_URL.loa.request
+  );
+  const requestBtnIconClass = "loa-request-icon";
   const requestButton = (
     <MNButton
       className={`loa-button ${breakpoint}`}
       onClick={() => goTo(ROUTES_URL.loa.request)}
+      disabled={isRequestBtnDisabled}
     >
-      <LoaRequestIcon className="loa-request-icon" />
+      {isRequestBtnDisabled ? (
+        <LoaRequestIconDisabled className={requestBtnIconClass} />
+      ) : (
+        <LoaRequestIcon className={requestBtnIconClass} />
+      )}
       Request LOA
     </MNButton>
   );

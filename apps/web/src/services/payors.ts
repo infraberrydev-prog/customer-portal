@@ -2,6 +2,7 @@ import { iReimbursementResponse } from "types/Reimbursement/Reimbursement";
 import { doGet, doPost, getRequestHeaders } from "../api/api";
 import { iApiResponse, iAppConfigSettings } from "../types/Global/global";
 import { iPlan } from "utils/lib/planUtils";
+import { MemberPlanStatusType } from "types/Global/constants";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -14,6 +15,7 @@ export interface iMemberDetailsResponse {
   plan: iPlan;
   principalId: string;
   accountCode: string;
+  policyStatus: MemberPlanStatusType;
 }
 
 export const getAppConfig = async ({ payorCode }: { payorCode: string }) => {

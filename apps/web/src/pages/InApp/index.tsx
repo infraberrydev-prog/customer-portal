@@ -29,6 +29,7 @@ import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMen
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import ROUTES_URL from "routes/constants/routes";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
+import { usePlanStatus } from "utils/hooks/usePlanStatus";
 
 interface iInApp {
   children: React.ReactNode;
@@ -47,6 +48,11 @@ const InApp: FC<iInApp> = ({ children }) => {
   } = useAuthStore();
   const { validSubDomain } = useSubdomainValidator();
   const { isAllPlansInWindowPeriod } = useWindowPeriodByAuth();
+  const {
+    isAllPlanSuspended,
+    isAllPlanCancelled,
+    isAllPlanCancelledOrSuspended,
+  } = usePlanStatus();
 
   useEffect(() => {
     const newIsPayor = !!validSubDomain;
@@ -108,10 +114,27 @@ const InApp: FC<iInApp> = ({ children }) => {
       ROUTES_URL.loa.view,
       ROUTES_URL.loa.viewDetails,
     ];
+
+    // Get not allowed URLs based on the window period and plan status
+    type UrlChecker = (url: string) => boolean;
+    const notAllowedCheckers: UrlChecker[] = [
+      (url) => isAllPlansInWindowPeriod && LOA_URL.includes(url),
+      (url) =>
+        isAllPlanSuspended &&
+        [
+          ROUTES_URL.reimbursement.request,
+          ROUTES_URL.loa.request,
+          ROUTES_URL.external.submitOtherClaims,
+        ].includes(url),
+      (url) => isAllPlanCancelled && LOA_URL.includes(url),
+      (url) =>
+        isAllPlanCancelledOrSuspended && [ROUTES_URL.loa.request].includes(url),
+    ];
+
     setSideMenuItems(
       isPayor
         ? PAYOR_NAV_ITEMS.map((item) => {
-            if (item.url === ROUTES_URL.loa.view && isAllPlansInWindowPeriod) {
+            if (notAllowedCheckers.some((check) => check(item.url))) {
               return { ...item, ...{ disabled: true } };
             }
             return item;
@@ -122,11 +145,17 @@ const InApp: FC<iInApp> = ({ children }) => {
     setUserAllowedUrls(
       isPayor
         ? PAYOR_ALLOWED_URLS.filter(
-            (item) => !LOA_URL.includes(item) || !isAllPlansInWindowPeriod
+            (item) => !notAllowedCheckers.some((check) => check(item))
           )
         : EMPLOYEE_ALLOWED_URLS
     );
-  }, [isPayor, isAllPlansInWindowPeriod]);
+  }, [
+    isPayor,
+    isAllPlansInWindowPeriod,
+    isAllPlanSuspended,
+    isAllPlanCancelled,
+    isAllPlanCancelledOrSuspended,
+  ]);
 
   return (
     <>

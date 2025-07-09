@@ -10,7 +10,11 @@ import { getMembers } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
 import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
+import {
+  isPlanCancelled,
+  isPlanSuspended,
+  isPlanUnderWindowPeriod,
+} from "utils/lib/planUtils";
 
 interface LoaHomeProps {
   updateSwiperHeight?: () => void;
@@ -74,7 +78,12 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
       <div className="mn-flex gap-16 column">
         {Array.isArray(memberAccountDetails) &&
           memberAccountDetails?.map((person, index) => {
-            if (isPlanUnderWindowPeriod(person.plan)) return <></>;
+            if (
+              isPlanUnderWindowPeriod(person.plan) ||
+              isPlanSuspended(person.policyStatus) ||
+              isPlanCancelled(person.policyStatus)
+            )
+              return <></>;
             return (
               <MNButton
                 key={index}
