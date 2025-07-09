@@ -177,15 +177,13 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                         </IonLabel>
                         {!isEmpty(data?.dependents) ? (
                           <>
-                            {memberAccountDetails?.dependentNames.map(
-                              (name, index) => (
-                                <KeyValuePair
-                                  keyText=""
-                                  value={formatToTitleCase(name) || "--"}
-                                  key={index}
-                                />
-                              )
-                            )}
+                            {data?.dependents?.map((name, index) => (
+                              <KeyValuePair
+                                keyText=""
+                                value={formatToTitleCase(name) || "--"}
+                                key={index}
+                              />
+                            ))}
                           </>
                         ) : (
                           <div>-</div>
