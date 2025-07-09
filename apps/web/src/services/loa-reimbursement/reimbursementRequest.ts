@@ -47,6 +47,7 @@ export interface SubmitReimbursementBERequest {
   patientExternalId: string;
   patientName: string;
   planCode: string;
+  planDescription: string;
   hmoCardNumber: string;
   accountType: string;
   mobileNumber: string;
