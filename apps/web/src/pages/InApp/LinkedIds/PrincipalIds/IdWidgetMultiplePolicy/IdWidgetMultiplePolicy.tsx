@@ -9,7 +9,7 @@ import { iPrincipalMultipleId } from "types/User/users";
 import { maskNumber } from "utils/lib/common";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useAuthStore } from "stores/global/auth";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
@@ -24,7 +24,7 @@ interface IdWidgetProps {
 const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const { authUser, authMultiplePolicy, isPayor } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
 
@@ -346,17 +346,19 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
-                    {card.description &&
-                    !isEmpty(authUser?.employmentInformation)
-                      ? card.description
-                      : authUser &&
-                        authUser?.accountDetails &&
-                        authUser?.accountDetails?.payor
-                      ? 
-                      card.type === "PHI" ?
-                      card.description + " ID" :
-                      authUser?.accountDetails?.payor?.description
-                      : authUser?.account.name}
+                    {card.type === "" ? 
+                      "Mediflex ID"
+                      : card.description &&
+                      !isEmpty(authUser?.employmentInformation)
+                        ? card.description
+                        : authUser &&
+                          authUser?.accountDetails &&
+                          authUser?.accountDetails?.payor
+                        ? 
+                        card.type === "PHI" ?
+                        card.description + " ID" :
+                        authUser?.accountDetails?.payor?.description
+                        : authUser?.account.name}
                   </IonLabel>
                   {/* {card.dateVerified && (
                     <div className="di-verified">
@@ -395,14 +397,14 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 {(card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
-                      keyText={isOona ? "Policy Number" : "Account Number"}
+                      keyText={card.type === "" ? "Account Number" : "Policy Number"}
                       value={
-                        isOona
-                          ? card.policyNumber && !isEmpty(card.policyNumber)
-                            ? card.policyNumber
+                        card.type === ""
+                          ? card.accountNumber && !isEmpty(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
-                          : card.accountNumber && !isEmpty(card.accountNumber)
-                          ? maskNumber(card.accountNumber)
+                          : card.policyNumber && !isEmpty(card.policyNumber)
+                          ? maskNumber(card.policyNumber)
                           : "-"
                       }
                     />
