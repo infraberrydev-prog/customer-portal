@@ -79,7 +79,7 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
         {Array.isArray(memberAccountDetails) &&
           memberAccountDetails?.map((person, index) => {
             if (
-              isPlanUnderWindowPeriod(person.plan) ||
+              isPlanUnderWindowPeriod(person.plan, person.policyStatus) ||
               isPlanSuspended(person.policyStatus) ||
               isPlanCancelled(person.policyStatus)
             )

@@ -4,31 +4,33 @@ import { IonIcon, IonLabel } from "@ionic/react";
 import { warningOutline } from "ionicons/icons";
 import { ReactNode } from "react";
 import { useAuthStore } from "stores/global/auth";
-import { MemberPlanStatusType } from "types/Global/constants";
+import { MEMBER_PLAN_STATUS } from "types/Global/constants";
 import { iPayorIdInfo } from "types/User/users";
 import { useCustomerServiceEmailByPayor } from "utils/hooks/usePayor";
 
 // TODO: Need to refactor with window period banner (create base banner component)
 
+interface iStatusMessageContext {
+  plan: string;
+  policyNo: string;
+  expiryDate?: string;
+  email?: string;
+}
+
 const STATUS_MESSAGE_MAP: Record<
-  MemberPlanStatusType,
-  (
-    plan: string,
-    policyNo: string,
-    email?: string,
-    expiryDate?: string
-  ) => ReactNode
+  string,
+  (context: iStatusMessageContext) => ReactNode
 > = {
-  S: (plan, policyNo, email) => (
+  [MEMBER_PLAN_STATUS.SUSPENDED]: ({ plan, policyNo, email }) => (
     <>
       Your <span className="label-highlight">{plan}</span> under{" "}
       <span className="label-highlight">Policy No. {policyNo}</span> has been
       suspended. To reactivate your policy, please contact{" "}
-      <span className="label-highlight">{email}</span>
+      <span className="label-highlight">{email}</span>.
     </>
   ),
 
-  C: (plan, policyNo, expiryDate) => (
+  [MEMBER_PLAN_STATUS.CANCELLED]: ({ plan, policyNo, expiryDate }) => (
     <>
       Your <span className="label-highlight">{plan}</span> under{" "}
       <span className="label-highlight">Policy No. {policyNo}</span> has been
@@ -77,11 +79,11 @@ const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
           >
             <IonIcon src={warningOutline} className="warning-icon" />
             <IonLabel>
-              {getMessage(
-                benefitsInfo.plan.description,
-                benefitsInfo.policyNo,
-                customerServiceEmail
-              )}
+              {getMessage({
+                plan: benefitsInfo.plan.description,
+                policyNo: benefitsInfo.policyNo,
+                email: customerServiceEmail,
+              })}
             </IonLabel>
           </div>
         </div>

@@ -27,9 +27,9 @@ import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMen
 // import { isEmpty } from "lodash";
 // import { iSideMenuItem } from "../../types/Global/global";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
-import ROUTES_URL from "routes/constants/routes";
-import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 import { usePlanStatus } from "utils/hooks/usePlanStatus";
+import { MEMBER_PLAN_STATUS } from "types/Global/constants";
+import { getACLListByPlan } from "utils/lib/planUtils";
 
 interface iInApp {
   children: React.ReactNode;
@@ -47,11 +47,11 @@ const InApp: FC<iInApp> = ({ children }) => {
     isPayor,
   } = useAuthStore();
   const { validSubDomain } = useSubdomainValidator();
-  const { isAllPlansInWindowPeriod } = useWindowPeriodByAuth();
   const {
-    isAllPlanSuspended,
-    isAllPlanCancelled,
-    isAllPlanCancelledOrSuspended,
+    hasPlanSuspended,
+    hasPlanCancelled,
+    hasPlanWindowPeriod,
+    hasPlanActive,
   } = usePlanStatus();
 
   useEffect(() => {
@@ -109,32 +109,19 @@ const InApp: FC<iInApp> = ({ children }) => {
 
   // TODO: RBAC move this - handle the HR / EMPLOYEE items here
   useEffect(() => {
-    const LOA_URL = [
-      ROUTES_URL.loa.request,
-      ROUTES_URL.loa.view,
-      ROUTES_URL.loa.viewDetails,
-    ];
-
-    // Get not allowed URLs based on the window period and plan status
-    type UrlChecker = (url: string) => boolean;
-    const notAllowedCheckers: UrlChecker[] = [
-      (url) => isAllPlansInWindowPeriod && LOA_URL.includes(url),
-      (url) =>
-        isAllPlanSuspended &&
-        [
-          ROUTES_URL.reimbursement.request,
-          ROUTES_URL.loa.request,
-          ROUTES_URL.external.submitOtherClaims,
-        ].includes(url),
-      (url) => isAllPlanCancelled && LOA_URL.includes(url),
-      (url) =>
-        isAllPlanCancelledOrSuspended && [ROUTES_URL.loa.request].includes(url),
-    ];
+    const excludedUrlsByPlanStatus = getACLListByPlan(
+      [
+        hasPlanSuspended ? MEMBER_PLAN_STATUS.SUSPENDED : null,
+        hasPlanCancelled ? MEMBER_PLAN_STATUS.CANCELLED : null,
+        hasPlanWindowPeriod ? MEMBER_PLAN_STATUS.UNDER_WINDOW_PERIOD : null,
+        hasPlanActive ? MEMBER_PLAN_STATUS.ACTIVE : null,
+      ].filter((e) => !!e)
+    );
 
     setSideMenuItems(
       isPayor
         ? PAYOR_NAV_ITEMS.map((item) => {
-            if (notAllowedCheckers.some((check) => check(item.url))) {
+            if (excludedUrlsByPlanStatus.includes(item.url)) {
               return { ...item, ...{ disabled: true } };
             }
             return item;
@@ -145,16 +132,16 @@ const InApp: FC<iInApp> = ({ children }) => {
     setUserAllowedUrls(
       isPayor
         ? PAYOR_ALLOWED_URLS.filter(
-            (item) => !notAllowedCheckers.some((check) => check(item))
+            (item) => !excludedUrlsByPlanStatus.includes(item)
           )
         : EMPLOYEE_ALLOWED_URLS
     );
   }, [
     isPayor,
-    isAllPlansInWindowPeriod,
-    isAllPlanSuspended,
-    isAllPlanCancelled,
-    isAllPlanCancelledOrSuspended,
+    hasPlanSuspended,
+    hasPlanCancelled,
+    hasPlanWindowPeriod,
+    hasPlanActive,
   ]);
 
   return (

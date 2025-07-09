@@ -3,10 +3,10 @@ import "./MNWindowPeriodBanner.scss";
 import { IonIcon, IonLabel } from "@ionic/react";
 import { alertCircleOutline } from "ionicons/icons";
 import { addDay } from "utils/global";
-import { iPlanWithPolicyNo } from "utils/lib/planUtils";
+import { iPlanWithOtherData } from "utils/lib/planUtils";
 
 interface iWindowPeriodBannerProps {
-  plans: iPlanWithPolicyNo[];
+  plans: iPlanWithOtherData[];
   className?: string;
 }
 

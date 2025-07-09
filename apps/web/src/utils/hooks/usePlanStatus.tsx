@@ -5,9 +5,10 @@ import { iPayorIdInfo } from "types/User/users";
 import { groupPlansByStatus } from "utils/lib/planUtils";
 
 export const usePlanStatus = (): {
-  isAllPlanSuspended: boolean;
-  isAllPlanCancelled: boolean;
-  isAllPlanCancelledOrSuspended: boolean;
+  hasPlanSuspended: boolean;
+  hasPlanCancelled: boolean;
+  hasPlanWindowPeriod: boolean;
+  hasPlanActive: boolean;
 } => {
   const { authMultiplePolicy } = useAuthStore();
 
@@ -15,23 +16,14 @@ export const usePlanStatus = (): {
     const payorIds: iPayorIdInfo[] = authMultiplePolicy
       ? authMultiplePolicy[0].payorId
       : [];
-    const groupByStatus = groupPlansByStatus(payorIds, [
-      MEMBER_PLAN_STATUS.SUSPENDED,
-      MEMBER_PLAN_STATUS.CANCELLED,
-    ]);
-
-    const payorIdsLen = payorIds?.length;
-    const suspendedCancelledCombineLen =
-      groupByStatus[MEMBER_PLAN_STATUS.SUSPENDED].length +
-      groupByStatus[MEMBER_PLAN_STATUS.CANCELLED].length;
+    const groupByStatus = groupPlansByStatus(payorIds);
 
     return {
-      isAllPlanSuspended:
-        groupByStatus[MEMBER_PLAN_STATUS.SUSPENDED].length === payorIdsLen,
-      isAllPlanCancelled:
-        groupByStatus[MEMBER_PLAN_STATUS.CANCELLED].length === payorIdsLen,
-      isAllPlanCancelledOrSuspended:
-        suspendedCancelledCombineLen === payorIdsLen,
+      hasPlanSuspended: groupByStatus[MEMBER_PLAN_STATUS.SUSPENDED].length > 0,
+      hasPlanCancelled: groupByStatus[MEMBER_PLAN_STATUS.CANCELLED].length > 0,
+      hasPlanWindowPeriod:
+        groupByStatus[MEMBER_PLAN_STATUS.UNDER_WINDOW_PERIOD].length > 0,
+      hasPlanActive: groupByStatus[MEMBER_PLAN_STATUS.ACTIVE].length > 0,
     };
   }, [authMultiplePolicy]);
 };

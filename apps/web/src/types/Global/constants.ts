@@ -28,7 +28,7 @@ export type KppRegistrationType = "NEW" | "TRANSFER";
 
 export type MemberBioType = "F" | "E";
 
-export type MemberPlanStatusType = "S" | "C";
+export type MemberPlanStatusType = "S" | "C" | "W" | "A";
 
 export const CUSTOMER_PORTAL_S3_PREFIX = {
   batchUploadLogs: "batchUploadLogs",
@@ -408,6 +408,8 @@ export const SUB_DOMAINS_SLUGS_CONFIG = {
 
 // Member Policy Status Map
 export const MEMBER_PLAN_STATUS: Record<string, MemberPlanStatusType> = {
+  ACTIVE: "A", // Not official status from DB (used in order to group the plans based on their status)
+  UNDER_WINDOW_PERIOD: "W", // Not official status from DB (used in order to group the plans based on their status)
   SUSPENDED: "S",
   CANCELLED: "C",
 };

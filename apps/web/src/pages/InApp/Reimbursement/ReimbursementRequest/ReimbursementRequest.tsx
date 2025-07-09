@@ -129,6 +129,7 @@ const ReimbursementRequest = () => {
       {
         ...reimbursementRequestor.plan,
         policyNo: reimbursementRequestor.policyNo,
+        status: reimbursementRequestor.policyStatus,
       },
     ]);
     windowPeriodBanner = (
