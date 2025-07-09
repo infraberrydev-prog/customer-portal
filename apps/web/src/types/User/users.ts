@@ -160,6 +160,8 @@ export interface iPrincipalMultipleId extends iMemberLinkedId {
   accountName: string;
   policyNumber: string;
   nameOnCard: string;
+  frontSrc?: string;
+  backSrc?: string;
 }
 export interface iPayorMultipleId extends iMemberLinkedId {
   idNo: string;
