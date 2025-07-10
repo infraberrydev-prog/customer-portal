@@ -15,6 +15,12 @@ export interface State {
 
   notVerified: boolean;
   setNotVerified: (notVerified: boolean) => void;
+
+  isLocked: boolean;
+  setIsLocked: (isLocked: boolean) => void;
+
+  otpError: string;
+  setOtpError: (otpError: string) => void;
 }
 
 export const useLoginStore = createWithEqualityFn<State>((set) => ({
@@ -25,14 +31,23 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
   emailAddressDisplay: "",
   password: "",
   setEmailAddress: (emailAddress: string) => set({ emailAddress }),
-  setEmailAddressDisplay: (emailAddressDisplay: string) => set({ emailAddressDisplay }),
+  setEmailAddressDisplay: (emailAddressDisplay: string) =>
+    set({ emailAddressDisplay }),
   setPassword: (password: string) => set({ password }),
-  resetLoginStore: () => set({
-    emailAddress: "",
-    emailAddressDisplay: "",
-    password: "",
-  }),
+  resetLoginStore: () =>
+    set({
+      emailAddress: "",
+      emailAddressDisplay: "",
+      password: "",
+      otpError: "",
+    }),
 
   notVerified: false,
   setNotVerified: (notVerified: boolean) => set({ notVerified }),
+
+  isLocked: false,
+  setIsLocked: (isLocked: boolean) => set({ isLocked }),
+
+  otpError: "",
+  setOtpError: (otpError: string) => set({ otpError }),
 }));

@@ -17,6 +17,7 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
+import { useLoginStore } from "../LogIn/useLoginStore";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -28,6 +29,7 @@ const LoginCredentials = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
+  const { setOtpError } = useLoginStore();
   // TODO: refactor this - use swiper, follow the login of Login, if submit should slide to OTP screen
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -68,7 +70,9 @@ const LoginCredentials = () => {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("Validate OTP Error: ", errorResp);
+      setOtpError(errorResp);
       setIsVerifyError(true);
+      // setIsLocked(true);
     }
   };
 
