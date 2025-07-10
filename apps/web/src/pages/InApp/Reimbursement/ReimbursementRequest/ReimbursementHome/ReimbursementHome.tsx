@@ -9,6 +9,7 @@ import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoS
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { isPlanSuspended } from "utils/lib/planUtils";
 
 interface ReimbursementHomeProps {
   updateSwiperHeight?: () => void;
@@ -87,49 +88,52 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
       </div>
       <div className="mn-flex gap-16 column">
         {Array.isArray(memberAccountDetails) &&
-          memberAccountDetails?.map((person, index) => (
-            <MNButton
-              key={index}
-              className={`mm-reimbursement-home-button ${
-                selectedIndex === index ? "selected" : ""
-              }`}
-              fill="outline"
-              onClick={() => {
-                setSelectedIndex(index);
-                setReimbursementRequestor(person);
-                setSelectedExternalId(person.externalId);
-                setAccountCode(person.accountCode);
-              }}
-            >
-              <div className="mn-flex column button-content-wrapper align-left">
-                <IonLabel className="mn-text no-weight-16 bold">
-                  {formatToTitleCase(person.name)}
-                </IonLabel>
-                {isOona ? (
-                  <>
-                    <IonLabel className="Medium mn-key-text-no-weight">
-                      {person?.plan?.description}
-                    </IonLabel>
-                    <IonLabel className="medium mn-key-text-no-weight">
-                      {person?.plan?.addOn ? person.plan.addOn : "No Add-ons"}
-                    </IonLabel>
-                    <IonLabel className="medium mn-key-text-no-weight">
-                      {person.accountType}
-                    </IonLabel>
-                  </>
-                ) : (
-                  <>
-                    <IonLabel className="mn-text no-weight-16 medium">
-                      {person.plan?.description}
-                    </IonLabel>
-                    <IonLabel className="medium mn-key-text-no-weight">
-                      {person.accountType}
-                    </IonLabel>
-                  </>
-                )}
-              </div>
-            </MNButton>
-          ))}
+          memberAccountDetails?.map((person, index) => {
+            if (isPlanSuspended(person.policyStatus)) return <></>;
+            return (
+              <MNButton
+                key={index}
+                className={`mm-reimbursement-home-button ${
+                  selectedIndex === index ? "selected" : ""
+                }`}
+                fill="outline"
+                onClick={() => {
+                  setSelectedIndex(index);
+                  setReimbursementRequestor(person);
+                  setSelectedExternalId(person.externalId);
+                  setAccountCode(person.accountCode);
+                }}
+              >
+                <div className="mn-flex column button-content-wrapper align-left">
+                  <IonLabel className="mn-text no-weight-16 bold">
+                    {formatToTitleCase(person.name)}
+                  </IonLabel>
+                  {isOona ? (
+                    <>
+                      <IonLabel className="Medium mn-key-text-no-weight">
+                        {person?.plan?.description}
+                      </IonLabel>
+                      <IonLabel className="medium mn-key-text-no-weight">
+                        {person?.plan?.addOn ? person.plan.addOn : "No Add-ons"}
+                      </IonLabel>
+                      <IonLabel className="medium mn-key-text-no-weight">
+                        {person.accountType}
+                      </IonLabel>
+                    </>
+                  ) : (
+                    <>
+                      <IonLabel className="mn-text no-weight-16 medium">
+                        {person.plan?.description}
+                      </IonLabel>
+                      <IonLabel className="medium mn-key-text-no-weight">
+                        {person.accountType}
+                      </IonLabel>
+                    </>
+                  )}
+                </div>
+              </MNButton>
+            );
+          })}
       </div>
       <MNButton
         className={!isMobile ? "desktop-continue-button" : ""}

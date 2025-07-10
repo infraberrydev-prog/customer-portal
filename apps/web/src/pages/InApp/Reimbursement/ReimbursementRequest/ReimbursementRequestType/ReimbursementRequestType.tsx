@@ -58,7 +58,8 @@ const ReimbursementRequestType = () => {
   };
 
   const isInWindowPeriod = isPlanUnderWindowPeriod(
-    reimbursementRequestor?.plan
+    reimbursementRequestor?.plan,
+    reimbursementRequestor?.policyStatus
   );
 
   return (

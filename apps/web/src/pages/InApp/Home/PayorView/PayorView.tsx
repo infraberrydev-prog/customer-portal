@@ -29,6 +29,7 @@ import {
   LoaIcon,
   LoaIconDisabled,
   LinkIdIcon,
+  ReimbursementIconDisabled,
 } from "assets/index";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
@@ -43,6 +44,7 @@ import { getDigitalId } from "services/auth";
 // import { iPayorMultipleId } from "types/User/users";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
+import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -85,6 +87,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
     title: "Request Reimbursement",
     url: ROUTES_URL.reimbursement.request,
     logo: ReimbursementIcon,
+    logoDisabled: ReimbursementIconDisabled,
   },
   {
     title: "Request LOA",
@@ -104,6 +107,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
     title: "Request Reimbursement",
     url: ROUTES_URL.reimbursement.request,
     logo: ReimbursementIcon,
+    logoDisabled: ReimbursementIconDisabled,
   },
   {
     title: "Request LOA",
@@ -115,6 +119,7 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
     title: "Submit Other Claims",
     url: ROUTES_URL.external.submitOtherClaims,
     logo: LoaIcon,
+    logoDisabled: LoaIconDisabled,
   },
   {
     title: "Link IDs",
@@ -281,7 +286,10 @@ const PayorView = () => {
           </IonLabel>
         </div>
 
-        <MNWindowPeriodBanner plans={plansUnderWindowPeriod} />
+        <div>
+          <MNWindowPeriodBanner plans={plansUnderWindowPeriod} />
+          <MNMemberPlanStatusBanner />
+        </div>
 
         <div className={`card-container ${isOona ? "isOona" : ""}`}>
           <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
