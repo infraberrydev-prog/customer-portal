@@ -163,6 +163,8 @@ export interface iPrincipalMultipleId extends iMemberLinkedId {
   nameOnCard: string;
   frontSrc?: string;
   backSrc?: string;
+  cardLogo: string;
+  cardBackground: string;
 }
 export interface iPayorMultipleId extends iMemberLinkedId {
   idNo: string;
@@ -179,11 +181,14 @@ export interface iPayorMultipleId extends iMemberLinkedId {
   dependents: string[];
   payorType: string;
   relationship?: string;
+  cardLogo: string;
+  cardBackground: string;
   plan: {
     code: string;
     description: string;
     addOn: string;
   };
+  idCardType?: string;
 }
 
 export interface iAddress {
@@ -443,6 +448,8 @@ export interface iMediflexIdInfo {
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
   emergencyInfo: iMultipleEmergencyInfo;
+  cardLogo: string;
+  cardBackground: string;
 }
 
 export interface iMultipleEmploymentInfo {
@@ -467,6 +474,8 @@ export interface iPayorIdInfo {
   memberInfo: iMultipleMemberInfo;
   benefitsInformation?: iMultipleBenefitsInfo;
   dateVerified?: string;
+  cardLogo: string;
+  cardBackground: string;
 }
 
 export interface iMultipleMemberInfo {

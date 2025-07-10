@@ -15,6 +15,7 @@ interface iMNOtpScreen {
   backBtnLabel?: string;
   handleClickBack?: () => void;
   isVerifyError?: boolean;
+  onOtpErrorChange?: () => void;
 }
 
 const MNOtpScreen: FC<iMNOtpScreen> = ({
@@ -23,6 +24,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
   backBtnLabel,
   handleClickBack,
   isVerifyError,
+  onOtpErrorChange,
 }) => {
   const breakpoint = useBreakpoint();
   const { emailAddressDisplay } = useLoginStore();
@@ -46,6 +48,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
           handleVerify={handleSubmitOTP}
           email={emailAddress}
           isVerifyError={isVerifyError}
+          onOtpErrorChange={onOtpErrorChange}
         />
         {backBtnLabel && handleClickBack && (
           <MNButton

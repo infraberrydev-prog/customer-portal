@@ -49,6 +49,24 @@ const HOME_OPTIONS_EMPLOYEE = [
   },
 ];
 
+const HOME_OPTIONS_PAYOR_PRINCIPAL = [
+  {
+    title: "View Your Verified IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: IdCard,
+  },
+  {
+    title: "View Your Dependent IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: DependentCard,
+  },
+  {
+    title: "View Your Profile",
+    url: ROUTES_URL.profile.index,
+    logo: Profile,
+  },
+];
+
 const DEFAULT_CARD = [
   {
     type: "MemberCard",
@@ -59,73 +77,14 @@ const EmployeeView = () => {
   const {
     authUser,
     setAuthMultiplePolicy,
-    // setIsPayor,
-    // isDependentAccount,
-    // setIsDependentAccount,
-    // isPayor,
+    isPrincipalAccount,
+    
   } = useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  // const { currentStep, setCurrentStep } =
-  //   useMNProgressStepperStore();
-  // const isPayor =
-  //   authUser &&
-  //   authUser.accountDetails &&
-  //   authUser.accountDetails.accountNumber &&
-  //   authUser.accountDetails.payor;
-  // const kppSignUp = useMemo(() => {
-  //   if (!userKppProfile) return <NonMemberView />;
-  // }, [userKppProfile]);
-  // const isDependentAccount =
-  //   authUser &&
-  //   authUser.accountDetails &&
-  //   authUser.accountDetails.payor &&
-  //   authUser.accountDetails.accountType === "Dependent";
-
-  // useEffect(() => {
-  //   const newIsPayor = Boolean(
-  //     authUser?.accountDetails?.accountNumber && authUser?.accountDetails?.payor
-  //   );
-  //   setIsPayor(newIsPayor);
-
-  //   const newIsDependentAccount = Boolean(
-  //     authUser?.accountDetails?.payor &&
-  //       authUser?.accountDetails?.accountType === "Dependent"
-  //   );
-  //   setIsDependentAccount(newIsDependentAccount);
-  // }, [authUser, setIsPayor, setIsDependentAccount]);
-
-  // const HOME_OPTIONS_PAYOR = [
-  //   {
-  //     title: "View Your Verified IDs",
-  //     url: ROUTES_URL.memberLinkedIds.index,
-  //     logo: IdCard,
-  //   },
-  //   ...(isDependentAccount
-  //     ? [
-  //         {
-  //           title: "View Your Others IDs",
-  //           // message: "Explore our range of products and services",
-  //           url: ROUTES_URL.memberLinkedIds.index,
-  //           logo: DependentCard,
-  //         },
-  //       ]
-  //     : [
-  //         {
-  //           title: "View Your Dependents IDs",
-  //           url: ROUTES_URL.memberLinkedIds.index,
-  //           logo: DependentCard,
-  //         },
-  //       ]),
-  //   {
-  //     title: "View Your Profile",
-  //     // message: "Update your personal information",
-  //     url: ROUTES_URL.profile.index,
-  //     logo: Profile,
-  //   },
-  // ];
+  
   const {
     data: resDigitalId,
     // isFetching: fetchingUserProfile,
@@ -216,6 +175,9 @@ const EmployeeView = () => {
             description: memberAccountDetails?.data?.plan?.description || "-",
             addOn: memberAccountDetails?.data?.plan?.addOn || "-",
           },
+          cardLogo: resDigitalId.mediflexId.cardLogo,
+          cardBackground: resDigitalId.mediflexId.cardBackground,
+          idCardType: resDigitalId.mediflexId.type,
         }
       : null;
 
@@ -249,6 +211,9 @@ const EmployeeView = () => {
           description: item.benefitsInformation?.plan?.description ?? "",
           addOn: item.benefitsInformation?.plan?.addOn ?? "",
         },
+        cardLogo: item.cardLogo,
+        cardBackground: item.cardBackground,
+        idCardType: item.type,
       })) ?? [];
 
     return mediflex ? [mediflex, ...payorIds] : payorIds;
@@ -310,26 +275,49 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {HOME_OPTIONS_EMPLOYEE.map((option, index) => (
-              <div className="employee-option" key={index}>
-                <IonLabel
-                  className="home-option-title"
-                  onClick={() => {
-                    if (index == 0) {
-                      setRenderPage(RENDER_PAGE_IDS.verified);
-                    }
-                    if (index == 1) {
-                      setRenderPage(RENDER_PAGE_IDS.other);
-                    }
-                    goTo(option.url);
-                  }}
-                >
-                  <option.logo />
-                  {option.title}
-                </IonLabel>
-                {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
-              </div>
-            ))}
+            {isPrincipalAccount ? (
+              HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
+                <div className="employee-option" key={index}>
+                  <IonLabel
+                    className="home-option-title"
+                    onClick={() => {
+                      if (index == 0) {
+                        setRenderPage(RENDER_PAGE_IDS.verified);
+                      }
+                      if (index == 1) {
+                        setRenderPage(RENDER_PAGE_IDS.dependent);
+                      }
+                      goTo(option.url);
+                    }}
+                  >
+                    <option.logo />
+                    {option.title}
+                  </IonLabel>
+                  {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
+                </div>
+              ))
+            ) : (
+              HOME_OPTIONS_EMPLOYEE.map((option, index) => (
+                <div className="employee-option" key={index}>
+                  <IonLabel
+                    className="home-option-title"
+                    onClick={() => {
+                      if (index == 0) {
+                        setRenderPage(RENDER_PAGE_IDS.verified);
+                      }
+                      if (index == 1) {
+                        setRenderPage(RENDER_PAGE_IDS.other);
+                      }
+                      goTo(option.url);
+                    }}
+                  >
+                    <option.logo />
+                    {option.title}
+                  </IonLabel>
+                  {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
+                </div>
+              ))
+            )}
           </div>
         </div>
         <div className="mn-flex column gap-16">

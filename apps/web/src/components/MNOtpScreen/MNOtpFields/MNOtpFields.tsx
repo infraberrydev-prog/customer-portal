@@ -21,12 +21,14 @@ interface iMNOtpFields {
   handleVerify: (otpCode: string) => void;
   email: string;
   isVerifyError?: boolean;
+  onOtpErrorChange?: () => void;
 }
 
 const MNOtpFields: React.FC<iMNOtpFields> = ({
   handleVerify,
   email,
   isVerifyError,
+  onOtpErrorChange,
 }) => {
   const { renderPage } = useLoginStore();
   const breakpoint = useBreakpoint();
@@ -34,6 +36,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const isSmallDevice = width <= 375;
   const inputRefs = useRef<Array<HTMLIonInputElement | null>>([]);
   const { setFormLoading } = useFormsStore();
+  const { otpError } = useLoginStore();
 
   const { isCooldown, timeLeft, setIsCooldown } = useCountdownTimer({
     cooldownTime: OTP_COOLDOWN,
@@ -71,6 +74,9 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
 
   useEffect(() => {
     setError(!!isVerifyError);
+    if (isVerifyError && onOtpErrorChange) {
+      onOtpErrorChange(); // Notify parent when error appears
+    }
   }, [isVerifyError]);
 
   const handleSendOTP = async () => {
@@ -169,7 +175,8 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
         {renderOtpInputs()}
         {error && (
           <IonLabel className="mn-otp-error">
-            Incorrect OTP. Please check and try again.
+            {otpError}
+            {/* Incorrect OTP. Please check and try again. */}
           </IonLabel>
         )}
         <button

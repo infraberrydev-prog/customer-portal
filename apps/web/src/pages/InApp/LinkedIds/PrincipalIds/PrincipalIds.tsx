@@ -118,6 +118,8 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         // backIdUrl: payorInfo.backIdUrl || "",
         backIdUrl: "",
         isVerified: true,
+        cardLogo: payorInfo.cardLogo || "",
+        cardBackground: payorInfo.cardBackground || "",
       }));
 
     return transformedDataForPayorId;
@@ -152,6 +154,8 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
       // backIdUrl: payorInfo.backIdUrl || "",
       backIdUrl: "",
       isVerified: true,
+      cardLogo: mediflexInfo.cardLogo || "",
+      cardBackground: mediflexInfo.cardBackground || "",
     }));
   }, [resDigitalId?.mediflexId]);
 
@@ -176,6 +180,8 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         frontIdUrl: id.frontIdUrl || "",
         backIdUrl: id.backIdUrl || "",
         isVerified: true,
+        cardLogo: "",
+        cardBackground: "",
       })) || [];
 
     return !isPayor

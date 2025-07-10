@@ -20,7 +20,7 @@ import { useAuthStore } from "../../../../../stores/global/auth";
 import DependentCardDetails, {
   iDependentCardThumbnail,
 } from "../DependentCardDetails/DependentCardDetails";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface IdWidgetProps {
   cards: iDependentId[];
@@ -29,7 +29,7 @@ interface IdWidgetProps {
 const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const { authUser } = useAuthStore();
 
   const copyGeneratedURL = useMutation({
@@ -95,7 +95,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   principalName: card?.principalName,
                   policyNumber: card?.policyNumber,
                   accountType: "Dependent",
-                  logoUrl: authUser?.account.logoUrl ?? "",
+                  cardLogo: authUser?.account.logoUrl ?? "",
+                  cardBackground: "",
                   watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
                   employmentCompany:
                     card && card?.accountName
@@ -146,22 +147,15 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                 />
               </div>
               <div className="di-details-contents">
-                {card.accountName &&
-                  (card.accountNumber || card.policyNumber) &&
+                {card.accountName && card.policyNumber &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
-                      keyText={isOona ? "Policy Number" : "Account Number"}
+                      keyText={"Policy Number"}
                       value={
-                        isOona
-                          ? card.accountName &&
-                            card.policyNumber &&
-                            !isEmpty(card.policyNumber)
-                            ? card.policyNumber
-                            : "-"
-                          : card.accountName &&
-                            card.accountNumber &&
-                            !isEmpty(card.accountNumber)
-                          ? maskNumber(card.accountNumber)
+                        card.accountName &&
+                        card.policyNumber &&
+                        !isEmpty(card.policyNumber)
+                          ? card.policyNumber
                           : "-"
                       }
                     />
