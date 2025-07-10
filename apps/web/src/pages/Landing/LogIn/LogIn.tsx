@@ -26,23 +26,16 @@ import { isEmpty } from "lodash";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
-import {
-  useSubdomainValidator,
-} from "utils/hooks/useSubdomainValidator";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./useSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { LOGIN_ERRORS } from "utils/global";
 
-export const handleGetAppConfig = async (
-  payor: iGenericLookUpObj<string>,
-) => {
+export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
   try {
     const configResp = await getAppConfig({ payorCode: payor.code });
-    if (
-      configResp &&
-      configResp.status.success &&
-      !isEmpty(configResp.data)
-    ) {
+    if (configResp && configResp.status.success && !isEmpty(configResp.data)) {
       return configResp.data;
     }
   } catch (error) {
@@ -69,6 +62,7 @@ const LogIn = () => {
     (store) => [store.authUser, store.setAuthUserPayor],
     shallow
   );
+  const { setOtpError, setIsLocked } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
 
   useEffect(() => {
@@ -176,7 +170,12 @@ const LogIn = () => {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("Validate OTP Error: ", errorResp);
+      setOtpError(errorResp);
       setIsVerifyError(true);
+      if (errorResp === LOGIN_ERRORS.ACCOUNT_LOCKED) {
+        setIsLocked(true);
+        setRenderPage(RENDER_PAGE.login);
+      }
     }
   };
   return (
@@ -245,6 +244,12 @@ const LogIn = () => {
                 emailAddress={emailAddress}
                 handleSubmitOTP={handleSubmit}
                 isVerifyError={isVerifyError}
+                onOtpErrorChange={() => {
+                  // Update Swiper height when OTP error changes
+                  setTimeout(() => {
+                    swiper.current?.swiper?.updateAutoHeight?.();
+                  }, 100); // Delay to allow DOM update
+                }}
               />
             </SwiperSlide>
           </Swiper>

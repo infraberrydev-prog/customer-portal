@@ -112,3 +112,10 @@ export const addDay = (date: string, day: number): string => {
   if (!date) return "";
   return dayjs(date).add(day, "day").format(DEFAULT_DATE_FORMAT);
 };
+
+export const LOGIN_ERRORS = {
+  INVALID_EMAIL: "Invalid Email Address",
+  //todo: ask to shorten the message
+  ACCOUNT_LOCKED:
+    "Your account is temporarily locked due to multiple failed attempts. Please try again later.",
+};

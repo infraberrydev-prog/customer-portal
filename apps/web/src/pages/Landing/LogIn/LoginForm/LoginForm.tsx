@@ -23,6 +23,8 @@ import {
 import { alertCircleOutline } from "ionicons/icons";
 import { IonIcon, IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../../utils/global";
+import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
+import { LOGIN_ERRORS } from "../../../../utils/global";
 
 interface iLogInForm {
   emailAddress: string;
@@ -42,6 +44,9 @@ const LoginForm = ({
     setEmailAddressDisplay,
     notVerified,
     setNotVerified,
+    setIsLocked,
+    isLocked,
+    setOtpError,
   } = useLoginStore();
 
   const useFormMethods = useForm<iLogInForm>({
@@ -107,11 +112,18 @@ const LoginForm = ({
       }
       setFormLoading(false);
       setNotVerified(false);
+      setIsLocked(false);
+      setOtpError("");
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       console.log("error Login -- ", errorResp);
       setFormLoading(false);
-      setNotVerified(true);
+      if (errorResp === LOGIN_ERRORS.INVALID_EMAIL) {
+        setNotVerified(true);
+      } else if (errorResp === LOGIN_ERRORS.ACCOUNT_LOCKED) {
+        setIsLocked(true);
+        setRenderPage(RENDER_PAGE.login);
+      }
     }
   };
 
@@ -136,9 +148,24 @@ const LoginForm = ({
     );
   }, [notVerified, breakpoint]);
 
+  const lockBanner = (
+    <MNBannerInfo
+      icon={
+        <IonIcon
+          src={alertCircleOutline}
+          color="danger"
+          className="banner-icon"
+        />
+      }
+      message="Your account has been temporarily locked. Please try logging in again after 10 minutes."
+      status="warning"
+    />
+  );
+
   useEffect(() => {
     return () => {
       setNotVerified(false);
+      setIsLocked(false);
     };
   }, []);
 
@@ -148,6 +175,7 @@ const LoginForm = ({
         <div className="form-title">{`Login`}</div>
         <div className="form-desc"> Enter your credentials to continue. </div>
         {errorBanner}
+        {isLocked && lockBanner}
       </div>
       <div className="form-fields">
         <FormProvider {...useFormMethods}>
