@@ -249,18 +249,12 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
             <div
               className="principal-card-container"
               onClick={() => {
-                // if (card.externalId) {
-                //   handleClickDetails(index);
-                // }
                 handleClickDetails(index);
               }}
             >
               {card.type !== "PHI" ? (
                 <MemberCard
                   data={{
-                    // firstName: card?.firstName,
-                    // lastName: card?.lastName,
-                    // middleName: card?.middleName,
                     nameOnCard: card?.nameOnCard,
                     cardNumber: card?.idNo,
                     policyNumber: card?.policyNumber,
@@ -306,13 +300,6 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                         authUser?.accountDetails?.payor?.description
                         : authUser?.account.name}
                   </IonLabel>
-                  {/* {card.dateVerified && (
-                    <div className="di-verified">
-                      Verified
-                      <VerifiedIcon className="verified-icon" />
-                    </div>
-                  )} */}
-
                   <div className="di-verified">
                     Verified
                     <VerifiedIcon className="verified-icon" />
@@ -320,26 +307,6 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 </div>
               </div>
               <div className="di-details-contents">
-                {/* {card.accountName &&
-                  (card.accountNumber || card.policyNumber) &&
-                  !isEmpty(card) && (
-                    <MNKeyValuePair
-                      keyText={isOona ? "Policy Number" : "Account Number"}
-                      value={
-                        isOona
-                          ? card.accountName &&
-                            card.policyNumber &&
-                            !isEmpty(card.policyNumber)
-                            ? card.policyNumber
-                            : "-"
-                          : card.accountName &&
-                            card.accountNumber &&
-                            !isEmpty(card.accountNumber)
-                          ? maskNumber(card.accountNumber)
-                          : "-"
-                      }
-                    />
-                  )} */}
                 {(card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
