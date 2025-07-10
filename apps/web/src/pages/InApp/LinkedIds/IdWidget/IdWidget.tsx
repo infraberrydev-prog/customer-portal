@@ -317,9 +317,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                   },
                 },
               ];
-
-              console.log(linkedId, "--linkedID");
-
+              // console.log(linkedId, "--linkedID");
               return (
                 <div
                   className={`ids-container ${breakpoint}`}
@@ -358,7 +356,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
                               principalName: "",
                               policyNumber: linkedId?.policyNumber,
                               accountType: "Principal",
-                              logoUrl: authUser?.account.logoUrl ?? "",
+                              cardLogo: authUser?.account.logoUrl ?? "",
                               watermarkLogoUrl:
                                 authUser?.account.watermarkLogoUrl ?? "",
                               employmentCompany:
