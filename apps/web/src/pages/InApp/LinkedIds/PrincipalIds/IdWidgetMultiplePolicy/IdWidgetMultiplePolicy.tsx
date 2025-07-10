@@ -63,7 +63,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           orgAddress: "",
           authorizedESig: "",
           authorizedSignatory: "",
-          logoUrl: "",
+          cardLogo: authMultiplePolicy[0].mediflexId.cardLogo,
+          cardBackground: authMultiplePolicy[0].mediflexId.cardBackground,
           watermarkLogoUrl: "",
           emergencyName: "",
           emergencyAddress: "",
@@ -121,7 +122,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         orgAddress: "",
         authorizedESig: "",
         authorizedSignatory: "",
-        logoUrl: "",
+        cardLogo: item.cardLogo,
+        cardBackground: item.cardBackground,
         watermarkLogoUrl: "",
         emergencyName: "",
         emergencyAddress: "",
@@ -179,7 +181,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           orgAddress: "",
           authorizedESig: "",
           authorizedSignatory: "",
-          logoUrl: "",
+          cardLogo: "",
+          cardBackground: "",
           watermarkLogoUrl: "",
           emergencyName: "",
           emergencyAddress: "",
@@ -260,7 +263,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                     cardNumber: card?.idNo,
                     policyNumber: card?.policyNumber,
                     accountType: "MemberCard",
-                    logoUrl: authUser?.account.logoUrl ?? "",
+                    cardLogo: card?.cardLogo,
+                    cardBackground: card?.cardBackground,
                     watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
                     employmentCompany:
                       card && card?.accountName
@@ -274,6 +278,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                     relationship: memberAccountDetails?.relationship ?? "",
                   }}
                   mode="widget"
+                  type={card.type}
                 />
               ) : (
                 <>

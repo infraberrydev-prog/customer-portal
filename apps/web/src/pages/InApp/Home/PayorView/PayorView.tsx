@@ -233,6 +233,8 @@ const PayorView = () => {
           description: item.benefitsInformation?.plan.description ?? "",
           addOn: item.benefitsInformation?.plan.addOn ?? "",
         },
+        cardLogo: item.cardLogo,
+        cardBackground: item.cardBackground,
       })) || []
     );
   }, [resDigitalId]);
