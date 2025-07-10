@@ -75,7 +75,8 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       orgAddress: "",
       authorizedESig: "",
       authorizedSignatory: "",
-      logoUrl: "",
+      cardLogo: item.cardLogo,
+      cardBackground: item.cardBackground,
       watermarkLogoUrl: "",
       emergencyName: "",
       emergencyAddress: "",
@@ -96,6 +97,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       payorType: item.payorType ?? "",
       relationship: item.relationship ?? "",
       dependents: item.dependents ?? [],
+      idCardType: item.idCardType,
     };
   };
 
@@ -159,9 +161,8 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
             <Fragment key={index}>
               {card.type === "MemberCard" ? (
                 <div
-                  className={`mediflex-card-content ${breakpoint}  ${
-                    isOona && "isOona"
-                  }
+                  className={`mediflex-card-content ${breakpoint} 
+                            ${isOona ? "isOona" : ""}
                             ${cards.length > 1 ? "stack-card" : ""}`}
                   {...(cards.length > 1 && { style: commonStyle })}
                   onClick={() => {
@@ -178,20 +179,18 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                 >
                   <IonImg className="mdeflex-img-bg" src={imgSrc} />
                   <div
-                    className={
-                      isOona
-                        ? "mdeflex-img-company-container oona"
-                        : "mdeflex-img-company-container"
+                    className={`mdeflex-img-company-container
+                      ${isOona ? "oona" : ""}`
                     }
                   >
-                    {memberData?.logoUrl && !isEmpty(memberData.logoUrl) ? (
+                    {memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
                       <IonImg
                         className={
                           isOona
                             ? "mdeflex-img-company oona"
                             : "mdeflex-img-company"
                         }
-                        src={memberData.logoUrl}
+                        src={memberData.cardLogo}
                       />
                     ) : isOona ? (
                       <IonImg
@@ -221,11 +220,11 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                           src={memberData.watermarkLogoUrl}
                         />
                       )
-                    ) : memberData?.logoUrl && !isEmpty(memberData.logoUrl) ? (
+                    ) : memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
                       !isOona && (
                         <IonImg
                           className="mdeflex-img-company-watermark"
-                          src={memberData.logoUrl}
+                          src={memberData.cardLogo}
                         />
                       )
                     ) : (

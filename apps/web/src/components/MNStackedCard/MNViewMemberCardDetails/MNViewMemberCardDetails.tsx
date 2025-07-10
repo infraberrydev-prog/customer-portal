@@ -95,12 +95,12 @@ const MNViewMemberCardDetails = ({
                 <div className={`mn-vmc-bg-pattern`} />
                 <div className="mn-vmc-details-header">
                   {data &&
-                    data?.logoUrl &&
+                    data?.cardLogo &&
                     data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
                     authUser?.employmentInformation && (
                       <IonImg
                         className="mn-vmc-img-company"
-                        src={data.logoUrl}
+                        src={data.cardLogo}
                       />
                     )}
                   <div className="mn-vmc-card-info-content">
@@ -189,12 +189,12 @@ const MNViewMemberCardDetails = ({
                   <div className={`mn-vmc-bg-pattern`} />
                   <div className="mn-vmc-details-header">
                     {data &&
-                      data?.logoUrl &&
+                      data?.cardLogo &&
                       data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
                       authUser?.employmentInformation && (
                         <IonImg
                           className="mn-vmc-img-company"
-                          src={data.logoUrl}
+                          src={data.cardLogo}
                         />
                       )}
                   </div>

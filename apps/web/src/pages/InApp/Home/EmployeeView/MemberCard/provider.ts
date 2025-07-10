@@ -33,7 +33,8 @@ export interface MemberDataForm {
   orgAddress: string;
   authorizedESig: string;
   authorizedSignatory: string;
-  logoUrl: string;
+  cardLogo: string;
+  cardBackground: string;
   watermarkLogoUrl: string;
   emergencyName: string;
   emergencyAddress: string;
@@ -59,6 +60,7 @@ export interface MemberDataForm {
     addOn?: string;
   };
   type?: string;
+  idCardType?: string;
 }
 
 export const useMemberData = () => {
@@ -100,7 +102,8 @@ export const useMemberData = () => {
     ].join(", "),
     authorizedESig: authUser?.account.authorizedESignUrl || "",
     authorizedSignatory: authUser?.account.authorizedSignatory || "",
-    logoUrl: authUser?.account.logoUrl || "",
+    cardLogo: authUser?.account.logoUrl || "",
+    cardBackground: "",
     watermarkLogoUrl: authUser?.account.watermarkLogoUrl || "",
     emergencyName: authUser?.emergencyContact?.name || "",
     emergencyAddress: authUser?.emergencyContact?.address || "",

@@ -2,8 +2,8 @@ import { IonLabel, IonImg } from "@ionic/react";
 import isEmpty from "lodash/isEmpty";
 // import QRCode from "react-qr-code";
 import "./MemberCard.scss";
-import mediflexCard from "assets/banners/mediflexCard.png";
-import oonaCard from "assets/banners/oonaCard.png";
+// import mediflexCard from "assets/banners/mediflexCard.png";
+// import oonaCard from "assets/banners/oonaCard.png";
 // import { useMNDialogStore } from "components/MNDialog/store";
 // import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
 import { useBreakpoint } from "../../../../../utils/global";
@@ -19,7 +19,7 @@ import {
   formatCardNumberSpace,
   formatToTitleCase,
 } from "utils/lib/common";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowSize } from "react-use";
 
 // const APP_URL = import.meta.env.VITE_APP_URL;
@@ -27,15 +27,17 @@ import { useWindowSize } from "react-use";
 const MemberCard = ({
   data,
   mode,
+  type,
 }: {
   data: Partial<MemberDataForm>;
   mode?: "widget";
+  type?: string;
 }) => {
   // const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
   // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
   const isSmallestDevice = width == 360;
@@ -49,43 +51,35 @@ const MemberCard = ({
   return (
     <div
       className={`mediflex-card-content ${breakpoint} ${mode} ${
-        isOona && "isOona"
+        type === "OONA" ? "isOona" : ""
       }`}
     >
       <IonImg
-        className={`mdeflex-img-bg ${isOona && "isOona"}`}
-        src={isOona ? oonaCard : mediflexCard}
+        className={`mdeflex-img-bg ${type === "OONA" ? "isOona" : ""}`}
+        // src={isOona ? oonaCard : mediflexCard}
+        src={data.cardBackground}
       />
 
       <div
         className={
-          isOona
+          type === "OONA"
             ? `mdeflex-img-company-container oona ${breakpoint} ${
                 isSmallDevice && "isSmallDevice"
               }`
             : `mdeflex-img-company-container ${breakpoint} `
         }
       >
-        {data.logoUrl && !isEmpty(data.logoUrl) ? (
+        {data.cardLogo && !isEmpty(data.cardLogo) && (
           <IonImg
             className={
-              isOona
+              type === "OONA"
                 ? `mdeflex-img-company oona ${breakpoint} ${
                     isSmallestDevice && "isSmallestDevice"
                   }`
                 : `mdeflex-img-company ${breakpoint} `
             }
-            src={data.logoUrl}
+            src={data.cardLogo}
           />
-        ) : isOona ? (
-          <IonImg
-            className={"mdeflex-img-company oona"}
-            src={
-              "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Organization_176/Logos/Oona%20Logo%203%20(1).png"
-            }
-          />
-        ) : (
-          <CardLogo className="mdeflex-img-company placeholder" />
         )}
       </div>
 
@@ -95,21 +89,21 @@ const MemberCard = ({
         includes(authUser.account.name.toLowerCase(), "medilink") ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
         ) : data.watermarkLogoUrl && !isEmpty(data.watermarkLogoUrl) ? (
-          !isOona && (
+          type !== "OONA" && (
             <IonImg
               className="mdeflex-img-company-watermark"
               src={data.watermarkLogoUrl}
             />
           )
-        ) : data.logoUrl && !isEmpty(data.logoUrl) ? (
-          !isOona && (
+        ) : data.cardLogo && !isEmpty(data.cardLogo) ? (
+          type !== "OONA" && (
             <IonImg
               className="mdeflex-img-company-watermark"
-              src={data.logoUrl}
+              src={data.cardLogo}
             />
           )
         ) : (
-          !isOona && (
+          type !== "OONA" && (
             <CardLogo className="mdeflex-img-company-watermark placeholder" />
           )
         )}
@@ -117,9 +111,9 @@ const MemberCard = ({
 
       <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
-          <IonLabel className={isOona ? "member-id oona" : "member-id"}>
+          <IonLabel className={type === "OONA" ? "member-id oona" : "member-id"}>
             {data.cardNumber
-              ? isOona
+              ? type === "OONA"
                 ? formatCardNumberSpace(data.showID ?? data.cardNumber)
                 : maskNumber(data.cardNumber)
               : "-"}
@@ -135,12 +129,12 @@ const MemberCard = ({
             {formatToTitleCase(data.nameOnCard)}
           </IonLabel>
         </div>
-        {!isOona && (
+        {type !== "OONA" && (
           <IonLabel className="member-id-company-name">
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
         )}
-        {isOona &&
+        {type === "OONA" &&
           (data?.accountType === "Dependent" ||
             authUser?.accountDetails?.accountType === "Dependent") && (
             <IonLabel className="member-id-company-name">

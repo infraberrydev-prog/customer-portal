@@ -18,7 +18,7 @@ export interface iDependentMemberCardProps {
   coverage_start_date: string;
   dateIssued: string;
   faceUrl: string;
-  logoUrl: string;
+  cardLogo: string;
   max_coverage_limit: string;
   name: string;
   plan: {
@@ -52,12 +52,12 @@ const MemberCard = ({
         src={isOona ? oonaCard : mediflexCard}
       />
       <div className="mdeflex-img-company-container">
-        {dependentData.logoUrl && !isEmpty(dependentData.logoUrl) ? (
+        {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) ? (
           <IonImg
             className={
               isOona ? "mdeflex-img-company oona" : "mdeflex-img-company"
             }
-            src={dependentData.logoUrl}
+            src={dependentData.cardLogo}
           />
         ) : isOona ? (
           <IonImg

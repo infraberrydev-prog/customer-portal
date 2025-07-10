@@ -175,6 +175,9 @@ const EmployeeView = () => {
             description: memberAccountDetails?.data?.plan?.description || "-",
             addOn: memberAccountDetails?.data?.plan?.addOn || "-",
           },
+          cardLogo: resDigitalId.mediflexId.cardLogo,
+          cardBackground: resDigitalId.mediflexId.cardBackground,
+          idCardType: resDigitalId.mediflexId.type,
         }
       : null;
 
@@ -208,6 +211,9 @@ const EmployeeView = () => {
           description: item.benefitsInformation?.plan?.description ?? "",
           addOn: item.benefitsInformation?.plan?.addOn ?? "",
         },
+        cardLogo: item.cardLogo,
+        cardBackground: item.cardBackground,
+        idCardType: item.type,
       })) ?? [];
 
     return mediflex ? [mediflex, ...payorIds] : payorIds;
@@ -238,7 +244,7 @@ const EmployeeView = () => {
     // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
     setStackCards([...memberCards, ...otherCards]);
   }, [data, authUser, transformedData]);
-console.log("authUser: ", authUser);
+
   useEffect(() => {
     return () => {
       setStackCards(DEFAULT_CARD);
