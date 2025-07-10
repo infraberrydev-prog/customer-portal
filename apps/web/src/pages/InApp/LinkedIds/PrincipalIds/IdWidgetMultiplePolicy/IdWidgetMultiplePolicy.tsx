@@ -147,8 +147,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         dependents: item.benefitsInformation?.dependents || [],
         relationship: item.benefitsInformation?.relationship || "",
       })) ?? [];
-    
-      const phiIDs = cards
+
+    const phiIDs =
+      cards
         ?.filter((item) => item.type === "PHI")
         .map((item) => ({
           faceUrl: "",
@@ -213,7 +214,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
   const handleClickDetails = (selectedIndex: number) => {
     //const cardsPerPage = 3; // Since we're showing 3 cards per page
     // const actualIndex = (page - 1) * cardsPerPage + selectedIndex;
-    const transformedCards = cards.map(card => {
+    const transformedCards = cards.map((card) => {
       if (card.type === "PHI") {
         return {
           ...card,
@@ -286,19 +287,18 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
-                    {card.type === "" ? 
-                      "Mediflex ID"
+                    {card.type === ""
+                      ? "Mediflex ID"
                       : card.description &&
-                      !isEmpty(authUser?.employmentInformation)
-                        ? card.description
-                        : authUser &&
-                          authUser?.accountDetails &&
-                          authUser?.accountDetails?.payor
-                        ? 
-                        card.type === "PHI" ?
-                        card.description + " ID" :
-                        authUser?.accountDetails?.payor?.description
-                        : authUser?.account.name}
+                        !isEmpty(authUser?.employmentInformation)
+                      ? card.description
+                      : authUser &&
+                        authUser?.accountDetails &&
+                        authUser?.accountDetails?.payor
+                      ? card.type === "PHI"
+                        ? card.description + " ID"
+                        : authUser?.accountDetails?.payor?.description
+                      : authUser?.account.name}
                   </IonLabel>
                   <div className="di-verified">
                     Verified
@@ -310,14 +310,16 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 {(card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
-                      keyText={card.type === "" ? "Account Number" : "Policy Number"}
+                      keyText={
+                        card.type === "" ? "Account Number" : "Policy Number"
+                      }
                       value={
                         card.type === ""
                           ? card.accountNumber && !isEmpty(card.accountNumber)
                             ? card.accountNumber
                             : "-"
                           : card.policyNumber && !isEmpty(card.policyNumber)
-                          ? maskNumber(card.policyNumber)
+                          ? card.policyNumber
                           : "-"
                       }
                     />
@@ -336,26 +338,22 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 />
                 {card.type === "PHI" && (
                   <div className="mn-flex column gap-8">
-                    <div className="id-card-photo-display">
-                      ID Photos
-                    </div>
+                    <div className="id-card-photo-display">ID Photos</div>
                     <div className="mn-flex gap-8 id-photo">
-                      {card.frontIdUrl &&
-                        !isEmpty(card.frontIdUrl) && (
-                          <MNThumbnailPhotoPreview
-                            image={card.frontIdUrl || ""}
-                            title={card.description}
-                            className="profile-image-thumbnails"
-                          />
-                        )}
-                      {card.backIdUrl &&
-                        !isEmpty(card.backIdUrl) && (
-                          <MNThumbnailPhotoPreview
-                            image={card.backIdUrl || ""}
-                            title={card.description}
-                            className="profile-image-thumbnails"
-                          />
-                        )}
+                      {card.frontIdUrl && !isEmpty(card.frontIdUrl) && (
+                        <MNThumbnailPhotoPreview
+                          image={card.frontIdUrl || ""}
+                          title={card.description}
+                          className="profile-image-thumbnails"
+                        />
+                      )}
+                      {card.backIdUrl && !isEmpty(card.backIdUrl) && (
+                        <MNThumbnailPhotoPreview
+                          image={card.backIdUrl || ""}
+                          title={card.description}
+                          className="profile-image-thumbnails"
+                        />
+                      )}
                     </div>
                   </div>
                 )}
