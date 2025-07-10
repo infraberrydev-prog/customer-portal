@@ -130,6 +130,7 @@ export interface iMemberAccountDetailsResponse {
   dateHired?: string;
   principalName?: string;
   policyNumber: string;
+  type?: string;
 }
 
 export const verifyMemberPin = async ({

@@ -111,7 +111,9 @@ const MemberCard = ({
 
       <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
-          <IonLabel className={type === "OONA" ? "member-id oona" : "member-id"}>
+          <IonLabel
+            className={type === "OONA" ? "member-id oona" : "member-id"}
+          >
             {data.cardNumber
               ? type === "OONA"
                 ? formatCardNumberSpace(data.showID ?? data.cardNumber)
@@ -138,9 +140,7 @@ const MemberCard = ({
           (data?.accountType === "Dependent" ||
             authUser?.accountDetails?.accountType === "Dependent") && (
             <IonLabel className="member-id-company-name">
-              {`Principal: ${
-                formatToTitleCase(data?.principalName) || "-"
-              }`}
+              {`Principal: ${formatToTitleCase(data?.principalName) || "-"}`}
             </IonLabel>
           )}
       </div>

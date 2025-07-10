@@ -321,7 +321,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       value={
                         card.type === ""
                           ? card.accountNumber && !isEmpty(card.accountNumber)
-                            ? card.accountNumber
+                            ? maskNumber(card.accountNumber)
                             : "-"
                           : card.policyNumber && !isEmpty(card.policyNumber)
                           ? card.policyNumber

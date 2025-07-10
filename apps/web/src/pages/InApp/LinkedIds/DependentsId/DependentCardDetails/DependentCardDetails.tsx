@@ -106,6 +106,7 @@ const DependentCardDetails = ({
         legalAge: true,
         signature: "",
         policyNumber: "",
+        type: dependent.type,
       };
     } else {
       // payor
@@ -133,6 +134,7 @@ const DependentCardDetails = ({
         signature: "",
         policyNumber: dependent.benefitsInformation.policyNo,
         principalName: dependent.benefitsInformation.principalName || "",
+        type: dependent.type,
       };
     }
   };
