@@ -15,6 +15,7 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import LoaCancelRequestDialog from "./LoaCancelRequestDialog/LoaCancelRequestDialog";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
+import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
@@ -115,10 +116,16 @@ const LoaRequest = () => {
           </IonLabel>
         )}
         {loaCurrentStep === 0 && (
-          <MNWindowPeriodBanner
-            className="ion-margin-top"
-            plans={plansUnderWindowPeriod}
-          />
+          <>
+            <MNWindowPeriodBanner
+              className="ion-margin-top"
+              plans={plansUnderWindowPeriod}
+            />
+
+            <MNMemberPlanStatusBanner
+              className={plansUnderWindowPeriod.length ? "" : "ion-margin-top"}
+            />
+          </>
         )}
         <div className="mm-loa-container">
           <div

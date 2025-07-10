@@ -1,0 +1,26 @@
+// TODO: Need to refactor with window period banner as this style is same as window period banner
+
+$member-status-warning-icon-color: #6b5902;
+
+.member-status-warning {
+  width: 100%;
+  .warning-msg.mn-flex.row.item-center.gap-16 {
+    padding: 16px;
+    background-color: #ffec8c;
+    text-align: left;
+    color: #6b5902;
+    border: solid 1px #b59703;
+    border-radius: 6px;
+    margin-bottom: 10px;
+
+    .warning-icon {
+      color: $member-status-warning-icon-color;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .label-highlight {
+      color: $member-status-warning-icon-color;
+      font-weight: 700;
+    }
+  }
+}

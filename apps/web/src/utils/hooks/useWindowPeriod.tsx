@@ -2,12 +2,12 @@ import { useMemo } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { iPayorIdInfo } from "types/User/users";
 import {
-  iPlanWithPolicyNo,
+  iPlanWithOtherData,
   getPlansUnderWindowPeriod,
 } from "utils/lib/planUtils";
 
 export const useWindowPeriodByAuth = (): {
-  plansUnderWindowPeriod: iPlanWithPolicyNo[];
+  plansUnderWindowPeriod: iPlanWithOtherData[];
   isAllPlansInWindowPeriod: boolean;
 } => {
   const { authMultiplePolicy } = useAuthStore();
@@ -16,12 +16,16 @@ export const useWindowPeriodByAuth = (): {
     const payorIds: iPayorIdInfo[] = authMultiplePolicy
       ? authMultiplePolicy[0].payorId
       : [];
-    const plans: iPlanWithPolicyNo[] = [];
+    const plans: iPlanWithOtherData[] = [];
     if (payorIds) {
       payorIds.map((item) => {
         const benefitsInfo = item.benefitsInformation;
         if (benefitsInfo) {
-          plans.push({ ...benefitsInfo.plan, policyNo: benefitsInfo.policyNo });
+          plans.push({
+            ...benefitsInfo.plan,
+            policyNo: benefitsInfo.policyNo,
+            status: benefitsInfo.status,
+          });
         }
       });
     }

@@ -58,6 +58,7 @@ export interface MemberDataForm {
     description?: string;
     addOn?: string;
   };
+  type?: string;
 }
 
 export const useMemberData = () => {

@@ -2,6 +2,7 @@ import { createWithEqualityFn } from "zustand/traditional";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { SubmitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { iPlan } from "utils/lib/planUtils";
+import { MemberPlanStatusType } from "types/Global/constants";
 
 export interface ReimbursementType {
   title: string;
@@ -18,6 +19,7 @@ export interface ReimbursementRequestor {
   policyNo: string;
   plan: iPlan;
   principalId: string;
+  policyStatus: MemberPlanStatusType;
 }
 
 export interface ReimbursementBankInfo {

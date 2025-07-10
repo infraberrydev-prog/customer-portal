@@ -3,6 +3,7 @@ import {
   CivilStatusType,
   GenderType,
   MemberAccountType,
+  MemberPlanStatusType,
   MemberStatusType,
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
@@ -160,6 +161,8 @@ export interface iPrincipalMultipleId extends iMemberLinkedId {
   accountName: string;
   policyNumber: string;
   nameOnCard: string;
+  frontSrc?: string;
+  backSrc?: string;
 }
 export interface iPayorMultipleId extends iMemberLinkedId {
   idNo: string;
@@ -482,6 +485,7 @@ export interface iMultipleBenefitsInfo {
   principalName: string | null;
   dependents: string[];
   relationship: string | null;
+  status: MemberPlanStatusType;
 }
 
 export interface iMultiplePlanInfo extends iPlan {
