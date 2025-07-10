@@ -13,20 +13,27 @@ import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import dayjs from "dayjs";
-import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
+// import dayjs from "dayjs";
+// import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { isEmpty } from "lodash";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import { SiteLogo } from "assets/index";
 // import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
 import { useAuthStore } from "../../../../../stores/global/auth";
-import { useQuery } from "@tanstack/react-query";
-import { getMemberAccountDetails } from "../../../../../services/memberManagement";
+// import { useQuery } from "@tanstack/react-query";
+// import { getMemberAccountDetails } from "../../../../../services/memberManagement";
 import { maskNumber, formatCardNumber } from "utils/lib/common";
+import {
+  iDependentId,
+  iMediflexIdInfoDependent,
+  iPayorIdInfoDependent,
+} from "types/User/users";
+import { useMemberDependentsStore } from "../useDependentsStore";
+import { iMemberAccountDetailsResponse } from "services/memberManagement";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
-  externalId: string;
+  data?: iDependentId;
 }
 
 const DependentCardDetails = ({
@@ -41,6 +48,8 @@ const DependentCardDetails = ({
   const [selectedThumbnail, setSelectedThumbnail] = useState(
     selectedIndex ?? 1
   );
+  const selectedCardData = cards[selectedThumbnail - 1].data;
+  const dependents = useMemberDependentsStore((s) => s.dependents);
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
@@ -58,21 +67,86 @@ const DependentCardDetails = ({
   //   );
   // };
 
-  const { data } = useQuery({
-    queryKey: ["GET_DEPENDENT_DETAILS", selectedThumbnail],
-    queryFn: async () => {
-      const externalId = cards[Number(selectedThumbnail) - 1]?.externalId;
-      const fetchData = await getMemberAccountDetails({ externalId });
-      if (fetchData) {
-        return { fetchData, externalId };
-      } else {
-        return null;
-      }
-    },
-    retry: 1,
-  });
+  // const { data } = useQuery({
+  //   queryKey: ["GET_DEPENDENT_DETAILS", selectedThumbnail],
+  //   queryFn: async () => {
+  //     const externalId = cards[Number(selectedThumbnail) - 1]?.externalId;
+  //     const fetchData = await getMemberAccountDetails({ externalId });
+  //     if (fetchData) {
+  //       return { fetchData, externalId };
+  //     } else {
+  //       return null;
+  //     }
+  //   },
+  //   retry: 1,
+  // });
 
-  if (!data) return;
+  // if (!data) return;
+  const mapDependent = (
+    dependent: iMediflexIdInfoDependent | iPayorIdInfoDependent
+  ): iMemberAccountDetailsResponse => {
+    if ("personalInfo" in dependent) {
+      // mediflex
+      return {
+        name: dependent.personalInfo.nameOnCard,
+        cardNumber: dependent.cardNumber,
+        accountNumber: "",
+        accountName: dependent.personalInfo.nameOnCard,
+        coverageStartDate: "",
+        coverageEndDate: "",
+        plan: { code: "", description: "", addOn: "" },
+        maxCoverageLimit: "",
+        accountType: "",
+        relationship: "",
+        dateIssued: dependent.dateIssued,
+        faceUrl: "",
+        gender: dependent.personalInfo.gender,
+        dateOfBirth: dependent.personalInfo.dateOfBirth,
+        dependentNames: [],
+        legalAge: true,
+        signature: "",
+        policyNumber: "",
+        type: dependent.type,
+      };
+    } else {
+      // payor
+      return {
+        name: dependent.memberInfo.nameOnCard,
+        cardNumber: dependent.cardNumber,
+        accountNumber: "",
+        accountName: dependent.memberInfo.nameOnCard,
+        coverageStartDate: dependent.benefitsInformation.coverageStartDate,
+        coverageEndDate: dependent.benefitsInformation.coverageEndDate,
+        plan: {
+          code: dependent.benefitsInformation.plan.code,
+          description: dependent.benefitsInformation.plan.description,
+          addOn: dependent.benefitsInformation.plan.addOn,
+        },
+        maxCoverageLimit: dependent.benefitsInformation.maximumCoverageLimit,
+        accountType: dependent.benefitsInformation.accountType,
+        relationship: dependent.benefitsInformation.relationship || "",
+        dateIssued: dependent.dateIssued,
+        faceUrl: "",
+        gender: dependent.memberInfo.gender,
+        dateOfBirth: dependent.memberInfo.dateOfBirth,
+        dependentNames: [],
+        legalAge: true,
+        signature: "",
+        policyNumber: dependent.benefitsInformation.policyNo,
+        principalName: dependent.benefitsInformation.principalName || "",
+        type: dependent.type,
+      };
+    }
+  };
+
+  const fullDependent =
+    dependents?.mediflexId.find(
+      (d) => d.cardNumber === selectedCardData?.idNo
+    ) ||
+    dependents?.payorId.find((d) => d.cardNumber === selectedCardData?.idNo);
+
+  const mappedData = fullDependent ? mapDependent(fullDependent) : undefined;
+
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -110,10 +184,10 @@ const DependentCardDetails = ({
               )} */}
               <div className="mn-vmc-card-info-content">
                 <div className="photo-cntr">
-                  {data?.fetchData?.data?.faceUrl ? (
+                  {selectedCardData?.faceUrl ? (
                     <IonImg
                       className="mn-vmc-img-photo"
-                      src={data?.fetchData?.data?.faceUrl}
+                      src={selectedCardData?.faceUrl}
                     />
                   ) : (
                     <IonIcon
@@ -128,13 +202,13 @@ const DependentCardDetails = ({
               <div className="mn-vmc-card-info">
                 <div className="mn-vmc-personal-card-info">
                   <IonLabel className="mn-vmc-member-name">
-                    {data?.fetchData?.data.name}
+                    {selectedCardData?.nameOnCard}
                   </IonLabel>
                   <IonLabel className="mn-vmc-member-id">
                     <span>
                       {isVisible
-                        ? formatCardNumber(data?.fetchData?.data?.cardNumber)
-                        : maskNumber(data?.fetchData?.data?.cardNumber || "")}
+                        ? formatCardNumber(selectedCardData?.idNo || "")
+                        : maskNumber(selectedCardData?.idNo || "")}
                     </span>
 
                     <IonIcon
@@ -150,15 +224,21 @@ const DependentCardDetails = ({
               </div>
             </div>
 
-            <CardFrontView data={data?.fetchData?.data} externalId={data?.externalId} />
+            {mappedData && (
+              <CardFrontView
+                data={mappedData}
+                externalId={selectedCardData?.externalId || ""}
+              />
+            )}
 
             <div className="mn-vmc-details-footer">
               <MedilinkSmallLogo className="verified-icon" />
               <IonLabel className="mn-vmc-member-id-label">
                 <span className="mn-vmc-label">Date Issued</span>
                 {`${
-                  data?.fetchData?.data?.dateIssued && !isEmpty(data?.fetchData?.data.dateIssued)
-                    ? dayjs(data?.fetchData?.data.dateIssued).format(DEFAULT_DATE_FORMAT)
+                  selectedCardData?.dateVerified &&
+                  !isEmpty(selectedCardData?.dateVerified)
+                    ? selectedCardData?.dateVerified
                     : "-"
                 }`}
               </IonLabel>

@@ -116,8 +116,8 @@ export interface iMemberAccountDetailsResponse {
     code: string;
     description: string;
     addOn: string;
-  } // need to verify the types on BE
-  maxCoverageLimit: number;
+  }; // need to verify the types on BE
+  maxCoverageLimit: string;
   accountType: string; // need to verify the types on BE
   relationship: string;
   dateIssued: string;
@@ -130,6 +130,7 @@ export interface iMemberAccountDetailsResponse {
   dateHired?: string;
   principalName?: string;
   policyNumber: string;
+  type?: string;
 }
 
 export const verifyMemberPin = async ({

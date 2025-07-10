@@ -62,8 +62,6 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
 
   const isMobile = breakpoint !== "laptop";
 
-  console.log(memberAccountDetails, "memberaccountDetials");
-
   return (
     <div className={`mm-loa-home mn-flex column gap-24 ${breakpoint}`}>
       <div className="mn-flex column gap-8">
