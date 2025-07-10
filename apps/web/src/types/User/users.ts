@@ -143,15 +143,22 @@ export interface iMemberLinkedId {
   dateCreated: string;
   isVerified: boolean;
   externalId?: string;
+  principalName?: string;
 }
 
 export interface iDependentId extends iMemberLinkedId {
-  firstName: string;
-  lastName: string;
-  middleName: string;
-  accountName: string;
-  principalName: string;
+  firstName?: string;
+  lastName?: string;
+  middleName?: string;
+  accountName?: string;
+  principalName?: string;
   policyNumber: string;
+  nameOnCard: string;
+  frontSrc?: string;
+  backSrc?: string;
+  faceUrl?: string;
+  cardLogo?: string;
+  cardBackground?: string;
 }
 
 export interface iPrincipalMultipleId extends iMemberLinkedId {
@@ -504,4 +511,30 @@ export interface iMultiplePlanInfo extends iPlan {
 export interface iMultiplePolicyData {
   mediflexId: iMediflexIdInfo;
   payorId: iPayorIdInfo[];
+}
+
+export interface iMultiplePolicyDataDependent {
+  mediflexId: iMediflexIdInfoDependent[];
+  payorId: iPayorIdInfoDependent[];
+}
+
+export interface iMediflexIdInfoDependent {
+  type: string;
+  cardNumber: string;
+  cardBackground: string;
+  cardLogo: string;
+  dateIssued: string;
+  personalInfo: iMultiplePersonalInfo;
+  employmentInfo: iMultipleEmploymentInfo;
+  emergencyInfo: iMultipleEmergencyInfo;
+}
+
+export interface iPayorIdInfoDependent {
+  type: string;
+  cardNumber: string;
+  cardBackground: string;
+  cardLogo: string;
+  dateIssued: string;
+  memberInfo: iMultipleMemberInfo;
+  benefitsInformation: iMultipleBenefitsInfo;
 }
