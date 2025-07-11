@@ -3,7 +3,7 @@ import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 // import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
@@ -14,12 +14,12 @@ const APP_URL = import.meta.env.VITE_APP_URL;
 
 const CardFrontView = ({
   data,
-  externalId,
-}: {
+}: // externalId,
+{
   data: iMemberAccountDetailsResponse;
   externalId: string;
 }) => {
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -37,7 +37,7 @@ const CardFrontView = ({
           <QRCodeSVG
             value={`${APP_URL}${ROUTES_URL.member.certificate
               .replace(/^\//, "")
-              .replace(":id", externalId)}`}
+              .replace(":id", data.cardNumber)}`} //todo: to check if cardNumber or externalId
             imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
             size={200}
           ></QRCodeSVG>
@@ -55,7 +55,7 @@ const CardFrontView = ({
           </div>
         </div>
         <div className="verification-cntr">
-          {!isEmpty(data?.signature) && !isOona && (
+          {!isEmpty(data?.signature) && data.type !== "OONA" && (
             <div className="e-signature-cntr">
               <IonImg className="e-sign-photo" src={data?.signature} />
               <div className="e-sign-label">E-signature of Member</div>
@@ -69,9 +69,9 @@ const CardFrontView = ({
         </IonLabel>
         <div className="mn-flex fields">
           <KeyValuePair
-            keyText={isOona ? "Policy Number" : "Account Number"}
+            keyText={data.type === "OONA" ? "Policy Number" : "Account Number"}
             value={
-              isOona
+              data.type === "OONA"
                 ? data?.policyNumber?.toString() || "--"
                 : data?.accountNumber?.toString() || "--"
             }
@@ -94,13 +94,13 @@ const CardFrontView = ({
         </div>
 
         <div className="mn-flex fields">
-          <div className={isOona ? "col-12" : "col-6"}>
+          <div className={data.type === "OONA" ? "col-12" : "col-6"}>
             <KeyValuePair
-              keyText={isOona ? "Plan" : "Plan Type"}
+              keyText={data.type === "OONA" ? "Plan" : "Plan Type"}
               value={data?.plan?.description || "-"}
             />
           </div>
-          {!isOona && (
+          {data.type !== "OONA" && (
             <div className="col-6">
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
@@ -112,10 +112,13 @@ const CardFrontView = ({
           )}
         </div>
 
-        {isOona && (
+        {data.type === "OONA" && (
           <div className="mn-flex fields">
-            <div className={isOona ? "col-12" : "col-6"}>
-              <KeyValuePair keyText="Add-On" value={formatToTitleCase(data?.plan?.addOn) || "-"} />
+            <div className={data.type === "OONA" ? "col-12" : "col-6"}>
+              <KeyValuePair
+                keyText="Add-On"
+                value={formatToTitleCase(data?.plan?.addOn) || "-"}
+              />
             </div>
           </div>
         )}
@@ -127,7 +130,7 @@ const CardFrontView = ({
               value={data?.accountType || "--"}
             />
           </div>
-          {!isOona ? (
+          {data.type !== "OONA" ? (
             <div className="col-6">
               <KeyValuePair
                 keyText="Relationship"
@@ -145,7 +148,7 @@ const CardFrontView = ({
             </div>
           )}
         </div>
-        {isOona && (
+        {data.type === "OONA" && (
           <div className="mn-flex fields">
             <div className="col-6 no-ellipsis">
               <KeyValuePair

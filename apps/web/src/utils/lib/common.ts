@@ -120,10 +120,10 @@ export const awsUploadFileToS3 = async ({
   prefix: string;
 }) => {
   if (!file) {
-    console.error("Please select a file first.");
+    // console.error("Please select a file first.");
     return;
   } else if (!prefix) {
-    console.error("Please provide path destination.");
+    // console.error("Please provide path destination.");
     return;
   }
 
@@ -154,7 +154,7 @@ export const awsUploadFileToS3 = async ({
       filename: file.name,
     };
   } catch (error) {
-    console.error("Error uploading file:", error);
+    // console.error("Error uploading file:", error);
   }
 };
 

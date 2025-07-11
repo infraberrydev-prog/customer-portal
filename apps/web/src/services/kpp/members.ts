@@ -1,6 +1,10 @@
 import axios from "axios";
 import { doPost, getRequestHeaders } from "../../api/api";
-import { ViewKppInformation } from "../../types/User/users";
+import {
+  iMultiplePolicyDataDependent,
+  ViewKppInformation,
+} from "../../types/User/users";
+import { iApiResponse } from "types/Global/global";
 // import { ResponseMetaData } from "../../types/Global/global";
 // import { iCompanyMember } from "../../pages/InApp/MemberManagement/MemberTable/Columns";
 
@@ -53,25 +57,46 @@ interface iMemberDependentProps {
   ],
   lastDateUpdated: "2025-01-15T06:28:46.702Z",
 };*/
+// export const getMemberDependents = async ({
+//   principalExternalId,
+//   pageNumber,
+//   displayPerPage,
+// }: {
+//   principalExternalId: string;
+//   pageNumber: number;
+//   displayPerPage: number;
+// }) => {
+//   const data = {
+//     principalExternalId,
+//     pageNumber,
+//     displayPerPage,
+//   };
+//   const url = `${USER_API_URL}/users/get-member-dependent-ids`;
+//   const headers = await getRequestHeaders(true, "authUser", "authToken");
+//   const response = await doPost({ url, headers, data });
+
+//   return response.data;
+// };
+
 export const getMemberDependents = async ({
   principalExternalId,
-  pageNumber,
-  displayPerPage,
 }: {
   principalExternalId: string;
-  pageNumber: number;
-  displayPerPage: number;
 }) => {
-  const data = {
-    principalExternalId,
-    pageNumber,
-    displayPerPage,
-  };
-  const url = `${USER_API_URL}/users/get-member-dependent-ids`;
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
-  const response = await doPost({ url, headers, data });
+  const data = { principalExternalId };
 
-  return response.data;
+  const url = `${USER_API_URL}/users/get-member-dependent-ids`; // adjust endpoint if needed
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  const apiData = response.data as iApiResponse<iMultiplePolicyDataDependent>;
+
+  return apiData.data;
 };
 
 export const getMemberEncounters = async ({

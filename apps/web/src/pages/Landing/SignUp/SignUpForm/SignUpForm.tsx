@@ -90,7 +90,7 @@ const SignUpForm = () => {
         data.kppSignUp == "no" ? RENDER_PAGE.summary : RENDER_PAGE.kppForm
       );
     } catch (error) {
-      console.log("onSubmit -- ", error);
+      // console.log("onSubmit -- ", error);
     }
   };
 

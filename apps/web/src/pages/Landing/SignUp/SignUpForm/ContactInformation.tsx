@@ -194,7 +194,7 @@ const ContactInformation = () => {
             }
           } catch (error) {
             // silent error - api returns not found
-            console.log(error);
+            // console.log(error);
           }
         } else {
           return emailValidateChars(value);

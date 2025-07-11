@@ -47,8 +47,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
       showToast("success", { message: "Digital ID Link Copied" });
       // console.log("Dependent Digital ID URL copied:", url);
     },
-    onError: (err) => {
-      console.error("Failed to generate token:", err);
+    onError: () => {
+      // console.error("Failed to generate token:", err);
       showToast("error", { message: "Unable to copy link, please try again" });
     },
   });
@@ -62,7 +62,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
               return {
                 frontSrc: card.frontIdUrl ?? "",
                 type: "DependentCard",
-                externalId: card.externalId ?? "",
+                data: card,
+                // externalId: card.externalId ?? "",
               };
             }) as iDependentCardThumbnail[]
           }
@@ -81,22 +82,18 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
             <div
               className="dependent-card-container"
               onClick={() => {
-                if (card.externalId) {
-                  handleClickDetails(index);
-                }
+                handleClickDetails(index);
               }}
             >
               <MemberCard
                 data={{
-                  firstName: card?.firstName,
-                  lastName: card?.lastName,
-                  middleName: card?.middleName,
+                  nameOnCard: card?.nameOnCard,
                   cardNumber: card?.idNo,
                   principalName: card?.principalName,
                   policyNumber: card?.policyNumber,
                   accountType: "Dependent",
-                  cardLogo: authUser?.account.logoUrl ?? "",
-                  cardBackground: "",
+                  cardLogo: card?.cardLogo,
+                  cardBackground: card?.cardBackground,
                   watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
                   employmentCompany:
                     card && card?.accountName
@@ -106,14 +103,17 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       : "",
                 }}
                 mode="widget"
+                type={card.type}
               />
             </div>
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
-                    {card.description &&
-                    !isEmpty(authUser?.employmentInformation)
+                    {card.type === ""
+                      ? "Mediflex ID"
+                      : card.description &&
+                        !isEmpty(authUser?.employmentInformation)
                       ? card.description
                       : authUser &&
                         authUser?.accountDetails &&
@@ -147,19 +147,29 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                 />
               </div>
               <div className="di-details-contents">
-                {card.accountName && card.policyNumber &&
-                  !isEmpty(card) && (
-                    <MNKeyValuePair
-                      keyText={"Policy Number"}
-                      value={
-                        card.accountName &&
-                        card.policyNumber &&
-                        !isEmpty(card.policyNumber)
-                          ? card.policyNumber
-                          : "-"
-                      }
-                    />
-                  )}
+                {card.accountName ||
+                  ((card.accountNumber || card.policyNumber) &&
+                    !isEmpty(card) && (
+                      <MNKeyValuePair
+                        keyText={
+                          card.type === "OONA"
+                            ? "Policy Number"
+                            : "Account Number"
+                        }
+                        value={
+                          card.type === "OONA"
+                            ? card.accountName ||
+                              (card.policyNumber && !isEmpty(card.policyNumber))
+                              ? card.policyNumber
+                              : "-"
+                            : card.accountName ||
+                              (card.accountNumber &&
+                                !isEmpty(card.accountNumber))
+                            ? maskNumber(card.accountNumber)
+                            : "-"
+                        }
+                      />
+                    ))}
                 <MNKeyValuePair
                   keyText={"Card Number"}
                   value={maskNumber(card.idNo)}

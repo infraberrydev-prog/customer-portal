@@ -201,7 +201,7 @@ const DetailsForm = () => {
         setRenderPage(RENDER_PAGE.confirm);
       }
     } catch (error) {
-      console.log("onSubmit -- ", error);
+      // console.log("onSubmit -- ", error);
       setFormLoading(false);
       const respErrorMsg = getApiErrorMsg(error as AxiosError);
       setErrorMsg(respErrorMsg);
