@@ -42,7 +42,7 @@ const PersonalInfo = () => {
         }
       }
     } catch (error) {
-      console.log("Error Confirm Data -- ", error);
+      // console.log("Error Confirm Data -- ", error);
       const errorMsg = getApiErrorMsg(error as AxiosError);
       showToast("error", {
         message: errorMsg.toString(),

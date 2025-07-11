@@ -78,12 +78,12 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     mutationFn: (dobCode: string) =>
       dependentIdValidateBirthday(dobCode, String(dependentToken)),
     onSuccess: (data) => {
-      console.log("DOB validation success:", data);
+      // console.log("DOB validation success:", data);
       setDependentData(data);
       setIsVerified(true);
     },
     onError: (error) => {
-      console.error("DOB validation failed:", error);
+      // console.error("DOB validation failed:", error);
       showToast("error", { message: getApiErrorMsg(error as AxiosError) });
     },
   });
@@ -97,7 +97,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   });
 
   const renderCardDetails = useMemo(() => {
-    console.log("dependentData ---- ", dependentData);
+    // console.log("dependentData ---- ", dependentData);
     return (
       <>
         {isLoading && (
@@ -241,7 +241,11 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="mn-flex wrap fields">
                                 <KeyValuePair
                                   keyText="Add-On"
-                                  value={formatToTitleCase(dependentData?.plan?.addOn) || "-"}
+                                  value={
+                                    formatToTitleCase(
+                                      dependentData?.plan?.addOn
+                                    ) || "-"
+                                  }
                                 />
                               </div>
                             )}
@@ -320,7 +324,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
               ) : (
                 <MemberIdVerification
                   handleSubmitOTP={(dobCode) => {
-                    console.log("dobCode", dobCode);
+                    // console.log("dobCode", dobCode);
                     birthdayValidationMutation.mutate(dobCode);
                   }}
                 />

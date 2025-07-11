@@ -124,7 +124,7 @@ const MerchantsWidget = () => {
                 name={merchant.name}
                 category={merchant.category}
                 handleOnClick={() => {
-                  console.log("avail -- merchant -- ", merchant);
+                  // console.log("avail -- merchant -- ", merchant);
                   window.open("https://form.jotform.com", "newTab");
                 }}
               />

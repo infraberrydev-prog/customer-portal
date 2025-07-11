@@ -73,7 +73,7 @@ const ReimbursementConfirmDetails = ({
         }
       }
     } catch (error) {
-      console.error("Error fetching bank details:", error);
+      // console.error("Error fetching bank details:", error);
     }
     setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };

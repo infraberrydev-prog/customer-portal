@@ -26,9 +26,9 @@ const MyMap: React.FC<MyMapProps> = ({ address }) => {
             const location = results[0].geometry.location;
             setCenter({ lat: location.lat(), lng: location.lng() });
           } else {
-            console.error(
-              "Geocode was not successful for the following reason: " + status
-            );
+            // console.error(
+            //   "Geocode was not successful for the following reason: " + status
+            // );
           }
         });
       };

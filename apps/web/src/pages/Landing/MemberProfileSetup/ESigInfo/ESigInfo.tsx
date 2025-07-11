@@ -77,7 +77,7 @@ const ESigInfo = () => {
           setCurrentSteps(RENDER_PAGE.stepThree);
         }
       } catch (error) {
-        console.log("handleSubmitESignature -- error -- ", error);
+        // console.log("handleSubmitESignature -- error -- ", error);
         const errorMsg = getApiErrorMsg(error as AxiosError);
         showToast("error", {
           message: errorMsg,
@@ -113,7 +113,7 @@ const ESigInfo = () => {
           setFormLoading(false);
         }
       } catch (error) {
-        console.log("handleSubmitESignature -- error -- ", error);
+        // console.log("handleSubmitESignature -- error -- ", error);
         const errorMsg = getApiErrorMsg(error as AxiosError);
         showToast("error", {
           message: errorMsg,

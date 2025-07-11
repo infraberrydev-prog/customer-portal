@@ -92,7 +92,6 @@ const HealthConfigForm = () => {
       dialogComponent: <HealthConfigSetupDialog />,
       hideCloseBtn: true,
     });
-    
   };
 
   const budgetWatch = watch("budget");
