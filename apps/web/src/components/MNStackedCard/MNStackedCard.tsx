@@ -1,8 +1,8 @@
 import { IonLabel, IonImg } from "@ionic/react";
 import isEmpty from "lodash/isEmpty";
 import "./MNStackedCard.scss";
-import mediflexCard from "assets/banners/mediflexCard.png";
-import oonaCard from "assets/banners/oonaCard.png";
+// import mediflexCard from "assets/banners/mediflexCard.png";
+// import oonaCard from "assets/banners/oonaCard.png";
 import { useMNDialogStore } from "components/MNDialog/store";
 import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
 import { useBreakpoint } from "utils/global";
@@ -36,7 +36,7 @@ interface iMNStackedCard {
 
 const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
-  const { authUser, isPayor } = useAuthStore();
+  const { authUser/*, isPayor*/ } = useAuthStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
@@ -113,10 +113,10 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
     return -1;
   });
 
-  const lastOonaIndex = sortedPairedCards.findLastIndex(
-    ({ card, memberData }) =>
-      card.type === "MemberCard" && memberData.payorType === "OONA"
-  );
+  // const lastOonaIndex = sortedPairedCards.findLastIndex(
+  //   ({ card, memberData }) =>
+  //     card.type === "MemberCard" && memberData.payorType === "OONA"
+  // );
 
   const memberCardsReversed = sortedPairedCards
     .filter(({ card }) => card.type === "MemberCard")
@@ -127,7 +127,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   );
 
   const finalCards = [...otherCards, ...memberCardsReversed];
-
+console.log("memberdata: ", memberData);
   return (
     <div className="all-stacked-cards-container">
       <div
@@ -144,14 +144,13 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
             zIndex,
             top: `${topOffset}px`,
           };
-
-          const imgSrc = !isPayor
-            ? index !== lastOonaIndex && memberCardsReversed.length > 1
-              ? oonaCard
-              : mediflexCard
-            : isOona
-            ? oonaCard
-            : mediflexCard;
+          // const imgSrc = !isPayor
+          //   ? index !== lastOonaIndex && memberCardsReversed.length > 1
+          //     ? oonaCard
+          //     : mediflexCard
+          //   : isOona
+          //   ? oonaCard
+          //   : mediflexCard;
 
           return (
             <Fragment key={index}>
@@ -173,16 +172,16 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                     });
                   }}
                 >
-                  <IonImg className="mdeflex-img-bg" src={imgSrc} />
+                  <IonImg className="mdeflex-img-bg" src={memberData.cardBackground} />
                   <div
                     className={`mdeflex-img-company-container
-                      ${isOona ? "oona" : ""}`
+                      ${memberData.idCardType === "OONA" ? "oona" : ""}`
                     }
                   >
                     {memberData?.cardLogo && !isEmpty(memberData.cardLogo) && (
                       <IonImg
                         className={
-                          isOona
+                          memberData.idCardType === "OONA"
                             ? "mdeflex-img-company oona"
                             : "mdeflex-img-company"
                         }
@@ -194,8 +193,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                     {authUser && authUser.account &&
                       includes(authUser.account.name.toLowerCase(), "medilink") ? (
                         <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-                      ) : memberData?.watermarkLogoUrl &&
-                      !isEmpty(memberData.watermarkLogoUrl) ? (
+                      ) : memberData?.watermarkLogoUrl && !isEmpty(memberData.watermarkLogoUrl) ? (
                         !isOona && (
                           <IonImg
                             className="mdeflex-img-company-watermark"

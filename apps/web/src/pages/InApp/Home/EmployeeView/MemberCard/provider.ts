@@ -118,5 +118,6 @@ export const useMemberData = () => {
         ? authUser?.accountDetails?.policyNumber.toString()
         : "",
     principalName: memberAccountDetails?.principalName || "",
+    idCardType: authMultiplePolicy[0].mediflexId.type || "",
   } as MemberDataForm;
 };
