@@ -9,6 +9,7 @@ import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import { QRCodeSVG } from "qrcode.react";
 import { formatToTitleCase } from "utils/lib/common";
+import { isPlanCancelled } from "utils/lib/planUtils";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -87,8 +88,16 @@ const CardFrontView = ({
           </div>
           <div className="col-6">
             <KeyValuePair
-              keyText="Coverage End Date"
-              value={data?.coverageEndDate || "--"}
+              keyText={
+                isPlanCancelled(data?.status)
+                  ? "Cancellation Date"
+                  : "Coverage End Date"
+              }
+              value={
+                isPlanCancelled(data?.status)
+                  ? data?.statusMovementDate || "--"
+                  : data?.coverageEndDate || "--"
+              }
             />
           </div>
         </div>

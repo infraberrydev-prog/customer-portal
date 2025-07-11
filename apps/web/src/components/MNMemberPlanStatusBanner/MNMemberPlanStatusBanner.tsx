@@ -36,7 +36,7 @@ const STATUS_MESSAGE_MAP: Record<
       <span className="label-highlight">Policy No. {policyNo}</span> has been
       cancelled
       {expiryDate ? (
-        <span className="label-highlight">{` last ${expiryDate}`}</span>
+        <span className="label-highlight">{` last ${expiryDate.toUpperCase()}`}</span>
       ) : (
         ""
       )}
@@ -83,6 +83,7 @@ const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
                 plan: benefitsInfo.plan.description,
                 policyNo: benefitsInfo.policyNo,
                 email: customerServiceEmail,
+                expiryDate: benefitsInfo.statusMovementDate,
               })}
             </IonLabel>
           </div>

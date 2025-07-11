@@ -89,12 +89,14 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       nameOnCard: item.nameOnCard ?? "",
       coverageStartDate: item.coverageStartDate ?? "",
       coverageEndDate: item.coverageEndDate ?? "",
+      statusMovementDate: item.statusMovementDate ?? "",
       maximumCoverageLimit: item.maximumCoverageLimit ?? "",
       plan: item.plan ?? "",
       payorType: item.payorType ?? "",
       relationship: item.relationship ?? "",
       dependents: item.dependents ?? [],
       idCardType: item.idCardType,
+      status: item.status ?? undefined, // plan status
     };
   };
 

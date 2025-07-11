@@ -95,6 +95,7 @@ const DependentCardDetails = ({
         accountName: dependent.personalInfo.nameOnCard,
         coverageStartDate: "",
         coverageEndDate: "",
+        statusMovementDate: "",
         plan: { code: "", description: "", addOn: "" },
         maxCoverageLimit: "",
         accountType: "",
@@ -108,6 +109,7 @@ const DependentCardDetails = ({
         signature: "",
         policyNumber: "",
         type: dependent.type,
+        status: undefined, // plan status
       };
     } else {
       // payor
@@ -118,6 +120,7 @@ const DependentCardDetails = ({
         accountName: dependent.memberInfo.nameOnCard,
         coverageStartDate: dependent.benefitsInformation.coverageStartDate,
         coverageEndDate: dependent.benefitsInformation.coverageEndDate,
+        statusMovementDate: dependent.benefitsInformation.statusMovementDate,
         plan: {
           code: dependent.benefitsInformation.plan.code,
           description: dependent.benefitsInformation.plan.description,
@@ -136,6 +139,7 @@ const DependentCardDetails = ({
         policyNumber: dependent.benefitsInformation.policyNo,
         principalName: dependent.benefitsInformation.principalName || "",
         type: dependent.type,
+        status: dependent.benefitsInformation.status,
       };
     }
   };

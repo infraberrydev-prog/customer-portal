@@ -81,6 +81,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
             authMultiplePolicy[0].mediflexId.personalInfo?.nameOnCard ?? "",
           coverageStartDate: memberAccountDetails?.coverageStartDate || "-",
           coverageEndDate: memberAccountDetails?.coverageEndDate || "-",
+          statusMovementDate: memberAccountDetails?.statusMovementDate || "-",
           maximumCoverageLimit:
             memberAccountDetails?.maxCoverageLimit?.toString() || "-",
           plan: {
@@ -90,6 +91,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           },
           dependents: memberAccountDetails?.dependentNames || [],
           relationship: memberAccountDetails?.relationship || "",
+          status: memberAccountDetails?.status || undefined,
           idCardType: authMultiplePolicy[0].mediflexId.type,
         }
       : null;
@@ -140,6 +142,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         nameOnCard: item.memberInfo?.nameOnCard ?? "",
         coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        statusMovementDate: item.benefitsInformation?.statusMovementDate ?? "",
         maximumCoverageLimit:
           item.benefitsInformation?.maximumCoverageLimit ?? "",
         plan: {
@@ -149,6 +152,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         },
         dependents: item.benefitsInformation?.dependents || [],
         relationship: item.benefitsInformation?.relationship || "",
+        status: item.benefitsInformation?.status || undefined,
         idCardType: item.type,
       })) ?? [];
 
@@ -200,6 +204,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           nameOnCard: item.nameOnCard || "",
           coverageStartDate: "",
           coverageEndDate: "",
+          statusMovementDate: "",
           maximumCoverageLimit: "",
           plan: {
             code: "",
@@ -209,6 +214,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           dependents: [],
           relationship: "",
           frontSrc: item.frontIdUrl || "",
+          status: undefined,
           idCardType: "",
         })) ?? [];
 

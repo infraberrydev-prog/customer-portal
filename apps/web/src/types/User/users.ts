@@ -183,6 +183,7 @@ export interface iPayorMultipleId extends iMemberLinkedId {
   principalName: string;
   coverageStartDate: string;
   coverageEndDate: string;
+  statusMovementDate?: string;
   dateIssued: string;
   policyNo: string;
   accountType: string;
@@ -198,6 +199,7 @@ export interface iPayorMultipleId extends iMemberLinkedId {
     addOn: string;
   };
   idCardType?: string;
+  status?: MemberPlanStatusType;
 }
 
 export interface iAddress {
@@ -504,6 +506,7 @@ export interface iMultipleBenefitsInfo {
   dependents: string[];
   relationship: string | null;
   status: MemberPlanStatusType;
+  statusMovementDate: string;
 }
 
 export interface iMultiplePlanInfo extends iPlan {

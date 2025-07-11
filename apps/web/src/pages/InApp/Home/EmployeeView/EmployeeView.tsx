@@ -74,17 +74,13 @@ const DEFAULT_CARD = [
 ] as iMNStackedCardDetails[];
 
 const EmployeeView = () => {
-  const {
-    authUser,
-    setAuthMultiplePolicy,
-    isPrincipalAccount,
-    
-  } = useAuthStore();
+  const { authUser, setAuthMultiplePolicy, isPrincipalAccount } =
+    useAuthStore();
   const { setMemberAccountDetails } = useMemberAccountDetailsStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  
+
   const {
     data: resDigitalId,
     // isFetching: fetchingUserProfile,
@@ -164,6 +160,8 @@ const EmployeeView = () => {
           coverageStartDate:
             memberAccountDetails?.data?.coverageStartDate || "-",
           coverageEndDate: memberAccountDetails?.data?.coverageEndDate || "-",
+          statusMovementDate:
+            memberAccountDetails?.data?.statusMovementDate || "-",
           dependents: memberAccountDetails?.data?.dependentNames || [],
           accountType: memberAccountDetails?.data?.accountType || "-",
           payorType: resDigitalId.mediflexId.type ?? "-",
@@ -178,6 +176,7 @@ const EmployeeView = () => {
           cardLogo: resDigitalId.mediflexId.cardLogo,
           cardBackground: resDigitalId.mediflexId.cardBackground,
           idCardType: resDigitalId.mediflexId.type,
+          status: memberAccountDetails?.data?.status, // plan status
         }
       : null;
 
@@ -200,6 +199,7 @@ const EmployeeView = () => {
         principalName: item.benefitsInformation?.principalName ?? "",
         coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        statusMovementDate: item.benefitsInformation?.statusMovementDate ?? "",
         dependents: item.benefitsInformation?.dependents || [],
         accountType: item.benefitsInformation?.accountType ?? "",
         payorType: item.type ?? "",
@@ -214,6 +214,7 @@ const EmployeeView = () => {
         cardLogo: item.cardLogo,
         cardBackground: item.cardBackground,
         idCardType: item.type,
+        status: item.benefitsInformation?.status ?? undefined,
       })) ?? [];
 
     return mediflex ? [mediflex, ...payorIds] : payorIds;
@@ -276,49 +277,47 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {isPrincipalAccount ? (
-              HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
-                <div className="employee-option" key={index}>
-                  <IonLabel
-                    className="home-option-title"
-                    onClick={() => {
-                      if (index == 0) {
-                        setRenderPage(RENDER_PAGE_IDS.verified);
-                      }
-                      if (index == 1) {
-                        setRenderPage(RENDER_PAGE_IDS.dependent);
-                      }
-                      goTo(option.url);
-                    }}
-                  >
-                    <option.logo />
-                    {option.title}
-                  </IonLabel>
-                  {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
-                </div>
-              ))
-            ) : (
-              HOME_OPTIONS_EMPLOYEE.map((option, index) => (
-                <div className="employee-option" key={index}>
-                  <IonLabel
-                    className="home-option-title"
-                    onClick={() => {
-                      if (index == 0) {
-                        setRenderPage(RENDER_PAGE_IDS.verified);
-                      }
-                      if (index == 1) {
-                        setRenderPage(RENDER_PAGE_IDS.other);
-                      }
-                      goTo(option.url);
-                    }}
-                  >
-                    <option.logo />
-                    {option.title}
-                  </IonLabel>
-                  {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
-                </div>
-              ))
-            )}
+            {isPrincipalAccount
+              ? HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
+                  <div className="employee-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={() => {
+                        if (index == 0) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
+                        if (index == 1) {
+                          setRenderPage(RENDER_PAGE_IDS.dependent);
+                        }
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      {option.title}
+                    </IonLabel>
+                    {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
+                  </div>
+                ))
+              : HOME_OPTIONS_EMPLOYEE.map((option, index) => (
+                  <div className="employee-option" key={index}>
+                    <IonLabel
+                      className="home-option-title"
+                      onClick={() => {
+                        if (index == 0) {
+                          setRenderPage(RENDER_PAGE_IDS.verified);
+                        }
+                        if (index == 1) {
+                          setRenderPage(RENDER_PAGE_IDS.other);
+                        }
+                        goTo(option.url);
+                      }}
+                    >
+                      <option.logo />
+                      {option.title}
+                    </IonLabel>
+                    {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
+                  </div>
+                ))}
           </div>
         </div>
         <div className="mn-flex column gap-16">
