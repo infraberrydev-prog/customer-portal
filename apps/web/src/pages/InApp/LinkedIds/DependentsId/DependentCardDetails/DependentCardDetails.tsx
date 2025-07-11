@@ -151,7 +151,7 @@ const DependentCardDetails = ({
     dependents?.payorId.find((d) => d.cardNumber === selectedCardData?.idNo);
 
   const mappedData = fullDependent ? mapDependent(fullDependent) : undefined;
-console.log("cards: ", cards);
+
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -285,7 +285,7 @@ console.log("cards: ", cards);
                 {/* <CardLogo className="mn-site-logo" /> */}
                 {card.idCardType?.toLowerCase() === "mediflex" ? (
                   <IonImg src={genericThumbnail} />
-                ):(
+                ) : (
                   <IonImg src={genericOonaThumbnail} />
                 )}
                 {authUser?.account.logoUrl ? (
