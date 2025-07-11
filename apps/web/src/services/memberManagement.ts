@@ -9,6 +9,7 @@ import {
 } from "types/User/memberManagement";
 import { iApiResponse } from "../types/Global/global";
 import { iMemberDetails } from "../types/User/users";
+import { MemberPlanStatusType } from "types/Global/constants";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
@@ -112,6 +113,7 @@ export interface iMemberAccountDetailsResponse {
   accountName: string;
   coverageStartDate: string;
   coverageEndDate: string;
+  statusMovementDate?: string;
   plan: {
     code: string;
     description: string;
@@ -131,6 +133,7 @@ export interface iMemberAccountDetailsResponse {
   principalName?: string;
   policyNumber: string;
   type?: string;
+  status?: MemberPlanStatusType;
 }
 
 export const verifyMemberPin = async ({
