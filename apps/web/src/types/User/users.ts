@@ -159,6 +159,7 @@ export interface iDependentId extends iMemberLinkedId {
   faceUrl?: string;
   cardLogo?: string;
   cardBackground?: string;
+  idCardType?: string;
 }
 
 export interface iPrincipalMultipleId extends iMemberLinkedId {
@@ -172,6 +173,7 @@ export interface iPrincipalMultipleId extends iMemberLinkedId {
   backSrc?: string;
   cardLogo: string;
   cardBackground: string;
+  idCardType?: string;
 }
 export interface iPayorMultipleId extends iMemberLinkedId {
   idNo: string;

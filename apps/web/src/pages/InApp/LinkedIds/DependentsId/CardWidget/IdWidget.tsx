@@ -63,6 +63,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                 frontSrc: card.frontIdUrl ?? "",
                 type: "DependentCard",
                 data: card,
+                idCardType: card.idCardType,
                 // externalId: card.externalId ?? "",
               };
             }) as iDependentCardThumbnail[]
@@ -101,6 +102,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       : authUser && authUser?.account && authUser?.account.name
                       ? authUser?.account.name
                       : "",
+                  idCardType: card.type,
                 }}
                 mode="widget"
                 type={card.type}

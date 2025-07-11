@@ -91,8 +91,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           },
           dependents: memberAccountDetails?.dependentNames || [],
           relationship: memberAccountDetails?.relationship || "",
-          idCardType: authMultiplePolicy[0].mediflexId.type,
           status: memberAccountDetails?.status || undefined,
+          idCardType: authMultiplePolicy[0].mediflexId.type,
         }
       : null;
 
@@ -152,8 +152,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         },
         dependents: item.benefitsInformation?.dependents || [],
         relationship: item.benefitsInformation?.relationship || "",
-        idCardType: item.type,
         status: item.benefitsInformation?.status || undefined,
+        idCardType: item.type,
       })) ?? [];
 
     const phiIDs =
@@ -215,6 +215,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           relationship: "",
           frontSrc: item.frontIdUrl || "",
           status: undefined,
+          idCardType: "",
         })) ?? [];
 
     return !isPayor
@@ -237,6 +238,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         return {
           ...card,
           type: "MemberCard" as CardTypes,
+          idCardType: card.idCardType || "",
         };
       }
     });

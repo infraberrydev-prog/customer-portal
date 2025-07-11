@@ -237,6 +237,7 @@ const PayorView = () => {
         cardLogo: item.cardLogo,
         cardBackground: item.cardBackground,
         status: item.benefitsInformation?.status ?? undefined,
+        idCardType: item.type,
       })) || []
     );
   }, [resDigitalId]);
@@ -261,6 +262,7 @@ const PayorView = () => {
       type: item.type,
       frontSrc: item.frontIdUrl || "",
       backSrc: item.backIdUrl || "",
+      idCardType: item.idCardType || "",
     }));
 
     setStackCards([...payorCards, ...otherCards]);

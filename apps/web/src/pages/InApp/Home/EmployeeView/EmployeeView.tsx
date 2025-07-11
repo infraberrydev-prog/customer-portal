@@ -240,6 +240,7 @@ const EmployeeView = () => {
       type: item.type,
       frontSrc: item.frontIdUrl || "",
       backSrc: item.backIdUrl || "",
+      idCardType: item.idCardType,
     }));
 
     // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference

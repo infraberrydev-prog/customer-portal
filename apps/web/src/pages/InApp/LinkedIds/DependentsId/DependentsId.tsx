@@ -100,6 +100,7 @@ const DependentsId: FC<DependentIdsProps> = ({ verifiedIds }) => {
         cardLogo: payorInfo.cardLogo || "",
         cardBackground: payorInfo.cardBackground || "",
         principalName: payorInfo.benefitsInformation.principalName || "",
+        idCardType: payorInfo.type,
       }));
 
     return transformedDataForPayorId;
@@ -136,6 +137,7 @@ const DependentsId: FC<DependentIdsProps> = ({ verifiedIds }) => {
       isVerified: true,
       cardLogo: mediflexInfo.cardLogo || "",
       cardBackground: mediflexInfo.cardBackground || "",
+      idCardType: mediflexInfo.type,
     }));
   }, [dependentDataResp?.mediflexId]);
 
