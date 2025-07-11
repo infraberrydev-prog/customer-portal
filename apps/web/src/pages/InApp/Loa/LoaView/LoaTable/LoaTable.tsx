@@ -91,8 +91,12 @@ const statusType = [
 ] as iCategoryType[];
 
 const LoaTable = () => {
-  const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
-    useMNTableUtil();
+  const { 
+    dataTable, 
+    handleSetTableData, 
+    handleSetSearchValue, 
+    searchValue 
+  } = useMNTableUtil();
   const {
     page,
     handleSetTotalPages,
@@ -109,13 +113,17 @@ const LoaTable = () => {
   const { goTo } = useNavigateAnimation();
   const { authUser, userAllowedUrls } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
-    useLoaTableStore();
+  const { 
+    setSelectedFilters, 
+    setSelectedSort, 
+    selectedSort, 
+    selectedFilters 
+  } = useLoaTableStore();
 
   const renderNoData = (
     <>
       <div className="mn-flex gap-8 column loa-no-data">
-        <MNNoDataAvailable icon={<NoLoaFound />} text="LOA Not Found" />
+        <MNNoDataAvailable icon={<NoLoaFound />} text="No LOA request available." />
       </div>
     </>
   );
@@ -317,7 +325,6 @@ const LoaTable = () => {
           </>
         )}
       </div>
-
       {hasData || isLoading || isRefetching ? (
         isMobile ? (
           <div className="mn-flex gap-16 column">

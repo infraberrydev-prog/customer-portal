@@ -69,9 +69,7 @@ const ReimbursementViewDetails: React.FC = () => {
       {!isLoading && !isRefetching ? (
         <div className={`reimbursement-details-page ${breakpoint}`}>
           <MNBackButton label="Back" />
-          <div
-            className={`reimbursement-details-container ${breakpoint} mn-flex column gap-16`}
-          >
+          <div className={`reimbursement-details-container ${breakpoint} mn-flex column gap-16`}>
             <div className="mn-flex column gap-8">
               <div className="mn-flex row wrap items-center gap-8">
                 <IonLabel className="reimbursement-details-form-title mn-font-lg bold">
@@ -81,14 +79,10 @@ const ReimbursementViewDetails: React.FC = () => {
                   {`#${id}`}
                 </IonLabel>
               </div>
-
-              <div
-                className={`mn-status-container ${reimbursementData?.status.toLowerCase()}`}
-              >
+              <div className={`mn-status-container ${reimbursementData?.status.toLowerCase()}`}>
                 {reimbursementData?.status}
               </div>
             </div>
-
             {reimbursementData?.status.toLowerCase() === "declined" && (
               <div className="mn-flex column gap-8">
                 <MNKeyValuePair
@@ -112,10 +106,8 @@ const ReimbursementViewDetails: React.FC = () => {
               </IonLabel>
             </div> */}
               <MNAccordionWrapper title="Requestor" defaultOpen={true}>
-                <div
-                  className={`reimbursement-view-details-container-content mn-flex column ${
-                    isMobile ? "gap-8" : "gap-16"
-                  }`}
+                <div className={`reimbursement-view-details-container-content mn-flex column 
+                                ${isMobile ? "gap-8" : "gap-16"}`}
                 >
                   <MNKeyValuePair
                     keyText={
@@ -181,14 +173,8 @@ const ReimbursementViewDetails: React.FC = () => {
                 title="Member Information"
                 defaultOpen={false}
               >
-                <div
-                  className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}
-                >
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="First Name"
                       className="no-ellipsis"
@@ -208,7 +194,6 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                   </div>
-
                   <div className={isMobile ? "" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Last Name"
@@ -219,7 +204,6 @@ const ReimbursementViewDetails: React.FC = () => {
                       )}
                       useCustomStyle
                     />
-
                     {!isMobile && (
                       <MNKeyValuePair
                         keyText="Extension / Suffix"
@@ -232,10 +216,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       />
                     )}
                   </div>
-
-                  <div
-                    className={isMobile ? "mn-flex gap-32" : "member-info-row"}
-                  >
+                  <div className={isMobile ? "mn-flex gap-32" : "member-info-row"}>
                     {isMobile && (
                       <MNKeyValuePair
                         keyText="Extension / Suffix"
@@ -247,7 +228,6 @@ const ReimbursementViewDetails: React.FC = () => {
                         useCustomStyle
                       />
                     )}
-
                     <MNKeyValuePair
                       keyText="Gender"
                       className="no-ellipsis email"
@@ -259,7 +239,6 @@ const ReimbursementViewDetails: React.FC = () => {
                       }
                       useCustomStyle
                     />
-
                     {!isMobile && (
                       <MNKeyValuePair
                         keyText="Date of Birth"
@@ -272,7 +251,6 @@ const ReimbursementViewDetails: React.FC = () => {
                       />
                     )}
                   </div>
-
                   {isMobile && (
                     <MNKeyValuePair
                       keyText="Date of Birth"
@@ -286,16 +264,9 @@ const ReimbursementViewDetails: React.FC = () => {
                   )}
                 </div>
               </MNAccordionWrapper>
-
               <MNAccordionWrapper title="Card Information" defaultOpen={false}>
-                <div
-                  className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}
-                >
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Policy Number"
                       className="no-ellipsis"
@@ -315,11 +286,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                   </div>
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText={isOona ? "Plan" : "Plan Type"}
                       className="no-ellipsis"
@@ -339,11 +306,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                   </div>
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Mobile Number"
                       className="no-ellipsis"
@@ -367,16 +330,9 @@ const ReimbursementViewDetails: React.FC = () => {
                   </div>
                 </div>
               </MNAccordionWrapper>
-
               <MNAccordionWrapper title="Bank Information" defaultOpen={false}>
-                <div
-                  className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}
-                >
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Bank Name"
                       className="no-ellipsis bank-custom"
@@ -398,7 +354,6 @@ const ReimbursementViewDetails: React.FC = () => {
                   />
                 </div>
               </MNAccordionWrapper>
-
               <MNAccordionWrapper
                 title="Uploaded Documents"
                 defaultOpen={false}
