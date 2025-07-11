@@ -4,7 +4,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import { MNButton } from "components/MNButton/MNButton";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useEffect } from "react";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
@@ -52,7 +52,7 @@ const ReimbursementRequestSummary = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
-  const memberData = useMemberData();
+  const memberData = useMemberData() as MemberDataForm;
   // console.log("documents: ", uploadedDocuments);
 
   useEffect(() => {
@@ -92,7 +92,7 @@ const ReimbursementRequestSummary = ({
       documents: Array.isArray(uploadedDocuments?.documents)
         ? uploadedDocuments.documents
         : [],
-      principalAccount: memberData.fullName,
+      principalAccount: memberData.nameOnCard,
       reimbursementType: reimbursementRequestType?.title ?? "",
     });
   }, [
@@ -152,12 +152,12 @@ const ReimbursementRequestSummary = ({
         requestorExternalId: authUser?.profile.id || "",
         requestorName: isDependentAccount
           ? reimbursementConfirmDetailsInfo?.requestor?.name || ""
-          : memberData.fullName || "",
+          : memberData.nameOnCard || "",
         patientExternalId: isDependentAccount
           ? authUser?.profile?.id || ""
           : selectedExternalId || "",
         patientName: isDependentAccount
-          ? memberData.fullName || ""
+          ? memberData.nameOnCard || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -275,7 +275,7 @@ const ReimbursementRequestSummary = ({
               value={
                 isDependentAccount
                   ? reimbursementConfirmDetailsInfo?.requestor.name
-                  : memberData.fullName
+                  : memberData.nameOnCard
               }
               useCustomStyle={true}
             />

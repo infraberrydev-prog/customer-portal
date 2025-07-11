@@ -21,6 +21,7 @@ import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
+import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import { SiteLogo } from "assets/index";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useAuthStore } from "../../../stores/global/auth";
@@ -51,7 +52,7 @@ const MNViewMemberCardDetails = ({
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
-
+  
   const toggleFlip = (index: number) => {
     setFlippedCards((prev) => ({
       ...prev,
@@ -296,9 +297,11 @@ const MNViewMemberCardDetails = ({
                   }
                 }}
               >
-                {/* <MNStackedCard cards={[card]} isThumbnail/> */}
-                {/* <CardLogo className="mn-site-logo" /> */}
-                <IonImg src={genericThumbnail} />
+                {card.idCardType?.toLowerCase() === "mediflex" ? (
+                  <IonImg src={genericThumbnail} />
+                ):(
+                  <IonImg src={genericOonaThumbnail} />
+                )}
                 {authUser && authUser.account?.logoUrl ? (
                   <IonImg
                     className="mn-thumbnail-sitelogo-placeholder"

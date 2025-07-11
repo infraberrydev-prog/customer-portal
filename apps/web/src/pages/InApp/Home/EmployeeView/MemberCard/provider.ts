@@ -1,9 +1,9 @@
 import { useAuthStore } from "stores/global/auth";
 import { iMemberLinkedId } from "types/User/users";
-import {
-  formatToTitleCase,
-  formatToTitleCaseExtensionName,
-} from "utils/lib/common";
+// import {
+//   formatToTitleCase,
+//   formatToTitleCaseExtensionName,
+// } from "utils/lib/common";
 import { useMemberAccountDetailsStore } from "../store";
 import { MemberPlanStatusType } from "types/Global/constants";
 
@@ -67,50 +67,44 @@ export interface MemberDataForm {
 }
 
 export const useMemberData = () => {
-  const { authUser } = useAuthStore();
+  const { authUser, authMultiplePolicy } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
 
+  if (!authMultiplePolicy) return [];
   return {
-    showID: authUser?.accountDetails?.cardNumber,
+    showID: authMultiplePolicy[0]?.mediflexId.cardNumber || "",
     faceUrl: authUser?.biometrics?.faceBiometricsUrl || "",
     id: authUser?.profile.id || "",
     firstName: authUser?.profile.personal.firstName || "",
     middleName: authUser?.profile.personal.middleName || "",
     lastName: authUser?.profile.personal.lastName || "",
     suffix: authUser?.profile?.personal?.suffix || "",
-    cardNumber: authUser?.profile.cardInformation.cardNumber || "",
-    gender: authUser?.profile.personal.gender.description || "",
-    dateOfBirth: authUser?.profile.personal.dateOfBirth || "",
-    streetAddress: authUser?.address?.currentAddress?.streetAddress || "",
-    barangay: authUser?.address?.currentAddress?.barangay.description || "",
-    cityMunicipality:
-      authUser?.address?.currentAddress?.cityMunicipality.description || "",
-    province: authUser?.address?.currentAddress?.province.description || "",
+    cardNumber: authMultiplePolicy[0]?.mediflexId.cardNumber || "",
+    gender: authMultiplePolicy[0]?.mediflexId.personalInfo.gender || "",
+    dateOfBirth: authMultiplePolicy[0]?.mediflexId.personalInfo.dateOfBirth || "",
+    streetAddress: authMultiplePolicy[0]?.mediflexId.personalInfo.streetAddress || "",
+    barangay: authMultiplePolicy[0]?.mediflexId.personalInfo.barangay || "",
+    cityMunicipality: authMultiplePolicy[0]?.mediflexId.personalInfo.cityMunicipality || "",
+    province: authMultiplePolicy[0]?.mediflexId.personalInfo.province || "",
     zipCode: authUser?.address?.currentAddress?.zipCode || "",
-    emailAddress: authUser?.profile.personal.email || "",
-    mobileNumber: authUser?.profile.personal.contactNumber || "",
+    emailAddress: authMultiplePolicy[0]?.mediflexId.personalInfo.email || "",
+    mobileNumber: authMultiplePolicy[0]?.mediflexId.personalInfo.mobileNo || "",
     eSign: authUser?.biometrics?.eSignatureUrl || "",
     employmentCompany: authUser?.account?.name || "",
-    employeeNumber: authUser?.employmentInformation?.employeeId || "",
-    employeePosition: authUser?.employmentInformation?.position || "",
-    dateHired: authUser?.employmentInformation?.dateHired || "",
+    employeeNumber: authMultiplePolicy[0]?.mediflexId.employmentInfo.employeeNo || "",
+    employeePosition: authMultiplePolicy[0]?.mediflexId.employmentInfo.position || "",
+    dateHired: authMultiplePolicy[0]?.mediflexId.employmentInfo.hireDate || "",
     employmentType: authUser?.account.type.code || "",
-    orgContactNumber: authUser?.account.orgContactNumber || "",
-    orgAddress: [
-      authUser?.account.orgAddress.streetAddress || "",
-      authUser?.account.orgAddress.barangay.description || "",
-      authUser?.account.orgAddress.cityMunicipality.description || "",
-      authUser?.account.orgAddress.province.description || "",
-      authUser?.account.orgAddress.zipCode || "",
-    ].join(", "),
+    orgContactNumber: authMultiplePolicy[0]?.mediflexId.employmentInfo.orgContactNo || "",
+    orgAddress: authMultiplePolicy[0]?.mediflexId.employmentInfo.orgAddress || "",
     authorizedESig: authUser?.account.authorizedESignUrl || "",
-    authorizedSignatory: authUser?.account.authorizedSignatory || "",
-    cardLogo: authUser?.account.logoUrl || "",
-    cardBackground: "",
+    authorizedSignatory: authMultiplePolicy[0]?.mediflexId.employmentInfo.authorizedSignatory || "",
+    cardLogo: authMultiplePolicy[0]?.mediflexId.cardLogo || "",
+    cardBackground: authMultiplePolicy[0]?.mediflexId.cardBackground || "",
     watermarkLogoUrl: authUser?.account.watermarkLogoUrl || "",
-    emergencyName: authUser?.emergencyContact?.name || "",
-    emergencyAddress: authUser?.emergencyContact?.address || "",
-    emergencyMobileNumber: authUser?.emergencyContact?.contactNumber || "",
+    emergencyName: authMultiplePolicy[0]?.mediflexId.emergencyInfo.name || "",
+    emergencyAddress: authMultiplePolicy[0]?.mediflexId.emergencyInfo.address || "",
+    emergencyMobileNumber: authMultiplePolicy[0]?.mediflexId.emergencyInfo.mobileNo || "",
     verifiedIds: authUser?.verifyIds || [],
     dateIssued: authUser?.profile.cardInformation.dateIssued || "",
     payor:
@@ -126,20 +120,7 @@ export const useMemberData = () => {
       authUser?.accountDetails && authUser?.accountDetails?.policyNumber
         ? authUser?.accountDetails?.policyNumber.toString()
         : "",
-    principalName: memberAccountDetails?.principalName,
-    fullName: [
-      formatToTitleCase(authUser?.profile?.personal?.firstName) || "",
-      formatToTitleCase(
-        authUser?.profile?.personal?.middleName
-          ? authUser?.profile?.personal?.middleName.charAt(0) + "."
-          : ""
-      ) || "",
-      formatToTitleCase(authUser?.profile?.personal?.lastName) || "",
-      formatToTitleCaseExtensionName(
-        authUser?.profile?.personal?.suffix
-          ? authUser?.profile?.personal?.suffix
-          : ""
-      ) || "",
-    ].join(" "),
-  };
+    principalName: memberAccountDetails?.principalName || "",
+    idCardType: authMultiplePolicy[0].mediflexId.type || "",
+  } as MemberDataForm;
 };

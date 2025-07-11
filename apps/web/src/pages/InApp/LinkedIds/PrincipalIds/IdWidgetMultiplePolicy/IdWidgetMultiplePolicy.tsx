@@ -91,6 +91,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           },
           dependents: memberAccountDetails?.dependentNames || [],
           relationship: memberAccountDetails?.relationship || "",
+          idCardType: authMultiplePolicy[0].mediflexId.type,
           status: memberAccountDetails?.status || undefined,
         }
       : null;
@@ -151,6 +152,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         },
         dependents: item.benefitsInformation?.dependents || [],
         relationship: item.benefitsInformation?.relationship || "",
+        idCardType: item.type,
         status: item.benefitsInformation?.status || undefined,
       })) ?? [];
 
