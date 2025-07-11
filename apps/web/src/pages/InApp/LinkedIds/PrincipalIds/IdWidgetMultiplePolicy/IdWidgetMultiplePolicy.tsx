@@ -209,6 +209,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
           dependents: [],
           relationship: "",
           frontSrc: item.frontIdUrl || "",
+          idCardType: "",
         })) ?? [];
 
     return !isPayor
@@ -231,6 +232,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         return {
           ...card,
           type: "MemberCard" as CardTypes,
+          idCardType: card.idCardType || "",
         };
       }
     });

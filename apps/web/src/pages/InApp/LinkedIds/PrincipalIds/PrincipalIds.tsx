@@ -120,6 +120,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         isVerified: true,
         cardLogo: payorInfo.cardLogo || "",
         cardBackground: payorInfo.cardBackground || "",
+        idCardType: payorInfo.type,
       }));
 
     return transformedDataForPayorId;
@@ -156,6 +157,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
       isVerified: true,
       cardLogo: mediflexInfo.cardLogo || "",
       cardBackground: mediflexInfo.cardBackground || "",
+      idCardType: mediflexInfo.type,
     }));
   }, [resDigitalId?.mediflexId]);
 

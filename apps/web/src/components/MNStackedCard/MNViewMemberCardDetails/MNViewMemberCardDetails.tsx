@@ -62,6 +62,7 @@ const MNViewMemberCardDetails = ({
 
   const isFlipped = flippedCards[selectedThumbnail - 1] ?? true;
   const currentCard = cards[selectedThumbnail - 1];
+  
   return (
     <div className={`mn-main-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -199,9 +200,7 @@ const MNViewMemberCardDetails = ({
                         />
                       )}
                   </div>
-
                   <CardBackView />
-
                   <div className="mn-vmc-details-footer">
                     <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
@@ -257,7 +256,6 @@ const MNViewMemberCardDetails = ({
           </div>
         </div>
       )}
-
       <IonIcon
         src={chevronForward}
         className={`mn-next-card ${selectedThumbnail > 1 ? "other-card" : ""} ${

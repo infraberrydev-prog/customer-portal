@@ -128,7 +128,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   );
 
   const finalCards = [...otherCards, ...memberCardsReversed];
-console.log("memberdata: ", memberData);
+
   return (
     <div className="all-stacked-cards-container">
       <div

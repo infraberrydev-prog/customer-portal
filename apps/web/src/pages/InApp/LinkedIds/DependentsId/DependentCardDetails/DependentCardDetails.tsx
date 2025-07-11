@@ -17,6 +17,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 // import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { isEmpty } from "lodash";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
+import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import { SiteLogo } from "assets/index";
 // import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
@@ -146,7 +147,7 @@ const DependentCardDetails = ({
     dependents?.payorId.find((d) => d.cardNumber === selectedCardData?.idNo);
 
   const mappedData = fullDependent ? mapDependent(fullDependent) : undefined;
-
+console.log("cards: ", cards);
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -278,7 +279,11 @@ const DependentCardDetails = ({
               >
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
                 {/* <CardLogo className="mn-site-logo" /> */}
-                <IonImg src={genericThumbnail} />
+                {card.idCardType?.toLowerCase() === "mediflex" ? (
+                  <IonImg src={genericThumbnail} />
+                ):(
+                  <IonImg src={genericOonaThumbnail} />
+                )}
                 {authUser?.account.logoUrl ? (
                   <IonImg
                     className="mn-thumbnail-sitelogo-placeholder"
