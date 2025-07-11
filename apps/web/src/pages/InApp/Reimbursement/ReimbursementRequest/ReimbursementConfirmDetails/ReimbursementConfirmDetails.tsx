@@ -16,7 +16,7 @@ import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimburse
 import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { formatToTitleCase } from "utils/lib/common";
 
 const ReimbursementConfirmDetails = ({
@@ -35,7 +35,7 @@ const ReimbursementConfirmDetails = ({
 
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-  const memberData = useMemberData();
+  const memberData = useMemberData() as MemberDataForm;
 
   const { data: payorInfoDetails } = useQuery({
     queryKey: [
@@ -115,7 +115,7 @@ const ReimbursementConfirmDetails = ({
                   ? formatToTitleCase(
                       reimbursementConfirmDetailsInfo.requestor.name
                     )
-                  : memberData.fullName}
+                  : memberData.nameOnCard}
               </IonLabel>
             </div>
           </div>

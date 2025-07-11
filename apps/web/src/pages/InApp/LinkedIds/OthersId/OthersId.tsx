@@ -14,7 +14,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberEditIdStore } from "../EditAnId/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNPagination } from "utils/hooks/useMNPagination";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { checkConsent } from "services/auth";
 // import { getIdUrlByType } from "pages/InApp/Profile/config";
 import { iMemberLinkedId } from "types/User/users";
@@ -38,7 +38,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   const { setMemberEditIdDetails } = useMemberEditIdStore();
   const { handleRefetchUserData } = useInitAuthUser();
   const { goTo } = useNavigateAnimation();
-  const memberData = useMemberData();
+  const memberData = useMemberData() as MemberDataForm;
   const breakpoint = useBreakpoint();
 
   const isDisabled = isEmpty(

@@ -10,7 +10,6 @@ import { useAuthStore } from "stores/global/auth";
 import {
   MemberDataForm,
   useMemberData,
-  // useMemberData,
 } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
@@ -18,10 +17,8 @@ import { Fragment } from "react";
 import {
   formatCardNumberSpace,
   maskNumber,
-  //  formatCardNumber,
   formatToTitleCase,
 } from "../../utils/lib/common";
-// import { useMemberAccountDetailsStore } from "../../pages/InApp/Home/EmployeeView/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { iPayorMultipleId } from "types/User/users";
 
@@ -40,8 +37,7 @@ interface iMNStackedCard {
 const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
   const { authUser, isPayor } = useAuthStore();
-  // const { memberAccountDetails } = useMemberAccountDetailsStore();
-  const memberDataEmployee = useMemberData();
+  const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
 
@@ -104,7 +100,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const memberDataArray: MemberDataForm[] =
     Array.isArray(data) && data.length > 0
       ? data.map(mapPayorMultipleIdToMemberDataForm)
-      : [memberDataEmployee];
+      : [memberData] as MemberDataForm[];
 
   const pairedCards = cards.map((card, idx) => ({
     card,
@@ -183,7 +179,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       ${isOona ? "oona" : ""}`
                     }
                   >
-                    {memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
+                    {memberData?.cardLogo && !isEmpty(memberData.cardLogo) && (
                       <IonImg
                         className={
                           isOona
@@ -192,53 +188,37 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                         }
                         src={memberData.cardLogo}
                       />
-                    ) : isOona ? (
-                      <IonImg
-                        className={"mdeflex-img-company oona"}
-                        src={
-                          "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Organization_176/Logos/Oona%20Logo%203%20(1).png"
-                        }
-                      />
-                    ) : (
-                      <SiteLogo className="mdeflex-img-company placeholder" />
                     )}
                   </div>
-
                   <div className="mdeflex-img-company-container-watermark">
-                    {authUser &&
-                    authUser.account &&
-                    includes(
-                      authUser.account.name.toLowerCase(),
-                      "medilink"
-                    ) ? (
-                      <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-                    ) : memberData?.watermarkLogoUrl &&
+                    {authUser && authUser.account &&
+                      includes(authUser.account.name.toLowerCase(), "medilink") ? (
+                        <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
+                      ) : memberData?.watermarkLogoUrl &&
                       !isEmpty(memberData.watermarkLogoUrl) ? (
-                      !isOona && (
-                        <IonImg
-                          className="mdeflex-img-company-watermark"
-                          src={memberData.watermarkLogoUrl}
-                        />
+                        !isOona && (
+                          <IonImg
+                            className="mdeflex-img-company-watermark"
+                            src={memberData.watermarkLogoUrl}
+                          />
+                        )
+                      ) : memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
+                        !isOona && (
+                          <IonImg
+                            className="mdeflex-img-company-watermark"
+                            src={memberData.cardLogo}
+                          />
+                        )
+                      ) : (
+                        !isOona && (
+                          <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                        )
                       )
-                    ) : memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
-                      !isOona && (
-                        <IonImg
-                          className="mdeflex-img-company-watermark"
-                          src={memberData.cardLogo}
-                        />
-                      )
-                    ) : (
-                      !isOona && (
-                        <SiteLogo className="mdeflex-img-company-watermark placeholder" />
-                      )
-                    )}
+                    }
                   </div>
-
                   <div className="member-id-card-info" key={index}>
                     <div className="id-card-number-name-cntnr">
-                      <IonLabel
-                        className={isOona ? `member-id oona` : `member-id`}
-                      >
+                      <IonLabel className={isOona ? `member-id oona` : `member-id`}>
                         {isOona
                           ? formatCardNumberSpace(memberData?.cardNumber ?? "")
                           : maskNumber(memberData?.cardNumber ?? "")}
@@ -247,27 +227,23 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                         {formatToTitleCase(memberData?.nameOnCard ?? "")}
                       </IonLabel>
                     </div>
-
                     {!isOona && (
                       <IonLabel className="member-id-org-name">
                         {authUser?.account.name || ""}
                       </IonLabel>
                     )}
-
                     {memberData?.accountType === "Dependent" && (
                       <IonLabel className="member-id-org-name">
-                        {`Principal: ${formatToTitleCase(
-                          memberData?.principalName || "-"
-                        )}`}
+                        {`Principal: 
+                          ${formatToTitleCase(memberData?.principalName || "-")}
+                        `}
                       </IonLabel>
                     )}
                   </div>
                 </div>
               ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
                 <IonImg
-                  className={`mdeflex-other-card ${
-                    cards.length > 1 ? "stack-card" : ""
-                  }`}
+                  className={`mdeflex-other-card ${cards.length > 1 ? "stack-card" : ""}`}
                   style={commonStyle}
                   src={card.frontSrc}
                 />
