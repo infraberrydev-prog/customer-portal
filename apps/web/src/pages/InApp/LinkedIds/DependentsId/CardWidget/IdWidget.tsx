@@ -33,15 +33,15 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
   const { authUser } = useAuthStore();
 
   const copyGeneratedURL = useMutation({
-    mutationFn: (externalId: string) =>
-      dependentIdGenerateToken({ dependentExternalId: externalId }),
-    onSuccess: (generatedTokenData, externalId) => {
+    mutationFn: (cardNo: string) =>
+      dependentIdGenerateToken({ cardNo: cardNo }),
+    onSuccess: (generatedTokenData, cardNo) => {
       // const baseUrl = import.meta.env.VITE_APP_URL;
       const baseUrl = window.location.origin;
       const url = `${baseUrl}/${ROUTES_URL.idFullDetails
         .replace(/^\//, "")
         .replace(":dependentToken", generatedTokenData.dependent_token)
-        .replace(":dependentExternalId", externalId)}`;
+        .replace(":cardNo", cardNo)}`;
 
       copyToClipboard(url);
       showToast("success", { message: "Digital ID Link Copied" });
@@ -136,8 +136,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       label: "Copy Digital ID Link",
                       className: "side-dropdown-item",
                       onClickFn: () => {
-                        if (card?.externalId) {
-                          copyGeneratedURL.mutate(card.externalId);
+                        if (card?.idNo) {
+                          copyGeneratedURL.mutate(card.idNo);
                         } else {
                           console.warn("No external ID found");
                         }

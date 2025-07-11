@@ -2,11 +2,12 @@ import { doGet, doPost, getRequestHeaders } from "src/api/api";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 export const dependentIdGenerateToken = async ({
-  dependentExternalId,
+  cardNo,
 }: {
-  dependentExternalId: string;
+  cardNo: string | null | undefined;
 }) => {
-  const data = { dependentExternalId };
+  const formattedCardNo = cardNo?.replace(/-/g, ''); // Remove all dashes
+  const data = { cardNo: formattedCardNo };
   const url = `${USER_API_URL}/users/dependent/id/generate-token`;
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
