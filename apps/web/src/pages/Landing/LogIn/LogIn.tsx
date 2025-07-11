@@ -167,9 +167,9 @@ const LogIn = () => {
         }
       }
     } catch (error) {
-      console.log("error -- ", error);
+      //console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      console.log("Validate OTP Error: ", errorResp);
+      //console.log("Validate OTP Error: ", errorResp);
       setOtpError(errorResp);
       setIsVerifyError(true);
       if (errorResp === LOGIN_ERRORS.ACCOUNT_LOCKED) {
@@ -209,6 +209,12 @@ const LogIn = () => {
                   <LoginForm
                     validSubDomain={validSubDomain}
                     hostNamePrefix={hostNamePrefix}
+                    updateSwiperHeight={() => {
+                      // Update Swiper height when OTP error changes
+                      setTimeout(() => {
+                        swiper.current?.swiper?.updateAutoHeight?.();
+                      }, 100); // Delay to allow DOM update
+                    }}
                   />
                   {!isOona ? (
                     <>

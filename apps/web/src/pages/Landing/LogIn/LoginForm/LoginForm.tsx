@@ -33,9 +33,11 @@ interface iLogInForm {
 const LoginForm = ({
   validSubDomain,
   hostNamePrefix,
+  updateSwiperHeight,
 }: {
   validSubDomain: boolean;
   hostNamePrefix: string | null;
+  updateSwiperHeight?: () => void;
 }) => {
   const { goTo } = useNavigateAnimation();
   const {
@@ -116,12 +118,13 @@ const LoginForm = ({
       setOtpError("");
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      console.log("error Login -- ", errorResp);
+      //console.log("error Login -- ", errorResp);
       setFormLoading(false);
       if (errorResp === LOGIN_ERRORS.INVALID_EMAIL) {
         setNotVerified(true);
       } else if (errorResp === LOGIN_ERRORS.ACCOUNT_LOCKED) {
         setIsLocked(true);
+        updateSwiperHeight?.();
         setRenderPage(RENDER_PAGE.login);
       }
     }
