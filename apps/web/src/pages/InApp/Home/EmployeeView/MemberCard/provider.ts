@@ -5,6 +5,7 @@ import {
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
 import { useMemberAccountDetailsStore } from "../store";
+import { MemberPlanStatusType } from "types/Global/constants";
 
 export interface MemberDataForm {
   faceUrl: string;
@@ -50,6 +51,7 @@ export interface MemberDataForm {
   nameOnCard?: string;
   coverageStartDate?: string;
   coverageEndDate?: string;
+  statusMovementDate?: string;
   maximumCoverageLimit?: string;
   payorType?: string;
   relationship?: string;
@@ -61,6 +63,7 @@ export interface MemberDataForm {
   };
   type?: string;
   idCardType?: string;
+  status?: MemberPlanStatusType; // plan status
 }
 
 export const useMemberData = () => {

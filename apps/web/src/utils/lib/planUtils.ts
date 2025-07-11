@@ -116,7 +116,9 @@ export const isPlanSuspended = (status: MemberPlanStatusType) => {
   return status === MEMBER_PLAN_STATUS.SUSPENDED;
 };
 
-export const isPlanCancelled = (status: MemberPlanStatusType) => {
+export const isPlanCancelled = (
+  status: MemberPlanStatusType | null | undefined
+) => {
   return status === MEMBER_PLAN_STATUS.CANCELLED;
 };
 

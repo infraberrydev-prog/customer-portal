@@ -92,12 +92,14 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       nameOnCard: item.nameOnCard ?? "",
       coverageStartDate: item.coverageStartDate ?? "",
       coverageEndDate: item.coverageEndDate ?? "",
+      statusMovementDate: item.statusMovementDate ?? "",
       maximumCoverageLimit: item.maximumCoverageLimit ?? "",
       plan: item.plan ?? "",
       payorType: item.payorType ?? "",
       relationship: item.relationship ?? "",
       dependents: item.dependents ?? [],
       idCardType: item.idCardType,
+      status: item.status ?? undefined, // plan status
     };
   };
 
@@ -180,8 +182,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                   <IonImg className="mdeflex-img-bg" src={imgSrc} />
                   <div
                     className={`mdeflex-img-company-container
-                      ${isOona ? "oona" : ""}`
-                    }
+                      ${isOona ? "oona" : ""}`}
                   >
                     {memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
                       <IonImg
@@ -220,7 +221,8 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                           src={memberData.watermarkLogoUrl}
                         />
                       )
-                    ) : memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
+                    ) : memberData?.cardLogo &&
+                      !isEmpty(memberData.cardLogo) ? (
                       !isOona && (
                         <IonImg
                           className="mdeflex-img-company-watermark"
