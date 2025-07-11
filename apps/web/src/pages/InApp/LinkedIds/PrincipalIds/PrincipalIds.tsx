@@ -200,7 +200,6 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
     )
   );
 
-
   const handleRedirect = () => {
     goTo(ROUTES_URL.memberLinkedIds.verifyAnId);
   };
@@ -228,7 +227,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
           });
         } */
     } catch (error) {
-      console.log("error -- ", error);
+      // console.log("error -- ", error);
       const respError = (error as unknown as AxiosError).response?.data as {
         message: string;
         statusCode: number;
@@ -270,7 +269,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
           <MNButton
             className={`add-ids-btn verified ${
               isPhilHealthVerified ? "disabled" : ""
-            }`}
+            } ${breakpoint}`}
             fill={isPhilHealthVerified ? "default" : "outline"}
             color="primary"
             disabled={isPhilHealthVerified}
