@@ -32,7 +32,7 @@ import { AxiosError } from "axios";
 import { ConsentModuleType } from "../../../../types/Global/global";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
-import { useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNPagination from "components/MNPagination/MNPagination";
 // import { CardLogo } from "assets/index";
@@ -73,7 +73,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     compact(filter(memberLinkedIds, (id: iMemberLinkedId) => !id.isVerified))
   );
 
-  const memberData = useMemberData();
+  const memberData = useMemberData() as MemberDataForm;
   const {
     page,
     handleSetTotalPages,
@@ -91,7 +91,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
         accountNumber: memberData.accountNumber.toString() ?? "",
-        policyNumber: memberData.policyNumber.toString() ?? "",
+        policyNumber: ((!isEmpty(memberData.policyNumber) ? `${memberData.policyNumber}` : "")),
         type: "MemberCard",
         description:
           memberData.payor && isEmpty(authUser?.employmentInformation)
