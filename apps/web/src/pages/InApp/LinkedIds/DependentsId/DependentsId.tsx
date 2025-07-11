@@ -171,7 +171,7 @@ const DependentsId: FC<DependentIdsProps> = ({ verifiedIds }) => {
         ]
       : [...[...newPaginatedIds, ...transformedVerifiedIds]];
   }, [isPayor, newPaginatedIds, transformedDataForMediflexId, verifiedIds]);
-  console.log("combinedIds", combinedIds);
+
   return (
     <div className={`di-slide-container ${breakpoint}`}>
       <IonLabel className="di-title">Dependent IDs</IonLabel>

@@ -189,7 +189,7 @@ const AdditionalInfo = () => {
         setFormLoading(false);
       }
     } catch (error) {
-      console.log("handleSubmitESignature -- error -- ", error);
+      // console.log("handleSubmitESignature -- error -- ", error);
       const errorMsg = getApiErrorMsg(error as AxiosError);
       showToast("error", {
         message: errorMsg,
@@ -203,7 +203,10 @@ const AdditionalInfo = () => {
       defaultValue:
         memberProfileDetails &&
         memberProfileDetails.memberProfile.profile.personal.motherFirstName
-          ? formatToTitleCase(memberProfileDetails.memberProfile.profile.personal.motherFirstName)
+          ? formatToTitleCase(
+              memberProfileDetails.memberProfile.profile.personal
+                .motherFirstName
+            )
           : formatToTitleCase(additionalInfoDetails?.motherFirstName),
     });
     resetField("motherMiddleName", {
@@ -213,7 +216,10 @@ const AdditionalInfo = () => {
             memberProfileDetails?.memberProfile.profile.personal
               .motherMiddleName
           )
-          ? formatToTitleCase(memberProfileDetails.memberProfile.profile.personal.motherMiddleName)
+          ? formatToTitleCase(
+              memberProfileDetails.memberProfile.profile.personal
+                .motherMiddleName
+            )
           : formatToTitleCase(additionalInfoDetails?.motherMiddleName)
           ? formatToTitleCase(additionalInfoDetails?.motherMiddleName)
           : DEFAULT_NO_VALUE
@@ -223,7 +229,9 @@ const AdditionalInfo = () => {
       defaultValue:
         memberProfileDetails &&
         memberProfileDetails.memberProfile.profile.personal.motherLastName
-          ? formatToTitleCase(memberProfileDetails.memberProfile.profile.personal.motherLastName)
+          ? formatToTitleCase(
+              memberProfileDetails.memberProfile.profile.personal.motherLastName
+            )
           : formatToTitleCase(additionalInfoDetails?.motherLastName),
     });
     resetField("personalEmail", {
@@ -266,7 +274,9 @@ const AdditionalInfo = () => {
           </div>
           <div className="fields-container">
             <MNFormInput {...motherFirstNameField} />
-            <span className="mother-middle-name"><MNFormInput {...motherMiddleNameField} /></span>
+            <span className="mother-middle-name">
+              <MNFormInput {...motherMiddleNameField} />
+            </span>
             <MNFormInput {...motherLastNameField} />
           </div>
         </div>

@@ -129,7 +129,7 @@ const MemberVerifyAnId = () => {
         }
       }
     } catch (error) {
-      console.log("error -- ", error);
+      // console.log("error -- ", error);
       setFormLoading(false);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {

@@ -1,8 +1,13 @@
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useEffect } from "react";
 
+interface AxiosLikeError extends Error {
+  response?: { status?: number; data?: unknown };
+  status?: number;
+}
 interface iuseMNDisplayError {
   isError: boolean;
-  error: Error | null;
+  error: AxiosLikeError | null;
   callBackFn?: () => void;
 }
 
@@ -16,7 +21,7 @@ export const useMNDisplayError = ({
   useEffect(() => {
     // todo: enhance this error display handler
     if (isError) {
-      console.log("error  -- ", JSON.stringify(error));
+      // console.log("error  -- ", JSON.stringify(error));
       // note: commenting this, out of scope based from FSD and ui/ux
       // showSnackbar({
       //   type: "error",
@@ -25,6 +30,18 @@ export const useMNDisplayError = ({
       //       ? JSON.stringify(error.response.data)
       //       : "404: Request Not Found",
       // });
+
+      const status =
+        error?.response?.status || // axios-style
+        error?.status || // fetch-style
+        null;
+
+      if (status !== 404) {
+        showToast("error", {
+          message: error?.message || "An unexpected error occurred",
+          hideIcon: true,
+        });
+      }
 
       if (callBackFn) callBackFn();
     }

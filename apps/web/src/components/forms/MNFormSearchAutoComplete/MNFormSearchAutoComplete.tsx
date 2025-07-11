@@ -101,7 +101,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
           const results = await onSearch(query);
           setOptions(!isEmpty(results) ? results : []);
         } catch (error) {
-          console.error("Error fetching search options:", error);
+          // console.error("Error fetching search options:", error);
         }
       } else {
         // Static filtering fallback
@@ -223,13 +223,13 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                             message: "Invalid Input Value.",
                           });
                         }
-                      } 
+                      }
                     } else if (!isEmpty(value) && typeof value === "string") {
                       setError(name, {
                         type: "custom",
                         message: "Invalid Input Value.",
                       });
-                    } 
+                    }
                     // else {
                     //   setError(name, {
                     //     type: "required",

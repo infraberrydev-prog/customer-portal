@@ -45,7 +45,7 @@ const LogOutDialog = () => {
       // todo: clear/remove users from store, invalidate the token, call the api logout
       completeLogout();
     } catch (error) {
-      console.log("error -- ", error);
+      // console.log("error -- ", error);
       const axiosError = error as unknown as AxiosError;
       const errorResp = getApiErrorMsg(axiosError);
       if (

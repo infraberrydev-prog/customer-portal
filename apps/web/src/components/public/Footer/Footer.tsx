@@ -77,7 +77,7 @@ const Footer = () => {
         clearErrors();
       }, 3000);
     } catch (error) {
-      console.error("Error sending email:", error);
+      // console.error("Error sending email:", error);
       const errorResponse = error as AxiosError;
       setError("emailAddress", {
         message:

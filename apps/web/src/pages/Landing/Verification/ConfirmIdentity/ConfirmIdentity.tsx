@@ -14,7 +14,10 @@ import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValue
 import { confirmMemberIdentity } from "../../../../services/members";
 import { includes, isEmpty } from "lodash";
 import { MEMBER_STATUS_MAP } from "../../../../types/Global/constants";
-import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
+import {
+  formatToTitleCase,
+  formatToTitleCaseExtensionName,
+} from "utils/lib/common";
 
 const ConfirmIdentity = () => {
   const breakpoint = useBreakpoint();
@@ -43,7 +46,7 @@ const ConfirmIdentity = () => {
           goTo(ROUTES_URL.account.setup);
         }
       } catch (error) {
-        console.log("confirm Identify - Error: ", error);
+        // console.log("confirm Identify - Error: ", error);
       }
     }
   };

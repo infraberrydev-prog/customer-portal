@@ -100,7 +100,7 @@ const ReimbursementConfirmBank = ({
           }));
           callback(options);
         } catch (error) {
-          console.error("Error fetching banks:", error);
+          // console.error("Error fetching banks:", error);
           callback([]);
         }
       },
@@ -202,7 +202,7 @@ const ReimbursementConfirmBank = ({
         setReimbursementBankDetails(saveRequestStore);
       }
     } catch (error) {
-      console.error("Error saving bank details:", error);
+      // console.error("Error saving bank details:", error);
     }
 
     if (!isEditingBanks) {

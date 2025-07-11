@@ -14,7 +14,11 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useFormsStore } from "stores/global/forms";
 import { submitConfirmedProfile } from "services/members";
 import { queryClient } from "routes/RouterQuery";
-import { formatContactNumber, formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
+import {
+  formatContactNumber,
+  formatToTitleCase,
+  formatToTitleCaseExtensionName,
+} from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useCompletedSetupStore } from "../../CompletedSetup/store";
 
@@ -63,7 +67,7 @@ const OverviewSummary = () => {
         }
       }
     } catch (error) {
-      console.log("handleSubmitFaceBio -- error -- ", error);
+      // console.log("handleSubmitFaceBio -- error -- ", error);
       const errorMsg = getApiErrorMsg(error as AxiosError);
       showToast("error", {
         message: errorMsg,

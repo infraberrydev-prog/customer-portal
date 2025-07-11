@@ -187,7 +187,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         });
       } */
     } catch (error) {
-      console.log("error -- ", error);
+      // console.log("error -- ", error);
       const respError = (error as unknown as AxiosError).response?.data as {
         message: string;
         statusCode: number;

@@ -193,7 +193,7 @@ const MNResetPasswordForm: FC<iMNResetPasswordForm> = ({
       }
       setFormLoading(false);
     } catch (error) {
-      console.log("error -- ", error);
+      // console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
         message: errorResp,

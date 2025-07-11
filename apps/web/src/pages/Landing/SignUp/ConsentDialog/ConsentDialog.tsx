@@ -79,7 +79,7 @@ const ConsentDialog = () => {
         : null;
 
       if (authUser && kppData) {
-        console.log("Signing up KPP user with:", kppData);
+        // console.log("Signing up KPP user with:", kppData);
 
         await signUpKppUser({
           email: authUser.profile.personal.email || "",
@@ -99,7 +99,7 @@ const ConsentDialog = () => {
         // Optionally, refresh user data
         // handleRefetchUserData(); // Uncomment if needed
       } else {
-        console.error("Missing authUser or kppData:", { authUser, kppData });
+        // console.error("Missing authUser or kppData:", { authUser, kppData });
         showToast("error", { message: "Invalid sign-up data." });
       }
 
@@ -155,7 +155,7 @@ const ConsentDialog = () => {
       hideDialog();
       setFormLoading(false);
     } catch (error) {
-      console.log("error -- ", error);
+      // console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       showToast("error", {
         message: errorResp,
