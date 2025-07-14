@@ -29,6 +29,7 @@ export interface iDependentMemberCardProps {
   relationship: string;
   watermarkLogoUrl: string;
   principalName: string;
+  type: string;
 }
 
 const MemberCard = ({
@@ -46,20 +47,30 @@ const MemberCard = ({
   };
 
   return (
-    <div className={`member-card-content ${breakpoint} ${isOona && "oona"}`}>
+    <div
+      className={`member-card-content ${breakpoint} ${
+        dependentData.type === "OONA" && "oona"
+      }`}
+    >
       <IonImg
-        className={isOona ? "mdeflex-img-bg oona" : "mdeflex-img-bg"}
-        src={isOona ? oonaCard : mediflexCard}
+        className={
+          dependentData.type === "OONA"
+            ? "mdeflex-img-bg oona"
+            : "mdeflex-img-bg"
+        }
+        src={dependentData.type === "OONA" ? oonaCard : mediflexCard}
       />
       <div className="mdeflex-img-company-container">
         {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) ? (
           <IonImg
             className={
-              isOona ? "mdeflex-img-company oona" : "mdeflex-img-company"
+              dependentData.type === "OONA"
+                ? "mdeflex-img-company oona"
+                : "mdeflex-img-company"
             }
             src={dependentData.cardLogo}
           />
-        ) : isOona ? (
+        ) : dependentData.type === "OONA" ? (
           <IonImg
             className={"mdeflex-img-company oona"}
             src={
@@ -73,20 +84,24 @@ const MemberCard = ({
 
       <div className="mdeflex-img-company-container-watermark">
         {dependentData && dependentData.watermarkLogoUrl
-          ? !isOona && (
+          ? dependentData.type !== "OONA" && (
               <IonImg
                 className="mdeflex-img-company-watermark"
                 src={dependentData.watermarkLogoUrl}
               />
             )
-          : !isOona && (
+          : dependentData.type !== "OONA" && (
               <CardLogo className="mdeflex-img-company-watermark placeholder" />
             )}
       </div>
       <div className="copy-member-id-card-info">
         <div className="copy-member-cntnr">
           <IonLabel
-            className={isOona ? "copy-member-id oona" : "copy-member-id"}
+            className={
+              dependentData.type === "OONA"
+                ? "copy-member-id oona"
+                : "copy-member-id"
+            }
           >
             {isOona
               ? formatCardNumberSpace(String(dependentData?.card_number))
@@ -97,9 +112,9 @@ const MemberCard = ({
           </IonLabel>
         </div>
         <IonLabel className="copy-member-id-name mn-ellipsis">
-          {isOona ? "" : dependentData?.accountName}
+          {dependentData.type === "OONA" ? "" : dependentData?.accountName}
         </IonLabel>
-        {isOona && (
+        {dependentData.type === "OONA" && (
           <IonLabel className="copy-member-id-name mn-ellipsis">
             {`Principal: ${formatToTitleCase(dependentData.principalName)}`}
           </IonLabel>
