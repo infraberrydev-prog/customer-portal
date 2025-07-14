@@ -26,7 +26,7 @@ import { AxiosError } from "axios";
 import { DEFAULT_DATE_FORMAT } from "../../../utils/lib/validations";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
-import { useSubdomainStore } from "../LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "../LogIn/useSubdomainStore";
 import {
   maskNumber,
   formatCardNumber,
@@ -37,7 +37,7 @@ interface iMemberIdFullDetailsProps {}
 
 const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const { dependentToken } = useParams();
   const [isVerified, setIsVerified] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -183,10 +183,12 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             <div className="mn-flex wrap fields">
                               <KeyValuePair
                                 keyText={
-                                  isOona ? "Policy Number" : "Account Number"
+                                  dependentData?.type === "OONA"
+                                    ? "Policy Number"
+                                    : "Account Number"
                                 }
                                 value={
-                                  isOona
+                                  dependentData?.type === "OONA"
                                     ? dependentData?.policyNumber || "-"
                                     : dependentData?.account_number || "N/A"
                                 }
@@ -213,15 +215,25 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             </div>
 
                             <div className="mn-flex wrap fields">
-                              <div className={isOona ? "col-12" : "col-6"}>
+                              <div
+                                className={
+                                  dependentData?.type === "OONA"
+                                    ? "col-12"
+                                    : "col-6"
+                                }
+                              >
                                 <KeyValuePair
-                                  keyText={isOona ? "Plan" : "Plan Type"}
+                                  keyText={
+                                    dependentData?.type === "OONA"
+                                      ? "Plan"
+                                      : "Plan Type"
+                                  }
                                   value={
                                     dependentData?.plan?.description || "N/A"
                                   }
                                 />
                               </div>
-                              {!isOona && (
+                              {dependentData?.type !== "OONA" && (
                                 <div className="col-6">
                                   <KeyValuePair
                                     keyText="Maximum Coverage Limit"
@@ -237,7 +249,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 </div>
                               )}
                             </div>
-                            {isOona && (
+                            {dependentData?.type === "OONA" && (
                               <div className="mn-flex wrap fields">
                                 <KeyValuePair
                                   keyText="Add-On"
@@ -257,7 +269,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   value={dependentData?.account_type || "N/A"}
                                 />
                               </div>
-                              {!isOona ? (
+                              {dependentData?.type !== "OONA" ? (
                                 <div className="col-6">
                                   <KeyValuePair
                                     keyText="Relationship"
@@ -279,7 +291,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 </div>
                               )}
                             </div>
-                            {isOona && (
+                            {dependentData?.type === "OONA" && (
                               <div className="mn-flex wrap fields">
                                 <div className="col-6 no-ellipsis">
                                   <KeyValuePair

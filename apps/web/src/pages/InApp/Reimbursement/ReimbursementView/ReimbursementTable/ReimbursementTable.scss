@@ -39,7 +39,8 @@
   }
 
   .mm-reimbursement-view-button {
-    min-height: max-content;
+    min-height: 100px;
+    height: auto;
     // padding: 16px;
     --background: #ffffff;
     --border-color: #d6d7d8 !important;
@@ -76,6 +77,14 @@
   .reimbursement-ctnr.mn-flex.column.gap-16 {
     .mm-reimbursement-search.mn-flex.row.item-center.between.gap-8 {
       flex-direction: column;
+    }
+    .mn-flex.gap-16.column {
+      .mn-flex.column.button-content-wrapper {
+        .mn-text.no-weight-16.bold {
+          text-wrap: wrap;
+          text-align: left;
+        }
+      }
     }
   }
 }

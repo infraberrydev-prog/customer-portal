@@ -3,6 +3,15 @@
   &.laptop {
     padding: 24px;
   }
+  &.mobile {
+    .reimbursement-request-summary-content {
+      .requestor {
+        .requestor-content {
+          text-wrap: wrap;
+        }
+      }
+    }
+  }
   .reimbursement-request-summary-content {
     padding-top: 24px;
     .member-info,
@@ -28,6 +37,7 @@
         padding: 16px;
         background-color: #ffffff;
         gap: 8px;
+        text-wrap: nowrap;
         .requestor-name {
           font-weight: 600;
         }

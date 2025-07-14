@@ -317,7 +317,25 @@ export const formatContactNumber = (contactNumber: string) => {
 };
 
 export const copyToClipboard = (text: string) => {
-  navigator.clipboard.writeText(text);
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  const textarea = Object.assign(document.createElement("textarea"), {
+    value: text,
+    style: "position:fixed;opacity:0;",
+  });
+
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    document.execCommand("copy");
+  } catch (err) {
+    console.error("Clipboard fallback failed", err);
+  }
+
+  document.body.removeChild(textarea);
 };
 
 export const maskNumber = (text?: string): string => {
