@@ -234,7 +234,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                           : maskNumber(memberData?.cardNumber ?? "")}
                       </IonLabel>
                       <IonLabel className="member-id-name">
-                        {formatToTitleCase(memberData?.nameOnCard ?? "")}
+                        {memberData?.nameOnCard?.toUpperCase() ?? ""}
                       </IonLabel>
                     </div>
                     {!isOona && (
