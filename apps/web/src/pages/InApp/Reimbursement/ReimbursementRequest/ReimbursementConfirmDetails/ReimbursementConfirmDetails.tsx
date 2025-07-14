@@ -115,7 +115,7 @@ const ReimbursementConfirmDetails = ({
                   ? formatToTitleCase(
                       reimbursementConfirmDetailsInfo.requestor.name
                     )
-                  : memberData.nameOnCard}
+                  : formatToTitleCase(memberData.nameOnCard)}
               </IonLabel>
             </div>
           </div>

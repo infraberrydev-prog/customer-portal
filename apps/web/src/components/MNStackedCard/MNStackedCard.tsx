@@ -37,7 +37,7 @@ interface iMNStackedCard {
 
 const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
-  const { authUser/*, isPayor*/ } = useAuthStore();
+  const { authUser /*, isPayor*/ } = useAuthStore();
   const memberData = useMemberData();
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
@@ -89,19 +89,21 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
       nameOnCard: item.nameOnCard ?? "",
       coverageStartDate: item.coverageStartDate ?? "",
       coverageEndDate: item.coverageEndDate ?? "",
+      statusMovementDate: item.statusMovementDate ?? "",
       maximumCoverageLimit: item.maximumCoverageLimit ?? "",
       plan: item.plan ?? "",
       payorType: item.payorType ?? "",
       relationship: item.relationship ?? "",
       dependents: item.dependents ?? [],
       idCardType: item.idCardType,
+      status: item.status ?? undefined, // plan status
     };
   };
 
   const memberDataArray: MemberDataForm[] =
     Array.isArray(data) && data.length > 0
       ? data.map(mapPayorMultipleIdToMemberDataForm)
-      : [memberData] as MemberDataForm[];
+      : ([memberData] as MemberDataForm[]);
 
   const pairedCards = cards.map((card, idx) => ({
     card,
@@ -128,7 +130,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   );
 
   const finalCards = [...otherCards, ...memberCardsReversed];
-console.log("memberdata: ", memberData);
+
   return (
     <div className="all-stacked-cards-container">
       <div
@@ -173,11 +175,13 @@ console.log("memberdata: ", memberData);
                     });
                   }}
                 >
-                  <IonImg className="mdeflex-img-bg" src={memberData.cardBackground} />
+                  <IonImg
+                    className="mdeflex-img-bg"
+                    src={memberData.cardBackground}
+                  />
                   <div
                     className={`mdeflex-img-company-container
-                      ${memberData.idCardType === "OONA" ? "oona" : ""}`
-                    }
+                      ${memberData.idCardType === "OONA" ? "oona" : ""}`}
                   >
                     {memberData?.cardLogo && !isEmpty(memberData.cardLogo) && (
                       <IonImg
@@ -191,33 +195,40 @@ console.log("memberdata: ", memberData);
                     )}
                   </div>
                   <div className="mdeflex-img-company-container-watermark">
-                    {authUser && authUser.account &&
-                      includes(authUser.account.name.toLowerCase(), "medilink") ? (
-                        <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-                      ) : memberData?.watermarkLogoUrl && !isEmpty(memberData.watermarkLogoUrl) ? (
-                        !isOona && (
-                          <IonImg
-                            className="mdeflex-img-company-watermark"
-                            src={memberData.watermarkLogoUrl}
-                          />
-                        )
-                      ) : memberData?.cardLogo && !isEmpty(memberData.cardLogo) ? (
-                        !isOona && (
-                          <IonImg
-                            className="mdeflex-img-company-watermark"
-                            src={memberData.cardLogo}
-                          />
-                        )
-                      ) : (
-                        !isOona && (
-                          <SiteLogo className="mdeflex-img-company-watermark placeholder" />
-                        )
+                    {authUser &&
+                    authUser.account &&
+                    includes(
+                      authUser.account.name.toLowerCase(),
+                      "medilink"
+                    ) ? (
+                      <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
+                    ) : memberData?.watermarkLogoUrl &&
+                      !isEmpty(memberData.watermarkLogoUrl) ? (
+                      !isOona && (
+                        <IonImg
+                          className="mdeflex-img-company-watermark"
+                          src={memberData.watermarkLogoUrl}
+                        />
                       )
-                    }
+                    ) : memberData?.cardLogo &&
+                      !isEmpty(memberData.cardLogo) ? (
+                      !isOona && (
+                        <IonImg
+                          className="mdeflex-img-company-watermark"
+                          src={memberData.cardLogo}
+                        />
+                      )
+                    ) : (
+                      !isOona && (
+                        <SiteLogo className="mdeflex-img-company-watermark placeholder" />
+                      )
+                    )}
                   </div>
                   <div className="member-id-card-info" key={index}>
                     <div className="id-card-number-name-cntnr">
-                      <IonLabel className={isOona ? `member-id oona` : `member-id`}>
+                      <IonLabel
+                        className={isOona ? `member-id oona` : `member-id`}
+                      >
                         {isOona
                           ? formatCardNumberSpace(memberData?.cardNumber ?? "")
                           : maskNumber(memberData?.cardNumber ?? "")}
@@ -242,7 +253,9 @@ console.log("memberdata: ", memberData);
                 </div>
               ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
                 <IonImg
-                  className={`mdeflex-other-card ${cards.length > 1 ? "stack-card" : ""}`}
+                  className={`mdeflex-other-card ${
+                    cards.length > 1 ? "stack-card" : ""
+                  }`}
                   style={commonStyle}
                   src={card.frontSrc}
                 />

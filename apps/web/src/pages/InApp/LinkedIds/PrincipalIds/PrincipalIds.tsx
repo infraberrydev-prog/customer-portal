@@ -120,6 +120,8 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         isVerified: true,
         cardLogo: payorInfo.cardLogo || "",
         cardBackground: payorInfo.cardBackground || "",
+        idCardType: payorInfo.type,
+        principalName: payorInfo.benefitsInformation?.principalName || "",
       }));
 
     return transformedDataForPayorId;
@@ -156,6 +158,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
       isVerified: true,
       cardLogo: mediflexInfo.cardLogo || "",
       cardBackground: mediflexInfo.cardBackground || "",
+      idCardType: mediflexInfo.type,
     }));
   }, [resDigitalId?.mediflexId]);
 
@@ -182,6 +185,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         isVerified: true,
         cardLogo: "",
         cardBackground: "",
+        principalName: id.principalName || "",
       })) || [];
 
     return !isPayor

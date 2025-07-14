@@ -17,6 +17,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 // import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { isEmpty } from "lodash";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
+import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import { SiteLogo } from "assets/index";
 // import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
@@ -94,6 +95,7 @@ const DependentCardDetails = ({
         accountName: dependent.personalInfo.nameOnCard,
         coverageStartDate: "",
         coverageEndDate: "",
+        statusMovementDate: "",
         plan: { code: "", description: "", addOn: "" },
         maxCoverageLimit: "",
         accountType: "",
@@ -107,6 +109,7 @@ const DependentCardDetails = ({
         signature: "",
         policyNumber: "",
         type: dependent.type,
+        status: undefined, // plan status
       };
     } else {
       // payor
@@ -117,6 +120,7 @@ const DependentCardDetails = ({
         accountName: dependent.memberInfo.nameOnCard,
         coverageStartDate: dependent.benefitsInformation.coverageStartDate,
         coverageEndDate: dependent.benefitsInformation.coverageEndDate,
+        statusMovementDate: dependent.benefitsInformation.statusMovementDate,
         plan: {
           code: dependent.benefitsInformation.plan.code,
           description: dependent.benefitsInformation.plan.description,
@@ -135,6 +139,7 @@ const DependentCardDetails = ({
         policyNumber: dependent.benefitsInformation.policyNo,
         principalName: dependent.benefitsInformation.principalName || "",
         type: dependent.type,
+        status: dependent.benefitsInformation.status,
       };
     }
   };
@@ -278,7 +283,11 @@ const DependentCardDetails = ({
               >
                 {/* <MNStackedCard cards={[card]} isThumbnail/> */}
                 {/* <CardLogo className="mn-site-logo" /> */}
-                <IonImg src={genericThumbnail} />
+                {card.idCardType?.toLowerCase() === "mediflex" ? (
+                  <IonImg src={genericThumbnail} />
+                ) : (
+                  <IonImg src={genericOonaThumbnail} />
+                )}
                 {authUser?.account.logoUrl ? (
                   <IonImg
                     className="mn-thumbnail-sitelogo-placeholder"

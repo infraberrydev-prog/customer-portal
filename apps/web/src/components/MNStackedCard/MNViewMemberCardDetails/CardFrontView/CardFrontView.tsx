@@ -13,6 +13,7 @@ import PersonalInfo from "./PersonalInfo";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { QRCodeSVG } from "qrcode.react";
 import { formatToTitleCase } from "utils/lib/common";
+import { isPlanCancelled } from "utils/lib/planUtils";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -77,7 +78,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           </>
         )}
       </div>
-      {memberAccountDetails &&
+      {data &&
         isEmpty(authUser?.employmentInformation) &&
         authUser?.account.type.code !== MEMBER_ACCOUNT_TYPE_CONFIG.L.id && (
           <div className="mn-vmc-details-body">
@@ -101,8 +102,16 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   </div>
                   <div className="col-6">
                     <KeyValuePair
-                      keyText="Coverage End Date"
-                      value={data?.coverageEndDate?.toUpperCase() || "--"}
+                      keyText={
+                        isPlanCancelled(data?.status)
+                          ? "Cancellation Date"
+                          : "Coverage End Date"
+                      }
+                      value={
+                        isPlanCancelled(data?.status)
+                          ? data?.statusMovementDate?.toUpperCase() || "--"
+                          : data?.coverageEndDate?.toUpperCase() || "--"
+                      }
                     />
                   </div>
                 </div>
@@ -210,8 +219,16 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   </div>
                   <div className="col-6">
                     <KeyValuePair
-                      keyText="Coverage End Date"
-                      value={data?.coverageEndDate?.toUpperCase() || "--"}
+                      keyText={
+                        isPlanCancelled(data?.status)
+                          ? "Cancellation Date"
+                          : "Coverage End Date"
+                      }
+                      value={
+                        isPlanCancelled(data?.status)
+                          ? data?.statusMovementDate?.toUpperCase() || "--"
+                          : data?.coverageEndDate?.toUpperCase() || "--"
+                      }
                     />
                   </div>
                 </div>

@@ -68,11 +68,11 @@ const ConfirmIdentity = () => {
       )) ||
       initialProfileDetails.isCompleted);
 
-  console.log(
-    "isContinueSetup ------ ",
-    isContinueSetup,
-    initialProfileDetails
-  );
+  // console.log(
+  //   "isContinueSetup ------ ",
+  //   isContinueSetup,
+  //   initialProfileDetails
+  // );
 
   return (
     <div className={`confirm-container ${breakpoint}`}>

@@ -221,6 +221,7 @@ const PayorView = () => {
         principalName: item.benefitsInformation?.principalName ?? "",
         coverageStartDate: item.benefitsInformation?.coverageStartDate ?? "",
         coverageEndDate: item.benefitsInformation?.coverageEndDate ?? "",
+        statusMovementDate: item.benefitsInformation?.statusMovementDate ?? "",
         dateIssued: item.dateIssued ?? "",
         dependents: item.benefitsInformation?.dependents || [],
         accountType: item.benefitsInformation?.accountType ?? "",
@@ -235,6 +236,8 @@ const PayorView = () => {
         },
         cardLogo: item.cardLogo,
         cardBackground: item.cardBackground,
+        status: item.benefitsInformation?.status ?? undefined,
+        idCardType: item.type,
       })) || []
     );
   }, [resDigitalId]);
@@ -259,6 +262,7 @@ const PayorView = () => {
       type: item.type,
       frontSrc: item.frontIdUrl || "",
       backSrc: item.backIdUrl || "",
+      idCardType: item.idCardType || "",
     }));
 
     setStackCards([...payorCards, ...otherCards]);

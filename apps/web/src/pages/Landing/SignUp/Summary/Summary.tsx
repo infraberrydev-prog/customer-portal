@@ -71,11 +71,10 @@ const Summary = () => {
     shallow); // this is for from member registration (need authenticated)
   //const isKPPMember = authUser && userKppProfile;
   */
-  const [authUser, userKppProfile] = useAuthStore(
+  const [authUser] = useAuthStore(
     (store) => [store.authUser, store.userKppProfile, store.setUserKppProfile],
     shallow
   ); // this is for from member registration (need authenticated)
-  console.log("summary profile: ", userKppProfile);
 
   const { handleRefetchUserData } = useInitAuthUser();
   const { showDialog } = useMNDialogStore();
