@@ -93,7 +93,7 @@ const MemberCard = ({
               : maskNumber(String(dependentData?.card_number))}
           </IonLabel>
           <IonLabel className="copy-member-id-name dependent-name">
-            {dependentData?.name}
+            {dependentData?.name.toUpperCase()}
           </IonLabel>
         </div>
         <IonLabel className="copy-member-id-name mn-ellipsis">

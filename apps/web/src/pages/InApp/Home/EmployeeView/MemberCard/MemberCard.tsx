@@ -128,7 +128,7 @@ const MemberCard = ({
                 : ""
             }`}{" "}
             {formatToTitleCase(data.lastName)} */}
-            {formatToTitleCase(data.nameOnCard)}
+            {data.nameOnCard?.toUpperCase()}
           </IonLabel>
         </div>
         {type !== "OONA" && (
