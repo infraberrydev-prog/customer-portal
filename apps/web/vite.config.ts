@@ -8,7 +8,7 @@ export default defineConfig(({ command, mode }) => {
   console.log(command);
   const env = loadEnv(mode, process.cwd(), "");
   return {
-    plugins: [react(), legacy(), svgr()],
+    plugins: [react(), legacy({ polyfills: false }), svgr()],
     server: {
       host: "0.0.0.0",
       port: 5001,
