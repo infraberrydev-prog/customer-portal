@@ -80,11 +80,12 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             setIsUploading(false);
             setChangeReimbursementType(false);
           }}
+          useCustomLabel={true}
           rules={{
             required: "Please upload required documents",
           }}
+          showRequiredMarker={true}
         />
-
         <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
           <MNButton
             size="medium"

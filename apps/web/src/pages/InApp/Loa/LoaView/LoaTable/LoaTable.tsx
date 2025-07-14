@@ -351,14 +351,14 @@ const LoaTable = () => {
                     </div>
                     <IonLabel
                       className={`mn-status-container ${
-                        loa.status.toLowerCase() === "for approval"
+                        loa.status?.toLowerCase() === "for approval"
                           ? "submitted"
-                          : loa.status.toLowerCase()
+                          : loa.status?.toLowerCase() || "-"
                       }`}
                     >
-                      {loa.status.toLowerCase() === "for approval"
+                      {loa.status?.toLowerCase() === "for approval"
                         ? "submitted"
-                        : loa.status}
+                        : loa.status?.toLowerCase() || "-"}
                     </IonLabel>
                   </div>
                   <IonLabel className="medium mn-key-text-no-weight">

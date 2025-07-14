@@ -85,9 +85,9 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => {
       const loaStatus =
-        row.original.status.toLocaleLowerCase() === "for approval"
+        row.original.status?.toLocaleLowerCase() === "for approval"
           ? "Submitted"
-          : row.original.status.toLocaleLowerCase();
+          : row.original.status?.toLocaleLowerCase() || "-";
       return (
         <div>
           <IonLabel

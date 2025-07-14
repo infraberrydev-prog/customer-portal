@@ -284,7 +284,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                           authUser?.account.name
                         ? authUser?.account.name
                         : "",
-                    principalName: memberAccountDetails?.principalName ?? "",
+                    principalName: card?.principalName ?? "",
                     relationship: memberAccountDetails?.relationship ?? "",
                   }}
                   mode="widget"

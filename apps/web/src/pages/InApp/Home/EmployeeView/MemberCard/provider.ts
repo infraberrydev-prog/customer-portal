@@ -122,5 +122,6 @@ export const useMemberData = () => {
         : "",
     principalName: memberAccountDetails?.principalName || "",
     idCardType: authMultiplePolicy[0].mediflexId.type || "",
+    nameOnCard: authMultiplePolicy[0].mediflexId.personalInfo.nameOnCard || "",
   } as MemberDataForm;
 };

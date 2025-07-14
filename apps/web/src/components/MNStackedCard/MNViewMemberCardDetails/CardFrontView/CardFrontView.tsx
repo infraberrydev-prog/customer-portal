@@ -78,7 +78,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           </>
         )}
       </div>
-      {memberAccountDetails &&
+      {data &&
         isEmpty(authUser?.employmentInformation) &&
         authUser?.account.type.code !== MEMBER_ACCOUNT_TYPE_CONFIG.L.id && (
           <div className="mn-vmc-details-body">

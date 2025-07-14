@@ -11,11 +11,6 @@ import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
-  awsUploadFileToS3,
-  fileToBase64,
-  fileToBase64Reimbursement,
-} from "utils/lib/common";
-import {
   iSubmitReimbursementForm,
   StepComponentProps,
   useReimbursementRequestInfoStore,
@@ -24,12 +19,7 @@ import BankInfo from "./BankInfo/BankInfo";
 import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-
-interface ProcessedDocument {
-  file: File;
-  base64: string;
-  type: string;
-}
+import { formatToTitleCase } from "utils/lib/common";
 
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
@@ -53,7 +43,6 @@ const ReimbursementRequestSummary = ({
   const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData() as MemberDataForm;
-  // console.log("documents: ", uploadedDocuments);
 
   useEffect(() => {
     setSubmitReimbursementInfo({
@@ -106,47 +95,6 @@ const ReimbursementRequestSummary = ({
   const handleNext = async (data: iSubmitReimbursementForm) => {  
     try {
       setFormLoading(true);
-      // Convert documents to base64
-      const documentsWithBase64 = await Promise.all(
-        data.documents.map(async (doc): Promise<ProcessedDocument> => {
-          const docType = doc.type || "image/png";
-          if ("url" in doc) {
-            const response = await fetch(doc.url);
-            const blob = await response.blob();
-            const inferredType = blob.type || "application/octet-stream"; // fallback
-            const file = new File([blob], doc.name, { type: inferredType });
-            const base64Content = await fileToBase64Reimbursement(file);
-            return {
-              file,
-              base64: base64Content,
-              type: docType,
-            };
-          }
-          // Handle direct File object
-          return {
-            file: doc,
-            base64: await fileToBase64(doc),
-            type: docType,
-          };
-        })
-      );
-
-      const uploadedDocuments = await Promise.all(
-        documentsWithBase64.map(async ({ file, type }) => {
-          const uploadResult = await awsUploadFileToS3({
-            file,
-            prefix: `reimbursement/${data.policyNumber}`,
-          });
-
-          return {
-            name: file.name,
-            size: file.size,
-            type,
-            url: uploadResult?.fileUrl || "",
-          };
-        })
-      );
-
       // BE part
       setSubmitReimbursementBEInfo({
         requestorExternalId: authUser?.profile.id || "",
@@ -179,7 +127,7 @@ const ReimbursementRequestSummary = ({
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        files: uploadedDocuments.map((doc) => ({
+        files: (uploadedDocuments?.documents ?? []).map((doc) => ({
           filename: doc.name,
           filepath: doc.url,
         })),
@@ -221,7 +169,7 @@ const ReimbursementRequestSummary = ({
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        files: uploadedDocuments.map((doc) => ({
+        files: (uploadedDocuments?.documents ?? []).map((doc) => ({
           filename: doc.name,
           filepath: doc.url,
         })),
@@ -274,8 +222,8 @@ const ReimbursementRequestSummary = ({
               keyText={isDependentAccount ? "Dependent" : "Principal"}
               value={
                 isDependentAccount
-                  ? reimbursementConfirmDetailsInfo?.requestor.name
-                  : memberData.nameOnCard
+                  ? formatToTitleCase(reimbursementConfirmDetailsInfo?.requestor.name)
+                  : formatToTitleCase(memberData.nameOnCard)
               }
               useCustomStyle={true}
             />
