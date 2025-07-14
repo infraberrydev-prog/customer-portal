@@ -77,6 +77,14 @@
     .mm-reimbursement-search.mn-flex.row.item-center.between.gap-8 {
       flex-direction: column;
     }
+    .mn-flex.gap-16.column {
+      .mn-flex.column.button-content-wrapper {
+        .mn-text.no-weight-16.bold {
+          text-wrap: wrap;
+          text-align: left;
+        }
+      }
+    }
   }
 }
 
