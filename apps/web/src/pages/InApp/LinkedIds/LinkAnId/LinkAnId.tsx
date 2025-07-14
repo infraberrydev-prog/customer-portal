@@ -39,7 +39,7 @@ import {
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
 import { useMemo } from "react";
-import { useRouteAnimationStore } from "../../../../stores/navigation/animation";
+// import { useRouteAnimationStore } from "../../../../stores/navigation/animation";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -138,8 +138,8 @@ const LinkAnId = () => {
     },
   };
   const { setFormLoading } = useFormsStore();
-  const { prevUrl } = useRouteAnimationStore();
-  console.log("prevUrl -- ", prevUrl);
+  // const { prevUrl } = useRouteAnimationStore();
+  // console.log("prevUrl -- ", prevUrl);
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
     setFormLoading(true);
     try {

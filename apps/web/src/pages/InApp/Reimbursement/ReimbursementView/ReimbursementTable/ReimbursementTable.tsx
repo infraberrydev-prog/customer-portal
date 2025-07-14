@@ -328,7 +328,6 @@ const ReimbursementTable = () => {
       topChkBoxList={claimType}
       bottomChkBoxList={statusType}
       onFilterSubmitted={(filters) => {
-        console.log(filters, "testFilters");
         setSelectedFilters?.(filters);
         handleSetPage(1);
       }}

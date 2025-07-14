@@ -32,7 +32,7 @@ const LoaRequestInformation = ({ updateSwiperHeight }: LoaRequestInfoProp) => {
       },
       {
         keyText: "Physician",
-        value: loaRequestInfo.physician,
+        value: "DR. " + loaRequestInfo.physician,
       },
       // {
       //   keyText: "Expected Date of Availment",
