@@ -17,7 +17,7 @@ import { Fragment } from "react";
 import {
   formatCardNumberSpace,
   maskNumber,
-  formatToTitleCase,
+  // formatToTitleCase,
 } from "../../utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { iPayorMultipleId } from "types/User/users";
@@ -243,9 +243,9 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       </IonLabel>
                     )}
                     {memberData?.accountType === "Dependent" && (
-                      <IonLabel className="member-id-org-name">
-                        {`Principal: 
-                          ${formatToTitleCase(memberData?.principalName || "-")}
+                      <IonLabel className="member-id-org-name principal">
+                        {`PRINCIPAL: 
+                          ${memberData?.principalName?.toUpperCase() ?? "-"}
                         `}
                       </IonLabel>
                     )}
