@@ -112,7 +112,9 @@ const ProfileInfoWidget = () => {
                   gap: "4px",
                 }}
               >
-                <VerifiedCheck />
+                <div className="verified-icon">
+                  <VerifiedCheck />
+                </div>
                 {authUser?.profile?.personal?.email}
               </span>
             }
