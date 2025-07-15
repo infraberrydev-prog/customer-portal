@@ -84,6 +84,9 @@
         color: #21272a;
         font-size: 8px;
         font-weight: 700;
+        &.principal {
+          font-weight: 400;
+        }
       }
     }
 

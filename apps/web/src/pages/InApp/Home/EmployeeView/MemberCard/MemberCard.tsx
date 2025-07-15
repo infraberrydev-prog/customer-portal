@@ -17,7 +17,7 @@ import {
   maskNumber,
   //formatCardNumber,
   formatCardNumberSpace,
-  formatToTitleCase,
+  // formatToTitleCase,
 } from "utils/lib/common";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowSize } from "react-use";
@@ -139,8 +139,8 @@ const MemberCard = ({
         {type === "OONA" &&
           (data?.accountType === "Dependent" ||
             authUser?.accountDetails?.accountType === "Dependent") && (
-            <IonLabel className="member-id-company-name">
-              {`Principal: ${formatToTitleCase(data?.principalName) || "-"}`}
+            <IonLabel className="member-id-company-name principal">
+              {`PRINCIPAL : ${data?.principalName?.toUpperCase() ?? "-"}`}
             </IonLabel>
           )}
       </div>
