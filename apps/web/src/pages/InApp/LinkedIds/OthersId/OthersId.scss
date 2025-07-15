@@ -38,6 +38,17 @@
           .mn-key-pair-container {
             width: 100%;
           }
+          .mn-flex.column.gap-8 {
+            .mn-flex.gap-8 {
+              .mn-image-thumbnail-container {
+                .mn-thumbnail-img {
+                  height: 30px;
+                  object-fit: contain;
+                  cursor: pointer;
+                }
+              }
+            }
+          }
         }
         .mn-flex.row.gap-16 {
           .mn-key-pair-container {
@@ -72,7 +83,7 @@
               min-width: 200px;
               max-width: 300px;
               .mm-id {
-                object-fit: fill;
+                object-fit: contain;
                 height: 100%;
               }
               .mediflex-card-content {
