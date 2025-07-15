@@ -293,7 +293,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
               ) : (
                 <>
                   {card.frontIdUrl && !isEmpty(card.frontIdUrl) && (
-                    <IonImg className="mm-id" src={card.frontIdUrl || ""} />
+                    <div className="mm-id-wrapper">
+                      <IonImg className="mm-id" src={card.frontIdUrl || ""} />
+                    </div>                    
                   )}
                 </>
               )}
