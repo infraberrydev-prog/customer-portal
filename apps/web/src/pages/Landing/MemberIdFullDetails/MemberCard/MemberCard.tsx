@@ -6,7 +6,10 @@ import { CardLogo } from "assets/index";
 import { isEmpty } from "lodash";
 import oonaCard from "assets/banners/oonaCard.png";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { formatCardNumberSpace, formatToTitleCase } from "utils/lib/common";
+import { 
+  formatCardNumberSpace,
+  // formatToTitleCase,
+} from "utils/lib/common";
 
 export interface iDependentMemberCardProps {
   account_number: string;
@@ -115,8 +118,8 @@ const MemberCard = ({
           {dependentData.type === "OONA" ? "" : dependentData?.accountName}
         </IonLabel>
         {dependentData.type === "OONA" && (
-          <IonLabel className="copy-member-id-name mn-ellipsis">
-            {`Principal: ${formatToTitleCase(dependentData.principalName)}`}
+          <IonLabel className="copy-member-id-name mn-ellipsis principal">
+            {`PRINCIPAL: ${dependentData.principalName?.toUpperCase()}`}
           </IonLabel>
         )}
       </div>
