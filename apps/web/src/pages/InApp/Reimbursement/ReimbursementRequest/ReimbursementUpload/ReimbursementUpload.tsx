@@ -11,6 +11,8 @@ import {
 } from "../useReimbursmentRequestInfoStore";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
+import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
+import { renameEmergencyForWindowPeriod } from "../dummy";
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);
@@ -22,6 +24,7 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
     setChangeReimbursementType,
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
+    reimbursementRequestor,
   } = useReimbursementRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
@@ -41,6 +44,11 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
     setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   });
 
+  const isInWindowPeriod = isPlanUnderWindowPeriod(
+    reimbursementRequestor?.plan,
+    reimbursementRequestor?.policyStatus
+  );
+
   return (
     <FormProvider {...methods}>
       <div
@@ -49,7 +57,11 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
         <div className="mn-flex column gap-8">
           {reimbursementRequestType && (
             <IonLabel className="custom-form-name mn-font-lg bold">
-              {reimbursementRequestType.title} Requirements
+              {renameEmergencyForWindowPeriod(
+                isInWindowPeriod,
+                reimbursementRequestType.title
+              )}{" "}
+              Requirements
             </IonLabel>
           )}
         </div>
