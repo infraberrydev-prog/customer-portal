@@ -7,11 +7,7 @@ import { iPayorIdInfo } from "types/User/users";
 
 // Not allowed access control list (not allowed urls)
 const ACL_TABLE_BY_PLAN_STATUS = {
-  [MEMBER_PLAN_STATUS.CANCELLED]: [
-    ROUTES_URL.loa.request,
-    ROUTES_URL.loa.view,
-    ROUTES_URL.loa.viewDetails,
-  ],
+  [MEMBER_PLAN_STATUS.CANCELLED]: [ROUTES_URL.loa.request],
   [MEMBER_PLAN_STATUS.SUSPENDED]: [
     ROUTES_URL.reimbursement.request,
     ROUTES_URL.loa.request,
