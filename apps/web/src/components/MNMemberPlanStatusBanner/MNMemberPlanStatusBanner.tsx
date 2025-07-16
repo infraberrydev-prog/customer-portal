@@ -13,7 +13,7 @@ import { useCustomerServiceEmailByPayor } from "utils/hooks/usePayor";
 interface iStatusMessageContext {
   plan: string;
   policyNo: string;
-  expiryDate?: string;
+  date?: string;
   email?: string;
 }
 
@@ -30,19 +30,19 @@ const STATUS_MESSAGE_MAP: Record<
     </>
   ),
 
-  [MEMBER_PLAN_STATUS.CANCELLED]: ({ plan, policyNo, expiryDate }) => (
+  [MEMBER_PLAN_STATUS.CANCELLED]: ({ plan, policyNo, date }) => (
     <>
       Your <span className="label-highlight">{plan}</span> under{" "}
       <span className="label-highlight">Policy No. {policyNo}</span> has been
       cancelled
-      {expiryDate ? (
-        <span className="label-highlight">{` last ${expiryDate.toUpperCase()}`}</span>
+      {date ? (
+        <span className="label-highlight">{` last ${date.toUpperCase()}`}</span>
       ) : (
         ""
       )}
       . Reimbursement request will remain available for up to{" "}
-      <span className="label-highlight">90 days</span> from the policy's expiry
-      date.
+      <span className="label-highlight">90 days</span> from the policy's
+      cancellation date.
     </>
   ),
 };
@@ -83,7 +83,7 @@ const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
                 plan: benefitsInfo.plan.description,
                 policyNo: benefitsInfo.policyNo,
                 email: customerServiceEmail,
-                expiryDate: benefitsInfo.statusMovementDate,
+                date: benefitsInfo.statusMovementDate,
               })}
             </IonLabel>
           </div>
