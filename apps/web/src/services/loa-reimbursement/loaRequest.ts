@@ -10,6 +10,7 @@ import {
   ProcedureResponse,
   CoverageRequest,
   Coverage,
+  iAllMemberCoveragesResponse,
 } from "types/Loa/Loa";
 const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
@@ -271,4 +272,22 @@ export const getCoverageData = async (
 
   const apiData = response.data as iApiResponse<{ coverages: Coverage[] }>;
   return apiData.data.coverages;
+};
+
+export const getAllMemberCoverages = async ({
+  externalId,
+}: {
+  externalId: string;
+}): Promise<iAllMemberCoveragesResponse> => {
+  const url = `${MEDIFLEX_USER_API}/users/get-all-member-coverages`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const data = { externalId };
+
+  const response = await doPost({
+    url,
+    headers,
+    data,
+  });
+
+  return response.data as iAllMemberCoveragesResponse;
 };

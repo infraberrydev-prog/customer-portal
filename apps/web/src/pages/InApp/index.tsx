@@ -30,6 +30,8 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { usePlanStatus } from "utils/hooks/usePlanStatus";
 import { MEMBER_PLAN_STATUS } from "types/Global/constants";
 import { getACLListByPlan } from "utils/lib/planUtils";
+import { useMemberCoverageStore } from "stores/global/memberCoverages";
+import ROUTES_URL from "routes/constants/routes";
 
 interface iInApp {
   children: React.ReactNode;
@@ -53,10 +55,11 @@ const InApp: FC<iInApp> = ({ children }) => {
     hasPlanWindowPeriod,
     hasPlanActive,
   } = usePlanStatus();
+  const { hasCoverages } = useMemberCoverageStore();
 
   useEffect(() => {
     const newIsPayor = !!validSubDomain;
-    setIsPayor(newIsPayor); 
+    setIsPayor(newIsPayor);
     // setIsPayor(true) // --> to test payor accounts
 
     const newIsDependentAccount = Boolean(
@@ -118,11 +121,19 @@ const InApp: FC<iInApp> = ({ children }) => {
         hasPlanActive ? MEMBER_PLAN_STATUS.ACTIVE : null,
       ].filter((e) => !!e)
     );
+    const excludedUrlsByCoverages = !hasCoverages
+      ? [ROUTES_URL.loa.request]
+      : [];
+    // Get not allowed URLs
+    const notAllowedUrlsCheckers: ((url: string) => boolean)[] = [
+      (url) => excludedUrlsByPlanStatus.includes(url),
+      (url) => excludedUrlsByCoverages.includes(url),
+    ];
 
     setSideMenuItems(
       isPayor
         ? PAYOR_NAV_ITEMS.map((item) => {
-            if (excludedUrlsByPlanStatus.includes(item.url)) {
+            if (notAllowedUrlsCheckers.some((check) => check(item.url))) {
               return { ...item, ...{ disabled: true } };
             }
             return item;
@@ -133,7 +144,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     setUserAllowedUrls(
       isPayor
         ? PAYOR_ALLOWED_URLS.filter(
-            (item) => !excludedUrlsByPlanStatus.includes(item)
+            (item) => !notAllowedUrlsCheckers.some((check) => check(item))
           )
         : EMPLOYEE_ALLOWED_URLS
     );
@@ -143,6 +154,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     hasPlanCancelled,
     hasPlanWindowPeriod,
     hasPlanActive,
+    hasCoverages,
   ]);
 
   return (
