@@ -12,6 +12,7 @@ import {
 } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
+import { EMERGENCY_NAME, renameEmergencyForWindowPeriod } from "../dummy";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -82,7 +83,9 @@ const ReimbursementRequestType = () => {
             if (
               isInWindowPeriod &&
               // TODO: HARD CODED - This should be handled by BE as the list of types are retrieved from BE (index or name may change)
-              !reimbursement.name.toLowerCase().includes("emergency")
+              !reimbursement.name
+                .toLowerCase()
+                .includes(EMERGENCY_NAME.toLowerCase())
             )
               return <></>;
             return (
@@ -102,7 +105,10 @@ const ReimbursementRequestType = () => {
                         : "mn-text no-weight-16 bold"
                     }
                   >
-                    {reimbursement.name}
+                    {renameEmergencyForWindowPeriod(
+                      isInWindowPeriod,
+                      reimbursement.name
+                    )}
                   </IonLabel>
                   <IonLabel className="medium mn-key-text-no-weight">
                     {reimbursement.description}

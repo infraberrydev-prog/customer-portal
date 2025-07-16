@@ -4,7 +4,10 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import { MNButton } from "components/MNButton/MNButton";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import {
+  MemberDataForm,
+  useMemberData,
+} from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useEffect } from "react";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
@@ -20,6 +23,8 @@ import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
 import { formatToTitleCase } from "utils/lib/common";
+import { renameEmergencyForWindowPeriod } from "../dummy";
+import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
@@ -92,7 +97,7 @@ const ReimbursementRequestSummary = ({
     uploadedDocuments,
   ]);
 
-  const handleNext = async (data: iSubmitReimbursementForm) => {  
+  const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       setFormLoading(true);
       // BE part
@@ -117,7 +122,8 @@ const ReimbursementRequestSummary = ({
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
         planDescription:
-          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description || "",
+          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description ||
+          "",
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
@@ -159,7 +165,8 @@ const ReimbursementRequestSummary = ({
         planCode:
           reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
         planDescription:
-          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description || "",
+          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description ||
+          "",
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
@@ -196,6 +203,11 @@ const ReimbursementRequestSummary = ({
 
   // console.log(authUser,'hasyyy')
 
+  const isInWindowPeriod = isPlanUnderWindowPeriod(
+    reimbursementRequestor?.plan,
+    reimbursementRequestor?.policyStatus
+  );
+
   return (
     <div
       className={`reimbursement-request-summary-container mn-flex column  ${breakpoint}`}
@@ -222,7 +234,9 @@ const ReimbursementRequestSummary = ({
               keyText={isDependentAccount ? "Dependent" : "Principal"}
               value={
                 isDependentAccount
-                  ? formatToTitleCase(reimbursementConfirmDetailsInfo?.requestor.name)
+                  ? formatToTitleCase(
+                      reimbursementConfirmDetailsInfo?.requestor.name
+                    )
                   : formatToTitleCase(memberData.nameOnCard)
               }
               useCustomStyle={true}
@@ -230,7 +244,10 @@ const ReimbursementRequestSummary = ({
             <MNKeyValuePair
               className="row-item mn-flex gap-8 no-ellipsis"
               keyText={"Reimbursement Type"}
-              value={reimbursementRequestType?.title}
+              value={renameEmergencyForWindowPeriod(
+                isInWindowPeriod,
+                reimbursementRequestType?.title ?? ""
+              )}
               useCustomStyle={true}
             />
           </div>

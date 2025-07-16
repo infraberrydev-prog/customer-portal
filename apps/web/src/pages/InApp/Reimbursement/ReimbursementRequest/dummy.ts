@@ -12,7 +12,7 @@ export interface iReimbursementMemberDetails {
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   accountType: "Principal" | "Dependent" | "Dependent (Minor)";
   mobileNumber: string;
   emailAddress: string;
@@ -142,3 +142,19 @@ export const BANK_DUMMY = [
   { id: 2, key: "bm", name: "Banko Munisipyo" },
   { id: 3, key: "bdo", name: "Banko de Oro" },
 ];
+
+export const ACCIDENT_NAME = "Accident";
+export const EMERGENCY_NAME = "Emergency";
+
+export const renameEmergencyForWindowPeriod = (
+  isInWindowPeriod: boolean,
+  name: string
+): string => {
+  if (
+    isInWindowPeriod &&
+    name.toLowerCase().includes(EMERGENCY_NAME.toLowerCase())
+  ) {
+    return ACCIDENT_NAME;
+  }
+  return name;
+};
