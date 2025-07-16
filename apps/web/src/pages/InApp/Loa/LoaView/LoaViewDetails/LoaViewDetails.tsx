@@ -235,24 +235,28 @@ const LoaViewDetails: React.FC = () => {
                           useCustomStyle
                         />
                       </div>
-                      <div className="mn-flex column gap-8">
-                        <MNKeyValuePair
-                          keyText="Procedure"
-                          className="no-ellipsis"
-                          value={
-                            loaDetails?.data.requestInformation.procedure.cptDescription
-                          }
-                          useCustomStyle
-                        />
-                      </div>
-                      <div className="mn-flex column gap-8"> 
-                        <MNKeyValuePair
-                          keyText="Uploaded Documents"
-                          className="no-ellipsis"
-                          value={renderDocuments()}
-                          useCustomStyle
-                        /> 
-                      </div>
+                      {loaDetails?.data?.coverageType === "Procedure" && (
+                        <>
+                        <div className="mn-flex column gap-8">
+                          <MNKeyValuePair
+                            keyText="Procedure"
+                            className="no-ellipsis"
+                            value={
+                              loaDetails?.data.requestInformation.procedure.cptDescription
+                            }
+                            useCustomStyle
+                          />
+                        </div>
+                        <div className="mn-flex column gap-8"> 
+                          <MNKeyValuePair
+                            keyText="Uploaded Documents"
+                            className="no-ellipsis"
+                            value={renderDocuments()}
+                            useCustomStyle
+                          /> 
+                        </div>
+                        </>
+                      )}
                     </div>
                   </MNAccordionWrapper>
                   <MNAccordionWrapper
