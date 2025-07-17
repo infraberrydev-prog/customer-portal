@@ -229,24 +229,6 @@ export const fileToBase64 = (file: File): Promise<string> => {
   });
 };
 
-export const fileToBase64Reimbursement = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        const base64Content = reader.result.split(",")[1];
-        resolve(base64Content);
-      } else {
-        reject(new Error("FileReader result is not a string"));
-      }
-    };
-    reader.onerror = (error) => {
-      reject(error);
-    };
-    reader.readAsDataURL(file);
-  });
-};
-
 export const getSearchDropdownValueMapper = (
   genericObject: iGenericLookUpObj
 ) => {

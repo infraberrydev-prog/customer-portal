@@ -38,6 +38,11 @@ export interface ReimbursementBankDetails {
 // temporary solution before API integration to view file in new tab
 export interface FileWithUrl extends File {
   url: string;
+  file: File;
+  id: string;
+  name: string;
+  size: number;
+  progress: number;
 }
 export interface ReimbursementDocuments {
   //documents: File[];
