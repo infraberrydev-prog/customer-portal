@@ -54,6 +54,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     hasPlanCancelled,
     hasPlanWindowPeriod,
     hasPlanActive,
+    hasPlanExpired,
   } = usePlanStatus();
   const { hasCoverages } = useMemberCoverageStore();
 
@@ -119,6 +120,7 @@ const InApp: FC<iInApp> = ({ children }) => {
         hasPlanCancelled ? MEMBER_PLAN_STATUS.CANCELLED : null,
         hasPlanWindowPeriod ? MEMBER_PLAN_STATUS.UNDER_WINDOW_PERIOD : null,
         hasPlanActive ? MEMBER_PLAN_STATUS.ACTIVE : null,
+        hasPlanExpired ? MEMBER_PLAN_STATUS.EXPIRED : null,
       ].filter((e) => !!e)
     );
     const excludedUrlsByCoverages = !hasCoverages
@@ -152,6 +154,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     isPayor,
     hasPlanSuspended,
     hasPlanCancelled,
+    hasPlanExpired,
     hasPlanWindowPeriod,
     hasPlanActive,
     hasCoverages,

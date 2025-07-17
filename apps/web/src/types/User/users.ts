@@ -507,6 +507,7 @@ export interface iMultipleBenefitsInfo {
   relationship: string | null;
   status: MemberPlanStatusType;
   statusMovementDate: string;
+  isExpired: boolean;
 }
 
 export interface iMultiplePlanInfo extends iPlan {
