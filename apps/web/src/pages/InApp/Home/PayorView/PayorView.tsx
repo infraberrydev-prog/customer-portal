@@ -325,7 +325,7 @@ const PayorView = () => {
             )}
           </div>
           <div className="payor-options secondary mn-bd-color">
-            {!validSubDomain
+            {validSubDomain
               ? // isOona ?
                 isOona
                 ? HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => {
