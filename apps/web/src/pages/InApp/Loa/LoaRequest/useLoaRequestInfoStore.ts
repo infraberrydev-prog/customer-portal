@@ -31,6 +31,7 @@ export interface LoaRequestInfoType {
 
 export interface FileWithUrl extends File {
   url: string;
+  file?: File;
 }
 
 export interface LoaDocuments {
