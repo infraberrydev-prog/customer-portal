@@ -8,6 +8,10 @@ import { iPayorIdInfo } from "types/User/users";
 // Not allowed access control list (not allowed urls)
 const ACL_TABLE_BY_PLAN_STATUS = {
   [MEMBER_PLAN_STATUS.CANCELLED]: [ROUTES_URL.loa.request],
+  [MEMBER_PLAN_STATUS.EXPIRED]: [
+    ROUTES_URL.reimbursement.request,
+    ROUTES_URL.loa.request,
+  ],
   [MEMBER_PLAN_STATUS.SUSPENDED]: [
     ROUTES_URL.reimbursement.request,
     ROUTES_URL.loa.request,
@@ -72,6 +76,7 @@ export const groupPlansByStatus = (
     MEMBER_PLAN_STATUS.CANCELLED,
     MEMBER_PLAN_STATUS.UNDER_WINDOW_PERIOD,
     MEMBER_PLAN_STATUS.ACTIVE,
+    MEMBER_PLAN_STATUS.EXPIRED,
   ]
 ) => {
   const groups: Record<string, iPayorIdInfo[]> = Object.fromEntries(
@@ -83,14 +88,16 @@ export const groupPlansByStatus = (
     if (!benefitsInfo) return;
 
     const status = benefitsInfo.status;
+    const isExpired = benefitsInfo.isExpired;
     const isWindowPeriod = isPlanUnderWindowPeriod(
       { ...benefitsInfo.plan },
       status
     );
 
     let actualStatus = "";
-
-    if (status === MEMBER_PLAN_STATUS.SUSPENDED) {
+    if (isExpired) {
+      actualStatus = MEMBER_PLAN_STATUS.EXPIRED;
+    } else if (status === MEMBER_PLAN_STATUS.SUSPENDED) {
       actualStatus = MEMBER_PLAN_STATUS.SUSPENDED;
     } else if (status === MEMBER_PLAN_STATUS.CANCELLED) {
       actualStatus = MEMBER_PLAN_STATUS.CANCELLED;

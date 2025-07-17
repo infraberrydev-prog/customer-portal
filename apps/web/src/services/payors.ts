@@ -17,6 +17,7 @@ export interface iMemberDetailsResponse {
   accountCode: string;
   policyStatus: MemberPlanStatusType;
   withEligibleLOACoverage: boolean;
+  isExpired: boolean;
 }
 
 export const getAppConfig = async ({ payorCode }: { payorCode: string }) => {
