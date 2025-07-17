@@ -55,7 +55,6 @@ const ReimbursementRequestSummary = ({
     return Promise.all(
       docs.map(async (doc: FileWithUrl) => {
         const base64 = await fileToBase64(doc.file);
-        console.log("doc.file: ", doc.file);
         return {
           filename: doc.name,
           fileBase64: base64,
@@ -214,9 +213,7 @@ const ReimbursementRequestSummary = ({
   // const handleNextTest = () => {   // for testing UI without submit to SDP
   //   setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   // }
-
-  // console.log(authUser,'hasyyy')
-
+  
   const isInWindowPeriod = isPlanUnderWindowPeriod(
     reimbursementRequestor?.plan,
     reimbursementRequestor?.policyStatus
