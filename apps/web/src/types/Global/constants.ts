@@ -28,7 +28,7 @@ export type KppRegistrationType = "NEW" | "TRANSFER";
 
 export type MemberBioType = "F" | "E";
 
-export type MemberPlanStatusType = "S" | "C" | "W" | "A";
+export type MemberPlanStatusType = "S" | "C" | "W" | "A" | "E";
 
 export const CUSTOMER_PORTAL_S3_PREFIX = {
   batchUploadLogs: "batchUploadLogs",
@@ -412,4 +412,5 @@ export const MEMBER_PLAN_STATUS: Record<string, MemberPlanStatusType> = {
   UNDER_WINDOW_PERIOD: "W", // Not official status from DB (used in order to group the plans based on their status)
   SUSPENDED: "S",
   CANCELLED: "C",
+  EXPIRED: "E", // Not official status from DB (used in order to group the plans based on their status)
 };

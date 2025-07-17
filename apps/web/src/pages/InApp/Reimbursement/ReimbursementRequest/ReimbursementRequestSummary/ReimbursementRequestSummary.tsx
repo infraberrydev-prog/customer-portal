@@ -14,6 +14,7 @@ import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
+  FileWithUrl,
   iSubmitReimbursementForm,
   StepComponentProps,
   useReimbursementRequestInfoStore,
@@ -22,7 +23,7 @@ import BankInfo from "./BankInfo/BankInfo";
 import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { formatToTitleCase } from "utils/lib/common";
+import { fileToBase64, formatToTitleCase } from "utils/lib/common";
 import { renameEmergencyForWindowPeriod } from "../dummy";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 
@@ -48,6 +49,19 @@ const ReimbursementRequestSummary = ({
   const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData() as MemberDataForm;
+
+  const convertUploadedDocsToBase64 = async () => {
+    const docs = uploadedDocuments?.documents ?? [];
+    return Promise.all(
+      docs.map(async (doc: FileWithUrl) => {
+        const base64 = await fileToBase64(doc.file);
+        return {
+          filename: doc.name,
+          fileBase64: base64,
+        };
+      })
+    );
+  };
 
   useEffect(() => {
     setSubmitReimbursementInfo({
@@ -100,6 +114,7 @@ const ReimbursementRequestSummary = ({
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       setFormLoading(true);
+      const uploadedDocumentsBase64 = await convertUploadedDocsToBase64();
       // BE part
       setSubmitReimbursementBEInfo({
         requestorExternalId: authUser?.profile.id || "",
@@ -133,10 +148,11 @@ const ReimbursementRequestSummary = ({
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        files: (uploadedDocuments?.documents ?? []).map((doc) => ({
-          filename: doc.name,
-          filepath: doc.url,
-        })),
+        // files: (uploadedDocuments?.documents ?? []).map((doc) => ({
+        //   filename: doc.name,
+        //   filepath: doc.url,
+        // })),
+        files: uploadedDocumentsBase64,
       });
 
       const result = await submitReimbursementBERequest({
@@ -176,10 +192,7 @@ const ReimbursementRequestSummary = ({
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        files: (uploadedDocuments?.documents ?? []).map((doc) => ({
-          filename: doc.name,
-          filepath: doc.url,
-        })),
+        files: uploadedDocumentsBase64,
       });
 
       if (result.success) {
@@ -200,9 +213,7 @@ const ReimbursementRequestSummary = ({
   // const handleNextTest = () => {   // for testing UI without submit to SDP
   //   setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   // }
-
-  // console.log(authUser,'hasyyy')
-
+  
   const isInWindowPeriod = isPlanUnderWindowPeriod(
     reimbursementRequestor?.plan,
     reimbursementRequestor?.policyStatus
