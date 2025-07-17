@@ -142,3 +142,7 @@ export interface Coverage {
   name?: string | undefined;
   description?: string | undefined;
 }
+
+export interface iAllMemberCoveragesResponse {
+  isEligible: boolean;
+}

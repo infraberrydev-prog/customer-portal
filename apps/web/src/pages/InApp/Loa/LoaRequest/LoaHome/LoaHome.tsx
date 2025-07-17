@@ -79,7 +79,8 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
             if (
               isPlanUnderWindowPeriod(person.plan, person.policyStatus) ||
               isPlanSuspended(person.policyStatus) ||
-              isPlanCancelled(person.policyStatus)
+              isPlanCancelled(person.policyStatus) ||
+              !person.withEligibleLOACoverage
             )
               return <></>;
             return (

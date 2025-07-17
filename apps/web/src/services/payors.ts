@@ -16,6 +16,7 @@ export interface iMemberDetailsResponse {
   principalId: string;
   accountCode: string;
   policyStatus: MemberPlanStatusType;
+  withEligibleLOACoverage: boolean;
 }
 
 export const getAppConfig = async ({ payorCode }: { payorCode: string }) => {
