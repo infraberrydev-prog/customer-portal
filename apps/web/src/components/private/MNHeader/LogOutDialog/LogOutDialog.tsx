@@ -16,6 +16,7 @@ import { logoutUser } from "services/auth";
 import { InfoBlueCircleIcon } from "../../../../assets";
 import { IonLabel } from "@ionic/react";
 import { useAppSettingsStore } from "../../../../stores/global/appSettings";
+import { useMemberCoverageStore } from "stores/global/memberCoverages";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -26,11 +27,13 @@ const LogOutDialog = () => {
     shallow
   );
   const { setAppSettings } = useAppSettingsStore();
+  const { setHasCoverages } = useMemberCoverageStore();
 
   const completeLogout = () => {
     cleanUpAuth();
     stopTokenExpiryCheck();
     setAppSettings(null);
+    setHasCoverages(true);
     useAuthStore.persist.clearStorage();
     localStorage.removeItem("authUser");
     localStorage.clear();

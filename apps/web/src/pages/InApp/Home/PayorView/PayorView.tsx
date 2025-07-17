@@ -45,6 +45,8 @@ import { getDigitalId } from "services/auth";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
+import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
+import { useMemberCoverageStore } from "stores/global/memberCoverages";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -147,6 +149,7 @@ const PayorView = () => {
   const breakpoint = useBreakpoint();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
+  const { setHasCoverages } = useMemberCoverageStore();
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -201,6 +204,22 @@ const PayorView = () => {
       refetchOnWindowFocus: false,
       retry: 1,
     });
+
+  useQuery({
+    queryKey: ["GET_ALL_MEMBER_COVERAGES"],
+    queryFn: async () => {
+      const authExternalId =
+        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+      if (!authExternalId) return null;
+      const resp = await getAllMemberCoverages({ externalId: authExternalId });
+      if (resp) {
+        setHasCoverages(resp.isEligible);
+      }
+      return resp;
+    },
+    refetchOnWindowFocus: true,
+    retry: 1,
+  });
 
   const transformedData = useMemo(() => {
     return (
