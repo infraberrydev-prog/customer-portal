@@ -23,10 +23,9 @@ import BankInfo from "./BankInfo/BankInfo";
 import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { formatToTitleCase } from "utils/lib/common";
+import { fileToBase64, formatToTitleCase } from "utils/lib/common";
 import { renameEmergencyForWindowPeriod } from "../dummy";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { fileToBase64Reimbursement } from "utils/lib/common";
 
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
@@ -55,7 +54,8 @@ const ReimbursementRequestSummary = ({
     const docs = uploadedDocuments?.documents ?? [];
     return Promise.all(
       docs.map(async (doc: FileWithUrl) => {
-        const base64 = await fileToBase64Reimbursement(doc.file);
+        const base64 = await fileToBase64(doc.file);
+        console.log("doc.file: ", doc.file);
         return {
           filename: doc.name,
           fileBase64: base64,
