@@ -9,6 +9,7 @@ export const usePlanStatus = (): {
   hasPlanCancelled: boolean;
   hasPlanWindowPeriod: boolean;
   hasPlanActive: boolean;
+  hasPlanExpired: boolean;
 } => {
   const { authMultiplePolicy } = useAuthStore();
 
@@ -24,6 +25,7 @@ export const usePlanStatus = (): {
       hasPlanWindowPeriod:
         groupByStatus[MEMBER_PLAN_STATUS.UNDER_WINDOW_PERIOD].length > 0,
       hasPlanActive: groupByStatus[MEMBER_PLAN_STATUS.ACTIVE].length > 0,
+      hasPlanExpired: groupByStatus[MEMBER_PLAN_STATUS.EXPIRED].length > 0,
     };
   }, [authMultiplePolicy]);
 };
