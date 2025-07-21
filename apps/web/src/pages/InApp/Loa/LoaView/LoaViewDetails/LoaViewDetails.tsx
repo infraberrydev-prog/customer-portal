@@ -11,20 +11,22 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import { MNButton } from "components/MNButton/MNButton";
 import { DownloadIcon } from "assets/index";
 import { eyeOutline } from "ionicons/icons";
-import { useAuthStore } from "stores/global/auth";
+// import { useAuthStore } from "stores/global/auth";
 import { useQuery } from "@tanstack/react-query";
 import { getViewLoaDetails } from "services/loa-reimbursement/loaRequest";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { formatToTitleCase } from "utils/lib/common";
 // import { sampleDocuments } from "../../LoaRequest/dummy";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
+import { useLoaTableStore } from "../LoaTable/LoaTableStore";
 
 const LoaViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
-  const { authUser } = useAuthStore();
+  // const { authUser } = useAuthStore();
   const { id } = useParams();
   const isMobile = breakpoint !== "laptop";
   const { isOona } = useSubdomainStore();
+  const { requestedForId } = useLoaTableStore();
 
   const {
     isLoading,
@@ -34,9 +36,8 @@ const LoaViewDetails: React.FC = () => {
     queryKey: ["loaDetails", id],
     queryFn: () =>
       getViewLoaDetails({
-        requestorExternalId: authUser?.profile?.id || "",
-        //requestorExternalId: "GXwEOgHlB9",
-        loaId: Number(id),
+        requestedForId: requestedForId || "",
+        loaId: Number(id)
       }),
   });
 

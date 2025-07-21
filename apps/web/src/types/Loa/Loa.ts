@@ -50,6 +50,7 @@ export interface Doctor {
 
 export interface iLoaList {
   loaId: string;
+  requestedFor: string;
   loaNumber: string;
   memberName: string;
   accountType: string;

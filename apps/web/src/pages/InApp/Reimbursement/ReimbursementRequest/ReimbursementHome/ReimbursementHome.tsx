@@ -79,10 +79,10 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
       className={`mm-reimbursement-home mn-flex column gap-24 ${breakpoint}`}
     >
       <div className="mn-flex column gap-8">
-        <IonLabel className="custom-form-name mn-font-lg bold">
+        <IonLabel className="custom-form-title mn-font-lg bold">
           Reimbursement Request
         </IonLabel>
-        <IonLabel className="mn-text type">
+        <IonLabel className="mn-text description">
           Who is this reimbursement request for?
         </IonLabel>
       </div>
@@ -104,7 +104,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
                   setAccountCode(person.accountCode);
                 }}
               >
-                <div className="mn-flex column button-content-wrapper align-left">
+                <div className="mn-flex column gap-4 button-content-wrapper align-left">
                   <IonLabel className="mn-text no-weight-16 bold">
                     {formatToTitleCase(person.name)}
                   </IonLabel>
