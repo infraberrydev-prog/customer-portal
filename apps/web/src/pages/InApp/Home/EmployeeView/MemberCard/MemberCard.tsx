@@ -139,7 +139,7 @@ const MemberCard = ({
         {type === "OONA" &&
           (data?.accountType === "Dependent" ||
             authUser?.accountDetails?.accountType === "Dependent") && (
-            <IonLabel className="member-id-company-name principal">
+            <IonLabel className={`member-id-company-name principal ${type === "OONA" ? "oona" : ""}`}>
               {`PRINCIPAL: ${data?.principalName?.toUpperCase() ?? "-"}`}
             </IonLabel>
           )}

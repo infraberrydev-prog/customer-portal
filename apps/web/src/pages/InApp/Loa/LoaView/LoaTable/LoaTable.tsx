@@ -192,7 +192,7 @@ const LoaTable = () => {
         return null;
       }
       const fetchData = await getLoaList({ ...filter });
-console.log("fetchdata: ", fetchData);
+
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -335,8 +335,6 @@ console.log("fetchdata: ", fetchData);
                 className="mm-loa-view-button"
                 fill="outline"
                 onClick={() => {
-                  console.log("click click");
-                  console.log("loa: ", loa);
                   setRequestedForId(loa.requestedFor);
                   handleButtonClick(loa);
                 }}
