@@ -243,7 +243,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       </IonLabel>
                     )}
                     {memberData?.accountType === "Dependent" && (
-                      <IonLabel className="member-id-org-name principal">
+                      <IonLabel className={`member-id-org-name principal ${memberData.idCardType === "OONA" ? "oona" : ""}`}>
                         {`PRINCIPAL: 
                           ${memberData?.principalName?.toUpperCase() ?? "-"}
                         `}

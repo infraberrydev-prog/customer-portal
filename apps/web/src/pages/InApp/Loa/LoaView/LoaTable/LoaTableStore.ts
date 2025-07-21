@@ -7,6 +7,9 @@ export interface State {
 
   selectedSort: null | string;
   setSelectedSort: (selectedSort: string | null) => void;
+
+  requestedForId: string;
+  setRequestedForId: (requestedForId: string) => void;
 }
 
 export const useLoaTableStore = createWithEqualityFn<State>((set) => ({
@@ -15,4 +18,7 @@ export const useLoaTableStore = createWithEqualityFn<State>((set) => ({
 
   selectedSort: null,
   setSelectedSort: (selectedSort) => set({ selectedSort }),
+
+  requestedForId: "",
+  setRequestedForId: (requestedForId: string) => set({ requestedForId }),
 }));

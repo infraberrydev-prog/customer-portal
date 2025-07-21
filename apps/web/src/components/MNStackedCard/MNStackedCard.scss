@@ -84,8 +84,14 @@
         font-size: 8px;
         font-weight: 700;
         &.principal {
+          max-width: 180px;
           font-weight: 400;
           font-size: 12px;
+          &.oona {
+            text-overflow: ellipsis;
+            text-wrap: nowrap;
+            overflow: hidden;
+          }
         }
       }
     }

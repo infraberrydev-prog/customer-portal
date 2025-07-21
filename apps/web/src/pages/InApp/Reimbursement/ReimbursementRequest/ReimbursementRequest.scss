@@ -5,10 +5,10 @@
   max-width: 80dvw;
   height: 100%;
   min-height: calc(100vh - 144px);
-  padding: 16px;
+  // padding: 16px;
 
   &.laptop {
-    padding: 24px;
+    padding: 32px;
   }
 
   &.mobile,
@@ -38,7 +38,6 @@
       border: solid 1px #d6d7d8;
       padding: 24px 0 4px 0;
       width: 100%;
-      height: auto;
 
       &.request-sent {
         &.laptop {

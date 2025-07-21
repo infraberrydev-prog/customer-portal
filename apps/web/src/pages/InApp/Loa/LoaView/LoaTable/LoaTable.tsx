@@ -117,7 +117,8 @@ const LoaTable = () => {
     setSelectedFilters, 
     setSelectedSort, 
     selectedSort, 
-    selectedFilters 
+    selectedFilters,
+    setRequestedForId,
   } = useLoaTableStore();
 
   const renderNoData = (
@@ -333,7 +334,10 @@ const LoaTable = () => {
                 key={index}
                 className="mm-loa-view-button"
                 fill="outline"
-                onClick={() => handleButtonClick(loa)}
+                onClick={() => {
+                  setRequestedForId(loa.requestedFor);
+                  handleButtonClick(loa);
+                }}
               >
                 <div className="mn-flex column button-content-wrapper align-left ellipsis">
                   <IonLabel className="mn-text no-weight-16 bold">

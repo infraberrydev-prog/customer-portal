@@ -236,14 +236,14 @@ export const getLoaList = async ({
 };
 
 export const getViewLoaDetails = async ({
-  requestorExternalId,
+  requestedForId,
   loaId,
 }: {
-  requestorExternalId: string;
+  requestedForId: string;
   loaId: number;
 }): Promise<LoaDetailsResponse> => {
   const data = {
-    requestorExternalId,
+    requestedForId,
     loaId,
   };
   const url = `${MEDIFLEX_USER_API}/loa/view-loa-details`;

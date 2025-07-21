@@ -118,7 +118,7 @@ const MemberCard = ({
           {dependentData.type === "OONA" ? "" : dependentData?.accountName}
         </IonLabel>
         {dependentData.type === "OONA" && (
-          <IonLabel className="copy-member-id-name mn-ellipsis principal">
+          <IonLabel className={`copy-member-id-name mn-ellipsis principal ${dependentData.type === "OONA" ? "oona" : ""}`}>
             {`PRINCIPAL: ${dependentData.principalName?.toUpperCase()}`}
           </IonLabel>
         )}

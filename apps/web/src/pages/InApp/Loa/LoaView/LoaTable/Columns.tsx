@@ -8,6 +8,7 @@ import { iLoaList } from "types/Loa/Loa";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import dayjs from "dayjs";
 import { formatToTitleCase } from "utils/lib/common";
+import { useLoaTableStore } from "./LoaTableStore";
 
 export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
   {
@@ -16,11 +17,13 @@ export const ViewLoaColumns: CustomColumnDef<iLoaList>[] = [
     enableSorting: false,
     cell: ({ row }: CustomRow<iLoaList>) => {
       const { goTo } = useNavigateAnimation();
+      const { setRequestedForId } = useLoaTableStore();
       return (
         <div>
           <IonLabel
             className="mn-redirect-link"
             onClick={() => {
+              setRequestedForId(row.original.requestedFor);
               goTo(
                 ROUTES_URL.loa.viewDetails.replace(
                   ":id",
