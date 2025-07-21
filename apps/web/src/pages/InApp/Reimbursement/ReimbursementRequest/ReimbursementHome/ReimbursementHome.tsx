@@ -89,7 +89,8 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
       <div className="mn-flex gap-16 column">
         {Array.isArray(memberAccountDetails) &&
           memberAccountDetails?.map((person, index) => {
-            if (isPlanSuspended(person.policyStatus)) return <></>;
+            if (isPlanSuspended(person.policyStatus) || person.isExpired)
+              return <></>;
             return (
               <MNButton
                 key={index}
