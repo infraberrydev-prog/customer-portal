@@ -117,7 +117,8 @@ const LoaTable = () => {
     setSelectedFilters, 
     setSelectedSort, 
     selectedSort, 
-    selectedFilters 
+    selectedFilters,
+    setRequestedForId,
   } = useLoaTableStore();
 
   const renderNoData = (
@@ -191,7 +192,7 @@ const LoaTable = () => {
         return null;
       }
       const fetchData = await getLoaList({ ...filter });
-
+console.log("fetchdata: ", fetchData);
       if (fetchData) {
         handleSetTotalPages(fetchData.meta.totalPages);
         handleSetTotalRows(fetchData.meta.totalNumber);
@@ -333,7 +334,12 @@ const LoaTable = () => {
                 key={index}
                 className="mm-loa-view-button"
                 fill="outline"
-                onClick={() => handleButtonClick(loa)}
+                onClick={() => {
+                  console.log("click click");
+                  console.log("loa: ", loa);
+                  setRequestedForId(loa.requestedFor);
+                  handleButtonClick(loa);
+                }}
               >
                 <div className="mn-flex column button-content-wrapper align-left ellipsis">
                   <IonLabel className="mn-text no-weight-16 bold">
