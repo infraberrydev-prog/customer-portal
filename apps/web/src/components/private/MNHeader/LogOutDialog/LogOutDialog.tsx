@@ -27,13 +27,13 @@ const LogOutDialog = () => {
     shallow
   );
   const { setAppSettings } = useAppSettingsStore();
-  const { setHasCoverages } = useMemberCoverageStore();
+  const { setHasLOACoverages } = useMemberCoverageStore();
 
   const completeLogout = () => {
     cleanUpAuth();
     stopTokenExpiryCheck();
     setAppSettings(null);
-    setHasCoverages(true);
+    setHasLOACoverages(true);
     useAuthStore.persist.clearStorage();
     localStorage.removeItem("authUser");
     localStorage.clear();

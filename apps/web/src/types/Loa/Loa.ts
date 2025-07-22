@@ -145,5 +145,5 @@ export interface Coverage {
 }
 
 export interface iAllMemberCoveragesResponse {
-  isEligible: boolean;
+  isEligibleForLOARequest: boolean;
 }

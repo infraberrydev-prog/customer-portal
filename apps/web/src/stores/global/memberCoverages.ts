@@ -1,13 +1,15 @@
 import { createWithEqualityFn } from "zustand/traditional";
 
 export interface State {
-  hasCoverages: boolean | null;
-  setHasCoverages: (data: boolean | null) => void;
+  hasLOACoverages: boolean | null;
+  setHasLOACoverages: (data: boolean | null) => void;
+
   clearMemberCoverages: () => void;
 }
 
 export const useMemberCoverageStore = createWithEqualityFn<State>((set) => ({
-  hasCoverages: null,
-  setHasCoverages: (data) => set({ hasCoverages: data }),
-  clearMemberCoverages: () => set({ hasCoverages: null }),
+  hasLOACoverages: null,
+  setHasLOACoverages: (data) => set({ hasLOACoverages: data }),
+
+  clearMemberCoverages: () => set({ hasLOACoverages: null }),
 }));
