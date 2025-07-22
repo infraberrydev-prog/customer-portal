@@ -28,11 +28,13 @@ import { useMNDialogStore } from "components/MNDialog/store";
 
 interface PrincipalIdsProps {
   hideVerifyId?: boolean;
+  viewProfile?: boolean;
   verifiedIds?: iMemberLinkedId[];
 }
 
 const PrincipalIds: FC<PrincipalIdsProps> = ({
   hideVerifyId = false,
+  viewProfile = false,
   verifiedIds,
 }) => {
   const { authUser, setAuthMultiplePolicy, isPayor } = useAuthStore();
@@ -255,8 +257,11 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   return (
     <div className={`di-slide-container ${breakpoint}`}>
       <div className={`mn-flex item-center between wrap gap-4 ${breakpoint}`}>
-        <IonLabel className="di-title">Verified IDs</IonLabel>
-
+        {viewProfile ? (
+          <IonLabel className="di-title linked">Linked IDs</IonLabel>
+        ):(
+          <IonLabel className="di-title">Verified IDs</IonLabel>
+        )}
         {hideVerifyId ? (
           <MNButton
             className={`add-ids-btn ${breakpoint}`}
