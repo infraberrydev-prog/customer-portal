@@ -65,6 +65,8 @@ const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
     const benefitsInfo = info.benefitsInformation;
 
     if (benefitsInfo) {
+      if (benefitsInfo.isExpired) return null;
+
       const getMessage = STATUS_MESSAGE_MAP[benefitsInfo.status];
       if (!getMessage || typeof getMessage !== "function") return null;
 
