@@ -149,7 +149,7 @@ const PayorView = () => {
   const breakpoint = useBreakpoint();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
-  const { setHasCoverages } = useMemberCoverageStore();
+  const { setHasLOACoverages } = useMemberCoverageStore();
 
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
@@ -213,7 +213,7 @@ const PayorView = () => {
       if (!authExternalId) return null;
       const resp = await getAllMemberCoverages({ externalId: authExternalId });
       if (resp) {
-        setHasCoverages(resp.isEligible);
+        setHasLOACoverages(resp.isEligibleForLOARequest);
       }
       return resp;
     },
