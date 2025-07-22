@@ -132,7 +132,6 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
       });
     }
   // const prepareAndSubmit = async () => {
-  //   if (confirmDetailsInfo && loaRequestInfo) {
   //     const attachments = await uploadedDocuments();
 
   //     setSubmitLoaAPIInfo({
@@ -159,8 +158,7 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
   //         },
   //         fileAttachment: attachments,
   //       });
-  //     }
-  //   };
+  //     };
 
   //   prepareAndSubmit();
   }, [
