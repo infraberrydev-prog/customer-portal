@@ -45,6 +45,7 @@ const Profile = () => {
             <PrincipalIds
               verifiedIds={filterVerifiedIds as iMemberLinkedId[]}
               hideVerifyId={true}
+              viewProfile={true}
             />
           </div>
         </div>

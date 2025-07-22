@@ -5,11 +5,11 @@
   max-width: 80dvw;
   height: 100%;
   min-height: calc(100vh - 144px);
-  // padding: 16px;
 
   &.laptop {
     padding: 32px;
   }
+
   &.mobile,
   &.tablet {
     max-width: 100%;

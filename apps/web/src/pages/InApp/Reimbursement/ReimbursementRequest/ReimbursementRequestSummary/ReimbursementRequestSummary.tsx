@@ -14,8 +14,8 @@ import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
-  FileWithUrl,
   iSubmitReimbursementForm,
+  ReimbursementDocument,
   StepComponentProps,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
@@ -23,7 +23,7 @@ import BankInfo from "./BankInfo/BankInfo";
 import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { fileToBase64, formatToTitleCase } from "utils/lib/common";
+import { awsUploadFileToS3, formatToTitleCase } from "utils/lib/common";
 import { renameEmergencyForWindowPeriod } from "../dummy";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 
@@ -50,59 +50,67 @@ const ReimbursementRequestSummary = ({
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData() as MemberDataForm;
 
-  const convertUploadedDocsToBase64 = async () => {
-    const docs = uploadedDocuments?.documents ?? [];
-    return Promise.all(
-      docs.map(async (doc: FileWithUrl) => {
-        const base64 = await fileToBase64(doc.file);
-        return {
-          filename: doc.name,
-          fileBase64: base64,
-        };
-      })
-    );
+  const reimbursementUploadedDocuments = async (): Promise<ReimbursementDocument[] | undefined> => {
+    if (uploadedDocuments?.documents && uploadedDocuments?.documents.length > 0) {
+      const documentsUrl = await Promise.all(
+        uploadedDocuments?.documents.map(async (doc) => {
+          const uploadResult = await awsUploadFileToS3({
+            file: doc.file,
+            prefix: `reimbursement/${reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber}`,
+          });
+          return {
+            name: doc.name,
+            url: uploadResult?.fileUrl as string,
+          };
+        })
+      );
+      return documentsUrl;
+    }
+    return [];
   };
 
   useEffect(() => {
-    setSubmitReimbursementInfo({
-      firstName:
-        reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? "",
-      middleName:
-        reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? "",
-      lastName:
-        reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? "",
-      suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? "",
-      gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? "",
-      birthDate:
-        reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? "",
-      policyNumber:
-        reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? "",
-      cardNumber:
-        reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? "",
-      plan: {
-        code:
-          reimbursementConfirmDetailsInfo?.cardInformation?.plan?.code ?? "",
-        description:
-          reimbursementConfirmDetailsInfo?.cardInformation?.plan?.description ??
-          "",
-        addOn:
-          reimbursementConfirmDetailsInfo?.cardInformation?.plan?.addOn ?? "",
-      },
-      accountType:
-        reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? "",
-      mobileNumber:
-        reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? "",
-      emailAddress:
-        reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? "",
-      bankName: String(reimbursementBankDetails?.bankName ?? ""),
-      accountNumber: reimbursementBankDetails?.accountNumber ?? "",
-      accountName: reimbursementBankDetails?.accountHolder ?? "",
-      documents: Array.isArray(uploadedDocuments?.documents)
-        ? uploadedDocuments.documents
-        : [],
-      principalAccount: memberData.nameOnCard,
-      reimbursementType: reimbursementRequestType?.title ?? "",
-    });
+    const prepareAndSubmit = async () => {
+      const attachments = await reimbursementUploadedDocuments();
+      setSubmitReimbursementInfo({
+        firstName:
+          reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? "",
+        middleName:
+          reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? "",
+        lastName:
+          reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? "",
+        suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? "",
+        gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? "",
+        birthDate:
+          reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? "",
+        policyNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? "",
+        cardNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.cardNumber ?? "",
+        plan: {
+          code:
+            reimbursementConfirmDetailsInfo?.cardInformation?.plan?.code ?? "",
+          description:
+            reimbursementConfirmDetailsInfo?.cardInformation?.plan?.description ??
+            "",
+          addOn:
+            reimbursementConfirmDetailsInfo?.cardInformation?.plan?.addOn ?? "",
+        },
+        accountType:
+          reimbursementConfirmDetailsInfo?.cardInformation?.accountType ?? "",
+        mobileNumber:
+          reimbursementConfirmDetailsInfo?.cardInformation?.mobileNumber ?? "",
+        emailAddress:
+          reimbursementConfirmDetailsInfo?.cardInformation?.emailAddress ?? "",
+        bankName: String(reimbursementBankDetails?.bankName ?? ""),
+        accountNumber: reimbursementBankDetails?.accountNumber ?? "",
+        accountName: reimbursementBankDetails?.accountHolder ?? "",
+        documents: attachments,
+        principalAccount: memberData.nameOnCard,
+        reimbursementType: reimbursementRequestType?.title ?? "",
+      });
+    }
+    prepareAndSubmit();
   }, [
     reimbursementRequestor,
     reimbursementBankDetailsInfo,
@@ -114,8 +122,8 @@ const ReimbursementRequestSummary = ({
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       setFormLoading(true);
-      const uploadedDocumentsBase64 = await convertUploadedDocsToBase64();
       // BE part
+      const attachments = await reimbursementUploadedDocuments();
       setSubmitReimbursementBEInfo({
         requestorExternalId: authUser?.profile.id || "",
         requestorName: isDependentAccount
@@ -148,11 +156,10 @@ const ReimbursementRequestSummary = ({
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        // files: (uploadedDocuments?.documents ?? []).map((doc) => ({
-        //   filename: doc.name,
-        //   filepath: doc.url,
-        // })),
-        files: uploadedDocumentsBase64,
+        files: (attachments ?? [])?.map((doc) => ({
+          filename: doc.name,
+          filepath: doc.url,
+        })),
       });
 
       const result = await submitReimbursementBERequest({
@@ -192,7 +199,11 @@ const ReimbursementRequestSummary = ({
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        files: uploadedDocumentsBase64,
+        // files: uploadedDocumentsBase64,
+        files: (attachments ?? [])?.map((doc) => ({
+          filename: doc.name,
+          filepath: doc.url,
+        })),
       });
 
       if (result.success) {

@@ -34,9 +34,9 @@ const STATUS_MESSAGE_MAP: Record<
     <>
       Your <span className="label-highlight">{plan}</span> under{" "}
       <span className="label-highlight">Policy No. {policyNo}</span> has been
-      cancelled
+      cancelled last
       {date ? (
-        <span className="label-highlight">{` last ${date.toUpperCase()}`}</span>
+        <span className="label-highlight">{` ${date.toUpperCase()}`}</span>
       ) : (
         ""
       )}
@@ -65,6 +65,8 @@ const MNMemberPlanStatusBanner: React.FC<iProps> = ({ className = "" }) => {
     const benefitsInfo = info.benefitsInformation;
 
     if (benefitsInfo) {
+      if (benefitsInfo.isExpired) return null;
+
       const getMessage = STATUS_MESSAGE_MAP[benefitsInfo.status];
       if (!getMessage || typeof getMessage !== "function") return null;
 

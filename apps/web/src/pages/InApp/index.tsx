@@ -56,7 +56,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     hasPlanActive,
     hasPlanExpired,
   } = usePlanStatus();
-  const { hasCoverages } = useMemberCoverageStore();
+  const { hasLOACoverages } = useMemberCoverageStore();
 
   useEffect(() => {
     const newIsPayor = !!validSubDomain;
@@ -123,7 +123,7 @@ const InApp: FC<iInApp> = ({ children }) => {
         hasPlanExpired ? MEMBER_PLAN_STATUS.EXPIRED : null,
       ].filter((e) => !!e)
     );
-    const excludedUrlsByCoverages = !hasCoverages
+    const excludedUrlsByCoverages = !hasLOACoverages
       ? [ROUTES_URL.loa.request]
       : [];
     // Get not allowed URLs
@@ -157,7 +157,7 @@ const InApp: FC<iInApp> = ({ children }) => {
     hasPlanExpired,
     hasPlanWindowPeriod,
     hasPlanActive,
-    hasCoverages,
+    hasLOACoverages,
   ]);
 
   return (
