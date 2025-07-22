@@ -9,7 +9,8 @@ import LoaRequestInformation from "./LoaRequestInformation/LoaRequestInformation
 import MemberInfo from "./LoaMemberInfo/MemberInfo";
 import RequestSummaryButtons from "./RequestSummaryButtons/RequestSummaryButtons";
 import "./LoaRequestSummary.scss";
-import { formatToTitleCase } from "utils/lib/common";
+import { /*awsUploadFileToS3,*/ formatToTitleCase } from "utils/lib/common";
+// import { LoaFileAttachment } from "services/loa-reimbursement/loaRequest";
 
 interface RequestSummaryProps {
   updateSwiperHeight?: () => void;
@@ -42,10 +43,49 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
         doc.file instanceof File
     );
   };
-
   // console.log("loaRequestInfoaaaa--", loaRequestInfo?.specialization);
 
-  useEffect(() => {
+  // const uploadedDocuments = async (): Promise<LoaFileAttachment[] | undefined> => {
+  //   if (!loaRequestInfo?.documents || loaRequestInfo.documents.length === 0) {
+  //     return [];
+  //   } else {
+  //     await Promise.all(
+  //       loaRequestInfo.documents.map(async (file) => {
+  //         if (!file) return null;
+  //         const uploadResult = await awsUploadFileToS3({
+  //           file,
+  //           prefix: `reimbursement/${confirmDetailsInfo?.cardInformation.policyNumber}`,
+  //         });
+  //         if (!uploadResult?.fileUrl) return null;
+  //         return { file }; 
+  //       })
+  //     );
+  //   }
+  // };
+
+  // useEffect(() => {
+  //   const logUploadedDocuments = async () => {
+  //     if (loaRequestInfo?.documents && loaRequestInfo?.documents.length > 0) {
+  //       const uploadedDocuments = await Promise.all(
+  //         loaRequestInfo?.documents.map(async (file) => {
+  //           const uploadResult = await awsUploadFileToS3({
+  //             file,
+  //             prefix: `reimbursement/${confirmDetailsInfo?.cardInformation.policyNumber}`,
+  //           });
+  //           return {
+  //             name: file.name,
+  //             size: file.size,
+  //             url: uploadResult?.fileUrl || "",
+  //           };
+  //         })
+  //       );
+  //       console.log("Uploaded documents (auto-logged):", uploadedDocuments);
+  //     }
+  //   };
+  //   logUploadedDocuments();
+  // }, [loaRequestInfo?.documents ]);
+
+  useEffect(() => {   
     if (confirmDetailsInfo && loaRequestInfo) {
       setSubmitLoaAPIInfo({
         dto: {
@@ -88,13 +128,41 @@ const LoaRequestSummary = ({ updateSwiperHeight }: RequestSummaryProps) => {
                   ),
                 },
               ]
-            : undefined, //multi
-        //       fileAttachment:
-        // Array.isArray(loaRequestInfo?.documents) && loaRequestInfo.documents.length > 0
-        //   ? [{ file: [loaRequestInfo.documents[0]] }]
-        //   : undefined, //single
+            : undefined,
       });
     }
+  // const prepareAndSubmit = async () => {
+  //   if (confirmDetailsInfo && loaRequestInfo) {
+  //     const attachments = await uploadedDocuments();
+
+  //     setSubmitLoaAPIInfo({
+  //       dto: {
+  //         requestType: formatToTitleCase(loaRequestType?.name) || "",
+  //           policyNumber: confirmDetailsInfo?.cardInformation.policyNumber || "",
+  //           externalMediflexId: isDependentAccount
+  //             ? authUser?.profile?.id || ""
+  //             : selectedExternalId || "",
+  //           requestorExternalId: authUser?.profile.id || "",
+  //           procedureCode: loaRequestInfo?.cptCode || "",
+  //           procedureDescription: loaRequestInfo?.procedure || "",
+  //           diagnosesCode: "",
+  //           diagnosesDescription: "",
+  //           chiefComplaint: loaRequestInfo?.chiefComplaint || "",
+  //           facilityCode: facilityCode || 0,
+  //           physicianCode: physicianCode || "",
+  //           physicianName: loaRequestInfo?.physician || "",
+  //           physicianSpecialization: loaRequestInfo?.specialization || "",
+  //           amount: 0,
+  //           coverageCode: formatToTitleCase(loaRequestType?.name) || "",
+  //           planCode: confirmDetailsInfo?.cardInformation.plan?.code || "",
+  //           accountCode: accountCode || "",
+  //         },
+  //         fileAttachment: attachments,
+  //       });
+  //     }
+  //   };
+
+  //   prepareAndSubmit();
   }, [
     confirmDetailsInfo,
     loaRequestInfo,
