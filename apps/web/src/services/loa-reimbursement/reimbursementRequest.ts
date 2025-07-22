@@ -38,7 +38,7 @@ export interface SaveBankDetailsRequest {
 
 export interface SubmitReimbursementBEFile {
   filename: string;
-  fileBase64: string;
+  filepath: string;
 }
 
 export interface SubmitReimbursementBERequest {

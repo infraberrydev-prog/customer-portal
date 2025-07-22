@@ -53,10 +53,10 @@ export interface StepComponentProps {
   updateSwiperHeight?: () => void;
 }
 
-interface ReimbursementDocument {
+export interface ReimbursementDocument {
   url: string;
   name: string;
-  type: string;
+  type?: string;
 }
 
 export interface iSubmitReimbursementForm {
@@ -79,7 +79,7 @@ export interface iSubmitReimbursementForm {
   bankName: string;
   accountNumber: string;
   accountName: string;
-  documents: (File | ReimbursementDocument)[];
+  documents: (File | ReimbursementDocument)[] | undefined;
   principalAccount?: string | null;
   reimbursementType: string;
 }
