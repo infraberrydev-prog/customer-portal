@@ -281,28 +281,28 @@ const DependentCardDetails = ({
                   setSelectedThumbnail(index + 1);
                 }}
               >
-                {/* <MNStackedCard cards={[card]} isThumbnail/> */}
-                {/* <CardLogo className="mn-site-logo" /> */}
-                {card.idCardType?.toLowerCase() === "mediflex" ? (
-                  <IonImg src={genericThumbnail} />
-                ) : (
+                {card.idCardType?.toLowerCase() === "oona" ? (
                   <IonImg src={genericOonaThumbnail} />
-                )}
-                {authUser?.account.logoUrl ? (
-                  <IonImg
-                    className="mn-thumbnail-sitelogo-placeholder"
-                    src={authUser?.account.logoUrl}
-                  />
                 ) : (
-                  <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
-                )}
-                {authUser?.account.watermarkLogoUrl ? (
-                  <IonImg
-                    className="mn-thumbnail-sitelogo-watermark"
-                    src={authUser?.account.watermarkLogoUrl}
-                  />
-                ) : (
-                  <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
+                  <>
+                    <IonImg src={genericThumbnail} />
+                    {authUser?.account.logoUrl ? (
+                      <IonImg
+                        className="mn-thumbnail-sitelogo-placeholder"
+                        src={authUser?.account.logoUrl}
+                      />
+                    ) : (
+                      <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
+                    )}
+                    {authUser?.account.watermarkLogoUrl ? (
+                      <IonImg
+                        className="mn-thumbnail-sitelogo-watermark"
+                        src={authUser?.account.watermarkLogoUrl}
+                      />
+                    ) : (
+                      <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
+                    )}
+                  </>
                 )}
               </div>
             ) : card.frontSrc && !isEmpty(card.frontSrc) ? (

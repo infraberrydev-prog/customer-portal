@@ -303,21 +303,20 @@ const MNViewMemberCardDetails = ({
                   <>
                     <IonImg src={genericThumbnail} />
                     {authUser && authUser.account?.logoUrl ? (
-                      <>
-                        <IonImg
-                          className="mn-thumbnail-sitelogo-placeholder"
-                          src={authUser.account?.logoUrl}
-                        />       
-                        <IonImg
-                          className="mn-thumbnail-sitelogo-watermark"
-                          src={authUser.account.watermarkLogoUrl}
-                        />
-                      </>             
+                      <IonImg
+                        className="mn-thumbnail-sitelogo-placeholder"
+                        src={authUser.account?.logoUrl}
+                      />            
                     ) : (
-                      <>
-                        <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
-                        <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
-                      </>
+                      <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
+                    )}
+                    {authUser && authUser.account?.watermarkLogoUrl ? (     
+                      <IonImg
+                        className="mn-thumbnail-sitelogo-watermark"
+                        src={authUser.account.watermarkLogoUrl}
+                      />           
+                    ) : (
+                      <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
                     )}
                   </>
                 )}
