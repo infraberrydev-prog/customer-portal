@@ -57,7 +57,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   } = useMNPagination();
 
   const paginatedMemberLinkedIds = useMemo(() => {
-    return cards.slice((page - 1) * 3, page * 3);
+    return cards.slice((page - 1) * 5, page * 5);
   }, [page, cards]);
 
   const othersCards: iMNStackedCardDetails[] = useMemo(() => {
@@ -134,7 +134,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   useEffect(() => {
     if (cards.length) {
       handleSetTotalRows(cards.length);
-      handleSetTotalPages(Math.ceil(cards.length / 3));
+      handleSetTotalPages(Math.ceil(cards.length / 5));
     }
   }, [cards]);
 
@@ -169,8 +169,8 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
             </div>
           </div>
 
-          {cards && cards.length > 0 ? (
-            cards.map((linkedId, index) => {
+          {paginatedMemberLinkedIds && paginatedMemberLinkedIds.length > 0 ? (
+            paginatedMemberLinkedIds.map((linkedId, index) => {
               // const mapLogo = getIdUrlByType(linkedId.type);
               const btns = [
                 {
@@ -324,7 +324,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
             onNextPage={handleNextPage}
             onPrevPage={handlePrevPage}
             onPageClick={handPageClick}
-            displayPerPage={3}
+            displayPerPage={5}
           />
         ) : (
           <></>
