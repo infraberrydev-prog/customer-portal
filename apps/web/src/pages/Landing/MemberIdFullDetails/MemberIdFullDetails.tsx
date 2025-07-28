@@ -254,9 +254,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <KeyValuePair
                                   keyText="Add-On"
                                   value={
-                                    formatToTitleCase(
-                                      dependentData?.plan?.addOn
-                                    ) || "-"
+                                    dependentData?.plan?.addOn || "-"
                                   }
                                 />
                               </div>
