@@ -156,8 +156,8 @@ const PayorView = () => {
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const {
-    error: isErrorUserIdPayor,
-    isError: errorUserIdPayor,
+    error: errorUserIdPayor,
+    isError: isErrorUserIdPayor,
     data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
@@ -178,8 +178,8 @@ const PayorView = () => {
   });
 
   const { 
-    error: isErrorIdListPayor,
-    isError: errorIdListPayor,
+    error: errorIdListPayor,
+    isError: isErrorIdListPayor,
     isLoading, 
     data 
   } = useQuery({
@@ -199,8 +199,8 @@ const PayorView = () => {
   });
 
   const { 
-    error: isErrorAccountDetailsPayor,
-    isError: errorAccountDetailsPayor,
+    error: errorAccountDetailsPayor,
+    isError: isErrorAccountDetailsPayor,
     isLoading: memberDetailsLoading, 
     data: memberAccountDetails 
   } = useQuery({
@@ -218,8 +218,8 @@ const PayorView = () => {
   });
 
   const {
-    error: isErrorCoveragePayor,
-    isError: errorCoveragePayor,
+    error: errorCoveragePayor,
+    isError: isErrorCoveragePayor,
   } = useQuery({
     queryKey: ["GET_ALL_MEMBER_COVERAGES"],
     queryFn: async () => {
@@ -237,8 +237,8 @@ const PayorView = () => {
   });
 
   useMNDisplayError({
-    error: isErrorUserIdPayor || isErrorIdListPayor || isErrorAccountDetailsPayor || isErrorCoveragePayor,
-    isError: errorUserIdPayor || errorIdListPayor || errorAccountDetailsPayor || errorCoveragePayor,
+    error: errorUserIdPayor || errorIdListPayor || errorAccountDetailsPayor || errorCoveragePayor,
+    isError: isErrorUserIdPayor || isErrorIdListPayor || isErrorAccountDetailsPayor || isErrorCoveragePayor,
   });
 
   const transformedData = useMemo(() => {

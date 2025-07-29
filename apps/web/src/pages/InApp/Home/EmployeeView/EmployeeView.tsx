@@ -83,8 +83,8 @@ const EmployeeView = () => {
   const { setRenderPage } = useIdWidgetStore();
 
   const {
-    error: isErrorUserId,
-    isError: errorUserId,
+    error: errorUserId,
+    isError: isErrorUserId,
     data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
@@ -108,8 +108,8 @@ const EmployeeView = () => {
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const { 
-    error: isErrorIdList,
-    isError: errorIdList,
+    error: errorIdList,
+    isError: isErrorIdList,
     isLoading, 
     data,
   } = useQuery({
@@ -129,8 +129,8 @@ const EmployeeView = () => {
   });
 
   const {
-    error: isErrorAccountDetails,
-    isError: errorAccountDetails,
+    error: errorAccountDetails,
+    isError: isErrorAccountDetails,
     isLoading: memberDetailsLoading, 
     data: memberAccountDetails 
   } = useQuery({
@@ -148,8 +148,8 @@ const EmployeeView = () => {
   });
 
   useMNDisplayError({
-    error: isErrorUserId || isErrorIdList || isErrorAccountDetails,
-    isError: errorUserId || errorIdList || errorAccountDetails,
+    error: errorUserId || errorIdList || errorAccountDetails,
+    isError: isErrorUserId || isErrorIdList || isErrorAccountDetails,
   });
 
   const transformedData = useMemo(() => {
