@@ -1,7 +1,7 @@
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useEffect } from "react";
 import { useMNDialogStore } from "components/MNDialog/store";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface AxiosLikeError extends Error {
   response?: { status?: number; data?: unknown };
@@ -48,8 +48,8 @@ export const useMNDisplayError = ({
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });

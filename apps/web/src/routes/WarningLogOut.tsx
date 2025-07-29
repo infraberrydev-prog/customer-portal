@@ -9,6 +9,11 @@ import ROUTES_URL from "./constants/routes";
 import { InfoYellowCircleIcon } from "../assets";
 import { stopTokenExpiryCheck } from "../utils/global";
 
+export const sessionTimeOut = {
+  title: "Session Timed Out",
+  label: "Your session has ended automatically due to inactivity. Please log in again."
+}
+
 const WarningLogOut = ({
   title="Session Expired",
   label="For your security, your session has ended automatically. Please log in again to continue.",

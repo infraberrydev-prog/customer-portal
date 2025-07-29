@@ -39,7 +39,7 @@ import {
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
 import { useMemo } from "react";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 // import { useRouteAnimationStore } from "../../../../stores/navigation/animation";
 
 interface iLinkAnIdForm {
@@ -214,8 +214,8 @@ const LinkAnId = () => {
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });

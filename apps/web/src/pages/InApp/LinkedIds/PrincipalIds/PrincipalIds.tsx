@@ -26,7 +26,7 @@ import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDi
 import { AxiosError } from "axios";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface PrincipalIdsProps {
   hideVerifyId?: boolean;
@@ -264,8 +264,8 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });

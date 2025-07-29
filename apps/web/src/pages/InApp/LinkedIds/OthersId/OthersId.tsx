@@ -31,7 +31,7 @@ import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDe
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 import MNPagination from "components/MNPagination/MNPagination";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   const { authUser } = useAuthStore();
@@ -120,8 +120,8 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });

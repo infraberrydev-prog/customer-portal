@@ -37,7 +37,7 @@ import {
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 import { useFormsStore } from "../../../../stores/global/forms";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface iVerifyAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -144,8 +144,8 @@ const MemberVerifyAnId = () => {
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });

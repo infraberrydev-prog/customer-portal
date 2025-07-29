@@ -41,7 +41,7 @@ import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useIdWidgetStore } from "./useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "./config";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -210,8 +210,8 @@ const IdWidget: React.FC<IdWidgetProps> = ({
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });

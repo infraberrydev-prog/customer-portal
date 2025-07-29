@@ -43,7 +43,7 @@ import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { useMNDialogStore } from "components/MNDialog/store";
 import DiscardChangesDialog from "./DiscardChangesDialog/DiscardChangesDialog";
 import SaveChangesDialog from "./SaveChangesDialog/SaveChangesDialog";
-import WarningLogOut from "routes/WarningLogOut";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -276,8 +276,8 @@ const EditAnId = () => {
         showDialog({ 
           dialogComponent: 
             <WarningLogOut 
-              title="Session Time Out"
-              label="Your session has ended automatically due to inactivity. Please log in again."
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
             />, 
           hideCloseBtn: true 
         });
