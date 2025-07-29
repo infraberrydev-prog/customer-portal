@@ -49,6 +49,7 @@ const LoginForm = ({
     setIsLocked,
     isLocked,
     setOtpError,
+    setToken,
   } = useLoginStore();
 
   const useFormMethods = useForm<iLogInForm>({
@@ -111,6 +112,7 @@ const LoginForm = ({
       });
       if (response && response.success) {
         setRenderPage(RENDER_PAGE.otp);
+        setToken(response.token);
       }
       setFormLoading(false);
       setNotVerified(false);
@@ -119,6 +121,7 @@ const LoginForm = ({
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
       //console.log("error Login -- ", errorResp);
+      setToken("");
       setFormLoading(false);
       if (errorResp === LOGIN_ERRORS.INVALID_EMAIL) {
         setNotVerified(true);

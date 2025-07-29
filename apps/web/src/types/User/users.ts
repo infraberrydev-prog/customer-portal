@@ -544,3 +544,15 @@ export interface iPayorIdInfoDependent {
   memberInfo: iMultipleMemberInfo;
   benefitsInformation: iMultipleBenefitsInfo;
 }
+
+export interface LoginCredentialsData {
+  first_name: string;
+  middle_name: string;
+  last_name: string;
+  extension_name?: string;
+  gender: string;
+  birth_year: number;
+  mother_maiden_first_name?: string;
+  mother_maiden_last_name?: string;
+  mobile_no?: string;
+}

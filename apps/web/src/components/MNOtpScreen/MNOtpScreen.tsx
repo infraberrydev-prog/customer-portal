@@ -9,8 +9,9 @@ import { useBreakpoint } from "../../utils/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { maskEmail } from "../../utils/lib/common";
 import { ScreenNames } from "utils/lib/constants";
+import { iResendOtp } from "pages/Landing/LoginCredentials/type";
 
-interface iMNOtpScreen {
+interface iMNOtpScreen extends iResendOtp {
   handleSubmitOTP: (otpCode: string) => void;
   emailAddress: string;
   backBtnLabel?: string;
@@ -46,6 +47,8 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
   isVerifyError,
   onOtpErrorChange,
   triggerBy,
+  loginCredentialsData,
+  handleResend,
 }) => {
   const breakpoint = useBreakpoint();
   const { emailAddressDisplay } = useLoginStore();
@@ -73,6 +76,8 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
           isVerifyError={isVerifyError}
           onOtpErrorChange={onOtpErrorChange}
           triggerBy={triggerBy}
+          handleResend={handleResend}
+          loginCredentialsData={loginCredentialsData}
         />
         {backBtnLabel && handleClickBack && (
           <MNButton
