@@ -8,6 +8,7 @@ import { FC, memo } from "react";
 import { useBreakpoint } from "../../utils/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { maskEmail } from "../../utils/lib/common";
+import { ScreenNames } from "utils/lib/constants";
 
 interface iMNOtpScreen {
   handleSubmitOTP: (otpCode: string) => void;
@@ -16,7 +17,26 @@ interface iMNOtpScreen {
   handleClickBack?: () => void;
   isVerifyError?: boolean;
   onOtpErrorChange?: () => void;
+  triggerBy: ScreenNames;
 }
+
+const CONFIG_BY_SCREEN: Record<
+  string,
+  {
+    mainText: string;
+    emailRequired: boolean;
+  }
+> = {
+  [ScreenNames.LOGIN]: {
+    mainText:
+      "Verify your account by entering the code we sent to your registered email",
+    emailRequired: false,
+  },
+  [ScreenNames.CANT_LOGIN]: {
+    mainText: "Verify your account by entering the code we sent to",
+    emailRequired: true,
+  },
+};
 
 const MNOtpScreen: FC<iMNOtpScreen> = ({
   handleSubmitOTP,
@@ -25,9 +45,12 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
   handleClickBack,
   isVerifyError,
   onOtpErrorChange,
+  triggerBy,
 }) => {
   const breakpoint = useBreakpoint();
   const { emailAddressDisplay } = useLoginStore();
+  const displayConfig =
+    CONFIG_BY_SCREEN[triggerBy] || CONFIG_BY_SCREEN[ScreenNames.LOGIN];
 
   return (
     <div className={`otp-screen ${breakpoint}`}>
@@ -36,12 +59,12 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
           <EmailWhiteOutlineIcon />
           <IonLabel className="otp-title">Account Verification</IonLabel>
           <div className="subtext-email">
-            <IonLabel className="subtext">
-              Verify your account by entering the code we sent via Email:
-            </IonLabel>
-            <IonLabel className="email">
-              {maskEmail(emailAddressDisplay) ?? "-"}
-            </IonLabel>
+            <IonLabel className="subtext">{displayConfig.mainText}</IonLabel>
+            {displayConfig.emailRequired && (
+              <IonLabel className="email">
+                {maskEmail(emailAddressDisplay) ?? "-"}
+              </IonLabel>
+            )}
           </div>
         </div>
         <MNOtpFields
@@ -49,6 +72,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
           email={emailAddress}
           isVerifyError={isVerifyError}
           onOtpErrorChange={onOtpErrorChange}
+          triggerBy={triggerBy}
         />
         {backBtnLabel && handleClickBack && (
           <MNButton

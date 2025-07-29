@@ -16,6 +16,7 @@ import MNResetPasswordForm, {
 } from "../../../components/MNResetPasswordForm/MNResetPasswordForm";
 import { shallow } from "zustand/shallow";
 import { SiteLogo } from "../../../assets";
+import { ScreenNames } from "utils/lib/constants";
 
 interface iResetPassword {
   type: ResetPasswordFormTypes;
@@ -84,6 +85,8 @@ const ResetPassword: FC<iResetPassword> = ({ type }) => {
                     hideCloseBtn: true,
                   });
                 }}
+                // TODO: Revisit this once it's in use, as the instruction text has not yet been defined for this.
+                triggerBy={ScreenNames.RESET_PASSWORD}
               />
             </SwiperSlide>
           </Swiper>
