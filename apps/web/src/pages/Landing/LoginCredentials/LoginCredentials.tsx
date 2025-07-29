@@ -100,7 +100,6 @@ const LoginCredentials = () => {
       loginData: data,
       ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
     });
-    console.log("can't login response: ", response);
     if (response.success) {
       setLoginCredentialsData(data);
       setEmailAddressDisplay(response.masked_email);
