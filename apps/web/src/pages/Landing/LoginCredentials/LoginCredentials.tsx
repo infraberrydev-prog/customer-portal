@@ -18,6 +18,7 @@ import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
 import { useLoginStore } from "../LogIn/useLoginStore";
+import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -76,6 +77,10 @@ const LoginCredentials = () => {
     }
   };
 
+  const backToLogin = () => {
+    setRenderPage(RENDER_PAGE.loginCredentials);
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`login-credentials-page-content ${breakpoint}`}>
@@ -100,6 +105,9 @@ const LoginCredentials = () => {
                 emailAddress={emailAddress}
                 handleSubmitOTP={handleSubmit}
                 isVerifyError={isVerifyError}
+                triggerBy={ScreenNames.CANT_LOGIN}
+                backBtnLabel={LABEL_BACK_TO_LOGIN}
+                handleClickBack={backToLogin}
               />
             </SwiperSlide>
           </Swiper>

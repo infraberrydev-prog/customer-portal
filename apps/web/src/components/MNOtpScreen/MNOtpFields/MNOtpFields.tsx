@@ -1,6 +1,6 @@
 import { IonInput, IonLabel } from "@ionic/react";
 import { isEmpty } from "lodash";
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, ReactNode } from "react";
 
 import "./MNOtpFields.scss";
 import { useCountdownTimer } from "../../../utils/hooks/useCountdownTimer";
@@ -14,6 +14,7 @@ import { getApiErrorMsg, useBreakpoint } from "../../../utils/global";
 import { AxiosError } from "axios";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
+import { ScreenNames } from "utils/lib/constants";
 
 const OTP_COOLDOWN = 300;
 
@@ -22,13 +23,58 @@ interface iMNOtpFields {
   email: string;
   isVerifyError?: boolean;
   onOtpErrorChange?: () => void;
+  triggerBy: ScreenNames;
 }
+
+const CONFIG_BY_SCREEN: Record<
+  string,
+  {
+    resendTextJsx: (isCooldown: boolean, timeLeft: number) => ReactNode;
+  }
+> = {
+  [ScreenNames.LOGIN]: {
+    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
+      let timeLeftText = (
+        <>
+          <span>resend it</span>
+        </>
+      );
+      let spanClass = "resend";
+      if (isCooldown) {
+        timeLeftText = <>resend it in {formatTime(timeLeft)}</>;
+        spanClass = "";
+      }
+
+      return (
+        <span className={spanClass}>
+          Didn't get the code? You can {timeLeftText} or check your email
+          address.
+        </span>
+      );
+    },
+  },
+  [ScreenNames.CANT_LOGIN]: {
+    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
+      let timeLeftText = <span>Resend</span>;
+      let spanClass = "resend";
+      if (isCooldown) {
+        timeLeftText = <>Resend it in {formatTime(timeLeft)}</>;
+        spanClass = "";
+      }
+
+      return (
+        <span className={spanClass}>Didn't get the code? {timeLeftText}</span>
+      );
+    },
+  },
+};
 
 const MNOtpFields: React.FC<iMNOtpFields> = ({
   handleVerify,
   email,
   isVerifyError,
   onOtpErrorChange,
+  triggerBy,
 }) => {
   const { renderPage } = useLoginStore();
   const breakpoint = useBreakpoint();
@@ -44,6 +90,9 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
 
   const [error, setError] = useState(false);
   const [otpDigits, setOtpDigits] = useState<string[]>(Array(6).fill(""));
+
+  const displayConfig =
+    CONFIG_BY_SCREEN[triggerBy] || CONFIG_BY_SCREEN[ScreenNames.LOGIN];
 
   const otpCode = otpDigits.join("");
 
@@ -184,13 +233,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
           onClick={handleSendOTP}
           disabled={isCooldown}
         >
-          {isCooldown ? (
-            `I didn't receive a code ${formatTime(timeLeft)}`
-          ) : (
-            <span className="resend">
-              I didn't receive a code, <span>Resend</span>
-            </span>
-          )}
+          {displayConfig.resendTextJsx(isCooldown, timeLeft)}
         </button>
       </div>
       <MNButton
