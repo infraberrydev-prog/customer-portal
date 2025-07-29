@@ -117,7 +117,7 @@ const LoginCredentials = () => {
   };
 
   const backToLogin = () => {
-    setRenderPage(RENDER_PAGE.loginCredentials);
+    goTo(ROUTES_URL.logIn);
   };
 
   return (
