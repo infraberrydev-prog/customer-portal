@@ -47,6 +47,7 @@ import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
 import { useMemberCoverageStore } from "stores/global/memberCoverages";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -155,6 +156,8 @@ const PayorView = () => {
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const {
+    error: isErrorUserIdPayor,
+    isError: errorUserIdPayor,
     data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
@@ -174,7 +177,12 @@ const PayorView = () => {
     retry: 1,
   });
 
-  const { isLoading, data } = useQuery({
+  const { 
+    error: isErrorIdListPayor,
+    isError: errorIdListPayor,
+    isLoading, 
+    data 
+  } = useQuery({
     queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
     queryFn: async () => {
       const id = authUser?.profile?.id;
@@ -190,22 +198,29 @@ const PayorView = () => {
     retry: 1,
   });
 
-  const { isLoading: memberDetailsLoading, data: memberAccountDetails } =
-    useQuery({
-      queryKey: ["GET_MEMBER_ACCOUNT_DETAILS"],
-      queryFn: async () => {
-        const id = authUser?.profile?.id;
-        const resp = await getMemberAccountDetails({
-          externalId: id || "",
-        });
+  const { 
+    error: isErrorAccountDetailsPayor,
+    isError: errorAccountDetailsPayor,
+    isLoading: memberDetailsLoading, 
+    data: memberAccountDetails 
+  } = useQuery({
+    queryKey: ["GET_MEMBER_ACCOUNT_DETAILS"],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMemberAccountDetails({
+        externalId: id || "",
+      });
 
-        return resp;
-      },
-      refetchOnWindowFocus: false,
-      retry: 1,
-    });
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
 
-  useQuery({
+  const {
+    error: isErrorCoveragePayor,
+    isError: errorCoveragePayor,
+  } = useQuery({
     queryKey: ["GET_ALL_MEMBER_COVERAGES"],
     queryFn: async () => {
       const authExternalId =
@@ -219,6 +234,11 @@ const PayorView = () => {
     },
     refetchOnWindowFocus: true,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    error: isErrorUserIdPayor || isErrorIdListPayor || isErrorAccountDetailsPayor || isErrorCoveragePayor,
+    isError: errorUserIdPayor || errorIdListPayor || errorAccountDetailsPayor || errorCoveragePayor,
   });
 
   const transformedData = useMemo(() => {

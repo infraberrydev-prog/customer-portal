@@ -31,6 +31,7 @@ import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDe
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 import MNPagination from "components/MNPagination/MNPagination";
+import WarningLogOut from "routes/WarningLogOut";
 
 const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   const { authUser } = useAuthStore();
@@ -115,22 +116,49 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
           hideCloseBtn: true,
         });
       }
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title="Session Time Out"
+              label="Your session has ended automatically due to inactivity. Please log in again."
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
   };
 
   const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
-    const response = await memberDeleteLinkedId({
-      memberExternalID: authUser?.profile.id ?? "",
-      idNumber: linkedId.idNo,
-      idType: linkedId.type,
-    });
-    if (response.status.success) {
-      showToast("success", {
-        message: "Successfully deleted a Linked ID!",
+    try {
+      const response = await memberDeleteLinkedId({
+        memberExternalID: authUser?.profile.id ?? "",
+        idNumber: linkedId.idNo,
+        idType: linkedId.type,
       });
-      handleRefetchUserData();
+      if (response.status.success) {
+        showToast("success", {
+          message: "Successfully deleted a Linked ID!",
+        });
+        handleRefetchUserData();
+      }
+      hideDialog();
+    } catch (error) {
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title="Session Time Out"
+              label="Your session has ended automatically due to inactivity. Please log in again."
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
-    hideDialog();
   };
 
   useEffect(() => {

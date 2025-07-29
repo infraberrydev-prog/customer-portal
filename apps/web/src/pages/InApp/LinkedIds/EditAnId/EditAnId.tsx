@@ -43,6 +43,7 @@ import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { useMNDialogStore } from "components/MNDialog/store";
 import DiscardChangesDialog from "./DiscardChangesDialog/DiscardChangesDialog";
 import SaveChangesDialog from "./SaveChangesDialog/SaveChangesDialog";
+import WarningLogOut from "routes/WarningLogOut";
 
 interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -267,6 +268,20 @@ const EditAnId = () => {
       showToast("error", {
         message: errorResp,
       });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title="Session Time Out"
+              label="Your session has ended automatically due to inactivity. Please log in again."
+            />, 
+          hideCloseBtn: true 
+        });
+      }
       setFormLoading(false);
     } finally {
       hideDialog();

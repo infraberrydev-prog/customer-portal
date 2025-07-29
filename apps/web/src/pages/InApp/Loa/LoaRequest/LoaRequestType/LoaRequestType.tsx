@@ -13,6 +13,7 @@ import LOA_REQUEST_TYPES from "../config";
 import { CoverageRequest } from "types/Loa/Loa";
 import { useQuery } from "@tanstack/react-query";
 import { getCoverageData } from "services/loa-reimbursement/loaRequest";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const LoaRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -37,10 +38,19 @@ const LoaRequestType = () => {
     availmentType: "LOA",
   };
 
-  const { data: coverages } = useQuery({
+  const { 
+    isError,
+    error,
+    data: coverages,
+  } = useQuery({
     queryKey: ["GET_COVERAGE_DATA", payload],
     queryFn: () => getCoverageData(payload),
     enabled: !!payload.accountCode && !!payload.memberId,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   const handleNext = () => {

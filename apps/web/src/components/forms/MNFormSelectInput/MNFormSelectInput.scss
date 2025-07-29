@@ -21,6 +21,12 @@ ion-popover.mn-select-popover {
   &::part(content) {
     overflow-y: auto; // Enable scrolling if there are many options
   }
+  ion-select-option {
+    white-space: normal !important;
+    text-overflow: unset !important;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
 }
 .mn-select-input {
   transition: all 200ms ease-in-out;
@@ -107,4 +113,8 @@ ion-popover.mn-select-popover {
     margin-left: 4px;
     font-style: italic;
   }
+}
+
+ion-selectpopover.popover-viewport {
+  background-color: red;
 }

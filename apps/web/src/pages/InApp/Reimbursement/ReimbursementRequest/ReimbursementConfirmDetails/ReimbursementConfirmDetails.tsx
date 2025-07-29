@@ -18,6 +18,7 @@ import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
 import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { formatToTitleCase } from "utils/lib/common";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
@@ -37,7 +38,11 @@ const ReimbursementConfirmDetails = ({
   const isMobile = breakpoint !== "laptop";
   const memberData = useMemberData() as MemberDataForm;
 
-  const { data: payorInfoDetails } = useQuery({
+  const { 
+    isError,
+    error,
+    data: payorInfoDetails,
+  } = useQuery({
     queryKey: [
       "GET_PAYOR_PROFILE_DETAILS",
       authUser?.profile?.id,
@@ -60,6 +65,11 @@ const ReimbursementConfirmDetails = ({
     },
     refetchOnWindowFocus: false,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   const handleNext = async () => {

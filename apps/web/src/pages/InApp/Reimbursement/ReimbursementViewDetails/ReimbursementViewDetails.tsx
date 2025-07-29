@@ -14,6 +14,7 @@ import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import dayjs from "dayjs";
 import { formatToTitleCase } from "utils/lib/common";
 import { DEFAULT_DATE_TIME_FORMAT } from "utils/lib/validations";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const ReimbursementViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -24,8 +25,8 @@ const ReimbursementViewDetails: React.FC = () => {
   const {
     isLoading,
     isRefetching,
-    // isError,
-    // error,
+    isError,
+    error,
     data: reimbursementData,
   } = useQuery({
     queryKey: ["VIEW_REIMBURSEMENT"],
@@ -34,13 +35,14 @@ const ReimbursementViewDetails: React.FC = () => {
       const fetchData = await viewReimbursementDetails({
         reimbursementId: id,
       });
-      if (fetchData) {
-        //console.log(fetchData, "--fetchData");
-      }
-
       return fetchData;
     },
     retry: 0,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   const renderDocuments = () => {

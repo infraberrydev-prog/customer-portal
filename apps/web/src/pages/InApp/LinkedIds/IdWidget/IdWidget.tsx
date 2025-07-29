@@ -41,6 +41,7 @@ import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { useIdWidgetStore } from "./useIdWidgetStore";
 import { RENDER_PAGE_IDS } from "./config";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import WarningLogOut from "routes/WarningLogOut";
 
 type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 interface IdWidgetProps {
@@ -205,22 +206,49 @@ const IdWidget: React.FC<IdWidgetProps> = ({
           hideCloseBtn: true,
         });
       }
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title="Session Time Out"
+              label="Your session has ended automatically due to inactivity. Please log in again."
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
   };
 
   const removeSelectedFile = async (linkedId: iMemberLinkedId) => {
-    const response = await memberDeleteLinkedId({
-      memberExternalID: authUser?.profile.id ?? "",
-      idNumber: linkedId.idNo,
-      idType: linkedId.type,
-    });
-    if (response.status.success) {
-      showToast("success", {
-        message: "Successfully deleted a Linked ID!",
+    try {
+      const response = await memberDeleteLinkedId({
+        memberExternalID: authUser?.profile.id ?? "",
+        idNumber: linkedId.idNo,
+        idType: linkedId.type,
       });
-      handleRefetchUserData();
+      if (response.status.success) {
+        showToast("success", {
+          message: "Successfully deleted a Linked ID!",
+        });
+        handleRefetchUserData();
+      }
+      hideDialog();
+    } catch (error) {
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title="Session Time Out"
+              label="Your session has ended automatically due to inactivity. Please log in again."
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
-    hideDialog();
   };
 
   return (
