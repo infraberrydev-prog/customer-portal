@@ -15,10 +15,11 @@ import { AxiosError } from "axios";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { ScreenNames } from "utils/lib/constants";
+import { iResendOtp } from "pages/Landing/LoginCredentials/type";
 
 const OTP_COOLDOWN = 300;
 
-interface iMNOtpFields {
+interface iMNOtpFields extends iResendOtp {
   handleVerify: (otpCode: string) => void;
   email: string;
   isVerifyError?: boolean;
@@ -75,6 +76,8 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   isVerifyError,
   onOtpErrorChange,
   triggerBy,
+  handleResend,
+  loginCredentialsData,
 }) => {
   const { renderPage } = useLoginStore();
   const breakpoint = useBreakpoint();
@@ -82,7 +85,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const isSmallDevice = width <= 375;
   const inputRefs = useRef<Array<HTMLIonInputElement | null>>([]);
   const { setFormLoading } = useFormsStore();
-  const { otpError } = useLoginStore();
+  const { otpError, setToken } = useLoginStore();
 
   const { isCooldown, timeLeft, setIsCooldown } = useCountdownTimer({
     cooldownTime: OTP_COOLDOWN,
@@ -131,15 +134,30 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const handleSendOTP = async () => {
     setFormLoading(true);
     try {
-      const response = await generateOtpSend({ email });
-      if (response?.success) {
+      let response = null;
+      const successFn = () => {
         const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
         localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
         setIsCooldown(true);
+      };
+
+      if (
+        handleResend !== undefined &&
+        typeof handleResend === "function" &&
+        loginCredentialsData
+      ) {
+        await handleResend(loginCredentialsData, successFn);
+      } else {
+        response = await generateOtpSend({ email });
+        if (response?.success) {
+          successFn();
+          setToken(response.token);
+        }
       }
     } catch (error) {
       const errorResp = getApiErrorMsg(error as AxiosError);
       showToast("error", { message: errorResp });
+      setToken("");
     } finally {
       setFormLoading(false);
     }

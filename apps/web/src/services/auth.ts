@@ -76,15 +76,15 @@ export const validateOtp = async ({
 };
 
 export const validateOTPLogin = async ({
-  email,
   otp,
+  token,
 }: {
-  email: string;
   otp: string;
+  token: string;
 }) => {
   const data = {
-    email,
     otp,
+    token,
   };
 
   const url = `${USER_API_URL}/auth/validate-login`;

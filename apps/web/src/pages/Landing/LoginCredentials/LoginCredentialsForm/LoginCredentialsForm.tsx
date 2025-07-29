@@ -1,5 +1,5 @@
 import "./LoginCredentialsForm.scss";
-import { useEffect, useMemo, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel, IonIcon } from "@ionic/react";
 import { AxiosError } from "axios";
@@ -24,16 +24,14 @@ import {
   getMinLengthValidationMsg,
   SUFFIX_EXTN_PATTERN,
 } from "utils/lib/validations";
-import { validateLoginCredentials } from "services/auth";
-import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { useLoginCredentialsStore } from "../useLoginCredentialsStore";
 import {
   iExclusionFields,
   iFormSearchDropdownProps,
 } from "../../../../types/Global/global";
 import { alertCircleOutline } from "ionicons/icons";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
+import { LoginCredentialsData } from "types/User/users";
+import { iHandleSubmitForm } from "../type";
 
 export interface iLogInCredentialsForm {
   first_name: string;
@@ -47,25 +45,16 @@ export interface iLogInCredentialsForm {
   mobile_no: string;
 }
 
-interface LoginCredentialsData {
-  first_name: string;
-  middle_name: string;
-  last_name: string;
-  extension_name?: string;
-  gender: string;
-  birth_year: number;
-  mother_maiden_first_name?: string;
-  mother_maiden_last_name?: string;
-  mobile_no?: string;
+interface iLoginCredentialsFormProps {
+  handleSubmitForm: iHandleSubmitForm;
 }
 
-const LoginCredentialsForm = () => {
+const LoginCredentialsForm: FC<iLoginCredentialsFormProps> = ({
+  handleSubmitForm,
+}) => {
   const { goTo } = useNavigateAnimation();
-  const { setEmailAddressDisplay } = useLoginStore();
-  const { setEmailAddress, setRenderPage } = useLoginCredentialsStore();
   const [errorMsg, setErrorMsg] = useState<null | string>(null);
   const breakpoint = useBreakpoint();
-  const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
   const excludedFields: iExclusionFields | null =
     useExclusionFieldsBySubdomain();
 
@@ -120,20 +109,7 @@ const LoginCredentialsForm = () => {
         : {}),
     };
     try {
-      const response = await validateLoginCredentials({
-        urlHostnameOrigin: hostNamePrefix,
-        loginData: loginCredentialsData,
-        ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
-      });
-      //console.log("can't login response: ", response);
-      if (response) {
-        setEmailAddress(response.email);
-        setEmailAddressDisplay(response.masked_email);
-        setRenderPage(1);
-      } else {
-        setEmailAddress("");
-        setEmailAddressDisplay("");
-      }
+      await handleSubmitForm(loginCredentialsData);
     } catch (error) {
       const respErrorMsg = getApiErrorMsg(error as AxiosError);
       setErrorMsg(respErrorMsg);

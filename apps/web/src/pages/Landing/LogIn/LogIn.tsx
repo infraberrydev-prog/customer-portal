@@ -51,8 +51,17 @@ const LogIn = () => {
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
   const { setAppSettings } = useAppSettingsStore();
-  const { renderPage, setRenderPage, emailAddress, notVerified } =
-    useLoginStore();
+  const [renderPage, setRenderPage, emailAddress, notVerified, token] =
+    useLoginStore(
+      (state) => [
+        state.renderPage,
+        state.setRenderPage,
+        state.emailAddress,
+        state.notVerified,
+        state.token,
+      ],
+      shallow
+    );
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
@@ -144,8 +153,8 @@ const LogIn = () => {
     setIsVerifyError(false);
     try {
       const response = await validateOTPLogin({
-        email: emailAddress,
         otp: otpCode,
+        token: token,
       });
       if (response && response.access && response.member) {
         handleFetchUser({
