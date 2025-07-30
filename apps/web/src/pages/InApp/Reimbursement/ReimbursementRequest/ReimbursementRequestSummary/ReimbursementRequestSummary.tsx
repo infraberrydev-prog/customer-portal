@@ -26,6 +26,8 @@ import UploadedFiles from "./UploadedFiles/UploadedFiles";
 import { awsUploadFileToS3, formatToTitleCase } from "utils/lib/common";
 import { renameEmergencyForWindowPeriod } from "../dummy";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
@@ -49,6 +51,7 @@ const ReimbursementRequestSummary = ({
   const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
   const memberData = useMemberData() as MemberDataForm;
+  const { showDialog } = useMNDialogStore();
 
   const reimbursementUploadedDocuments = async (): Promise<ReimbursementDocument[] | undefined> => {
     if (uploadedDocuments?.documents && uploadedDocuments?.documents.length > 0) {
@@ -215,6 +218,20 @@ const ReimbursementRequestSummary = ({
       // const errorResponse = error as AxiosError;
       // console.log("contact us -- error -- ", errorResponse);
       const errorResponse = getApiErrorMsg(error as AxiosError);
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
       showToast("error", { message: errorResponse });
     } finally {
       setFormLoading(false);

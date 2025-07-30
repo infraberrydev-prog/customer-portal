@@ -13,6 +13,10 @@ import {
 import { useAuthStore } from "stores/global/auth";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 import { EMERGENCY_NAME, renameEmergencyForWindowPeriod } from "../dummy";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { AxiosError } from "axios";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ReimbursementRequestType = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -28,16 +32,26 @@ const ReimbursementRequestType = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { isDependentAccount, authUser } = useAuthStore();
+  const { showDialog } = useMNDialogStore();
 
   const externalId = isDependentAccount
     ? authUser?.profile?.id
     : selectedExternalId;
 
-  const { data: requestTypes = [] } = useQuery({
+  const { 
+    error,
+    isError,
+    data: requestTypes = [],
+  } = useQuery({
     queryKey: ["GET_REIMBURSEMENT_REQUEST_TYPES", externalId],
     queryFn: () => getReimbursementRequestTypes(externalId || ""),
     retry: 0,
     enabled: !!externalId,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   const handleNext = () => {
@@ -45,17 +59,34 @@ const ReimbursementRequestType = () => {
   };
 
   const handleSelectType = async (index: number) => {
-    setSelectedIndex(index);
-    const selectedType = requestTypes[index];
-    const documents = await getReimbursementRequiredDocs(selectedType.name);
-    setReimbursementRequestType({
-      title: selectedType.name,
-      value: selectedType.name.toLowerCase(),
-      description: selectedType.description,
-      documents,
-    });
-    setChangeReimbursementType(true);
-    setUploadedDocuments(null);
+    try {
+      setSelectedIndex(index);
+      const selectedType = requestTypes[index];
+      const documents = await getReimbursementRequiredDocs(selectedType.name);
+      setReimbursementRequestType({
+        title: selectedType.name,
+        value: selectedType.name.toLowerCase(),
+        description: selectedType.description,
+        documents,
+      });
+      setChangeReimbursementType(true);
+      setUploadedDocuments(null);
+    } catch (error) {
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
+    }
   };
 
   const isInWindowPeriod = isPlanUnderWindowPeriod(
