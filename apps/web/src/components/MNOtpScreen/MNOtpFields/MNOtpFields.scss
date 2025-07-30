@@ -46,18 +46,18 @@
     }
   }
   .otp-box {
-  --highlight-color-focused: transparent;
-  --border-color: #ccc; // or your custom border
-
-  &.sc-ion-input-ios-h,
-  &.sc-ion-input-md-h {
     --highlight-color-focused: transparent;
-  }
+    --border-color: #ccc; // or your custom border
 
-  &.ion-focused {
-    box-shadow: none !important;
+    &.sc-ion-input-ios-h,
+    &.sc-ion-input-md-h {
+      --highlight-color-focused: transparent;
+    }
+
+    &.ion-focused {
+      box-shadow: none !important;
+    }
   }
-}
 }
 .otp-input-field {
   position: absolute;
@@ -76,12 +76,13 @@
   .resend {
     span {
       color: #13adea;
+      font-weight: 700;
     }
   }
 }
 
 .otp-verify-btn {
-  margin: 16px 0px;
+  margin: 16px 0px 0px;
 }
 
 .mn-otp-error {

@@ -21,6 +21,9 @@ export interface State {
 
   otpError: string;
   setOtpError: (otpError: string) => void;
+
+  token: string;
+  setToken: (token: string) => void;
 }
 
 export const useLoginStore = createWithEqualityFn<State>((set) => ({
@@ -40,6 +43,7 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
       emailAddressDisplay: "",
       password: "",
       otpError: "",
+      token: "",
     }),
 
   notVerified: false,
@@ -50,4 +54,7 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
 
   otpError: "",
   setOtpError: (otpError: string) => set({ otpError }),
+
+  token: "",
+  setToken: (token: string) => set({ token }),
 }));

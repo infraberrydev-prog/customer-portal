@@ -126,7 +126,7 @@ const CardFrontView = ({
             <div className={data.type === "OONA" ? "col-12" : "col-6"}>
               <KeyValuePair
                 keyText="Add-On"
-                value={formatToTitleCase(data?.plan?.addOn) || "-"}
+                value={data?.plan?.addOn || "-"}
               />
             </div>
           </div>

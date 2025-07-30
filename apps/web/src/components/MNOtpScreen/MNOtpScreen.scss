@@ -5,15 +5,17 @@
   align-items: center;
   justify-content: center;
   .otp-screen-ctnr {
-    padding: 32px;
+    padding: 32px 32px 48px 32px;
     width: 100%;
     max-width: 680px;
   }
-  &.mobile, &.tablet {
+  &.mobile,
+  &.tablet {
     .otp-screen-ctnr {
-      padding: 16px;
+      padding: 16px 16px 32px 16px;
       .subtext-email {
-        .subtext, .email {
+        .subtext,
+        .email {
           font-size: 14px;
         }
       }
@@ -58,4 +60,5 @@
   --border-color: #d6d7d8;
   --border-width: 1px;
   color: #383f49;
+  margin-top: 10px;
 }

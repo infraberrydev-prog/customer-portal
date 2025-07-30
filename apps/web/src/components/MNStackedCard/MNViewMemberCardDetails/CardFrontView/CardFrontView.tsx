@@ -125,7 +125,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="mn-flex wrap fields">
                   <KeyValuePair
                     keyText={"Add-On"}
-                    value={formatToTitleCase(data?.plan?.addOn) || "-"}
+                    value={data?.plan?.addOn || "-"}
                     // value={"Personal Accident, Dental Reimbursement, Optical Reimbursement"}
                   />
                 </div>
