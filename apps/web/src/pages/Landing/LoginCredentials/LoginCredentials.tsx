@@ -6,7 +6,7 @@ import { SiteLogo } from "assets/index";
 import { shallow } from "zustand/shallow";
 import { AxiosError } from "axios";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { validateOTPLogin } from "services/auth";
+import { validateLoginCredentials, validateOTPLogin } from "services/auth";
 import { RENDER_PAGE } from "./config";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
@@ -18,6 +18,9 @@ import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
 import { useLoginStore } from "../LogIn/useLoginStore";
+import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
+import { LoginCredentialsData } from "types/User/users";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -29,7 +32,19 @@ const LoginCredentials = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
-  const { setOtpError } = useLoginStore();
+  const [setOtpError, setEmailAddressDisplay, setToken, token] = useLoginStore(
+    (state) => [
+      state.setOtpError,
+      state.setEmailAddressDisplay,
+      state.setToken,
+      state.token,
+    ],
+    shallow
+  );
+  const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
+  const [loginCredentialsData, setLoginCredentialsData] =
+    useState<null | LoginCredentialsData>(null);
+
   // TODO: refactor this - use swiper, follow the login of Login, if submit should slide to OTP screen
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -53,8 +68,8 @@ const LoginCredentials = () => {
     setIsVerifyError(false);
     try {
       const response = await validateOTPLogin({
-        email: emailAddress,
         otp: otpCode,
+        token: token,
       });
       if (response && response.access && response.member) {
         handleFetchUser({
@@ -76,6 +91,34 @@ const LoginCredentials = () => {
     }
   };
 
+  const handleSubmitLoginCredentialsForm = async (
+    data: LoginCredentialsData,
+    callBackFn?: () => void
+  ) => {
+    const response = await validateLoginCredentials({
+      urlHostnameOrigin: hostNamePrefix,
+      loginData: data,
+      ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
+    });
+    if (response.success) {
+      setLoginCredentialsData(data);
+      setEmailAddressDisplay(response.masked_email);
+      setToken(response.token);
+      if (renderPage === RENDER_PAGE.loginCredentials) {
+        setRenderPage(RENDER_PAGE.otp);
+      }
+
+      if (callBackFn) callBackFn();
+    } else {
+      setEmailAddressDisplay("");
+      setToken("");
+    }
+  };
+
+  const backToLogin = () => {
+    goTo(ROUTES_URL.logIn);
+  };
+
   return (
     <MNPageNavAnimation>
       <div className={`login-credentials-page-content ${breakpoint}`}>
@@ -93,13 +136,20 @@ const LoginCredentials = () => {
           >
             {!isOona && <SiteLogo className="login-credentials-form-logo" />}
             <SwiperSlide>
-              <LoginCredentialsForm />
+              <LoginCredentialsForm
+                handleSubmitForm={handleSubmitLoginCredentialsForm}
+              />
             </SwiperSlide>
             <SwiperSlide>
               <MNOtpScreen
                 emailAddress={emailAddress}
                 handleSubmitOTP={handleSubmit}
                 isVerifyError={isVerifyError}
+                triggerBy={ScreenNames.CANT_LOGIN}
+                backBtnLabel={LABEL_BACK_TO_LOGIN}
+                handleClickBack={backToLogin}
+                loginCredentialsData={loginCredentialsData}
+                handleResend={handleSubmitLoginCredentialsForm}
               />
             </SwiperSlide>
           </Swiper>

@@ -30,6 +30,7 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./useSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 import { LOGIN_ERRORS } from "utils/global";
+import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -50,8 +51,17 @@ const LogIn = () => {
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
   const { setAppSettings } = useAppSettingsStore();
-  const { renderPage, setRenderPage, emailAddress, notVerified } =
-    useLoginStore();
+  const [renderPage, setRenderPage, emailAddress, notVerified, token] =
+    useLoginStore(
+      (state) => [
+        state.renderPage,
+        state.setRenderPage,
+        state.emailAddress,
+        state.notVerified,
+        state.token,
+      ],
+      shallow
+    );
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
@@ -143,8 +153,8 @@ const LogIn = () => {
     setIsVerifyError(false);
     try {
       const response = await validateOTPLogin({
-        email: emailAddress,
         otp: otpCode,
+        token: token,
       });
       if (response && response.access && response.member) {
         handleFetchUser({
@@ -178,6 +188,11 @@ const LogIn = () => {
       }
     }
   };
+
+  const backToLogin = () => {
+    setRenderPage(RENDER_PAGE.login);
+  };
+
   return (
     <MNPageNavAnimation>
       <div
@@ -256,6 +271,9 @@ const LogIn = () => {
                     swiper.current?.swiper?.updateAutoHeight?.();
                   }, 100); // Delay to allow DOM update
                 }}
+                triggerBy={ScreenNames.LOGIN}
+                backBtnLabel={LABEL_BACK_TO_LOGIN}
+                handleClickBack={backToLogin}
               />
             </SwiperSlide>
           </Swiper>
