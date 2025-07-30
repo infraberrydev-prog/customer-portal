@@ -27,6 +27,7 @@ import {
   getDoctorList,
 } from "services/loa-reimbursement/loaRequest";
 import { isEmpty } from "lodash";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
@@ -49,7 +50,6 @@ const LoaConsultationRequest = ({
     loaRequestInfo,
     setLoaRequestInfo,
     loaRequestType,
-    // changeProcedureType,
     setChangeProcedureType,
     loaCurrentStep,
     setFacilityCode,
@@ -97,7 +97,11 @@ const LoaConsultationRequest = ({
     useFormMethods.resetField("physician", { defaultValue: undefined });
   }, [watchedSpecialization?.value]);
 
-  const { data: hospitals = [] } = useQuery({
+  const { 
+    error: errorFacilities,
+    isError: isErrorFacilities,
+    data: hospitals = [],
+  } = useQuery({
     queryKey: ["hospitals"],
     queryFn: () =>
       getHospitalList({
@@ -107,7 +111,11 @@ const LoaConsultationRequest = ({
       }),
   });
 
-  const { data: specializations = [] } = useQuery({
+  const { 
+    error: errorSpecializations,
+    isError: isErrorSpecializations,
+    data: specializations = [], 
+  } = useQuery({
     queryKey: ["specializations", watchedHospital?.value],
     queryFn: () =>
       getSpecializationList({
@@ -120,7 +128,11 @@ const LoaConsultationRequest = ({
     enabled: !isEmpty(watchedHospital?.value?.toString()),
   });
 
-  const { data: physicians = [] } = useQuery({
+  const { 
+    error: errorPhysicians,
+    isError: isErrorPhysicians,
+    data: physicians = [], 
+  } = useQuery({
     queryKey: ["physicians", watchedSpecialization?.label],
     queryFn: () =>
       getDoctorList({
@@ -133,6 +145,11 @@ const LoaConsultationRequest = ({
         // displayPerPage: 10,
       }),
     enabled: !isEmpty(watchedSpecialization?.label?.toString()),
+  });
+
+  useMNDisplayError({
+    error: errorFacilities || errorSpecializations || errorPhysicians,
+    isError: isErrorFacilities || isErrorSpecializations || isErrorPhysicians,
   });
 
   const hospitalNameField: MNFormSelectInputProps = {
@@ -222,24 +239,6 @@ const LoaConsultationRequest = ({
     onPaste: handlePasteAlphaNumericWithSymbols,
     showRequiredMarker: true,
   };
-
-  // const procedureField: MNFormSelectInputProps = {
-  //   label: "Procedure",
-  //   name: "procedure",
-  //   type: "text",
-  //   placeholder: "Select Procedure",
-  //   selectOptions: Object.entries(PROCEDURE_DUMMY).map(([key, value]) => {
-  //     return {
-  //       value: value.id,
-  //       key: key,
-  //       label: value.name,
-  //     };
-  //   }),
-  //   rules: {
-  //     required: "Select Procedure",
-  //   },
-  //   showRequiredMarker: true,
-  // };
 
   const handleNext = () => {
     const formData = useFormMethods.getValues();

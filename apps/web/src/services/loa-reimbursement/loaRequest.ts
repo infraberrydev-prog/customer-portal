@@ -73,7 +73,7 @@ export const sendLoaRequest = async (
   request: SubmitLoaRequest
 ): Promise<LoaRequestResponse> => {
   const url = `${MEMBER_SERVICE_API_URL}/loa/request`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   const formData = new FormData();
 
@@ -107,7 +107,7 @@ export const getProcedures = async (
   pageNumber = 1
 ): Promise<ProcedureResponse> => {
   const url = `${MEMBER_SERVICE_API_URL}/loa/find-procedure`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   const response = await doPost({
     url,
@@ -134,7 +134,7 @@ export const getHospitalList = async ({
   };
 
   const url = `${USER_API_URL}/loa/get-facilities`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Hospital[];
@@ -158,7 +158,7 @@ export const getSpecializationList = async ({
     // displayPerPage,
   };
   const url = `${MEDIFLEX_USER_API}/loa/get-specializations`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Specialization[];
@@ -185,7 +185,7 @@ export const getDoctorList = async ({
     // displayPerPage,
   };
   const url = `${USER_API_URL}/loa/get-physicians`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   return response.data.data as Doctor[];
