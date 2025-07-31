@@ -223,7 +223,7 @@ const ReimbursementConfirmBank = ({
         message: string;
         statusCode: number;
       };
-      if (respError.statusCode === 440) {
+      if (respError && (respError.statusCode) === 440) {
         showDialog({ 
           dialogComponent: 
             <WarningLogOut

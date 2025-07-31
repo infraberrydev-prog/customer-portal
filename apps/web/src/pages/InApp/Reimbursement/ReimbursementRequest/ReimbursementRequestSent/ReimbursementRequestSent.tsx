@@ -10,7 +10,7 @@ import ROUTES_URL from "routes/constants/routes";
 const ReimbursementRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { cleanUpStore } = useReimbursementRequestInfoStore();
+  const { setReimbursementCurrentStep, cleanUpStore } = useReimbursementRequestInfoStore();
 
   return (
     <div className={`mm-request-reimbursement-sent mn-flex column gap-24 ${breakpoint}`}>
@@ -31,6 +31,7 @@ const ReimbursementRequestSent = () => {
           size="medium"
           color="primary"
           onClick={() => {
+            setReimbursementCurrentStep(0);
             cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
@@ -41,6 +42,7 @@ const ReimbursementRequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
+            setReimbursementCurrentStep(0);
             cleanUpStore();
             goTo(ROUTES_URL.reimbursement.view);
           }}
