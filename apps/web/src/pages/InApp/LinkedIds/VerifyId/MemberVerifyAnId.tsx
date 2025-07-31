@@ -37,6 +37,7 @@ import {
 import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
 import { iFormSearchDropdownProps } from "../../../../types/Global/global";
 import { useFormsStore } from "../../../../stores/global/forms";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface iVerifyAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -135,6 +136,20 @@ const MemberVerifyAnId = () => {
       showToast("error", {
         message: errorResp,
       });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
   };
 

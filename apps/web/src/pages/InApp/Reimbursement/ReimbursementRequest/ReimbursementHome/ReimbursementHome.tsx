@@ -10,6 +10,7 @@ import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { isPlanSuspended } from "utils/lib/planUtils";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 interface ReimbursementHomeProps {
   updateSwiperHeight?: () => void;
@@ -34,18 +35,26 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
 
   const isMobile = breakpoint !== "laptop";
 
-  const { data: memberAccountDetails } = useQuery({
+  const { 
+    isError,
+    error,
+    data: memberAccountDetails,
+  } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
     queryFn: async () => {
       const id = authUser?.profile?.id;
       const resp = await getMembers({
         externalId: id || "",
       });
-
       return resp;
     },
     refetchOnWindowFocus: false,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   useEffect(() => {

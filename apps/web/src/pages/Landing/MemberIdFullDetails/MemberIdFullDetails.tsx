@@ -32,6 +32,8 @@ import {
   formatCardNumber,
   formatToTitleCase,
 } from "../../../utils/lib/common";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -41,8 +43,8 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   const { dependentToken } = useParams();
   const [isVerified, setIsVerified] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [dependentData, setDependentData] =
-    useState<iDependentMemberCardProps | null>(null);
+  const [dependentData, setDependentData] = useState<iDependentMemberCardProps | null>(null);
+  const { showDialog } = useMNDialogStore();
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -65,7 +67,6 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     queryFn: async () => {
       if (!dependentToken) return;
       const resp = await dependentIdValidateToken(dependentToken);
-
       return resp;
     },
     refetchOnWindowFocus: false,
@@ -85,6 +86,20 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     onError: (error) => {
       // console.error("DOB validation failed:", error);
       showToast("error", { message: getApiErrorMsg(error as AxiosError) });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     },
   });
 

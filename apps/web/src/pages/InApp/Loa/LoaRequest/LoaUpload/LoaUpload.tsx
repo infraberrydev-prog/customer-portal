@@ -20,6 +20,7 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 interface LoaUploadForm {
   documents: File[];
@@ -37,13 +38,16 @@ const LoaUpload = () => {
     setLoaCurrentStep,
   } = useLoaRequestInfoStore();
   const itemsPerPage = isMobile ? 5 : 10;
-  const { page, handleSetPage, handPageClick, handleNextPage, handlePrevPage } =
-    useMNPagination();
+  const { 
+    page, 
+    handleSetPage, 
+    handPageClick, 
+    handleNextPage, 
+    handlePrevPage 
+  } = useMNPagination();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const debouncedSearchValue = useDebouncedValue(searchValue, 300);
-  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(
-    null
-  );
+  const [selectedProcedureId, setSelectedProcedureId] = useState<string | null>(null);
 
   const methods = useForm<LoaUploadForm>({
     mode: "onChange",
@@ -68,10 +72,20 @@ const LoaUpload = () => {
     } as LoaRequestInfoType);
   };
 
-  const { data: procedureResponse, isLoading } = useQuery({
+  const { 
+    error,
+    isError,
+    data: procedureResponse, 
+    isLoading 
+  } = useQuery({
     queryKey: ["procedures", debouncedSearchValue, page],
     queryFn: () => getProcedures(debouncedSearchValue, itemsPerPage, page),
     enabled: !!debouncedSearchValue || searchValue === "",
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   const procedures = procedureResponse?.data ?? [];

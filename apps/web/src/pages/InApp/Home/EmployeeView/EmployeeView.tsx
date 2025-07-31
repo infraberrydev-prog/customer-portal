@@ -28,6 +28,7 @@ import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { formatToTitleCase } from "utils/lib/common";
 import { getDigitalId } from "services/auth";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
@@ -82,6 +83,8 @@ const EmployeeView = () => {
   const { setRenderPage } = useIdWidgetStore();
 
   const {
+    error: errorUserId,
+    isError: isErrorUserId,
     data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
@@ -104,7 +107,12 @@ const EmployeeView = () => {
   const [stackCards, setStackCards] =
     useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
-  const { isLoading, data } = useQuery({
+  const { 
+    error: errorIdList,
+    isError: isErrorIdList,
+    isLoading, 
+    data,
+  } = useQuery({
     queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
     queryFn: async () => {
       const id = authUser?.profile?.id;
@@ -120,20 +128,29 @@ const EmployeeView = () => {
     retry: 1,
   });
 
-  const { isLoading: memberDetailsLoading, data: memberAccountDetails } =
-    useQuery({
-      queryKey: ["GET_MEMBER_ACCOUNT_DETAILS"],
-      queryFn: async () => {
-        const id = authUser?.profile?.id;
-        const resp = await getMemberAccountDetails({
-          externalId: id || "",
-        });
+  const {
+    error: errorAccountDetails,
+    isError: isErrorAccountDetails,
+    isLoading: memberDetailsLoading, 
+    data: memberAccountDetails 
+  } = useQuery({
+    queryKey: ["GET_MEMBER_ACCOUNT_DETAILS"],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMemberAccountDetails({
+        externalId: id || "",
+      });
 
-        return resp;
-      },
-      refetchOnWindowFocus: false,
-      retry: 1,
-    });
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
+  useMNDisplayError({
+    error: errorUserId || errorIdList || errorAccountDetails,
+    isError: isErrorUserId || isErrorIdList || isErrorAccountDetails,
+  });
 
   const transformedData = useMemo(() => {
     if (!resDigitalId) return [];

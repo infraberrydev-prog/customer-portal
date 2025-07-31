@@ -9,7 +9,18 @@ import ROUTES_URL from "./constants/routes";
 import { InfoYellowCircleIcon } from "../assets";
 import { stopTokenExpiryCheck } from "../utils/global";
 
-const WarningLogOut = () => {
+export const sessionTimeOut = {
+  title: "Session Timed Out",
+  label: "Your session has ended automatically due to inactivity. Please log in again."
+}
+
+const WarningLogOut = ({
+  title="Session Expired",
+  label="For your security, your session has ended automatically. Please log in again to continue.",
+}:{
+  title?: string,
+  label?: string,
+}) => {
   const { setCustomDialogDismiss, hideDialog } = useMNDialogStore();
   const [cleanUpAuth] = useAuthStore(
     (store) => [store.cleanUpAuth, store.authUser],
@@ -32,14 +43,9 @@ const WarningLogOut = () => {
     <div className="mn-flex column gap-16 mn-warning-dialog item-center">
       <div className="mn-flex column gap-8 item-center">
         <InfoYellowCircleIcon className="warning-icon" />
-        <IonLabel className="mn-content-title warning">
-          Session Expired
-        </IonLabel>
+        <IonLabel className="mn-content-title warning"> {title} </IonLabel>
       </div>
-      <IonLabel className="">
-        For your security, your session has ended automatically. Please log in
-        again to continue.
-      </IonLabel>
+      <IonLabel className=""> {label} </IonLabel>
       <MNButton
         onClick={() => {
           cleanUpAuth();

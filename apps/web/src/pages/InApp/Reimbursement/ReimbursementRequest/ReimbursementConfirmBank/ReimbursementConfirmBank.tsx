@@ -41,6 +41,8 @@ import { iFormSearchDropdownProps } from "types/Global/global";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
 import CancelBankEditDialog from "./CancelBankEditDialog/CancelBankEditDialog";
+import { AxiosError } from "axios";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ReimbursementConfirmBank = ({
   updateSwiperHeight,
@@ -101,6 +103,20 @@ const ReimbursementConfirmBank = ({
           callback(options);
         } catch (error) {
           // console.error("Error fetching banks:", error);
+          const respError = (error as unknown as AxiosError).response?.data as {
+            message: string;
+            statusCode: number;
+          };
+          if (respError.statusCode === 440) {
+            showDialog({ 
+              dialogComponent: 
+                <WarningLogOut
+                  title={sessionTimeOut.title}
+                  label={sessionTimeOut.label}
+                />, 
+              hideCloseBtn: true 
+            });
+          }
           callback([]);
         }
       },
@@ -203,6 +219,20 @@ const ReimbursementConfirmBank = ({
       }
     } catch (error) {
       // console.error("Error saving bank details:", error);
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
 
     if (!isEditingBanks) {

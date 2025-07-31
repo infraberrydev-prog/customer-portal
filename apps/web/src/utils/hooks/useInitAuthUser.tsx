@@ -12,6 +12,7 @@ import { MEMBER_STATUS_CONFIG } from "../../types/Global/constants";
 import { showToast } from "../../components/MNToastMessage/MNToastMessage";
 import { useLoginStore } from "../../pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "../../pages/Landing/LogIn/config";
+import { useMNDisplayError } from "./useMNDisplayError";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
@@ -30,6 +31,8 @@ export const useInitAuthUser = () => {
   );
 
   const {
+    isError,
+    error,
     data: respUserDetails,
     isFetching: fetchingUserProfile,
     refetch: refetchUserProfile,
@@ -46,6 +49,11 @@ export const useInitAuthUser = () => {
     },
     refetchOnWindowFocus: false,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   // const {

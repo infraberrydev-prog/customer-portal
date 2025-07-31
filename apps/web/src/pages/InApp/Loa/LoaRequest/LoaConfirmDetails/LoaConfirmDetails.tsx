@@ -13,6 +13,7 @@ import MemberInfo from "../LoaRequestSummary/LoaMemberInfo/MemberInfo";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
@@ -31,7 +32,11 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  const { data: payorInfoDetails } = useQuery({
+  const { 
+    isError,
+    error,
+    data: payorInfoDetails,
+  } = useQuery({
     queryKey: [
       "GET_PAYOR_PROFILE_DETAILS",
       authUser?.profile?.id,
@@ -54,6 +59,11 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
     },
     refetchOnWindowFocus: false,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   useEffect(() => {

@@ -20,9 +20,10 @@ import { DEFAULT_DATE_FORMAT } from "../../../../utils/lib/validations";
 import { signUpKppUser } from "../../../../services/auth";
 import { acceptConsent } from "../../../../services/auth";
 import { ConsentModuleType } from "../../../../types/Global/global";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ConsentDialog = () => {
-  const { hideDialog } = useMNDialogStore();
+  const { showDialog, hideDialog } = useMNDialogStore();
   const { setFormLoading, formLoading } = useFormsStore();
   const [
     signUpFormValues,
@@ -160,6 +161,20 @@ const ConsentDialog = () => {
       showToast("error", {
         message: errorResp,
       });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
       setFormLoading(false);
     }
   };

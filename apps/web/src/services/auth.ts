@@ -288,7 +288,7 @@ export const acceptConsent = async ({
   };
 
   const url = `${USER_API_URL}/consent/accept-consent`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
   return response.data;
 };

@@ -15,6 +15,7 @@ import {
   isPlanSuspended,
   isPlanUnderWindowPeriod,
 } from "utils/lib/planUtils";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 interface LoaHomeProps {
   updateSwiperHeight?: () => void;
@@ -28,7 +29,11 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
   const { setLoaRequestor, setSelectedExternalId, setLoaCurrentStep } =
     useLoaRequestInfoStore();
 
-  const { data: memberAccountDetails } = useQuery({
+  const { 
+    isError,
+    error,
+    data: memberAccountDetails,
+  } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
     queryFn: async () => {
       const id = authUser?.profile?.id;
@@ -40,6 +45,12 @@ const LoaHome: FC<LoaHomeProps> = ({ updateSwiperHeight }) => {
     refetchOnWindowFocus: false,
     retry: 1,
   });
+
+  useMNDisplayError({
+    isError,
+    error,
+  });
+
   useEffect(() => {
     if (Array.isArray(memberAccountDetails) && memberAccountDetails[0]) {
       setAccountCode(memberAccountDetails[0].accountCode);

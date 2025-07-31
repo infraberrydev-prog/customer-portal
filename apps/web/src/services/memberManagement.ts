@@ -76,7 +76,7 @@ export const getMemberQRDetails = async ({
   };
 
   const url = `${USER_API_URL}/users/get-qr-details`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   const details = response?.data;
