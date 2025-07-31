@@ -10,7 +10,7 @@ import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 const LoaRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { cleanUpStore } = useLoaRequestInfoStore();
+  const { setLoaCurrentStep, cleanUpStore } = useLoaRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   return (
@@ -31,6 +31,7 @@ const LoaRequestSent = () => {
           size="medium"
           color="primary"
           onClick={() => {
+            setLoaCurrentStep(0);
             cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
@@ -41,6 +42,7 @@ const LoaRequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
+            setLoaCurrentStep(0);
             cleanUpStore();
             goTo(ROUTES_URL.loa.view);
           }}
