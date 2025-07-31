@@ -5,12 +5,14 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { InfoYellowCircleIcon } from "assets/index";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
+import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import ROUTES_URL from "routes/constants/routes";
 
 const ReimbursementCancelRequestDialog = () => {
-  const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
+  const { hideDialog } = useMNDialogStore();  
   const { goTo } = useNavigateAnimation();
+  const { cleanUpStore } = useReimbursementRequestInfoStore();
 
   return (
     <div className={`reimbursement-request-discard-id-dialog ${breakpoint}`}>
@@ -29,7 +31,9 @@ const ReimbursementCancelRequestDialog = () => {
         <MNButton 
           fill="outline" 
           color="primary" 
-          onClick={() => {hideDialog();}}>
+          onClick={() => {
+            hideDialog();
+          }}>
           No, stay
         </MNButton>
         <MNButton
@@ -37,6 +41,7 @@ const ReimbursementCancelRequestDialog = () => {
           isFormComponent
           onClick={() => {
             hideDialog();
+            cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
         >

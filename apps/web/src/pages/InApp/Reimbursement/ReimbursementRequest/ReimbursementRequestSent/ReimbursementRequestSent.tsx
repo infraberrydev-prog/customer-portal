@@ -4,16 +4,16 @@ import { useBreakpoint } from "utils/global";
 import { EmailIcon } from "assets/index";
 import { MNButton } from "components/MNButton/MNButton";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import ROUTES_URL from "routes/constants/routes";
 
 const ReimbursementRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
+  const { cleanUpStore } = useReimbursementRequestInfoStore();
 
   return (
-    <div
-      className={`mm-request-reimbursement-sent mn-flex column gap-24 ${breakpoint}`}
-    >
+    <div className={`mm-request-reimbursement-sent mn-flex column gap-24 ${breakpoint}`}>
       <div className="icon-container">
         <EmailIcon />
       </div>
@@ -31,6 +31,7 @@ const ReimbursementRequestSent = () => {
           size="medium"
           color="primary"
           onClick={() => {
+            cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
         >
@@ -40,6 +41,7 @@ const ReimbursementRequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
+            cleanUpStore();
             goTo(ROUTES_URL.reimbursement.view);
           }}
         >
