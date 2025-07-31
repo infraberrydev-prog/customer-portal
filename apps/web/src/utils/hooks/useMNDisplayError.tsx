@@ -38,7 +38,7 @@ export const useMNDisplayError = ({
         error?.status || // fetch-style
         null;
 
-      if (status !== 404) {
+      if (status !== 404 && status !== 500) {
         showToast("error", {
           message: error?.message || "An unexpected error occurred",
           hideIcon: true,
