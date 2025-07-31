@@ -25,6 +25,8 @@ import { ConsentModuleType } from "types/Global/global";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 import { AxiosError } from "axios";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface PrincipalIdsProps {
   hideVerifyId?: boolean;
@@ -55,6 +57,8 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   const { showDialog } = useMNDialogStore();
 
   const {
+    isError,
+    error,
     data: resDigitalId,
     isLoading,
     // isFetching: fetchingUserProfile,
@@ -73,6 +77,11 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
     },
     refetchOnWindowFocus: false,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   // useEffect(() => {
@@ -249,6 +258,16 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
             />
           ),
           hideCloseBtn: true,
+        });
+      }
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
         });
       }
     }

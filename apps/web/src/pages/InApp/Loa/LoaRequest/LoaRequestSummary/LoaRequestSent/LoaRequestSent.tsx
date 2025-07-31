@@ -5,10 +5,12 @@ import { useBreakpoint } from "utils/global";
 import { EmailIcon } from "assets/index";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 
 const LoaRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
+  const { cleanUpStore } = useLoaRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   return (
@@ -29,6 +31,7 @@ const LoaRequestSent = () => {
           size="medium"
           color="primary"
           onClick={() => {
+            cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
         >
@@ -38,6 +41,7 @@ const LoaRequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
+            cleanUpStore();
             goTo(ROUTES_URL.loa.view);
           }}
         >

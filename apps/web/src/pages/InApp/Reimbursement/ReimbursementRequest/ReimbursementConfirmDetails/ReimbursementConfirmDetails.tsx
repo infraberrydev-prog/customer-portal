@@ -18,6 +18,10 @@ import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
 import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { formatToTitleCase } from "utils/lib/common";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { AxiosError } from "axios";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
@@ -36,8 +40,13 @@ const ReimbursementConfirmDetails = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const memberData = useMemberData() as MemberDataForm;
+  const { showDialog } = useMNDialogStore();
 
-  const { data: payorInfoDetails } = useQuery({
+  const { 
+    isError,
+    error,
+    data: payorInfoDetails,
+  } = useQuery({
     queryKey: [
       "GET_PAYOR_PROFILE_DETAILS",
       authUser?.profile?.id,
@@ -62,6 +71,11 @@ const ReimbursementConfirmDetails = ({
     retry: 1,
   });
 
+  useMNDisplayError({
+    isError,
+    error,
+  });
+
   const handleNext = async () => {
     try {
       if (authUser?.profile.id) {
@@ -74,6 +88,20 @@ const ReimbursementConfirmDetails = ({
       }
     } catch (error) {
       // console.error("Error fetching bank details:", error);
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
     setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   };

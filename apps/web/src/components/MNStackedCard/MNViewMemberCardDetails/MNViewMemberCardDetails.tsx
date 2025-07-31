@@ -1,33 +1,28 @@
+import "./MNViewMemberCardDetails.scss";
 import { useState, Fragment } from "react";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import {
-  eyeOffOutline,
-  eyeOutline,
   chevronForward,
   chevronBack,
   closeOutline,
   repeatOutline,
   personCircleOutline,
 } from "ionicons/icons";
-import "./MNViewMemberCardDetails.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
-import CardFrontView from "./CardFrontView/CardFrontView";
+import { MedilinkSmallLogo, MediflexWatermark, SiteLogo } from "assets/index";
+import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
-import dayjs from "dayjs";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
+import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
 import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
+import dayjs from "dayjs";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
-import { SiteLogo } from "assets/index";
-import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
-import { useAuthStore } from "../../../stores/global/auth";
-import { maskNumber, formatToTitleCase } from "../../../utils/lib/common";
-import { formatCardNumber } from "../../../utils/lib/common";
-import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
+import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
 
 const MNViewMemberCardDetails = ({
@@ -39,9 +34,6 @@ const MNViewMemberCardDetails = ({
   memberDataArray: MemberDataForm[];
   initialIndex?: number;
 }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  //const [showFrontView, setShowFrontView] = useState(true);
-  //const [flipMemberCardFrontView, setFlipMemberCardFrontView] = useState(true);
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const [selectedThumbnail, setSelectedThumbnail] = useState(initialIndex ?? 1);
   const data = memberDataArray[selectedThumbnail - 1];
@@ -49,9 +41,6 @@ const MNViewMemberCardDetails = ({
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
-  const toggleVisibility = () => {
-    setIsVisible(!isVisible);
-  };
   
   const toggleFlip = (index: number) => {
     setFlippedCards((prev) => ({
@@ -83,13 +72,9 @@ const MNViewMemberCardDetails = ({
               selectedThumbnail > 1 ? selectedThumbnail - 1 : 1
             );
           }
-          // if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
-      {/* {cards[selectedThumbnail - 1] &&
-      cards[selectedThumbnail - 1].type === "MemberCard" ? ( */}
       {currentCard?.type === "MemberCard" ? (
-        // flipMemberCardFrontView ? (
         isFlipped ? (
           <div className={`mn-main-card-details-container ${breakpoint}`}>
             <div className={`mn-vmc-details-main-bg `}>
@@ -122,40 +107,7 @@ const MNViewMemberCardDetails = ({
                       <MediflexWatermark className="mn-vmc-watermark" />
                     </div>
                   </div>
-                  <div className="mn-vmc-card-info">
-                    <div className="mn-vmc-personal-card-info">
-                      <IonLabel className="mn-vmc-member-name">
-                        {/* {formatToTitleCase(data.firstName)}{" "}
-                        {data.middleName
-                          ? `${formatToTitleCase(data.middleName?.charAt(0))}. `
-                          : ""}
-                        {formatToTitleCase(data.lastName)}
-                        {data.suffix
-                          ? ` ${formatToTitleCase(data.suffix)}`
-                          : ""} */}
-                        {formatToTitleCase(data.nameOnCard)}
-                      </IonLabel>
-
-                      <IonLabel className="mn-vmc-member-id">
-                        <span>
-                          {isVisible
-                            ? formatCardNumber(data.cardNumber || "")
-                            : maskNumber(data.cardNumber || "")}
-                        </span>
-
-                        <IonIcon
-                          className="mn-vmc-member-eye-icon"
-                          onClick={toggleVisibility}
-                          icon={isVisible ? eyeOutline : eyeOffOutline}
-                        />
-                      </IonLabel>
-                      <IonLabel className="mn-vmc-member-id-label">
-                        Card Number
-                      </IonLabel>
-                    </div>
-                  </div>
                 </div>
-                {/* {flipMemberCardFrontView && <CardFrontView data={data} />} */}
                 <CardFrontView data={data} />
                 <div className="mn-vmc-details-footer">
                   <MedilinkSmallLogo className="verified-icon" />
@@ -167,12 +119,10 @@ const MNViewMemberCardDetails = ({
                   </IonLabel>
                 </div>
               </div>
-              {data?.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
-                authUser?.employmentInformation && (
+              {data.idCardType === "mediflex" && (
                   <MNButton
                     className="member-card-flip-btn ion-no-margin"
                     onClick={() =>
-                      // setFlipMemberCardFrontView(!flipMemberCardFrontView)
                       toggleFlip(selectedThumbnail - 1)
                     }
                   >
@@ -200,7 +150,7 @@ const MNViewMemberCardDetails = ({
                         />
                       )}
                   </div>
-                  <CardBackView />
+                  <CardBackView data={data}/>
                   <div className="mn-vmc-details-footer">
                     <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
@@ -214,7 +164,6 @@ const MNViewMemberCardDetails = ({
                 <MNButton
                   className="member-card-flip-btn ion-no-margin"
                   onClick={() =>
-                    // setFlipMemberCardFrontView(!flipMemberCardFrontView)
                     toggleFlip(selectedThumbnail - 1)
                   }
                 >
@@ -231,9 +180,6 @@ const MNViewMemberCardDetails = ({
             <IonImg
               className="mn-card-image-content"
               src={
-                // cards[selectedThumbnail - 1][
-                //   showFrontView ? "frontSrc" : "backSrc"
-                // ]
                 isFlipped || !currentCard.backSrc
                   ? currentCard.frontSrc
                   : currentCard.backSrc
@@ -243,10 +189,7 @@ const MNViewMemberCardDetails = ({
             />
             {cards[selectedThumbnail - 1].backSrc && (
               <MNButton
-                onClick={() =>
-                  // setShowFrontView(!showFrontView)
-                  toggleFlip(selectedThumbnail - 1)
-                }
+                onClick={() => toggleFlip(selectedThumbnail - 1)}
                 className="id-img-flip-btn"
               >
                 <IonIcon src={repeatOutline} />
@@ -269,7 +212,6 @@ const MNViewMemberCardDetails = ({
                 : cards.length
             );
           }
-          // if (!showFrontView) setShowFrontView(!showFrontView);
         }}
       />
       <div
@@ -287,7 +229,6 @@ const MNViewMemberCardDetails = ({
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
                   if (!card.backSrc) {
-                    // setShowFrontView(true);
                     setFlippedCards((prev) => ({
                       ...prev,
                       [index]: prev[index] !== undefined ? prev[index] : true,
@@ -330,7 +271,6 @@ const MNViewMemberCardDetails = ({
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
                   if (!card.backSrc) {
-                    // setShowFrontView(true);
                     setFlippedCards((prev) => ({
                       ...prev,
                       [index]: prev[index] !== undefined ? prev[index] : true,

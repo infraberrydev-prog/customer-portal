@@ -20,6 +20,8 @@ import { useAuthStore } from "../../../../../stores/global/auth";
 import DependentCardDetails, {
   iDependentCardThumbnail,
 } from "../DependentCardDetails/DependentCardDetails";
+import { AxiosError } from "axios";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface IdWidgetProps {
@@ -47,9 +49,23 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
       showToast("success", { message: "Digital ID Link Copied" });
       // console.log("Dependent Digital ID URL copied:", url);
     },
-    onError: () => {
+    onError: (error) => {
       // console.error("Failed to generate token:", err);
       showToast("error", { message: "Unable to copy link, please try again" });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     },
   });
 

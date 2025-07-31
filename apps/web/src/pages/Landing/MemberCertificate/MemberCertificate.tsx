@@ -6,12 +6,17 @@ import { SiteLogo, VerifiedGreenIcon } from "assets";
 import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { getMemberQRDetails } from "services/memberManagement";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const MemberCertificate = () => {
   const breakpoint = useBreakpoint();
   const { id } = useParams();
 
-  const { data: memberData } = useQuery({
+  const { 
+    error,
+    isError,
+    data: memberData,
+  } = useQuery({
     queryKey: ["GET_MEMBER_QR_DETAILS"],
     queryFn: async () => {
       if (id) {
@@ -22,10 +27,14 @@ const MemberCertificate = () => {
           return null;
         }
       }
-
       return null;
     },
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   return (

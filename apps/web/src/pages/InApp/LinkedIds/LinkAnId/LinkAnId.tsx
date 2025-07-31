@@ -39,6 +39,7 @@ import {
   ID_PATTERN,
 } from "../../../../utils/lib/validations";
 import { useMemo } from "react";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 // import { useRouteAnimationStore } from "../../../../stores/navigation/animation";
 
 interface iLinkAnIdForm {
@@ -205,6 +206,20 @@ const LinkAnId = () => {
       showToast("error", {
         message: errorResp,
       });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut 
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
       setFormLoading(false);
     }
   };

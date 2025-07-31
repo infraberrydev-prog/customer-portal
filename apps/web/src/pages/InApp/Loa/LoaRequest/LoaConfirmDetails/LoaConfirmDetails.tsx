@@ -1,6 +1,6 @@
 import "./LoaConfirmDetails.scss";
 import { useEffect } from "react";
-import { IonLabel } from "@ionic/react";
+import { IonLabel, IonSpinner } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -13,6 +13,7 @@ import MemberInfo from "../LoaRequestSummary/LoaMemberInfo/MemberInfo";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 interface ConfirmDetailsProps {
   updateSwiperHeight?: () => void;
@@ -31,7 +32,12 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
 
-  const { data: payorInfoDetails } = useQuery({
+  const { 
+    isError,
+    error,
+    isLoading,
+    data: payorInfoDetails,
+  } = useQuery({
     queryKey: [
       "GET_PAYOR_PROFILE_DETAILS",
       authUser?.profile?.id,
@@ -54,6 +60,11 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
     },
     refetchOnWindowFocus: false,
     retry: 1,
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   useEffect(() => {
@@ -79,9 +90,7 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
   }, [confirmDetailsInfo]);
 
   return (
-    <div
-      className={`confirm-loa-details-container mn-flex column gap-32 ${breakpoint}`}
-    >
+    <div className={`confirm-loa-details-container mn-flex column gap-32 ${breakpoint}`}>
       <div className="confirm-details-form-title-desc dark">
         <IonLabel className="confirm-details-form-title mn-font-lg bold">
           {" "}
@@ -92,53 +101,58 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           Please make sure that all information are correct{" "}
         </IonLabel>
       </div>
-      {confirmDetailsInfo && (
-        <div className="mn-flex column gap-16">
-          <div className="requestor">
-            <div className="requestor-title"> Requestor </div>
-            <div className="mn-flex column requestor-content">
-              <IonLabel className="mn-text">
-                {isDependentAccount ? "Dependent Account" : "Principal Account"}
-              </IonLabel>
-              <IonLabel className="mn-text no-weight requestor-name">
-                {formatToTitleCase(confirmDetailsInfo.requestor.name)}
-              </IonLabel>
+      {isLoading ? (
+        <div className="di-loading-spinner">
+          <IonSpinner color="primary" />
+        </div>
+      ) : (
+        confirmDetailsInfo && (
+          <div className="mn-flex column gap-16">
+            <div className="requestor">
+              <div className="requestor-title"> Requestor </div>
+              <div className="mn-flex column requestor-content">
+                <IonLabel className="mn-text">
+                  {isDependentAccount ? "Dependent Account" : "Principal Account"}
+                </IonLabel>
+                <IonLabel className="mn-text no-weight requestor-name">
+                  {formatToTitleCase(confirmDetailsInfo.requestor.name)}
+                </IonLabel>
+              </div>
+            </div>
+            <div className="mn-flex accordion member-info">
+              <MNAccordionWrapper
+                title="Member Information"
+                defaultOpen={false}
+                updateSwiperHeight={updateSwiperHeight}
+              >
+                <div className="mn-flex column gap-16">
+                  <b>Requesting For</b>
+                  <MemberInfo type={"member"} />
+                </div>
+              </MNAccordionWrapper>
+            </div>
+            <div className="mn-flex accordion card-info">
+              <MNAccordionWrapper
+                title="Card Information"
+                defaultOpen={false}
+                updateSwiperHeight={updateSwiperHeight}
+              >
+                <div className="mn-flex column gap-16">
+                  <MemberInfo type={"card"} />
+                </div>
+              </MNAccordionWrapper>
             </div>
           </div>
-          <div className="mn-flex accordion member-info">
-            <MNAccordionWrapper
-              title="Member Information"
-              defaultOpen={false}
-              updateSwiperHeight={updateSwiperHeight}
-            >
-              <div className="mn-flex column gap-16">
-                <b>Requesting For</b>
-                <MemberInfo type={"member"} />
-              </div>
-            </MNAccordionWrapper>
-          </div>
-
-          <div className="mn-flex accordion card-info">
-            <MNAccordionWrapper
-              title="Card Information"
-              defaultOpen={false}
-              updateSwiperHeight={updateSwiperHeight}
-            >
-              <div className="mn-flex column gap-16">
-                <MemberInfo type={"card"} />
-              </div>
-            </MNAccordionWrapper>
-          </div>
-        </div>
+        )
       )}
-
       <div className={`mn-flex ${isMobile ? "column" : "row-reverse"} gap-4`}>
         <MNButton
           size="medium"
           color="primary"
           className={!isMobile ? "desktop-continue-button" : ""}
-          onClick={() => {
-            handleNext();
+          disabled={isLoading}
+          onClick={() => { 
+            handleNext(); 
           }}
         >
           <IonLabel className="next-text">Next</IonLabel>
@@ -147,14 +161,9 @@ const LoaConfirmDetails = ({ updateSwiperHeight }: ConfirmDetailsProps) => {
           fill="outline"
           size="medium"
           className={!isMobile ? "desktop-continue-button neutral" : "neutral"}
-          // onClick={() => {
-          //   isDependentAccount
-          //     ? goTo(ROUTES_URL.home.index)
-          //     : setLoaCurrentStep(loaCurrentStep - 1);
-          // }} //single policy
           onClick={() => {
             setLoaCurrentStep(loaCurrentStep - 1);
-          }} //multiple policy
+          }}
         >
           <IonLabel className="previous-text">Previous</IonLabel>
         </MNButton>

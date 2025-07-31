@@ -14,6 +14,7 @@ import { getApiErrorMsg } from "utils/global";
 import { AxiosError } from "axios";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { ConsentModuleType } from "../../../../types/Global/global";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface iConsentForm {
   chkTerms: boolean;
@@ -31,7 +32,7 @@ const ShareInfoConsentDialog = ({
   module: ConsentModuleType;
   memberId: string;
 }) => {
-  const { hideDialog } = useMNDialogStore();
+  const { showDialog, hideDialog } = useMNDialogStore();
   // const { setAuthUser } = useAuthStore();
 
   const breakpoint = useBreakpoint();
@@ -66,6 +67,20 @@ const ShareInfoConsentDialog = ({
       showToast("error", {
         message: errorResp,
       });
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     }
   };
 

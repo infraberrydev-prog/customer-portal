@@ -1,8 +1,12 @@
 import "./ReimbursementRequest.scss";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { IonLabel, IonIcon } from "@ionic/react";
+import { arrowBack } from "ionicons/icons";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { useBreakpoint } from "utils/global";
 import { useReimbursementRequestInfoStore } from "./useReimbursmentRequestInfoStore";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { getPlansUnderWindowPeriod } from "utils/lib/planUtils";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNProgressStepper from "components/MNProgressStepper/MNProgressStepper";
 import ReimbursementHome from "./ReimbursementHome/ReimbursementHome";
@@ -12,17 +16,11 @@ import ReimbursementRequestType from "./ReimbursementRequestType/ReimbursementRe
 import ReimbursementUpload from "./ReimbursementUpload/ReimbursementUpload";
 import ReimbursementRequestSummary from "./ReimbursementRequestSummary/ReimbursementRequestSummary";
 import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRequestSent";
-// import { useAuthStore } from "stores/global/auth";
-import { useMNDialogStore } from "components/MNDialog/store";
 import ReimbursementCancelRequestDialog from "./ReimbursementCancelRequestDialog/ReimbursementCancelRequestDialog";
-import { IonLabel, IonIcon } from "@ionic/react";
-import { arrowBack } from "ionicons/icons";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
-import { getPlansUnderWindowPeriod } from "utils/lib/planUtils";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
 const ReimbursementRequest = () => {
-  // const { isDependentAccount } = useAuthStore();
   const { showDialog } = useMNDialogStore();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
@@ -37,7 +35,6 @@ const ReimbursementRequest = () => {
     setReimbursementCurrentStep,
     reimbursementTotalSteps,
     setReimbursementTotalSteps,
-    cleanUpStore,
   } = useReimbursementRequestInfoStore();
   const defaultSteps = [
     ReimbursementHome,
@@ -56,13 +53,6 @@ const ReimbursementRequest = () => {
     }
   }, [reimbursementCurrentStep, swiperInstance]);
 
-  useEffect(() => {
-    return () => {
-      setReimbursementCurrentStep(0);
-      cleanUpStore();
-    };
-  }, []);
-
   // Function to update swiper height
   const updateSwiperHeight = () => {
     if (
@@ -74,36 +64,9 @@ const ReimbursementRequest = () => {
     }
   };
 
-  // useEffect(() => {
-  //   if (reimbursementSteps.length === 0) {
-  //     setReimbursementSteps(defaultSteps);
-  //     if (isDependentAccount) {
-  //       setReimbursementTotalSteps(5);
-  //       setReimbursementCurrentStep(1);
-  //     } else {
-  //       setReimbursementTotalSteps(5);
-  //       setReimbursementCurrentStep(0);
-  //     }
-  //   }
-  // }, [defaultSteps, reimbursementSteps]);
-
-  // useEffect(() => {
-  //   if (isDependentAccount) {
-  //     setRequestSent(
-  //       reimbursementCurrentStep > (reimbursementTotalSteps + 1) ?
-  //       true : false
-  //     );
-  //   } else {
-  //     setRequestSent(
-  //       reimbursementCurrentStep > reimbursementTotalSteps ?
-  //       true : false);
-  //   }
-  // }, [reimbursementCurrentStep, reimbursementTotalSteps]);
-
   useEffect(() => {
     if (reimbursementSteps.length === 0) {
       setReimbursementSteps(defaultSteps);
-
       setReimbursementTotalSteps(5);
       setReimbursementCurrentStep(0);
     }
@@ -164,9 +127,8 @@ const ReimbursementRequest = () => {
           />
         )}
         <div className="mm-reimbursement-container">
-          <div
-            className={`mm-reimbursement-container-swiper 
-              ${requestSent ? "request-sent" : ""} ${breakpoint}`}
+          <div className={`mm-reimbursement-container-swiper 
+            ${requestSent ? "request-sent" : ""} ${breakpoint}`}
           >
             {reimbursementCurrentStep != 0 &&
               reimbursementCurrentStep <= reimbursementTotalSteps && (

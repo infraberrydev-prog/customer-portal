@@ -1,4 +1,3 @@
-import axios from "axios";
 import { doPost, getRequestHeaders } from "src/api/api";
 import { iApiResponse } from "types/Global/global";
 import { ReimbursementTypeResponse } from "types/Reimbursement/Reimbursement";
@@ -163,7 +162,7 @@ export const sendReimbursementRequest = async ({
   documents?: Array<DocumentWithS3Url>;
   reimbursementId: string;
 }) => {
-  const response = await axios.post(`${API_URL}/api/reimbursement`, {
+  const data = {
     from,
     subject,
     html,
@@ -192,7 +191,11 @@ export const sendReimbursementRequest = async ({
       content: doc.base64, // Map base64 to content
     })),
     reimbursementId,
-  });
+  };
+
+  const url = `${API_URL}/api/reimbursement`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url, headers, data });
 
   return response;
 };
@@ -203,7 +206,7 @@ export const getBanks = async (searchValue: string): Promise<Bank[]> => {
   };
 
   const url = `${USER_API_URL}/reimbursement/get-bank`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   return response.data as Bank[];
@@ -213,7 +216,7 @@ export const getBankDetailsByExternalId = async (
   externalId: string
 ): Promise<BankDetailsResponse> => {
   const url = `${USER_API_URL}/reimbursement/get-bank-info`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const data = { externalId };
 
   const response = await doPost({ url, headers, data });
@@ -225,7 +228,7 @@ export const saveBankDetails = async (
   bankDetails: SaveBankDetailsRequest
 ): Promise<void> => {
   const url = `${USER_API_URL}/reimbursement/edit-bank-info`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   await doPost({
     url,
@@ -238,7 +241,7 @@ export const submitReimbursementBERequest = async (
   data: SubmitReimbursementBERequest
 ): Promise<SubmitReimbursementBEResponse> => {
   const url = `${USER_API_URL}/reimbursement/submit-reimbursement-request`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   const response = await doPost({
     url,
@@ -275,7 +278,7 @@ export const getReimbursementRequestTypes = async (
   if (!externalId) throw new Error("Missing externalId");
 
   const url = `${USER_API_URL}/reimbursement/get-reimbursement-request-type`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const data = { externalId };
 
   const response = await doPost({ url, headers, data });
@@ -287,7 +290,7 @@ export const getReimbursementRequiredDocs = async (
   coverage: string
 ): Promise<string[]> => {
   const url = `${USER_API_URL}/reimbursement/get-required-docs`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const data = { coverage };
 
   const response = await doPost({ url, headers, data });

@@ -10,12 +10,18 @@ import {
 import { useFormsStore } from "stores/global/forms";
 import { AxiosError } from "axios";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const RequestSummaryButtons = () => {
-  const { submitLoaAPIInfo, loaCurrentStep, setLoaCurrentStep } =
-    useLoaRequestInfoStore();
+  const { 
+    submitLoaAPIInfo, 
+    loaCurrentStep, 
+    setLoaCurrentStep 
+  } = useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const { setFormLoading } = useFormsStore();
+  const { showDialog } = useMNDialogStore();
 
   const handleNext = async (data: SubmitLoaRequest | null) => {
     if (!data) {
@@ -28,7 +34,21 @@ const RequestSummaryButtons = () => {
       setLoaCurrentStep(loaCurrentStep + 1);
     } catch (error) {
       const errorResp = getApiErrorMsg(error as AxiosError);
+      const respError = (error as unknown as AxiosError).response?.data as {
+        message: string;
+        statusCode: number;
+      };
       showToast("error", { message: errorResp });
+      if (respError.statusCode === 440) {
+        showDialog({ 
+          dialogComponent: 
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />, 
+          hideCloseBtn: true 
+        });
+      }
     } finally {
       setFormLoading(false);
     }

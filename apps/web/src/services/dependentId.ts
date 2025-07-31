@@ -9,7 +9,7 @@ export const dependentIdGenerateToken = async ({
   const formattedCardNo = cardNo?.replace(/-/g, ''); // Remove all dashes
   const data = { cardNo: formattedCardNo };
   const url = `${USER_API_URL}/users/dependent/id/generate-token`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
   return response.data;
@@ -18,7 +18,7 @@ export const dependentIdGenerateToken = async ({
 export const dependentIdValidateToken = async (token: string) => {
   const url = `${USER_API_URL}/users/dependent/id/validate`;
 
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
   const params = {
     token,
   };
@@ -33,7 +33,7 @@ export const dependentIdValidateBirthday = async (
   token: string
 ) => {
   const url = `${USER_API_URL}/users/dependent/id/validate/dob`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   const data = {
     dependent_token: token,

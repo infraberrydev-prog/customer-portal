@@ -19,6 +19,7 @@ import { formatToTitleCase } from "utils/lib/common";
 // import { sampleDocuments } from "../../LoaRequest/dummy";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 import { useLoaTableStore } from "../LoaTable/LoaTableStore";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const LoaViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -31,6 +32,8 @@ const LoaViewDetails: React.FC = () => {
   const {
     isLoading,
     isRefetching,
+    isError,
+    error,
     data: loaDetails,
   } = useQuery({
     queryKey: ["loaDetails", id],
@@ -39,6 +42,11 @@ const LoaViewDetails: React.FC = () => {
         requestedForId: requestedForId || "",
         loaId: Number(id)
       }),
+  });
+
+  useMNDisplayError({
+    isError,
+    error,
   });
 
   const renderDocuments = () => {
