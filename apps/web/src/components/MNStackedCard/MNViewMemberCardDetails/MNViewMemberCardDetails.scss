@@ -4,7 +4,6 @@
   justify-content: center;
   align-items: center;
   width: 660px;
-  //min-height: 600px;
   height: 90vh;
   position: relative;
   overflow: hidden;
@@ -13,10 +12,6 @@
     width: 100%;
     height: 90vh;
     .mn-close-card {
-      //position: absolute;
-      //margin-right: 20px;
-      //margin-top: 5px;
-      //margin-bottom: 5px;
       &.other-card-close {
         margin-left: auto;
         margin-right: 0px;
@@ -184,55 +179,6 @@
               width: 70px;
               height: 70px;
             }
-          }
-        }
-        .mn-vmc-card-info {
-          display: flex;
-          gap: 10px;
-          margin-top: 15px;
-
-          .mn-vmc-qr-card {
-            background-color: #fff;
-            border-radius: 10px;
-            padding: 5px;
-            width: 100px;
-            height: 86px;
-          }
-          .mn-vmc-personal-card-info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            // max-width: 164px;
-          }
-
-          .mn-vmc-member-name {
-            z-index: 1;
-            color: #21272a;
-            font-weight: 700;
-            font-size: 20px;
-            text-align: center;
-          }
-
-          .mn-vmc-member-id {
-            z-index: 1;
-            color: #666668;
-            font-size: 16px;
-            font-weight: 600;
-
-            display: flex;
-            align-items: center;
-            gap: 10px;
-
-            .mn-vmc-member-eye-icon {
-              cursor: pointer;
-            }
-          }
-
-          .mn-vmc-member-id-label {
-            color: #acadb0;
-            font-weight: 400;
-            font-size: 12px;
           }
         }
       }
