@@ -9,6 +9,7 @@ import { formatToTitleCase } from "utils/lib/common";
 const PersonalInfo = () => {
   const { authUser } = useAuthStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
+
   return (
     <>
       <IonLabel className="mn-vmc-details-title">Personal Information</IonLabel>
@@ -16,17 +17,16 @@ const PersonalInfo = () => {
         <div className="col-6">
           <KeyValuePair
             keyText="Gender"
-            value={memberAccountDetails?.gender || "-"}
+            value={authUser?.profile?.personal?.gender?.description || "-"}
           />
         </div>
         <div className="col-6">
           <KeyValuePair
             keyText="Date of Birth"
-            value={memberAccountDetails?.dateOfBirth || "-"}
+            value={authUser?.profile?.personal?.dateOfBirth || "-"}
           />
         </div>
       </div>
-
       <div className="mn-flex wrap fields">
         <KeyValuePair
           className="no-ellipsis fields"
@@ -36,7 +36,6 @@ const PersonalInfo = () => {
           ) || "-"}
         />
       </div>
-
       <div className="mn-flex fields">
         <div className="col-6">
           <KeyValuePair
@@ -58,7 +57,6 @@ const PersonalInfo = () => {
           />
         </div>
       </div>
-
       <div className="mn-flex fields">
         <div className="col-6">
           <KeyValuePair
@@ -77,7 +75,6 @@ const PersonalInfo = () => {
           />
         </div>
       </div>
-
       <div className="mn-flex wrap fields">
         <KeyValuePair
           className="no-ellipsis fields"
@@ -96,7 +93,6 @@ const PersonalInfo = () => {
           }
         />
       </div>
-
       <div className="verification-cntr">
         {!isEmpty(memberAccountDetails?.signature) && (
           <div className="e-signature-cntr">

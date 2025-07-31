@@ -95,8 +95,8 @@ export const useMemberData = () => {
     employeePosition: authMultiplePolicy[0]?.mediflexId.employmentInfo.position || "",
     dateHired: authMultiplePolicy[0]?.mediflexId.employmentInfo.hireDate || "",
     employmentType: authUser?.account.type.code || "",
-    orgContactNumber: authMultiplePolicy[0]?.mediflexId.employmentInfo.orgContactNo || "",
-    orgAddress: authMultiplePolicy[0]?.mediflexId.employmentInfo.orgAddress || "",
+    orgContactNumber: authMultiplePolicy[0]?.mediflexId.employmentInfo.orgContactNo || "",  // wrong mapping from BE -- policy holder address
+    orgAddress: authMultiplePolicy[0]?.mediflexId.employmentInfo.orgAddress || "",  // wrong mapping from BE -- policy holder mobile
     authorizedESig: authUser?.account.authorizedESignUrl || "",
     authorizedSignatory: authMultiplePolicy[0]?.mediflexId.employmentInfo.authorizedSignatory || "",
     cardLogo: authMultiplePolicy[0]?.mediflexId.cardLogo || "",
