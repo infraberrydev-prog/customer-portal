@@ -5,6 +5,13 @@
     padding: 24px;
   }
 
+  &.mn-flex {
+    .loa-request-type-form-title-desc {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
   .custom-form-title {
     line-height: 38px;
   }
