@@ -29,3 +29,29 @@
 .consultation-request-type-form-title {
   line-height: 38px;
 }
+
+.mn-form-select-input__control,
+.Select__control {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  max-width: 100% !important;
+}
+
+ion-radio,
+ion-radio .label-text,
+ion-radio::part(container),
+ion-radio::part(label),
+ion-radio::part(native) {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  text-overflow: unset !important;
+  max-width: 100% !important;
+  display: block !important;
+  line-height: 1.4;
+}
+
+ion-radio {
+  align-items: flex-start !important;
+}
