@@ -36,7 +36,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
     const mediflex = authMultiplePolicy?.[0]?.mediflexId
       ? {
           faceUrl: "",
-          id: authMultiplePolicy[0].mediflexId.cardNumber,
+          idNo: authMultiplePolicy[0].mediflexId.cardNumber,
+          id: authMultiplePolicy[0].mediflexId.personalInfo.externalId,
           payorType: authMultiplePolicy[0].mediflexId.type,
           firstName: "",
           middleName: "",
@@ -99,7 +100,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
     const payorIds =
       authMultiplePolicy?.[0]?.payorId?.map((item) => ({
         faceUrl: "",
-        id: item.cardNumber,
+        idNo: item.cardNumber,
+        id: item.memberInfo.externalId,
         payorType: item.type,
         firstName: "",
         middleName: "",
@@ -161,7 +163,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
         ?.filter((item) => item.type === "PHI")
         .map((item) => ({
           faceUrl: "",
-          id: item.idNo || "",
+          idNo: item.idNo || "",
+          id: item.id || "",
           payorType: item.type || "",
           firstName: "",
           middleName: "",

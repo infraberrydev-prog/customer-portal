@@ -134,6 +134,7 @@ export interface iMemberEmergencyContact {
 export interface iMemberLinkedId {
   type: string;
   description: string;
+  id: string;
   idNo: string;
   accountNumber: string;
   policyNumber?: string;
@@ -176,7 +177,7 @@ export interface iPrincipalMultipleId extends iMemberLinkedId {
   idCardType?: string;
 }
 export interface iPayorMultipleId extends iMemberLinkedId {
-  idNo: string;
+  idNo: string; // card number
   nameOnCard: string;
   gender: string;
   dateOfBirth: string;
@@ -449,6 +450,7 @@ export interface iMultiplePersonalInfo {
   email: string;
   mobileNo: string;
   nameOnCard: string;
+  externalId: string;
 }
 
 //interface for multiple policy
@@ -493,6 +495,7 @@ export interface iMultipleMemberInfo {
   nameOnCard: string;
   gender: string;
   dateOfBirth: string;
+  externalId: string;
 }
 
 export interface iMultipleBenefitsInfo {

@@ -10,6 +10,7 @@ import { MemberPlanStatusType } from "types/Global/constants";
 export interface MemberDataForm {
   faceUrl: string;
   id: string;
+  idNo: string;
   firstName?: string;
   middleName?: string;
   lastName?: string;
@@ -75,6 +76,7 @@ export const useMemberData = () => {
     showID: authMultiplePolicy[0]?.mediflexId.cardNumber || "",
     faceUrl: authUser?.biometrics?.faceBiometricsUrl || "",
     id: authUser?.profile.id || "",
+    idNo: authUser?.profile.id || "",
     firstName: authUser?.profile.personal.firstName || "",
     middleName: authUser?.profile.personal.middleName || "",
     lastName: authUser?.profile.personal.lastName || "",

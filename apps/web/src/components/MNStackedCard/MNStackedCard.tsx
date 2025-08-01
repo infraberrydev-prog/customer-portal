@@ -47,7 +47,8 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   ): MemberDataForm => {
     return {
       faceUrl: "",
-      id: item.idNo ?? "",
+      id: item.id ?? "",
+      idNo: item.idNo ?? "",
       firstName: "",
       middleName: "",
       lastName: "",

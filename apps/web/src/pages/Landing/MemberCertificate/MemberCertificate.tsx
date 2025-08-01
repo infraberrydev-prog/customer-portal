@@ -7,6 +7,7 @@ import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNav
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { getMemberQRDetails } from "services/memberManagement";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { IonSpinner } from "@ionic/react";
 
 const MemberCertificate = () => {
   const breakpoint = useBreakpoint();
@@ -15,6 +16,7 @@ const MemberCertificate = () => {
   const { 
     error,
     isError,
+    isLoading,
     data: memberData,
   } = useQuery({
     queryKey: ["GET_MEMBER_QR_DETAILS"],
@@ -44,75 +46,83 @@ const MemberCertificate = () => {
         <div className="member-cert-content">
           <div className="member-cert-content-cntr">
             <SiteLogo className="member-cert-logo" />
-            <div className="member-cert-contents">
-              <div className="member-cert-card">
-                <div className="mc-row name">
-                  <KeyValuePair
-                    keyText="Full Name"
-                    value={memberData?.memberDetails?.name || "-"}
-                  />
-                </div>
-                <div className="mc-row">
-                  <KeyValuePair
-                    keyText="Gender"
-                    value={memberData?.memberDetails?.gender || "-"}
-                  />
-                  <KeyValuePair
-                    keyText="Date of Birth"
-                    value={memberData?.memberDetails?.dateOfBirth || "-"}
-                  />
+            {isLoading ? (
+              <div className="center-spinner">
+                <IonSpinner color="primary" />
+              </div>
+            ):(
+              <>
+              <div className="member-cert-contents">
+                <div className="member-cert-card">
+                  <div className="mc-row name">
+                    <KeyValuePair
+                      keyText="Full Name"
+                      value={memberData?.memberDetails?.name || "-"}
+                    />
+                  </div>
+                  <div className="mc-row">
+                    <KeyValuePair
+                      keyText="Gender"
+                      value={memberData?.memberDetails?.gender || "-"}
+                    />
+                    <KeyValuePair
+                      keyText="Date of Birth"
+                      value={memberData?.memberDetails?.dateOfBirth || "-"}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="member-cert-contents">
-              <div className="member-cert-table">
-                <div className="member-details-verify-row head">
-                  <div className="member-card-label">Account Details</div>
-                  <div></div>
-                </div>
-                <div className="member-details-verify-row">
-                  <div className="member-card-label">Updated Email Address</div>
-                  <div>
-                    {memberData?.memberDetails?.updatedEmailAddress ? (
-                      <VerifiedGreenIcon />
-                    ) : (
-                      <>{"-"}</>
-                    )}
+              <div className="member-cert-contents">
+                <div className="member-cert-table">
+                  <div className="member-details-verify-row head">
+                    <div className="member-card-label">Account Details</div>
+                    <div></div>
                   </div>
-                </div>
-                <div className="member-details-verify-row">
-                  <div className="member-card-label">Updated Mobile Number</div>
-                  <div>
-                    {memberData?.memberDetails?.updatedMobileNumber ? (
-                      <VerifiedGreenIcon />
-                    ) : (
-                      <>{"-"}</>
-                    )}
+                  <div className="member-details-verify-row">
+                    <div className="member-card-label">Updated Email Address</div>
+                    <div>
+                      {memberData?.memberDetails?.updatedEmailAddress ? (
+                        <VerifiedGreenIcon />
+                      ) : (
+                        <>{"-"}</>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <div className="member-details-verify-row">
-                  <div className="member-card-label">Facial Recognition</div>
-                  <div>
-                    {memberData?.memberDetails?.hasFaceBio ? (
-                      <VerifiedGreenIcon />
-                    ) : (
-                      <strong>{"-"}</strong>
-                    )}
+                  <div className="member-details-verify-row">
+                    <div className="member-card-label">Updated Mobile Number</div>
+                    <div>
+                      {memberData?.memberDetails?.updatedMobileNumber ? (
+                        <VerifiedGreenIcon />
+                      ) : (
+                        <>{"-"}</>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <div className="member-details-verify-row">
-                  <div className="member-card-label">E-signature</div>
-                  <div>
-                    {memberData?.memberDetails?.hasEsignature ? (
-                      <VerifiedGreenIcon />
-                    ) : (
-                      <>{"-"}</>
-                    )}
+                  <div className="member-details-verify-row">
+                    <div className="member-card-label">Facial Recognition</div>
+                    <div>
+                      {memberData?.memberDetails?.hasFaceBio ? (
+                        <VerifiedGreenIcon />
+                      ) : (
+                        <strong>{"-"}</strong>
+                      )}
+                    </div>
+                  </div>
+                  <div className="member-details-verify-row">
+                    <div className="member-card-label">E-signature</div>
+                    <div>
+                      {memberData?.memberDetails?.hasEsignature ? (
+                        <VerifiedGreenIcon />
+                      ) : (
+                        <>{"-"}</>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </>
+            )}
             <div className="member-cert-footer">
               <div className="mc-footer-contact">
                 Need help? Please contact: mediflex_contactus@medilink.ph

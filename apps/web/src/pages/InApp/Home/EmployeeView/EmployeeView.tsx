@@ -158,6 +158,7 @@ const EmployeeView = () => {
     const mediflex = resDigitalId.mediflexId
       ? {
           idNo: resDigitalId.mediflexId.cardNumber,
+          id: resDigitalId.mediflexId.personalInfo.externalId,
           type: "MemberCard" as CardTypes,
           description: "MEDIFLEX",
           isVerified: true,
@@ -200,6 +201,7 @@ const EmployeeView = () => {
     const payorIds =
       resDigitalId.payorId?.map((item) => ({
         idNo: item.cardNumber,
+        id: item.memberInfo.externalId,
         type: "MemberCard" as CardTypes,
         description: item.type === "OONA" ? "OONA INSURANCE" : item.type,
         isVerified: true,

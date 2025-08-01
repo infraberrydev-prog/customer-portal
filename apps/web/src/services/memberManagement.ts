@@ -108,6 +108,7 @@ interface iLinkedIdListResponse {
 }
 export interface iMemberAccountDetailsResponse {
   name: string;
+  id?: string;
   cardNumber: string;
   accountNumber: string;
   accountName: string;
