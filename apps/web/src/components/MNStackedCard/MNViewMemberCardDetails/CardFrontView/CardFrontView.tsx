@@ -26,7 +26,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
-  
+
   if (data.idCardType === "mediflex") {
     return (
       <div className="mn-vmc-card-front non-payor">

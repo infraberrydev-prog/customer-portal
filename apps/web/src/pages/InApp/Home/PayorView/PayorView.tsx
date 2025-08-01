@@ -245,6 +245,7 @@ const PayorView = () => {
     return (
       resDigitalId?.payorId?.map((item) => ({
         idNo: item.cardNumber,
+        id: item.memberInfo.externalId,
         type: "MemberCard" as CardTypes,
         description: item.type == "OONA" ? "OONA INSURANCE" : item.type,
         isVerified: true,

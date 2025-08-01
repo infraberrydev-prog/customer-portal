@@ -90,6 +90,7 @@ const DependentCardDetails = ({
       // mediflex
       return {
         name: dependent.personalInfo.nameOnCard,
+        id: dependent.personalInfo.externalId,
         cardNumber: dependent.cardNumber,
         accountNumber: "",
         accountName: dependent.personalInfo.nameOnCard,
@@ -115,6 +116,7 @@ const DependentCardDetails = ({
       // payor
       return {
         name: dependent.memberInfo.nameOnCard,
+        id: dependent.memberInfo.externalId,
         cardNumber: dependent.cardNumber,
         accountNumber: "",
         accountName: dependent.memberInfo.nameOnCard,
@@ -232,7 +234,6 @@ const DependentCardDetails = ({
             {mappedData && (
               <CardFrontView
                 data={mappedData}
-                externalId={selectedCardData?.externalId || ""}
               />
             )}
 
