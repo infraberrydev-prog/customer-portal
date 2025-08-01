@@ -53,7 +53,7 @@ interface IdWidgetProps {
   showPagination?: boolean;
   data?: iPrincipalMultipleId[];
 }
-
+// NO LONGER IN USE ************************************************************
 const IdWidget: React.FC<IdWidgetProps> = ({
   title,
   idWidgetType,
@@ -91,6 +91,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({
     if (idWidgetType === "verified" && memberData?.cardNumber) {
       const memberCardAsLinkedId: iMemberLinkedId = {
         idNo: memberData.cardNumber,
+        id: memberData.id,
         accountNumber: memberData.accountNumber.toString() ?? "",
         policyNumber: ((!isEmpty(memberData.policyNumber) ? `${memberData.policyNumber}` : "")),
         type: "MemberCard",

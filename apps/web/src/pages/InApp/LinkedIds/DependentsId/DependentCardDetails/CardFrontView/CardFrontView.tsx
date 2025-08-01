@@ -3,8 +3,6 @@ import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
-// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-// import { QRCode } from "react-qrcode-logo";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import { QRCodeSVG } from "qrcode.react";
@@ -13,35 +11,21 @@ import { isPlanCancelled } from "utils/lib/planUtils";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = ({
-  data,
-}: // externalId,
-{
-  data: iMemberAccountDetailsResponse;
-  externalId: string;
-}) => {
-  // const { isOona } = useSubdomainStore();
+const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
   return (
     <>
       <div className="mn-vmc-details-body">
         <div className="mn-vmc-qr-card">
-          {/* <QRCode
-            value={`${APP_URL}${ROUTES_URL.member.certificate
-              .replace(/^\//, "")
-              .replace(":id", externalId)}`}
-            logoImage={Logo}
-            logoWidth={50}
-            logoHeight={10}
-            logoPadding={2}
-          /> */}
           {/* currently Jun 25, 2025 import {QRCode} from "react-qrcode-logo" is not working changed it to QRCodeSVG */}
-          <QRCodeSVG
-            value={`${APP_URL}${ROUTES_URL.member.certificate
-              .replace(/^\//, "")
-              .replace(":id", data.cardNumber)}`} //todo: to check if cardNumber or externalId
-            imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
-            size={200}
-          ></QRCodeSVG>
+          {data.id && (
+            <QRCodeSVG
+              value={`${APP_URL}${ROUTES_URL.member.certificate
+                .replace(/^\//, "")
+                .replace(":id", data.id)}`} //todo: to check if cardNumber or externalId
+              imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
+              size={200}
+            />
+          )}
         </div>
         <IonLabel className="mn-vmc-details-title">Member Information</IonLabel>
         <div className="mn-flex fields">

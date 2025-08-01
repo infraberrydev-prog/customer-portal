@@ -5,11 +5,10 @@
   color: #60656d;
   width: 200px;
   height: 46px;
-  margin-left: 15px;
+
   &.mobile,
   &.tablet {
     width: 100%;
-    margin-left: 0;
   }
   .mn-dt-sort-cntr {
     width: 100px;
