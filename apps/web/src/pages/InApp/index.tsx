@@ -32,7 +32,6 @@ import { MEMBER_PLAN_STATUS } from "types/Global/constants";
 import { getACLListByPlan } from "utils/lib/planUtils";
 import { useMemberCoverageStore } from "stores/global/memberCoverages";
 import ROUTES_URL from "routes/constants/routes";
-
 interface iInApp {
   children: React.ReactNode;
 }

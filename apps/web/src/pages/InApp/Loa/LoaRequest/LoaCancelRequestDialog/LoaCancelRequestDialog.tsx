@@ -6,13 +6,11 @@ import { InfoYellowCircleIcon } from "assets/index";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { IonLabel } from "@ionic/react";
 import ROUTES_URL from "routes/constants/routes";
-import { useLoaRequestInfoStore } from "../useLoaRequestInfoStore";
 
 const LoaCancelRequestDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { cleanUpStore } = useLoaRequestInfoStore();
 
   return (
     <div className={`loa-request-discard-id-dialog ${breakpoint}`}>
@@ -39,7 +37,6 @@ const LoaCancelRequestDialog = () => {
           isFormComponent
           onClick={() => {
             hideDialog();
-            cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
         >

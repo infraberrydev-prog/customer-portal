@@ -19,6 +19,7 @@ import ReimbursementRequestSent from "./ReimbursementRequestSent/ReimbursementRe
 import ReimbursementCancelRequestDialog from "./ReimbursementCancelRequestDialog/ReimbursementCancelRequestDialog";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
+import ROUTES_URL from "routes/constants/routes";
 
 const ReimbursementRequest = () => {
   const { showDialog } = useMNDialogStore();
@@ -35,6 +36,7 @@ const ReimbursementRequest = () => {
     setReimbursementCurrentStep,
     reimbursementTotalSteps,
     setReimbursementTotalSteps,
+    cleanUpStoreReimbursement,
   } = useReimbursementRequestInfoStore();
   const defaultSteps = [
     ReimbursementHome,
@@ -71,6 +73,14 @@ const ReimbursementRequest = () => {
       setReimbursementCurrentStep(0);
     }
   }, [defaultSteps, reimbursementSteps]);
+
+  useEffect(() => {  
+    return () => {
+      if (window.location.pathname !== ROUTES_URL.reimbursement.request) {
+        cleanUpStoreReimbursement();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     setRequestSent(

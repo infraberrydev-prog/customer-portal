@@ -170,8 +170,12 @@ const statusType = [
 ] as iCategoryType[];
 
 const ReimbursementTable = () => {
-  const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
-    useMNTableUtil();
+  const { 
+    dataTable, 
+    handleSetTableData, 
+    handleSetSearchValue, 
+    searchValue 
+  } = useMNTableUtil();
   const {
     page,
     handleSetTotalPages,
@@ -188,8 +192,12 @@ const ReimbursementTable = () => {
   const { goTo } = useNavigateAnimation();
   const { authUser, userAllowedUrls } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
-    useReimbursementTableStore();
+  const { 
+    setSelectedFilters, 
+    setSelectedSort, 
+    selectedSort, 
+    selectedFilters 
+  } = useReimbursementTableStore();
   const { memberAccountDetails } = useMemberAccountDetailsStore();
 
   const renderNoResults = (
@@ -353,7 +361,9 @@ const ReimbursementTable = () => {
   const renderRequestButton = (
     <MNButton
       className={`reimbursement-button ${breakpoint}`}
-      onClick={() => goTo(ROUTES_URL.reimbursement.request)}
+      onClick={() => {
+        goTo(ROUTES_URL.reimbursement.request);
+      }}
       disabled={!userAllowedUrls.includes(ROUTES_URL.reimbursement.request)}
     >
       {isRequestBtnDisabled ? (
