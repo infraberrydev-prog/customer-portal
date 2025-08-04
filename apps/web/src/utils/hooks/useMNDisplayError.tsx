@@ -1,4 +1,4 @@
-import { showToast } from "components/MNToastMessage/MNToastMessage";
+// import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useEffect } from "react";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
@@ -48,12 +48,14 @@ export const useMNDisplayError = ({
           ),
           hideCloseBtn: true,
         });
-      } else if (status !== 404 && status !== 500) {
-        showToast("error", {
-          message: error?.message || "An unexpected error occurred",
-          hideIcon: true,
-        });
       }
+      // TODO: Handle error code properly as some of the http code should not be displayed to the user
+      // else if (status !== 404 && status !== 500) {
+      //   showToast("error", {
+      //     message: error?.message || "An unexpected error occurred",
+      //     hideIcon: true,
+      //   });
+      // }
       if (callBackFn) callBackFn();
     }
   }, [isError, error]);
