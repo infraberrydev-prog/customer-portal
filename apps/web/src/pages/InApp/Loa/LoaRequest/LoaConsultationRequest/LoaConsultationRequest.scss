@@ -29,29 +29,3 @@
 .consultation-request-type-form-title {
   line-height: 38px;
 }
-
-.mn-form-select-input__control,
-.Select__control {
-  white-space: normal;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  max-width: 100%;
-}
-
-ion-radio,
-ion-radio .label-text,
-ion-radio::part(container),
-ion-radio::part(label),
-ion-radio::part(native) {
-  white-space: normal;
-  overflow-wrap: break-word;
-  word-break: break-word;
-  text-overflow: unset;
-  max-width: 100%;
-  display: block;
-  line-height: 1.4;
-}
-
-ion-radio {
-  align-items: flex-start;
-}

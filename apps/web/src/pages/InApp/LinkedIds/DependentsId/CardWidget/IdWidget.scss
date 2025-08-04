@@ -16,10 +16,10 @@
         height: 100%;
         border-radius: 10px;
         overflow: hidden;
-        min-width: 200px;
-        max-width: 300px;
+        min-width: 250px;
+        max-width: 260px;
         .mediflex-card-content {
-          height: 180px;
+          height: 150px;
         }
       }
       .dependent-widget {
@@ -47,8 +47,8 @@
     .dependent-card-widget {
       .dependent-card-container {
         .mediflex-card-content {
-          min-width: 290px;
-          max-width: 300px;
+          min-width: 250px;
+          max-width: 260px;
         }
       }
     }
