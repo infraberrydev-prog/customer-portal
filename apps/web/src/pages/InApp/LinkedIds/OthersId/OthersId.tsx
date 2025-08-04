@@ -231,7 +231,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
                   key={`${linkedId.idNo}_${index}`}
                 >
                   <div className="mn-flex row gap-16">
-                    <div
+                    <div 
                       className="id-photo"
                       onClick={() => {
                         showDialog({
@@ -253,15 +253,21 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
                             <IonImg
                               className="mm-id"
                               src={linkedId.frontIdUrl || ""}
+                              onIonImgDidLoad={(event) => {
+                                const ionImgEl = event.target as HTMLElement;
+                                const realImg = ionImgEl.shadowRoot?.querySelector('img') as HTMLImageElement | null;
+                                if (realImg) {
+                                  const isLandscape = realImg.naturalWidth > realImg.naturalHeight;
+                                  ionImgEl.classList.add(isLandscape ? "landscape" : "portrait");
+                                }
+                              }}
                             />
                           )
                         }
                       </div>
                     </div>
                     <div className="mn-card card-padding-16 mn-flex column gap-16">
-                      <div
-                        className={`id-logo-verified-container ${breakpoint}`}
-                      >
+                      <div className={`id-logo-verified-container ${breakpoint}`}>
                         <div className="id-contents">
                           {" "}
                           {/* ID Contents, i.e Company Name, Logo, Verification Status, Card Number, etc. */}
@@ -287,7 +293,6 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
                                 linkedId?.dateCreated || ""
                               ).format(DEFAULT_DATE_FORMAT)}
                             />
-
                             {(linkedId?.frontIdUrl ||
                               linkedId?.backIdUrl) && (
                               <div className="mn-flex column gap-8">
@@ -328,7 +333,6 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
               <IonLabel className="no-ids-label">
                 No linked IDs yet.
               </IonLabel>
-
               <MNButton
                 className="no-ids-btn"
                 fill="outline"
