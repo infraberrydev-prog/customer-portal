@@ -38,20 +38,20 @@ export const useMNDisplayError = ({
         error?.status || // fetch-style
         null;
 
-      if (status !== 404 && status !== 500) {
+      if (status === 440) {
+        showDialog({
+          dialogComponent: (
+            <WarningLogOut
+              title={sessionTimeOut.title}
+              label={sessionTimeOut.label}
+            />
+          ),
+          hideCloseBtn: true,
+        });
+      } else if (status !== 404 && status !== 500) {
         showToast("error", {
           message: error?.message || "An unexpected error occurred",
           hideIcon: true,
-        });
-      }
-      if (status === 440) {
-        showDialog({ 
-          dialogComponent: 
-            <WarningLogOut 
-              title={sessionTimeOut.title}
-              label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
         });
       }
       if (callBackFn) callBackFn();

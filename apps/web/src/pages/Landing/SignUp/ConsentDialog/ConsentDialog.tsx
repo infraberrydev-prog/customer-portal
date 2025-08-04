@@ -158,21 +158,23 @@ const ConsentDialog = () => {
     } catch (error) {
       // console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
       const respError = (error as unknown as AxiosError).response?.data as {
         message: string;
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
+        showDialog({
+          dialogComponent: (
             <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
+        });
+      } else {
+        showToast("error", {
+          message: errorResp,
         });
       }
       setFormLoading(false);
