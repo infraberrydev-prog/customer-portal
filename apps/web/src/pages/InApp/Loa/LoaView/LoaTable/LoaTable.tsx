@@ -42,7 +42,6 @@ import { useQuery } from "@tanstack/react-query";
 import { getLoaList } from "services/loa-reimbursement/loaRequest";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
-// import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 
 const coverageType = [
   {

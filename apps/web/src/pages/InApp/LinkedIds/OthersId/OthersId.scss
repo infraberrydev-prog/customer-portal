@@ -85,6 +85,9 @@
               .mm-id {
                 object-fit: contain;
                 height: 100%;
+                &.landscape {
+                  object-fit: cover;
+                }
               }
               .mediflex-card-content {
                 width: 100%;
@@ -228,6 +231,11 @@
                 max-height: 200px;
                 .mediflex-card-content {
                   min-height: 180px;
+                }
+                .mm-id {
+                  &.landscape {
+                    height: 200px;
+                  }
                 }
               }
             }

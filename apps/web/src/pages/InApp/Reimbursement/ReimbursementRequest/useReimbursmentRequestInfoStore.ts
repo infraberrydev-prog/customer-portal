@@ -291,7 +291,7 @@ export interface State {
   reimbursementTotalSteps: number;
   setReimbursementTotalSteps: (reimbursementTotalSteps: number) => void;
 
-  cleanUpStore: () => void;
+  cleanUpStoreReimbursement: () => void;
 }
 
 export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
@@ -359,7 +359,7 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setReimbursementTotalSteps: (reimbursementTotalSteps: number) =>
       set({ reimbursementTotalSteps }),
 
-    cleanUpStore: () =>
+    cleanUpStoreReimbursement: () =>
       set({
         reimbursementSteps: [],
         reimbursementRequestor: null,

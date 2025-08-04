@@ -152,8 +152,7 @@ const PayorView = () => {
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
 
-  const [stackCards, setStackCards] =
-    useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
+  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const {
     error: errorUserIdPayor,
@@ -347,8 +346,7 @@ const PayorView = () => {
           </div>
           <div className="payor-options secondary mn-bd-color">
             {validSubDomain
-              ? // isOona ?
-                isOona
+              ? isOona
                 ? HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => {
                     const isDisabled = !userAllowedUrls.includes(option.url);
                     return (
