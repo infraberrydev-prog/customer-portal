@@ -152,7 +152,7 @@ export interface State {
   loaTotalSteps: number;
   setLoaTotalSteps: (loaTotalSteps: number) => void;
 
-  cleanUpStore: () => void;
+  cleanUpStoreLoa: () => void;
 }
 
 export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
@@ -204,7 +204,7 @@ export const useLoaRequestInfoStore = createWithEqualityFn<State>((set) => ({
   loaTotalSteps: 0,
   setLoaTotalSteps: (loaTotalSteps: number) => set({ loaTotalSteps }),
 
-  cleanUpStore: () =>
+  cleanUpStoreLoa: () =>
     set({
       loaRequestor: null,
       loaRequestInfo: null,

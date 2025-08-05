@@ -46,7 +46,8 @@
       display: flex;
       align-items: center;
       font-size: 14px;
-      height: 48px;
+      //min-height: 36px;
+      height: fit-content;
       cursor: pointer;
       .mn-search-item-label {
         margin: 0px 16px;

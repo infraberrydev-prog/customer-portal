@@ -73,15 +73,19 @@ const LinkAnId = () => {
     showRequiredMarker: true,
     // implement If the user has already linked an ID and tries to link again, the ID that has already been linked will be disabled.
     selectOptions: Object.entries(VALID_IDS_CONFIG)
-    .filter(([key]) => !authUser?.linkedIds?.map((id) => id.type?.toLowerCase()) // filter out card if already linked
-    .includes(key.toLowerCase()))
-    .map(([key, value]) => {
-      return {
-        value: value.id,
-        key: key,
-        label: value.name,
-      };
-    }),
+      .filter(
+        ([key]) =>
+          !authUser?.linkedIds
+            ?.map((id) => id.type?.toLowerCase()) // filter out card if already linked
+            .includes(key.toLowerCase())
+      )
+      .map(([key, value]) => {
+        return {
+          value: value.id,
+          key: key,
+          label: value.name,
+        };
+      }),
     rules: {
       required: "Please select an ID",
     },
@@ -203,21 +207,23 @@ const LinkAnId = () => {
     } catch (error) {
       console.log("error -- ", error);
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
-      showToast("error", {
-        message: errorResp,
-      });
       const respError = (error as unknown as AxiosError).response?.data as {
         message: string;
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
-            <WarningLogOut 
+        showDialog({
+          dialogComponent: (
+            <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
+        });
+      } else {
+        showToast("error", {
+          message: errorResp,
         });
       }
       setFormLoading(false);

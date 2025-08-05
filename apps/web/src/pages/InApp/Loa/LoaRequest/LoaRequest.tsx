@@ -15,6 +15,7 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import LoaCancelRequestDialog from "./LoaCancelRequestDialog/LoaCancelRequestDialog";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
+import ROUTES_URL from "routes/constants/routes";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
@@ -28,6 +29,7 @@ const LoaRequest = () => {
     setLoaCurrentStep,
     loaTotalSteps,
     setLoaTotalSteps,
+    cleanUpStoreLoa,
   } = useLoaRequestInfoStore();
   const defaultSteps = [LoaHome, LoaConfirmDetails, LoaRequestType];
   const [requestSent, setRequestSent] = useState(false);
@@ -52,6 +54,14 @@ const LoaRequest = () => {
       setLoaTotalSteps(4);
     }
   }, [defaultSteps, loaSteps]); //multiple policy
+
+  useEffect(() => {  
+    return () => {
+      if (window.location.pathname !== ROUTES_URL.loa.request) {
+        cleanUpStoreLoa();
+      }
+    };
+  }, []);
 
   useEffect(() => {
     setRequestSent(loaCurrentStep > loaTotalSteps ? true : false);

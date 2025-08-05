@@ -98,7 +98,7 @@ export const MNFormSelectInput = (props: MNFormSelectInputProps) => {
         const inputVal =
           value && typeof value === "object" ? value.value : value;
         return (
-          <div className="mn-select-cta">
+          <div className="mn-select-cta ion-text-wrap">
             {label && (
               <IonLabel
                 className={`${

@@ -5,12 +5,10 @@ import { useBreakpoint } from "utils/global";
 import { EmailIcon } from "assets/index";
 import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useLoaRequestInfoStore } from "../../useLoaRequestInfoStore";
 
 const LoaRequestSent = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { setLoaCurrentStep, cleanUpStore } = useLoaRequestInfoStore();
   const isMobile = breakpoint !== "laptop";
 
   return (
@@ -23,7 +21,7 @@ const LoaRequestSent = () => {
           Your request has been sent
         </IonLabel>
         <IonLabel className="mn-key-value">
-        We’ll notify you by email about your request status. You can also track it on the LOA Requests page.
+          We’ll notify you by email about your request status. You can also track it on the LOA Requests page.
         </IonLabel>
       </div>
       <div className={`mn-flex w-full ${isMobile ? 'column' : 'row-reverse'} gap-4`}>
@@ -31,8 +29,6 @@ const LoaRequestSent = () => {
           size="medium"
           color="primary"
           onClick={() => {
-            setLoaCurrentStep(0);
-            cleanUpStore();
             goTo(ROUTES_URL.home.index);
           }}
         >
@@ -42,8 +38,6 @@ const LoaRequestSent = () => {
           fill="outline"
           size="medium"
           onClick={() => {
-            setLoaCurrentStep(0);
-            cleanUpStore();
             goTo(ROUTES_URL.loa.view);
           }}
         >
