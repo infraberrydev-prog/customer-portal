@@ -222,14 +222,10 @@ const LoaViewDetails: React.FC = () => {
                         isMobile ? "gap-8" : "gap-16"
                       }`}
                     >
-                      <div
-                        className={
-                          isMobile ? "mn-flex column gap-8" : "member-info-row"
-                        }
-                      >
+                      <div className={"mn-flex column gap-8"}>
                         <MNKeyValuePair
                           keyText="Hospital Name"
-                          className="no-ellipsis full-width"
+                          className="no-ellipsis"
                           value={
                             loaDetails?.data.requestInformation.hospital.name
                           }
