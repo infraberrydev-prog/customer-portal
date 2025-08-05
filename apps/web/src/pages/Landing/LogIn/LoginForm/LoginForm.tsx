@@ -25,6 +25,7 @@ import { IonIcon, IonLabel } from "@ionic/react";
 import { useBreakpoint } from "../../../../utils/global";
 import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
 import { LOGIN_ERRORS } from "../../../../utils/global";
+import { shallow } from "zustand/shallow";
 
 interface iLogInForm {
   emailAddress: string;
@@ -51,6 +52,11 @@ const LoginForm = ({
     setOtpError,
     setToken,
   } = useLoginStore();
+
+  const [emailAddress, setPrevEmailAddress] = useLoginStore(
+    (state) => [state.emailAddress, state.setPrevEmailAddress],
+    shallow
+  );
 
   const useFormMethods = useForm<iLogInForm>({
     mode: "onChange",
@@ -101,6 +107,7 @@ const LoginForm = ({
 
   const { setFormLoading } = useFormsStore();
   const onSubmit: SubmitHandler<iLogInForm> = async (data) => {
+    setPrevEmailAddress(emailAddress);
     setEmailAddress(data.emailAddress);
     setEmailAddressDisplay(data.emailAddress);
     setFormLoading(true);

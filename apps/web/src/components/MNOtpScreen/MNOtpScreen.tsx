@@ -19,6 +19,7 @@ interface iMNOtpScreen extends iResendOtp {
   isVerifyError?: boolean;
   onOtpErrorChange?: () => void;
   triggerBy: ScreenNames;
+  isTimerReset?: boolean;
 }
 
 const CONFIG_BY_SCREEN: Record<
@@ -49,6 +50,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
   triggerBy,
   loginCredentialsData,
   handleResend,
+  isTimerReset = false,
 }) => {
   const breakpoint = useBreakpoint();
   const { emailAddressDisplay } = useLoginStore();
@@ -78,6 +80,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
           triggerBy={triggerBy}
           handleResend={handleResend}
           loginCredentialsData={loginCredentialsData}
+          isTimerReset={isTimerReset}
         />
         {backBtnLabel && handleClickBack && (
           <MNButton
