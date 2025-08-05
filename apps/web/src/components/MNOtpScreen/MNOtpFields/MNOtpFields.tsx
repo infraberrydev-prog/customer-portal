@@ -25,6 +25,7 @@ interface iMNOtpFields extends iResendOtp {
   isVerifyError?: boolean;
   onOtpErrorChange?: () => void;
   triggerBy: ScreenNames;
+  isTimerReset: boolean;
 }
 
 const CONFIG_BY_SCREEN: Record<
@@ -78,6 +79,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   triggerBy,
   handleResend,
   loginCredentialsData,
+  isTimerReset,
 }) => {
   const { renderPage } = useLoginStore();
   const breakpoint = useBreakpoint();
@@ -99,17 +101,28 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
 
   const otpCode = otpDigits.join("");
 
+  const resetTimer = () => {
+    const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
+    localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
+    setIsCooldown(true);
+  };
+
+  const runTimer = () => {
+    const storedCooldownEndTime = localStorage.getItem("cooldownEndTime");
+    const now = Math.floor(Date.now() / 1000);
+    if (!storedCooldownEndTime || parseInt(storedCooldownEndTime, 10) <= now) {
+      const newEndTime = now + OTP_COOLDOWN;
+      localStorage.setItem("cooldownEndTime", newEndTime.toString());
+      setIsCooldown(true);
+    }
+  };
+
   useEffect(() => {
     if (renderPage === RENDER_PAGE.otp) {
-      const storedCooldownEndTime = localStorage.getItem("cooldownEndTime");
-      const now = Math.floor(Date.now() / 1000);
-      if (
-        !storedCooldownEndTime ||
-        parseInt(storedCooldownEndTime, 10) <= now
-      ) {
-        const newEndTime = now + OTP_COOLDOWN;
-        localStorage.setItem("cooldownEndTime", newEndTime.toString());
-        setIsCooldown(true);
+      if (isTimerReset) {
+        resetTimer();
+      } else {
+        runTimer();
       }
       setTimeout(() => {
         inputRefs.current[0]?.setFocus();
@@ -117,8 +130,9 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
     }
     return () => {
       setOtpDigits(Array(6).fill(""));
+      setError(false);
     };
-  }, [renderPage, setIsCooldown]);
+  }, [renderPage, setIsCooldown, isTimerReset]);
 
   useEffect(() => {
     setError(false);
@@ -135,22 +149,16 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
     setFormLoading(true);
     try {
       let response = null;
-      const successFn = () => {
-        const cooldownEndTime = Math.floor(Date.now() / 1000) + OTP_COOLDOWN;
-        localStorage.setItem("cooldownEndTime", cooldownEndTime.toString());
-        setIsCooldown(true);
-      };
-
       if (
         handleResend !== undefined &&
         typeof handleResend === "function" &&
         loginCredentialsData
       ) {
-        await handleResend(loginCredentialsData, successFn);
+        await handleResend(loginCredentialsData, resetTimer);
       } else {
         response = await generateOtpSend({ email });
         if (response?.success) {
-          successFn();
+          resetTimer();
           setToken(response.token);
         }
       }
