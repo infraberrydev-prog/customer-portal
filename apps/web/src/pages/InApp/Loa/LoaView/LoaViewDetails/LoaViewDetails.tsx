@@ -40,7 +40,7 @@ const LoaViewDetails: React.FC = () => {
     queryFn: () =>
       getViewLoaDetails({
         requestedForId: requestedForId || "",
-        loaId: Number(id)
+        loaId: Number(id),
       }),
   });
 
@@ -50,9 +50,7 @@ const LoaViewDetails: React.FC = () => {
   });
 
   const renderDocuments = () => {
-    if (
-      loaDetails?.data?.requestInformation?.attachments.length === 0
-    ) {
+    if (loaDetails?.data?.requestInformation?.attachments.length === 0) {
       return <IonLabel>No documents uploaded.</IonLabel>;
     }
     return loaDetails?.data?.requestInformation?.attachments.map(
@@ -61,7 +59,7 @@ const LoaViewDetails: React.FC = () => {
           key={idx}
           file={{
             fileName: attachment.filename,
-            filePath: attachment.fileUrl, 
+            filePath: attachment.fileUrl,
           }}
         />
       )
@@ -76,9 +74,13 @@ const LoaViewDetails: React.FC = () => {
   return (
     <MNPageNavAnimation>
       {!isLoading && !isRefetching ? (
-        <div className={`loa-view-details-container mn-flex column ${breakpoint}`}>
+        <div
+          className={`loa-view-details-container mn-flex column ${breakpoint}`}
+        >
           <MNBackButton label="Back" />
-          <div className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}>
+          <div
+            className={`loa-view-details-container-page ${breakpoint} mn-flex column gap-16`}
+          >
             <div className="loa-view-details-title-desc mn-flex gap-32 dark">
               <div className="mn-flex column gap-8">
                 <IonLabel className="loa-view-details-title mn-font-lg bold">
@@ -215,22 +217,27 @@ const LoaViewDetails: React.FC = () => {
                     title="LOA Request Information"
                     defaultOpen={false}
                   >
-                    <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
-                      <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
+                    <div
+                      className={`mn-flex column ${
+                        isMobile ? "gap-8" : "gap-16"
+                      }`}
+                    >
+                      <div className={"mn-flex column gap-8"}>
                         <MNKeyValuePair
-                            keyText="Hospital Name"
-                            className="no-ellipsis"
-                            value={
-                              loaDetails?.data.requestInformation.hospital.name
-                            }
-                            useCustomStyle
-                          />
+                          keyText="Hospital Name"
+                          className="no-ellipsis"
+                          value={
+                            loaDetails?.data.requestInformation.hospital.name
+                          }
+                          useCustomStyle
+                        />
                       </div>
                       <div className="mn-flex column gap-8">
                         <MNKeyValuePair
                           keyText="Physician"
                           className="no-ellipsis"
-                          value={"DR. " + 
+                          value={
+                            "DR. " +
                             loaDetails?.data.requestInformation.physician.name
                           }
                           useCustomStyle
@@ -240,30 +247,33 @@ const LoaViewDetails: React.FC = () => {
                         <MNKeyValuePair
                           keyText="Chief Complaint"
                           className="no-ellipsis"
-                          value={loaDetails?.data.requestInformation.chiefComplaint}
+                          value={
+                            loaDetails?.data.requestInformation.chiefComplaint
+                          }
                           useCustomStyle
                         />
                       </div>
                       {loaDetails?.data?.coverageType === "Procedure" && (
                         <>
-                        <div className="mn-flex column gap-8">
-                          <MNKeyValuePair
-                            keyText="Procedure"
-                            className="no-ellipsis"
-                            value={
-                              loaDetails?.data.requestInformation.procedure.cptDescription
-                            }
-                            useCustomStyle
-                          />
-                        </div>
-                        <div className="mn-flex column gap-8"> 
-                          <MNKeyValuePair
-                            keyText="Uploaded Documents"
-                            className="no-ellipsis"
-                            value={renderDocuments()}
-                            useCustomStyle
-                          /> 
-                        </div>
+                          <div className="mn-flex column gap-8">
+                            <MNKeyValuePair
+                              keyText="Procedure"
+                              className="no-ellipsis"
+                              value={
+                                loaDetails?.data.requestInformation.procedure
+                                  .cptDescription
+                              }
+                              useCustomStyle
+                            />
+                          </div>
+                          <div className="mn-flex column gap-8">
+                            <MNKeyValuePair
+                              keyText="Uploaded Documents"
+                              className="no-ellipsis"
+                              value={renderDocuments()}
+                              useCustomStyle
+                            />
+                          </div>
                         </>
                       )}
                     </div>
@@ -272,8 +282,16 @@ const LoaViewDetails: React.FC = () => {
                     title="Member Information"
                     defaultOpen={false}
                   >
-                    <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
-                      <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
+                    <div
+                      className={`mn-flex column ${
+                        isMobile ? "gap-8" : "gap-16"
+                      }`}
+                    >
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
                         <MNKeyValuePair
                           keyText="First Name"
                           className="no-ellipsis"
@@ -309,7 +327,11 @@ const LoaViewDetails: React.FC = () => {
                           />
                         )}
                       </div>
-                      <div className={isMobile ? "mn-flex gap-32" : "member-info-row"}>
+                      <div
+                        className={
+                          isMobile ? "mn-flex gap-32" : "member-info-row"
+                        }
+                      >
                         {isMobile && (
                           <MNKeyValuePair
                             keyText="Extension / Suffix"
@@ -347,8 +369,16 @@ const LoaViewDetails: React.FC = () => {
                     title="Card Information"
                     defaultOpen={false}
                   >
-                    <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
-                      <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
+                    <div
+                      className={`mn-flex column ${
+                        isMobile ? "gap-8" : "gap-16"
+                      }`}
+                    >
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
                         <MNKeyValuePair
                           keyText="Policy Number"
                           className="no-ellipsis"
@@ -362,7 +392,11 @@ const LoaViewDetails: React.FC = () => {
                           useCustomStyle
                         />
                       </div>
-                      <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
                         <MNKeyValuePair
                           keyText="Account Type"
                           className="no-ellipsis"
@@ -376,7 +410,11 @@ const LoaViewDetails: React.FC = () => {
                           useCustomStyle
                         />
                       </div>
-                      <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
+                      <div
+                        className={
+                          isMobile ? "mn-flex column gap-8" : "member-info-row"
+                        }
+                      >
                         <MNKeyValuePair
                           keyText="Mobile Number"
                           className="no-ellipsis"
