@@ -14,11 +14,8 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const RequestSummaryButtons = () => {
-  const { 
-    submitLoaAPIInfo, 
-    loaCurrentStep, 
-    setLoaCurrentStep 
-  } = useLoaRequestInfoStore();
+  const { submitLoaAPIInfo, loaCurrentStep, setLoaCurrentStep } =
+    useLoaRequestInfoStore();
   const breakpoint = useBreakpoint();
   const { setFormLoading } = useFormsStore();
   const { showDialog } = useMNDialogStore();
@@ -38,16 +35,18 @@ const RequestSummaryButtons = () => {
         message: string;
         statusCode: number;
       };
-      showToast("error", { message: errorResp });
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
+        showDialog({
+          dialogComponent: (
             <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
         });
+      } else {
+        showToast("error", { message: errorResp });
       }
     } finally {
       setFormLoading(false);

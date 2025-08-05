@@ -43,7 +43,8 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   const { dependentToken } = useParams();
   const [isVerified, setIsVerified] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [dependentData, setDependentData] = useState<iDependentMemberCardProps | null>(null);
+  const [dependentData, setDependentData] =
+    useState<iDependentMemberCardProps | null>(null);
   const { showDialog } = useMNDialogStore();
 
   const toggleVisibility = () => {
@@ -85,20 +86,22 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     },
     onError: (error) => {
       // console.error("DOB validation failed:", error);
-      showToast("error", { message: getApiErrorMsg(error as AxiosError) });
       const respError = (error as unknown as AxiosError).response?.data as {
         message: string;
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
+        showDialog({
+          dialogComponent: (
             <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
         });
+      } else {
+        showToast("error", { message: getApiErrorMsg(error as AxiosError) });
       }
     },
   });
@@ -268,9 +271,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="mn-flex wrap fields">
                                 <KeyValuePair
                                   keyText="Add-On"
-                                  value={
-                                    dependentData?.plan?.addOn || "-"
-                                  }
+                                  value={dependentData?.plan?.addOn || "-"}
                                 />
                               </div>
                             )}

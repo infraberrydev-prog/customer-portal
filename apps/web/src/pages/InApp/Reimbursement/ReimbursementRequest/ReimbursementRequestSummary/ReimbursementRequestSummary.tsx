@@ -53,8 +53,13 @@ const ReimbursementRequestSummary = ({
   const memberData = useMemberData() as MemberDataForm;
   const { showDialog } = useMNDialogStore();
 
-  const reimbursementUploadedDocuments = async (): Promise<ReimbursementDocument[] | undefined> => {
-    if (uploadedDocuments?.documents && uploadedDocuments?.documents.length > 0) {
+  const reimbursementUploadedDocuments = async (): Promise<
+    ReimbursementDocument[] | undefined
+  > => {
+    if (
+      uploadedDocuments?.documents &&
+      uploadedDocuments?.documents.length > 0
+    ) {
       const documentsUrl = await Promise.all(
         uploadedDocuments?.documents.map(async (doc) => {
           const uploadResult = await awsUploadFileToS3({
@@ -82,8 +87,10 @@ const ReimbursementRequestSummary = ({
           reimbursementConfirmDetailsInfo?.memberInformation?.middleName ?? "",
         lastName:
           reimbursementConfirmDetailsInfo?.memberInformation?.lastName ?? "",
-        suffix: reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? "",
-        gender: reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? "",
+        suffix:
+          reimbursementConfirmDetailsInfo?.memberInformation?.suffix ?? "",
+        gender:
+          reimbursementConfirmDetailsInfo?.memberInformation?.gender ?? "",
         birthDate:
           reimbursementConfirmDetailsInfo?.memberInformation?.dateOfBirth ?? "",
         policyNumber:
@@ -94,8 +101,8 @@ const ReimbursementRequestSummary = ({
           code:
             reimbursementConfirmDetailsInfo?.cardInformation?.plan?.code ?? "",
           description:
-            reimbursementConfirmDetailsInfo?.cardInformation?.plan?.description ??
-            "",
+            reimbursementConfirmDetailsInfo?.cardInformation?.plan
+              ?.description ?? "",
           addOn:
             reimbursementConfirmDetailsInfo?.cardInformation?.plan?.addOn ?? "",
         },
@@ -112,7 +119,7 @@ const ReimbursementRequestSummary = ({
         principalAccount: memberData.nameOnCard,
         reimbursementType: reimbursementRequestType?.title ?? "",
       });
-    }
+    };
     prepareAndSubmit();
   }, [
     reimbursementRequestor,
@@ -223,16 +230,18 @@ const ReimbursementRequestSummary = ({
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
+        showDialog({
+          dialogComponent: (
             <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
         });
+      } else {
+        showToast("error", { message: errorResponse });
       }
-      showToast("error", { message: errorResponse });
     } finally {
       setFormLoading(false);
     }
@@ -241,7 +250,7 @@ const ReimbursementRequestSummary = ({
   // const handleNextTest = () => {   // for testing UI without submit to SDP
   //   setReimbursementCurrentStep(reimbursementCurrentStep + 1);
   // }
-  
+
   const isInWindowPeriod = isPlanUnderWindowPeriod(
     reimbursementRequestor?.plan,
     reimbursementRequestor?.policyStatus
