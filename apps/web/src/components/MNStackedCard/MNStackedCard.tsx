@@ -205,7 +205,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
                     ) : memberData?.watermarkLogoUrl &&
                       !isEmpty(memberData.watermarkLogoUrl) ? (
-                      !isOona && (
+                      memberData.idCardType !== "OONA" && (
                         <IonImg
                           className="mdeflex-img-company-watermark"
                           src={memberData.watermarkLogoUrl}
@@ -213,14 +213,14 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       )
                     ) : memberData?.cardLogo &&
                       !isEmpty(memberData.cardLogo) ? (
-                      !isOona && (
+                      memberData.idCardType !== "OONA" && (
                         <IonImg
                           className="mdeflex-img-company-watermark"
                           src={memberData.cardLogo}
                         />
                       )
                     ) : (
-                      !isOona && (
+                      memberData.idCardType !== "OONA" && (
                         <SiteLogo className="mdeflex-img-company-watermark placeholder" />
                       )
                     )}

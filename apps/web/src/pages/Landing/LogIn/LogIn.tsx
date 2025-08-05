@@ -51,17 +51,24 @@ const LogIn = () => {
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
   const { setAppSettings } = useAppSettingsStore();
-  const [renderPage, setRenderPage, emailAddress, notVerified, token] =
-    useLoginStore(
-      (state) => [
-        state.renderPage,
-        state.setRenderPage,
-        state.emailAddress,
-        state.notVerified,
-        state.token,
-      ],
-      shallow
-    );
+  const [
+    renderPage,
+    setRenderPage,
+    emailAddress,
+    notVerified,
+    token,
+    prevEmailAddress,
+  ] = useLoginStore(
+    (state) => [
+      state.renderPage,
+      state.setRenderPage,
+      state.emailAddress,
+      state.notVerified,
+      state.token,
+      state.prevEmailAddress,
+    ],
+    shallow
+  );
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
@@ -274,6 +281,7 @@ const LogIn = () => {
                 triggerBy={ScreenNames.LOGIN}
                 backBtnLabel={LABEL_BACK_TO_LOGIN}
                 handleClickBack={backToLogin}
+                isTimerReset={emailAddress != prevEmailAddress}
               />
             </SwiperSlide>
           </Swiper>
