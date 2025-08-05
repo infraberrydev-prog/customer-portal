@@ -39,7 +39,12 @@
 
       .no-ellipsis {
         flex: 1 1 45%;
+        max-width: 50%;
+      }
+
+      .no-ellipsis.full-width {
         max-width: 100%;
+        flex: 1 1 100%;
       }
     }
   }
