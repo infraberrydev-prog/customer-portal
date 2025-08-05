@@ -131,13 +131,17 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.type === ""
                       ? "Mediflex ID"
+                      : card.type === "OONA"
+                      ? "Oona"
                       : card.description &&
                         !isEmpty(authUser?.employmentInformation)
                       ? card.description
                       : authUser &&
                         authUser?.accountDetails &&
                         authUser?.accountDetails?.payor
-                      ? authUser?.accountDetails?.payor?.description
+                      ? card.type === "PHI"
+                        ? card.description + " ID"
+                        : authUser?.accountDetails?.payor?.description
                       : authUser?.account.name}
                   </IonLabel>
                   {card.dateVerified && (
