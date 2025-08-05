@@ -81,18 +81,14 @@
               border-radius: 10px;
               overflow: hidden;
               min-width: 200px;
-              max-width: 300px;
+              max-width: 250px;
               .mm-id {
+                width: 248px;
                 object-fit: contain;
                 height: 100%;
                 &.landscape {
                   object-fit: cover;
                 }
-              }
-              .mediflex-card-content {
-                width: 100%;
-                min-height: 150px;
-                max-height: 160px;
               }
             }
           }
@@ -180,6 +176,24 @@
       padding-top: 20px;
     }
   }
+
+  &.tablet {
+    .mn-flex.column.gap-8.mn-card.card-padding-24 {
+      .mn-flex.column.gap-16 {
+        .ids-container {
+          .mn-flex.gap-16 {
+            .id-photo {
+              .id-photo-container {
+                min-width: 250px;
+                max-width: 260px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
   &.mobile,
   &.tablet {
     padding-bottom: 0.75rem;
@@ -227,14 +241,10 @@
               height: auto;
               width: 100%;
               .id-photo-container {
-                height: 100%;
-                max-height: 200px;
-                .mediflex-card-content {
-                  min-height: 180px;
-                }
+                height: 150px;
                 .mm-id {
                   &.landscape {
-                    height: 200px;
+                    height: 150px;
                   }
                 }
               }
