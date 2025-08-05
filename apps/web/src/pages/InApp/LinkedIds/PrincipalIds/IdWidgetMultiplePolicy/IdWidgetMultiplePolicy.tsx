@@ -308,6 +308,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.type === ""
                       ? "Mediflex ID"
+                      : card.type === "OONA"
+                      ? "Oona"
                       : card.description &&
                         !isEmpty(authUser?.employmentInformation)
                       ? card.description
@@ -319,6 +321,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                         : authUser?.accountDetails?.payor?.description
                       : authUser?.account.name}
                   </IonLabel>
+
                   <div className="di-verified">
                     Verified
                     <VerifiedIcon className="verified-icon" />
