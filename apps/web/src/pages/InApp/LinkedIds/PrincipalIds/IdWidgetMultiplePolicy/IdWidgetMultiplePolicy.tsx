@@ -6,7 +6,6 @@ import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { iPrincipalMultipleId } from "types/User/users";
-import { maskNumber } from "utils/lib/common";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
@@ -298,7 +297,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   {card.frontIdUrl && !isEmpty(card.frontIdUrl) && (
                     <div className="mm-id-wrapper">
                       <IonImg className="mm-id" src={card.frontIdUrl || ""} />
-                    </div>                    
+                    </div>
                   )}
                 </>
               )}
@@ -336,7 +335,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       value={
                         card.type === ""
                           ? card.accountNumber && !isEmpty(card.accountNumber)
-                            ? maskNumber(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
                           : card.policyNumber && !isEmpty(card.policyNumber)
                           ? card.policyNumber
@@ -344,10 +343,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       }
                     />
                   )}
-                <MNKeyValuePair
-                  keyText={"Card Number"}
-                  value={maskNumber(card.idNo)}
-                />
+                <MNKeyValuePair keyText={"Card Number"} value={card.idNo} />
                 <MNKeyValuePair
                   keyText="Date Verified"
                   value={
