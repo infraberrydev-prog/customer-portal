@@ -132,7 +132,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
       setOtpDigits(Array(6).fill(""));
       setError(false);
     };
-  }, [renderPage, setIsCooldown, isTimerReset, triggerBy]);
+  }, [renderPage, setIsCooldown, isTimerReset]);
 
   useEffect(() => {
     setError(false);
