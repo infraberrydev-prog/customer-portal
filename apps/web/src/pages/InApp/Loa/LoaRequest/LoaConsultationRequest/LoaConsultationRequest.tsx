@@ -28,6 +28,10 @@ import {
 } from "services/loa-reimbursement/loaRequest";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import 
+  MNFormSearchAutoComplete, 
+  { MNFormSearchAutoCompleteProps } 
+from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 
 export interface iLoaRequestForm {
   hospitalName: iFormSearchDropdownProps;
@@ -152,7 +156,7 @@ const LoaConsultationRequest = ({
     isError: isErrorFacilities || isErrorSpecializations || isErrorPhysicians,
   });
 
-  const hospitalNameField: MNFormSelectInputProps = {
+  const hospitalNameField: MNFormSearchAutoCompleteProps = {
     label: "Hospital Name",
     name: "hospitalName",
     type: "text",
@@ -312,7 +316,7 @@ const LoaConsultationRequest = ({
       <div className="mn-flex gap-16 column">
         <FormProvider {...useFormMethods}>
           <div className="mn-flex gap-24 column">
-            <MNFormSelectInput {...hospitalNameField} />
+            <MNFormSearchAutoComplete {...hospitalNameField} />
             <MNFormSelectInput {...specializationField} />
             <MNFormSelectInput {...physicianField} />
             {/* <MNFormDateInputV2

@@ -108,3 +108,11 @@ ion-popover.mn-select-popover {
     font-style: italic;
   }
 }
+
+ion-radio,
+ion-radio .label-text,
+ion-radio::part(container),
+ion-radio::part(label),
+ion-radio::part(native) {
+  white-space: normal;
+}
