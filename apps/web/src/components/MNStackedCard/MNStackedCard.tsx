@@ -16,7 +16,7 @@ import { includes } from "lodash";
 import { Fragment } from "react";
 import {
   formatCardNumberSpace,
-  maskNumber,
+
   // formatToTitleCase,
 } from "../../utils/lib/common";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
@@ -232,7 +232,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       >
                         {isOona
                           ? formatCardNumberSpace(memberData?.cardNumber ?? "")
-                          : maskNumber(memberData?.cardNumber ?? "")}
+                          : memberData?.cardNumber ?? ""}
                       </IonLabel>
                       <IonLabel className="member-id-name">
                         {memberData?.nameOnCard?.toUpperCase() ?? ""}
@@ -244,7 +244,11 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       </IonLabel>
                     )}
                     {memberData?.accountType === "Dependent" && (
-                      <IonLabel className={`member-id-org-name principal ${memberData.idCardType === "OONA" ? "oona" : ""}`}>
+                      <IonLabel
+                        className={`member-id-org-name principal ${
+                          memberData.idCardType === "OONA" ? "oona" : ""
+                        }`}
+                      >
                         {`PRINCIPAL: 
                           ${memberData?.principalName?.toUpperCase() ?? "-"}
                         `}

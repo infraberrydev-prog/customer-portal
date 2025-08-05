@@ -7,7 +7,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 import { iDependentId } from "types/User/users";
-import { copyToClipboard, maskNumber } from "utils/lib/common";
+import { copyToClipboard } from "utils/lib/common";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useMutation } from "@tanstack/react-query";
 import { dependentIdGenerateToken } from "services/dependentId";
@@ -57,13 +57,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
+        showDialog({
+          dialogComponent: (
             <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
         });
       }
     },
@@ -183,15 +184,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                             : card.accountName ||
                               (card.accountNumber &&
                                 !isEmpty(card.accountNumber))
-                            ? maskNumber(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
                         }
                       />
                     ))}
-                <MNKeyValuePair
-                  keyText={"Card Number"}
-                  value={maskNumber(card.idNo)}
-                />
+                <MNKeyValuePair keyText={"Card Number"} value={card.idNo} />
                 <MNKeyValuePair
                   keyText="Date Verified"
                   value={

@@ -14,7 +14,6 @@ import { MNIWatermark, CardLogo } from "../../../../../assets";
 import { includes } from "lodash";
 import { MemberDataForm } from "./provider";
 import {
-  maskNumber,
   //formatCardNumber,
   formatCardNumberSpace,
   // formatToTitleCase,
@@ -117,7 +116,7 @@ const MemberCard = ({
             {data.cardNumber
               ? type === "OONA"
                 ? formatCardNumberSpace(data.showID ?? data.cardNumber)
-                : maskNumber(data.cardNumber)
+                : data.cardNumber
               : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
@@ -139,7 +138,11 @@ const MemberCard = ({
         {type === "OONA" &&
           (data?.accountType === "Dependent" ||
             authUser?.accountDetails?.accountType === "Dependent") && (
-            <IonLabel className={`member-id-company-name principal ${type === "OONA" ? "oona" : ""}`}>
+            <IonLabel
+              className={`member-id-company-name principal ${
+                type === "OONA" ? "oona" : ""
+              }`}
+            >
               {`PRINCIPAL: ${data?.principalName?.toUpperCase() ?? "-"}`}
             </IonLabel>
           )}
