@@ -114,9 +114,7 @@ const MemberCard = ({
             className={type === "OONA" ? "member-id oona" : "member-id"}
           >
             {data.cardNumber
-              ? type === "OONA"
-                ? formatCardNumberSpace(data.showID ?? data.cardNumber)
-                : data.cardNumber
+              ? formatCardNumberSpace(data.showID ?? data.cardNumber)
               : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">

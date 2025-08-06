@@ -230,9 +230,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       <IonLabel
                         className={isOona ? `member-id oona` : `member-id`}
                       >
-                        {isOona
-                          ? formatCardNumberSpace(memberData?.cardNumber ?? "")
-                          : memberData?.cardNumber ?? ""}
+                        {formatCardNumberSpace(memberData?.cardNumber ?? "")}
                       </IonLabel>
                       <IonLabel className="member-id-name">
                         {memberData?.nameOnCard?.toUpperCase() ?? ""}
