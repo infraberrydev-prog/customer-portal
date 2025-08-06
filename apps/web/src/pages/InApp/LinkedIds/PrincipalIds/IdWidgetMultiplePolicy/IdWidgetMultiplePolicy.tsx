@@ -17,6 +17,7 @@ import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/stor
 // import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
+import { formatCardNumberSpace } from "utils/lib/common";
 
 interface IdWidgetProps {
   cards: iPrincipalMultipleId[];
@@ -346,7 +347,14 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       }
                     />
                   )}
-                <MNKeyValuePair keyText={"Card Number"} value={card.idNo} />
+                <MNKeyValuePair
+                  keyText={"Card Number"}
+                  value={
+                    card.type !== "PHI"
+                      ? formatCardNumberSpace(card.idNo)
+                      : card.idNo
+                  }
+                />
                 <MNKeyValuePair
                   keyText="Date Verified"
                   value={

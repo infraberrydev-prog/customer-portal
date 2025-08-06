@@ -22,6 +22,8 @@ import DependentCardDetails, {
 } from "../DependentCardDetails/DependentCardDetails";
 import { AxiosError } from "axios";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import { formatCardNumberSpace } from "utils/lib/common";
+
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface IdWidgetProps {
@@ -190,7 +192,10 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                         }
                       />
                     ))}
-                <MNKeyValuePair keyText={"Card Number"} value={card.idNo} />
+                <MNKeyValuePair
+                  keyText={"Card Number"}
+                  value={formatCardNumberSpace(card.idNo)}
+                />
                 <MNKeyValuePair
                   keyText="Date Verified"
                   value={
