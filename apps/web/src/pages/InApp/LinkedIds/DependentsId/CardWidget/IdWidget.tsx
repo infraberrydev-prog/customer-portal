@@ -136,14 +136,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       : card.description &&
                         !isEmpty(authUser?.employmentInformation)
                       ? card.description
-                      : authUser &&
-                        authUser?.accountDetails &&
-                        authUser?.accountDetails?.payor
-                      ? card.type === "PHI"
-                        ? card.description + " ID"
-                        : authUser?.accountDetails?.payor?.description
+                      : authUser?.accountDetails?.payor
+                      ? authUser.accountDetails.payor.description
                       : authUser?.account.name}
                   </IonLabel>
+
                   {card.dateVerified && (
                     <div className="di-verified">
                       Verified
