@@ -7,7 +7,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMNDialogStore } from "components/MNDialog/store";
 import ROUTES_URL from "routes/constants/routes";
 import { iDependentId } from "types/User/users";
-import { copyToClipboard, maskNumber } from "utils/lib/common";
+import { copyToClipboard } from "utils/lib/common";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useMutation } from "@tanstack/react-query";
 import { dependentIdGenerateToken } from "services/dependentId";
@@ -22,6 +22,8 @@ import DependentCardDetails, {
 } from "../DependentCardDetails/DependentCardDetails";
 import { AxiosError } from "axios";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import { formatCardNumberSpace } from "utils/lib/common";
+
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 
 interface IdWidgetProps {
@@ -57,13 +59,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
+        showDialog({
+          dialogComponent: (
             <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
         });
       }
     },
@@ -130,15 +133,16 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.type === ""
                       ? "Mediflex ID"
+                      : card.type === "OONA"
+                      ? "Oona"
                       : card.description &&
                         !isEmpty(authUser?.employmentInformation)
                       ? card.description
-                      : authUser &&
-                        authUser?.accountDetails &&
-                        authUser?.accountDetails?.payor
-                      ? authUser?.accountDetails?.payor?.description
+                      : authUser?.accountDetails?.payor
+                      ? authUser.accountDetails.payor.description
                       : authUser?.account.name}
                   </IonLabel>
+
                   {card.dateVerified && (
                     <div className="di-verified">
                       Verified
@@ -183,14 +187,14 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                             : card.accountName ||
                               (card.accountNumber &&
                                 !isEmpty(card.accountNumber))
-                            ? maskNumber(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
                         }
                       />
                     ))}
                 <MNKeyValuePair
                   keyText={"Card Number"}
-                  value={maskNumber(card.idNo)}
+                  value={formatCardNumberSpace(card.idNo)}
                 />
                 <MNKeyValuePair
                   keyText="Date Verified"

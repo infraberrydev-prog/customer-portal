@@ -8,7 +8,11 @@ import { QRCodeSVG } from "qrcode.react";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { formatCardNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
+import {
+  formatCardNumber,
+  formatToTitleCase,
+  maskNumber,
+} from "utils/lib/common";
 import { isPlanCancelled } from "utils/lib/planUtils";
 import isEmpty from "lodash/isEmpty";
 import ROUTES_URL from "routes/constants/routes";
@@ -37,10 +41,15 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 value={`${APP_URL}${ROUTES_URL.member.certificate
                   .replace(/^\//, "")
                   .replace(":id", data.id)}`}
-                imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
+                imageSettings={{
+                  src: Logo,
+                  height: 10,
+                  width: 50,
+                  excavate: true,
+                }}
                 size={90}
               ></QRCodeSVG>
-            </div>          
+            </div>
           </div>
           <div className="mn-vmc-card-info">
             <div className="mn-vmc-personal-card-info">
@@ -94,9 +103,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 icon={isVisible ? eyeOutline : eyeOffOutline}
               />
             </IonLabel>
-            <IonLabel className="mn-vmc-member-id-label">
-              Card Number
-            </IonLabel>
+            <IonLabel className="mn-vmc-member-id-label">Card Number</IonLabel>
           </div>
         </div>
         <div className="mn-vmc-details-body">
@@ -105,7 +112,12 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
               value={`${APP_URL}${ROUTES_URL.member.certificate
                 .replace(/^\//, "")
                 .replace(":id", data.id)}`}
-              imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
+              imageSettings={{
+                src: Logo,
+                height: 10,
+                width: 50,
+                excavate: true,
+              }}
               size={200}
             ></QRCodeSVG>
           </div>
@@ -201,9 +213,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={
-                      data?.maximumCoverageLimit ?? "-"
-                    }
+                    value={data?.maximumCoverageLimit ?? "-"}
                   />
                 </div>
               </div>
