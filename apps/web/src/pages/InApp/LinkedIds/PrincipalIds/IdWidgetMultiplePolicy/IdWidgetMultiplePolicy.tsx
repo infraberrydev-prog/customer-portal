@@ -6,7 +6,6 @@ import { useBreakpoint } from "utils/global";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { iPrincipalMultipleId } from "types/User/users";
-import { maskNumber } from "utils/lib/common";
 import dayjs from "dayjs";
 import { isEmpty } from "lodash";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
@@ -18,6 +17,7 @@ import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/stor
 // import { useMNPagination } from "utils/hooks/useMNPagination";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
+import { formatCardNumberSpace } from "utils/lib/common";
 
 interface IdWidgetProps {
   cards: iPrincipalMultipleId[];
@@ -298,7 +298,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   {card.frontIdUrl && !isEmpty(card.frontIdUrl) && (
                     <div className="mm-id-wrapper">
                       <IonImg className="mm-id" src={card.frontIdUrl || ""} />
-                    </div>                    
+                    </div>
                   )}
                 </>
               )}
@@ -309,6 +309,8 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.type === ""
                       ? "Mediflex ID"
+                      : card.type === "OONA"
+                      ? "Oona"
                       : card.description &&
                         !isEmpty(authUser?.employmentInformation)
                       ? card.description
@@ -320,6 +322,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                         : authUser?.accountDetails?.payor?.description
                       : authUser?.account.name}
                   </IonLabel>
+
                   <div className="di-verified">
                     Verified
                     <VerifiedIcon className="verified-icon" />
@@ -336,7 +339,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       value={
                         card.type === ""
                           ? card.accountNumber && !isEmpty(card.accountNumber)
-                            ? maskNumber(card.accountNumber)
+                            ? card.accountNumber
                             : "-"
                           : card.policyNumber && !isEmpty(card.policyNumber)
                           ? card.policyNumber
@@ -346,7 +349,11 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   )}
                 <MNKeyValuePair
                   keyText={"Card Number"}
-                  value={maskNumber(card.idNo)}
+                  value={
+                    card.type !== "PHI"
+                      ? formatCardNumberSpace(card.idNo)
+                      : card.idNo
+                  }
                 />
                 <MNKeyValuePair
                   keyText="Date Verified"
