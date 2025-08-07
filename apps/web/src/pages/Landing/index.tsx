@@ -1,4 +1,5 @@
 import "./Landing.scss";
+import { useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import React, {
   FC,
@@ -10,7 +11,7 @@ import React, {
 } from "react";
 import useMNGoogleAnalyticsTracker from "src/utils/hooks/useMNGoogleAnalyticsTracker";
 import { usePageStore } from "../../stores/global/page";
-import { IonContent, IonPage, isPlatform } from "@ionic/react";
+import { IonContent, IonPage, IonSpinner, isPlatform } from "@ionic/react";
 import Header from "../../components/public/Header/Header";
 
 import { MNDialog } from "../../components/MNDialog/MNDialog";
@@ -54,6 +55,7 @@ const Landing: FC<iLanding> = ({ children }) => {
   const { setAppSettings } = useAppSettingsStore();
   const { hostNamePrefix } = useSubdomainValidator();
   const { setIsOona, cleanUpSubdomain } = useSubdomainStore();
+  const [isLoading, setIsLoading] = useState(true);
 
   const checkingOona = () => {
     cleanUpSubdomain();
@@ -65,18 +67,24 @@ const Landing: FC<iLanding> = ({ children }) => {
 
   const fetchConfig = async () => {
     // const hostname = "uat-oona-insurance-customer";
-    for (const key in subdomains) {
-      if (hostNamePrefix?.includes(key)) {
-        const config = await handleGetAppConfig(subdomains[key]);
-        if (config) {
-          setAppSettings(config);
-          console.log(hostNamePrefix);
+    try {
+      for (const key in subdomains) {
+        if (hostNamePrefix?.includes(key)) {
+          const config = await handleGetAppConfig(subdomains[key]);
+          if (config) {
+            setAppSettings(config);
+            console.log(hostNamePrefix);
+          }
+          break;
         }
-        break;
       }
-    }
-    checkingOona();
-    // setIsOona(true);   // testing Oona domain
+      checkingOona();
+      // setIsOona(true);   // testing Oona domain
+    } catch (error) {
+      console.error("Error fetching app config:", error);
+    } finally {
+      setIsLoading(false);
+    }    
   };
 
   useEffect(() => {
@@ -94,24 +102,31 @@ const Landing: FC<iLanding> = ({ children }) => {
   }, [location, contentRef]);
 
   // const validSubDomain = KeyValuePair.some(slug) => urlHostname.includes(slug);
-
-  return (
-    <IonPage className="landing-page">
-      <IonContent ref={contentRef} scrollY={true} scrollEvents={true}>
-        <Header
-          pageRef={contentRef as MutableRefObject<HTMLIonContentElement>}
-          hideItems={isSetNewPassword}
-        />
-        {!isPlatform("mobileweb") && !isPlatform("desktop") ? ( // if Mobile build display Login screen only, like usual app
-          <Navigate to={ROUTES_URL.logIn} replace />
-        ) : (
-          children
-        )}
-        <Suspense fallback={<></>}>{!isSetNewPassword && <Footer />}</Suspense>
-      </IonContent>
-      <MNDialog />
-    </IonPage>
-  );
+  if (isLoading) {
+    return (
+      <div className="landing-page center-spinner">
+        <IonSpinner color="primary" />
+      </div>
+    )
+  } else {
+    return (
+      <IonPage className="landing-page">
+        <IonContent ref={contentRef} scrollY={true} scrollEvents={true}>
+          <Header
+            pageRef={contentRef as MutableRefObject<HTMLIonContentElement>}
+            hideItems={isSetNewPassword}
+          />
+          {!isPlatform("mobileweb") && !isPlatform("desktop") ? ( // if Mobile build display Login screen only, like usual app
+            <Navigate to={ROUTES_URL.logIn} replace />
+          ) : (
+            children
+          )}
+          <Suspense fallback={<></>}>{!isSetNewPassword && <Footer />}</Suspense>
+        </IonContent>
+        <MNDialog />
+      </IonPage>
+    );
+  }
 };
 
 export default Landing;
