@@ -559,3 +559,10 @@ export interface LoginCredentialsData {
   mother_maiden_last_name?: string;
   mobile_no?: string;
 }
+
+export interface iDependentIdGenerateToken {
+  success: boolean;
+  message: string;
+  dependent_token: string;
+  dependent_token_expiry: string;
+}
