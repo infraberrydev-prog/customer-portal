@@ -232,7 +232,7 @@ const MemberVerifyAnId = () => {
 
       if (idDetails) {
         resetField("idNumber", {
-          defaultValue: formatPhicNumber(idDetails.idNo),
+          defaultValue: formatPhicNumber(idDetails.cardNumber),
         });
       }
     }

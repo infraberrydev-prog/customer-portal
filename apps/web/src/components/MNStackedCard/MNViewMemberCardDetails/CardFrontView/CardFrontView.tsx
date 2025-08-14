@@ -6,8 +6,6 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { QRCodeSVG } from "qrcode.react";
 import { useAuthStore } from "stores/global/auth";
-import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import {
   formatCardNumber,
   formatToTitleCase,
@@ -23,8 +21,6 @@ const APP_URL = import.meta.env.VITE_APP_URL;
 
 const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
-  const { isOona } = useSubdomainStore();
   const [isVisible, setIsVisible] = useState(false);
 
   const toggleVisibility = () => {
@@ -34,49 +30,45 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   if (data.idCardType === "mediflex") {
     return (
       <div className="mn-vmc-card-front non-payor">
-        <div className="mn-flex row">
-          <div className="mn-vmc-details-body non-payor">
-            <div className="mn-vmc-qr-card">
-              <QRCodeSVG
-                value={`${APP_URL}${ROUTES_URL.member.certificate
-                  .replace(/^\//, "")
-                  .replace(":id", data.id)}`}
-                imageSettings={{
-                  src: Logo,
-                  height: 10,
-                  width: 50,
-                  excavate: true,
-                }}
-                size={90}
-              ></QRCodeSVG>
-            </div>
-          </div>
-          <div className="mn-vmc-card-info">
-            <div className="mn-vmc-personal-card-info">
-              <IonLabel className="mn-vmc-member-name non-payor">
-                {formatToTitleCase(data.nameOnCard)}
-              </IonLabel>
+        <div className="mn-vmc-card-info">
+          <div className="mn-vmc-personal-card-info">
+            <IonLabel className="mn-vmc-member-name non-payor">
+              {formatToTitleCase(data.nameOnCard)}
+            </IonLabel>
 
-              <IonLabel className="mn-vmc-member-id">
-                <span>
-                  {isVisible
-                    ? formatCardNumber(data.cardNumber || "")
-                    : maskNumber(data.cardNumber || "")}
-                </span>
+            <IonLabel className="mn-vmc-member-id">
+              <span>
+                {isVisible
+                  ? formatCardNumber(data.cardNumber || "")
+                  : maskNumber(data.cardNumber || "")}
+              </span>
 
-                <IonIcon
-                  className="mn-vmc-member-eye-icon"
-                  onClick={toggleVisibility}
-                  icon={isVisible ? eyeOutline : eyeOffOutline}
-                />
-              </IonLabel>
-              <IonLabel className="mn-vmc-member-id-label">
-                Card Number
-              </IonLabel>
-            </div>
+              <IonIcon
+                className="mn-vmc-member-eye-icon"
+                onClick={toggleVisibility}
+                icon={isVisible ? eyeOutline : eyeOffOutline}
+              />
+            </IonLabel>
+            <IonLabel className="mn-vmc-member-id-label">
+              Card Number
+            </IonLabel>
           </div>
         </div>
         <div className="mn-vmc-details-body">
+          <div className="mn-vmc-qr-card">
+            <QRCodeSVG
+              value={`${APP_URL}${ROUTES_URL.member.certificate
+                .replace(/^\//, "")
+                .replace(":id", data.id)}`}
+              imageSettings={{
+                src: Logo,
+                height: 10,
+                width: 50,
+                excavate: true,
+              }}
+              size={120}
+            ></QRCodeSVG>
+          </div>
           <PersonalInfo />
         </div>
       </div>
@@ -140,15 +132,17 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 </div>
               </div>
               <div className="verification-cntr">
-                {!isEmpty(memberAccountDetails?.signature) && !isOona && (
-                  <div className="e-signature-cntr">
-                    <IonImg
-                      className="e-sign-photo"
-                      src={memberAccountDetails?.signature}
-                    />
-                    <div className="e-sign-label">E-signature of Member</div>
-                  </div>
-                )}
+                {!isEmpty(data.eSign) && 
+                  data.idCardType.toLowerCase() === "oona" && (
+                    <div className="e-signature-cntr">
+                      <IonImg
+                        className="e-sign-photo"
+                        src={data.eSign}
+                      />
+                      <div className="e-sign-label">E-signature of Member</div>
+                    </div>
+                  )
+                }
               </div>
             </>
           )}
@@ -157,7 +151,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           <IonLabel className="mn-vmc-details-title">
             Benefits Information
           </IonLabel>
-          {data.payorType === "OONA" ? (
+          {data.idCardType.toLowerCase() === "oona" ? (
             <>
               <div className="mn-flex wrap fields">
                 <KeyValuePair
@@ -323,7 +317,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                   <KeyValuePair
                     keyText="Organization Name"
                     className="no-ellipsis"
-                    value={authUser?.account.name || "--"}
+                    value={authUser?.account.name || "-"}
                   />
                 </div>
               </div>

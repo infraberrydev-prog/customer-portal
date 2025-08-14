@@ -16,7 +16,7 @@ import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimburse
 import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
-import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { formatToTitleCase } from "utils/lib/common";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { AxiosError } from "axios";
@@ -39,7 +39,7 @@ const ReimbursementConfirmDetails = ({
 
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-  const memberData = useMemberData() as MemberDataForm;
+  const memberData = useMediflexData() as MemberDataForm;
   const { showDialog } = useMNDialogStore();
 
   const { 

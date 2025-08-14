@@ -1,29 +1,29 @@
-import { IonLabel, IonSpinner } from "@ionic/react";
 import "./DependentsId.scss";
+import { FC, useMemo } from "react";
+import { IonLabel, IonSpinner } from "@ionic/react";
+import { NoIDsIcon } from "assets";
 import { useQuery } from "@tanstack/react-query";
 import { useAuthStore } from "../../../../stores/global/auth";
-import { getMemberDependents } from "../../../../services/kpp/members";
 import { useIdWidgetStore } from "../IdWidget/useIdWidgetStore";
+import { useMemberDependentsStore } from "./useDependentsStore";
+import { useBreakpoint } from "utils/global";
+import { getMemberDependents } from "services/kpp/members";
 import { RENDER_PAGE_IDS } from "../IdWidget/config";
 import { isEmpty } from "lodash";
+import { iMemberLinkedId } from "types/User/users";
 import IdWidget from "./CardWidget/IdWidget";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 // import MNPagination from "../../../../components/MNPagination/MNPagination";
 // import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
-// import { useEffect, useMemo } from "react";
-import { NoIDsIcon } from "../../../../assets";
-import { useBreakpoint } from "../../../../utils/global";
-import { iDependentId, iMemberLinkedId } from "types/User/users";
-import { FC, useMemo } from "react";
-import { useMemberDependentsStore } from "./useDependentsStore";
-// import { iDepedentLinkedId } from "../../../../types/User/users";
 
 interface DependentIdsProps {
   verifiedIds?: iMemberLinkedId[];
 }
 
-const DependentsId: FC<DependentIdsProps> = ({ verifiedIds }) => {
+const DependentsId: FC<DependentIdsProps> = () => {
   const { authUser, isPayor } = useAuthStore();
-  const { setDependents } = useMemberDependentsStore();
+  const { setDependents, setDependentMemberCardDetails } = useMemberDependentsStore();
   const breakpoint = useBreakpoint();
   // const {
   //   page,
@@ -45,7 +45,6 @@ const DependentsId: FC<DependentIdsProps> = ({ verifiedIds }) => {
       const response = await getMemberDependents({
         principalExternalId: authUser?.profile?.id ?? "",
       });
-
       setDependents(response);
       return response;
     },
@@ -68,114 +67,105 @@ const DependentsId: FC<DependentIdsProps> = ({ verifiedIds }) => {
   //     : [];
   // }, [page, dependentDataResp]);
 
-  const newPaginatedIds = useMemo(() => {
+  const dependentPayorIds = useMemo(() => {
     if (!dependentDataResp?.payorId || isEmpty(dependentDataResp?.payorId)) {
       return [];
-    }
+    } else {
+      const transformedDependentPayorIds =
+        dependentDataResp.payorId.map((payor): MemberDataForm => ({
+          faceUrl: "",
+          id: payor.memberInfo.externalId,
+          cardNumber: payor.cardNumber, // to change mapping
+          gender: payor.memberInfo.gender,
+          dateOfBirth: payor?.memberInfo?.dateOfBirth,
+          eSign: "",
+          accountNumber: "",
+          cardLogo: payor.cardLogo, // to change mapping
+          cardBackground: payor.cardBackground, // to change mapping
+          cardWatermark: "", // to change mapping
+          dateCreated: payor.dateIssued,
+          dateVerified: payor.dateIssued,
+          isVerified: true,
+          accountType: payor.benefitsInformation?.accountType,
+          principalName: payor.benefitsInformation?.principalName ?? "",
+          policyNumber: payor.benefitsInformation?.policyNo,
+          nameOnCard: payor.memberInfo.nameOnCard,
+          coverageStartDate: payor.benefitsInformation?.coverageStartDate,
+          coverageEndDate: payor.benefitsInformation?.coverageEndDate,
+          statusMovementDate: payor.benefitsInformation?.statusMovementDate,
+          maximumCoverageLimit: payor.benefitsInformation?.maximumCoverageLimit,
+          relationship: payor.benefitsInformation?.relationship ?? "",
+          dependents: payor.benefitsInformation?.dependents,
+          plan: {
+            code: payor.benefitsInformation?.plan.code,
+            description: payor.benefitsInformation?.plan.description,
+            addOn: payor.benefitsInformation?.plan.addOn,
+          },
+          type: "MemberCard" as CardTypes,
+          idCardType: payor.type,
+          status: payor.benefitsInformation?.status,
+        }));
 
-    // const paginatedPayorIds = resDigitalId.payorId.slice(
-    //   (page - 1) * 3,
-    //   page * 3
-    // );
-
-    // Transform iPayorIdInfo[] to iPrincipalMultipleId[]
-    const transformedDataForPayorId: iDependentId[] =
-      dependentDataResp.payorId.map((payorInfo) => ({
-        nameOnCard: payorInfo.memberInfo.nameOnCard,
-        accountName: "",
-        // accountNumber: payorInfo.accountNumber || "",
-        accountNumber: "",
-        policyNumber: payorInfo.benefitsInformation?.policyNo || "",
-        type: payorInfo.type || "",
-        description: "",
-        idNo: payorInfo.cardNumber || "",
-        id: payorInfo.memberInfo.externalId || "",
-        dateVerified: payorInfo.dateIssued || "",
-        // dateCreated: payorInfo.dateCreated || "",
-        dateCreated: "",
-        //frontIdUrl: payorInfo.frontIdUrl || "",
-        frontIdUrl: "",
-        // backIdUrl: payorInfo.backIdUrl || "",
-        backIdUrl: "",
-        isVerified: true,
-        cardLogo: payorInfo.cardLogo || "",
-        cardBackground: payorInfo.cardBackground || "",
-        principalName: payorInfo.benefitsInformation.principalName || "",
-        idCardType: payorInfo.type,
-      }));
-
-    return transformedDataForPayorId;
+      return transformedDependentPayorIds;
+      }    
   }, [dependentDataResp?.payorId]);
 
-  const transformedDataForMediflexId: iDependentId[] = useMemo(() => {
+  const dependentMediflexIds = useMemo(() => {
     if (!dependentDataResp?.mediflexId) {
       return [];
+    } else {
+      const transformedDependentMediflexIds =
+        dependentDataResp.mediflexId.map((mediflexId): MemberDataForm => ({
+          faceUrl: authUser?.biometrics?.faceBiometricsUrl ?? "",
+          id: mediflexId?.personalInfo?.externalId,
+          cardNumber: mediflexId?.cardNumber, // to change mapping
+          gender: mediflexId?.personalInfo?.gender,
+          dateOfBirth: mediflexId?.personalInfo?.dateOfBirth,
+          currStreetAddress: mediflexId?.personalInfo.streetAddress,
+          currBarangay: mediflexId?.personalInfo.barangay,
+          currCityMunicipality: mediflexId?.personalInfo.cityMunicipality,
+          currProvince: mediflexId?.personalInfo.province,
+          emailAddress: mediflexId?.personalInfo?.email,
+          mobileNumber: mediflexId?.personalInfo?.mobileNo,
+          eSign: "",
+          employmentCompany: "", // waiting for BE adjustment
+          employeeNumber: mediflexId?.employmentInfo?.employeeNo || "",
+          employeePosition: mediflexId?.employmentInfo?.position || "",
+          employeeTin: "",
+          dateHired: mediflexId?.employmentInfo?.hireDate || "",
+          employmentType: "", // waiting for BE adjustment
+          orgContactNumber: mediflexId?.employmentInfo?.orgContactNo|| "",
+          orgAddress: mediflexId?.employmentInfo?.orgAddress || "",
+          authorizedESig: "",
+          authorizedSignatory: mediflexId?.employmentInfo?.authorizedSignatory || "",
+          cardLogo: mediflexId?.cardLogo, // to change mapping
+          cardBackground: mediflexId.cardBackground, // to change mapping
+          cardWatermark: "", // to change mapping
+          emergencyName: mediflexId?.emergencyInfo?.name || "",
+          emergencyAddress: mediflexId?.emergencyInfo?.address || "",
+          emergencyMobileNumber: mediflexId?.emergencyInfo?.mobileNo || "",
+          dateCreated: mediflexId.dateIssued,
+          dateVerified: mediflexId.dateIssued,
+          isVerified: true,
+          accountType: "Dependent",
+          nameOnCard: mediflexId.personalInfo.nameOnCard,
+          type: "MemberCard" as CardTypes, // "MemberCard" vs "OtherCard"
+          idCardType: mediflexId.type, // "mediflex"
+      }));
+
+      return transformedDependentMediflexIds;
     }
-
-    // Check if mediflexId is an array, if not wrap it in an array
-    // const mediflexArray = Array.isArray(resDigitalId.mediflexId)
-    //   ? resDigitalId.mediflexId
-    //   : [resDigitalId.mediflexId];
-
-    const mediflexArray = dependentDataResp.mediflexId;
-
-    return mediflexArray.map((mediflexInfo) => ({
-      nameOnCard: mediflexInfo.personalInfo.nameOnCard,
-      accountName: "",
-      // accountNumber: payorInfo.accountNumber || "",
-      accountNumber: mediflexInfo.cardNumber,
-      policyNumber: "",
-      type: "",
-      description: "",
-      idNo: mediflexInfo.cardNumber || "",
-      id: mediflexInfo.personalInfo.externalId || "",
-      dateVerified: mediflexInfo.dateIssued || "",
-      // dateCreated: payorInfo.dateCreated || "",
-      dateCreated: "",
-      //frontIdUrl: payorInfo.frontIdUrl || "",
-      frontIdUrl: "",
-      // backIdUrl: payorInfo.backIdUrl || "",
-      backIdUrl: "",
-      isVerified: true,
-      cardLogo: mediflexInfo.cardLogo || "",
-      cardBackground: mediflexInfo.cardBackground || "",
-      idCardType: mediflexInfo.type,
-    }));
   }, [dependentDataResp?.mediflexId]);
 
-  // const combinedIds = useMemo(() => {
-  //   return !isPayor
-  //     ? [...transformedDataForMediflexId, ...newPaginatedIds]
-  //     : newPaginatedIds;
-  // }, [isPayor, newPaginatedIds, transformedDataForMediflexId]);
-
   const combinedIds = useMemo(() => {
-    const transformedVerifiedIds =
-      verifiedIds?.map((id) => ({
-        nameOnCard: id.description || "",
-        accountName: "",
-        accountNumber: "",
-        policyNumber: id.policyNumber || "",
-        type: id.type || "",
-        description: id.description || "",
-        idNo: id.idNo || "",
-        id: id.id || "",
-        dateVerified: id.dateVerified || "",
-        dateCreated: id.dateCreated || "",
-        frontIdUrl: id.frontIdUrl || "",
-        backIdUrl: id.backIdUrl || "",
-        isVerified: true,
-        principalName: id.principalName || "",
-      })) || [];
-
-    return !isPayor
-      ? [
-          ...transformedDataForMediflexId,
-          ...newPaginatedIds,
-          ...transformedVerifiedIds,
-        ]
-      : [...[...newPaginatedIds, ...transformedVerifiedIds]];
-  }, [isPayor, newPaginatedIds, transformedDataForMediflexId, verifiedIds]);
+    setDependentMemberCardDetails(
+      isPayor
+      ? [...dependentPayorIds]
+      : [...dependentMediflexIds, ...dependentPayorIds]);
+    return isPayor
+      ? [...dependentPayorIds]
+      : [...dependentMediflexIds, ...dependentPayorIds];
+  }, [isPayor, dependentMediflexIds, dependentPayorIds]);
 
   return (
     <div className={`di-slide-container ${breakpoint}`}>

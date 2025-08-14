@@ -1,0 +1,62 @@
+.share-digital-id-dialog {
+  padding: 24px;
+
+  .main-content {
+    font-size: 14px;
+    line-height: 24px;
+    gap: 12px;
+
+    .copy-url-content {
+      display: flex;
+      padding: 8px;
+      align-items: center;
+      flex: 1 0 0;
+      border-radius: 8px;
+      background: #f6f7f7;
+      gap: 8px;
+
+      .link-icon {
+        flex-shrink: 0;
+      }
+
+      .url {
+        width: 208px;
+        overflow: hidden;
+        color: #a3a7ab;
+        text-align: center;
+        font-weight: 400;
+        line-height: 20px;
+
+        input {
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          width: 100%;
+          background-color: unset;
+          outline: none;
+          border: none;
+          padding: 0px;
+        }
+      }
+
+      .mn-discard-id-btn {
+        width: 70px;
+        margin: 0px;
+        --background-hover-opacity: 0;
+        --background: #00adee;
+      }
+    }
+  }
+
+  .center-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: unset;
+    width: unset;
+  }
+
+  &.mobile {
+    padding: 16px;
+    width: 100%;
+  }
+}
