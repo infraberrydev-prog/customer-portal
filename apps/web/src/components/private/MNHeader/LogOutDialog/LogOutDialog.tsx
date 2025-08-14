@@ -17,6 +17,7 @@ import { InfoBlueCircleIcon } from "../../../../assets";
 import { IonLabel } from "@ionic/react";
 import { useAppSettingsStore } from "../../../../stores/global/appSettings";
 import { useMemberCoverageStore } from "stores/global/memberCoverages";
+import { queryClient } from "routes/RouterQuery";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -38,6 +39,7 @@ const LogOutDialog = () => {
     localStorage.removeItem("authUser");
     localStorage.clear();
     hideDialog();
+    queryClient.clear();
     goTo(ROUTES_URL.logIn, -1);
   };
 
