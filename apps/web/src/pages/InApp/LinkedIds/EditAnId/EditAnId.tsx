@@ -100,7 +100,7 @@ const EditAnId = () => {
             ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
             : "",
       },
-      idNumber: memberEditIdDetails?.idNo ?? "",
+      idNumber: memberEditIdDetails?.cardNumber ?? "",
       idPhotoFront: memberEditIdDetails?.frontIdUrl
         ? memberEditIdDetails?.frontIdUrl
         : undefined,

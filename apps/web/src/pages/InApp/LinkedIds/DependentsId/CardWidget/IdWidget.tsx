@@ -3,23 +3,23 @@ import { memo } from "react";
 import { IonLabel } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { iDependentId } from "types/User/users";
-import MemberCard from "../../../Home/EmployeeView/MemberCard/MemberCard";
+import { isEmpty } from "lodash";
+import { formatCardNumberSpace } from "utils/lib/common";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { DEFAULT_DATE_FORMAT } from "../../../../../utils/lib/validations";
 import dayjs from "dayjs";
+import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNActionCell from "../../../../../components/Table/MNActionCell/MNActionCell";
-import { isEmpty } from "lodash";
-import { useAuthStore } from "../../../../../stores/global/auth";
 import DependentCardDetails, {
   iDependentCardThumbnail,
 } from "../DependentCardDetails/DependentCardDetails";
-import { formatCardNumberSpace } from "utils/lib/common";
 import ShareDigitalIdDialog from "../ShareDigitalIdDialog/ShareDigitalIdDialog";
 
 interface IdWidgetProps {
-  cards: iDependentId[];
+  cards: MemberDataForm[];
 }
 
 const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
@@ -34,7 +34,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
           cards={
             cards.map((card) => {
               return {
-                frontSrc: card.frontIdUrl ?? "",
+                frontSrc: "",
                 type: "DependentCard",
                 data: card,
                 idCardType: card.idCardType,
@@ -63,39 +63,35 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
               <MemberCard
                 data={{
                   nameOnCard: card?.nameOnCard,
-                  cardNumber: card?.idNo,
+                  cardNumber: card?.cardNumber,
                   principalName: card?.principalName,
                   policyNumber: card?.policyNumber,
                   accountType: "Dependent",
                   cardLogo: card?.cardLogo,
                   cardBackground: card?.cardBackground,
-                  watermarkLogoUrl: authUser?.account.watermarkLogoUrl ?? "",
+                  cardWatermark: card?.cardWatermark,
                   employmentCompany:
-                    card && card?.accountName
-                      ? card?.accountName
-                      : authUser && authUser?.account && authUser?.account.name
+                    authUser && authUser?.account && authUser?.account.name
                       ? authUser?.account.name
                       : "",
-                  idCardType: card.type,
+                  idCardType: card.idCardType,
                 }}
                 mode="widget"
-                type={card.type}
+                type={card.idCardType}
               />
             </div>
             <div className="dependent-widget">
               <div className="di-label-logo-btn-cntnr">
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
-                    {card.type === ""
+                    {card.idCardType === "mediflex"
                       ? "Mediflex ID"
-                      : card.type === "OONA"
-                      ? "Oona"
-                      : card.description &&
-                        !isEmpty(authUser?.employmentInformation)
-                      ? card.description
-                      : authUser?.accountDetails?.payor
-                      ? authUser.accountDetails.payor.description
-                      : authUser?.account.name}
+                        : card.idCardType.toLowerCase() === "oona"
+                        ? "Oona"
+                          : authUser?.accountDetails?.payor
+                          ? authUser.accountDetails.payor.description
+                            : authUser?.account.name
+                    }
                   </IonLabel>
 
                   {card.dateVerified && (
@@ -113,11 +109,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       label: "Share digital ID",
                       className: "side-dropdown-item",
                       onClickFn: () => {
-                        if (!card?.idNo) return;
+                        if (!card?.cardNumber) return;
 
                         showDialog({
                           dialogComponent: (
-                            <ShareDigitalIdDialog pCardNo={card.idNo} />
+                            <ShareDigitalIdDialog pCardNo={card.cardNumber} />
                           ),
                           hideCloseBtn: false,
                         });
@@ -132,12 +128,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                     !isEmpty(card) && (
                       <MNKeyValuePair
                         keyText={
-                          card.type === "OONA"
+                          card.idCardType === "OONA"
                             ? "Policy Number"
                             : "Account Number"
                         }
                         value={
-                          card.type === "OONA"
+                          card.idCardType === "OONA"
                             ? card.accountName ||
                               (card.policyNumber && !isEmpty(card.policyNumber))
                               ? card.policyNumber
@@ -152,7 +148,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                     ))}
                 <MNKeyValuePair
                   keyText={"Card Number"}
-                  value={formatCardNumberSpace(card.idNo)}
+                  value={formatCardNumberSpace(card.cardNumber)}
                 />
                 <MNKeyValuePair
                   keyText="Date Verified"

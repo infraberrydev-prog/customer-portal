@@ -14,7 +14,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberEditIdStore } from "../EditAnId/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNPagination } from "utils/hooks/useMNPagination";
-import { MemberDataForm, useMemberData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { checkConsent } from "services/auth";
 // import { getIdUrlByType } from "pages/InApp/Profile/config";
 import { iMemberLinkedId } from "types/User/users";
@@ -39,7 +39,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   const { setMemberEditIdDetails } = useMemberEditIdStore();
   const { handleRefetchUserData } = useInitAuthUser();
   const { goTo } = useNavigateAnimation();
-  const memberData = useMemberData() as MemberDataForm;
+  const memberData = useMediflexData() as MemberDataForm;
   const breakpoint = useBreakpoint();
 
   const isDisabled = isEmpty(
@@ -133,7 +133,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
     try {
       const response = await memberDeleteLinkedId({
         memberExternalID: authUser?.profile.id ?? "",
-        idNumber: linkedId.idNo,
+        idNumber: linkedId.cardNumber,
         idType: linkedId.type,
       });
       if (response.status.success) {
@@ -228,7 +228,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
               return (
                 <div
                   className={`ids-container ${breakpoint}`}
-                  key={`${linkedId.idNo}_${index}`}
+                  key={`${linkedId.cardNumber}_${index}`}
                 >
                   <div className="mn-flex row gap-16">
                     <div 
@@ -285,7 +285,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
                           <div className={`id-details-grid ${breakpoint}`}>
                             <MNKeyValuePair
                               keyText={"ID Number"}
-                              value={linkedId.idNo}
+                              value={linkedId.cardNumber}
                             />
                             <MNKeyValuePair
                               keyText="Date Added"

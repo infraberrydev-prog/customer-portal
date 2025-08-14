@@ -1,3 +1,4 @@
+import "./DependentCardDetails.scss";
 import { useState, Fragment } from "react";
 import { IonLabel, IonImg, IonIcon } from "@ionic/react";
 import {
@@ -8,33 +9,21 @@ import {
   closeOutline,
   personCircleOutline,
 } from "ionicons/icons";
-import "./DependentCardDetails.scss";
-import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
+import { MedilinkSmallLogo, MediflexWatermark, SiteLogo } from "assets/index";
+import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
+import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-// import dayjs from "dayjs";
-// import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { isEmpty } from "lodash";
-import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
-import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
-import { SiteLogo } from "assets/index";
-// import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
-import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
-import { useAuthStore } from "../../../../../stores/global/auth";
-// import { useQuery } from "@tanstack/react-query";
-// import { getMemberAccountDetails } from "../../../../../services/memberManagement";
-import { maskNumber, formatCardNumber } from "utils/lib/common";
-import {
-  iDependentId,
-  iMediflexIdInfoDependent,
-  iPayorIdInfoDependent,
-} from "types/User/users";
+import { useAuthStore } from "stores/global/auth";
 import { useMemberDependentsStore } from "../useDependentsStore";
-import { iMemberAccountDetailsResponse } from "services/memberManagement";
+import { isEmpty } from "lodash";
+import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
+import { maskNumber, formatCardNumber } from "utils/lib/common";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
-  data?: iDependentId;
+  data?: MemberDataForm;
 }
 
 const DependentCardDetails = ({
@@ -46,15 +35,12 @@ const DependentCardDetails = ({
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
-  const [selectedThumbnail, setSelectedThumbnail] = useState(
-    selectedIndex ?? 1
-  );
+  const [selectedThumbnail, setSelectedThumbnail] = useState(selectedIndex ?? 1);
   const selectedCardData = cards[selectedThumbnail - 1].data;
-  const dependents = useMemberDependentsStore((s) => s.dependents);
+  const { dependentMemberCardDetails } = useMemberDependentsStore();
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
-  // const { data } = useMemberAccountDetailsStore();
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -67,92 +53,6 @@ const DependentCardDetails = ({
   //     "**** **** **** "
   //   );
   // };
-
-  // const { data } = useQuery({
-  //   queryKey: ["GET_DEPENDENT_DETAILS", selectedThumbnail],
-  //   queryFn: async () => {
-  //     const externalId = cards[Number(selectedThumbnail) - 1]?.externalId;
-  //     const fetchData = await getMemberAccountDetails({ externalId });
-  //     if (fetchData) {
-  //       return { fetchData, externalId };
-  //     } else {
-  //       return null;
-  //     }
-  //   },
-  //   retry: 1,
-  // });
-
-  // if (!data) return;
-  const mapDependent = (
-    dependent: iMediflexIdInfoDependent | iPayorIdInfoDependent
-  ): iMemberAccountDetailsResponse => {
-    if ("personalInfo" in dependent) {
-      // mediflex
-      return {
-        name: dependent.personalInfo.nameOnCard,
-        id: dependent.personalInfo.externalId,
-        cardNumber: dependent.cardNumber,
-        accountNumber: "",
-        accountName: dependent.personalInfo.nameOnCard,
-        coverageStartDate: "",
-        coverageEndDate: "",
-        statusMovementDate: "",
-        plan: { code: "", description: "", addOn: "" },
-        maxCoverageLimit: "",
-        accountType: "",
-        relationship: "",
-        dateIssued: dependent.dateIssued,
-        faceUrl: "",
-        gender: dependent.personalInfo.gender,
-        dateOfBirth: dependent.personalInfo.dateOfBirth,
-        dependentNames: [],
-        legalAge: true,
-        signature: "",
-        policyNumber: "",
-        type: dependent.type,
-        status: undefined, // plan status
-      };
-    } else {
-      // payor
-      return {
-        name: dependent.memberInfo.nameOnCard,
-        id: dependent.memberInfo.externalId,
-        cardNumber: dependent.cardNumber,
-        accountNumber: "",
-        accountName: dependent.memberInfo.nameOnCard,
-        coverageStartDate: dependent.benefitsInformation.coverageStartDate,
-        coverageEndDate: dependent.benefitsInformation.coverageEndDate,
-        statusMovementDate: dependent.benefitsInformation.statusMovementDate,
-        plan: {
-          code: dependent.benefitsInformation.plan.code,
-          description: dependent.benefitsInformation.plan.description,
-          addOn: dependent.benefitsInformation.plan.addOn,
-        },
-        maxCoverageLimit: dependent.benefitsInformation.maximumCoverageLimit,
-        accountType: dependent.benefitsInformation.accountType,
-        relationship: dependent.benefitsInformation.relationship || "",
-        dateIssued: dependent.dateIssued,
-        faceUrl: "",
-        gender: dependent.memberInfo.gender,
-        dateOfBirth: dependent.memberInfo.dateOfBirth,
-        dependentNames: [],
-        legalAge: true,
-        signature: "",
-        policyNumber: dependent.benefitsInformation.policyNo,
-        principalName: dependent.benefitsInformation.principalName || "",
-        type: dependent.type,
-        status: dependent.benefitsInformation.status,
-      };
-    }
-  };
-
-  const fullDependent =
-    dependents?.mediflexId.find(
-      (d) => d.cardNumber === selectedCardData?.idNo
-    ) ||
-    dependents?.payorId.find((d) => d.cardNumber === selectedCardData?.idNo);
-
-  const mappedData = fullDependent ? mapDependent(fullDependent) : undefined;
 
   return (
     <div className={`mn-card-parent-container ${breakpoint}`}>
@@ -170,9 +70,7 @@ const DependentCardDetails = ({
         }`}
         onClick={() => {
           if (cards.length > 1) {
-            setSelectedThumbnail(
-              selectedThumbnail >= cards.length ? selectedThumbnail - 1 : 1
-            );
+            setSelectedThumbnail((prev) => (prev > 1 ? prev - 1 : prev));
           }
 
           if (!showFrontView) setShowFrontView(!showFrontView);
@@ -214,8 +112,8 @@ const DependentCardDetails = ({
                   <IonLabel className="mn-vmc-member-id">
                     <span>
                       {isVisible
-                        ? formatCardNumber(selectedCardData?.idNo || "")
-                        : maskNumber(selectedCardData?.idNo || "")}
+                        ? formatCardNumber(selectedCardData?.cardNumber || "")
+                        : maskNumber(selectedCardData?.cardNumber || "")}
                     </span>
 
                     <IonIcon
@@ -231,10 +129,8 @@ const DependentCardDetails = ({
               </div>
             </div>
 
-            {mappedData && (
-              <CardFrontView
-                data={mappedData}
-              />
+            {dependentMemberCardDetails && (
+              <CardFrontView data={dependentMemberCardDetails[selectedThumbnail - 1]} />
             )}
 
             <div className="mn-vmc-details-footer">

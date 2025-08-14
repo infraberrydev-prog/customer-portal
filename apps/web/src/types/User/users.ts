@@ -135,15 +135,14 @@ export interface iMemberLinkedId {
   type: string;
   description: string;
   id: string;
-  idNo: string;
-  accountNumber: string;
+  cardNumber: string;
+  accountNumber?: string;
   policyNumber?: string;
   frontIdUrl: string | null;
   backIdUrl: string | null;
   dateVerified: string | null;
   dateCreated: string;
   isVerified: boolean;
-  externalId?: string;
   principalName?: string;
 }
 
@@ -163,17 +162,22 @@ export interface iDependentId extends iMemberLinkedId {
   idCardType?: string;
 }
 
-export interface iPrincipalMultipleId extends iMemberLinkedId {
-  firstName?: string;
-  lastName?: string;
-  middleName?: string;
-  accountName: string;
-  policyNumber: string;
+export interface iPrincipalMultipleId {
   nameOnCard: string;
-  frontSrc?: string;
-  backSrc?: string;
+  accountName: string;
+  accountNumber: string;
+  policyNumber: string;
+  type: string;
+  cardNumber: string;
+  id: string;
+  dateVerified: string;
+  dateCreated: string;
+  frontIdUrl?: string;
+  backIdUrl?: string;
+  isVerified: boolean,
   cardLogo: string;
   cardBackground: string;
+  principalName: string;
   idCardType?: string;
 }
 export interface iPayorMultipleId extends iMemberLinkedId {

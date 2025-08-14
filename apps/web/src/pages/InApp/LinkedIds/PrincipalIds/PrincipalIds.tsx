@@ -1,32 +1,30 @@
-import { IonIcon, IonLabel, IonSpinner } from "@ionic/react";
 import "./PrincipalIds.scss";
-import { useQuery } from "@tanstack/react-query";
+import { FC, useMemo } from "react";
+import { IonIcon, IonLabel } from "@ionic/react";
+import { NoIDsIcon } from "assets";
+import { addOutline } from "ionicons/icons";
+import { find, isEmpty } from "lodash";
+import { AxiosError } from "axios";
+import { MNButton } from "components/MNButton/MNButton";
+import { useBreakpoint } from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useAuthStore } from "../../../../stores/global/auth";
 import { useIdWidgetStore } from "../IdWidget/useIdWidgetStore";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
+import { iMemberLinkedId } from "types/User/users";
+import { checkConsent } from "services/auth";
+import { ConsentModuleType } from "types/Global/global";
 import { RENDER_PAGE_IDS } from "../IdWidget/config";
-import { find, isEmpty } from "lodash";
+import { VERIFY_IDS_CONFIG } from "types/Global/constants";
 // import MNPagination from "../../../../components/MNPagination/MNPagination";
 // import { useMNPagination } from "../../../../utils/hooks/useMNPagination";
-import { FC, useMemo } from "react";
-import { NoIDsIcon } from "../../../../assets";
-import { useBreakpoint } from "../../../../utils/global";
-import {
-  iMemberLinkedId,
-  iPrincipalMultipleId,
-} from "../../../../types/User/users";
 import IdWidgetMultiplePolicy from "./IdWidgetMultiplePolicy/IdWidgetMultiplePolicy";
-import { MNButton } from "components/MNButton/MNButton";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import { checkConsent, getDigitalId } from "services/auth";
-import { addOutline } from "ionicons/icons";
-import { VERIFY_IDS_CONFIG } from "types/Global/constants";
-import { ConsentModuleType } from "types/Global/global";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
-import { AxiosError } from "axios";
-import { useMNDialogStore } from "components/MNDialog/store";
-import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import ROUTES_URL from "routes/constants/routes";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import { CardTypes } from "components/MNStackedCard/MNStackedCard";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 interface PrincipalIdsProps {
   hideVerifyId?: boolean;
@@ -39,7 +37,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   viewProfile = false,
   verifiedIds,
 }) => {
-  const { authUser, setAuthMultiplePolicy, isPayor } = useAuthStore();
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   // const {
   //   page,
@@ -55,34 +53,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
   const { showDialog } = useMNDialogStore();
-
-  const {
-    isError,
-    error,
-    data: resDigitalId,
-    isLoading,
-    // isFetching: fetchingUserProfile,
-    // refetch: refetchUserProfile,
-  } = useQuery({
-    queryKey: ["GET_USER_ID"],
-    queryFn: async () => {
-      const authExternalId =
-        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
-      if (!authExternalId) return null;
-      const resp = await getDigitalId({ externalId: authExternalId });
-      if (resp && resDigitalId) {
-        setAuthMultiplePolicy([{ ...resDigitalId }]);
-      }
-      return resp.data;
-    },
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-
-  useMNDisplayError({
-    isError,
-    error,
-  });
+  const { memberCardDetails } = useMemberCardStore();
 
   // useEffect(() => {
   //   if (resDigitalId?.payorId && resDigitalId.payorId.length) {
@@ -100,97 +71,36 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   //     : [];
   // }, [page, resDigitalId?.payorId]);
 
-  const newPaginatedIds = useMemo(() => {
-    if (!resDigitalId?.payorId || isEmpty(resDigitalId?.payorId)) {
-      return [];
-    }
-
-    // const paginatedPayorIds = resDigitalId.payorId.slice(
-    //   (page - 1) * 3,
-    //   page * 3
-    // );
-
-    // Transform iPayorIdInfo[] to iPrincipalMultipleId[]
-    const transformedDataForPayorId: iPrincipalMultipleId[] =
-      resDigitalId.payorId.map((payorInfo) => ({
-        nameOnCard: payorInfo.memberInfo.nameOnCard,
-        accountName: "",
-        // accountNumber: payorInfo.accountNumber || "",
-        accountNumber: "",
-        policyNumber: payorInfo.benefitsInformation?.policyNo || "",
-        type: payorInfo.type || "",
-        description: "",
-        idNo: payorInfo.cardNumber || "",
-        id: payorInfo.memberInfo.externalId || "",
-        dateVerified: payorInfo.dateIssued || "",
-        // dateCreated: payorInfo.dateCreated || "",
-        dateCreated: "",
-        //frontIdUrl: payorInfo.frontIdUrl || "",
-        frontIdUrl: "",
-        // backIdUrl: payorInfo.backIdUrl || "",
-        backIdUrl: "",
-        isVerified: true,
-        cardLogo: payorInfo.cardLogo || "",
-        cardBackground: payorInfo.cardBackground || "",
-        idCardType: payorInfo.type,
-        principalName: payorInfo.benefitsInformation?.principalName || "",
-      }));
-
-    return transformedDataForPayorId;
-  }, [resDigitalId?.payorId]);
-
-  const transformedDataForMediflexId: iPrincipalMultipleId[] = useMemo(() => {
-    if (!resDigitalId?.mediflexId) {
-      return [];
-    }
-
-    // Check if mediflexId is an array, if not wrap it in an array
-    // const mediflexArray = Array.isArray(resDigitalId.mediflexId)
-    //   ? resDigitalId.mediflexId
-    //   : [resDigitalId.mediflexId];
-
-    const mediflexArray = [resDigitalId.mediflexId];
-
-    return mediflexArray.map((mediflexInfo) => ({
-      nameOnCard: mediflexInfo.personalInfo.nameOnCard,
-      accountName: "",
-      // accountNumber: payorInfo.accountNumber || "",
-      accountNumber: mediflexInfo.cardNumber,
-      policyNumber: "",
-      type: "",
-      description: "",
-      idNo: mediflexInfo.cardNumber || "",
-      id: mediflexInfo.personalInfo.externalId || "",
-      dateVerified: mediflexInfo.dateIssued || "",
-      // dateCreated: payorInfo.dateCreated || "",
-      dateCreated: "",
-      //frontIdUrl: payorInfo.frontIdUrl || "",
-      frontIdUrl: "",
-      // backIdUrl: payorInfo.backIdUrl || "",
-      backIdUrl: "",
-      isVerified: true,
-      cardLogo: mediflexInfo.cardLogo || "",
-      cardBackground: mediflexInfo.cardBackground || "",
-      idCardType: mediflexInfo.type,
-    }));
-  }, [resDigitalId?.mediflexId]);
-
-  // const combinedIds = useMemo(() => {
-  //   return !isPayor
-  //     ? [...transformedDataForMediflexId, ...newPaginatedIds]
-  //     : newPaginatedIds;
-  // }, [isPayor, newPaginatedIds, transformedDataForMediflexId]);
-
   const combinedIds = useMemo(() => {
+    // const transformDigitalIds = 
+    //   memberCardDetails?.map((card) => ({
+    //     nameOnCard: card.nameOnCard || "",
+    //     accountName: "",
+    //     accountNumber: "",
+    //     policyNumber: card.policyNumber,
+    //     type: card.type || "",
+    //     cardNumber: card.cardNumber || "",
+    //     id: card.id || "",
+    //     dateVerified: card.dateVerified || "",
+    //     dateCreated: card.dateCreated || "",
+    //     frontIdUrl: "",
+    //     backIdUrl: "",
+    //     isVerified: true,
+    //     cardLogo: card.cardLogo,
+    //     cardBackground: card.cardBackground,
+    //     cardWatermark: card.cardWatermark,
+    //     principalName: card.principalName || "",
+    //     idCardType: card.idCardType,
+    //   })) || [];
+        
     const transformedVerifiedIds =
       verifiedIds?.map((id) => ({
         nameOnCard: id.description || "",
         accountName: "",
         accountNumber: "",
         policyNumber: "",
-        type: id.type || "",
-        description: id.description || "",
-        idNo: id.idNo || "",
+        type: "OtherCard" as CardTypes,
+        cardNumber: id.cardNumber || "",
         id: id.id || "",
         dateVerified: id.dateVerified || "",
         dateCreated: id.dateCreated || "",
@@ -200,16 +110,11 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         cardLogo: "",
         cardBackground: "",
         principalName: id.principalName || "",
+        idCardType: id.type || "",
       })) || [];
-
-    return !isPayor
-      ? [
-          ...transformedDataForMediflexId,
-          ...newPaginatedIds,
-          ...transformedVerifiedIds,
-        ]
-      : [...[...newPaginatedIds, ...transformedVerifiedIds]];
-  }, [isPayor, newPaginatedIds, transformedDataForMediflexId, verifiedIds]);
+    
+    return [...(memberCardDetails ?? []), ...transformedVerifiedIds] as MemberDataForm[];
+  }, [memberCardDetails])
 
   const isPhilHealthVerified = !isEmpty(
     find(
@@ -314,11 +219,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         )}
       </div>
 
-      {isLoading ? (
-        <div className="di-loading-spinner">
-          <IonSpinner color={"primary"} />
-        </div>
-      ) : !isLoading && !isEmpty(combinedIds) ? (
+      {!isEmpty(combinedIds) ? (
         <IdWidgetMultiplePolicy cards={combinedIds} />
       ) : (
         <div className={`no-ids ${breakpoint}`}>

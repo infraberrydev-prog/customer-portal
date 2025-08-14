@@ -1,26 +1,18 @@
-import { IonLabel, IonImg } from "@ionic/react";
-import isEmpty from "lodash/isEmpty";
 import "./MNStackedCard.scss";
+import { IonLabel, IonImg } from "@ionic/react";
 // import mediflexCard from "assets/banners/mediflexCard.png";
 // import oonaCard from "assets/banners/oonaCard.png";
-import { useMNDialogStore } from "components/MNDialog/store";
-import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
-import { useBreakpoint } from "utils/global";
-import { useAuthStore } from "stores/global/auth";
-import {
-  MemberDataForm,
-  useMemberData,
-} from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { MNIWatermark, SiteLogo } from "../../assets";
 import { includes } from "lodash";
 import { Fragment } from "react";
-import {
-  formatCardNumberSpace,
-
-  // formatToTitleCase,
-} from "../../utils/lib/common";
+import { useBreakpoint } from "utils/global";
+import { useAuthStore } from "stores/global/auth";
+import { useMNDialogStore } from "components/MNDialog/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { iPayorMultipleId } from "types/User/users";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { formatCardNumberSpace } from "utils/lib/common";
+import isEmpty from "lodash/isEmpty";
+import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
 
 export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
@@ -32,80 +24,16 @@ export interface iMNStackedCardDetails {
 }
 interface iMNStackedCard {
   cards: iMNStackedCardDetails[];
-  data?: iPayorMultipleId[];
+  data?: MemberDataForm[];
 }
 
 const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
   const { showDialog } = useMNDialogStore();
-  const { authUser /*, isPayor*/ } = useAuthStore();
-  const memberData = useMemberData();
+  const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
 
-  const mapPayorMultipleIdToMemberDataForm = (
-    item: iPayorMultipleId
-  ): MemberDataForm => {
-    return {
-      faceUrl: "",
-      id: item.id ?? "",
-      idNo: item.idNo ?? "",
-      firstName: "",
-      middleName: "",
-      lastName: "",
-      suffix: "",
-      cardNumber: item.idNo ?? "",
-      gender: item.gender ?? "",
-      dateOfBirth: item.dateOfBirth ?? "",
-      streetAddress: "",
-      barangay: "",
-      cityMunicipality: "",
-      province: "",
-      zipCode: "",
-      emailAddress: "",
-      mobileNumber: "",
-      eSign: "",
-      employmentCompany: "",
-      employeeNumber: "",
-      employeePosition: "",
-      dateHired: "",
-      employmentType: "",
-      orgContactNumber: "",
-      orgAddress: "",
-      authorizedESig: "",
-      authorizedSignatory: "",
-      cardLogo: item.cardLogo,
-      cardBackground: item.cardBackground,
-      watermarkLogoUrl: "",
-      emergencyName: "",
-      emergencyAddress: "",
-      emergencyMobileNumber: "",
-      verifiedIds: [],
-      dateIssued: item.dateIssued,
-      payor: "",
-      accountNumber: item.accountNumber ?? "",
-      accountType: item.accountType ?? "",
-      principalName: item.principalName ?? "",
-      policyNumber: item.policyNo ?? "",
-      showID: "",
-      nameOnCard: item.nameOnCard ?? "",
-      coverageStartDate: item.coverageStartDate ?? "",
-      coverageEndDate: item.coverageEndDate ?? "",
-      statusMovementDate: item.statusMovementDate ?? "",
-      maximumCoverageLimit: item.maximumCoverageLimit ?? "",
-      plan: item.plan ?? "",
-      payorType: item.payorType ?? "",
-      relationship: item.relationship ?? "",
-      dependents: item.dependents ?? [],
-      idCardType: item.idCardType,
-      status: item.status ?? undefined, // plan status
-    };
-  };
-
-  const memberDataArray: MemberDataForm[] =
-    Array.isArray(data) && data.length > 0
-      ? data.map(mapPayorMultipleIdToMemberDataForm)
-      : ([memberData] as MemberDataForm[]);
-
+  const memberDataArray = data as MemberDataForm[];
   const pairedCards = cards.map((card, idx) => ({
     card,
     memberData: memberDataArray[idx] ?? {},
@@ -116,11 +44,6 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
     if (b.card.type === "MemberCard") return -1;
     return -1;
   });
-
-  // const lastOonaIndex = sortedPairedCards.findLastIndex(
-  //   ({ card, memberData }) =>
-  //     card.type === "MemberCard" && memberData.payorType === "OONA"
-  // );
 
   const memberCardsReversed = sortedPairedCards
     .filter(({ card }) => card.type === "MemberCard")
@@ -148,13 +71,6 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
             zIndex,
             top: `${topOffset}px`,
           };
-          // const imgSrc = !isPayor
-          //   ? index !== lastOonaIndex && memberCardsReversed.length > 1
-          //     ? oonaCard
-          //     : mediflexCard
-          //   : isOona
-          //   ? oonaCard
-          //   : mediflexCard;
 
           return (
             <Fragment key={index}>
@@ -203,12 +119,12 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       "medilink"
                     ) ? (
                       <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-                    ) : memberData?.watermarkLogoUrl &&
-                      !isEmpty(memberData.watermarkLogoUrl) ? (
+                    ) : memberData?.cardWatermark &&
+                      !isEmpty(memberData.cardWatermark) ? (
                       memberData.idCardType !== "OONA" && (
                         <IonImg
                           className="mdeflex-img-company-watermark"
-                          src={memberData.watermarkLogoUrl}
+                          src={memberData.cardWatermark}
                         />
                       )
                     ) : memberData?.cardLogo &&

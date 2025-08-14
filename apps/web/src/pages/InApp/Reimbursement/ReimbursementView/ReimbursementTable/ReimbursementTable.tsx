@@ -1,49 +1,45 @@
-import { IonLabel, IonSearchbar, IonSpinner } from "@ionic/react";
-import { MNButton } from "components/MNButton/MNButton";
-// import MNDataTableFilter from "components/Table/MNDataTableFilter/MNDataTableFilter";
-import { useMNTableUtil } from "components/Table/useMNTableUtil";
-import { useBreakpoint } from "utils/global";
-import { useMNPagination } from "utils/hooks/useMNPagination";
-import {
-  DEFAULT_MAX,
-  DEFAULT_REGEX_SEARCH_VALIDATION,
-} from "utils/lib/validations";
-import MNDataTable from "components/Table/MNDataTable/MNDataTable";
-import { ReimbursementViewColumns } from "./Columns";
-// import { useEffect } from "react";
-import MNPagination from "components/MNPagination/MNPagination";
-import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import "./ReimbursementTable.scss";
-// import { useNavigate } from "react-router-dom";
-import ROUTES_URL from "routes/constants/routes";
+import { useEffect, useMemo, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   RequestReimbursementIcon,
   NoResultsLoaReimbursement,
   NoLoaFound,
   RequestReimbursementIconDisabled,
 } from "assets/index";
-// import {  NoLoaFound, } from "assets/index";
-import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
-import { iCategoryType } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
-// import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef } from "react";
-import { getReimburementList } from "services/payors";
-import { useAuthStore } from "stores/global/auth";
+import { IonLabel, IonSearchbar, IonSpinner } from "@ionic/react";
+import { MNButton } from "components/MNButton/MNButton";
+import { useMNTableUtil } from "components/Table/useMNTableUtil";
+import { useBreakpoint } from "utils/global";
+import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useAuthStore } from "stores/global/auth";
+import { useReimbursementTableStore } from "./ReimbursementTableStore";
+import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import {
+  DEFAULT_MAX,
+  DEFAULT_REGEX_SEARCH_VALIDATION,
+} from "utils/lib/validations";
+import { getReimburementList } from "services/payors";
+import { iReimbursementList } from "types/Reimbursement/Reimbursement";
+import { ReimbursementViewColumns } from "./Columns";
+import MNDataTable from "components/Table/MNDataTable/MNDataTable";
+import MNDataTableFilterV2, { 
+  iCategoryType 
+}  from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import {
   allowAlphaNumericWithSymbols,
   formatToTitleCase,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import { isEmpty } from "lodash";
-import { useReimbursementTableStore } from "./ReimbursementTableStore";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import ROUTES_URL from "routes/constants/routes";
+import MNPagination from "components/MNPagination/MNPagination";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 
 dayjs.extend(utc);
 
@@ -198,7 +194,7 @@ const ReimbursementTable = () => {
     selectedSort, 
     selectedFilters 
   } = useReimbursementTableStore();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
+  const mediflexData = useMediflexData() as MemberDataForm;
 
   const renderNoResults = (
     <>
@@ -314,7 +310,7 @@ const ReimbursementTable = () => {
   const renderSearchBar = (
     <IonSearchbar
       placeholder={
-        memberAccountDetails?.accountType === "Primary"
+        mediflexData?.accountType === "Primary"
           ? "Search claim type or member name"
           : "Search claim type"
       }

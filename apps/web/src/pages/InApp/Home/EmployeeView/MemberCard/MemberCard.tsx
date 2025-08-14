@@ -1,27 +1,15 @@
-import { IonLabel, IonImg } from "@ionic/react";
-import isEmpty from "lodash/isEmpty";
-// import QRCode from "react-qr-code";
 import "./MemberCard.scss";
+import { IonLabel, IonImg } from "@ionic/react";
+import { MNIWatermark, CardLogo } from "assets";
 // import mediflexCard from "assets/banners/mediflexCard.png";
 // import oonaCard from "assets/banners/oonaCard.png";
-// import { useMNDialogStore } from "components/MNDialog/store";
-// import ViewMemberCardDetails from "./ViewMemberCardDetails/ViewMemberCardDetails";
-import { useBreakpoint } from "../../../../../utils/global";
-// import ROUTES_URL from "routes/constants/routes";
-import { useAuthStore } from "stores/global/auth";
-// import { useMemberData } from "./provider";
-import { MNIWatermark, CardLogo } from "../../../../../assets";
-import { includes } from "lodash";
-import { MemberDataForm } from "./provider";
-import {
-  //formatCardNumber,
-  formatCardNumberSpace,
-  // formatToTitleCase,
-} from "utils/lib/common";
-// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowSize } from "react-use";
-
-// const APP_URL = import.meta.env.VITE_APP_URL;
+import { useBreakpoint } from "../../../../../utils/global";
+import { useAuthStore } from "stores/global/auth";
+import { includes } from "lodash";
+import { formatCardNumberSpace } from "utils/lib/common";
+import { MemberDataForm } from "./provider";
+import isEmpty from "lodash/isEmpty";
 
 const MemberCard = ({
   data,
@@ -32,11 +20,8 @@ const MemberCard = ({
   mode?: "widget";
   type?: string;
 }) => {
-  // const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
-  // const memberData = useMemberData();
   const breakpoint = useBreakpoint();
-  // const { isOona } = useSubdomainStore();
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
   const isSmallestDevice = width == 360;
@@ -55,7 +40,6 @@ const MemberCard = ({
     >
       <IonImg
         className={`mdeflex-img-bg ${type === "OONA" ? "isOona" : ""}`}
-        // src={isOona ? oonaCard : mediflexCard}
         src={data.cardBackground}
       />
 
@@ -83,15 +67,14 @@ const MemberCard = ({
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
-        {authUser &&
-        authUser.account && // TODO HARD CODED - refactor this PHILG-2677, BE will return a watermark logo url
+        {authUser && authUser.account &&
         includes(authUser.account.name.toLowerCase(), "medilink") ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
-        ) : data.watermarkLogoUrl && !isEmpty(data.watermarkLogoUrl) ? (
+        ) : data.cardWatermark && !isEmpty(data.cardWatermark) ? (
           type !== "OONA" && (
             <IonImg
               className="mdeflex-img-company-watermark"
-              src={data.watermarkLogoUrl}
+              src={data.cardWatermark}
             />
           )
         ) : data.cardLogo && !isEmpty(data.cardLogo) ? (
@@ -114,7 +97,7 @@ const MemberCard = ({
             className={type === "OONA" ? "member-id oona" : "member-id"}
           >
             {data.cardNumber
-              ? formatCardNumberSpace(data.showID ?? data.cardNumber)
+              ? formatCardNumberSpace(data.cardNumber)
               : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
@@ -145,18 +128,6 @@ const MemberCard = ({
             </IonLabel>
           )}
       </div>
-      {/* <div className="qr-container">
-        <div className="mdeflex-img-qr">
-          <QRCode
-            value={`${APP_URL}${ROUTES_URL.member.certificate
-              .replace(/^\//, "")
-              .replace(":id", memberData.id || "")}`}
-            size={50}
-            style={{ height: "auto", maxWidth: "100%" }}
-            viewBox={`0 0 50 50`}
-          />
-        </div>
-      </div> */}
     </div>
   );
 };

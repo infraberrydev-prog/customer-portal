@@ -1,17 +1,17 @@
-import { IonImg, IonLabel } from "@ionic/react";
-import isEmpty from "lodash/isEmpty";
 import "./CardFrontView.scss";
-import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
-import { iMemberAccountDetailsResponse } from "../../../../../../services/memberManagement";
-import ROUTES_URL from "routes/constants/routes";
-import Logo from "assets/logo.svg";
+import { IonImg, IonLabel } from "@ionic/react";
 import { QRCodeSVG } from "qrcode.react";
 import { formatToTitleCase } from "utils/lib/common";
 import { isPlanCancelled } from "utils/lib/planUtils";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
+import Logo from "assets/logo.svg";
+import isEmpty from "lodash/isEmpty";
+import ROUTES_URL from "routes/constants/routes";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
+const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -40,9 +40,9 @@ const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
           </div>
         </div>
         <div className="verification-cntr">
-          {!isEmpty(data?.signature) && data.type !== "OONA" && (
+          {!isEmpty(data?.eSign) && data.idCardType !== "OONA" && (
             <div className="e-signature-cntr">
-              <IonImg className="e-sign-photo" src={data?.signature} />
+              <IonImg className="e-sign-photo" src={data?.eSign} />
               <div className="e-sign-label">E-signature of Member</div>
             </div>
           )}
@@ -54,11 +54,11 @@ const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
         </IonLabel>
         <div className="mn-flex fields">
           <KeyValuePair
-            keyText={data.type === "OONA" ? "Policy Number" : "Account Number"}
+            keyText={data.idCardType === "OONA" ? "Policy Number" : "Account Number"}
             value={
-              data.type === "OONA"
-                ? data?.policyNumber?.toString() || "--"
-                : data?.accountNumber?.toString() || "--"
+              data.idCardType === "OONA"
+                ? data?.policyNumber?.toString() || "-"
+                : data?.accountNumber?.toString() || "-"
             }
           />
         </div>
@@ -67,7 +67,7 @@ const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Coverage Start Date"
-              value={data?.coverageStartDate || "--"}
+              value={data?.coverageStartDate || "-"}
             />
           </div>
           <div className="col-6">
@@ -79,35 +79,35 @@ const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
               }
               value={
                 isPlanCancelled(data?.status)
-                  ? data?.statusMovementDate || "--"
-                  : data?.coverageEndDate || "--"
+                  ? data?.statusMovementDate || "-"
+                  : data?.coverageEndDate || "-"
               }
             />
           </div>
         </div>
 
         <div className="mn-flex fields">
-          <div className={data.type === "OONA" ? "col-12" : "col-6"}>
+          <div className={data.idCardType === "OONA" ? "col-12" : "col-6"}>
             <KeyValuePair
-              keyText={data.type === "OONA" ? "Plan" : "Plan Type"}
+              keyText={data.idCardType === "OONA" ? "Plan" : "Plan Type"}
               value={data?.plan?.description || "-"}
             />
           </div>
-          {data.type !== "OONA" && (
+          {data.idCardType !== "OONA" && (
             <div className="col-6">
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
                 value={
-                  data?.maxCoverageLimit ? `${data?.maxCoverageLimit}` : "--"
+                  data?.maximumCoverageLimit ? `${data?.maximumCoverageLimit}` : "-"
                 }
               />
             </div>
           )}
         </div>
 
-        {data.type === "OONA" && (
+        {data.idCardType === "OONA" && (
           <div className="mn-flex fields">
-            <div className={data.type === "OONA" ? "col-12" : "col-6"}>
+            <div className={data.idCardType === "OONA" ? "col-12" : "col-6"}>
               <KeyValuePair
                 keyText="Add-On"
                 value={data?.plan?.addOn || "-"}
@@ -120,14 +120,14 @@ const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
           <div className="col-6">
             <KeyValuePair
               keyText="Account Type"
-              value={data?.accountType || "--"}
+              value={data?.accountType || "-"}
             />
           </div>
-          {data.type !== "OONA" ? (
+          {data.idCardType !== "OONA" ? (
             <div className="col-6">
               <KeyValuePair
                 keyText="Relationship"
-                value={data?.relationship || "--"}
+                value={data?.relationship || "-"}
               />
             </div>
           ) : (
@@ -135,25 +135,25 @@ const CardFrontView = ({ data }:{ data: iMemberAccountDetailsResponse }) => {
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
                 value={
-                  data?.maxCoverageLimit ? `${data?.maxCoverageLimit}` : "--"
+                  data?.maximumCoverageLimit ? `${data?.maximumCoverageLimit}` : "-"
                 }
               />
             </div>
           )}
         </div>
-        {data.type === "OONA" && (
+        {data.idCardType === "OONA" && (
           <div className="mn-flex fields">
             <div className="col-6 no-ellipsis">
               <KeyValuePair
                 keyText="Principal Account"
                 className="principal-name"
-                value={formatToTitleCase(data?.principalName) || "--"}
+                value={formatToTitleCase(data?.principalName) || "-"}
               />
             </div>
             <div className="col-6">
               <KeyValuePair
                 keyText="Relationship"
-                value={data?.relationship || "--"}
+                value={data?.relationship || "-"}
               />
             </div>
           </div>

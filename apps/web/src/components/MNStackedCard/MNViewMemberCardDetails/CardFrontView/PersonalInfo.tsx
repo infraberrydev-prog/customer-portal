@@ -1,14 +1,12 @@
 import { IonImg, IonLabel } from "@ionic/react";
-import { useMemberAccountDetailsStore } from "../../../../pages/InApp/Home/EmployeeView/store";
-import { useAuthStore } from "../../../../stores/global/auth";
 import { KeyValuePair } from "../../../../pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { isEmpty } from "lodash";
 import { formatContactNumber } from "../../../../utils/global";
 import { formatToTitleCase } from "utils/lib/common";
+import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 const PersonalInfo = () => {
-  const { authUser } = useAuthStore();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
+  const mediflexData = useMediflexData() as MemberDataForm;
 
   return (
     <>
@@ -17,13 +15,13 @@ const PersonalInfo = () => {
         <div className="col-6">
           <KeyValuePair
             keyText="Gender"
-            value={authUser?.profile?.personal?.gender?.description || "-"}
+            value={mediflexData.gender || "-"}
           />
         </div>
         <div className="col-6">
           <KeyValuePair
             keyText="Date of Birth"
-            value={authUser?.profile?.personal?.dateOfBirth || "-"}
+            value={mediflexData.dateOfBirth || "-"}
           />
         </div>
       </div>
@@ -31,9 +29,7 @@ const PersonalInfo = () => {
         <KeyValuePair
           className="no-ellipsis fields"
           keyText="Street Address"
-          value={formatToTitleCase(
-            authUser?.address?.currentAddress?.streetAddress
-          ) || "-"}
+          value={formatToTitleCase(mediflexData.currStreetAddress) || "-"}
         />
       </div>
       <div className="mn-flex fields">
@@ -41,19 +37,14 @@ const PersonalInfo = () => {
           <KeyValuePair
             className="no-ellipsis"
             keyText="Barangay"
-            value={
-              authUser?.address?.currentAddress?.barangay?.description || "-"
-            }
+            value={mediflexData.currBarangay || "-"}
           />
         </div>
         <div className="col-6">
           <KeyValuePair
             className="no-ellipsis"
             keyText="Municipality / City"
-            value={
-              authUser?.address?.currentAddress?.cityMunicipality
-                ?.description || "-"
-            }
+            value={mediflexData.currCityMunicipality || "-"}
           />
         </div>
       </div>
@@ -62,16 +53,14 @@ const PersonalInfo = () => {
           <KeyValuePair
             className="no-ellipsis"
             keyText="Province"
-            value={
-              authUser?.address?.currentAddress?.province?.description || "-"
-            }
+            value={mediflexData.currProvince || "-"}
           />
         </div>
         <div className="col-6">
           <KeyValuePair
             className="no-ellipsis"
             keyText="Zip Code"
-            value={authUser?.address?.currentAddress?.zipCode || "-"}
+            value={mediflexData.currZipCode || "-"}
           />
         </div>
       </div>
@@ -79,7 +68,7 @@ const PersonalInfo = () => {
         <KeyValuePair
           className="no-ellipsis fields"
           keyText="Email Address"
-          value={authUser?.profile?.personal?.email || "-"}
+          value={mediflexData.emailAddress || "-"}
         />
       </div>
       <div className="mn-flex wrap fields">
@@ -88,17 +77,17 @@ const PersonalInfo = () => {
           keyText="Mobile Number"
           value={
             formatContactNumber(
-              String(authUser?.profile?.personal?.contactNumber) ?? ""
+              String(mediflexData.mobileNumber) ?? ""
             ) ?? "-"
           }
         />
       </div>
       <div className="verification-cntr">
-        {!isEmpty(memberAccountDetails?.signature) && (
+        {!isEmpty(mediflexData.eSign) && (
           <div className="e-signature-cntr">
             <IonImg
               className="e-sign-photo"
-              src={memberAccountDetails?.signature}
+              src={mediflexData.eSign}
             />
             <div className="e-sign-label">E-signature of Member</div>
           </div>

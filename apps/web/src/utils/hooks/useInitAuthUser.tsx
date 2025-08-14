@@ -19,20 +19,18 @@ const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 export const useInitAuthUser = () => {
   const { setRenderPage, resetLoginStore, emailAddress } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
+  const [authUser, authToken,setAuthToken,setAuthUser] = useAuthStore(
     (store) => [
       store.authUser,
       store.authToken,
       store.setAuthToken,
       store.setAuthUser,
       // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
-    ],
-    shallow
-  );
+    ], shallow);
 
   const {
-    isError,
-    error,
+    error: errorUserProfile,
+    isError: isErrorUserProfile,
     data: respUserDetails,
     isFetching: fetchingUserProfile,
     refetch: refetchUserProfile,
@@ -52,33 +50,9 @@ export const useInitAuthUser = () => {
   });
 
   useMNDisplayError({
-    isError,
-    error,
+    error: errorUserProfile,
+    isError: isErrorUserProfile,
   });
-
-  // const {
-  //   data: resDigitalId,
-  //   // isFetching: fetchingUserProfile,
-  //   // refetch: refetchUserProfile,
-  // } = useQuery({
-  //   queryKey: ["GET_USER_ID"],
-  //   queryFn: async () => {
-  //     const authExternalId =
-  //       authUser && !isEmpty(authUser) ? authUser.profile.id : "";
-  //     if (!authExternalId) return null;
-  //     const resp = await getDigitalId({ externalId: authExternalId });
-  //     if (resp && resDigitalId && resDigitalId.data) {
-  //       setAuthMultiplePolicy({
-  //         ...resDigitalId.data,
-  //       });
-  //     }
-  //     return resp;
-  //   },
-  //   refetchOnWindowFocus: false,
-  //   retry: 1,
-  // });
-
-  // console.log(resDigitalId?.data.payorId, "--data");
 
   // todo: enable this if konsulta feature is needed
   // const {
@@ -149,7 +123,7 @@ export const useInitAuthUser = () => {
           }
         }
       }
-    }
+    } 
     // todo: enable this if konsulta feature is needed
     // if (respUserDetails) {
     //   if (respKonsultaProfile) {
