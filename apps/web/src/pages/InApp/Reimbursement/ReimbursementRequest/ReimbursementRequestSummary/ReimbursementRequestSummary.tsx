@@ -6,7 +6,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import {
   MemberDataForm,
-  useMemberData,
+  useMediflexData,
 } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { useEffect } from "react";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
@@ -50,7 +50,7 @@ const ReimbursementRequestSummary = ({
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
-  const memberData = useMemberData() as MemberDataForm;
+  const memberData = useMediflexData() as MemberDataForm;
   const { showDialog } = useMNDialogStore();
 
   const reimbursementUploadedDocuments = async (): Promise<

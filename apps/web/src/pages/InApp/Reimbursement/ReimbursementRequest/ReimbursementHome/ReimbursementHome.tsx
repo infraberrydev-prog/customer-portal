@@ -38,7 +38,7 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   const { 
     isError,
     error,
-    data: memberAccountDetails,
+    data: principalDependentList,
   } = useQuery({
     queryKey: ["LIST_PRINCIPAL_DEPENDENT"],
     queryFn: async () => {
@@ -58,10 +58,10 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   });
 
   useEffect(() => {
-    if (Array.isArray(memberAccountDetails) && memberAccountDetails[0]) {
-      setAccountCode(memberAccountDetails[0].accountCode);
+    if (Array.isArray(principalDependentList) && principalDependentList[0]) {
+      setAccountCode(principalDependentList[0].accountCode);
     }
-  }, [memberAccountDetails]);
+  }, [principalDependentList]);
 
   const handleNext = () => {
     if (selectedIndex !== null) {
@@ -71,13 +71,13 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
   };
 
   useEffect(() => {
-    if (memberAccountDetails) {
+    if (principalDependentList) {
       setTimeout(() => {
         updateSwiperHeight?.();
       }, 300);
     }
   }, [
-    memberAccountDetails,
+    principalDependentList,
     updateSwiperHeight,
     reimbursementCurrentStep,
     reimbursementTotalSteps,
@@ -96,8 +96,8 @@ const ReimbursementHome: FC<ReimbursementHomeProps> = ({
         </IonLabel>
       </div>
       <div className="mn-flex gap-16 column">
-        {Array.isArray(memberAccountDetails) &&
-          memberAccountDetails?.map((person, index) => {
+        {Array.isArray(principalDependentList) &&
+          principalDependentList?.map((person, index) => {
             if (isPlanSuspended(person.policyStatus) || person.isExpired)
               return <></>;
             return (

@@ -1,14 +1,12 @@
 import "./CardBackView.scss";
 import { IonImg, IonLabel } from "@ionic/react";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
-import { MemberDataForm, useMemberData } from "../../../../pages/InApp/Home/EmployeeView/MemberCard/provider";
-import { formatContactNumber } from "../../../../utils/global";
+import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { formatContactNumber } from "utils/global";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "types/Global/constants";
 import { isEmpty } from "lodash";
 
 const CardBackView = ({ data }: { data: MemberDataForm }) => {
-  const memberData = useMemberData() as MemberDataForm;
-
   return (
     <>
       {data.employmentType != MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
@@ -22,14 +20,14 @@ const CardBackView = ({ data }: { data: MemberDataForm }) => {
               <KeyValuePair
                 keyText="Employee Number"
                 className="no-ellipsis"
-                value={memberData?.employeeNumber || "-"}
+                value={data?.employeeNumber || "-"}
               />
             </div>
             <div className="col-6">
               <KeyValuePair
                 keyText="Position"
                 className="no-ellipsis"
-                value={memberData?.employeePosition || "-"}
+                value={data?.employeePosition || "-"}
               />
             </div>
           </div>
@@ -37,35 +35,35 @@ const CardBackView = ({ data }: { data: MemberDataForm }) => {
             <KeyValuePair
               className="no-ellipsis"
               keyText="Hire Date"
-              value={memberData?.dateHired.toUpperCase() || "-"}
+              value={data?.dateHired?.toUpperCase() || "-"}
             />
           </div>
           <div className="mn-flex wrap fields">
             <KeyValuePair
               keyText="Organization Contact Number"
-              value={formatContactNumber(memberData?.orgContactNumber) || "-"}
+              value={formatContactNumber(data?.orgContactNumber) || "-"}
             />
           </div>
           <div className="backcard-address-container mn-flex wrap fields">
             <KeyValuePair
               className="backcard-address no-ellipsis"
               keyText="Organization Address"
-              value={memberData?.orgAddress || "-"}
+              value={data?.orgAddress || "-"}
             />
           </div>
           <div className="sign-back-cntr">
             <div className="e-signature-cntr">
               <div className="e-sign-label">Authorized Signatory</div>
-              {!isEmpty(memberData.authorizedESig) && (
+              {!isEmpty(data.authorizedESig) && (
                 <IonImg
                   className="e-sign-back-photo"
-                  src={memberData.authorizedESig}
+                  src={data.authorizedESig}
                 />
               )}
             </div>
-            {!isEmpty(memberData.authorizedESig) ? (
+            {!isEmpty(data.authorizedESig) ? (
               <IonLabel className="e-sign-name">
-                {memberData.authorizedSignatory}
+                {data.authorizedSignatory}
               </IonLabel>
             ) : (
               "-"
@@ -74,29 +72,29 @@ const CardBackView = ({ data }: { data: MemberDataForm }) => {
         </div>
       )}
       <div className="mn-vmc-details-body">
-        <IonLabel className="vmc-details-title">
+        <IonLabel className="mn-vmc-details-title">
           In case of emergency, please notify:
         </IonLabel>
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Full Name"
-            value={memberData.emergencyName || "-"}
+            value={data.emergencyName || "-"}
           />
         </div>
         <div className="backcard-address-container mn-flex wrap fields">
           <KeyValuePair
             keyText="Address"
             className="backcard-address no-ellipsis"
-            value={memberData.emergencyAddress || "-"}
+            value={data.emergencyAddress || "-"}
           />
         </div>
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Mobile Number"
             value={
-              memberData && !isEmpty(memberData.emergencyMobileNumber)
+              data && !isEmpty(data.emergencyMobileNumber)
                 ? formatContactNumber(
-                    memberData.emergencyMobileNumber ?? ""
+                  data.emergencyMobileNumber ?? ""
                   ) ?? "-"
                 : "-"
             }

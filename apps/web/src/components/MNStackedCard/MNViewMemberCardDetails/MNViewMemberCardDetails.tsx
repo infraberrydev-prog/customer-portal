@@ -13,7 +13,6 @@ import { MedilinkSmallLogo, MediflexWatermark, SiteLogo } from "assets/index";
 import { useAuthStore } from "../../../stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useMemberAccountDetailsStore } from "pages/InApp/Home/EmployeeView/store";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
@@ -40,7 +39,6 @@ const MNViewMemberCardDetails = ({
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
-  const { memberAccountDetails } = useMemberAccountDetailsStore();
   
   const toggleFlip = (index: number) => {
     setFlippedCards((prev) => ({
@@ -92,10 +90,10 @@ const MNViewMemberCardDetails = ({
                     )}
                   <div className="mn-vmc-card-info-content">
                     <div className="photo-cntr">
-                      {memberAccountDetails?.faceUrl ? (
+                      {data.faceUrl ? (
                         <IonImg
                           className="mn-vmc-img-photo"
-                          src={memberAccountDetails?.faceUrl}
+                          src={data.faceUrl}
                         />
                       ) : (
                         <IonIcon
@@ -113,8 +111,8 @@ const MNViewMemberCardDetails = ({
                   <MedilinkSmallLogo className="verified-icon" />
                   <IonLabel className="mn-vmc-member-id-label">
                     <span className="mn-vmc-label">Date Issued</span>
-                    {dayjs(data.dateIssued).isValid()
-                      ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
+                    {dayjs(data.dateCreated).isValid()
+                      ? dayjs(data.dateCreated).format(DEFAULT_DATE_FORMAT)
                       : "-"}
                   </IonLabel>
                 </div>
@@ -142,8 +140,7 @@ const MNViewMemberCardDetails = ({
                   <div className="mn-vmc-details-header">
                     {data &&
                       data?.cardLogo &&
-                      data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&
-                      authUser?.employmentInformation && (
+                      data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
                         <IonImg
                           className="mn-vmc-img-company"
                           src={data.cardLogo}
@@ -155,8 +152,8 @@ const MNViewMemberCardDetails = ({
                     <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
                       <span className="mn-vmc-label">Date Issued</span>
-                      {dayjs(data.dateIssued).isValid()
-                        ? dayjs(data.dateIssued).format(DEFAULT_DATE_FORMAT)
+                      {dayjs(data.dateCreated).isValid()
+                        ? dayjs(data.dateCreated).format(DEFAULT_DATE_FORMAT)
                         : "-"}
                     </IonLabel>
                   </div>
@@ -243,18 +240,18 @@ const MNViewMemberCardDetails = ({
                 ):(                  
                   <>
                     <IonImg src={genericThumbnail} />
-                    {authUser && authUser.account?.logoUrl ? (
+                    {data.cardLogo ? (
                       <IonImg
                         className="mn-thumbnail-sitelogo-placeholder"
-                        src={authUser.account?.logoUrl}
+                        src={data.cardLogo}
                       />            
                     ) : (
                       <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
                     )}
-                    {authUser && authUser.account?.watermarkLogoUrl ? (     
+                    {data.cardWatermark ? (     
                       <IonImg
                         className="mn-thumbnail-sitelogo-watermark"
-                        src={authUser.account.watermarkLogoUrl}
+                        src={data.cardWatermark}
                       />           
                     ) : (
                       <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
