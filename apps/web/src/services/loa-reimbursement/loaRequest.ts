@@ -12,10 +12,9 @@ import {
   Coverage,
   iAllMemberCoveragesResponse,
 } from "types/Loa/Loa";
-const USER_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
-const MEMBER_SERVICE_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
-const MEDIFLEX_USER_API = import.meta.env.VITE_USER_API_URL;
+const USER_API_URL = import.meta.env.VITE_USER_API_URL;
+// const MEMBER_SERVICE_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
 export interface LoaRequestDTO {
   requestType: string;
@@ -72,7 +71,7 @@ export interface UploadedSingleFile {
 export const sendLoaRequest = async (
   request: SubmitLoaRequest
 ): Promise<LoaRequestResponse> => {
-  const url = `${MEMBER_SERVICE_API_URL}/loa/request`;
+  const url = `${USER_API_URL}/loa/request`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   const formData = new FormData();
@@ -106,7 +105,7 @@ export const getProcedures = async (
   displayPerPage = 10,
   pageNumber = 1
 ): Promise<ProcedureResponse> => {
-  const url = `${MEMBER_SERVICE_API_URL}/loa/find-procedure`;
+  const url = `${USER_API_URL}/loa/get-procedure`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
 
   const response = await doPost({
@@ -133,7 +132,7 @@ export const getHospitalList = async ({
     // displayPerPage,
   };
 
-  const url = `${USER_API_URL}/loa/get-facilities`;
+  const url = `${USER_API_URL}/loa/get-facility`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
@@ -157,7 +156,7 @@ export const getSpecializationList = async ({
     // pageNumber,
     // displayPerPage,
   };
-  const url = `${MEDIFLEX_USER_API}/loa/get-specializations`;
+  const url = `${USER_API_URL}/loa/get-specializations`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({ url, headers, data });
 
@@ -223,7 +222,7 @@ export const getLoaList = async ({
     dateFrom,
     dateTo,
   };
-  const url = `${MEDIFLEX_USER_API}/loa/get-loa-list`;
+  const url = `${USER_API_URL}/loa/get-loa-list`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({
     url,
@@ -246,7 +245,7 @@ export const getViewLoaDetails = async ({
     requestedForId,
     loaId,
   };
-  const url = `${MEDIFLEX_USER_API}/loa/view-loa-details`;
+  const url = `${USER_API_URL}/loa/view-loa-details`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const response = await doPost({
     url,
@@ -260,7 +259,7 @@ export const getViewLoaDetails = async ({
 export const getCoverageData = async (
   payload: CoverageRequest
 ): Promise<Coverage[]> => {
-  const url = `${MEDIFLEX_USER_API}/users/get-member-coverage`;
+  const url = `${USER_API_URL}/users/get-member-coverage`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const data = { ...payload };
 
@@ -279,7 +278,7 @@ export const getAllMemberCoverages = async ({
 }: {
   externalId: string;
 }): Promise<iAllMemberCoveragesResponse> => {
-  const url = `${MEDIFLEX_USER_API}/users/get-all-member-coverages`;
+  const url = `${USER_API_URL}/users/get-all-member-coverages`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const data = { externalId };
 
