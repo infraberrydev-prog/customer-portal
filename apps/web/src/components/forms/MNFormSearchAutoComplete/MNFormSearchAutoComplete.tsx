@@ -83,6 +83,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
 
   const [selectedItem, setSelectedItem] =
     useState<null | iFormSearchDropdownProps>(null);
+  const [hasBlurred, setHasBlurred] = useState(false);
 
   const formLoading = useFormsStore((state) => state.formLoading);
   // const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
@@ -173,6 +174,29 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
     setOptions(selectOptions);
   }, [selectOptions]);
 
+  useEffect(() => {
+    const shouldValidate =
+      hasBlurred && !showDropdown && !selectedItem && typeof searchTerm !== "object";
+  
+    if (shouldValidate) {
+      if (rules?.required) {
+        if (typeof searchTerm === "string" && !isEmpty(searchTerm)) {
+          setError(name, {
+            type: "custom",
+            message: isEditingBanks
+              ? "Invalid bank name."
+              : "Invalid Input Value.",
+          });
+        }
+      } else if (!isEmpty(searchTerm) && typeof searchTerm === "string") {
+        setError(name, {
+          type: "custom",
+          message: "Invalid Input Value.",
+        });
+      }
+    }
+  }, [hasBlurred, showDropdown, selectedItem, searchTerm]);
+
   return (
     <Controller
       control={control}
@@ -209,35 +233,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                 // onIonFocus={() => setShowDropdown(true)}
                 onIonBlur={() => {
                   // set field into an empty if the use doesn't select any of the dropdown and just clicked outside of the autocomplete field
-                  if (!selectedItem && typeof value !== "object") {
-                    if (rules && rules.required) {
-                      if (typeof value === "string" && !isEmpty(value)) {
-                        if (isEditingBanks) {
-                          setError(name, {
-                            type: "custom",
-                            message: "Invalid bank name.",
-                          });
-                        } else {
-                          setError(name, {
-                            type: "custom",
-                            message: "Invalid Input Value.",
-                          });
-                        }
-                      }
-                    } else if (!isEmpty(value) && typeof value === "string") {
-                      setError(name, {
-                        type: "custom",
-                        message: "Invalid Input Value.",
-                      });
-                    }
-                    // else {
-                    //   setError(name, {
-                    //     type: "required",
-                    //     message: "Select Bank Name",
-                    //     // message: "No matching results",
-                    //   });
-                    // }
-                  }
+                  setHasBlurred(true);
                 }}
                 placeholder={placeholder}
                 value={inputVal}
@@ -248,6 +244,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                   setSearchTerm(value || "");
                   onChange(value);
                   setSelectedItem(null);
+                  setHasBlurred(false);
                 }}
                 readonly={formLoading}
                 className={`mn-form-input ${isSmallDevice && "isSmallDevice"} ${
@@ -297,7 +294,7 @@ const MNFormSearchAutoComplete: FC<MNFormSearchAutoCompleteProps> = ({
                         type="button"
                         key={`${option.value}_${index}`}
                         className={`mn-search-item`}
-                        onPointerDown={() => {
+                        onPointerUp={() => {
                           handleSelect(option);
                           onChange(option);
                         }}
