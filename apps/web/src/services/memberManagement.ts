@@ -96,7 +96,7 @@ interface iLinkedIdResponse {
   backIdUrl: string;
 }
 
-interface iLinkedIdListResponse {
+export interface iLinkedIdListResponse {
   type: string;
   description: string;
   idNo: string;

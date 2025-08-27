@@ -9,9 +9,9 @@ import {
   IonContent,
 } from "@ionic/react";
 import { compact, isEmpty } from "lodash";
-import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
-import { useBreakpoint } from "../../../../utils/global";
-import { useAuthStore } from "../../../../stores/global/auth";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useBreakpoint } from "utils/global";
+import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
@@ -19,6 +19,7 @@ import { useMemberCoverageStore } from "stores/global/memberCoverages";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { usePayorData } from "../EmployeeView/MemberCard/provider";
 import { useMemberCardStore } from "../EmployeeView/store";
+import { useLinkedIdStore } from "./store";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { getMemberLinkIdList } from "services/memberManagement";
@@ -38,7 +39,7 @@ import { alertCircleOutline } from "ionicons/icons";
 import { formatToTitleCase } from "utils/lib/common";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
-import ROUTES_URL from "../../../../routes/constants/routes";
+import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
@@ -149,6 +150,7 @@ const PayorView = () => {
   const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
   const payorData = usePayorData();
   const { memberCardDetails, setMemberCardDetails } = useMemberCardStore();
+  const { setLinkedIds } = useLinkedIdStore();
 
   const {
     error: errorUserIdPayor,
@@ -187,7 +189,9 @@ const PayorView = () => {
         pageNumber: 1,
         displayPerPage: 10,
       });
-
+      if (resp) {
+        setLinkedIds(resp.data);
+      }
       return resp;
     },
     refetchOnWindowFocus: false,

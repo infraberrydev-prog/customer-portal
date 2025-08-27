@@ -15,6 +15,7 @@ import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { useMemberCardStore } from "./store";
+import { useLinkedIdStore } from "../PayorView/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { getMemberLinkIdList } from "services/memberManagement";
 import { getDigitalId } from "services/auth";
@@ -82,6 +83,7 @@ const EmployeeView = () => {
   const mediflexData = useMediflexData() as MemberDataForm;
   const payorData = usePayorData() as MemberDataForm[];
   const { memberCardDetails, setMemberCardDetails } = useMemberCardStore();
+  const { setLinkedIds } = useLinkedIdStore();
 
   const {
     error: errorUserId,
@@ -122,6 +124,9 @@ const EmployeeView = () => {
         pageNumber: 1,
         displayPerPage: 10,
       });
+      if (resp) {
+        setLinkedIds(resp.data);
+      }
       return resp;
     },
     refetchOnWindowFocus: false,
