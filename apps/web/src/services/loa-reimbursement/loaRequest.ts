@@ -14,7 +14,6 @@ import {
 } from "types/Loa/Loa";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
-// const MEMBER_SERVICE_API_URL = import.meta.env.VITE_MEMBER_SERVICE_API_URL;
 
 export interface LoaRequestDTO {
   requestType: string;

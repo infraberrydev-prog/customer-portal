@@ -9,6 +9,7 @@ import { iMemberLinkedId } from "../../../types/User/users";
 // import { compact, concat, filter } from "lodash";
 import { useRef, useEffect } from "react";
 import { useIdWidgetStore } from "./IdWidget/useIdWidgetStore";
+import { useLinkedIdStore } from "../Home/PayorView/store";
 import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { RENDER_PAGE_IDS } from "./IdWidget/config";
@@ -22,6 +23,7 @@ const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
   const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const { renderPage, setRenderPage } = useIdWidgetStore();
+  const { linkedIds } = useLinkedIdStore();
   const swiper = useRef<SwiperRef>(null);
 
   useEffect(() => {
@@ -39,8 +41,22 @@ const MemberLinkedIds = () => {
     (ids: iMemberLinkedId) => ids.isVerified
   );
 
-  const filterLinkedIds =
-    authUser && authUser?.linkedIds ? authUser?.linkedIds : [];
+  const filterLinkedIds = linkedIds
+    ? (compact(
+        linkedIds.map((card) => {
+          return ({
+            type: card.type,
+            description: card.description,
+            cardNumber: card.idNo,
+            frontIdUrl: card.frontIdUrl,
+            backIdUrl: card.backIdUrl,
+            dateVerified: card.dateVerified,
+            dateCreated: card.dateCreated,
+            isVerified: card.isVerified,
+          });
+        })
+      ) as iMemberLinkedId[])
+    : [];
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
