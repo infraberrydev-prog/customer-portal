@@ -88,9 +88,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       ? "Mediflex ID"
                         : card.idCardType.toLowerCase() === "oona"
                         ? "Oona"
-                          : authUser?.accountDetails?.payor
-                          ? authUser.accountDetails.payor.description
-                            : authUser?.account.name
+                          : card.type.toUpperCase()
                     }
                   </IonLabel>
 

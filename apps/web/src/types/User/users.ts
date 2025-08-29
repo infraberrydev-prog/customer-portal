@@ -18,7 +18,7 @@ export interface iMemberDetails {
   verifyIds: iMemberLinkedId[];
   profile: iMemberProfile;
   roles: UserRole[];
-  accountDetails: null | iAccountsPayorDetails;
+  accountDetails?: null | iAccountsPayorDetails;
   account: iAccountInformation;
 }
 

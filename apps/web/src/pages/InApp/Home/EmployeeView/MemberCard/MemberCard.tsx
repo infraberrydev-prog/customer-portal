@@ -20,7 +20,7 @@ const MemberCard = ({
   mode?: "widget";
   type?: string;
 }) => {
-  const { authUser } = useAuthStore();
+  const { authUser, isDependentAccount } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
@@ -117,8 +117,7 @@ const MemberCard = ({
           </IonLabel>
         )}
         {type === "OONA" &&
-          (data?.accountType === "Dependent" ||
-            authUser?.accountDetails?.accountType === "Dependent") && (
+          isDependentAccount && (
             <IonLabel
               className={`member-id-company-name principal ${
                 type === "OONA" ? "oona" : ""
