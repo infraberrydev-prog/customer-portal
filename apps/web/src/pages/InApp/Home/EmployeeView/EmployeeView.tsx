@@ -168,7 +168,7 @@ const EmployeeView = () => {
     // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
     setStackCards([...memberCards, ...otherCards]);
     setMemberCardDetails(transformedData);
-  }, [idList, authUser, transformedData]);
+  }, [idList, transformedData]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>

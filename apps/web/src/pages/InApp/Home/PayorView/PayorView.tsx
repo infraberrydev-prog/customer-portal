@@ -251,8 +251,7 @@ const PayorView = () => {
 
     setStackCards([...payorCards, ...otherCards]);
     setMemberCardDetails(transformedData);
-    console.log("transform data payor");
-  }, [idList, authUser, transformedData]);
+  }, [idList, transformedData]);
 
   // useEffect(() => {
   //   return () => {
