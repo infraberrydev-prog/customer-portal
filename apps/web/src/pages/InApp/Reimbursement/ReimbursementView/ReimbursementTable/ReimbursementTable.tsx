@@ -68,11 +68,6 @@ const claimType = [
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: `Emergency`,
-        name: "emergency",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
         label: `Optical`,
         name: "optical",
         className: "ion-no-padding ion-no-margin",
@@ -82,6 +77,11 @@ const claimType = [
         name: "dental",
         className: "ion-no-padding ion-no-margin",
       },
+      {
+        label: `Emergency`,
+        name: "emergency",
+        className: "ion-no-padding ion-no-margin",
+      },      
       {
         label: `Maternity`,
         name: "maternity",
@@ -110,7 +110,7 @@ const claimType = [
       },
       {
         label: "Free Newborn Coverage",
-        name: "free newbord coverage",
+        name: "free newborn coverage",
         className: "ion-no-padding ion-no-margin",
       },
       {
@@ -126,16 +126,6 @@ const claimType = [
       {
         label: "Mental Health Care Benefit",
         name: "mental health care benefit",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: "Prophylaxis Injection",
-        name: "prophylaxis injection",
-        className: "ion-no-padding ion-no-margin",
-      },
-      {
-        label: "Sports Coverage",
-        name: "sports coverage",
         className: "ion-no-padding ion-no-margin",
       },
     ],

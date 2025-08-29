@@ -75,15 +75,17 @@ const EmployeeView = () => {
   const { 
     authUser,
     setAuthMultiplePolicy, 
-    isPrincipalAccount 
+    isPrincipalAccount,
   } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
   const mediflexData = useMediflexData() as MemberDataForm;
   const payorData = usePayorData() as MemberDataForm[];
-  const { memberCardDetails, setMemberCardDetails } = useMemberCardStore();
+  const { setMemberCardDetails } = useMemberCardStore();
   const { setLinkedIds } = useLinkedIdStore();
+
+  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const {
     error: errorUserId,
@@ -92,7 +94,7 @@ const EmployeeView = () => {
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
-    queryKey: ["GET_USER_ID"],
+    queryKey: ["GET_USER_ID_EMPLOYEE"],
     queryFn: async () => {
       const authExternalId =
         authUser && !isEmpty(authUser) ? authUser.profile.id : "";
@@ -103,12 +105,9 @@ const EmployeeView = () => {
       }
       return resp.data;
     },
-    enabled: !!isEmpty(memberCardDetails),
     refetchOnWindowFocus: false,
     retry: 1,
   });
-
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const { 
     error: errorIdList,
@@ -170,12 +169,6 @@ const EmployeeView = () => {
     setStackCards([...memberCards, ...otherCards]);
     setMemberCardDetails(transformedData);
   }, [idList, transformedData]);
-
-  // useEffect(() => {
-  //   return () => {
-  //     setStackCards(DEFAULT_CARD);
-  //   };
-  // }, []);
 
   return (
     <div className={`employee-home ${breakpoint}`}>

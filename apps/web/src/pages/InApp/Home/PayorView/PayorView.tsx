@@ -139,19 +139,18 @@ const PayorView = () => {
     userAllowedUrls,
     setAuthMultiplePolicy,
   } = useAuthStore();
-
-  const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
+  const { setRenderPage } = useIdWidgetStore();
+  const payorData = usePayorData();
+  const { setMemberCardDetails } = useMemberCardStore();
+  const { setLinkedIds } = useLinkedIdStore();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
 
   const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
-  const payorData = usePayorData();
-  const { memberCardDetails, setMemberCardDetails } = useMemberCardStore();
-  const { setLinkedIds } = useLinkedIdStore();
-
+  
   const {
     error: errorUserIdPayor,
     isError: isErrorUserIdPayor,
@@ -159,7 +158,7 @@ const PayorView = () => {
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
-    queryKey: ["GET_USER_ID"],
+    queryKey: ["GET_USER_ID_PAYOR"],
     queryFn: async () => {
       const authExternalId =
         authUser && !isEmpty(authUser) ? authUser.profile.id : "";
@@ -172,14 +171,13 @@ const PayorView = () => {
     },
     refetchOnWindowFocus: false,
     retry: 1,
-    enabled: !!isEmpty(memberCardDetails),
   });
 
   const { 
     error: errorIdListPayor,
     isError: isErrorIdListPayor,
     isLoading, 
-    data 
+    data: idList,
   } = useQuery({
     queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
     queryFn: async () => {
@@ -227,9 +225,9 @@ const PayorView = () => {
   }, [payorData])
 
   useEffect(() => {
-    const otherCards = data?.data?.length
+    const otherCards = idList?.data?.length
       ? (compact(
-          data.data.map((card) => {
+          idList.data.map((card) => {
             return (
               card &&
               card.frontIdUrl && {
@@ -253,7 +251,7 @@ const PayorView = () => {
 
     setStackCards([...payorCards, ...otherCards]);
     setMemberCardDetails(transformedData);
-  }, [data, authUser, transformedData]);
+  }, [idList, transformedData]);
 
   // useEffect(() => {
   //   return () => {
