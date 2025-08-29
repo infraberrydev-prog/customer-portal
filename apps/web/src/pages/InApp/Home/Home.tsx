@@ -1,33 +1,13 @@
 import "./Home.scss";
-import { useEffect } from "react";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import EmployeeView from "./EmployeeView/EmployeeView";
-import { useBreakpoint } from "../../../utils/global";
+import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import PayorView from "./PayorView/PayorView";
 
 const Home = () => {
   const breakpoint = useBreakpoint();
-  const {
-    authUser,
-    setIsDependentAccount,
-    setIsPrincipalAccount,
-    isPayor,
-  } = useAuthStore();
-
-   useEffect(() => {
-    const newIsDependentAccount = Boolean(
-      authUser?.accountDetails?.payor &&
-        authUser?.accountDetails?.accountType === "Dependent"
-    );
-    setIsDependentAccount(newIsDependentAccount);
-
-    const newIsPrincipalAccount = Boolean(
-      authUser?.accountDetails?.payor &&
-        authUser?.accountDetails?.accountType === "Primary"
-    );
-    setIsPrincipalAccount(newIsPrincipalAccount);
-  }, [authUser]);
+  const { isPayor } = useAuthStore();
 
   return (
     <MNPageNavAnimation>
