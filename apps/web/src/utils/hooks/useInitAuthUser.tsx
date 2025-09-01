@@ -1,18 +1,20 @@
 // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
 import { useEffect, useState } from "react";
-import { AuthToken, UserRole } from "../../types/User/users";
+import { AuthToken, UserRole } from "types/User/users";
 import { useQuery } from "@tanstack/react-query";
-import { getUserProfile } from "../../services/auth";
-// import { getMemberKppProfile } from "../../services/kpp/members"; // todo: enable this if konsulta feature is needed
-import { useAuthStore } from "../../stores/global/auth";
+import { getUserProfile } from "services/auth";
+// import { getMemberKppProfile } from "services/kpp/members"; // todo: enable this if konsulta feature is needed
+import { useAuthStore } from "stores/global/auth";
 import { shallow } from "zustand/shallow";
 import { find, includes, isEmpty } from "lodash";
-import { ALLOWED_ADMIN_ROLES_ID } from "../../types/Global/roles";
-import { MEMBER_STATUS_CONFIG } from "../../types/Global/constants";
-import { showToast } from "../../components/MNToastMessage/MNToastMessage";
-import { useLoginStore } from "../../pages/Landing/LogIn/useLoginStore";
-import { RENDER_PAGE } from "../../pages/Landing/LogIn/config";
+import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
+import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { useMNDisplayError } from "./useMNDisplayError";
+import { useLinkedIdStore } from "pages/InApp/Home/PayorView/store";
+import { getMemberLinkIdList } from "services/memberManagement";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
@@ -27,6 +29,7 @@ export const useInitAuthUser = () => {
       store.setAuthUser,
       // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
     ], shallow);
+  const { setLinkedIds } = useLinkedIdStore();
 
   const {
     error: errorUserProfile,
@@ -49,9 +52,33 @@ export const useInitAuthUser = () => {
     retry: 1,
   });
 
+  const {
+    refetch: refetchIdList,
+    // data: idListData,
+    // isFetching: isFetchingIdList,
+    error: errorIdList,
+    isError: isErrorIdList,
+  } = useQuery({
+    queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser?.profile?.id],
+    queryFn: async () => {
+      const id = authUser?.profile?.id;
+      const resp = await getMemberLinkIdList({
+        memberExternalId: id || "",
+        pageNumber: 1,
+        displayPerPage: 10,
+      });
+      if (resp) {
+        setLinkedIds(resp.data);
+      }
+      return resp;
+    },
+    refetchOnWindowFocus: false,
+    retry: 1,
+  });
+
   useMNDisplayError({
-    error: errorUserProfile,
-    isError: isErrorUserProfile,
+    error: errorUserProfile || errorIdList,
+    isError: isErrorUserProfile || isErrorIdList,
   });
 
   // todo: enable this if konsulta feature is needed
@@ -154,6 +181,7 @@ export const useInitAuthUser = () => {
 
   const handleRefetchUserData = () => {
     refetchUserProfile();
+    refetchIdList();
     // refetchKPPProfile(); // todo: enable this if KPP is okay
   };
   const handleCleanUp = () => {};

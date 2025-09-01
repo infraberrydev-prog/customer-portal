@@ -22,7 +22,6 @@ import { useMemberCardStore } from "../EmployeeView/store";
 import { useLinkedIdStore } from "./store";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
-import { getMemberLinkIdList } from "services/memberManagement";
 import { getDigitalId } from "services/auth";
 import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
 import {
@@ -144,7 +143,7 @@ const PayorView = () => {
   const { setRenderPage } = useIdWidgetStore();
   const payorData = usePayorData();
   const { setMemberCardDetails } = useMemberCardStore();
-  const { setLinkedIds } = useLinkedIdStore();
+  const { linkedIds } = useLinkedIdStore();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
@@ -173,29 +172,6 @@ const PayorView = () => {
     retry: 1,
   });
 
-  const { 
-    error: errorIdListPayor,
-    isError: isErrorIdListPayor,
-    isLoading, 
-    data: idList,
-  } = useQuery({
-    queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
-    queryFn: async () => {
-      const id = authUser?.profile?.id;
-      const resp = await getMemberLinkIdList({
-        memberExternalId: id || "",
-        pageNumber: 1,
-        displayPerPage: 10,
-      });
-      if (resp) {
-        setLinkedIds(resp.data);
-      }
-      return resp;
-    },
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-
   const {
     error: errorCoveragePayor,
     isError: isErrorCoveragePayor,
@@ -216,8 +192,8 @@ const PayorView = () => {
   });
 
   useMNDisplayError({
-    error: errorUserIdPayor || errorIdListPayor || errorCoveragePayor,
-    isError: isErrorUserIdPayor || isErrorIdListPayor || isErrorCoveragePayor,
+    error: errorUserIdPayor || errorCoveragePayor,
+    isError: isErrorUserIdPayor || isErrorCoveragePayor,
   });
 
   const transformedData = useMemo(() => {
@@ -225,9 +201,9 @@ const PayorView = () => {
   }, [payorData])
 
   useEffect(() => {
-    const otherCards = idList?.data?.length
+    const otherCards = linkedIds?.length
       ? (compact(
-          idList.data.map((card) => {
+          linkedIds.map((card) => {
             return (
               card &&
               card.frontIdUrl && {
@@ -251,7 +227,7 @@ const PayorView = () => {
 
     setStackCards([...payorCards, ...otherCards]);
     setMemberCardDetails(transformedData);
-  }, [idList, transformedData]);
+  }, [linkedIds, transformedData]);
 
   // useEffect(() => {
   //   return () => {
@@ -280,7 +256,7 @@ const PayorView = () => {
 
         <div className={`card-container ${isOona ? "isOona" : ""}`}>
           <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
-            {isLoading ? (
+            {!linkedIds ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
               <MNStackedCard cards={stackCards} data={transformedData} />
