@@ -10,6 +10,7 @@ import {
   formatCardNumberSpace,
   // formatToTitleCase,
 } from "utils/lib/common";
+import { useWindowSize } from "react-use";
 
 export interface iDependentMemberCardProps {
   account_number: string;
@@ -42,6 +43,8 @@ const MemberCard = ({
 }) => {
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
+  const { width } = useWindowSize();
+  const isSmallestDevice = width == 360;
   const maskNumber = (text: string) => {
     return text.replace(
       /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
@@ -64,7 +67,19 @@ const MemberCard = ({
         src={dependentData.type === "OONA" ? oonaCard : mediflexCard}
       />
       <div className="mdeflex-img-company-container">
-        {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) ? (
+        {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) && (
+          <IonImg
+            className={
+              dependentData.type === "OONA"
+                ? `mdeflex-img-company oona ${breakpoint} ${
+                    isSmallestDevice && "isSmallestDevice"
+                  }`
+                : `mdeflex-img-company ${breakpoint} `
+            }
+            src={dependentData.cardLogo}
+          />
+        )}
+        {/* {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) ? (
           <IonImg
             className={
               dependentData.type === "OONA"
@@ -82,7 +97,7 @@ const MemberCard = ({
           />
         ) : (
           <CardLogo className="mdeflex-img-company placeholder" />
-        )}
+        )} */}
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
