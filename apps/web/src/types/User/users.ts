@@ -135,6 +135,7 @@ export interface iMemberLinkedId {
   type: string;
   description: string;
   id: string;
+  idNo?: string;
   cardNumber: string;
   accountNumber?: string;
   policyNumber?: string;

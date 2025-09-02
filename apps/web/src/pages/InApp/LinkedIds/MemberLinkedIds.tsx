@@ -38,7 +38,10 @@ const MemberLinkedIds = () => {
 
   const allLinkIds = compact(
     concat(authUser?.verifyIds, authUser?.linkedIds) || []
-  );
+  ).map((id: iMemberLinkedId) => ({
+    ...id,
+    cardNumber: id.type === "PHI" ? id.idNo : id.cardNumber,
+  }));
 
   const filterVerifiedIds = filter(
     allLinkIds,

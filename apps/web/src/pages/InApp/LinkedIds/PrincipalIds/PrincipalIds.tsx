@@ -70,7 +70,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   //     ? resDigitalId?.payorId.slice((page - 1) * 3, page * 3)
   //     : [];
   // }, [page, resDigitalId?.payorId]);
-
+console.log("verified ids: ", verifiedIds);
   const combinedIds = useMemo(() => {
     // const transformDigitalIds = 
     //   memberCardDetails?.map((card) => ({
