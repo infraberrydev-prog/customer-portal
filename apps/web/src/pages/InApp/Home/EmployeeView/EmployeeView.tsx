@@ -25,6 +25,7 @@ import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/prov
 import HomeBanner from "./HomeBanner/HomeBanner";
 import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
@@ -113,6 +114,15 @@ const EmployeeView = () => {
     isError: isErrorUserId,
   });
 
+  const memberId = authUser?.profile?.id;
+  const { refetchIdList, isFetchingIdList } = useFetchLinkedIds(memberId);
+
+  useEffect(() => {
+    if (memberId && isEmpty(linkedIds) && !isFetchingIdList) {
+      refetchIdList();
+    }
+  }, [memberId, linkedIds, refetchIdList, isFetchingIdList]);
+
   const transformedData = useMemo(() => {
     return mediflexData ? [mediflexData, ...payorData] : payorData;
   }, [mediflexData, payorData])
@@ -159,10 +169,10 @@ const EmployeeView = () => {
         </div>
         <div className="card-container">
           <div className="card-stacks-container">
-            {!linkedIds ? (
+            {!stackCards || !transformedData ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} data={[mediflexData, ...payorData]} />
+              <MNStackedCard cards={stackCards} data={transformedData} />
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">

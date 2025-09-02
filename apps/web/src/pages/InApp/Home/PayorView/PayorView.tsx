@@ -42,6 +42,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
+import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -196,6 +197,15 @@ const PayorView = () => {
     isError: isErrorUserIdPayor || isErrorCoveragePayor,
   });
 
+  const memberId = authUser?.profile?.id;
+  const { refetchIdList, isFetchingIdList } = useFetchLinkedIds(memberId);
+
+  useEffect(() => {
+    if (memberId && isEmpty(linkedIds) && !isFetchingIdList) {
+      refetchIdList();
+    }
+  }, [memberId, linkedIds, refetchIdList, isFetchingIdList]);
+
   const transformedData = useMemo(() => {
     return payorData;
   }, [payorData])
@@ -256,7 +266,7 @@ const PayorView = () => {
 
         <div className={`card-container ${isOona ? "isOona" : ""}`}>
           <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
-            {!linkedIds ? (
+            {!stackCards || !transformedData ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
               <MNStackedCard cards={stackCards} data={transformedData} />

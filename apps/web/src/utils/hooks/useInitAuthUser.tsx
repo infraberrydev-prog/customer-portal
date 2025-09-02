@@ -13,8 +13,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { useMNDisplayError } from "./useMNDisplayError";
-import { useLinkedIdStore } from "pages/InApp/Home/PayorView/store";
-import { getMemberLinkIdList } from "services/memberManagement";
+import { useFetchLinkedIds } from "./useFetchLinkedIds";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
@@ -29,7 +28,6 @@ export const useInitAuthUser = () => {
       store.setAuthUser,
       // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
     ], shallow);
-  const { setLinkedIds } = useLinkedIdStore();
 
   const {
     error: errorUserProfile,
@@ -52,33 +50,11 @@ export const useInitAuthUser = () => {
     retry: 1,
   });
 
-  const {
-    refetch: refetchIdList,
-    // data: idListData,
-    // isFetching: isFetchingIdList,
-    error: errorIdList,
-    isError: isErrorIdList,
-  } = useQuery({
-    queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser?.profile?.id],
-    queryFn: async () => {
-      const id = authUser?.profile?.id;
-      const resp = await getMemberLinkIdList({
-        memberExternalId: id || "",
-        pageNumber: 1,
-        displayPerPage: 10,
-      });
-      if (resp) {
-        setLinkedIds(resp.data);
-      }
-      return resp;
-    },
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
+  const { refetchIdList } = useFetchLinkedIds(authUser?.profile?.id);
 
   useMNDisplayError({
-    error: errorUserProfile || errorIdList,
-    isError: isErrorUserProfile || isErrorIdList,
+    error: errorUserProfile,
+    isError: isErrorUserProfile,
   });
 
   // todo: enable this if konsulta feature is needed
