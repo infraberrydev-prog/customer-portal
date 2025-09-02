@@ -21,6 +21,7 @@ import { isEmpty } from "lodash";
 import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
 import { maskNumber, formatCardNumber } from "utils/lib/common";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { IS_DEMO } from "types/Global/constants";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
   data?: MemberDataForm;
@@ -35,7 +36,9 @@ const DependentCardDetails = ({
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [showFrontView, setShowFrontView] = useState(true);
-  const [selectedThumbnail, setSelectedThumbnail] = useState(selectedIndex ?? 1);
+  const [selectedThumbnail, setSelectedThumbnail] = useState(
+    selectedIndex ?? 1
+  );
   const selectedCardData = cards[selectedThumbnail - 1].data;
   const { dependentMemberCardDetails } = useMemberDependentsStore();
   const { authUser } = useAuthStore();
@@ -130,7 +133,9 @@ const DependentCardDetails = ({
             </div>
 
             {dependentMemberCardDetails && (
-              <CardFrontView data={dependentMemberCardDetails[selectedThumbnail - 1]} />
+              <CardFrontView
+                data={dependentMemberCardDetails[selectedThumbnail - 1]}
+              />
             )}
 
             <div className="mn-vmc-details-footer">
@@ -179,7 +184,13 @@ const DependentCardDetails = ({
                 }}
               >
                 {card.idCardType?.toLowerCase() === "oona" ? (
-                  <IonImg src={genericOonaThumbnail} />
+                  <IonImg
+                    src={
+                      IS_DEMO
+                        ? "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Thumbnails/generic-sunlife-thumbnail.png"
+                        : genericOonaThumbnail
+                    }
+                  />
                 ) : (
                   <>
                     <IonImg src={genericThumbnail} />

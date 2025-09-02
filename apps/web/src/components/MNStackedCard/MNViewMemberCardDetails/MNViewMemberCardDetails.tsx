@@ -15,7 +15,10 @@ import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { MEMBER_ACCOUNT_TYPE_CONFIG } from "../../../types/Global/constants";
+import {
+  IS_DEMO,
+  MEMBER_ACCOUNT_TYPE_CONFIG,
+} from "../../../types/Global/constants";
 import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
 import dayjs from "dayjs";
@@ -39,7 +42,7 @@ const MNViewMemberCardDetails = ({
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
-  
+
   const toggleFlip = (index: number) => {
     setFlippedCards((prev) => ({
       ...prev,
@@ -118,16 +121,14 @@ const MNViewMemberCardDetails = ({
                 </div>
               </div>
               {data.idCardType === "mediflex" && (
-                  <MNButton
-                    className="member-card-flip-btn ion-no-margin"
-                    onClick={() =>
-                      toggleFlip(selectedThumbnail - 1)
-                    }
-                  >
-                    <IonIcon src={repeatOutline} />
-                    &nbsp; Flip ID
-                  </MNButton>
-                )}
+                <MNButton
+                  className="member-card-flip-btn ion-no-margin"
+                  onClick={() => toggleFlip(selectedThumbnail - 1)}
+                >
+                  <IonIcon src={repeatOutline} />
+                  &nbsp; Flip ID
+                </MNButton>
+              )}
             </div>
           </div>
         ) : (
@@ -140,14 +141,15 @@ const MNViewMemberCardDetails = ({
                   <div className="mn-vmc-details-header">
                     {data &&
                       data?.cardLogo &&
-                      data.employmentType === MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
+                      data.employmentType ===
+                        MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
                         <IonImg
                           className="mn-vmc-img-company"
                           src={data.cardLogo}
                         />
                       )}
                   </div>
-                  <CardBackView data={data}/>
+                  <CardBackView data={data} />
                   <div className="mn-vmc-details-footer">
                     <MedilinkSmallLogo className="verified-icon" />
                     <IonLabel className="mn-vmc-member-id-label">
@@ -160,9 +162,7 @@ const MNViewMemberCardDetails = ({
                 </div>
                 <MNButton
                   className="member-card-flip-btn ion-no-margin"
-                  onClick={() =>
-                    toggleFlip(selectedThumbnail - 1)
-                  }
+                  onClick={() => toggleFlip(selectedThumbnail - 1)}
                 >
                   <IonIcon src={repeatOutline} />
                   &nbsp; Flip ID
@@ -235,24 +235,30 @@ const MNViewMemberCardDetails = ({
               >
                 {card.idCardType?.toLowerCase() === "oona" ? (
                   <>
-                    <IonImg src={genericOonaThumbnail} />
+                    <IonImg
+                      src={
+                        IS_DEMO
+                          ? "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Thumbnails/generic-sunlife-thumbnail.png"
+                          : genericOonaThumbnail
+                      }
+                    />
                   </>
-                ):(                  
+                ) : (
                   <>
                     <IonImg src={genericThumbnail} />
                     {data?.cardLogo ? (
                       <IonImg
                         className="mn-thumbnail-sitelogo-placeholder"
                         src={data.cardLogo}
-                      />            
+                      />
                     ) : (
                       <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
                     )}
-                    {data?.cardWatermark ? (     
+                    {data?.cardWatermark ? (
                       <IonImg
                         className="mn-thumbnail-sitelogo-watermark"
                         src={data.cardWatermark}
-                      />           
+                      />
                     ) : (
                       <SiteLogo className="mn-thumbnail-sitelogo-watermark" />
                     )}
