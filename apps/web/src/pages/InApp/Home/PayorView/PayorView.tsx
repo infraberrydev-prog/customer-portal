@@ -198,13 +198,13 @@ const PayorView = () => {
   });
 
   const memberId = authUser?.profile?.id;
-  const { refetchIdList, isFetchingIdList } = useFetchLinkedIds(memberId);
+  const { refetcMemberLinkedIdList, isFetchingMemberLinkedIdList } = useFetchLinkedIds(memberId);
 
   useEffect(() => {
-    if (memberId && isEmpty(linkedIds) && !isFetchingIdList) {
-      refetchIdList();
+    if (memberId && isEmpty(linkedIds) && !isFetchingMemberLinkedIdList) {
+      refetcMemberLinkedIdList();
     }
-  }, [memberId, linkedIds, refetchIdList, isFetchingIdList]);
+  }, [memberId, linkedIds, refetcMemberLinkedIdList, isFetchingMemberLinkedIdList]);
 
   const transformedData = useMemo(() => {
     return payorData;

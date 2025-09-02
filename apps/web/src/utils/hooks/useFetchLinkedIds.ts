@@ -7,11 +7,11 @@ export const useFetchLinkedIds = (memberId?: string) => {
   const { setLinkedIds } = useLinkedIdStore();
 
   const {
-    refetch: refetchIdList,
-    data: idListData,
-    isFetching: isFetchingIdList,
-    error: errorIdList,
-    isError: isErrorIdList,
+    refetch: refetcMemberLinkedIdList,
+    data: memberLinkedIdListData,
+    isFetching: isFetchingMemberLinkedIdList,
+    error: errorMemberLinkedIdList,
+    isError: isErrorMemberLinkedIdList,
   } = useQuery({
     queryKey: ["GET_MEMBER_LINK_ID_LIST", memberId],
     queryFn: async () => {
@@ -31,15 +31,15 @@ export const useFetchLinkedIds = (memberId?: string) => {
   });
 
   useMNDisplayError({
-    error: errorIdList,
-    isError: isErrorIdList,
+    error: errorMemberLinkedIdList,
+    isError: isErrorMemberLinkedIdList,
   });
 
   return {
-    refetchIdList,
-    idListData,
-    isFetchingIdList,
-    errorIdList,
-    isErrorIdList,
+    refetcMemberLinkedIdList,
+    memberLinkedIdListData,
+    isFetchingMemberLinkedIdList,
+    errorMemberLinkedIdList,
+    isErrorMemberLinkedIdList,
   };
 };
