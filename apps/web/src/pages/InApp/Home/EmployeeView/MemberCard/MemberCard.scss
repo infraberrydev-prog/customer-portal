@@ -122,6 +122,9 @@
     .mdeflex-img-company {
       z-index: 2;
       width: 64px;
+      &.sealion {
+        width: 132px;
+      }
       &.placeholder {
         width: 100%;
         max-width: 120px;
@@ -144,6 +147,16 @@
     padding-left: 35px;
     .mdeflex-img-company.oona {
       width: 250px;
+      &::part(image) {
+        max-width: none;
+      }
+    }
+  }
+
+  .mdeflex-img-company-container.sealion {
+    z-index: 2;
+    .mdeflex-img-company.sealion {
+      width: 132px;
       &::part(image) {
         max-width: none;
       }

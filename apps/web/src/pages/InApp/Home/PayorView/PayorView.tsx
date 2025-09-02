@@ -43,6 +43,7 @@ import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
+import { IS_DEMO } from "types/Global/constants";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -149,8 +150,9 @@ const PayorView = () => {
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
 
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
-  
+  const [stackCards, setStackCards] =
+    useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
+
   const {
     error: errorUserIdPayor,
     isError: isErrorUserIdPayor,
@@ -173,24 +175,25 @@ const PayorView = () => {
     retry: 1,
   });
 
-  const {
-    error: errorCoveragePayor,
-    isError: isErrorCoveragePayor,
-  } = useQuery({
-    queryKey: ["GET_ALL_MEMBER_COVERAGES"],
-    queryFn: async () => {
-      const authExternalId =
-        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
-      if (!authExternalId) return null;
-      const resp = await getAllMemberCoverages({ externalId: authExternalId });
-      if (resp) {
-        setHasLOACoverages(resp.isEligibleForLOARequest);
-      }
-      return resp;
-    },
-    refetchOnWindowFocus: true,
-    retry: 1,
-  });
+  const { error: errorCoveragePayor, isError: isErrorCoveragePayor } = useQuery(
+    {
+      queryKey: ["GET_ALL_MEMBER_COVERAGES"],
+      queryFn: async () => {
+        const authExternalId =
+          authUser && !isEmpty(authUser) ? authUser.profile.id : "";
+        if (!authExternalId) return null;
+        const resp = await getAllMemberCoverages({
+          externalId: authExternalId,
+        });
+        if (resp) {
+          setHasLOACoverages(resp.isEligibleForLOARequest);
+        }
+        return resp;
+      },
+      refetchOnWindowFocus: true,
+      retry: 1,
+    }
+  );
 
   useMNDisplayError({
     error: errorUserIdPayor || errorCoveragePayor,
@@ -198,17 +201,23 @@ const PayorView = () => {
   });
 
   const memberId = authUser?.profile?.id;
-  const { refetcMemberLinkedIdList, isFetchingMemberLinkedIdList } = useFetchLinkedIds(memberId);
+  const { refetcMemberLinkedIdList, isFetchingMemberLinkedIdList } =
+    useFetchLinkedIds(memberId);
 
   useEffect(() => {
     if (memberId && isEmpty(linkedIds) && !isFetchingMemberLinkedIdList) {
       refetcMemberLinkedIdList();
     }
-  }, [memberId, linkedIds, refetcMemberLinkedIdList, isFetchingMemberLinkedIdList]);
+  }, [
+    memberId,
+    linkedIds,
+    refetcMemberLinkedIdList,
+    isFetchingMemberLinkedIdList,
+  ]);
 
   const transformedData = useMemo(() => {
     return payorData;
-  }, [payorData])
+  }, [payorData]);
 
   useEffect(() => {
     const otherCards = linkedIds?.length
@@ -274,7 +283,7 @@ const PayorView = () => {
           </div>
           <div className="payor-options secondary mn-bd-color">
             {validSubDomain
-              ? isOona
+              ? isOona && !IS_DEMO
                 ? HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => {
                     const isDisabled = !userAllowedUrls.includes(option.url);
                     return (
