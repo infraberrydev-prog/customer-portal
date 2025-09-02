@@ -117,8 +117,7 @@ const MemberCard = ({
           </IonLabel>
         )}
         {type === "OONA" &&
-          (data?.accountType === "Dependent" ||
-            authUser?.accountDetails?.accountType === "Dependent") && (
+          data?.principalName && (
             <IonLabel
               className={`member-id-company-name principal ${
                 type === "OONA" ? "oona" : ""

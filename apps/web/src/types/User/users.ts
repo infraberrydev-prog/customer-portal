@@ -18,7 +18,7 @@ export interface iMemberDetails {
   verifyIds: iMemberLinkedId[];
   profile: iMemberProfile;
   roles: UserRole[];
-  accountDetails: null | iAccountsPayorDetails;
+  accountDetails?: null | iAccountsPayorDetails;
   account: iAccountInformation;
 }
 
@@ -135,6 +135,7 @@ export interface iMemberLinkedId {
   type: string;
   description: string;
   id: string;
+  idNo?: string;
   cardNumber: string;
   accountNumber?: string;
   policyNumber?: string;

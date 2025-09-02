@@ -32,7 +32,7 @@ import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const { isDependentAccount, authUser } = useAuthStore();
+  const { isDependentAccount, authUser, authMultiplePolicy } = useAuthStore();
   const {
     reimbursementBankDetails,
     reimbursementBankDetailsInfo,
@@ -132,7 +132,6 @@ const ReimbursementRequestSummary = ({
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       setFormLoading(true);
-      // BE part
       const attachments = await reimbursementUploadedDocuments();
       setSubmitReimbursementBEInfo({
         requestorExternalId: authUser?.profile.id || "",
@@ -160,8 +159,10 @@ const ReimbursementRequestSummary = ({
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
-        payorCode: authUser?.accountDetails?.payor?.code || "",
-        payorName: authUser?.accountDetails?.payor?.description || "",
+        // payorCode: authUser?.accountDetails?.payor?.code || "",
+        payorCode: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        // note: ^ BE needs to adjust appConfig response instead
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
@@ -203,13 +204,13 @@ const ReimbursementRequestSummary = ({
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
-        payorCode: authUser?.accountDetails?.payor?.code || "",
-        payorName: authUser?.accountDetails?.payor?.description || "",
+        payorCode: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        // note: ^ BE needs to adjust appConfig response instead
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        // files: uploadedDocumentsBase64,
         files: (attachments ?? [])?.map((doc) => ({
           filename: doc.name,
           filepath: doc.url,

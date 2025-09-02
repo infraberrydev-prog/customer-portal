@@ -21,7 +21,11 @@ import { compact, concat, filter } from "lodash";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
+  const [authUser, isDependentAccount] = useAuthStore(
+    (store) => [
+      store.authUser, 
+      store.isDependentAccount,
+    ], shallow);
   const { renderPage, setRenderPage } = useIdWidgetStore();
   const { linkedIds } = useLinkedIdStore();
   const swiper = useRef<SwiperRef>(null);
@@ -34,7 +38,10 @@ const MemberLinkedIds = () => {
 
   const allLinkIds = compact(
     concat(authUser?.verifyIds, authUser?.linkedIds) || []
-  );
+  ).map((id: iMemberLinkedId) => ({
+    ...id,
+    cardNumber: id.type === "PHI" ? id.idNo : id.cardNumber,
+  }));
 
   const filterVerifiedIds = filter(
     allLinkIds,
@@ -61,12 +68,6 @@ const MemberLinkedIds = () => {
   const handleTabClick = (index: number) => {
     setRenderPage(index);
   };
-
-  const isDependentAccount =
-    authUser &&
-    authUser.accountDetails &&
-    authUser.accountDetails.payor &&
-    authUser.accountDetails.accountType === "Dependent";
 
   return (
     <MNPageNavAnimation>
