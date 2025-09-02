@@ -240,7 +240,7 @@ const MNViewMemberCardDetails = ({
                 ):(                  
                   <>
                     <IonImg src={genericThumbnail} />
-                    {data.cardLogo ? (
+                    {data?.cardLogo ? (
                       <IonImg
                         className="mn-thumbnail-sitelogo-placeholder"
                         src={data.cardLogo}
@@ -248,7 +248,7 @@ const MNViewMemberCardDetails = ({
                     ) : (
                       <SiteLogo className="mn-thumbnail-sitelogo-placeholder" />
                     )}
-                    {data.cardWatermark ? (     
+                    {data?.cardWatermark ? (     
                       <IonImg
                         className="mn-thumbnail-sitelogo-watermark"
                         src={data.cardWatermark}
