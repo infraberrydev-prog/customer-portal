@@ -1,4 +1,5 @@
 import "./Maintenance.scss";
+import { useState } from "react";
 import { MaintenanceIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
@@ -9,6 +10,7 @@ import ROUTES_URL from "routes/constants/routes";
 const Maintenance = () => {
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
+  const [scheduled, /*setScheduled*/] = useState(true);
 
   const scheduledMaintenance = (
     <>
@@ -32,11 +34,11 @@ const Maintenance = () => {
     </>
   )
 
-  // const unscheduledMaintenance = (
-  //   <div className="maintenance-page-text">
-  //     We apologize for any inconvenience this may cause. We will be back soon!
-  //   </div>
-  // )
+  const unscheduledMaintenance = (
+    <div className="maintenance-page-text">
+      We apologize for any inconvenience this may cause. We will be back soon!
+    </div>
+  )
 
   return (
     <MNPageNavAnimation>
@@ -47,7 +49,7 @@ const Maintenance = () => {
             Our site is currently under maintenance.
           </p> 
         </div>
-        {scheduledMaintenance}
+        {scheduled ? scheduledMaintenance : unscheduledMaintenance}
         <MNButton
           className="maintenance-page-btn"
           onClick={() => {

@@ -7,13 +7,12 @@
   width: 100%;
   flex-direction: column;
   background-color: #F2F3F4;
-  padding: 60px;
+  padding: 12dvh 8dvw;
   position: relative;
   z-index: 1;
 
   &.mobile {
-    padding: 90px 24px 16px 24px;
-    height: auto;
+    padding: 16dvh 8dvw 8dvh 8dvw;
     .maintenance-page-title {
       .maintenance-page-title-text {
         font-size: 32px;
@@ -24,8 +23,7 @@
   }
 
   &.tablet {
-    height: auto;
-    padding: 100px 32px 24px 32px;
+    padding: 16dvh 8dvw 10dvh 8dvw;
     .maintenance-page-title {
       .maintenance-page-title-text {
         line-height: 42px;
