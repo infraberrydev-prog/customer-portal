@@ -1,36 +1,31 @@
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
-
-import "swiper/css";
 import "./LogIn.scss";
+import "swiper/css";
 import { useEffect, useRef, useState } from "react";
-
+import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-// import { useMNDialogStore } from "components/MNDialog/store";
-// import ConsentDialog from "./ConsentDialog/ConsentDialog";
+import { AxiosError } from "axios";
+import { shallow } from "zustand/shallow";
+import { isEmpty } from "lodash";
 import { useLoginStore } from "./useLoginStore";
-import LoginForm from "./LoginForm/LoginForm";
-import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
-import { RENDER_PAGE } from "./config";
-import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
-import ROUTES_URL from "routes/constants/routes";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useAuthStore } from "stores/global/auth";
-// import { includes } from "lodash";
-import { validateOTPLogin } from "../../../services/auth";
-import { AxiosError } from "axios";
-import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
-import { shallow } from "zustand/shallow";
-import { MNButton } from "../../../components/MNButton/MNButton";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { useVerifyProfileStore } from "../Verification/store";
-import { isEmpty } from "lodash";
-import { iGenericLookUpObj } from "../../../types/Global/global";
-import { getAppConfig } from "../../../services/payors";
-import { useAppSettingsStore } from "../../../stores/global/appSettings";
+import { useAppSettingsStore } from "stores/global/appSettings";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./useSubdomainStore";
-// import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { RENDER_PAGE } from "./config";
 import { LOGIN_ERRORS } from "utils/global";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
+import { getAppConfig } from "services/payors";
+import { MNButton } from "components/MNButton/MNButton";
+import { iGenericLookUpObj } from "types/Global/global";
+import { validateOTPLogin } from "services/auth";
+import ROUTES_URL from "routes/constants/routes";
+import LoginForm from "./LoginForm/LoginForm";
+import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNMaintenanceBanner from "components/MNMaintenanceBanner/MNMaintenanceBanner";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -47,7 +42,6 @@ export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
 };
 
 const LogIn = () => {
-  // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
   const { setAppSettings } = useAppSettingsStore();
@@ -81,6 +75,8 @@ const LogIn = () => {
   );
   const { setOtpError, setIsLocked } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
+  const [isMaintenance, /*setIsMaintenance*/] = useState(true); 
+  // ^ TODO: uncomment setIsMaintenance upon integration
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -211,6 +207,11 @@ const LogIn = () => {
       >
         <div className="mn-bg-pattern" />
         <div className="login-form-container">
+          { isMaintenance && (  // TODO: Add parameters on the date & time as given by API (upon integration)
+            <div className="login-maintenance-cntnr">
+              <MNMaintenanceBanner /> 
+            </div>
+          )}         
           <Swiper
             className="swiperLogin"
             ref={swiper}
