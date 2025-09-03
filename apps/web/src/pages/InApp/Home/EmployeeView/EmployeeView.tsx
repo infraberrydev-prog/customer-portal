@@ -115,13 +115,11 @@ const EmployeeView = () => {
   });
 
   const memberId = authUser?.profile?.id;
-  const { refetcMemberLinkedIdList, isFetchingMemberLinkedIdList } = useFetchLinkedIds(memberId);
+  const { refetcMemberLinkedIdList } = useFetchLinkedIds(memberId);
 
   useEffect(() => {
-    if (memberId && isEmpty(linkedIds) && !isFetchingMemberLinkedIdList) {
-      refetcMemberLinkedIdList();
-    }
-  }, [memberId, linkedIds, refetcMemberLinkedIdList, isFetchingMemberLinkedIdList]);
+    if (memberId) refetcMemberLinkedIdList();
+  }, [memberId]);
 
   const transformedData = useMemo(() => {
     return mediflexData ? [mediflexData, ...payorData] : payorData;
