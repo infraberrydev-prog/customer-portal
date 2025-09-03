@@ -3,29 +3,25 @@ import React, {
   memo,
   Suspense,
   useEffect,
-  /*useMemo,*/ useRef,
+  useRef,
 } from "react";
 import { useBreakpoint } from "utils/global";
-import MNDesktopLayout from "../../components/MNDesktopLayout/MNDesktopLayout";
-import { MNDialog } from "../../components/MNDialog/MNDialog";
+import MNDesktopLayout from "components/MNDesktopLayout/MNDesktopLayout";
+import { MNDialog } from "components/MNDialog/MNDialog";
 import { IonContent, IonPage } from "@ionic/react";
-import { usePageStore } from "../../stores/global/page";
+import { usePageStore } from "stores/global/page";
 
 import "./InApp.scss";
-import { useMNSideMenuStore } from "../../components/MNSideMenu/store";
+import { useMNSideMenuStore } from "components/MNSideMenu/store";
 import {
   EMPLOYEE_ALLOWED_URLS,
   EMPLOYEE_NAV_ITEMS,
   PAYOR_ALLOWED_URLS,
   PAYOR_NAV_ITEMS,
 } from "./config";
-import { useAuthStore } from "../../stores/global/auth";
-// import { shallow } from "zustand/shallow";
-import MNMobileLayout from "../../components/MNMobileLayout/MNMobileLayout";
-import MNMobileSideMenu from "../../components/MNSideMenu/mobile/MNMobileSideMenu";
-// import ROUTES_URL from "../../routes/constants/routes";
-// import { isEmpty } from "lodash";
-// import { iSideMenuItem } from "../../types/Global/global";
+import { useAuthStore } from "stores/global/auth";
+import MNMobileLayout from "components/MNMobileLayout/MNMobileLayout";
+import MNMobileSideMenu from "components/MNSideMenu/mobile/MNMobileSideMenu";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { usePlanStatus } from "utils/hooks/usePlanStatus";
 import { MEMBER_PLAN_STATUS } from "types/Global/constants";
@@ -41,7 +37,7 @@ const InApp: FC<iInApp> = ({ children }) => {
   const isMobile = breakpoint !== "laptop";
   const contentRef = useRef<HTMLIonContentElement | null>(null);
   const {
-    authUser,
+    authMultiplePolicy,
     setIsPayor,
     setIsDependentAccount,
     setIsPrincipalAccount,
@@ -63,17 +59,17 @@ const InApp: FC<iInApp> = ({ children }) => {
     // setIsPayor(true) // --> to test payor accounts
 
     const newIsDependentAccount = Boolean(
-      authUser?.accountDetails?.payor &&
-        authUser?.accountDetails?.accountType === "Dependent"
+      authMultiplePolicy &&
+      authMultiplePolicy[0]?.payorId[0]?.benefitsInformation?.accountType === "Dependent"
     );
     setIsDependentAccount(newIsDependentAccount);
 
     const newIsPrincipalAccount = Boolean(
-      authUser?.accountDetails?.payor &&
-        authUser?.accountDetails?.accountType === "Primary"
+      authMultiplePolicy &&
+      authMultiplePolicy[0]?.payorId[0]?.benefitsInformation?.accountType === "Principal"
     );
     setIsPrincipalAccount(newIsPrincipalAccount);
-  }, [authUser, setIsPayor, setIsDependentAccount, setIsPrincipalAccount]);
+  }, [authMultiplePolicy, setIsPayor, setIsDependentAccount, setIsPrincipalAccount]);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
   // const { userKppProfile } = useAuthStore((store) => {

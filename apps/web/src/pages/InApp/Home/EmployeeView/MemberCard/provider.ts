@@ -140,7 +140,6 @@ export const useMediflexData = () => {
       dateCreated: authMultiplePolicy[0].mediflexId.dateIssued,
       dateVerified: authMultiplePolicy[0].mediflexId.dateIssued,
       isVerified: true,
-      accountType: authUser?.accountDetails?.accountType,
       nameOnCard: authMultiplePolicy[0].mediflexId.personalInfo.nameOnCard,
       type: "MemberCard" as CardTypes, // "MemberCard" vs "OtherCard"
       idCardType: authMultiplePolicy[0].mediflexId.type, // "mediflex"

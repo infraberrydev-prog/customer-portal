@@ -16,6 +16,7 @@ import dayjs from "dayjs";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
+import { IS_DEMO } from "types/Global/constants";
 
 interface IdWidgetProps {
   cards: MemberDataForm[];
@@ -67,7 +68,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                         ? authUser?.account.name
                         : "",
                     principalName: card?.principalName ?? "",
-                    relationship:  "",
+                    relationship: "",
                   }}
                   mode="widget"
                   type={card.idCardType}
@@ -88,12 +89,13 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.idCardType.toLowerCase() === "mediflex"
                       ? "Mediflex ID"
-                        : card.idCardType.toLowerCase() === "OONA"
-                        ? "Oona"
-                          : card.idCardType === "PHI"
-                            ? "PHilHealth ID"
-                              : card.idCardType
-                    }
+                      : card.idCardType.toLowerCase() === "oona"
+                      ? IS_DEMO
+                        ? "Sun Life Grepa Financial"
+                        : "Oona"
+                      : card.idCardType === "PHI"
+                      ? "PHilHealth ID"
+                      : card.idCardType}
                   </IonLabel>
 
                   <div className="di-verified">
@@ -106,9 +108,13 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 {(card.accountNumber || card.policyNumber) &&
                   !isEmpty(card) && (
                     <MNKeyValuePair
-                      keyText={card.idCardType === "mediflex" ? "Account Number" : "Policy Number"
+                      keyText={
+                        card.idCardType === "mediflex"
+                          ? "Account Number"
+                          : "Policy Number"
                       }
-                      value={ card.idCardType === "mediflex"
+                      value={
+                        card.idCardType === "mediflex"
                           ? card.accountNumber && !isEmpty(card.accountNumber)
                             ? card.accountNumber
                             : "-"
@@ -130,7 +136,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   keyText="Date Verified"
                   value={
                     card.dateVerified && dayjs(card.dateVerified).isValid()
-                      ? dayjs(card.dateVerified).format(DEFAULT_DATE_FORMAT)
+                      ? dayjs(card.dateVerified)
+                          .format(DEFAULT_DATE_FORMAT)
+                          .toUpperCase()
                       : "-"
                   }
                 />

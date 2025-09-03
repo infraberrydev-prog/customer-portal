@@ -60,12 +60,13 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
   const numberOfIdDisplay = 5;
 
   const paginatedMemberLinkedIds = useMemo(() => {
-    return cards.slice((page - 1) * numberOfIdDisplay, page * numberOfIdDisplay);
+    return cards
+      .filter((card) => !card.isVerified)
+      .slice((page - 1) * numberOfIdDisplay, page * numberOfIdDisplay);
   }, [page, cards]);
 
   const othersCards: iMNStackedCardDetails[] = useMemo(() => {
     return paginatedMemberLinkedIds
-      .filter((id) => !id.isVerified)
       .map((id) => ({
         type: "OtherCard",
         frontSrc: id.frontIdUrl || "",
@@ -163,8 +164,9 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
 
   useEffect(() => {
     if (cards.length) {
-      handleSetTotalRows(cards.length);
-      handleSetTotalPages(Math.ceil(cards.length / numberOfIdDisplay));
+      const filteredCards = cards.filter((card) => !card.isVerified)
+      handleSetTotalRows(filteredCards.length);
+      handleSetTotalPages(Math.ceil(filteredCards.length / numberOfIdDisplay));
     }
   }, [cards]);
 
@@ -291,7 +293,7 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
                               keyText="Date Added"
                               value={dayjs(
                                 linkedId?.dateCreated || ""
-                              ).format(DEFAULT_DATE_FORMAT)}
+                              ).format(DEFAULT_DATE_FORMAT).toUpperCase()}
                             />
                             {(linkedId?.frontIdUrl ||
                               linkedId?.backIdUrl) && (

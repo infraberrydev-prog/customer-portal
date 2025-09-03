@@ -60,8 +60,12 @@ const Landing: FC<iLanding> = ({ children }) => {
   const checkingOona = () => {
     cleanUpSubdomain();
     hostNamePrefix &&
+      // TODO: to remove slg later after demo
       setIsOona(
-        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
+        hostNamePrefix?.includes(
+          SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance ||
+            SUB_DOMAINS_SLUGS_CONFIG.slGrepaInsurance
+        )
       );
   };
 
@@ -84,7 +88,7 @@ const Landing: FC<iLanding> = ({ children }) => {
       console.error("Error fetching app config:", error);
     } finally {
       setIsLoading(false);
-    }    
+    }
   };
 
   useEffect(() => {
@@ -107,7 +111,7 @@ const Landing: FC<iLanding> = ({ children }) => {
       <div className="landing-page center-spinner">
         <IonSpinner color="primary" />
       </div>
-    )
+    );
   } else {
     return (
       <IonPage className="landing-page">
@@ -121,7 +125,9 @@ const Landing: FC<iLanding> = ({ children }) => {
           ) : (
             children
           )}
-          <Suspense fallback={<></>}>{!isSetNewPassword && <Footer />}</Suspense>
+          <Suspense fallback={<></>}>
+            {!isSetNewPassword && <Footer />}
+          </Suspense>
         </IonContent>
         <MNDialog />
       </IonPage>

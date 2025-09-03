@@ -13,6 +13,7 @@ import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provide
 import { formatCardNumberSpace } from "utils/lib/common";
 import isEmpty from "lodash/isEmpty";
 import MNViewMemberCardDetails from "./MNViewMemberCardDetails/MNViewMemberCardDetails";
+import { IS_DEMO } from "types/Global/constants";
 
 export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard";
 export interface iMNStackedCardDetails {
@@ -98,13 +99,21 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                   />
                   <div
                     className={`mdeflex-img-company-container
-                      ${memberData.idCardType === "OONA" ? "oona" : ""}`}
+                      ${
+                        memberData.idCardType === "OONA"
+                          ? IS_DEMO
+                            ? "sealion"
+                            : "oona"
+                          : ""
+                      }`}
                   >
                     {memberData?.cardLogo && !isEmpty(memberData.cardLogo) && (
                       <IonImg
                         className={
                           memberData.idCardType === "OONA"
-                            ? "mdeflex-img-company oona"
+                            ? `mdeflex-img-company ${
+                                IS_DEMO ? "sealion" : "oona"
+                              }`
                             : "mdeflex-img-company"
                         }
                         src={memberData.cardLogo}

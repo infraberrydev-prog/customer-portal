@@ -15,8 +15,8 @@ import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
 import { useMemberCardStore } from "./store";
+import { useLinkedIdStore } from "../PayorView/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { getMemberLinkIdList } from "services/memberManagement";
 import { getDigitalId } from "services/auth";
 import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
@@ -25,6 +25,7 @@ import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/prov
 import HomeBanner from "./HomeBanner/HomeBanner";
 import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
+import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
@@ -74,14 +75,17 @@ const EmployeeView = () => {
   const { 
     authUser,
     setAuthMultiplePolicy, 
-    isPrincipalAccount 
+    isPrincipalAccount,
   } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
   const mediflexData = useMediflexData() as MemberDataForm;
   const payorData = usePayorData() as MemberDataForm[];
-  const { memberCardDetails, setMemberCardDetails } = useMemberCardStore();
+  const { setMemberCardDetails } = useMemberCardStore();
+  const { linkedIds } = useLinkedIdStore();
+
+  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
   const {
     error: errorUserId,
@@ -90,7 +94,7 @@ const EmployeeView = () => {
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
-    queryKey: ["GET_USER_ID"],
+    queryKey: ["GET_USER_ID_EMPLOYEE"],
     queryFn: async () => {
       const authExternalId =
         authUser && !isEmpty(authUser) ? authUser.profile.id : "";
@@ -101,46 +105,32 @@ const EmployeeView = () => {
       }
       return resp.data;
     },
-    enabled: !!isEmpty(memberCardDetails),
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
-
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
-
-  const { 
-    error: errorIdList,
-    isError: isErrorIdList,
-    isLoading, 
-    data: idList,
-  } = useQuery({
-    queryKey: ["GET_MEMBER_LINK_ID_LIST", authUser],
-    queryFn: async () => {
-      const id = authUser?.profile?.id;
-      const resp = await getMemberLinkIdList({
-        memberExternalId: id || "",
-        pageNumber: 1,
-        displayPerPage: 10,
-      });
-      return resp;
-    },
     refetchOnWindowFocus: false,
     retry: 1,
   });
 
   useMNDisplayError({
-    error: errorUserId || errorIdList,
-    isError: isErrorUserId || isErrorIdList,
+    error: errorUserId,
+    isError: isErrorUserId,
   });
+
+  const memberId = authUser?.profile?.id;
+  const { refetcMemberLinkedIdList, isFetchingMemberLinkedIdList } = useFetchLinkedIds(memberId);
+
+  useEffect(() => {
+    if (memberId && isEmpty(linkedIds) && !isFetchingMemberLinkedIdList) {
+      refetcMemberLinkedIdList();
+    }
+  }, [memberId, linkedIds, refetcMemberLinkedIdList, isFetchingMemberLinkedIdList]);
 
   const transformedData = useMemo(() => {
     return mediflexData ? [mediflexData, ...payorData] : payorData;
   }, [mediflexData, payorData])
 
   useEffect(() => {
-    const otherCards = idList?.data?.length
+    const otherCards = linkedIds?.length
       ? (compact(
-          idList.data.map((card) => {
+          linkedIds.map((card) => {
             return (
               card &&
               card.frontIdUrl && {
@@ -164,13 +154,7 @@ const EmployeeView = () => {
     // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
     setStackCards([...memberCards, ...otherCards]);
     setMemberCardDetails(transformedData);
-  }, [idList, transformedData]);
-
-  // useEffect(() => {
-  //   return () => {
-  //     setStackCards(DEFAULT_CARD);
-  //   };
-  // }, []);
+  }, [linkedIds, transformedData]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -185,10 +169,10 @@ const EmployeeView = () => {
         </div>
         <div className="card-container">
           <div className="card-stacks-container">
-            {isLoading ? (
+            {!stackCards || !transformedData ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} data={[mediflexData, ...payorData]} />
+              <MNStackedCard cards={stackCards} data={transformedData} />
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">

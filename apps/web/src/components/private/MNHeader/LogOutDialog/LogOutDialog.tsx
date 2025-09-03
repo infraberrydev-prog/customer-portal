@@ -1,23 +1,24 @@
+import "./LogOutDialog.scss";
 import { shallow } from "zustand/shallow";
-import ROUTES_URL from "../../../../routes/constants/routes";
-import { useAuthStore } from "../../../../stores/global/auth";
+import ROUTES_URL from "routes/constants/routes";
+import { useAuthStore } from "stores/global/auth";
 import {
   useBreakpoint,
   getApiErrorMsg,
   stopTokenExpiryCheck,
-} from "../../../../utils/global";
-import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+} from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { MNButton } from "../../../MNButton/MNButton";
 import { useMNDialogStore } from "../../../MNDialog/store";
 import { AxiosError } from "axios";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
-import "./LogOutDialog.scss";
 import { logoutUser } from "services/auth";
-import { InfoBlueCircleIcon } from "../../../../assets";
+import { InfoBlueCircleIcon } from "assets";
 import { IonLabel } from "@ionic/react";
-import { useAppSettingsStore } from "../../../../stores/global/appSettings";
+import { useAppSettingsStore } from "stores/global/appSettings";
 import { useMemberCoverageStore } from "stores/global/memberCoverages";
 import { queryClient } from "routes/RouterQuery";
+import { useLinkedIdStore } from "pages/InApp/Home/PayorView/store";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -29,9 +30,11 @@ const LogOutDialog = () => {
   );
   const { setAppSettings } = useAppSettingsStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
+  const { setLinkedIds } = useLinkedIdStore();
 
   const completeLogout = () => {
     cleanUpAuth();
+    setLinkedIds([]);
     stopTokenExpiryCheck();
     setAppSettings(null);
     setHasLOACoverages(true);

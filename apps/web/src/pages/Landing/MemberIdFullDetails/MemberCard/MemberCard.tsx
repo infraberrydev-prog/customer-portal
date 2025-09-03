@@ -6,10 +6,12 @@ import { CardLogo } from "assets/index";
 import { isEmpty } from "lodash";
 import oonaCard from "assets/banners/oonaCard.png";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { 
+import {
   formatCardNumberSpace,
   // formatToTitleCase,
 } from "utils/lib/common";
+import { useWindowSize } from "react-use";
+import { IS_DEMO } from "types/Global/constants";
 
 export interface iDependentMemberCardProps {
   account_number: string;
@@ -42,6 +44,8 @@ const MemberCard = ({
 }) => {
   const breakpoint = useBreakpoint();
   const { isOona } = useSubdomainStore();
+  const { width } = useWindowSize();
+  const isSmallestDevice = width == 360;
   const maskNumber = (text: string) => {
     return text.replace(
       /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
@@ -58,13 +62,31 @@ const MemberCard = ({
       <IonImg
         className={
           dependentData.type === "OONA"
-            ? "mdeflex-img-bg oona"
+            ? `mdeflex-img-bg ${IS_DEMO ? "sealion" : "oona"}`
             : "mdeflex-img-bg"
         }
-        src={dependentData.type === "OONA" ? oonaCard : mediflexCard}
+        src={
+          dependentData.type === "OONA"
+            ? IS_DEMO
+              ? "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/subdomains/sunlife/digital-card-bg.jpg"
+              : oonaCard
+            : mediflexCard
+        }
       />
       <div className="mdeflex-img-company-container">
-        {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) ? (
+        {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) && (
+          <IonImg
+            className={
+              dependentData.type === "OONA"
+                ? `mdeflex-img-company ${
+                    IS_DEMO ? "sealion" : "oona"
+                  } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
+                : `mdeflex-img-company ${breakpoint} `
+            }
+            src={dependentData.cardLogo}
+          />
+        )}
+        {/* {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) ? (
           <IonImg
             className={
               dependentData.type === "OONA"
@@ -82,7 +104,7 @@ const MemberCard = ({
           />
         ) : (
           <CardLogo className="mdeflex-img-company placeholder" />
-        )}
+        )} */}
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
@@ -118,7 +140,11 @@ const MemberCard = ({
           {dependentData.type === "OONA" ? "" : dependentData?.accountName}
         </IonLabel>
         {dependentData.type === "OONA" && (
-          <IonLabel className={`copy-member-id-name mn-ellipsis principal ${dependentData.type === "OONA" ? "oona" : ""}`}>
+          <IonLabel
+            className={`copy-member-id-name mn-ellipsis principal ${
+              dependentData.type === "OONA" ? "oona" : ""
+            }`}
+          >
             {`PRINCIPAL: ${dependentData.principalName?.toUpperCase()}`}
           </IonLabel>
         )}

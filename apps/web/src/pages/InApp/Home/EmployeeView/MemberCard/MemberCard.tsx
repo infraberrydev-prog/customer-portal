@@ -10,6 +10,7 @@ import { includes } from "lodash";
 import { formatCardNumberSpace } from "utils/lib/common";
 import { MemberDataForm } from "./provider";
 import isEmpty from "lodash/isEmpty";
+import { IS_DEMO } from "types/Global/constants";
 
 const MemberCard = ({
   data,
@@ -46,9 +47,9 @@ const MemberCard = ({
       <div
         className={
           type === "OONA"
-            ? `mdeflex-img-company-container oona ${breakpoint} ${
-                isSmallDevice && "isSmallDevice"
-              }`
+            ? `mdeflex-img-company-container ${
+                IS_DEMO ? "sealion" : "oona"
+              } ${breakpoint} ${isSmallDevice && "isSmallDevice"}`
             : `mdeflex-img-company-container ${breakpoint} `
         }
       >
@@ -56,9 +57,9 @@ const MemberCard = ({
           <IonImg
             className={
               type === "OONA"
-                ? `mdeflex-img-company oona ${breakpoint} ${
-                    isSmallestDevice && "isSmallestDevice"
-                  }`
+                ? `mdeflex-img-company ${
+                    IS_DEMO ? "sealion" : "oona"
+                  } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
                 : `mdeflex-img-company ${breakpoint} `
             }
             src={data.cardLogo}
@@ -67,7 +68,8 @@ const MemberCard = ({
       </div>
 
       <div className="mdeflex-img-company-container-watermark">
-        {authUser && authUser.account &&
+        {authUser &&
+        authUser.account &&
         includes(authUser.account.name.toLowerCase(), "medilink") ? (
           <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
         ) : data.cardWatermark && !isEmpty(data.cardWatermark) ? (
@@ -96,9 +98,7 @@ const MemberCard = ({
           <IonLabel
             className={type === "OONA" ? "member-id oona" : "member-id"}
           >
-            {data.cardNumber
-              ? formatCardNumberSpace(data.cardNumber)
-              : "-"}
+            {data.cardNumber ? formatCardNumberSpace(data.cardNumber) : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
             {/* {formatToTitleCase(data.firstName)}{" "}
@@ -116,17 +116,15 @@ const MemberCard = ({
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
         )}
-        {type === "OONA" &&
-          (data?.accountType === "Dependent" ||
-            authUser?.accountDetails?.accountType === "Dependent") && (
-            <IonLabel
-              className={`member-id-company-name principal ${
-                type === "OONA" ? "oona" : ""
-              }`}
-            >
-              {`PRINCIPAL: ${data?.principalName?.toUpperCase() ?? "-"}`}
-            </IonLabel>
-          )}
+        {type === "OONA" && data?.principalName && (
+          <IonLabel
+            className={`member-id-company-name principal ${
+              type === "OONA" ? "oona" : ""
+            }`}
+          >
+            {`PRINCIPAL: ${data?.principalName?.toUpperCase() ?? "-"}`}
+          </IonLabel>
+        )}
       </div>
     </div>
   );
