@@ -415,4 +415,5 @@ export const MEMBER_PLAN_STATUS: Record<string, MemberPlanStatusType> = {
   EXPIRED: "E", // Not official status from DB (used in order to group the plans based on their status)
 };
 
-export const IS_DEMO = import.meta.env.VITE_APP_IS_DEMO;
+export const IS_DEMO =
+  import.meta.env.VITE_APP_IS_DEMO === "true" ? true : false;
