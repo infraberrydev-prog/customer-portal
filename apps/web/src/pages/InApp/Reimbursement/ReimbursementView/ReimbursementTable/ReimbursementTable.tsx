@@ -124,8 +124,8 @@ const claimType = [
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: "Mental Health Care Benefit",
-        name: "mental health care benefit",
+        label: "Mental Health Care Benefits",
+        name: "mental health care benefits",
         className: "ion-no-padding ion-no-margin",
       },
     ],
