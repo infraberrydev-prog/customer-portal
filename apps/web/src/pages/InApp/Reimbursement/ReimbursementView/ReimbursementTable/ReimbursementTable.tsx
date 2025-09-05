@@ -104,7 +104,7 @@ const claimType = [
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: "Sports coverage",
+        label: "Sports Coverage",
         name: "sports coverage",
         className: "ion-no-padding ion-no-margin",
       },
@@ -120,12 +120,12 @@ const claimType = [
       },
       {
         label: "Prophylaxis Injection",
-        name: "prophylaxis Injection",
+        name: "prophylaxis injection",
         className: "ion-no-padding ion-no-margin",
       },
       {
-        label: "Mental Health Care Benefits",
-        name: "mental health care benefits",
+        label: "Companion Allowance",
+        name: "companion allowance",
         className: "ion-no-padding ion-no-margin",
       },
     ],
