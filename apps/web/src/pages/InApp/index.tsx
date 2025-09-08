@@ -58,17 +58,14 @@ const InApp: FC<iInApp> = ({ children }) => {
     setIsPayor(newIsPayor);
     // setIsPayor(true) // --> to test payor accounts
 
-    const newIsDependentAccount = Boolean(
-      authMultiplePolicy &&
-      authMultiplePolicy[0]?.payorId[0]?.benefitsInformation?.accountType === "Dependent"
+    const isPrincipal = authMultiplePolicy?.some(policy =>
+      policy?.payorId?.some(payor =>
+        payor?.benefitsInformation?.accountType === "Principal"
+      )
     );
-    setIsDependentAccount(newIsDependentAccount);
+    setIsPrincipalAccount(!!isPrincipal);
+    setIsDependentAccount(!isPrincipal);
 
-    const newIsPrincipalAccount = Boolean(
-      authMultiplePolicy &&
-      authMultiplePolicy[0]?.payorId[0]?.benefitsInformation?.accountType === "Principal"
-    );
-    setIsPrincipalAccount(newIsPrincipalAccount);
   }, [authMultiplePolicy, setIsPayor, setIsDependentAccount, setIsPrincipalAccount]);
 
   const { setLandingPageDivRef, setContentRef } = usePageStore();
