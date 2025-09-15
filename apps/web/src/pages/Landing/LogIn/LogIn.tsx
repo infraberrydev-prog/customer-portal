@@ -75,7 +75,7 @@ const LogIn = () => {
   );
   const { setOtpError, setIsLocked } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
-  const [isMaintenance, /*setIsMaintenance*/] = useState(true); 
+  const [isMaintenance /*setIsMaintenance*/] = useState(false);
   // ^ TODO: uncomment setIsMaintenance upon integration
 
   useEffect(() => {
@@ -207,11 +207,11 @@ const LogIn = () => {
       >
         <div className="mn-bg-pattern" />
         <div className="login-form-container">
-          { isMaintenance && (  // TODO: Add parameters on the date & time as given by API (upon integration)
+          {isMaintenance && ( // TODO: Add parameters on the date & time as given by API (upon integration)
             <div className="login-maintenance-cntnr">
-              <MNMaintenanceBanner /> 
+              <MNMaintenanceBanner />
             </div>
-          )}         
+          )}
           <Swiper
             className="swiperLogin"
             ref={swiper}
