@@ -14,11 +14,16 @@
         height: auto;
       }
     }
+    .login-maintenance-cntnr {
+      max-width: 500px;
+      margin-bottom: 16px;
+    }
   }
   &.mobile {
     position: relative;
     margin: 4rem 0 0 0;
-    .login-verify-cntnr {
+    .login-verify-cntnr,
+    .login-maintenance-cntnr {
       flex-direction: column;
       height: 100%;
     }
