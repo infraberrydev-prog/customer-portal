@@ -1,7 +1,11 @@
 import "./Maintenance.scss";
 import { useState } from "react";
 import { MaintenanceIcon } from "assets/index";
-import { useBreakpoint } from "utils/global";
+import {
+  SUPPORT_CONTACT_EMAIL,
+  SUPPORT_CONTACT_NUM,
+  useBreakpoint,
+} from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
@@ -29,7 +33,8 @@ const Maintenance = () => {
       <div className="maintenance-page-text">
         <p className="upper-text">For LOA and reimbursement concerns,</p>
         <p className="lower-text">
-          email <b>support@medilink.ph</b> or call <b>(02) 8779-6565</b>.
+          email <b>{SUPPORT_CONTACT_EMAIL}</b> or call{" "}
+          <b>{SUPPORT_CONTACT_NUM}</b>.
         </p>
       </div>
     </>
