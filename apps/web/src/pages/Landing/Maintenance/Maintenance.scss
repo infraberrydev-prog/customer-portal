@@ -3,16 +3,20 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  height: auto;
+  // height: auto;
+  height: calc(
+    100dvh - 300px - 80px
+  ); // 300px - landing-footer; 80px - landing-header
   width: 100%;
   flex-direction: column;
-  background-color: #F2F3F4;
-  padding: 12dvh 8dvw;
+  background-color: #f2f3f4;
+  // padding: 12dvh 8dvw;
   position: relative;
   z-index: 1;
 
   &.mobile {
     padding: 16dvh 8dvw 8dvh 8dvw;
+    height: auto;
     .maintenance-page-title {
       .maintenance-page-title-text {
         font-size: 32px;
@@ -24,6 +28,7 @@
 
   &.tablet {
     padding: 16dvh 8dvw 10dvh 8dvw;
+    height: auto;
     .maintenance-page-title {
       .maintenance-page-title-text {
         line-height: 42px;
