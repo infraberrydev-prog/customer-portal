@@ -76,6 +76,7 @@ const ROUTES_URL = {
   external: {
     submitOtherClaims: "https://myoona.ph/claim/make-a-claim/",
   },
+  maintenance: "/maintenance",
 };
 
 export default ROUTES_URL;
