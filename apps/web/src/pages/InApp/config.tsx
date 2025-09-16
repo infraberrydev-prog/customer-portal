@@ -35,6 +35,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   // ROUTES_URL.loa.viewDetails,
   // ROUTES_URL.reimbursement.request,
   // ROUTES_URL.reimbursement.viewDetails,
+  ROUTES_URL.maintenance,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
