@@ -17,7 +17,7 @@ import DependentCardDetails, {
   iDependentCardThumbnail,
 } from "../DependentCardDetails/DependentCardDetails";
 import ShareDigitalIdDialog from "../ShareDigitalIdDialog/ShareDigitalIdDialog";
-import { IS_DEMO } from "types/Global/constants";
+import { DEMO_PAYOR_NAME, IS_DEMO } from "types/Global/constants";
 
 interface IdWidgetProps {
   cards: MemberDataForm[];
@@ -89,7 +89,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                       ? "Mediflex ID"
                       : card.idCardType.toLowerCase() === "oona"
                       ? IS_DEMO
-                        ? "Sun Life Grepa Financial"
+                        ? DEMO_PAYOR_NAME
                         : "Oona"
                       : card.type.toUpperCase()}
                   </IonLabel>

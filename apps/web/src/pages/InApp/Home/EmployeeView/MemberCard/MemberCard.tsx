@@ -48,7 +48,7 @@ const MemberCard = ({
         className={
           type === "OONA"
             ? `mdeflex-img-company-container ${
-                IS_DEMO ? "sealion" : "oona"
+                IS_DEMO ? "demo" : "oona"
               } ${breakpoint} ${isSmallDevice && "isSmallDevice"}`
             : `mdeflex-img-company-container ${breakpoint} `
         }
@@ -58,7 +58,7 @@ const MemberCard = ({
             className={
               type === "OONA"
                 ? `mdeflex-img-company ${
-                    IS_DEMO ? "sealion" : "oona"
+                    IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
                 : `mdeflex-img-company ${breakpoint} `
             }

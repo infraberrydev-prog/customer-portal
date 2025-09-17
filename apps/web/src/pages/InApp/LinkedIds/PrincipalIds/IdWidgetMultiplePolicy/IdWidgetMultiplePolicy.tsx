@@ -16,7 +16,7 @@ import dayjs from "dayjs";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
-import { IS_DEMO } from "types/Global/constants";
+import { DEMO_PAYOR_NAME, IS_DEMO } from "types/Global/constants";
 
 interface IdWidgetProps {
   cards: MemberDataForm[];
@@ -91,7 +91,7 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                       ? "Mediflex ID"
                       : card.idCardType.toLowerCase() === "oona"
                       ? IS_DEMO
-                        ? "Sun Life Grepa Financial"
+                        ? DEMO_PAYOR_NAME
                         : "Oona"
                       : card.idCardType === "PHI"
                       ? "PHilHealth ID"

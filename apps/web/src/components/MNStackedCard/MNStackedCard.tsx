@@ -102,7 +102,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       ${
                         memberData.idCardType === "OONA"
                           ? IS_DEMO
-                            ? "sealion"
+                            ? "demo"
                             : "oona"
                           : ""
                       }`}
@@ -112,7 +112,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                         className={
                           memberData.idCardType === "OONA"
                             ? `mdeflex-img-company ${
-                                IS_DEMO ? "sealion" : "oona"
+                                IS_DEMO ? "demo" : "oona"
                               }`
                             : "mdeflex-img-company"
                         }

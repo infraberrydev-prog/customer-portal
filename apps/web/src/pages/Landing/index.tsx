@@ -62,10 +62,7 @@ const Landing: FC<iLanding> = ({ children }) => {
     hostNamePrefix &&
       // TODO: to remove slg later after demo
       setIsOona(
-        hostNamePrefix?.includes(
-          SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance ||
-            SUB_DOMAINS_SLUGS_CONFIG.slGrepaInsurance
-        )
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
       );
   };
 

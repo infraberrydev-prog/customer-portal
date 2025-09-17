@@ -122,7 +122,7 @@
     .mdeflex-img-company {
       z-index: 2;
       width: 64px;
-      &.sealion {
+      &.demo {
         width: 132px;
       }
       &.placeholder {
@@ -153,9 +153,9 @@
     }
   }
 
-  .mdeflex-img-company-container.sealion {
+  .mdeflex-img-company-container.demo {
     z-index: 2;
-    .mdeflex-img-company.sealion {
+    .mdeflex-img-company.demo {
       width: 132px;
       &::part(image) {
         max-width: none;
