@@ -2,8 +2,8 @@
     
     "containerDefinitions": [
         {
-            "name": "mediflex-managepacific-dev",
-            "image": "415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-managepacific-dev:latest",
+            "name": "mediflex-customerpacific-dev",
+            "image": "415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-customerpacific-dev:latest",
             "cpu": 0,
             "portMappings": [
                 {
@@ -20,7 +20,7 @@
             "systemControls": []
         }
     ],
-    "family": "mediflex-managepacific-dev-tskdef",
+    "family": "mediflex-customerpacific-dev-tskdef",
     "executionRoleArn": "arn:aws:iam::415619346434:role/ecsTaskExecutionRole",
     "networkMode": "awsvpc",
     "revision": 3,
