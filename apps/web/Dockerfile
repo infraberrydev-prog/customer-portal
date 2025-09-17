@@ -1,4 +1,4 @@
-FROM node:21.5.0-alpine
+FROM 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/node:21.5.0-alpine
 
 # set working directory
 WORKDIR /app
