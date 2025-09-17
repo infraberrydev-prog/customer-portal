@@ -23,8 +23,8 @@ phases:
       - pwd
   post_build:
     commands:
-      - printf '[{"name":"mediflex-customerpacific-dev","imageUri":"%s"}]' 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-customerpacific-dev:latest > imagedefinitions-cust-dev.json    
-      - cat imagedefinitions-cust-dev.json
+      - printf '[{"name":"mediflex-customerpacific-dev","imageUri":"%s"}]' 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-customerpacific-dev:latest > imagedefinitions.json    
+      - cat imagedefinitions.json
      
       - pwd
 
@@ -34,9 +34,9 @@ artifacts:
   secondary-artifacts:
     DefinitionArtifact:
       files:
-        - imagedefinitions-cust-dev.json
+        - imagedefinitions.json
         
     ImageArtifact:
       files:
-        - imagedefinitions-cust-dev.json
+        - imagedefinitions.json
         
