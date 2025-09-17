@@ -1,0 +1,42 @@
+version: 0.2
+
+phases:
+  build:
+    commands:
+      - echo "Cloninng the repo"
+      - git config --system credential.helper '!aws codecommit credential-helper $@' && git config --system credential.UseHttpPath true
+      - aws ecr get-login-password --region ap-southeast-1 | docker login --username AWS --password-stdin 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com
+      - echo "Navigatingg into the application directory..." 
+      - aws ssm get-parameter --name "mediflex-managepacific-dev" --with-decryption  --query Parameter.Value --output text  >> .env
+      - cat .env
+      - cp .env apps/web
+      - cd apps/web
+      - pwd
+      - cat .env
+      - echo "Running Docker Compose..."
+      - sudo docker compose build
+      - sudo docker images -a
+      - docker images --format "{{.Repository}}:{{.Tag}} {{.ID}}" | grep 'customer' | awk '{print $2}' | xargs -I {} docker tag {} 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-managepacific-dev:latest
+      - docker images -a
+      - docker push 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-managepacific-dev:latest
+      - cd ../..
+      - pwd
+  post_build:
+    commands:
+      - printf '[{"name":"mediflex-managepacific-dev","imageUri":"%s"}]' 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-managepacific-dev:latest > imagedefinitions-cust-dev.json    
+      - cat imagedefinitions-cust-dev.json
+     
+      - pwd
+
+artifacts:
+  files:
+    - 'image*.json'
+  secondary-artifacts:
+    DefinitionArtifact:
+      files:
+        - imagedefinitions-cust-dev.json
+        
+    ImageArtifact:
+      files:
+        - imagedefinitions-cust-dev.json
+        
