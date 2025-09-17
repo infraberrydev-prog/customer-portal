@@ -16,7 +16,7 @@ phases:
       - echo "Running Docker Compose..."
       - sudo docker compose build
       - sudo docker images -a
-      - docker images --format "{{.Repository}}:{{.Tag}} {{.ID}}" | grep 'customer' | awk '{print $2}' | xargs -I {} docker tag {} 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-customerpacific-dev:latest
+      - docker images --format "{{.Repository}}:{{.Tag}} {{.ID}}" | grep 'customerpacific' | awk '{print $2}' | xargs -I {} docker tag {} 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-customerpacific-dev:latest
       - docker images -a
       - docker push 415619346434.dkr.ecr.ap-southeast-1.amazonaws.com/mediflex-customerpacific-dev:latest
       - cd ../..
