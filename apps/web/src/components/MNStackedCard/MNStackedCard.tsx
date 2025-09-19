@@ -114,7 +114,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                             ? `mdeflex-img-company ${
                                 IS_DEMO ? "demo" : "oona"
                               }`
-                            : "mdeflex-img-company"
+                            : IS_DEMO ? "demo" : "mdeflex-img-company"
                         }
                         src={memberData.cardLogo}
                       />

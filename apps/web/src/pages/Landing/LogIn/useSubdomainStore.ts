@@ -14,6 +14,12 @@ export interface State {
   isSunlife: boolean;
   setIsSunlife: (isSunlife: boolean) => void;
 
+  isManulife: boolean;
+  setIsManulife: (isManulife: boolean) => void;
+
+  isPcross: boolean;
+  setIsPcross: (isPcross: boolean) => void;
+
   cleanUpSubdomain: () => void;
 }
 
@@ -32,12 +38,20 @@ export const useSubdomainStore = createWithEqualityFn(
       isSunlife: false,
       setIsSunlife: (isSunlife) => set({ isSunlife }),
 
+      isManulife: false,
+      setIsManulife: (isManulife) => set({ isManulife }),
+
+      isPcross: false,
+      setIsPcross: (isPcross) => set({ isPcross}),
+
       cleanUpSubdomain: () =>
         set({
           isAia: false,
           isBpi: false,
           isOona: false,
           isSunlife: false,
+          isManulife: false,
+          isPcross: false,
         }),
     }),
     {

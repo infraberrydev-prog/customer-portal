@@ -404,6 +404,8 @@ export const SUB_DOMAINS_SLUGS_CONFIG = {
   bpiAiaInsurance: "bpi-aia", // to change to "bpi-aia-customer"
   oonaInsurance: "oona",
   slGrepaInsurance: "sunlife-grepa-financials",
+  manulifeInsurance: "manulife",
+  pcrossInsurance: "pacific-cross",
 };
 
 // Member Policy Status Map
@@ -420,6 +422,9 @@ export const IS_DEMO =
 
 export const IS_DEMO_HAS_CODE =
   import.meta.env.VITE_APP_IS_DEMO_WITH_PAYOR_CODE === "true" ? true : false;
+
+export const DEMO_LOGO = 
+  import.meta.env.VITE_APP_DEMO_LOGO;
 
 export const DEMO_THUMBNAIL = 
   import.meta.env.VITE_APP_DEMO_THUMBNAIL;

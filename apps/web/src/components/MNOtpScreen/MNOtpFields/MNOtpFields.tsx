@@ -16,6 +16,7 @@ import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { ScreenNames } from "utils/lib/constants";
 import { iResendOtp } from "pages/Landing/LoginCredentials/type";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 const OTP_COOLDOWN = 300;
 
@@ -88,6 +89,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const inputRefs = useRef<Array<HTMLIonInputElement | null>>([]);
   const { setFormLoading } = useFormsStore();
   const { otpError, setToken } = useLoginStore();
+  const { hostNamePrefix } = useSubdomainValidator();
 
   const { isCooldown, timeLeft, setIsCooldown } = useCountdownTimer({
     cooldownTime: OTP_COOLDOWN,
@@ -156,7 +158,10 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
       ) {
         await handleResend(loginCredentialsData, resetTimer);
       } else {
-        response = await generateOtpSend({ email });
+        response = await generateOtpSend({ 
+          email: email, 
+          urlHostnameOrigin: hostNamePrefix || "", 
+        });
         if (response?.success) {
           resetTimer();
           setToken(response.token);

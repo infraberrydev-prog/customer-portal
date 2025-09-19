@@ -26,7 +26,6 @@ const MemberCard = ({
   const { width } = useWindowSize();
   const isSmallDevice = width <= 375;
   const isSmallestDevice = width == 360;
-
   // const maskNumber = (text: string) => {
   //   return text && !isEmpty(text)
   //     ? text.replace(/(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/, "**** **** **** ")
@@ -60,7 +59,7 @@ const MemberCard = ({
                 ? `mdeflex-img-company ${
                     IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : `mdeflex-img-company ${breakpoint} `
+                : IS_DEMO ? "demo" : `mdeflex-img-company ${breakpoint}`
             }
             src={data.cardLogo}
           />

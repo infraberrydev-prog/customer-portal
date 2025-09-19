@@ -81,7 +81,7 @@ const MemberCard = ({
                 ? `mdeflex-img-company ${
                     IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : `mdeflex-img-company ${breakpoint} `
+                : IS_DEMO ? "demo" : `mdeflex-img-company ${breakpoint}`
             }
             src={dependentData.cardLogo}
           />

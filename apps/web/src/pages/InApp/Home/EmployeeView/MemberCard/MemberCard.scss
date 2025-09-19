@@ -153,15 +153,15 @@
     }
   }
 
-  .mdeflex-img-company-container.demo {
-    z-index: 2;
-    .mdeflex-img-company.demo {
-      width: 132px;
-      &::part(image) {
-        max-width: none;
-      }
-    }
-  }
+  // .mdeflex-img-company-container.demo {
+  //   z-index: 2;
+  //   .mdeflex-img-company.demo {
+  //     width: 132px;
+  //     &::part(image) {
+  //       max-width: none;
+  //     }
+  //   }
+  // }
 
   .mdeflex-img-company-watermark {
     position: absolute;

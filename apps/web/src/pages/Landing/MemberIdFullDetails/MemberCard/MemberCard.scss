@@ -120,6 +120,9 @@
     z-index: 2;
     .mdeflex-img-company {
       z-index: 2;
+      &.demo {
+        width: 132px;
+      }
       &.placeholder {
         width: 100%;
         max-width: 120px;

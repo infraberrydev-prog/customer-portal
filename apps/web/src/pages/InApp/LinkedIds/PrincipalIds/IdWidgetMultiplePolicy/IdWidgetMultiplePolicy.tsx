@@ -89,10 +89,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.idCardType.toLowerCase() === "mediflex"
                       ? "Mediflex ID"
-                      : card.idCardType.toLowerCase() === "oona"
-                      ? IS_DEMO
-                        ? DEMO_PAYOR_NAME
-                        : "Oona"
+                      : IS_DEMO ? DEMO_PAYOR_NAME 
+                      : card.idCardType.toLowerCase() === "oona" ?
+                        "Oona"
                       : card.idCardType === "PHI"
                       ? "PHilHealth ID"
                       : card.idCardType}

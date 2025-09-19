@@ -10,6 +10,7 @@ import { useMNSideMenuStore } from "./store";
 import * as pjson from "../../../package.json";
 import { useAppSettingsStore } from "../../stores/global/appSettings";
 import { isEmpty } from "lodash";
+import { DEMO_LOGO, IS_DEMO } from "types/Global/constants";
 
 const MNSideMenu = () => {
   const { sideMenuItems } = useMNSideMenuStore();
@@ -30,7 +31,7 @@ const MNSideMenu = () => {
             !isEmpty(appSettings.profileSettings.logoUrl) ? (
               <IonImg
                 className="app-settings-logo"
-                src={appSettings.profileSettings.logoUrl}
+                src={IS_DEMO ? DEMO_LOGO : appSettings.profileSettings.logoUrl}
               />
             ) : (
               <HeaderLogo />
