@@ -46,9 +46,16 @@ export const logoutUser = async () => {
   };
 };
 
-export const generateOtpSend = async ({ email }: { email: string }) => {
+export const generateOtpSend = async ({ 
+  email, 
+  urlHostnameOrigin,
+}: { 
+  email: string, 
+  urlHostnameOrigin: string; 
+}) => {
   const data = {
     email,
+    urlHostnameOrigin
   };
   const url = `${USER_API_URL}/auth/otp/generate`;
   const headers = await getRequestHeaders();
