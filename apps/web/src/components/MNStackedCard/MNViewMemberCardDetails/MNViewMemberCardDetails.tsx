@@ -26,6 +26,7 @@ import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
+import { DEMO_THUMBNAIL } from "../../../types/Global/constants";
 
 const MNViewMemberCardDetails = ({
   cards,
@@ -238,7 +239,7 @@ const MNViewMemberCardDetails = ({
                     <IonImg
                       src={
                         IS_DEMO
-                          ? "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Thumbnails/generic-sunlife-thumbnail.png"
+                          ? DEMO_THUMBNAIL
                           : genericOonaThumbnail
                       }
                     />

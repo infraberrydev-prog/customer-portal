@@ -62,7 +62,7 @@ const MemberCard = ({
       <IonImg
         className={
           dependentData.type === "OONA"
-            ? `mdeflex-img-bg ${IS_DEMO ? "sealion" : "oona"}`
+            ? `mdeflex-img-bg ${IS_DEMO ? "demo" : "oona"}`
             : "mdeflex-img-bg"
         }
         src={
@@ -79,9 +79,9 @@ const MemberCard = ({
             className={
               dependentData.type === "OONA"
                 ? `mdeflex-img-company ${
-                    IS_DEMO ? "sealion" : "oona"
+                    IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : `mdeflex-img-company ${breakpoint} `
+                : IS_DEMO && dependentData.type !== "mediflex" ? "demo" : `mdeflex-img-company ${breakpoint}`
             }
             src={dependentData.cardLogo}
           />

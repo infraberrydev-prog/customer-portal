@@ -21,7 +21,7 @@ import { isEmpty } from "lodash";
 import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
 import { maskNumber, formatCardNumber } from "utils/lib/common";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
-import { IS_DEMO } from "types/Global/constants";
+import { DEMO_THUMBNAIL, IS_DEMO } from "types/Global/constants";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
   data?: MemberDataForm;
@@ -187,7 +187,7 @@ const DependentCardDetails = ({
                   <IonImg
                     src={
                       IS_DEMO
-                        ? "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/Thumbnails/generic-sunlife-thumbnail.png"
+                        ? DEMO_THUMBNAIL
                         : genericOonaThumbnail
                     }
                   />

@@ -38,6 +38,18 @@ const subdomains: Record<string, iGenericLookUpObj<string>> = {
     code: "AIA",
     description: "AIA",
   },
+  "sunlife-grepa-financials": {
+    code: "SUNLIFE",
+    description: "SUNLIFE",
+  },
+  manulife: {
+    code: "MANULIFE",
+    description: "MANULIFE",
+  },
+  "pacific-cross": {
+    code: "PCROSS",
+    description: "PCROSS",
+  },
 };
 
 const Landing: FC<iLanding> = ({ children }) => {
@@ -54,21 +66,27 @@ const Landing: FC<iLanding> = ({ children }) => {
   const isSetNewPassword = location?.pathname.includes(path);
   const { setAppSettings } = useAppSettingsStore();
   const { hostNamePrefix } = useSubdomainValidator();
-  const { setIsOona, cleanUpSubdomain } = useSubdomainStore();
+  const { setIsOona, setIsSunlife, setIsManulife, setIsPcross, cleanUpSubdomain } = useSubdomainStore();
   const [isLoading, setIsLoading] = useState(true);
 
-  const checkingOona = () => {
+  const checkingSubdomain = () => {
     cleanUpSubdomain();
-    hostNamePrefix &&
-      // TODO: to remove slg later after demo
-      setIsOona(
-        hostNamePrefix?.includes(
-          SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance ||
-            SUB_DOMAINS_SLUGS_CONFIG.slGrepaInsurance
-        )
-      );
-  };
 
+    if (hostNamePrefix) {
+      setIsOona(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.oonaInsurance)
+      );
+      setIsSunlife(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.slGrepaInsurance)
+      );
+      setIsManulife(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.manulifeInsurance)
+      );
+      setIsPcross(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.pcrossInsurance)
+      );
+    }
+  };
   const fetchConfig = async () => {
     // const hostname = "uat-oona-insurance-customer";
     try {
@@ -77,12 +95,11 @@ const Landing: FC<iLanding> = ({ children }) => {
           const config = await handleGetAppConfig(subdomains[key]);
           if (config) {
             setAppSettings(config);
-            console.log(hostNamePrefix);
           }
           break;
         }
       }
-      checkingOona();
+      checkingSubdomain();
       // setIsOona(true);   // testing Oona domain
     } catch (error) {
       console.error("Error fetching app config:", error);
