@@ -49,7 +49,7 @@ const MemberCard = ({
             ? `mdeflex-img-company-container ${
                 IS_DEMO ? "demo" : "oona"
               } ${breakpoint} ${isSmallDevice && "isSmallDevice"}`
-            : `mdeflex-img-company-container ${breakpoint} `
+            : `mdeflex-img-company-container ${breakpoint}`
         }
       >
         {data.cardLogo && !isEmpty(data.cardLogo) && (
@@ -59,7 +59,7 @@ const MemberCard = ({
                 ? `mdeflex-img-company ${
                     IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : IS_DEMO ? "demo" : `mdeflex-img-company ${breakpoint}`
+                : IS_DEMO && type !== "mediflex" ? "demo" : `mdeflex-img-company ${breakpoint}`
             }
             src={data.cardLogo}
           />

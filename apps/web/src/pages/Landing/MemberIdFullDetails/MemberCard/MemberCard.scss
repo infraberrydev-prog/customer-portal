@@ -120,9 +120,6 @@
     z-index: 2;
     .mdeflex-img-company {
       z-index: 2;
-      &.demo {
-        width: 132px;
-      }
       &.placeholder {
         width: 100%;
         max-width: 120px;
@@ -145,6 +142,16 @@
       &::part(image) {
         max-width: none;
         padding-left: 148px;
+      }
+    }
+
+    .mdeflex-img-company-container.demo {
+      z-index: 2;
+      .mdeflex-img-company.demo {
+        width: 132px;
+        &::part(image) {
+          max-width: none;
+        }
       }
     }
   }

@@ -90,19 +90,15 @@ const Landing: FC<iLanding> = ({ children }) => {
   const fetchConfig = async () => {
     // const hostname = "uat-oona-insurance-customer";
     try {
-      console.log("subdimains: ", subdomains);
-      console.log("hostname: ", hostNamePrefix);
       for (const key in subdomains) {
         if (hostNamePrefix?.includes(key)) {
           const config = await handleGetAppConfig(subdomains[key]);
           if (config) {
             setAppSettings(config);
-            console.log(hostNamePrefix);
           }
           break;
         }
       }
-      console.log("subdomain: ", checkingSubdomain());
       checkingSubdomain();
       // setIsOona(true);   // testing Oona domain
     } catch (error) {
