@@ -35,6 +35,7 @@ export interface iDependentMemberCardProps {
   watermarkLogoUrl: string;
   principalName: string;
   type: string;
+  cardBackground: string;
 }
 
 const MemberCard = ({
@@ -68,7 +69,9 @@ const MemberCard = ({
         src={
           dependentData.type === "OONA"
             ? IS_DEMO
-              ? "https://mediflex-upload.s3.ap-southeast-1.amazonaws.com/subdomains/sunlife/digital-card-bg.jpg"
+              ? dependentData.cardBackground
+                ? dependentData.cardBackground
+                : oonaCard
               : oonaCard
             : mediflexCard
         }
@@ -81,7 +84,9 @@ const MemberCard = ({
                 ? `mdeflex-img-company ${
                     IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : IS_DEMO && dependentData.type !== "mediflex" ? "demo" : `mdeflex-img-company ${breakpoint}`
+                : IS_DEMO && dependentData.type !== "mediflex"
+                ? "demo"
+                : `mdeflex-img-company ${breakpoint}`
             }
             src={dependentData.cardLogo}
           />
