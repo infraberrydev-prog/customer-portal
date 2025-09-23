@@ -15,6 +15,7 @@ import { IonCheckbox } from "@ionic/react";
 import { iAddress } from "types/User/users";
 import MNAccordionWrapper from "../../../../../components/MNAccordionWrapper/MNAccordionWrapper";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { IS_DEMO } from "types/Global/constants";
 
 const StepOneConfirm = () => {
   const breakpoint = useBreakpoint();
@@ -222,7 +223,7 @@ const StepOneConfirm = () => {
                 <div className="mn-flex column gap-8 w-full">
                   <MNKeyValuePair
                     className="row-item"
-                    keyText={isOona ? "Policy Number" : "Account Number"}
+                    keyText={isOona || IS_DEMO ? "Policy Number" : "Account Number"}
                     value={
                       memberProfileDetails?.memberProfile.accountDetails
                         ?.accountNumber

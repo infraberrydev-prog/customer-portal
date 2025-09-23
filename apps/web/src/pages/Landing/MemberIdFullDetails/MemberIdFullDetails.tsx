@@ -34,6 +34,7 @@ import {
 } from "../../../utils/lib/common";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import { IS_DEMO } from "types/Global/constants";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -201,12 +202,12 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                             <div className="mn-flex wrap fields">
                               <KeyValuePair
                                 keyText={
-                                  dependentData?.type === "OONA"
+                                  dependentData?.type === "OONA" || IS_DEMO
                                     ? "Policy Number"
                                     : "Account Number"
                                 }
                                 value={
-                                  dependentData?.type === "OONA"
+                                  dependentData?.type === "OONA" || IS_DEMO
                                     ? dependentData?.policyNumber || "-"
                                     : dependentData?.account_number || "N/A"
                                 }

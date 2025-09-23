@@ -8,10 +8,11 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import Logo from "assets/logo.svg";
 import isEmpty from "lodash/isEmpty";
 import ROUTES_URL from "routes/constants/routes";
+import { IS_DEMO } from "types/Global/constants";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
+const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   return (
     <>
       <div className="mn-vmc-details-body">
@@ -22,7 +23,12 @@ const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
               value={`${APP_URL}${ROUTES_URL.member.certificate
                 .replace(/^\//, "")
                 .replace(":id", data.id)}`} //todo: to check if cardNumber or externalId
-              imageSettings={{ src: Logo, height: 10, width: 50, excavate: true }}
+              imageSettings={{
+                src: Logo,
+                height: 10,
+                width: 50,
+                excavate: true,
+              }}
               size={200}
             />
           )}
@@ -54,9 +60,13 @@ const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
         </IonLabel>
         <div className="mn-flex fields">
           <KeyValuePair
-            keyText={data.idCardType === "OONA" ? "Policy Number" : "Account Number"}
+            keyText={
+              data.idCardType === "OONA" || IS_DEMO
+                ? "Policy Number"
+                : "Account Number"
+            }
             value={
-              data.idCardType === "OONA"
+              data.idCardType === "OONA" || IS_DEMO
                 ? data?.policyNumber?.toString() || "-"
                 : data?.accountNumber?.toString() || "-"
             }
@@ -98,7 +108,9 @@ const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
                 value={
-                  data?.maximumCoverageLimit ? `${data?.maximumCoverageLimit}` : "-"
+                  data?.maximumCoverageLimit
+                    ? `${data?.maximumCoverageLimit}`
+                    : "-"
                 }
               />
             </div>
@@ -108,10 +120,7 @@ const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
         {data.idCardType === "OONA" && (
           <div className="mn-flex fields">
             <div className={data.idCardType === "OONA" ? "col-12" : "col-6"}>
-              <KeyValuePair
-                keyText="Add-On"
-                value={data?.plan?.addOn || "-"}
-              />
+              <KeyValuePair keyText="Add-On" value={data?.plan?.addOn || "-"} />
             </div>
           </div>
         )}
@@ -135,7 +144,9 @@ const CardFrontView = ({ data }:{ data: MemberDataForm }) => {
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
                 value={
-                  data?.maximumCoverageLimit ? `${data?.maximumCoverageLimit}` : "-"
+                  data?.maximumCoverageLimit
+                    ? `${data?.maximumCoverageLimit}`
+                    : "-"
                 }
               />
             </div>

@@ -111,11 +111,10 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                       <IonImg
                         className={
                           memberData.idCardType === "OONA"
-                            ? `mdeflex-img-company ${
-                                IS_DEMO ? "demo" : "oona"
-                              }`
-                            : IS_DEMO && memberData.idCardType !== "mediflex" 
-                              ? "demo" : `mdeflex-img-company ${breakpoint}`
+                            ? `mdeflex-img-company ${IS_DEMO ? "demo" : "oona"}`
+                            : IS_DEMO && memberData.idCardType !== "mediflex"
+                            ? "demo"
+                            : `mdeflex-img-company ${breakpoint}`
                         }
                         src={memberData.cardLogo}
                       />
@@ -162,7 +161,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                         {memberData?.nameOnCard?.toUpperCase() ?? ""}
                       </IonLabel>
                     </div>
-                    {!isOona && (
+                    {!isOona && !IS_DEMO && (
                       <IonLabel className="member-id-org-name">
                         {authUser?.account.name || ""}
                       </IonLabel>
@@ -170,7 +169,9 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                     {memberData?.accountType === "Dependent" && (
                       <IonLabel
                         className={`member-id-org-name principal ${
-                          memberData.idCardType === "OONA" ? "oona" : ""
+                          memberData.idCardType === "OONA" || IS_DEMO
+                            ? "oona"
+                            : ""
                         }`}
                       >
                         {`PRINCIPAL: 

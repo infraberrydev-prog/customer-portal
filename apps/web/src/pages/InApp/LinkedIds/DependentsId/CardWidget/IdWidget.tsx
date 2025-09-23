@@ -87,10 +87,11 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.idCardType === "mediflex"
                       ? "Mediflex ID"
-                      : IS_DEMO ? DEMO_PAYOR_NAME 
-                      : card.idCardType.toLowerCase() === "oona" ?
-                        "Oona"
-                        : card.type.toUpperCase()}
+                      : IS_DEMO
+                      ? DEMO_PAYOR_NAME
+                      : card.idCardType.toLowerCase() === "oona"
+                      ? "Oona"
+                      : card.type.toUpperCase()}
                   </IonLabel>
 
                   {card.dateVerified && (
@@ -127,12 +128,12 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
                     !isEmpty(card) && (
                       <MNKeyValuePair
                         keyText={
-                          card.idCardType === "OONA"
+                          card.idCardType === "OONA" || IS_DEMO
                             ? "Policy Number"
                             : "Account Number"
                         }
                         value={
-                          card.idCardType === "OONA"
+                          card.idCardType === "OONA" || IS_DEMO
                             ? card.accountName ||
                               (card.policyNumber && !isEmpty(card.policyNumber))
                               ? card.policyNumber

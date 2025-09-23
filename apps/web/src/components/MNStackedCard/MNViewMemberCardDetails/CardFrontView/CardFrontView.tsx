@@ -16,6 +16,7 @@ import isEmpty from "lodash/isEmpty";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import PersonalInfo from "./PersonalInfo";
+import { IS_DEMO } from "types/Global/constants";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
@@ -151,7 +152,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
           <IonLabel className="mn-vmc-details-title">
             Benefits Information
           </IonLabel>
-          {data.idCardType.toLowerCase() === "oona" ? (
+          {data.idCardType.toLowerCase() === "oona" || IS_DEMO ? (
             <>
               <div className="mn-flex wrap fields">
                 <KeyValuePair

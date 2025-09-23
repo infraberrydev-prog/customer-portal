@@ -193,7 +193,12 @@ const DependentCardDetails = ({
                   />
                 ) : (
                   <>
-                    <IonImg src={genericThumbnail} />
+                    <IonImg src={
+                      IS_DEMO
+                        ? DEMO_THUMBNAIL
+                        :genericThumbnail
+                      } 
+                    />
                     {authUser?.account.logoUrl ? (
                       <IonImg
                         className="mn-thumbnail-sitelogo-placeholder"
