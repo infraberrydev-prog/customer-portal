@@ -64,7 +64,7 @@ const MemberCard = ({
         className={
           dependentData.type === "OONA"
             ? `mdeflex-img-bg ${IS_DEMO ? "demo" : "oona"}`
-            : "mdeflex-img-bg"
+            : `mdeflex-img-bg ${IS_DEMO ? "demo" : ""}`
         }
         src={
           dependentData.type === "OONA"
@@ -73,6 +73,10 @@ const MemberCard = ({
                 ? dependentData.cardBackground
                 : oonaCard
               : oonaCard
+            : IS_DEMO
+            ? dependentData.cardBackground
+              ? dependentData.cardBackground
+              : mediflexCard
             : mediflexCard
         }
       />
@@ -120,7 +124,8 @@ const MemberCard = ({
                 src={dependentData.watermarkLogoUrl}
               />
             )
-          : dependentData.type !== "OONA" && (
+          : dependentData.type !== "OONA" &&
+            !IS_DEMO && (
               <CardLogo className="mdeflex-img-company-watermark placeholder" />
             )}
       </div>

@@ -59,7 +59,9 @@ const MemberCard = ({
                 ? `mdeflex-img-company ${
                     IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : IS_DEMO && type !== "mediflex" ? "demo" : `mdeflex-img-company ${breakpoint}`
+                : IS_DEMO && type !== "mediflex"
+                ? "demo"
+                : `mdeflex-img-company ${breakpoint}`
             }
             src={data.cardLogo}
           />
@@ -110,15 +112,15 @@ const MemberCard = ({
             {data.nameOnCard?.toUpperCase()}
           </IonLabel>
         </div>
-        {type !== "OONA" && (
+        {type !== "OONA" && !IS_DEMO && (
           <IonLabel className="member-id-company-name">
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
         )}
-        {type === "OONA" && data?.principalName && (
+        {(type === "OONA" || IS_DEMO) && data?.principalName && (
           <IonLabel
             className={`member-id-company-name principal ${
-              type === "OONA" ? "oona" : ""
+              type === "OONA" || IS_DEMO ? "oona" : ""
             }`}
           >
             {`PRINCIPAL: ${data?.principalName?.toUpperCase() ?? "-"}`}

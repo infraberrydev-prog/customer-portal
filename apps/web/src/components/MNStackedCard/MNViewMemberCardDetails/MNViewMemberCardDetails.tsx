@@ -246,7 +246,13 @@ const MNViewMemberCardDetails = ({
                   </>
                 ) : (
                   <>
-                    <IonImg src={genericThumbnail} />
+                    <IonImg 
+                      src={
+                        IS_DEMO
+                          ? DEMO_THUMBNAIL 
+                          : genericThumbnail
+                      }
+                    />
                     {data?.cardLogo ? (
                       <IonImg
                         className="mn-thumbnail-sitelogo-placeholder"
