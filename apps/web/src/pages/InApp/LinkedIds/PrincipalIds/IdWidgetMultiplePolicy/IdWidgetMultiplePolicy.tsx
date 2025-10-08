@@ -16,7 +16,7 @@ import dayjs from "dayjs";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewMemberCardDetails from "components/MNStackedCard/MNViewMemberCardDetails/MNViewMemberCardDetails";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
-import { IS_DEMO } from "types/Global/constants";
+import { DEMO_PAYOR_NAME, IS_DEMO } from "types/Global/constants";
 
 interface IdWidgetProps {
   cards: MemberDataForm[];
@@ -89,10 +89,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                   <IonLabel className="di-id-label">
                     {card.idCardType.toLowerCase() === "mediflex"
                       ? "Mediflex ID"
-                      : card.idCardType.toLowerCase() === "oona"
-                      ? IS_DEMO
-                        ? "Sun Life Grepa Financial"
-                        : "Oona"
+                      : IS_DEMO ? DEMO_PAYOR_NAME 
+                      : card.idCardType.toLowerCase() === "oona" ?
+                        "Oona"
                       : card.idCardType === "PHI"
                       ? "PHilHealth ID"
                       : card.idCardType}

@@ -29,6 +29,9 @@
     .site-logo {
       height: 40px;
     }
+    &:not(.is-oona) {
+      width: unset;
+    }
   }
   .contact-info {
     font-size: 12px;

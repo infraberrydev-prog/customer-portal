@@ -11,6 +11,7 @@ import { useAppSettingsStore } from "stores/global/appSettings";
 import { IonImg } from "@ionic/react";
 import { isEmpty } from "lodash";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { DEMO_LOGO, IS_DEMO } from "types/Global/constants";
 
 const useBreakpoint = createBreakpoint({
   mobile: 350,
@@ -46,8 +47,8 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
         appSettings.profileSettings.logoUrl &&
         !isEmpty(appSettings.profileSettings.logoUrl) ? (
           <IonImg
-            className="app-settings-logo"
-            src={appSettings.profileSettings.logoUrl}
+            className={`app-settings-logo ${IS_DEMO ? "demo" : ""}`}
+            src={IS_DEMO ? DEMO_LOGO : appSettings.profileSettings.logoUrl}
           />
         ) : (
           !isOona && <HeaderLogo />
