@@ -71,13 +71,34 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             defaultOpen={false}
             updateSwiperHeight={updateSwiperHeight}
           >
-            <div className="reimbursement-upload-description">
-              <ol>
-                {reimbursementRequestType?.documents?.map((doc, index) => (
-                  <li key={index}>{doc}</li>
-                ))}
-              </ol>
-            </div>
+            {reimbursementRequestType?.title === "Procedure" ? (  // TODO: BE adjustment for proper display
+              <div className="reimbursement-upload-description"> 
+                <div className="reimbursement-section">
+                  <strong className="title">Outpatient Laboratory and Diagnostics</strong>
+                  <ol className="list">
+                    {reimbursementRequestType.documents?.slice(0, 4).map((doc, index) => (
+                      <li key={`lab-${index}`}>{doc}</li>
+                    ))}
+                  </ol>
+                </div>
+                <div className="reimbursement-section">
+                  <strong className="title">Outpatient / Minor Procedure / Operation</strong>
+                  <ol className="list">
+                    {reimbursementRequestType.documents?.slice(4).map((doc, index) => (
+                      <li key={`proc-${index + 4}`}>{doc}</li>
+                    ))}
+                  </ol>
+                </div>
+              </div>
+            ) : (
+              <div className="reimbursement-upload-description">
+                <ol>
+                  {reimbursementRequestType?.documents?.map((doc, index) => (
+                    <li key={index}>{doc}</li>
+                  ))}
+                </ol>
+              </div>
+            )}            
           </MNAccordionWrapper>
         </div>
 
