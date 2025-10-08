@@ -15,6 +15,16 @@
   .reimbursement-upload-description {
     line-height: 32px;
     color: #60656D;
+    .reimbursement-section {
+      line-height: 10px;
+      margin-top: 16px;
+      .title {
+        padding-left: 14px;
+      }
+      .list {
+        line-height: 24px;
+      }
+    }
   }
   .next-text {
     color: #ffffff;
