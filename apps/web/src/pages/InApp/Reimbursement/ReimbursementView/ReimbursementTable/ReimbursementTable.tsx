@@ -128,11 +128,6 @@ const claimType = [
         name: "companion allowance",
         className: "ion-no-padding ion-no-margin",
       },
-      {
-        label: "Executive Check-Up (ECU)",
-        name: "executive check-up (ecu)",
-        className: "ion-no-padding ion-no-margin",
-      },
     ],
   },
 ] as iCategoryType[];
