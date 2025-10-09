@@ -14,16 +14,11 @@ import ROUTES_URL from "routes/constants/routes";
 // TODO: Temporary only as the date and time should be retrieved from BE
 const APP_MAINTENANCE_DATE = import.meta.env.VITE_APP_MAINTENANCE_DATE;
 const APP_MAINTENANCE_TIME = import.meta.env.VITE_APP_MAINTENANCE_TIME;
-const APP_IS_MAINTENANCE = import.meta.env.VITE_APP_IS_MAINTENANCE;
 
 const Maintenance = () => {
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const [scheduled /*setScheduled*/] = useState(true);
-
-  if (APP_IS_MAINTENANCE !== "true") {
-    goTo(ROUTES_URL.home.index);
-  }
 
   const scheduledMaintenance = (
     <>
