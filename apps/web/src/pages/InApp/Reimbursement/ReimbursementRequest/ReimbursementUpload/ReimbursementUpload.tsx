@@ -72,12 +72,17 @@ const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
             updateSwiperHeight={updateSwiperHeight}
           >
             <div className="reimbursement-upload-description">
-              <ol>
-                {reimbursementRequestType?.documents?.map((doc, index) => (
-                  <li key={index}>{doc}</li>
-                ))}
-              </ol>
-            </div>
+              {reimbursementRequestType?.documents?.requiredDocs.map((doc, index) => (
+                <li key={index} className="reimbursement-section">
+                  <p className="title"><strong>{doc.subtype}</strong></p>
+                  <ol>
+                    {doc.listOfDocs.map((docItem, i) => (
+                      <li key={i}>{docItem}</li>
+                    ))}
+                  </ol>
+                </li>
+              ))}    
+            </div>       
           </MNAccordionWrapper>
         </div>
 
