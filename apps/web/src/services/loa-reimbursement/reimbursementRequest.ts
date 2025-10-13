@@ -34,14 +34,14 @@ export interface SaveBankDetailsRequest {
   accountNumber: string;
 }
 
-export interface requiredDocs {
+export interface RequiredDocs {
   listOfDocs: string[];
   subtype: string;
 }
 
 export interface ReimbursementRequiredDocuments {
   coverage: string;
-  requiredDocs: requiredDocs[];
+  requiredDocs: RequiredDocs[];
 }
 
 export interface SubmitReimbursementBEFile {

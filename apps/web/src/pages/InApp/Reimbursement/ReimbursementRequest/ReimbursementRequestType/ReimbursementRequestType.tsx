@@ -3,7 +3,6 @@ import { useState } from "react";
 import { IonLabel, IonSpinner } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
-// import { Reimbursement_TYPES } from "../useReimbursmentRequestInfoStore";
 import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
 import { useQuery } from "@tanstack/react-query";
 import {
