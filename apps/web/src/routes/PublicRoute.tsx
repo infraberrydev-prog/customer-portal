@@ -14,7 +14,6 @@ import MemberProfileSetup from "../pages/Landing/MemberProfileSetup/MemberProfil
 import CancelSetup from "../pages/Landing/CancelSetup/CancelSetup";
 import CompletedSetup from "../pages/Landing/CompletedSetup/CompletedSetup";
 import MemberIdFullDetails from "pages/Landing/MemberIdFullDetails/MemberIdFullDetails";
-import Maintenance from "pages/Landing/Maintenance/Maintenance";
 
 const PublicRoutes = () => {
   return [
@@ -60,10 +59,6 @@ const PublicRoutes = () => {
         {
           path: ROUTES_URL.account.completedSetup,
           element: <CompletedSetup />,
-        },
-        {
-          path: ROUTES_URL.maintenance,
-          element: <Maintenance />,
         },
       ],
     },
