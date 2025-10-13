@@ -1,6 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFormSearchDropdownProps } from "types/Global/global";
-import { SubmitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
+import { ReimbursementRequiredDocuments, SubmitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { iPlan } from "utils/lib/planUtils";
 import { MemberPlanStatusType } from "types/Global/constants";
 
@@ -8,7 +8,7 @@ export interface ReimbursementType {
   title: string;
   value: string;
   description?: string;
-  documents?: string[];
+  documents?: ReimbursementRequiredDocuments;
 }
 
 export interface ReimbursementRequestor {
@@ -112,128 +112,128 @@ export interface iGetReimbursementPayorInfo {
   };
 }
 
-export const Reimbursement_TYPES: ReimbursementType[] = [
-  {
-    title: "Annual Physical Examination (APE)",
-    value: "annual physical examination (ape)",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Antivenom",
-    value: "antivenom",
-    description: "Rabies, Tetanus Post Exposure, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Auto Immune Benefits",
-    value: "auto immune benefits",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Companion Allowance",
-    value: "companion allowance",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Consultation",
-    value: "consultation",
-    description: "Clinical assessment, and care planning",
-    documents: [
-      "Official receipt/s",
-      "Doctor's Prescription (for Meds)",
-      "Medical certificate (if available)",
-    ],
-  },
-  {
-    title: "Dental",
-    value: "dental",
-    description: "Tooth extraction, cleaning, fillings, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Emergency",
-    value: "emergency",
-    description: "Medical evacuation, etc.",
-    documents: [
-      "ER SOA",
-      "Official receipt/s",
-      "Discharge summary / medical abstract / medical certificate",
-      "Operative/surgical technique  (if member underwent a surgery)",
-      "Incident/police report (if availment was due to an accident)",
-      "Charge Slips",
-      "Certificate of Non-Availability of Medicines (If bought outside hospital premises)",
-    ],
-  },
-  {
-    title: "Free Newborn Coverage",
-    value: "free newborn coverage",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Inpatient (IP)",
-    value: "inpatient",
-    description: "Surgery, room and board, etc.",
-    documents: [
-      "Summarized and itemized SOAs",
-      "Official receipt/s",
-      "Discharge summary / medical abstract / medical certificate",
-      "Operative/surgical technique (if member underwent a surgery)",
-      "Incident/police report (if availment was due to an accident)",
-      "Prescription (if meds is bought outside the hospital)",
-      "Charge Slips",
-    ],
-  },
-  {
-    title: "Mental Health Care Benefit",
-    value: "mental health care benefit",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Optical",
-    value: "optical",
-    description: "Eye examination, prescription glasses, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Pharmacy / Medicine",
-    value: "pharmacy",
-    description: "Prescription drugs, etc.",
-    documents: [
-      "Official receipt/s",
-      "Doctor's Prescription (for Meds)",
-      "Medical certificate (if available)",
-    ],
-  },
-  {
-    title: "Procedure",
-    value: "procedure",
-    description: "Laboratory, diagnostics, and other procedures",
-    documents: [
-      "Official receipt/s",
-      "Medical certificate (if provided, doctor’s order can be waived",
-      "Doctor’s order",
-      "Charge Slips or Detailed/Itemized Charges",
-      "Police Report for cases as assault and vehicular accident",
-    ],
-  },
-  {
-    title: "Prophylaxis Injection",
-    value: "prophylaxis injection",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-  {
-    title: "Sports Coverage",
-    value: "sports coverage",
-    description: "Travel, Personal Accident, etc.",
-    documents: ["Official receipt/s", "Medical certificate (if available)"],
-  },
-];
+// export const Reimbursement_TYPES: ReimbursementType[] = [
+//   {
+//     title: "Annual Physical Examination (APE)",
+//     value: "annual physical examination (ape)",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Antivenom",
+//     value: "antivenom",
+//     description: "Rabies, Tetanus Post Exposure, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Auto Immune Benefits",
+//     value: "auto immune benefits",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Companion Allowance",
+//     value: "companion allowance",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Consultation",
+//     value: "consultation",
+//     description: "Clinical assessment, and care planning",
+//     documents: [
+//       "Official receipt/s",
+//       "Doctor's Prescription (for Meds)",
+//       "Medical certificate (if available)",
+//     ],
+//   },
+//   {
+//     title: "Dental",
+//     value: "dental",
+//     description: "Tooth extraction, cleaning, fillings, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Emergency",
+//     value: "emergency",
+//     description: "Medical evacuation, etc.",
+//     documents: [
+//       "ER SOA",
+//       "Official receipt/s",
+//       "Discharge summary / medical abstract / medical certificate",
+//       "Operative/surgical technique  (if member underwent a surgery)",
+//       "Incident/police report (if availment was due to an accident)",
+//       "Charge Slips",
+//       "Certificate of Non-Availability of Medicines (If bought outside hospital premises)",
+//     ],
+//   },
+//   {
+//     title: "Free Newborn Coverage",
+//     value: "free newborn coverage",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Inpatient (IP)",
+//     value: "inpatient",
+//     description: "Surgery, room and board, etc.",
+//     documents: [
+//       "Summarized and itemized SOAs",
+//       "Official receipt/s",
+//       "Discharge summary / medical abstract / medical certificate",
+//       "Operative/surgical technique (if member underwent a surgery)",
+//       "Incident/police report (if availment was due to an accident)",
+//       "Prescription (if meds is bought outside the hospital)",
+//       "Charge Slips",
+//     ],
+//   },
+//   {
+//     title: "Mental Health Care Benefit",
+//     value: "mental health care benefit",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Optical",
+//     value: "optical",
+//     description: "Eye examination, prescription glasses, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Pharmacy / Medicine",
+//     value: "pharmacy",
+//     description: "Prescription drugs, etc.",
+//     documents: [
+//       "Official receipt/s",
+//       "Doctor's Prescription (for Meds)",
+//       "Medical certificate (if available)",
+//     ],
+//   },
+//   {
+//     title: "Procedure",
+//     value: "procedure",
+//     description: "Laboratory, diagnostics, and other procedures",
+//     documents: [
+//       "Official receipt/s",
+//       "Medical certificate (if provided, doctor’s order can be waived",
+//       "Doctor’s order",
+//       "Charge Slips or Detailed/Itemized Charges",
+//       "Police Report for cases as assault and vehicular accident",
+//     ],
+//   },
+//   {
+//     title: "Prophylaxis Injection",
+//     value: "prophylaxis injection",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+//   {
+//     title: "Sports Coverage",
+//     value: "sports coverage",
+//     description: "Travel, Personal Accident, etc.",
+//     documents: ["Official receipt/s", "Medical certificate (if available)"],
+//   },
+// ];
 
 type StepComponent = React.ComponentType<StepComponentProps>;
 

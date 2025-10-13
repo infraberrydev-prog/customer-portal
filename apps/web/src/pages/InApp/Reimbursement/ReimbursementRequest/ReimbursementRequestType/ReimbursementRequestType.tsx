@@ -31,7 +31,7 @@ const ReimbursementRequestType = () => {
   } = useReimbursementRequestInfoStore();
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
-  const { isDependentAccount, authUser } = useAuthStore();
+  const { isDependentAccount, authUser, authMultiplePolicy } = useAuthStore();
   const { showDialog } = useMNDialogStore();
 
   const externalId = isDependentAccount
@@ -62,7 +62,10 @@ const ReimbursementRequestType = () => {
     try {
       setSelectedIndex(index);
       const selectedType = requestTypes[index];
-      const documents = await getReimbursementRequiredDocs(selectedType.name);
+      const documents = await getReimbursementRequiredDocs({
+        coverage: selectedType.name,
+        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+      });
       setReimbursementRequestType({
         title: selectedType.name,
         value: selectedType.name.toLowerCase(),
