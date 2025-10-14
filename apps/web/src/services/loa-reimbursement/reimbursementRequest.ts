@@ -34,6 +34,16 @@ export interface SaveBankDetailsRequest {
   accountNumber: string;
 }
 
+export interface RequiredDocs {
+  listOfDocs: string[];
+  subtype: string;
+}
+
+export interface ReimbursementRequiredDocuments {
+  coverage: string;
+  requiredDocs: RequiredDocs[];
+}
+
 export interface SubmitReimbursementBEFile {
   filename: string;
   filepath: string;
@@ -285,14 +295,19 @@ export const getReimbursementRequestTypes = async (
   return response.data as ReimbursementTypeResponse[];
 };
 
-export const getReimbursementRequiredDocs = async (
-  coverage: string
-): Promise<string[]> => {
+export const getReimbursementRequiredDocs = async ({
+  coverage,
+  payorName,
+}: {
+  coverage: string,
+  payorName: string,
+}): Promise<ReimbursementRequiredDocuments> => {
+
   const url = `${USER_API_URL}/reimbursement/get-required-docs`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
-  const data = { coverage };
+  const data = { coverage, payorName };
 
   const response = await doPost({ url, headers, data });
 
-  return response.data as string[];
+  return response.data as ReimbursementRequiredDocuments;
 };

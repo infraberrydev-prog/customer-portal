@@ -88,7 +88,6 @@ import NoResultsLoaReimbursement from "./no-results-loa-reimbursement.svg?react"
 import OonaOtherClaim from "./oona-other-claims-icon.svg?react";
 import OonaLogoId from "./oona-logo-id.svg?react";
 import LinkAngled from "./link-angled.svg?react";
-import MaintenanceIcon from "./maintenance-icon.svg?react";
 
 export {
   MNIWatermark,
@@ -176,5 +175,4 @@ export {
   OonaOtherClaim,
   OonaLogoId,
   LinkAngled,
-  MaintenanceIcon,
 };

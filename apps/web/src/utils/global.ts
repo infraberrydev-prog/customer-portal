@@ -19,8 +19,6 @@ export const DEFAULT_OVERSEAS_OPTION = {
 } as iFormSearchDropdownProps;
 
 export const EMAIL_CONTACT = "mediflex_contactus@medilink.ph";
-export const SUPPORT_CONTACT_EMAIL = "support@medilink.ph";
-export const SUPPORT_CONTACT_NUM = "(02) 8779-6565";
 
 export const getApiErrorMsg = (error: AxiosError) => {
   //console.log("error --- ", error);

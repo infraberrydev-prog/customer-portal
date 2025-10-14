@@ -11,14 +11,9 @@ const UnauthenticatedContainer = () => {
     location.pathname ===
     (ROUTES_URL.member.certificate.includes(":id") &&
       ROUTES_URL.member.certificate.replace(":id", id ? id.toString() : ""));
-  const isMaintenance = location.pathname === ROUTES_URL.maintenance;
   return (
     <Landing>
-      {authUser && !isMemberCert && !isMaintenance ? (
-        <Navigate to={ROUTES_URL.home.index} replace />
-      ) : (
-        <Outlet />
-      )}
+      {authUser && !isMemberCert ? <Navigate to={ROUTES_URL.home.index} replace /> : <Outlet />}
     </Landing>
   );
 };
