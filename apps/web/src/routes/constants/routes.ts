@@ -63,6 +63,9 @@ const ROUTES_URL = {
     view: "/reimbursement/view",
     viewDetails: "/reimbursement/view/details/:id",
   },
+  shop: {
+    index: "/shop",
+  },
   notAllowed: "/403",
   signUp: "/sign-up",
   logIn: "/login",

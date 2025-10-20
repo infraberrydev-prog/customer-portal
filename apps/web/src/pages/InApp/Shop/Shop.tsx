@@ -1,0 +1,97 @@
+import { useEffect, useRef } from "react";
+
+import { IonButton } from "@ionic/react";
+import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+
+import { MNButton } from "components/MNButton/MNButton";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import { useBreakpoint } from "utils/global";
+
+import Catalog from "./Catalog/Catalog";
+import { RENDER_PAGE } from "./config";
+import Dashboard from "./Dashboard/Dashboard";
+import History from "./History/History";
+import { useReferralsStore } from "./store";
+
+import "./Shop.scss";
+
+import { ProductsIcon } from "assets/index";
+
+interface Tab {
+  key: number;
+  label: string;
+  TabComponent: React.ComponentType;
+}
+
+const Shop = () => {
+  const tabs: Tab[] = [
+    { key: RENDER_PAGE.catalog, label: "Catalog", TabComponent: Catalog },
+    { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
+    { key: RENDER_PAGE.history, label: "History", TabComponent: History },
+  ];
+
+  const breakpoint = useBreakpoint();
+  const { setRenderPage, renderPage } = useReferralsStore();
+  const swiper = useRef<SwiperRef>(null);
+
+  const handleTabClick = (index: number) => {
+    setRenderPage(index);
+  };
+
+  useEffect(() => {
+    if (swiper && swiper.current && swiper.current.swiper) {
+      swiper.current.swiper.slideTo(renderPage);
+      swiper.current.swiper.update();
+    }
+  }, [renderPage, swiper]);
+
+  // ====JSX
+  return (
+    <MNPageNavAnimation>
+      <div className={`shop-page-container ${breakpoint}`}>
+        <div className="shop-header">
+          Shop
+          {/* TODO: Create common component for this as it is used in other page */}
+          <MNButton className="bag" fill="outline" size="medium">
+            <ProductsIcon />
+          </MNButton>
+        </div>
+        <div className={`shop-content ${breakpoint}`}>
+          <div className="tabs">
+            {tabs.map(({ key, label }) => (
+              <IonButton
+                key={key}
+                fill="clear"
+                className={`tab-btn ${
+                  renderPage === key ? "active" : "not-active"
+                } ${breakpoint}`}
+                onClick={() => handleTabClick(key)}
+              >
+                {label}
+              </IonButton>
+            ))}
+          </div>
+
+          <Swiper
+            ref={swiper}
+            noSwiping={true}
+            allowTouchMove={false}
+            slidesPerView="auto"
+            initialSlide={RENDER_PAGE.catalog}
+            autoHeight={true}
+          >
+            {tabs.map(({ key, TabComponent }) => (
+              <SwiperSlide key={key}>
+                <div className={`mn-flex column gap-24 ${breakpoint}`}>
+                  <TabComponent />
+                </div>
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+
+export default Shop;

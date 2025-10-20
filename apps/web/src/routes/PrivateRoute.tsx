@@ -24,7 +24,7 @@ import LoaView from "pages/InApp/Loa/LoaView/LoaView";
 import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
 import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
-
+import Shop from "pages/InApp/Shop/Shop";
 
 const PrivateRoutes = () => {
   return [
@@ -200,6 +200,15 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.reimbursement.viewDetails,
               element: <ReimbursementViewDetails />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.shop.index,
+              element: <Shop />,
             },
           ],
         },
