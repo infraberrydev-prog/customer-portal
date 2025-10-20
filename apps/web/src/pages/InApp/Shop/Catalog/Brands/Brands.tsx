@@ -18,9 +18,11 @@ const Brands = () => {
             className={`mn-flex row between brands-list-body item-center ${breakpoint}`}
             key={index}
           >
-            <div className="mn-flex column gap-4">
-              <div className="brand-name">{brand.name}</div>
-              <div className="brand-qty">{`${brand.quantity} Products`}</div>
+            <div className={`mn-flex column brand-details ${breakpoint}`}>
+              <div className={`brand-name ${breakpoint}`}>{brand.name}</div>
+              <div
+                className={`brand-qty ${breakpoint}`}
+              >{`${brand.quantity} Products`}</div>
             </div>
 
             {brand.status === "active" ? (

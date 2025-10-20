@@ -14,16 +14,40 @@
       &.laptop {
         height: 84px;
       }
-      .brand-name {
-        font-weight: 600;
-        font-size: 16px;
-        color: #21272a;
+      .brand-details {
+        &.mobile,
+        &.tablet {
+          gap: 4px;
+        }
+        &.laptop {
+          gap: 8px;
+        }
+        .brand-name {
+          &.mobile,
+          &.tablet {
+            font-weight: 600;
+          }
+          &.laptop {
+            font-weight: 700;
+          }
+          font-size: 16px;
+          color: #21272a;
+        }
+        .brand-qty {
+          &.mobile,
+          &.tablet {
+            font-weight: 400;
+            font-size: 10px;
+          }
+          &.laptop {
+            font-weight: 500;
+            font-size: 14px;
+          }
+
+          color: #60656d;
+        }
       }
-      .brand-qty {
-        font-weight: 400;
-        font-size: 10px;
-        color: #60656d;
-      }
+
       .unlock-text {
         font-weight: 600;
         font-size: 14px;
