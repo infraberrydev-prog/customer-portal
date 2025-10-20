@@ -5,6 +5,39 @@
   column-gap: 10px;
   width: 100%;
 
+  &.slider {
+    overflow: hidden;
+    position: relative;
+
+    &.mobile,
+    &.tablet {
+      .slider-container {
+        overflow-x: auto;
+        .home-banner-img {
+          &.slider {
+            flex: 0 0 90%;
+            height: 10rem;
+            object-fit: cover;
+            margin-right: 8px;
+          }
+        }
+      }
+    }
+ 
+    .slider-container {
+      display: flex;
+      flex-direction: row;
+  
+      .home-banner-img {
+        &.slider {
+          flex: 0 0 50%;
+          max-height: 21rem;
+          object-fit: contain;
+        }
+      }
+    }
+  }
+
   &.mobile,
   &.tablet {
     flex-direction: column;
@@ -14,6 +47,7 @@
       width: 100%;
     }
   }
+
   .home-banner-img {
     // height: 100%;
     object-fit: cover;
