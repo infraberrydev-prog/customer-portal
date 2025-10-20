@@ -62,6 +62,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   bottomChkBoxList,
   className,
   hideClearSelectOption,
+  hideDateRange,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
     mode: "onChange",
@@ -108,7 +109,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return options;
   }, [isOona]);
 
-  sortOptions = DEFAULT_SORT_OPTIONS;
+  sortOptions = sortOptions ?? DEFAULT_SORT_OPTIONS;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -302,18 +303,20 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 isOona && "isOona"
               } ${breakpoint}`}
             >
-              {isOona ? "Date of Request" : "Date Range"}
+              {!hideDateRange && (isOona ? "Date of Request" : "Date Range")}
             </div>
-            <div className="mn-flex column item-center gap-16 mn-date-ctnr">
-              <MNFormDateInputV2
-                className="mn-filter-datev2-input"
-                {...dateFromField}
-              />
-              <MNFormDateInputV2
-                className="mn-filter-datev2-input"
-                {...dateToField}
-              />
-            </div>
+            {!hideDateRange && (
+              <div className="mn-flex column item-center gap-16 mn-date-ctnr">
+                <MNFormDateInputV2
+                  className="mn-filter-datev2-input"
+                  {...dateFromField}
+                />
+                <MNFormDateInputV2
+                  className="mn-filter-datev2-input"
+                  {...dateToField}
+                />
+              </div>
+            )}
           </div>
           <div className="mn-flex gap-16 column">
             {bottomChkBoxList?.map((catItem, i) => (
