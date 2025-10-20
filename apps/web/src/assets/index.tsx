@@ -89,6 +89,8 @@ import OonaOtherClaim from "./oona-other-claims-icon.svg?react";
 import OonaLogoId from "./oona-logo-id.svg?react";
 import LinkAngled from "./link-angled.svg?react";
 import ArrowRight from "./arrow-right.svg?react";
+import ReferralsIcon from "./referrals-icon.svg?react";
+import LinkIdsIcon from "./link-id-icon.svg?react";
 
 export {
   MNIWatermark,
@@ -177,4 +179,6 @@ export {
   OonaLogoId,
   LinkAngled,
   ArrowRight,
+  ReferralsIcon,
+  LinkIdsIcon,
 };
