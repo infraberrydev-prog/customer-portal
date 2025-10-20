@@ -49,8 +49,14 @@
       }
 
       .unlock-text {
+        &.mobile,
+        &.tablet {
+          font-size: 14px;
+        }
+        &.laptop {
+          font-size: 16px;
+        }
         font-weight: 600;
-        font-size: 14px;
         color: #00adee;
       }
     }

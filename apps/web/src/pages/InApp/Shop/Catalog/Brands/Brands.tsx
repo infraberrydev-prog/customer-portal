@@ -28,7 +28,7 @@ const Brands = () => {
             {brand.status === "active" ? (
               <ArrowRight />
             ) : (
-              <div className="unlock-text">Unlock now</div>
+              <div className={`unlock-text ${breakpoint}`}>Unlock now</div>
             )}
           </div>
         ))}
