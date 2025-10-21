@@ -129,13 +129,6 @@ console.log("is payor: ", isPayor);
                   : desktopHomeBanner1
               }
             />
-            <IonImg
-              className={`home-banner-img slider ${imgError && "imgError"}`}
-              onIonError={() => {
-                setImgError(true);
-              }}
-              src={desktopReferralBanner}
-            />
           </div>
         ):(
           <div className="slider-container">
@@ -159,13 +152,6 @@ console.log("is payor: ", isPayor);
                   ? appSettings.profileSettings.mobileBannerUrl
                   : mobileHomeBanner
               }
-            />
-            <IonImg
-              className={`home-banner-img slider ${imgError && "imgError"}`}
-              onIonError={() => {
-                setImgError(true);
-              }}
-              src={mobileReferralBanner}
             />
           </div>
         )}
