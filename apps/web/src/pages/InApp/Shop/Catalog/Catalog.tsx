@@ -50,7 +50,7 @@ const Catalog = () => {
   const filteredBrands = brandsList.filter((brand) =>
     brand.name.toLowerCase().includes(searchValue.toLowerCase())
   );
-  const noResults = filteredBrands.length > 0;
+  const hasResults = filteredBrands.length > 0;
 
   return (
     <div className={`catalog-page`}>
@@ -76,7 +76,7 @@ const Catalog = () => {
             hideDateRange
           />
         </div>
-        {noResults ? (
+        {hasResults ? (
           <Brands data={filteredBrands} />
         ) : (
           <div className="brands-no-results">
