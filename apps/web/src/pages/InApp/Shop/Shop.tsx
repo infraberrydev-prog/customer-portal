@@ -10,7 +10,7 @@ import { useBreakpoint } from "utils/global";
 import Catalog from "./Catalog/Catalog";
 import { RENDER_PAGE } from "./config";
 import Dashboard from "./Dashboard/Dashboard";
-import History from "./History/History";
+import HistoryList from "./History/HistoryList/HistoryList";
 import { useReferralsStore } from "./store";
 
 import "./Shop.scss";
@@ -27,7 +27,7 @@ const Shop = () => {
   const tabs: Tab[] = [
     { key: RENDER_PAGE.catalog, label: "Catalog", TabComponent: Catalog },
     { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
-    { key: RENDER_PAGE.history, label: "History", TabComponent: History },
+    { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
   ];
 
   const breakpoint = useBreakpoint();

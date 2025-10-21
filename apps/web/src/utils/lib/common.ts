@@ -67,7 +67,11 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
   return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
 };
 // TODO: PHILG-5225 - BE should give currency
-export const formatCurrency = (value: string, hidden?: boolean): string => {
+export const formatCurrency = (
+  value: string,
+  hidden?: boolean,
+  space?: boolean
+): string => {
   if (!value || value.trim() === "") return "0";
 
   // Keep digits and the first decimal point only
@@ -76,12 +80,14 @@ export const formatCurrency = (value: string, hidden?: boolean): string => {
     .replace(/^([^.]*)\.(.*)\./, "$1.$2");
   const numeric = parseFloat(cleaned) || 0;
 
-  const formatted = new Intl.NumberFormat("en-PH", {
+  let formatted = new Intl.NumberFormat("en-PH", {
     style: "currency",
     currency: "PHP",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(numeric);
+
+  if (space) formatted = formatted.replace(/([^\d.,]+)/, "$1 ");
 
   return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };
