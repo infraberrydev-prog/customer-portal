@@ -3,10 +3,10 @@ import {
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
-  LinkIdSidebarIcon,
+  // LinkIdSidebarIcon,
   LoaSidebarIcon,
   ReimbursementSidebarIcon,
-  ShopSidebarIcon,
+  // ShopSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -70,16 +70,17 @@ export const EMPLOYEE_NAV_ITEMS = [
   //   icon: <ProductsIcon />,
   //   disabled: true,
   // },
-  {
-    url: ROUTES_URL.shop.index,
-    text: "Shop",
-    icon: <ShopSidebarIcon />,
-  },
-  {
-    url: ROUTES_URL.memberLinkedIds.index,
-    text: "Link IDs",
-    icon: <LinkIdSidebarIcon />,
-  },
+  // based on BAs, hide first
+  // {
+  //   url: ROUTES_URL.shop.index,
+  //   text: "Shop",
+  //   icon: <ShopSidebarIcon />,
+  // },
+  // {
+  //   url: ROUTES_URL.memberLinkedIds.index,
+  //   text: "Link IDs",
+  //   icon: <LinkIdSidebarIcon />,
+  // },
 ];
 
 export const PAYOR_ALLOWED_URLS = [
