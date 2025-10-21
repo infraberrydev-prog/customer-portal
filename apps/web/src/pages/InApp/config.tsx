@@ -3,8 +3,10 @@ import {
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
+  LinkIdSidebarIcon,
   LoaSidebarIcon,
   ReimbursementSidebarIcon,
+  ShopSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -68,6 +70,16 @@ export const EMPLOYEE_NAV_ITEMS = [
   //   icon: <ProductsIcon />,
   //   disabled: true,
   // },
+  {
+    url: ROUTES_URL.shop.index,
+    text: "Shop",
+    icon: <ShopSidebarIcon />,
+  },
+  {
+    url: ROUTES_URL.memberLinkedIds.index,
+    text: "Link IDs",
+    icon: <LinkIdSidebarIcon />,
+  },
 ];
 
 export const PAYOR_ALLOWED_URLS = [
