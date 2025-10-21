@@ -9,16 +9,25 @@
     overflow: hidden;
     position: relative;
 
-    &.mobile,
-    &.tablet {
+    &.mobile {
       .slider-container {
-        overflow-x: auto;
         .home-banner-img {
           &.slider {
-            flex: 0 0 90%;
-            height: 10rem;
-            object-fit: cover;
-            margin-right: 8px;
+            max-width: 18rem;
+            min-height: 9rem;
+            max-height: 10rem;
+          }
+        }
+      }
+    }
+
+    &.tablet {
+      .slider-container {
+        .home-banner-img {
+          &.slider {
+            max-width: 20rem;
+            min-height: 11rem;
+            max-height: 12rem;
           }
         }
       }
@@ -27,11 +36,13 @@
     .slider-container {
       display: flex;
       flex-direction: row;
-  
+      overflow-x: auto;
       .home-banner-img {
         &.slider {
-          flex: 0 0 50%;
-          max-height: 21rem;
+          width: fit-content;
+          flex: 0 0 90%;
+          min-height: 15rem;
+          max-height: 16rem;
           object-fit: contain;
         }
       }

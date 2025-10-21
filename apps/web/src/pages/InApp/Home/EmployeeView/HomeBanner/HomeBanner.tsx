@@ -9,6 +9,7 @@ import mobileHomeBanner from "assets/banners/mobileHomeBanner.png";
 // import smallHomeBanner2 from "assets/banners/smallHomeBanner2.png";
 // import mobileGuestBanner from "assets/banners/mobileGuestBanner.png";
 import desktopReferralBanner from "assets/banners/desktopReferralBanner.png";
+import mobileReferralBanner from "assets/banners/mobileReferralBanner.png";
 // import { MNButton } from "components/MNButton/MNButton";
 
 import { useBreakpoint } from "utils/global";
@@ -66,7 +67,7 @@ console.log("is payor: ", isPayor);
         ) : (
           <>
             <IonImg
-              className={`home-banner-img mobile  ${imgError && "imgError"}`}
+              className={`home-banner-img mobile ${imgError && "imgError"}`}
               onIonError={() => {
                 setImgError(true);
               }}
@@ -105,29 +106,69 @@ console.log("is payor: ", isPayor);
   } else {
     return (
       <div className={`home-banner slider ${breakpoint}`}>
-        <div className="slider-container">
-          <IonImg
-            className={`home-banner-img slider ${imgError && "imgError"}`}
-            onIonError={() => {
-              setImgError(true);
-            }}
-            src={desktopReferralBanner}
-          />
-          <IonImg
-            className={`home-banner-img slider ${imgError && "imgError"}`}
-            onIonError={() => {
-              setImgError(true);
-            }}
-            src={
-              appSettings &&
-              appSettings.profileSettings &&
-              appSettings.profileSettings.mobileBannerUrl &&
-              !isEmpty(appSettings.profileSettings.mobileBannerUrl)
-                ? appSettings.profileSettings.mobileBannerUrl
-                : mobileHomeBanner
-            }
-          />
-        </div>
+        {breakpoint === "laptop" ? (
+          <div className="slider-container">
+            <IonImg
+              className={`home-banner-img slider ${imgError && "imgError"}`}
+              onIonError={() => {
+                setImgError(true);
+              }}
+              src={desktopReferralBanner}
+            />
+            <IonImg
+              className={`home-banner-img slider ${imgError && "imgError"}`}
+              onIonError={() => {
+                setImgError(true);
+              }}
+              src={
+                appSettings &&
+                appSettings.profileSettings &&
+                appSettings.profileSettings.mobileBannerUrl &&
+                !isEmpty(appSettings.profileSettings.mobileBannerUrl)
+                  ? appSettings.profileSettings.mobileBannerUrl
+                  : desktopHomeBanner1
+              }
+            />
+            <IonImg
+              className={`home-banner-img slider ${imgError && "imgError"}`}
+              onIonError={() => {
+                setImgError(true);
+              }}
+              src={desktopReferralBanner}
+            />
+          </div>
+        ):(
+          <div className="slider-container">
+            <IonImg
+              className={`home-banner-img slider ${imgError && "imgError"}`}
+              onIonError={() => {
+                setImgError(true);
+              }}
+              src={mobileReferralBanner}
+            />
+            <IonImg
+              className={`home-banner-img slider mobile ${imgError && "imgError"}`}
+              onIonError={() => {
+                setImgError(true);
+              }}
+              src={
+                appSettings &&
+                appSettings.profileSettings &&
+                appSettings.profileSettings.mobileBannerUrl &&
+                !isEmpty(appSettings.profileSettings.mobileBannerUrl)
+                  ? appSettings.profileSettings.mobileBannerUrl
+                  : mobileHomeBanner
+              }
+            />
+            <IonImg
+              className={`home-banner-img slider ${imgError && "imgError"}`}
+              onIonError={() => {
+                setImgError(true);
+              }}
+              src={mobileReferralBanner}
+            />
+          </div>
+        )}
       </div>
     );
   }
