@@ -66,32 +66,32 @@ const HistoryList = () => {
 
     return (
       <div className="mn-flex gap-16 column history-card-list">
-        {data?.map((v, i) => (
-          <MNButton key={i} className="history-card-button" fill="outline">
+        {data?.map((item, index) => (
+          <MNButton key={index} className="history-card-button" fill="outline">
             <div className="history-card-button-contents">
               <div className="history-card-button-contents__column">
                 <IonLabel className="mn-text no-weight-16 bold center-label">
-                  {v.orderType === 0 ? <TagIcon /> : <GiftIcon />}{" "}
-                  {`${v.refNo}`}
+                  {item.orderType === 0 ? <TagIcon /> : <GiftIcon />}{" "}
+                  {`${item.refNo}`}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight regular">
-                  {v.brand}
+                  {item.brand}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight regular">
-                  {v.recipientName}
+                  {item.recipientName}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight regular">
-                  {v.recipientEmail}
+                  {item.recipientEmail}
                 </IonLabel>
               </div>
               <div className="history-card-button-contents__column item-end">
                 <IonLabel
-                  className={`mn-status-container ${v.status.toLowerCase()} small`}
+                  className={`mn-status-container ${item.status.toLowerCase()} small`}
                 >
-                  {v.status}
+                  {item.status}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight bold text-highlight">
-                  {formatCurrency(v.total, false, true)}
+                  {formatCurrency(item.total, false, true)}
                 </IonLabel>
               </div>
             </div>
