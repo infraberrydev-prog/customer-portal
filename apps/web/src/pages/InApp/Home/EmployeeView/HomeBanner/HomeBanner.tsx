@@ -25,7 +25,7 @@ const HomeBanner = () => {
   const { appSettings } = useAppSettingsStore();
   const [imgError, setImgError] = useState(false);
   const { isPayor } = useAuthStore();
-console.log("is payor: ", isPayor);
+
   // console.log("imgError -- ", imgError);
   if (isPayor) {
     return (
