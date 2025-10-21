@@ -95,6 +95,8 @@ import ShopSidebarIcon from "./shop-sidebar-icon.svg?react";
 import LinkIdSidebarIcon from "./link-ids-sidebar-icon.svg?react";
 import TagIcon from "./tag.svg?react";
 import GiftIcon from "./gift.svg?react";
+import SmallBag from "./small-bag.svg?react";
+import NoBagItems from "./no-bag-items.svg?react";
 
 export {
   MNIWatermark,
@@ -189,4 +191,6 @@ export {
   LinkIdSidebarIcon,
   TagIcon,
   GiftIcon,
+  SmallBag,
+  NoBagItems,
 };

@@ -16,6 +16,8 @@ import { useReferralsStore } from "./store";
 import "./Shop.scss";
 
 import { ProductsIcon } from "assets/index";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 
 interface Tab {
   key: number;
@@ -33,6 +35,8 @@ const Shop = () => {
   const breakpoint = useBreakpoint();
   const { setRenderPage, renderPage } = useReferralsStore();
   const swiper = useRef<SwiperRef>(null);
+  const { goTo } = useNavigateAnimation();
+  const viewBag = () => goTo(ROUTES_URL.shop.bag);
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
@@ -52,7 +56,12 @@ const Shop = () => {
         <div className="shop-header">
           Shop
           {/* TODO: Create common component for this as it is used in other page */}
-          <MNButton className="bag" fill="outline" size="medium">
+          <MNButton
+            className="bag"
+            fill="outline"
+            size="medium"
+            onClick={viewBag}
+          >
             <ProductsIcon />
           </MNButton>
         </div>
