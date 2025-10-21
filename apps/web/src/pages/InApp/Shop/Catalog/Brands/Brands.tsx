@@ -2,18 +2,24 @@ import { ArrowRight } from "assets/index";
 import "./Brands.scss";
 import { useBreakpoint } from "utils/global";
 
-const brandsList = [
-  { name: "MetroDental", quantity: 3, status: "locked" },
-  { name: "MyHealth", quantity: 6, status: "active" },
-  { name: "Maxicare", quantity: 2, status: "active" },
-];
+interface Brand {
+  name: string;
+  quantity: number;
+  status: string;
+}
 
-const Brands = () => {
+interface BrandsProps {
+  data: Brand[];
+  searchValue?: string;
+}
+
+const Brands = ({ data }: BrandsProps) => {
   const breakpoint = useBreakpoint();
+
   return (
     <div className="brands-list">
       <div className="mn-flex column brands-list-ctnr">
-        {brandsList.map((brand, index) => (
+        {data.map((brand, index) => (
           <div
             className={`mn-flex row between brands-list-body item-center ${breakpoint}`}
             key={index}

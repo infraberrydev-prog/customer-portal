@@ -2,7 +2,7 @@
   .brands-list-ctnr {
     margin-bottom: 12px;
     .brands-list-body {
-      border-radius: 16px;
+      border-radius: 12px;
       padding: 8px 16px 8px 16px;
       box-shadow: 0px 2px 4px -2px #22262c0d;
       box-shadow: 0px 4px 8px -2px #22262c1a;
@@ -10,6 +10,7 @@
       &.mobile,
       &.tablet {
         height: 58px;
+        background-color: #ffffff;
       }
       &.laptop {
         height: 84px;
@@ -23,6 +24,8 @@
           gap: 8px;
         }
         .brand-name {
+          font-size: 16px;
+          color: #21272a;
           &.mobile,
           &.tablet {
             font-weight: 600;
@@ -30,10 +33,9 @@
           &.laptop {
             font-weight: 700;
           }
-          font-size: 16px;
-          color: #21272a;
         }
         .brand-qty {
+          color: #60656d;
           &.mobile,
           &.tablet {
             font-weight: 400;
@@ -43,12 +45,12 @@
             font-weight: 500;
             font-size: 14px;
           }
-
-          color: #60656d;
         }
       }
 
       .unlock-text {
+        font-weight: 600;
+        color: var(--ion-color-primary);
         &.mobile,
         &.tablet {
           font-size: 14px;
@@ -56,8 +58,6 @@
         &.laptop {
           font-size: 16px;
         }
-        font-weight: 600;
-        color: #00adee;
       }
     }
   }

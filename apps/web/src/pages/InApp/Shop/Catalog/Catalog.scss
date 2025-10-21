@@ -15,6 +15,11 @@
       align-items: center;
       gap: 12px;
     }
+    .mn-dt-sort-filter-container.mobile,
+    .mn-dt-sort-filter-container.tablet {
+      width: 100%;
+      background-color: #ffffff;
+    }
   }
   .mn-search-input {
     padding: unset;

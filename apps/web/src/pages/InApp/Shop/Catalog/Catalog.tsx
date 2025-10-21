@@ -7,6 +7,18 @@ import MNDataTableFilterV2, {
 } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { useBreakpoint } from "utils/global";
 import Brands from "./Brands/Brands";
+import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import { NoSearchResult } from "assets/index";
+import {
+  allowAlphaNumericWithSymbols,
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
+
+const brandsList = [
+  { name: "MetroDental", quantity: 3, status: "locked" },
+  { name: "MyHealth", quantity: 6, status: "active" },
+  { name: "Maxicare", quantity: 2, status: "active" },
+];
 
 const statusType = [
   {
@@ -35,6 +47,11 @@ const Catalog = () => {
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const breakpoint = useBreakpoint();
 
+  const filteredBrands = brandsList.filter((brand) =>
+    brand.name.toLowerCase().includes(searchValue.toLowerCase())
+  );
+  const noResults = filteredBrands.length > 0;
+
   return (
     <div className={`catalog-page`}>
       <div className="mn-flex column gap-24">
@@ -42,11 +59,13 @@ const Catalog = () => {
           <IonSearchbar
             placeholder="Search"
             className={`mn-search-input ${breakpoint}`}
-            onIonChange={({ detail: { value } }) =>
+            onIonInput={({ detail: { value } }) =>
               handleSetSearchValue(value ?? "")
             }
             value={searchValue}
             maxlength={DEFAULT_MAX}
+            onKeyDown={allowAlphaNumericWithSymbols}
+            onPaste={handlePasteAlphaNumericWithSymbols}
           />
           <MNDataTableFilterV2
             topChkBoxList={statusType}
@@ -57,7 +76,17 @@ const Catalog = () => {
             hideDateRange
           />
         </div>
-        <Brands />
+        {noResults ? (
+          <Brands data={filteredBrands} />
+        ) : (
+          <div className="brands-no-results">
+            <MNNoResultsAvailable
+              icon={<NoSearchResult />}
+              text="No results found."
+              description="Please adjust your search criteria and filters, then try again."
+            />
+          </div>
+        )}
       </div>
     </div>
   );
