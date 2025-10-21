@@ -49,8 +49,8 @@ import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
-    title: "Referrals",
-    url: ROUTES_URL.memberLinkedIds.index,
+    title: "Shop",
+    url: ROUTES_URL.shop.index,
     logo: ReferralsIcon,
   },
   {
@@ -213,9 +213,9 @@ const EmployeeView = () => {
                     <IonLabel
                       className="home-option-title"
                       onClick={() => {
-                        if (index == 0) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
+                        // if (index == 0) {
+                        //   setRenderPage(RENDER_PAGE_IDS.verified);
+                        // }
                         if (index == 1) {
                           setRenderPage(RENDER_PAGE_IDS.other);
                         }
