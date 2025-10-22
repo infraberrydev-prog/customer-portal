@@ -1,6 +1,8 @@
 import { ArrowRight } from "assets/index";
 import "./Brands.scss";
 import { useBreakpoint } from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 
 interface Brand {
   name: string;
@@ -15,6 +17,7 @@ interface BrandsProps {
 
 const Brands = ({ data }: BrandsProps) => {
   const breakpoint = useBreakpoint();
+  const { goTo } = useNavigateAnimation();
 
   return (
     <div className="brands-list">
@@ -32,9 +35,20 @@ const Brands = ({ data }: BrandsProps) => {
             </div>
 
             {brand.status === "active" ? (
-              <ArrowRight />
+              <ArrowRight 
+                onClick={() => {
+                  goTo(ROUTES_URL.shop.view.replace(":id", brand.name));
+                }}
+              />
             ) : (
-              <div className={`unlock-text ${breakpoint}`}>Unlock now</div>
+              <div 
+                className={`unlock-text ${breakpoint}`}
+                onClick={() => {
+                  goTo(ROUTES_URL.shop.view.replace(":id", brand.name));
+                }}
+              >
+                Unlock now
+              </div>
             )}
           </div>
         ))}

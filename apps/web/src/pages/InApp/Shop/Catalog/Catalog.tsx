@@ -13,12 +13,13 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
+import { brandsList } from "../dummy";
 
-const brandsList = [
-  { name: "MetroDental", quantity: 3, status: "locked" },
-  { name: "MyHealth", quantity: 6, status: "active" },
-  { name: "Maxicare", quantity: 2, status: "active" },
-];
+// const brandsList = [
+//   { name: "MetroDental", quantity: 3, status: "locked" },
+//   { name: "MyHealth", quantity: 6, status: "active" },
+//   { name: "Maxicare", quantity: 2, status: "active" },
+// ];
 
 const statusType = [
   {

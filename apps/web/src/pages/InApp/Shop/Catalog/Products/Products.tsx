@@ -178,7 +178,7 @@ const Products = () => {
               {renderSearchBar}
               {renderFilter}
             </div>
-            <div className="product-list-items">
+            <div className={`product-list-items ${breakpoint}`}>
               {selectedBrand?.products.map((product, index) => (
                 <div
                   className={`mn-flex product ${breakpoint}`}

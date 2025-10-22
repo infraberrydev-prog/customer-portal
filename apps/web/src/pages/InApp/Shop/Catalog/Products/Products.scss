@@ -98,6 +98,10 @@
       row-gap: 12px;
       column-gap: 12px;
       height: 100%;
+      
+      &.mobile {
+        justify-content: space-between;
+      }
 
       .mn-flex.product {
         display: flex;
