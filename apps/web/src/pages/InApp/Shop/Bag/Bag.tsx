@@ -1,7 +1,7 @@
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import "./Bag.scss";
 import { MNButton } from "components/MNButton/MNButton";
-import { NoBagItems, SmallBag } from "assets/index";
+import { ArrowRight, NoBagItems, SmallBag } from "assets/index";
 import {
   MNFormCheckboxProps,
   MNFormCheckbox,
@@ -171,7 +171,7 @@ const Bag = () => {
                     </div>
                     <div className="mn-flex row gap-16 item-center">
                       <div className="bag-item-qty">{item.quantity}</div>
-                      <div>right</div>
+                      <ArrowRight />
                       {/* to edit once previous MR is merged */}
                     </div>
                   </div>
