@@ -38,6 +38,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   // ROUTES_URL.reimbursement.request,
   // ROUTES_URL.reimbursement.viewDetails,
   ROUTES_URL.shop.index,
+  ROUTES_URL.shop.view,
   ROUTES_URL.shop.bag,
 ];
 

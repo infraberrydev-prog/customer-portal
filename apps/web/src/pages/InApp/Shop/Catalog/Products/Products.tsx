@@ -1,0 +1,205 @@
+import "./Products.scss";
+import { useRef } from "react";
+import { useBreakpoint } from "utils/global";
+import { IonIcon, IonImg, IonLabel, IonSearchbar } from "@ionic/react";
+import { arrowBack } from "ionicons/icons";
+import { ProductsIcon } from "assets/index";
+import { useParams } from "react-router-dom";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useMNPagination } from "utils/hooks/useMNPagination";
+import { useMNTableUtil } from "components/Table/useMNTableUtil";
+import { MNButton } from "components/MNButton/MNButton";
+import { 
+  allowAlphaNumericWithSymbols, 
+  handlePasteAlphaNumericWithSymbols,
+  formatPeso,
+} from "utils/lib/common";
+import { DEFAULT_MAX } from "utils/lib/validations";
+import { brandsList } from "../../dummy";
+import ROUTES_URL from "routes/constants/routes";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+
+const coveredCase = [
+  {
+    categoryFilterLabel: "Covered Case",
+    categoriesCheck: [
+      {
+        label: `Accident`,
+        name: "accident",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Consultation`,
+        name: "consultation",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Diagnostic & Labratory Procedures`,
+        name: "diagnostic",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Maternity`,
+        name: "maternity",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Bacterial / Viral Illness`,
+        name: "illness",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  }
+];
+
+const price = [
+  {
+    categoryFilterLabel: "Price",
+    categoriesCheck: [
+      {
+        label: `Less than Php 1,000.00`,
+        name: "lowest",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Php 1,000.00 to Php 5,000.00`,
+        name: "middle",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Php 5,001.00 and Above`,
+        name: "highest",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  }
+];
+
+const Products = () => {
+  const breakpoint = useBreakpoint();
+  const { id } = useParams();
+  const { goTo } = useNavigateAnimation();
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const { 
+      // dataTable, 
+      // handleSetTableData, 
+      handleSetSearchValue, 
+      searchValue 
+    } = useMNTableUtil();
+  const {
+    // page,
+    // handleSetTotalPages,
+    // totalPages,
+    // totalRows,
+    handleSetPage,
+    // handleSetTotalRows,
+    // handPageClick,
+    // handleNextPage,
+    // handlePrevPage,
+  } = useMNPagination();
+  const selectedBrand = brandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
+
+  const handleSearch = (value: string) => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    debounceRef.current = setTimeout(() => {
+      handleSetPage(1);
+      handleSetSearchValue(value ?? "");
+    }, 500); // 500ms delay
+  };
+
+  const renderBrand = (
+    <div className={`brand-container ${breakpoint}`}>
+      <div className={`mn-flex column brand-details ${breakpoint}`}>
+        <div className={`brand-name ${breakpoint}`}>{selectedBrand?.name}</div>
+        {}
+        <div className={`brand-qty ${breakpoint}`}>
+          {`${selectedBrand?.quantity} Products`}
+        </div>
+      </div>
+      <div className={`mn-status-container ${selectedBrand?.status} brand`}>
+        {selectedBrand?.status}
+        </div>
+    </div>
+  );
+
+  const renderSearchBar = (
+    <IonSearchbar
+      placeholder={"Search"}
+      className={`mn-search-input ${breakpoint}`}
+      onKeyDown={allowAlphaNumericWithSymbols}
+      onPaste={handlePasteAlphaNumericWithSymbols}
+      onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
+      value={searchValue}
+      maxlength={DEFAULT_MAX}
+    />
+  );
+
+  const renderFilter = (
+    <MNDataTableFilterV2
+      topChkBoxList={coveredCase}
+      bottomChkBoxList={price}
+      onFilterSubmitted={(/*filters*/) => {
+        // setSelectedFilters?.(filters);
+        handleSetPage(1);
+      }}
+      handleSelectedSort={(/*sortOption*/) => {
+        // setSelectedSort(sortOption);
+        handleSetPage(1);
+      }}
+      // onResetFilter={() => {setSelectedFilters(null);}}
+    />
+  );
+
+  return (
+    <MNPageNavAnimation>
+      <div className="products-list">
+        <div className="products-list-header">
+          <IonLabel
+            className="mm-shop-products-back-btn"
+            onClick={() => {
+              goTo(ROUTES_URL.shop.index)
+            }}
+          >
+            <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
+            Back
+          </IonLabel>
+          <MNButton className="bag" fill="outline" size="medium">
+            <ProductsIcon />
+          </MNButton>
+        </div>
+        <div className="products-list-container">
+          <div className="mn-flex column products-list-cntr">
+            {renderBrand}
+            <div className={`mn-flex row products-search-filter ${breakpoint}`}>
+              {renderSearchBar}
+              {renderFilter}
+            </div>
+            <div className="product-list-items">
+              {selectedBrand?.products.map((product, index) => (
+                <div
+                  className={`mn-flex product ${breakpoint}`}
+                  key={index}
+                >
+                  <div className="product-img-wrapper">
+                    <IonImg src={product.image} className="product-img" />
+                  </div>
+                  <div className={`mn-flex column product-details ${breakpoint}`}>                    
+                    <div className="product-price">{formatPeso(product.price)}</div>
+                    <div className="product-name">{product.label}</div>
+                    <div className="product-description">{product.description}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+  
+export default Products;

@@ -25,6 +25,7 @@ import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
 import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
 import Shop from "pages/InApp/Shop/Shop";
+import Products from "pages/InApp/Shop/Catalog/Products/Products";
 import Bag from "pages/InApp/Shop/Bag/Bag";
 
 const PrivateRoutes = () => {
@@ -210,6 +211,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.shop.index,
               element: <Shop />,
+            },
+            {
+              path: ROUTES_URL.shop.view,
+              element: <Products />,
             },
             {
               path: ROUTES_URL.shop.bag,
