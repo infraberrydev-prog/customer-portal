@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { useBreakpoint } from "utils/global";
 import { IonIcon, IonImg, IonLabel, IonSearchbar } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
-import { ProductsIcon } from "assets/index";
+import { LockedShopIcon, ProductsIcon } from "assets/index";
 import { useParams } from "react-router-dom";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNPagination } from "utils/hooks/useMNPagination";
@@ -12,13 +12,14 @@ import { MNButton } from "components/MNButton/MNButton";
 import { 
   allowAlphaNumericWithSymbols, 
   handlePasteAlphaNumericWithSymbols,
-  formatPeso,
+  formatCurrency,
 } from "utils/lib/common";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import { brandsList } from "../../dummy";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import TrainingCard from "./TrainingCard/TrainingCard";
 
 const coveredCase = [
   {
@@ -99,7 +100,7 @@ const Products = () => {
     // handlePrevPage,
   } = useMNPagination();
   const selectedBrand = brandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
-
+  
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current);
@@ -115,14 +116,21 @@ const Products = () => {
     <div className={`brand-container ${breakpoint}`}>
       <div className={`mn-flex column brand-details ${breakpoint}`}>
         <div className={`brand-name ${breakpoint}`}>{selectedBrand?.name}</div>
-        {}
         <div className={`brand-qty ${breakpoint}`}>
           {`${selectedBrand?.quantity} Products`}
         </div>
       </div>
-      <div className={`mn-status-container ${selectedBrand?.status} brand`}>
+      <div className={`mn-status-container 
+        ${selectedBrand?.status === "locked" 
+          ? "deactivated" 
+          : selectedBrand?.status}
+        brand`}
+      >
+        {selectedBrand?.status === "locked" && (
+          <IonImg src={LockedShopIcon} />
+        )}
         {selectedBrand?.status}
-        </div>
+      </div>
     </div>
   );
 
@@ -173,22 +181,30 @@ const Products = () => {
         </div>
         <div className="products-list-container">
           <div className="mn-flex column products-list-cntr">
+            {selectedBrand?.status !== "active" && <TrainingCard logo={selectedBrand?.logo || ""}/>}
             {renderBrand}
             <div className={`mn-flex row products-search-filter ${breakpoint}`}>
               {renderSearchBar}
               {renderFilter}
             </div>
-            <div className={`product-list-items ${breakpoint}`}>
+            <div className={`product-list-items ${breakpoint} ${selectedBrand?.status === "locked" ? "locked" : ""}`}>
               {selectedBrand?.products.map((product, index) => (
                 <div
                   className={`mn-flex product ${breakpoint}`}
                   key={index}
+                  onClick={() => {
+                    goTo(
+                      ROUTES_URL.shop.viewProduct
+                        .replace(":id1", selectedBrand.name)
+                        .replace(":id2", product.url)
+                      );
+                  }}
                 >
                   <div className="product-img-wrapper">
                     <IonImg src={product.image} className="product-img" />
                   </div>
                   <div className={`mn-flex column product-details ${breakpoint}`}>                    
-                    <div className="product-price">{formatPeso(product.price)}</div>
+                    <div className="product-price">{formatCurrency(String(product.price))}</div>
                     <div className="product-name">{product.label}</div>
                     <div className="product-description">{product.description}</div>
                   </div>

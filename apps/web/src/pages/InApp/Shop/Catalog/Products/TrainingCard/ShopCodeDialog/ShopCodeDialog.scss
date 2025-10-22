@@ -1,0 +1,40 @@
+.shop-code-dialog {
+  padding: 24px;
+  //width: 250px;
+  text-align: center;
+
+  &.mobile {
+    padding: 12px;
+    .code-content {
+      margin: 12px;
+    }
+  }
+  
+  .code-content {
+    margin: 24px 0;
+    text-align: left;
+
+    .mn-flex.column.gap-8 {
+      .mn-content-title {
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+  }
+  
+  .action-btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+    
+    .mn-button {
+      margin-top: 16px;
+      width: 12rem;
+      .unlock-btn {
+        padding: 8px 12px;
+      }
+    }
+  }
+}
+  

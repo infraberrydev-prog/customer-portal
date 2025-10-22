@@ -1,4 +1,4 @@
-import { Navigate, Outlet, useLocation, useParams } from "react-router-dom";
+import { matchPath, Navigate, Outlet, useLocation, /*useParams*/ } from "react-router-dom";
 
 import InApp from "../pages/InApp";
 import { useAuthStore } from "../stores/global/auth";
@@ -15,7 +15,7 @@ import Landing from "../pages/Landing";
 
 const AuthenticatedContainer = () => {
   const location = useLocation();
-  const { id } = useParams();
+  // const { id } = useParams();
   const [authUser, userAllowedUrls, authToken] = useAuthStore(
     (store) => [store.authUser, store.userAllowedUrls, store.authToken],
     shallow
@@ -50,8 +50,9 @@ const AuthenticatedContainer = () => {
       userAllowedUrls,
       (url: string) =>
         url === location.pathname ||
-        (url.includes(":id") &&
-          url.replace(":id", id ? id.toString() : "") === location.pathname)
+        // (url.includes(":id") &&
+        //   url.replace(":id", id ? id.toString() : "") === location.pathname)
+        matchPath({ path: url, caseSensitive: true, end: true }, location.pathname)
     );
     // console.log("isLocationExists ---- ", isLocationExists, userAllowedUrls);
     if (

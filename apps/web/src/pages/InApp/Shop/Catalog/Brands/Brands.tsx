@@ -37,14 +37,14 @@ const Brands = ({ data }: BrandsProps) => {
             {brand.status === "active" ? (
               <ArrowRight 
                 onClick={() => {
-                  goTo(ROUTES_URL.shop.view.replace(":id", brand.name));
+                  goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
                 }}
               />
             ) : (
               <div 
                 className={`unlock-text ${breakpoint}`}
                 onClick={() => {
-                  goTo(ROUTES_URL.shop.view.replace(":id", brand.name));
+                  goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
                 }}
               >
                 Unlock now
