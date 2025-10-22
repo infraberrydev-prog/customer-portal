@@ -5,53 +5,6 @@
   column-gap: 10px;
   width: 100%;
 
-  &.slider {
-    overflow: hidden;
-    position: relative;
-
-    &.mobile {
-      .slider-container {
-        .home-banner-img {
-          &.slider {
-            max-width: 18rem;
-            min-height: 10rem;
-            max-height: 11rem;
-            object-fit: fill;
-          }
-        }
-      }
-    }
-
-    &.tablet {
-      .slider-container {
-        column-gap: 0;
-        .home-banner-img {
-          &.slider {
-            max-width: 36rem;
-            min-height: 16rem;
-            max-height: 18rem;
-          }
-        }
-      }
-    }
- 
-    .slider-container {
-      display: flex;
-      flex-direction: row;
-      overflow-x: auto;
-      column-gap: 1rem;
-      .home-banner-img {
-        &.slider {
-          width: fit-content;
-          flex: 0 0 90%;
-          min-height: 15rem;
-          max-height: 16rem;
-          object-fit: contain;
-        }
-      }
-    }
-  }
-
   &.mobile,
   &.tablet {
     flex-direction: column;

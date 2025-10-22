@@ -22,10 +22,10 @@ import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { formatToTitleCase } from "utils/lib/common";
 import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
-import HomeBanner from "./HomeBanner/HomeBanner";
 import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
+import HomeSlides from "./HomeSlides/HomeSlides";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -231,7 +231,7 @@ const EmployeeView = () => {
           </div>
         </div>
         <div className="mn-flex column gap-16 banner">
-          <HomeBanner />
+          <HomeSlides />
           {/* {kppSignUp} */}
         </div>
 

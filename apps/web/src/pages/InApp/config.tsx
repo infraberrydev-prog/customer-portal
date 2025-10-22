@@ -70,7 +70,7 @@ export const EMPLOYEE_NAV_ITEMS = [
   //   icon: <ProductsIcon />,
   //   disabled: true,
   // },
-  // based on BAs, hide first
+  // TODO: To check with BA & PD if included or not
   // {
   //   url: ROUTES_URL.shop.index,
   //   text: "Shop",
