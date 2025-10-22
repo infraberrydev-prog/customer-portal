@@ -74,6 +74,7 @@ const Catalog = () => {
             handleSelectedSort={() => {}}
             onResetFilter={() => {}}
             hideDateRange
+            isFormatted
           />
         </div>
         {hasResults ? (
