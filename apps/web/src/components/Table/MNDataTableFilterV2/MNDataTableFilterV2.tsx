@@ -51,6 +51,7 @@ interface iMNDataTableFilterV2 {
   className?: string | "";
   hideClearSelectOption?: boolean;
   hideDateRange?: boolean;
+  isFormatted?: boolean;
 }
 
 const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
@@ -62,6 +63,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   bottomChkBoxList,
   className,
   hideClearSelectOption,
+  hideDateRange,
+  isFormatted,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
     mode: "onChange",
@@ -108,7 +111,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return options;
   }, [isOona]);
 
-  sortOptions = DEFAULT_SORT_OPTIONS;
+  sortOptions = sortOptions ?? DEFAULT_SORT_OPTIONS;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -219,8 +222,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       return false;
     return true;
   };
-
-  const renderSortOptions = !isOona ? (
+  const isFormattedLayout = isOona || isFormatted;
+  const renderSortOptions = !isFormattedLayout ? (
     <div className="mn-sort-options-content">
       {sortOptions.map((option) => (
         <MNButton
@@ -235,7 +238,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           {option.label}
         </MNButton>
       ))}
-      {!hideClearSelectOption && !isOona && (
+      {!hideClearSelectOption && !isFormattedLayout && (
         <MNButton
           fill="clear"
           expand="block"
@@ -274,7 +277,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return (
       <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
-          {breakpoint === "laptop" && isOona && (
+          {breakpoint === "laptop" && isFormattedLayout && (
             <div className="filter-by bold">Filter By</div>
           )}
 
@@ -283,7 +286,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               <Fragment key={i}>
                 <div
                   className={`filter-content-header bold ${
-                    isOona && "isOona"
+                    isFormattedLayout && "isOona"
                   } ${breakpoint}`}
                 >
                   {catItem.categoryFilterLabel}
@@ -299,28 +302,31 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           <div className="mn-flex gap-16 column filter-section">
             <div
               className={`filter-content-header bold ${
-                isOona && "isOona"
+                isFormattedLayout && "isOona"
               } ${breakpoint}`}
             >
-              {isOona ? "Date of Request" : "Date Range"}
+              {!hideDateRange &&
+                (isFormattedLayout ? "Date of Request" : "Date Range")}
             </div>
-            <div className="mn-flex column item-center gap-16 mn-date-ctnr">
-              <MNFormDateInputV2
-                className="mn-filter-datev2-input"
-                {...dateFromField}
-              />
-              <MNFormDateInputV2
-                className="mn-filter-datev2-input"
-                {...dateToField}
-              />
-            </div>
+            {!hideDateRange && (
+              <div className="mn-flex column item-center gap-16 mn-date-ctnr">
+                <MNFormDateInputV2
+                  className="mn-filter-datev2-input"
+                  {...dateFromField}
+                />
+                <MNFormDateInputV2
+                  className="mn-filter-datev2-input"
+                  {...dateToField}
+                />
+              </div>
+            )}
           </div>
           <div className="mn-flex gap-16 column">
             {bottomChkBoxList?.map((catItem, i) => (
               <Fragment key={i}>
                 <div
                   className={`filter-content-header bold ${
-                    isOona && "isOona"
+                    isFormattedLayout && "isOona"
                   } ${breakpoint}`}
                 >
                   {catItem.categoryFilterLabel}
@@ -337,10 +343,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
         <div className="filter-action-btns">
           <MNButton
             fill="outline"
-            {...(isOona ? { className: "neutral" } : { color: "primary" })}
+            {...(isFormattedLayout
+              ? { className: "neutral" }
+              : { color: "primary" })}
             onClick={resetFields}
           >
-            <IonLabel className={isOona ? "filter-action-btns-text" : ""}>
+            <IonLabel
+              className={isFormattedLayout ? "filter-action-btns-text" : ""}
+            >
               Reset
             </IonLabel>
           </MNButton>
@@ -387,7 +397,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                     style={{ paddingInlineStart: 16 }}
                     className="ion-text-start"
                   >
-                    {isOona ? "Sort" : "Sort Options"}
+                    {isFormattedLayout ? "Sort" : "Sort Options"}
                   </IonTitle>
                   <IonButton
                     slot="end"
@@ -401,7 +411,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               <div className="ion-padding">{renderSortOptions}</div>
             </IonModal>
           </>
-        ) : !isOona ? (
+        ) : !isFormattedLayout ? (
           <IonSelect
             mode="md"
             className="mn-dt-sort-selection"
@@ -442,7 +452,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             style={{ position: "relative" }}
             ref={sortRef}
           >
-            <div
+            <MNButton
+              fill="clear"
               className="mn-dt-sort-selection-label"
               onClick={() => setOpenSortModal((prev) => !prev)}
             >
@@ -451,7 +462,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 Sort
                 {sort && <div className="mn-sort-marker" />}
               </div>
-            </div>
+            </MNButton>
 
             {openSortModal && (
               <div className="mn-dt-sort-radio-group-popup">
@@ -511,7 +522,9 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               <IonToolbar className="mn-dt-filter-modal-header">
                 <IonTitle
                   slot="start"
-                  className={`mn-dt-filter-modal-title ${isOona && "isOona"}`}
+                  className={`mn-dt-filter-modal-title ${
+                    isFormattedLayout && "isOona"
+                  }`}
                 >
                   Filter
                 </IonTitle>

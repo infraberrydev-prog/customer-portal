@@ -1,0 +1,36 @@
+.catalog-page {
+  height: 100%;
+  width: 100%;
+
+  .catalog-title {
+    font-weight: 700;
+    font-size: 28px;
+    color: #21272a;
+  }
+  .catalog-search-filter {
+    &.mobile,
+    &.tablet {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .mn-dt-sort-filter-container.mobile,
+    .mn-dt-sort-filter-container.tablet {
+      width: 100%;
+      background-color: #ffffff;
+    }
+  }
+  .mn-search-input {
+    padding: unset;
+    &.mobile,
+    &.tablet {
+      .searchbar-input-container {
+        width: 100%;
+      }
+    }
+    &.laptop {
+      width: 370px;
+    }
+  }
+}

@@ -1,0 +1,64 @@
+.brands-list {
+  .brands-list-ctnr {
+    margin-bottom: 12px;
+    .brands-list-body {
+      border-radius: 12px;
+      padding: 8px 16px 8px 16px;
+      box-shadow: 0px 2px 4px -2px #22262c0d;
+      box-shadow: 0px 4px 8px -2px #22262c1a;
+      margin-bottom: 12px;
+      &.mobile,
+      &.tablet {
+        height: 58px;
+        background-color: #ffffff;
+      }
+      &.laptop {
+        height: 84px;
+      }
+      .brand-details {
+        &.mobile,
+        &.tablet {
+          gap: 4px;
+        }
+        &.laptop {
+          gap: 8px;
+        }
+        .brand-name {
+          font-size: 16px;
+          color: #21272a;
+          &.mobile,
+          &.tablet {
+            font-weight: 600;
+          }
+          &.laptop {
+            font-weight: 700;
+          }
+        }
+        .brand-qty {
+          color: #60656d;
+          &.mobile,
+          &.tablet {
+            font-weight: 400;
+            font-size: 10px;
+          }
+          &.laptop {
+            font-weight: 500;
+            font-size: 14px;
+          }
+        }
+      }
+
+      .unlock-text {
+        font-weight: 600;
+        color: var(--ion-color-primary);
+        &.mobile,
+        &.tablet {
+          font-size: 14px;
+        }
+        &.laptop {
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}
