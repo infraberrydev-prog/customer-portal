@@ -91,7 +91,7 @@ const HistoryList = () => {
                   {item.status}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight bold text-highlight">
-                  {formatCurrency(item.total, false, true)}
+                  {formatCurrency(item.total)}
                 </IonLabel>
               </div>
             </div>
