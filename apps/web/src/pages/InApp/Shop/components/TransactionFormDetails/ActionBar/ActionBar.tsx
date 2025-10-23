@@ -22,7 +22,7 @@ const ActionBar = () => {
   );
 
   return (
-    <div className={`transaction-pending-container ${breakpoint}`}>
+    <div className={`transaction-action-bar ${breakpoint}`}>
       <div className="mn-flex row end item-center gap-8 wrap no-shrink">
         <div className="mn-flex row end item-center gap-8">
           <IonLabel className="mn-text no-weight-16 medium">Total:</IonLabel>
