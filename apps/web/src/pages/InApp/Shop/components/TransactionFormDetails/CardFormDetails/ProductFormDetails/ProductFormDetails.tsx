@@ -44,7 +44,7 @@ const ProductFormDetails = () => {
         <ReferenceNumber
           refNo={order.refNo}
           orderType={order.type}
-          customClass="mn-font-lg bold mn-ellipsis"
+          customClass="mn-font-lg bold"
         />
         <div
           className={`mn-status-container ${order.status.toLowerCase()} small`}
