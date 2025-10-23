@@ -95,7 +95,7 @@ const ProductFormDetails = () => {
 
       <div className="mn-divider"></div>
 
-      <div className="mn-flex row gap-8 between">
+      <div className="mn-flex row gap-8 between total-amt">
         <IonLabel className="mn-text no-weight-14 bold">
           {`Total ${order.products.length} item(s)`}
         </IonLabel>
