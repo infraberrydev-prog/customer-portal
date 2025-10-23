@@ -7,6 +7,7 @@ import { UnlockShopIcon } from "assets/index";
 import { FormProvider, useForm } from "react-hook-form";
 import { MNFormInput, MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import { DEFAULT_MAX, DEFAULT_MIN_MAX, DEFAULT_NAME_PATTERN } from "utils/lib/validations";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 export interface ShopCode {
   shopCode: string;
@@ -60,6 +61,10 @@ const ShopCodeDialog = () => {
             color="primary"
             isFormComponent
             onClick={() => {
+              showToast("success", {
+                message: "Catalog successfully unlocked.",
+                hideIcon: true,
+              });
               hideDialog();
             }}
           >

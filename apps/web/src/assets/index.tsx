@@ -97,6 +97,7 @@ import TagIcon from "./tag.svg?react";
 import GiftIcon from "./gift.svg?react";
 import UnlockShopIcon from "./unlock-shop-icon.svg";
 import LockedShopIcon from "./locked-shop-icon.svg";
+import AddBagIcon from "./add-bag-icon.svg";
 import SmallBag from "./small-bag.svg?react";
 import NoBagItems from "./no-bag-items.svg?react";
 
@@ -195,6 +196,7 @@ export {
   GiftIcon,
   UnlockShopIcon,
   LockedShopIcon,
+  AddBagIcon,
   SmallBag,
   NoBagItems,
 };
