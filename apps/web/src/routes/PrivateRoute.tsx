@@ -28,6 +28,7 @@ import Shop from "pages/InApp/Shop/Shop";
 import Products from "pages/InApp/Shop/Catalog/Products/Products";
 import ViewProduct from "pages/InApp/Shop/Catalog/Products/ViewProduct/ViewProduct";
 import Bag from "pages/InApp/Shop/Bag/Bag";
+import HistoryViewDetails from "pages/InApp/Shop/History/HistoryViewDetails/HistoryViewDetails";
 
 const PrivateRoutes = () => {
   return [
@@ -224,6 +225,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.shop.bag,
               element: <Bag />,
+            },
+            {
+              path: ROUTES_URL.shop.historyViewDetails,
+              element: <HistoryViewDetails />,
             },
           ],
         },

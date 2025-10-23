@@ -5,7 +5,9 @@ import { MNButton } from "components/MNButton/MNButton";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
+import ROUTES_URL from "routes/constants/routes";
 import { getHistoryList, QUERY_KEY } from "services/shop/history";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { formatCurrency } from "utils/lib/common";
 
 import SearchField from "./SearchField/SearchField";
@@ -16,6 +18,7 @@ import { GiftIcon, NoSearchResult, TagIcon } from "assets/index";
 
 const HistoryList = () => {
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
+  const { goTo } = useNavigateAnimation();
 
   const { data, isLoading } = useQuery({
     queryKey: [QUERY_KEY.getHistoryList],
@@ -31,6 +34,10 @@ const HistoryList = () => {
     },
     retry: 1,
   });
+
+  const handleRedirectToViewDetails = (id: number) => {
+    goTo(ROUTES_URL.shop.historyViewDetails.replace(":id", id.toString()));
+  };
 
   // JSX
   const renderList = () => {
@@ -67,12 +74,19 @@ const HistoryList = () => {
     return (
       <div className="mn-flex gap-16 column history-card-list">
         {data?.map((item, index) => (
-          <MNButton key={index} className="history-card-button" fill="outline">
+          <MNButton
+            key={index}
+            className="history-card-button"
+            fill="outline"
+            onClick={() => {
+              handleRedirectToViewDetails(item.refNo);
+            }}
+          >
             <div className="history-card-button-contents">
               <div className="history-card-button-contents__column">
                 <IonLabel className="mn-text no-weight-16 bold center-label">
                   {item.orderType === 0 ? <TagIcon /> : <GiftIcon />}{" "}
-                  {`${item.refNo}`}
+                  {`#${item.refNo}`}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight regular">
                   {item.brand}

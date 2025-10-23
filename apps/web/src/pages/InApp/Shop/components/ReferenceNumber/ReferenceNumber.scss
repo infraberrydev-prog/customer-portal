@@ -1,0 +1,15 @@
+.shop__ref-number-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .shop__ref-number-icon {
+    flex-shrink: 0;
+
+    .sc-ion-label-md {
+      width: 1em;
+      height: 1em;
+      vertical-align: middle;
+    }
+  }
+}

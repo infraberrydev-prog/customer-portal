@@ -5,7 +5,7 @@ import { IonLabel } from "@ionic/react";
 
 export interface MNBannerInfoProps {
   icon?: React.ReactNode;
-  message: string;
+  message: string | React.ReactNode;
   status: "warning" | "info" | "success";
 }
 

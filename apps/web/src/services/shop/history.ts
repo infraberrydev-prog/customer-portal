@@ -15,7 +15,7 @@ export const getHistoryList = async ({
   return [
     // Referral
     {
-      refNo: "#1239128631786",
+      refNo: 1239128631786,
       brand: "MetroDental",
       recipientName: "Carlo Jung",
       recipientEmail: "carojung@gmail.com",
@@ -24,7 +24,7 @@ export const getHistoryList = async ({
       orderType: 0,
     },
     {
-      refNo: "#1239128631559",
+      refNo: 1239128631559,
       brand: "MetroDental",
       recipientName: "Max Verstappen",
       recipientEmail: "maxvrstpn@gmail.com",
@@ -33,7 +33,7 @@ export const getHistoryList = async ({
       orderType: 0,
     },
     {
-      refNo: "#1239128632232",
+      refNo: 1239128632232,
       brand: "MetroDental",
       recipientName: "John Smith",
       recipientEmail: "johnsmith@gmail.com",
@@ -43,7 +43,7 @@ export const getHistoryList = async ({
     },
     // Gift
     {
-      refNo: "#1239128631781",
+      refNo: 1239128631781,
       brand: "Maxicare",
       recipientName: "Carlo Jung",
       recipientEmail: "carojung@gmail.com",
@@ -52,7 +52,7 @@ export const getHistoryList = async ({
       orderType: 1,
     },
     {
-      refNo: "#1239128631552",
+      refNo: 1239128631552,
       brand: "Maxicare",
       recipientName: "Max Verstappen",
       recipientEmail: "maxvrstpn@gmail.com",
@@ -61,7 +61,7 @@ export const getHistoryList = async ({
       orderType: 1,
     },
     {
-      refNo: "#1239128632233",
+      refNo: 1239128632233,
       brand: "Maxicare",
       recipientName: "John Smith",
       recipientEmail: "johnsmith@gmail.com",
