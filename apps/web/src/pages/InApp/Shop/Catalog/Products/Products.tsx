@@ -77,6 +77,13 @@ const price = [
   }
 ];
 
+const sortProducts = [
+  { label: "Name A - Z", value: "a-z" },
+  { label: "Name Z - A", value: "z-a" },
+  { label: "Price Low - High", value: "low-high" },
+  { label: "Price High - Low", value: "high-low" },
+];
+
 const Products = () => {
   const breakpoint = useBreakpoint();
   const { id } = useParams();
@@ -149,7 +156,9 @@ const Products = () => {
   const renderFilter = (
     <MNDataTableFilterV2
       topChkBoxList={coveredCase}
+      sortOptions={sortProducts}
       bottomChkBoxList={price}
+      hideDateRange={true}
       onFilterSubmitted={(/*filters*/) => {
         // setSelectedFilters?.(filters);
         handleSetPage(1);
@@ -159,6 +168,7 @@ const Products = () => {
         handleSetPage(1);
       }}
       // onResetFilter={() => {setSelectedFilters(null);}}
+      isFormatted
     />
   );
 
