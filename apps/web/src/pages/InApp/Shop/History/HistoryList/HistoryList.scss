@@ -31,6 +31,7 @@
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+        gap: 16px;
         width: 100%;
 
         .history-card-button-contents__column {
@@ -40,12 +41,13 @@
           align-items: flex-start;
           gap: 4px;
 
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          text-align: start;
+          white-space: normal;
+          word-break: break-word;
 
           &.item-end {
             align-items: end;
+            flex-shrink: 0;
           }
 
           .text-highlight {
