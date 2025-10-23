@@ -1,7 +1,6 @@
 .bg-slider-container {
   display: flex;
   .home-swiper {
-    max-width: 1400px;
     width: 100%;
     height: 100%;
     &.mobile,
@@ -17,5 +16,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  .img-content {
+    width: 100%;
+  }
 }
   
