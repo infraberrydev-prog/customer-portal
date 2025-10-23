@@ -6,7 +6,7 @@ export interface Order {
   status: string;
   // TODO: Create order types
   type: number;
-  timer: string;
+  timer: number;
   dateCompleted?: string;
   dateCancelled?: string;
   brand: string;
