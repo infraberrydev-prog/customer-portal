@@ -10,11 +10,12 @@ import { getHistoryList, QUERY_KEY } from "services/shop/history";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { formatCurrency } from "utils/lib/common";
 
+import ReferenceNumber from "../../components/ReferenceNumber/ReferenceNumber";
 import SearchField from "./SearchField/SearchField";
 
 import "./HistoryList.scss";
 
-import { GiftIcon, NoSearchResult, TagIcon } from "assets/index";
+import { NoSearchResult } from "assets/index";
 
 const HistoryList = () => {
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
@@ -84,10 +85,10 @@ const HistoryList = () => {
           >
             <div className="history-card-button-contents">
               <div className="history-card-button-contents__column">
-                <IonLabel className="mn-text no-weight-16 bold center-label">
-                  {item.orderType === 0 ? <TagIcon /> : <GiftIcon />}{" "}
-                  {`#${item.refNo}`}
-                </IonLabel>
+                <ReferenceNumber
+                  refNo={item.refNo}
+                  orderType={item.orderType}
+                />
                 <IonLabel className="mn-key-text-no-weight regular">
                   {item.brand}
                 </IonLabel>
