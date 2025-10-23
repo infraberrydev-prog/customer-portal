@@ -3,8 +3,10 @@ import {
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
+  // LinkIdSidebarIcon,
   LoaSidebarIcon,
   ReimbursementSidebarIcon,
+  // ShopSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -67,6 +69,17 @@ export const EMPLOYEE_NAV_ITEMS = [
   //   text: "Products",
   //   icon: <ProductsIcon />,
   //   disabled: true,
+  // },
+  // TODO: To check with BA & PD if included or not
+  // {
+  //   url: ROUTES_URL.shop.index,
+  //   text: "Shop",
+  //   icon: <ShopSidebarIcon />,
+  // },
+  // {
+  //   url: ROUTES_URL.memberLinkedIds.index,
+  //   text: "Link IDs",
+  //   icon: <LinkIdSidebarIcon />,
   // },
 ];
 

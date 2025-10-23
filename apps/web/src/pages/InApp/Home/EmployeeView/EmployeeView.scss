@@ -53,6 +53,9 @@
       padding: 0 16px;
       align-items: center;
       width: 33.333%;
+      &.shop {
+        width: 50%;
+      }
       .home-option-title {
         width: 120px;
         font-weight: 700;
@@ -135,9 +138,9 @@
           margin: 0px;
         }
       }
-      .home-banner {
-        margin-left: 0;
-      }
+      // .home-banner {
+      //   margin-left: 0;
+      // }
     }
   }
 }

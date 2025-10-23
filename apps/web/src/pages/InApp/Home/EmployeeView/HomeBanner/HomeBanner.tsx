@@ -2,20 +2,16 @@
 import { IonImg } from "@ionic/react";
 // import { chevronForward } from "ionicons/icons";
 import "./HomeBanner.scss";
-
 import desktopHomeBanner1 from "assets/banners/desktopHomeBanner1.png";
 // import desktopHomeBanner2 from "assets/banners/desktopHomeBanner2.png";
 import mobileHomeBanner from "assets/banners/mobileHomeBanner.png";
 // import smallHomeBanner2 from "assets/banners/smallHomeBanner2.png";
 // import mobileGuestBanner from "assets/banners/mobileGuestBanner.png";
-
 // import { MNButton } from "components/MNButton/MNButton";
-
 import { useBreakpoint } from "utils/global";
 import { useAppSettingsStore } from "../../../../../stores/global/appSettings";
 import { isEmpty } from "lodash";
 import { useState } from "react";
-
 // import { PHILHEALTH_URL } from "../../config";
 
 const HomeBanner = () => {
@@ -63,7 +59,7 @@ const HomeBanner = () => {
       ) : (
         <>
           <IonImg
-            className={`home-banner-img mobile  ${imgError && "imgError"}`}
+            className={`home-banner-img mobile ${imgError && "imgError"}`}
             onIonError={() => {
               setImgError(true);
             }}
