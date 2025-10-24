@@ -12,7 +12,6 @@ import { MNButton } from "components/MNButton/MNButton";
 import { 
   allowAlphaNumericWithSymbols, 
   handlePasteAlphaNumericWithSymbols,
-  formatCurrency,
 } from "utils/lib/common";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import { brandsList } from "../../dummy";
@@ -20,6 +19,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import TrainingCard from "./TrainingCard/TrainingCard";
+import ProductList, { BrandDetails } from "./ProductList/ProductList";
 
 const coveredCase = [
   {
@@ -107,6 +107,11 @@ const Products = () => {
     // handlePrevPage,
   } = useMNPagination();
   const selectedBrand = brandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
+
+  // const filteredProducts = brandsList.filter((brand) =>
+  //   brand.name.toLowerCase().includes(searchValue.toLowerCase())
+  // );
+  // const hasResults = filteredProducts.length > 0;
   
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
@@ -197,30 +202,7 @@ const Products = () => {
               {renderSearchBar}
               {renderFilter}
             </div>
-            <div className={`product-list-items ${breakpoint} ${selectedBrand?.status === "locked" ? "locked" : ""}`}>
-              {selectedBrand?.products.map((product, index) => (
-                <div
-                  className={`mn-flex product ${breakpoint}`}
-                  key={index}
-                  onClick={() => {
-                    goTo(
-                      ROUTES_URL.shop.viewProduct
-                        .replace(":id1", selectedBrand.name)
-                        .replace(":id2", product.url)
-                      );
-                  }}
-                >
-                  <div className="product-img-wrapper">
-                    <IonImg src={product.image} className="product-img" />
-                  </div>
-                  <div className={`mn-flex column product-details ${breakpoint}`}>                    
-                    <div className="product-price">{formatCurrency(String(product.price))}</div>
-                    <div className="product-name">{product.label}</div>
-                    <div className="product-description">{product.description}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <ProductList products={selectedBrand as BrandDetails} />
           </div>
         </div>
       </div>

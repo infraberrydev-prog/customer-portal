@@ -1,3 +1,5 @@
+import { BrandDetails } from "./Catalog/Products/ProductList/ProductList";
+
 // import MetroDentalLogo from "assets/products/MetroDental/metro-dental-logo.png";
 import MetroDentalLogo from "assets/products/MetroDental/metrodental-logo.svg";
 import MetroDentalFamily from "assets/products/MetroDental/family-package-img.png";
@@ -16,7 +18,7 @@ import MaxiHealthAccess from "assets/products/MaxiHealth/prima-access-img.png";
 import MaxiHealthConsult from "assets/products/MaxiHealth/prima-consult-img.png";
 import MaxiHealthElite from "assets/products/MaxiHealth/prima-elite-img.png";
 
-export const brandsList = [
+export const brandsList: BrandDetails[] = [
   { 
     name: "MetroDental", 
     quantity: 3, 

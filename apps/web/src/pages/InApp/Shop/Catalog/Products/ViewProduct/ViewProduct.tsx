@@ -12,6 +12,7 @@ import { brandsList } from "pages/InApp/Shop/dummy";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
+import ProductList, { BrandDetails } from "../ProductList/ProductList";
 
 const ViewProduct = () => {
   const breakpoint = useBreakpoint();
@@ -24,36 +25,11 @@ const ViewProduct = () => {
   const selectedBrand = brandsList.find((brand) => brand.name.toLowerCase() === id1?.toLowerCase());
   const selectedProduct = selectedBrand?.products.find((product) => product.url.toLowerCase() === id2?.toLowerCase());
 
-  const relatedProducts = selectedBrand?.products.filter(
-    (product) => product.url.toLowerCase() !== selectedProduct?.url.toLowerCase()
-  );
-
-  const renderRelatedProducts = (
-    <div className={`product-list-items ${breakpoint}`}>
-      {relatedProducts?.map((product, index) => (
-        <div
-          className={`mn-flex product ${breakpoint}`}
-          key={index}
-          onClick={() => {
-            goTo(
-              ROUTES_URL.shop.viewProduct
-                .replace(":id1", selectedBrand?.name || "")
-                .replace(":id2", product.url)
-              );
-          }}
-        >
-          <div className="product-img-wrapper">
-            <IonImg src={product.image} className="product-img" />
-          </div>
-          <div className={`mn-flex column product-details ${breakpoint}`}>                    
-            <div className="product-price">{formatCurrency(String(product.price))}</div>
-            <div className="product-name">{product.label}</div>
-            <div className="product-description">{product.description}</div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
+  const relatedProducts: BrandDetails | undefined = selectedBrand
+  ? { ...selectedBrand, products: selectedBrand.products.filter(
+      (product) => product.url.toLowerCase() !== selectedProduct?.url.toLowerCase()
+    )
+  } : undefined;
 
   return (
     <MNPageNavAnimation>
@@ -111,7 +87,6 @@ const ViewProduct = () => {
                     </div>
                   </MNButton>
                 )}           
-                
               </div>
             </div>
           </div>           
@@ -131,7 +106,7 @@ const ViewProduct = () => {
           </div>
           <div className={`related-products ${breakpoint}`}>
             <div className="title"> Related Products </div>
-            {renderRelatedProducts}
+            <ProductList products={relatedProducts as BrandDetails} />
           </div>
         </div>
       </div>
