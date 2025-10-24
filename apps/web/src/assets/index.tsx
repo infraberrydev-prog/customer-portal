@@ -93,6 +93,8 @@ import ReferralsIcon from "./referrals-icon.svg?react";
 import LinkIdsIcon from "./link-id-icon.svg?react";
 import ShopSidebarIcon from "./shop-sidebar-icon.svg?react";
 import LinkIdSidebarIcon from "./link-ids-sidebar-icon.svg?react";
+import TagIcon from "./tag.svg?react";
+import GiftIcon from "./gift.svg?react";
 
 export {
   MNIWatermark,
@@ -185,4 +187,6 @@ export {
   LinkIdsIcon,
   ShopSidebarIcon,
   LinkIdSidebarIcon,
+  TagIcon,
+  GiftIcon,
 };

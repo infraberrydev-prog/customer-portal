@@ -81,7 +81,10 @@ export const formatCurrency = (value: string, hidden?: boolean): string => {
     currency: "PHP",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(numeric);
+  })
+    .format(numeric)
+    // add space between the currency and amount
+    .replace(/([^\d.,]+)/, "$1 ");
 
   return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };
