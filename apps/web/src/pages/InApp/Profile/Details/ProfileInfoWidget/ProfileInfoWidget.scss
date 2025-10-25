@@ -36,6 +36,19 @@
         text-transform: capitalize;
       }
     }
+    .id-referrer-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+
+      .id-num-referrer-code {
+        display: flex;
+        flex-direction: row;
+        gap: 4px;
+        align-items: center;
+      }
+    }
 
     .id-name-label {
       color: #21272a;

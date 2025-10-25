@@ -64,13 +64,23 @@ const ProfileInfoWidget = () => {
                   {startCase(accountStatus)}
                 </IonLabel>
               </div>
-              <div className="id-num-label">Mediflex ID:</div>
-              <div className="id-num-value">
-                {isStatusActive
-                  ? formatCardNumber(
-                      authUser?.profile?.cardInformation.cardNumber
-                    )
-                  : "-"}
+              <div className={`id-referrer-container`}>
+                <div className={`id-num-referrer-code`}>
+                  <div className="id-num-label">Mediflex ID:</div>
+                  <div className="id-num-value">
+                    {isStatusActive
+                      ? formatCardNumber(
+                          authUser?.profile?.cardInformation.cardNumber
+                        )
+                      : "-"}
+                  </div>
+                </div>
+                <div className={`id-num-referrer-code`}>
+                  <div className="id-num-label">Referrer Code:</div>
+                  <div className="id-num-value">
+                    {isStatusActive ? authUser?.profile?.referrerCode : "-"}
+                  </div>
+                </div>
               </div>
             </div>
           </div>

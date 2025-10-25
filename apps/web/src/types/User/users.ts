@@ -62,6 +62,7 @@ export interface iVerifyMemberDetails {
 
 export interface iMemberProfile {
   id: string;
+  referrerCode: number;
   status: MemberStatusType;
   statusDescription: string;
   cardInformation: iCardInformation;
@@ -175,7 +176,7 @@ export interface iPrincipalMultipleId {
   dateCreated: string;
   frontIdUrl?: string;
   backIdUrl?: string;
-  isVerified: boolean,
+  isVerified: boolean;
   cardLogo: string;
   cardBackground: string;
   principalName: string;
