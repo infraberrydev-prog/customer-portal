@@ -1,0 +1,58 @@
+.bag-page {
+  height: 100%;
+  width: 100%;
+
+  .bag-page-ctnr {
+    padding: 16px 16px 32px 16px;
+    .bag-page-content {
+      border: 1px solid #d6d7d8;
+      border-radius: 12px;
+      padding: 16px;
+      background-color: #ffffffff;
+      .bag-content-header {
+        width: 100%;
+        .bag-label {
+          font-size: 28px;
+          font-weight: 700;
+        }
+      }
+      .bag-items-ctnr {
+        .bag-items {
+          margin-bottom: 12px;
+          border: 1px solid #d6d7d8;
+          border-radius: 12px;
+          padding: 16px;
+          height: 56px;
+          .bag-item-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2328;
+          }
+          .bag-items-checkbox {
+            height: 16px;
+            width: 16px;
+            border-radius: 4px;
+          }
+          .bag-item-qty {
+            display: flex;
+            justify-content: center;
+            height: 20px;
+            width: 30px;
+            border-radius: 30px;
+            background-color: #b70000;
+            font-size: 14px;
+            font-weight: 500;
+            color: #ffffff;
+          }
+        }
+      }
+    }
+  }
+  .bag-footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 16px;
+    border-top: 1px solid #d6d7d8;
+    border-bottom: 1px solid #d6d7d8;
+  }
+}

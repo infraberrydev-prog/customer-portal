@@ -1,0 +1,24 @@
+.remove-item-dialog {
+  height: 100%;
+  width: 100%;
+  padding: 24px;
+  .remove-item-dialog-content {
+    max-width: 358px;
+    .remove-item-selected {
+      font-size: 20px;
+      font-weight: 700;
+      color: #21272a;
+    }
+    .remove-item-confirmation {
+      font-size: 16px;
+      font-weight: 400;
+      color: #21272a;
+    }
+  }
+  .remove-item-dialog-btn {
+    .remove-item-btn {
+      --background: #b70000;
+      --background-hover: #c71a1a;
+    }
+  }
+}
