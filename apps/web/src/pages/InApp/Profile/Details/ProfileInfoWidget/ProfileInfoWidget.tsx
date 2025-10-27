@@ -22,7 +22,7 @@ const ProfileInfoWidget = () => {
   const isStatusActive =
     authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
   const { width } = useWindowSize();
-  const isSmallDevice = width <= 360;
+  const isSmallDevice = width <= 380;
   const accountStatus = authUser?.profile?.statusDescription.toLowerCase();
 
   return (
