@@ -88,6 +88,7 @@ const HistoryList = () => {
                 <ReferenceNumber
                   refNo={item.refNo}
                   orderType={item.orderType}
+                  customClass="mn-text no-weight-16 bold no-ellipsis"
                 />
                 <IonLabel className="mn-key-text-no-weight regular">
                   {item.brand}
