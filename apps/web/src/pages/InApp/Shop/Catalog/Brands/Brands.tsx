@@ -18,7 +18,7 @@ interface BrandsProps {
 const Brands = ({ data }: BrandsProps) => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-
+console.log("data: ", data);
   return (
     <div className="brands-list">
       <div className="mn-flex column brands-list-ctnr">

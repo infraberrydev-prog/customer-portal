@@ -1,5 +1,5 @@
 import "./Products.scss";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useBreakpoint } from "utils/global";
 import { IonIcon, IonImg, IonLabel, IonSearchbar } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
@@ -8,13 +8,13 @@ import { useParams } from "react-router-dom";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
+import { useReferralsStore } from "../../store";
 import { MNButton } from "components/MNButton/MNButton";
 import { 
   allowAlphaNumericWithSymbols, 
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
 import { DEFAULT_MAX } from "utils/lib/validations";
-import { brandsList } from "../../dummy";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
@@ -106,7 +106,23 @@ const Products = () => {
     // handleNextPage,
     // handlePrevPage,
   } = useMNPagination();
-  const selectedBrand = brandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
+  const { updatedBrandsList, setUpdatedBrandsList, isUnlocked } = useReferralsStore();
+  const selectedBrand = updatedBrandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
+
+  useEffect(() => {
+    if (isUnlocked && 
+        selectedBrand && 
+        selectedBrand.status !== "active") {
+      const updatedList = updatedBrandsList.map((brand) =>
+        brand.name.toLowerCase() === selectedBrand.name.toLowerCase()
+          ? { ...brand, status: "active" }
+          : brand
+      );
+    
+      setUpdatedBrandsList(updatedList);
+    }
+  }, [isUnlocked, selectedBrand, setUpdatedBrandsList]);
+  
 
   // const filteredProducts = brandsList.filter((brand) =>
   //   brand.name.toLowerCase().includes(searchValue.toLowerCase())

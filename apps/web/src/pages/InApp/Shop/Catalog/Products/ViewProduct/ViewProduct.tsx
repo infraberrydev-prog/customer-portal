@@ -38,6 +38,7 @@ const ViewProduct = () => {
           <IonLabel
             className="mm-shop-products-back-btn"
             onClick={() => {
+              setQuantity(1);
               goTo(ROUTES_URL.shop.viewBrand.replace(":id", selectedBrand?.name || ""));
             }}
           >
