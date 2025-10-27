@@ -28,11 +28,11 @@ const CancelConfirmationDialog: React.FC<CancelConfirmationDialog> = ({
 
         <div className="mn-flex column gap-8">
           <IonLabel className="mn-content-title warning">
-            Cancel Referral?
+            Cancel Transaction?
           </IonLabel>
           <div>
-            Are you sure you want to cancel this referral? This action cannot be
-            undone.
+            Are you sure you want to cancel this transaction? This action cannot
+            be undone.
           </div>
         </div>
       </div>
