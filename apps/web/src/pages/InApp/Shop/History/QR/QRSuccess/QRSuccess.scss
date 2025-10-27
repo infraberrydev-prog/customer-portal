@@ -1,0 +1,40 @@
+.qr-success-page {
+  width: 100%;
+  height: 100%;
+  padding: 32px 16px;
+  .qr-success-page-contents {
+    border: 1px solid #d6d7d8;
+    border-radius: 12px;
+    width: 358px;
+    height: 425.25px;
+    justify-content: center;
+    background-color: white;
+    &.mobile {
+      width: 300px;
+    }
+    .qr-success-text {
+      .payment-successful {
+        font-size: 24px;
+        font-weight: 800;
+        color: #21272a;
+      }
+      .payment-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--ion-color-primary);
+      }
+      .payment-reference-number {
+        font-size: 16px;
+        font-weight: 400;
+        color: #21272a;
+      }
+    }
+  }
+  .qr-success-button {
+    display: flex;
+    width: 358px;
+    &.mobile {
+      width: 300px;
+    }
+  }
+}

@@ -100,6 +100,10 @@ import LockedShopIcon from "./locked-shop-icon.svg";
 import AddBagIcon from "./add-bag-icon.svg";
 import SmallBag from "./small-bag.svg?react";
 import NoBagItems from "./no-bag-items.svg?react";
+import QRPHSmall from "./qr-ph-small.svg?react";
+import QRPHSuccess from "./qr-ph-success.svg?react";
+
+import SampleCheckoutQR from "./sample-checkout-qr.svg?react";
 
 export {
   MNIWatermark,
@@ -199,4 +203,7 @@ export {
   AddBagIcon,
   SmallBag,
   NoBagItems,
+  QRPHSmall,
+  SampleCheckoutQR,
+  QRPHSuccess,
 };
