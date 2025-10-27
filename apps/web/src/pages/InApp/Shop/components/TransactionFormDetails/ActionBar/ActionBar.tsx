@@ -27,7 +27,7 @@ const ActionBar = () => {
         <div className="mn-flex row end item-center gap-8">
           <IonLabel className="mn-text no-weight-16 medium">Total:</IonLabel>
           <IonLabel className="mn-text no-weight-16 bold highlight">
-            {formatCurrency(order.total, false, true)}
+            {formatCurrency(order.total)}
           </IonLabel>
         </div>
 

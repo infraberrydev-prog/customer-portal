@@ -77,7 +77,7 @@ const ProductFormDetails = () => {
                 <div className="mn-flex column gap-4">
                   <div className="mn-flex row gap-4 mn-ellipsis">
                     <IonLabel className="mn-text no-weight-14 bold highlight mn-ellipsis">
-                      {formatCurrency(product.amount, false, true)}
+                      {formatCurrency(product.amount)}
                     </IonLabel>
                   </div>
 
@@ -100,7 +100,7 @@ const ProductFormDetails = () => {
           {`Total ${order.products.length} item(s)`}
         </IonLabel>
         <IonLabel className="mn-text no-weight-14 bold highlight">
-          {formatCurrency(order.total, false, true)}
+          {formatCurrency(order.total)}
         </IonLabel>
       </div>
     </CardFormDetails>
