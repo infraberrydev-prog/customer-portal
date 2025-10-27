@@ -5,8 +5,8 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useReferralsStore } from "pages/InApp/Shop/store";
-import genericTrainingImgDesktop from "assets/genericPNG/generic-training-img-desktop.png";
-import genericTrainingImgMobile from "assets/genericPNG/generic-training-img.png";
+import genericTrainingImgDesktop from "assets/genericPNG/generic-training-img-desktop-1.png";
+import genericTrainingImgMobile from "assets/genericPNG/generic-training-img-mobile-1.png";
 import ShopCodeDialog from "./ShopCodeDialog/ShopCodeDialog";
 
 const TrainingCard = ({ logo }: { logo: string }) => {
