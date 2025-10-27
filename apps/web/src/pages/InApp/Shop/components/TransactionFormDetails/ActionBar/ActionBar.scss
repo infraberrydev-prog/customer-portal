@@ -12,6 +12,7 @@
 
   &.laptop {
     flex-direction: row-reverse;
+    justify-content: space-between;
   }
 
   ion-img {
