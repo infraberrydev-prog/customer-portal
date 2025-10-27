@@ -5,6 +5,9 @@
   justify-content: center;
   padding: 32px 0;
   border-radius: 12px;
+  &.isSmallDevice {
+    padding: 36px;
+  }
   .profile-photo-content {
     display: flex;
     align-items: center;
@@ -36,38 +39,44 @@
         text-transform: capitalize;
       }
     }
-    .id-referrer-container {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      align-items: center;
-
-      .id-num-referrer-code {
-        display: flex;
-        flex-direction: row;
-        gap: 4px;
-        align-items: center;
-      }
-    }
 
     .id-name-label {
       color: #21272a;
       font-weight: 700;
       font-size: 28px;
     }
+    .id-referrer-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      .id-num-referrer-code {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        .id-num-label {
+          color: #60656d;
+          font-weight: 400;
+          font-size: 14px;
+          text-align: center;
+          &.isSmallDevice {
+            font-size: 12px;
+            white-space: nowrap;
+          }
+        }
 
-    .id-num-label {
-      color: #60656d;
-      font-weight: 400;
-      font-size: 14px;
-      text-align: center;
-    }
-
-    .id-num-value {
-      color: #666668;
-      font-weight: 700;
-      font-size: 16px;
-      text-align: center;
+        .id-num-value {
+          color: #666668;
+          font-weight: 700;
+          font-size: 16px;
+          text-align: center;
+          &.isSmallDevice {
+            font-size: 14px;
+            white-space: nowrap;
+          }
+        }
+      }
     }
   }
 }

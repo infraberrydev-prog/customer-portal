@@ -13,6 +13,7 @@ import {
 } from "utils/lib/common";
 import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
 import { iExclusionFields } from "types/Global/global";
+import { useWindowSize } from "react-use";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -20,14 +21,15 @@ const ProfileInfoWidget = () => {
     useExclusionFieldsBySubdomain();
   const isStatusActive =
     authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
-
+  const { width } = useWindowSize();
+  const isSmallDevice = width <= 360;
   const accountStatus = authUser?.profile?.statusDescription.toLowerCase();
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       {/* Member Photo & ID Section */}
       <div className="mn-flex column gap-16">
-        <div className="profile-headline">
+        <div className={`profile-headline ${isSmallDevice && "isSmallDevice"}`}>
           <div className="profile-photo-content">
             {isStatusActive && authUser?.biometrics?.faceBiometricsUrl ? (
               <IonImg
@@ -66,8 +68,18 @@ const ProfileInfoWidget = () => {
               </div>
               <div className={`id-referrer-container`}>
                 <div className={`id-num-referrer-code`}>
-                  <div className="id-num-label">Mediflex ID:</div>
-                  <div className="id-num-value">
+                  <div
+                    className={`id-num-label ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
+                    Mediflex ID:
+                  </div>
+                  <div
+                    className={`id-num-value ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
                     {isStatusActive
                       ? formatCardNumber(
                           authUser?.profile?.cardInformation.cardNumber
@@ -76,8 +88,18 @@ const ProfileInfoWidget = () => {
                   </div>
                 </div>
                 <div className={`id-num-referrer-code`}>
-                  <div className="id-num-label">Referrer Code:</div>
-                  <div className="id-num-value">
+                  <div
+                    className={`id-num-label ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
+                    Authorized Representative Code:
+                  </div>
+                  <div
+                    className={`id-num-value ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
                     {isStatusActive ? authUser?.profile?.referrerCode : "-"}
                   </div>
                 </div>
