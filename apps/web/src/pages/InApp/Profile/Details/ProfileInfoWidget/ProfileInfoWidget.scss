@@ -55,27 +55,27 @@
         align-items: center;
         justify-content: center;
         gap: 4px;
-        .id-num-label {
-          color: #60656d;
-          font-weight: 400;
-          font-size: 14px;
-          text-align: center;
-          &.isSmallDevice {
-            font-size: 12px;
-            white-space: nowrap;
-          }
-        }
+      }
+    }
+    .id-num-label {
+      color: #60656d;
+      font-weight: 400;
+      font-size: 14px;
+      text-align: center;
+      &.isSmallDevice {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+    }
 
-        .id-num-value {
-          color: #666668;
-          font-weight: 700;
-          font-size: 16px;
-          text-align: center;
-          &.isSmallDevice {
-            font-size: 14px;
-            white-space: nowrap;
-          }
-        }
+    .id-num-value {
+      color: #666668;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: center;
+      &.isSmallDevice {
+        font-size: 14px;
+        white-space: nowrap;
       }
     }
   }

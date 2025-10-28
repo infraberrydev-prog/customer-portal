@@ -4,7 +4,7 @@ import "./ProfileInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
-import { startCase } from "lodash";
+import { isEmpty, startCase } from "lodash";
 import { formatContactNumber } from "utils/global";
 import {
   formatCardNumber,
@@ -66,8 +66,18 @@ const ProfileInfoWidget = () => {
                   {startCase(accountStatus)}
                 </IonLabel>
               </div>
-              <div className={`id-referrer-container`}>
-                <div className={`id-num-referrer-code`}>
+              <div
+                className={`${
+                  !isEmpty(authUser?.profile.referrerCode) &&
+                  "id-referrer-container"
+                }`}
+              >
+                <div
+                  className={`${
+                    !isEmpty(authUser?.profile.referrerCode) &&
+                    "id-num-referrer-code"
+                  }`}
+                >
                   <div
                     className={`id-num-label ${
                       isSmallDevice && "isSmallDevice"
@@ -87,22 +97,24 @@ const ProfileInfoWidget = () => {
                       : "-"}
                   </div>
                 </div>
-                <div className={`id-num-referrer-code`}>
-                  <div
-                    className={`id-num-label ${
-                      isSmallDevice && "isSmallDevice"
-                    }`}
-                  >
-                    Authorized Representative Code:
+                {!isEmpty(authUser?.profile.referrerCode) && (
+                  <div className={`id-num-referrer-code`}>
+                    <div
+                      className={`id-num-label ${
+                        isSmallDevice && "isSmallDevice"
+                      }`}
+                    >
+                      Authorized Representative Code:
+                    </div>
+                    <div
+                      className={`id-num-value ${
+                        isSmallDevice && "isSmallDevice"
+                      }`}
+                    >
+                      {isStatusActive ? authUser?.profile?.referrerCode : "-"}
+                    </div>
                   </div>
-                  <div
-                    className={`id-num-value ${
-                      isSmallDevice && "isSmallDevice"
-                    }`}
-                  >
-                    {isStatusActive ? authUser?.profile?.referrerCode : "-"}
-                  </div>
-                </div>
+                )}
               </div>
             </div>
           </div>
