@@ -1,4 +1,5 @@
 import { IonImg, IonLabel } from "@ionic/react";
+import { UseFormHandleSubmit } from "react-hook-form";
 import { shallow } from "zustand/shallow";
 
 import { MNButton } from "components/MNButton/MNButton";
@@ -8,18 +9,29 @@ import { useBreakpoint } from "utils/global";
 import { formatCurrency } from "utils/lib/common";
 
 import CancelConfirmationDialog from "../CancelConfirmationDialog/CancelConfirmationDialog";
+import { TransactionForm } from "../form";
 import { useTransactionFormStore } from "../transactionFormStore";
 
 import qrphImg from "assets/qrph.png";
 import "./ActionBar.scss";
 
-const ActionBar = () => {
+interface ActionBarProps {
+  onSubmit?: UseFormHandleSubmit<TransactionForm>;
+  isFormValid?: string;
+}
+
+const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
-  const [order, mode] = useTransactionFormStore(
-    (store) => [store.order, store.mode],
-    shallow
-  );
+  const [order] = useTransactionFormStore((store) => [store.order], shallow);
+
+  const handleProceed = () => {
+    console.log("Proceed");
+  };
+
+  const handlePendingContinue = () => {
+    console.log("Continue");
+  };
 
   return (
     <div className={`transaction-action-bar ${breakpoint}`}>
@@ -32,46 +44,61 @@ const ActionBar = () => {
         </div>
 
         <div className="mn-flex row end item-center gap-8">
-          {order.status === "Pending" && (
-            <MNButton
-              size="small"
-              fill="outline"
-              className="primary w-auto"
-              onClick={() => {
-                showDialog({
-                  hideCloseBtn: true,
-                  dialogComponent: (
-                    <CancelConfirmationDialog
-                      onConfirm={() => {
-                        // TODO: Need API integration
-                        // TODO: Should reflect the changes in the component
-                        console.log("Cancelled");
+          {order.status === "Pending" ? (
+            <>
+              <MNButton
+                size="small"
+                fill="outline"
+                className="primary w-auto"
+                onClick={() => {
+                  showDialog({
+                    hideCloseBtn: true,
+                    dialogComponent: (
+                      <CancelConfirmationDialog
+                        onConfirm={() => {
+                          // TODO: Need API integration
+                          // TODO: Should reflect the changes in the component
+                          console.log("Cancelled");
 
-                        showToast("success", {
-                          message: "Referral successfully cancelled",
-                          hideIcon: true,
-                        });
-                        hideDialog();
-                        // TODO: Change implementation to scroll during API integration
-                        window.scrollTo({
-                          top: 0,
-                          left: 0,
-                          behavior: "smooth",
-                        });
-                      }}
-                    />
-                  ),
-                });
-              }}
-            >
-              <IonLabel className="next-text">Cancel</IonLabel>
-            </MNButton>
+                          showToast("success", {
+                            message: "Referral successfully cancelled",
+                            hideIcon: true,
+                          });
+                          hideDialog();
+                          // TODO: Change implementation to scroll during API integration
+                          window.scrollTo({
+                            top: 0,
+                            left: 0,
+                            behavior: "smooth",
+                          });
+                        }}
+                      />
+                    ),
+                  });
+                }}
+              >
+                <IonLabel className="next-text">Cancel</IonLabel>
+              </MNButton>
+              <MNButton
+                size="small"
+                color="primary w-auto"
+                onClick={handlePendingContinue}
+              >
+                <IonLabel className="previous-text">Continue</IonLabel>
+              </MNButton>
+            </>
+          ) : (
+            onSubmit && (
+              <MNButton
+                size="small"
+                color="primary w-auto"
+                disabled={!isFormValid}
+                onClick={onSubmit(handleProceed)}
+              >
+                <IonLabel className="previous-text">Proceed</IonLabel>
+              </MNButton>
+            )
           )}
-          <MNButton size="small" color="primary w-auto">
-            <IonLabel className="previous-text">
-              {mode === "edit" ? "Proceed" : "Continue"}
-            </IonLabel>
-          </MNButton>
         </div>
       </div>
 

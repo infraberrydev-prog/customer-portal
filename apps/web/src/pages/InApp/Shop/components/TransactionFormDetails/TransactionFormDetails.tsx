@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { IonSpinner } from "@ionic/react";
 import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
+import { FormProvider, useForm } from "react-hook-form";
 import { shallow } from "zustand/shallow";
 
 import { getOrderData, QUERY_KEY } from "services/shop/order";
@@ -11,6 +12,7 @@ import { useBreakpoint } from "utils/global";
 import ActionBar from "./ActionBar/ActionBar";
 import ProductFormDetails from "./CardFormDetails/ProductFormDetails/ProductFormDetails";
 import RecipientFormDetails from "./CardFormDetails/RecipientFormDetails/RecipientFormDetails";
+import { TransactionForm } from "./form";
 import PendingBanner from "./PendingBanner/PendingBanner";
 import {
   TransactionMode,
@@ -52,6 +54,21 @@ const TransactionFormDetails = ({
     order.status === "Completed" || order.status === "Cancelled";
   const isEditMode = mode === "edit";
 
+  // For Edit mode only
+  const useFormMethods = useForm<TransactionForm>({
+    mode: "all",
+    reValidateMode: "onChange",
+  });
+  const { watch, handleSubmit } = useFormMethods;
+  const watchCheckGiftField = watch("checkGift");
+  const formValues = watch();
+  const isFormValid =
+    formValues.recipientFullName &&
+    formValues.recipientEmailAddress &&
+    formValues.recipientEmailAddress &&
+    formValues.recipientFullName;
+
+  // Side effects
   useEffect(() => {
     setMode(mode);
     if (fetchedOrder) {
@@ -62,19 +79,32 @@ const TransactionFormDetails = ({
   }, [fetchedOrder]);
 
   // JSX
+  const mainContent = (
+    <div
+      className={`transaction-form-details-container__contents ${breakpoint}`}
+    >
+      {!isEditMode && order.status === "Pending" && <PendingBanner />}
+      <ProductFormDetails />
+      <RecipientFormDetails isGift={watchCheckGiftField} />
+      {!isFinishedOrder ? (
+        <ActionBar />
+      ) : (
+        isEditMode && (
+          <ActionBar onSubmit={handleSubmit} isFormValid={isFormValid} />
+        )
+      )}
+    </div>
+  );
+
   return (
     <div className="transaction-form-details-container">
       {isDataLoaded && !isEmpty(order) ? (
-        <div
-          className={`transaction-form-details-container__contents ${breakpoint}`}
-        >
-          {!isEditMode && order.status === "Pending" && <PendingBanner />}
-          <ProductFormDetails />
-          <RecipientFormDetails />
-          {(!isFinishedOrder || isEditMode) && <ActionBar />}
-        </div>
-      ) : // Loading UI
-      !isDataLoaded ? (
+        isEditMode ? (
+          <FormProvider {...useFormMethods}>{mainContent}</FormProvider>
+        ) : (
+          mainContent
+        ) // Loading UI
+      ) : !isDataLoaded ? (
         <div className="center-spinner">
           <IonSpinner color="primary" />
         </div>

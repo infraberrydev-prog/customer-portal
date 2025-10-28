@@ -13,7 +13,7 @@ import {
   InputValidators,
 } from "utils/lib/validations/textInput";
 
-export interface RecipientDetailsForm {
+export interface TransactionForm {
   recipientFullName: string;
   recipientEmailAddress: string;
   checkGift: boolean;
