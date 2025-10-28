@@ -65,6 +65,8 @@ const ROUTES_URL = {
   },
   shop: {
     index: "/shop",
+    viewBrand: "/shop/brand/:id",
+    viewProduct: "/shop/:id1/:id2",
     bag: "/shop/view-bag",
   },
   notAllowed: "/403",

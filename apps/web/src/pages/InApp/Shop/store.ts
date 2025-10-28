@@ -1,12 +1,31 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
+import { BrandDetails } from "./Catalog/Products/ProductList/ProductList";
 
 export interface State {
   renderPage: number;
   setRenderPage: (renderPage: number) => void;
+
+  updatedBrandsList: BrandDetails[];
+  setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => void;
+
+  hasCode: boolean;
+  setHasCode: (hasCode: boolean) => void; // TODO: temporary, needs BE integration  
+
+  isUnlocked: boolean;
+  setIsUnlocked: (setIsUnlocked: boolean) => void;  // TODO: temporary, needs BE integration
 }
 
 export const useReferralsStore = createWithEqualityFn<State>((set) => ({
   renderPage: RENDER_PAGE.catalog,
   setRenderPage: (renderPage: number) => set({ renderPage }),
+
+  updatedBrandsList: [] as BrandDetails[],
+  setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => set({ updatedBrandsList }),
+
+  hasCode: false,
+  setHasCode: (hasCode: boolean) => set({ hasCode }),
+
+  isUnlocked: false,
+  setIsUnlocked: (isUnlocked: boolean) => set({ isUnlocked }),
 }));

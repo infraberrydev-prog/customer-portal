@@ -13,12 +13,13 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
+import { useReferralsStore } from "../store";
 
-const brandsList = [
-  { name: "MetroDental", quantity: 3, status: "locked" },
-  { name: "MyHealth", quantity: 6, status: "active" },
-  { name: "Maxicare", quantity: 2, status: "active" },
-];
+// const brandsList = [
+//   { name: "MetroDental", quantity: 3, status: "locked" },
+//   { name: "MyHealth", quantity: 6, status: "active" },
+//   { name: "Maxicare", quantity: 2, status: "active" },
+// ];
 
 const statusType = [
   {
@@ -46,12 +47,13 @@ const sortAlpha = [
 const Catalog = () => {
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const breakpoint = useBreakpoint();
+  const { updatedBrandsList } = useReferralsStore();
 
-  const filteredBrands = brandsList.filter((brand) =>
+  const filteredBrands = updatedBrandsList.filter((brand) =>
     brand.name.toLowerCase().includes(searchValue.toLowerCase())
   );
   const hasResults = filteredBrands.length > 0;
-
+  
   return (
     <div className={`catalog-page`}>
       <div className="mn-flex column gap-24">

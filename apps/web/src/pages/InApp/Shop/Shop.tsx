@@ -16,6 +16,8 @@ import { useReferralsStore } from "./store";
 import "./Shop.scss";
 
 import { ProductsIcon } from "assets/index";
+import { brandsList } from "./dummy";
+import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 
@@ -33,7 +35,12 @@ const Shop = () => {
   ];
 
   const breakpoint = useBreakpoint();
-  const { setRenderPage, renderPage } = useReferralsStore();
+  const { 
+    setRenderPage, 
+    renderPage, 
+    updatedBrandsList, 
+    setUpdatedBrandsList 
+  } = useReferralsStore();
   const swiper = useRef<SwiperRef>(null);
   const { goTo } = useNavigateAnimation();
   const viewBag = () => goTo(ROUTES_URL.shop.bag);
@@ -41,6 +48,10 @@ const Shop = () => {
   const handleTabClick = (index: number) => {
     setRenderPage(index);
   };
+
+  useEffect(() => {
+    if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
+  }, brandsList);
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {

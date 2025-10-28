@@ -1,0 +1,229 @@
+import "./Products.scss";
+import { useEffect, useRef } from "react";
+import { useBreakpoint } from "utils/global";
+import { IonIcon, IonImg, IonLabel, IonSearchbar } from "@ionic/react";
+import { arrowBack } from "ionicons/icons";
+import { LockedShopIcon, ProductsIcon } from "assets/index";
+import { useParams } from "react-router-dom";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useMNPagination } from "utils/hooks/useMNPagination";
+import { useMNTableUtil } from "components/Table/useMNTableUtil";
+import { useReferralsStore } from "../../store";
+import { MNButton } from "components/MNButton/MNButton";
+import { 
+  allowAlphaNumericWithSymbols, 
+  handlePasteAlphaNumericWithSymbols,
+} from "utils/lib/common";
+import { DEFAULT_MAX } from "utils/lib/validations";
+import ROUTES_URL from "routes/constants/routes";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import TrainingCard from "./TrainingCard/TrainingCard";
+import ProductList, { BrandDetails } from "./ProductList/ProductList";
+
+const coveredCase = [
+  {
+    categoryFilterLabel: "Covered Case",
+    categoriesCheck: [
+      {
+        label: `Accident`,
+        name: "accident",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Consultation`,
+        name: "consultation",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Diagnostic & Labratory Procedures`,
+        name: "diagnostic",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Maternity`,
+        name: "maternity",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Bacterial / Viral Illness`,
+        name: "illness",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  }
+];
+
+const price = [
+  {
+    categoryFilterLabel: "Price",
+    categoriesCheck: [
+      {
+        label: `Less than Php 1,000.00`,
+        name: "lowest",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Php 1,000.00 to Php 5,000.00`,
+        name: "middle",
+        className: "ion-no-padding ion-no-margin",
+      },
+      {
+        label: `Php 5,001.00 and Above`,
+        name: "highest",
+        className: "ion-no-padding ion-no-margin",
+      },
+    ],
+  }
+];
+
+const sortProducts = [
+  { label: "Name A - Z", value: "a-z" },
+  { label: "Name Z - A", value: "z-a" },
+  { label: "Price Low - High", value: "low-high" },
+  { label: "Price High - Low", value: "high-low" },
+];
+
+const Products = () => {
+  const breakpoint = useBreakpoint();
+  const { id } = useParams();
+  const { goTo } = useNavigateAnimation();
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const { 
+      // dataTable, 
+      // handleSetTableData, 
+      handleSetSearchValue, 
+      searchValue 
+    } = useMNTableUtil();
+  const {
+    // page,
+    // handleSetTotalPages,
+    // totalPages,
+    // totalRows,
+    handleSetPage,
+    // handleSetTotalRows,
+    // handPageClick,
+    // handleNextPage,
+    // handlePrevPage,
+  } = useMNPagination();
+  const { updatedBrandsList, setUpdatedBrandsList, isUnlocked } = useReferralsStore();
+  const selectedBrand = updatedBrandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
+
+  useEffect(() => {
+    if (isUnlocked && 
+        selectedBrand && 
+        selectedBrand.status !== "active") {
+      const updatedList = updatedBrandsList.map((brand) =>
+        brand.name.toLowerCase() === selectedBrand.name.toLowerCase()
+          ? { ...brand, status: "active" }
+          : brand
+      );
+    
+      setUpdatedBrandsList(updatedList);
+    }
+  }, [isUnlocked, selectedBrand, setUpdatedBrandsList]);
+  
+
+  // const filteredProducts = brandsList.filter((brand) =>
+  //   brand.name.toLowerCase().includes(searchValue.toLowerCase())
+  // );
+  // const hasResults = filteredProducts.length > 0;
+  
+  const handleSearch = (value: string) => {
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
+    }
+
+    debounceRef.current = setTimeout(() => {
+      handleSetPage(1);
+      handleSetSearchValue(value ?? "");
+    }, 500); // 500ms delay
+  };
+
+  const renderBrand = (
+    <div className={`brand-container ${breakpoint}`}>
+      <div className={`mn-flex column brand-details ${breakpoint}`}>
+        <div className={`brand-name ${breakpoint}`}>{selectedBrand?.name}</div>
+        <div className={`brand-qty ${breakpoint}`}>
+          {`${selectedBrand?.quantity} Products`}
+        </div>
+      </div>
+      <div className={`mn-status-container 
+        ${selectedBrand?.status === "locked" 
+          ? "deactivated" 
+          : selectedBrand?.status}
+        brand`}
+      >
+        {selectedBrand?.status === "locked" && (
+          <IonImg src={LockedShopIcon} />
+        )}
+        {selectedBrand?.status}
+      </div>
+    </div>
+  );
+
+  const renderSearchBar = (
+    <IonSearchbar
+      placeholder={"Search"}
+      className={`mn-search-input ${breakpoint}`}
+      onKeyDown={allowAlphaNumericWithSymbols}
+      onPaste={handlePasteAlphaNumericWithSymbols}
+      onIonInput={({ detail: { value } }) => handleSearch(value ?? "")}
+      value={searchValue}
+      maxlength={DEFAULT_MAX}
+    />
+  );
+
+  const renderFilter = (
+    <MNDataTableFilterV2
+      topChkBoxList={coveredCase}
+      sortOptions={sortProducts}
+      bottomChkBoxList={price}
+      hideDateRange={true}
+      onFilterSubmitted={(/*filters*/) => {
+        // setSelectedFilters?.(filters);
+        handleSetPage(1);
+      }}
+      handleSelectedSort={(/*sortOption*/) => {
+        // setSelectedSort(sortOption);
+        handleSetPage(1);
+      }}
+      // onResetFilter={() => {setSelectedFilters(null);}}
+      isFormatted
+    />
+  );
+
+  return (
+    <MNPageNavAnimation>
+      <div className="products-list">
+        <div className="products-list-header">
+          <IonLabel
+            className="mm-shop-products-back-btn"
+            onClick={() => {
+              goTo(ROUTES_URL.shop.index)
+            }}
+          >
+            <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
+            Back
+          </IonLabel>
+          <MNButton className="bag" fill="outline" size="medium">
+            <ProductsIcon />
+          </MNButton>
+        </div>
+        <div className="products-list-container">
+          <div className="mn-flex column products-list-cntr">
+            {selectedBrand?.status !== "active" && <TrainingCard logo={selectedBrand?.logo || ""}/>}
+            {renderBrand}
+            <div className={`mn-flex row products-search-filter ${breakpoint}`}>
+              {renderSearchBar}
+              {renderFilter}
+            </div>
+            <ProductList products={selectedBrand as BrandDetails} />
+          </div>
+        </div>
+      </div>
+    </MNPageNavAnimation>
+  );
+};
+  
+export default Products;
