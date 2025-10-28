@@ -10,7 +10,25 @@
     }
 
     .delete-btn {
-      width: 16px;
+      width: 24px;
+      height: auto;
+    }
+
+    .mn-input-stepper {
+      height: auto;
+
+      .quantity-btn {
+        width: 43px;
+        height: 2em;
+        padding: 0px;
+      }
+
+      &.mobile {
+        .quantity-btn {
+          width: 32px;
+          height: 1.5em;
+        }
+      }
     }
   }
 }

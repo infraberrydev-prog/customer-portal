@@ -1,7 +1,11 @@
+import { useState } from "react";
+
 import { IonImg, IonLabel } from "@ionic/react";
 import dayjs from "dayjs";
 import { shallow } from "zustand/shallow";
 
+import { MNButton } from "components/MNButton/MNButton";
+import MNInputStepper from "components/MNInputStepper/MNInputStepper";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { formatCurrency } from "utils/lib/common";
 
@@ -10,7 +14,7 @@ import { useTransactionFormStore } from "../../transactionFormStore";
 import CardFormDetails from "../CardFormDetails";
 
 import "./ProductFormDetails.scss";
-import { MNButton } from "components/MNButton/MNButton";
+
 import { TrashIcon } from "assets/index";
 
 const ProductFormDetails = () => {
@@ -18,8 +22,16 @@ const ProductFormDetails = () => {
     (store) => [store.order, store.mode],
     shallow
   );
+  const [quantities, setQuantities] = useState<Record<number, number>>({});
 
   const isEditMode = mode === "edit";
+
+  const handleQuantityChange = (id: number, newValue: number) => {
+    setQuantities((prev) => ({
+      ...prev,
+      [id]: newValue,
+    }));
+  };
 
   const renderOrderDate = () => {
     const valueKeyPair = {
@@ -109,7 +121,12 @@ const ProductFormDetails = () => {
 
                   {isEditMode && (
                     <div className="mn-flex row gap-16 wrap">
-                      <p>Quantity Form</p>
+                      <MNInputStepper
+                        key={index}
+                        value={quantities[index] ?? 1}
+                        onChange={(val) => handleQuantityChange(index, val)}
+                      />
+
                       <MNButton
                         className="delete-btn ion-no-padding ion-no-margin"
                         color="medium"
