@@ -1,0 +1,96 @@
+.training-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+   
+  .contents {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    background: #E6EFFA;
+    position: relative;
+    width: 100%;
+    box-shadow: 0px 4px 8px -2px #3339421a;
+    overflow: hidden;
+
+    .contents-details {
+      padding: 16px;
+      width: 65%;
+
+      &.tablet {
+        width: 70%;
+      }
+      
+      &.laptop {
+        width: 58%;
+      }
+
+      .logo-wrapper {
+        object-fit: contain;
+        .logo {
+          height: 50px;
+          img {
+            width: auto;
+          }
+        }
+      }
+
+      .mn-text.desc {
+        color: #666668;
+
+        &.text {
+          font-size: 18px;
+          margin: 8px 0;
+          &.mobile {
+            font-size: 12px;
+          }
+          &.tablet {
+            font-size: 15px;
+          }
+        }
+
+        &.email {
+          font-size: 14px;
+          margin-top: 8px;
+          &.mobile {
+            font-size: 9px;
+          }
+          &.tablet {
+            font-size: 12px;
+          }
+        }
+      }
+
+      .training-btn {
+        width: 40%;
+        &.mobile{
+          width: 80%;
+          .training-btn-content {
+            font-size: 12px;
+          }
+        }
+        &.tablet {
+          width: 60%;
+        }
+        .training-btn-content {
+          display: flex;
+          gap: 4px;
+        }
+      }
+    }
+
+    .img-wrapper {
+      position: absolute;
+      flex-shrink: 0;
+      right: 0;
+      bottom: 0;
+
+      &.laptop {
+        height: 18rem;
+        right: 40px;
+        bottom: -80px;
+      }
+    }
+  }
+}

@@ -22,11 +22,19 @@ export const stripMarkdown = (markdown: string): string => {
   return plainText;
 };
 
-export const formatTime = (seconds: number): string => {
+export const formatTime = (seconds: number, hrFormat = false): string => {
   const minutes = Math.floor(seconds / 60)
     .toString()
     .padStart(2, "0");
   const secs = (seconds % 60).toString().padStart(2, "0");
+
+  if (hrFormat) {
+    const hrs = Math.floor(seconds / 3600)
+      .toString()
+      .padStart(2, "0");
+    return `${hrs}:${minutes}:${secs}`;
+  }
+
   return `${minutes}:${secs}`;
 };
 
@@ -81,7 +89,10 @@ export const formatCurrency = (value: string, hidden?: boolean): string => {
     currency: "PHP",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(numeric);
+  })
+    .format(numeric)
+    // add space between the currency and amount
+    .replace(/([^\d.,]+)/, "$1 ");
 
   return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };

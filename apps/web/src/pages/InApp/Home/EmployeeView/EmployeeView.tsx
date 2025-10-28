@@ -9,7 +9,7 @@ import { compact, isEmpty } from "lodash";
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { IdCard, DependentCard, Profile } from "assets/index";
+import { IdCard, DependentCard, Profile, LinkIdsIcon, ReferralsIcon } from "assets/index";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -22,30 +22,43 @@ import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { formatToTitleCase } from "utils/lib/common";
 import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
-import HomeBanner from "./HomeBanner/HomeBanner";
 import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
+import HomeSlides from "./HomeSlides/HomeSlides";
+
+// const HOME_OPTIONS_EMPLOYEE = [
+//   {
+//     title: "View Your Verified IDs",
+//     url: ROUTES_URL.memberLinkedIds.index,
+//     logo: IdCard,
+//   },
+//   {
+//     title: "View Your Other IDs",
+//     // message: "Explore our range of products and services",
+//     url: ROUTES_URL.memberLinkedIds.index,
+//     logo: DependentCard,
+//   },
+//   {
+//     title: "View Your Profile",
+//     // message: "Update your personal information",
+//     url: ROUTES_URL.profile.index,
+//     logo: Profile,
+//   },
+// ];
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
-    title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: IdCard,
+    title: "Shop",
+    url: ROUTES_URL.shop.index,
+    logo: ReferralsIcon,
   },
   {
-    title: "View Your Other IDs",
-    // message: "Explore our range of products and services",
+    title: "Link IDs",
     url: ROUTES_URL.memberLinkedIds.index,
-    logo: DependentCard,
+    logo: LinkIdsIcon,
   },
-  {
-    title: "View Your Profile",
-    // message: "Update your personal information",
-    url: ROUTES_URL.profile.index,
-    logo: Profile,
-  },
-];
+]
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -196,13 +209,13 @@ const EmployeeView = () => {
                   </div>
                 ))
               : HOME_OPTIONS_EMPLOYEE.map((option, index) => (
-                  <div className="employee-option" key={index}>
+                  <div className="employee-option shop" key={index}>
                     <IonLabel
                       className="home-option-title"
                       onClick={() => {
-                        if (index == 0) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
+                        // if (index == 0) {
+                        //   setRenderPage(RENDER_PAGE_IDS.verified);
+                        // }
                         if (index == 1) {
                           setRenderPage(RENDER_PAGE_IDS.other);
                         }
@@ -217,8 +230,8 @@ const EmployeeView = () => {
                 ))}
           </div>
         </div>
-        <div className="mn-flex column gap-16">
-          <HomeBanner />
+        <div className="mn-flex column gap-16 banner">
+          <HomeSlides />
           {/* {kppSignUp} */}
         </div>
 

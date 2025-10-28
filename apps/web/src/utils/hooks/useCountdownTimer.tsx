@@ -9,6 +9,17 @@ export const useCountdownTimer = ({ cooldownTime }: CountdownTimerProps) => {
   const [isCooldown, setIsCooldown] = useState(false);
   const [timeLeft, setTimeLeft] = useState(cooldownTime);
 
+  // This is the same code as the `runTimer` in `MNOtpFields` component
+  const runTimer = () => {
+    const storedCooldownEndTime = localStorage.getItem("cooldownEndTime");
+    const now = Math.floor(Date.now() / 1000);
+    if (!storedCooldownEndTime || parseInt(storedCooldownEndTime, 10) <= now) {
+      const newEndTime = now + cooldownTime;
+      localStorage.setItem("cooldownEndTime", newEndTime.toString());
+      setIsCooldown(true);
+    }
+  };
+
   useEffect(() => {
     const storedCooldownEndTime = localStorage.getItem("cooldownEndTime");
     if (storedCooldownEndTime) {
@@ -54,5 +65,6 @@ export const useCountdownTimer = ({ cooldownTime }: CountdownTimerProps) => {
     timeLeft,
     setIsCooldown,
     setTimeLeft,
+    runTimer,
   };
 };

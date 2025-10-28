@@ -1,0 +1,34 @@
+.card-form-details-container {
+  &.product-form-details {
+    .product-img {
+      flex-shrink: 0;
+    }
+
+    .total-amt {
+      flex-wrap: wrap;
+      word-break: break-all;
+    }
+
+    .delete-btn {
+      width: 24px;
+      height: auto;
+    }
+
+    .mn-input-stepper {
+      height: auto;
+
+      .quantity-btn {
+        width: 43px;
+        height: 2em;
+        padding: 0px;
+      }
+
+      &.mobile {
+        .quantity-btn {
+          width: 32px;
+          height: 1.5em;
+        }
+      }
+    }
+  }
+}

@@ -3,8 +3,10 @@ import {
   // HealthConfigIcon,
   // HeartIcon,
   HomeIcon,
+  // LinkIdSidebarIcon,
   LoaSidebarIcon,
   ReimbursementSidebarIcon,
+  // ShopSidebarIcon,
   // ProductsIcon,
   // WalletIcon,
   // TablerStethoscope,
@@ -35,6 +37,14 @@ export const EMPLOYEE_ALLOWED_URLS = [
   // ROUTES_URL.loa.viewDetails,
   // ROUTES_URL.reimbursement.request,
   // ROUTES_URL.reimbursement.viewDetails,
+  ROUTES_URL.shop.index,
+  ROUTES_URL.shop.viewBrand,
+  ROUTES_URL.shop.viewProduct,
+  ROUTES_URL.shop.bag,
+  ROUTES_URL.shop.historyViewDetails,
+  ROUTES_URL.shop.transactionDetails,
+  ROUTES_URL.shop.checkout,
+  ROUTES_URL.shop.paymentSuccess,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [
@@ -66,6 +76,17 @@ export const EMPLOYEE_NAV_ITEMS = [
   //   text: "Products",
   //   icon: <ProductsIcon />,
   //   disabled: true,
+  // },
+  // TODO: To check with BA & PD if included or not
+  // {
+  //   url: ROUTES_URL.shop.index,
+  //   text: "Shop",
+  //   icon: <ShopSidebarIcon />,
+  // },
+  // {
+  //   url: ROUTES_URL.memberLinkedIds.index,
+  //   text: "Link IDs",
+  //   icon: <LinkIdSidebarIcon />,
   // },
 ];
 

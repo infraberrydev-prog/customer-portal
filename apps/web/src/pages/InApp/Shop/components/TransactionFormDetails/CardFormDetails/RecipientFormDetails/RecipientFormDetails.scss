@@ -1,0 +1,22 @@
+.card-form-details-container {
+  &.recipient-form-details {
+    gap: 16px;
+  }
+
+  .mn-input-cta {
+    gap: 4px;
+  }
+
+  .textarea-min-height {
+    min-height: 120px !important;
+  }
+
+  .textarea-input-like {
+    --padding-top: 12px;
+    min-height: 32px !important;
+  }
+
+  .mn-character-count {
+    text-align: end;
+  }
+}

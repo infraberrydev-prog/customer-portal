@@ -238,30 +238,33 @@ const LogIn = () => {
                       }, 100); // Delay to allow DOM update
                     }}
                   />
+                </div>
+                <div
+                  className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                    notVerified ? "notVerified" : ""
+                  }`}
+                >
                   {!isOona ? (
-                    <>
-                      <div className="mn-divider vertical padded" />
-                      <div className="verify-contents">
-                        <div className="verify-content-title-desc dark">
-                          <div className="verify-content-title">
-                            Verify Your Account
-                          </div>
-                          <div className="verify-content-desc">
-                            Are you part of an organization but haven't verified
-                            your profile? Get started here.
-                          </div>
-                          <MNButton
-                            className="start-verify-btn ion-no-margin ion-no-padding"
-                            onClick={() => {
-                              goTo(ROUTES_URL.account.verify);
-                            }}
-                          >
-                            Start Verifying Account
-                          </MNButton>
+                    <div className="verify-contents">
+                      <div className="verify-content-title-desc dark">
+                        <div className="verify-content-title">
+                          Verify Your Account
                         </div>
+                        <div className="verify-content-desc">
+                          Haven’t verified your profile yet? Get started here.
+                        </div>
+                        <MNButton
+                          className="start-verify-btn ion-no-margin ion-no-padding"
+                          onClick={() => {
+                            goTo(ROUTES_URL.account.verify);
+                          }}
+                        >
+                          Start Verifying Account
+                        </MNButton>
                       </div>
-                    </>
+                    </div>
                   ) : (
+                    // </div>
                     ""
                   )}
                 </div>

@@ -4,7 +4,7 @@ import "./ProfileInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
-import { startCase } from "lodash";
+import { isEmpty, startCase } from "lodash";
 import { formatContactNumber } from "utils/global";
 import {
   formatCardNumber,
@@ -13,6 +13,7 @@ import {
 } from "utils/lib/common";
 import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
 import { iExclusionFields } from "types/Global/global";
+import { useWindowSize } from "react-use";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
@@ -20,14 +21,15 @@ const ProfileInfoWidget = () => {
     useExclusionFieldsBySubdomain();
   const isStatusActive =
     authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
-
+  const { width } = useWindowSize();
+  const isSmallDevice = width <= 380;
   const accountStatus = authUser?.profile?.statusDescription.toLowerCase();
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       {/* Member Photo & ID Section */}
       <div className="mn-flex column gap-16">
-        <div className="profile-headline">
+        <div className={`profile-headline ${isSmallDevice && "isSmallDevice"}`}>
           <div className="profile-photo-content">
             {isStatusActive && authUser?.biometrics?.faceBiometricsUrl ? (
               <IonImg
@@ -64,13 +66,55 @@ const ProfileInfoWidget = () => {
                   {startCase(accountStatus)}
                 </IonLabel>
               </div>
-              <div className="id-num-label">Mediflex ID:</div>
-              <div className="id-num-value">
-                {isStatusActive
-                  ? formatCardNumber(
-                      authUser?.profile?.cardInformation.cardNumber
-                    )
-                  : "-"}
+              <div
+                className={`${
+                  !isEmpty(authUser?.profile.referrerCode) &&
+                  "id-referrer-container"
+                }`}
+              >
+                <div
+                  className={`${
+                    !isEmpty(authUser?.profile.referrerCode) &&
+                    "id-num-referrer-code"
+                  }`}
+                >
+                  <div
+                    className={`id-num-label ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
+                    Mediflex ID:
+                  </div>
+                  <div
+                    className={`id-num-value ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
+                    {isStatusActive
+                      ? formatCardNumber(
+                          authUser?.profile?.cardInformation.cardNumber
+                        )
+                      : "-"}
+                  </div>
+                </div>
+                {!isEmpty(authUser?.profile.referrerCode) && (
+                  <div className={`id-num-referrer-code`}>
+                    <div
+                      className={`id-num-label ${
+                        isSmallDevice && "isSmallDevice"
+                      }`}
+                    >
+                      Authorized Representative Code:
+                    </div>
+                    <div
+                      className={`id-num-value ${
+                        isSmallDevice && "isSmallDevice"
+                      }`}
+                    >
+                      {isStatusActive ? authUser?.profile?.referrerCode : "-"}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
