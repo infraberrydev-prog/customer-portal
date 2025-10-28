@@ -69,6 +69,8 @@ const ROUTES_URL = {
     viewProduct: "/shop/:id1/:id2",
     bag: "/shop/view-bag",
     historyViewDetails: "/shop/history/view/details/:id",
+    checkout: "/shop/checkout",
+    paymentSuccess: "/shop/payment-success",
   },
   notAllowed: "/403",
   signUp: "/sign-up",
