@@ -33,7 +33,7 @@ const SearchField = ({ inputVal, onChange }: SearchFieldProps) => {
   // JSX
   return (
     <IonSearchbar
-      placeholder="Type ref no., recipient name or email"
+      placeholder="Search"
       className={`mn-search-input ${breakpoint}`}
       value={inputVal}
       onKeyDown={(e) => handleInputKeyValidation(e, inputValidators)}
