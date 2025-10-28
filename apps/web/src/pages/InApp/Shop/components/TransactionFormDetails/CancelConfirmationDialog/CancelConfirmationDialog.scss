@@ -1,0 +1,13 @@
+.cancel-confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  width: 400px;
+  text-align: center;
+  gap: 24px;
+  &.mobile,
+  &.tablet {
+    padding: 16px;
+    width: 100%;
+  }
+}

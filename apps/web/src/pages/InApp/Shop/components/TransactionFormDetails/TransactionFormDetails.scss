@@ -1,0 +1,19 @@
+.transaction-form-details-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  .center-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: unset;
+  }
+
+  &__contents {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+}

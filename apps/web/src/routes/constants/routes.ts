@@ -68,6 +68,7 @@ const ROUTES_URL = {
     viewBrand: "/shop/brand/:id",
     viewProduct: "/shop/:id1/:id2",
     bag: "/shop/view-bag",
+    historyViewDetails: "/shop/history/view/details/:id",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

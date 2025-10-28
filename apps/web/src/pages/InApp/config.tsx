@@ -41,6 +41,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.shop.viewBrand,
   ROUTES_URL.shop.viewProduct,
   ROUTES_URL.shop.bag,
+  ROUTES_URL.shop.historyViewDetails,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [

@@ -1,0 +1,12 @@
+.card-form-details-container {
+  &.product-form-details {
+    .product-img {
+      flex-shrink: 0;
+    }
+
+    .total-amt {
+      flex-wrap: wrap;
+      word-break: break-all;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+.transaction-action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #ffffff;
+  padding: 16px;
+  border: 1px solid #d6d7d8;
+  // For sticky layout
+  position: sticky;
+  bottom: 0;
+  margin: 0px -16px;
+
+  &.laptop {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+
+  ion-img {
+    flex-shrink: 0;
+  }
+}

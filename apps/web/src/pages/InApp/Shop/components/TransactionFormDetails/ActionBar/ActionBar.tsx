@@ -1,0 +1,89 @@
+import { IonImg, IonLabel } from "@ionic/react";
+import { shallow } from "zustand/shallow";
+
+import { MNButton } from "components/MNButton/MNButton";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useBreakpoint } from "utils/global";
+import { formatCurrency } from "utils/lib/common";
+
+import CancelConfirmationDialog from "../CancelConfirmationDialog/CancelConfirmationDialog";
+import { useTransactionFormStore } from "../transactionFormStore";
+
+import qrphImg from "assets/qrph.png";
+import "./ActionBar.scss";
+
+const ActionBar = () => {
+  const breakpoint = useBreakpoint();
+  const { showDialog, hideDialog } = useMNDialogStore();
+  const [order, mode] = useTransactionFormStore(
+    (store) => [store.order, store.mode],
+    shallow
+  );
+
+  return (
+    <div className={`transaction-action-bar ${breakpoint}`}>
+      <div className="mn-flex row end item-center gap-8 wrap no-shrink">
+        <div className="mn-flex row end item-center gap-8">
+          <IonLabel className="mn-text no-weight-16 medium">Total:</IonLabel>
+          <IonLabel className="mn-text no-weight-16 bold highlight">
+            {formatCurrency(order.total)}
+          </IonLabel>
+        </div>
+
+        <div className="mn-flex row end item-center gap-8">
+          {order.status === "Pending" && (
+            <MNButton
+              size="small"
+              fill="outline"
+              className="primary w-auto"
+              onClick={() => {
+                showDialog({
+                  hideCloseBtn: true,
+                  dialogComponent: (
+                    <CancelConfirmationDialog
+                      onConfirm={() => {
+                        // TODO: Need API integration
+                        // TODO: Should reflect the changes in the component
+                        console.log("Cancelled");
+
+                        showToast("success", {
+                          message: "Referral successfully cancelled",
+                          hideIcon: true,
+                        });
+                        hideDialog();
+                        // TODO: Change implementation to scroll during API integration
+                        window.scrollTo({
+                          top: 0,
+                          left: 0,
+                          behavior: "smooth",
+                        });
+                      }}
+                    />
+                  ),
+                });
+              }}
+            >
+              <IonLabel className="next-text">Cancel</IonLabel>
+            </MNButton>
+          )}
+          <MNButton size="small" color="primary w-auto">
+            <IonLabel className="previous-text">
+              {mode === "edit" ? "Proceed" : "Continue"}
+            </IonLabel>
+          </MNButton>
+        </div>
+      </div>
+
+      <div className="mn-flex row item-center gap-16">
+        <IonImg src={qrphImg} />
+        <IonLabel className="mn-key-text info">
+          A QR code will be generated. Open your bank or e-wallet app, scan the
+          code, and complete your payment.
+        </IonLabel>
+      </div>
+    </div>
+  );
+};
+
+export default ActionBar;

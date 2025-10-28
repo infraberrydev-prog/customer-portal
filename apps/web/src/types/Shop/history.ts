@@ -1,5 +1,5 @@
 export interface HistoryData {
-  refNo: string;
+  refNo: number;
   brand: string;
   recipientName: string;
   recipientEmail: string;
