@@ -171,7 +171,7 @@ const AdditionalInfo = () => {
       ) {
         const payload = {
           memberExternalID: memberProfileDetails.memberProfile.profile.id,
-          currentStepNumber: RENDER_PAGE.stepThree,
+          currentStepNumber: RENDER_PAGE.stepTwo,
           motherMaidenFirstName: formatToTitleCase(data.motherFirstName),
           motherMaidenMiddleName: formatToTitleCase(data.motherMiddleName),
           motherMaidenLastName: formatToTitleCase(data.motherLastName),
@@ -184,7 +184,7 @@ const AdditionalInfo = () => {
             queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
           });
           setAdditionalInfoDetails(data);
-          setCurrentSteps(RENDER_PAGE.stepFour);
+          setCurrentSteps(RENDER_PAGE.stepThree);
         }
         setFormLoading(false);
       }
@@ -258,11 +258,12 @@ const AdditionalInfo = () => {
     !isEmpty(watchForms.motherMiddleName) &&
     watchForms.personalEmail;
 
-  if (currentSteps !== RENDER_PAGE.stepThree) return;
+  if (currentSteps !== RENDER_PAGE.stepTwo) return;
   return (
     <div className={`step-2-card ${breakpoint}`}>
       <div className="form-title-desc dark">
-        <IonLabel className="form-title"> Member Profile Setup </IonLabel>
+        {/* <IonLabel className="form-title"> Member Profile Setup </IonLabel> */}
+        <IonLabel className="form-title"> Profile Setup </IonLabel>
         <IonLabel className="form-desc">
           Complete your additional information.
         </IonLabel>
@@ -293,7 +294,7 @@ const AdditionalInfo = () => {
           <MNButton
             fill="outline"
             color="primary"
-            onClick={() => setCurrentSteps(RENDER_PAGE.stepTwo)}
+            onClick={() => setCurrentSteps(RENDER_PAGE.stepOne)}
             isFormComponent
           >
             Previous
