@@ -16,6 +16,9 @@ import CardFormDetails from "../CardFormDetails";
 import "./ProductFormDetails.scss";
 
 import { TrashIcon } from "assets/index";
+import { useMNDialogStore } from "components/MNDialog/store";
+import RemoveItemDialog from "pages/InApp/Shop/Bag/RemoveItemDialog/RemoveItemDialog";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 const ProductFormDetails = () => {
   const [order, mode] = useTransactionFormStore(
@@ -23,6 +26,8 @@ const ProductFormDetails = () => {
     shallow
   );
   const [quantities, setQuantities] = useState<Record<number, number>>({});
+
+  const { showDialog, hideDialog } = useMNDialogStore();
 
   const isEditMode = mode === "edit";
 
@@ -132,7 +137,26 @@ const ProductFormDetails = () => {
                         color="medium"
                         fill="clear"
                         // TODO:
-                        onClick={() => console.log("delete")}
+                        onClick={() => {
+                          showDialog({
+                            hideCloseBtn: true,
+                            dialogComponent: (
+                              <RemoveItemDialog
+                                onConfirm={() => {
+                                  // TODO: Need API integration
+                                  // TODO: Should reflect the changes in the component
+                                  console.log("Removed");
+
+                                  showToast("success", {
+                                    message: "Item/s successfully removed.",
+                                    hideIcon: true,
+                                  });
+                                  hideDialog();
+                                }}
+                              />
+                            ),
+                          });
+                        }}
                       >
                         <TrashIcon />
                       </MNButton>
