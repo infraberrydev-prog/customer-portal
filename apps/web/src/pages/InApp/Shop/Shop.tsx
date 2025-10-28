@@ -20,6 +20,7 @@ import { brandsList } from "./dummy";
 import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { useSearchParams } from "react-router-dom";
 
 interface Tab {
   key: number;
@@ -34,13 +35,10 @@ const Shop = () => {
     { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
   ];
 
+  const [searchParams] = useSearchParams();
   const breakpoint = useBreakpoint();
-  const { 
-    setRenderPage, 
-    renderPage, 
-    updatedBrandsList, 
-    setUpdatedBrandsList 
-  } = useReferralsStore();
+  const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
+    useReferralsStore();
   const swiper = useRef<SwiperRef>(null);
   const { goTo } = useNavigateAnimation();
   const viewBag = () => goTo(ROUTES_URL.shop.bag);
@@ -48,6 +46,11 @@ const Shop = () => {
   const handleTabClick = (index: number) => {
     setRenderPage(index);
   };
+
+  useEffect(() => {
+    const toTab = Number(searchParams.get("renderPage"));
+    if (toTab) setRenderPage(toTab);
+  }, [searchParams]);
 
   useEffect(() => {
     if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
