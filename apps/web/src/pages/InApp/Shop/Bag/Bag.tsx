@@ -14,13 +14,16 @@ import RemoveItemDialog from "./RemoveItemDialog/RemoveItemDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { isEmpty } from "lodash";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 
 const BAG_ITEMS = [
-  { name: "Maxicare", quantity: 3 },
-  { name: "MetroDental", quantity: 1 },
+  { refNo: 1239128631781, name: "Maxicare", quantity: 3 },
+  { refNo: 1239128631786, name: "MetroDental", quantity: 1 },
 ];
 
 interface BagItem {
+  refNo: number;
   name: string;
   quantity: number;
 }
@@ -30,6 +33,7 @@ interface iBagItemsForm {
 }
 
 const Bag = () => {
+  const { goTo } = useNavigateAnimation();
   const [isManage, setIsManage] = useState<boolean>(false);
   const [bagItems, setBagItems] = useState<BagItem[]>(() => {
     const saved = localStorage.getItem("bagItems");
@@ -101,6 +105,10 @@ const Bag = () => {
     localStorage.setItem("bagItems", JSON.stringify(bagItems));
   }, [bagItems]); // to remove when API is ready
 
+  const handleRedirectToTransactionDetails = (id: number) => {
+    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
+  };
+
   const handleRemoveItems = () => {
     showDialog({
       dialogComponent: (
@@ -157,24 +165,33 @@ const Bag = () => {
                 </div>
               ) : (
                 bagItems.map((item, index) => (
-                  <div key={index} className="mn-flex row between bag-items">
-                    <div className="mn-flex row gap-8 item-center">
-                      {isManage && (
-                        <MNFormCheckbox
-                          {...addItem}
-                          name={`addItem_${index}`}
-                          className="bag-items-checkbox"
-                        />
-                      )}
-                      <SmallBag />
-                      <div className="bag-item-name">{item.name}</div>
+                  <MNButton
+                    key={index}
+                    className="bag-items"
+                    fill="outline"
+                    onClick={() => {
+                      handleRedirectToTransactionDetails(item.refNo);
+                    }}
+                  >
+                    <div className="mn-flex row between gap-32 w-full">
+                      <div className="mn-flex row gap-8 item-center">
+                        {isManage && (
+                          <MNFormCheckbox
+                            {...addItem}
+                            name={`addItem_${index}`}
+                            className="bag-items-checkbox"
+                          />
+                        )}
+                        <SmallBag />
+                        <div className="bag-item-name">{item.name}</div>
+                      </div>
+                      <div className="mn-flex row gap-16 item-center">
+                        <div className="bag-item-qty">{item.quantity}</div>
+                        <ArrowRight />
+                        {/* to edit once previous MR is merged */}
+                      </div>
                     </div>
-                    <div className="mn-flex row gap-16 item-center">
-                      <div className="bag-item-qty">{item.quantity}</div>
-                      <ArrowRight />
-                      {/* to edit once previous MR is merged */}
-                    </div>
-                  </div>
+                  </MNButton>
                 ))
               )}
             </div>

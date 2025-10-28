@@ -42,6 +42,7 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.shop.viewProduct,
   ROUTES_URL.shop.bag,
   ROUTES_URL.shop.historyViewDetails,
+  ROUTES_URL.shop.transactionDetails,
   ROUTES_URL.shop.checkout,
   ROUTES_URL.shop.paymentSuccess,
 ];
