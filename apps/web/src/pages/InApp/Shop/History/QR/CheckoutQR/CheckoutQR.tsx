@@ -35,18 +35,16 @@ const CheckoutQR = () => {
           Expires in <TransactionTimer cooldownTime={1000} />
         </span>
         <div>
-          <SampleCheckoutQR />
+          <SampleCheckoutQR
+            onClick={() => {
+              goTo(ROUTES_URL.shop.paymentSuccess);
+            }}
+          />
         </div>
         {/* to update once api is available */}
       </div>
       <div className={`mn-flex checkout-qr-button ${breakpoint}`}>
-        <MNButton
-          className="save-qr-btn"
-          fill="outline"
-          onClick={() => {
-            goTo(ROUTES_URL.shop.paymentSuccess);
-          }}
-        >
+        <MNButton className="save-qr-btn" fill="outline">
           <DownloadIcon />
           <div className="save-qr-btn-text">Save QR Code</div>
         </MNButton>
