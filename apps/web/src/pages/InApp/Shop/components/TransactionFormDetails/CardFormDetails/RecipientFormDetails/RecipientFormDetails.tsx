@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 import { IonLabel } from "@ionic/react";
 import { shallow } from "zustand/shallow";
@@ -8,17 +8,25 @@ import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormTextArea } from "components/forms/MNFormTextArea/MNFormTextArea";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 
-import { getFormProps } from "../../form";
+import { getFormProps, TransactionForm } from "../../form";
 import { useTransactionFormStore } from "../../transactionFormStore";
 import CardFormDetails from "../CardFormDetails";
 
 import "./RecipientFormDetails.scss";
+import { UseFormResetField } from "react-hook-form";
+import { useAuthStore } from "stores/global/auth";
+import { formatToTitleCase } from "utils/lib/common";
 
 interface RecipientFormDetailsProps {
   isGift: boolean;
+  resetField: UseFormResetField<TransactionForm>;
 }
 
-const RecipientFormDetails = ({ isGift }: RecipientFormDetailsProps) => {
+const RecipientFormDetails = ({
+  isGift,
+  resetField,
+}: RecipientFormDetailsProps) => {
+  const { authUser } = useAuthStore();
   const [order, mode] = useTransactionFormStore(
     (store) => [store.order, store.mode],
     shallow
@@ -28,6 +36,26 @@ const RecipientFormDetails = ({ isGift }: RecipientFormDetailsProps) => {
   const formProps = useMemo(() => {
     return getFormProps();
   }, []);
+
+  useEffect(() => {
+    if (isGift) {
+      const name = `${formatToTitleCase(
+        authUser?.profile?.personal?.firstName || ""
+      )} ${formatToTitleCase(authUser?.profile?.personal?.lastName || "")}`;
+      const currentAddress = authUser?.address?.currentAddress;
+      const fullAddress = `${currentAddress?.streetAddress || ""} ${
+        currentAddress?.barangay?.description || ""
+      } ${currentAddress?.cityMunicipality?.description || ""} ${
+        currentAddress?.province?.description || ""
+      } ${currentAddress?.zipCode || ""}`;
+      resetField("billingInfoName", {
+        defaultValue: name,
+      });
+      resetField("billingInfoAddress", {
+        defaultValue: fullAddress,
+      });
+    }
+  }, [isGift, authUser]);
 
   return (
     <CardFormDetails className="gap-16 recipient-form-details">
@@ -73,7 +101,7 @@ const RecipientFormDetails = ({ isGift }: RecipientFormDetailsProps) => {
 
       <div className="mn-flex column gap-8">
         {isEditMode ? (
-          <MNFormInput {...formProps.billingInfoNameField} />
+          <MNFormInput {...formProps.billingInfoNameField} disabled={isGift} />
         ) : (
           <MNKeyValuePair
             keyText="Name"
@@ -82,7 +110,10 @@ const RecipientFormDetails = ({ isGift }: RecipientFormDetailsProps) => {
           />
         )}
         {isEditMode ? (
-          <MNFormTextArea {...formProps.billingInfoAddressField} />
+          <MNFormTextArea
+            {...formProps.billingInfoAddressField}
+            disabled={isGift}
+          />
         ) : (
           <MNKeyValuePair
             keyText="Address"

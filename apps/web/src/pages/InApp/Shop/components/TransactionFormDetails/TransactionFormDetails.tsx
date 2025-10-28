@@ -59,7 +59,7 @@ const TransactionFormDetails = ({
     mode: "all",
     reValidateMode: "onChange",
   });
-  const { watch, handleSubmit } = useFormMethods;
+  const { watch, handleSubmit, resetField } = useFormMethods;
   const watchCheckGiftField = watch("checkGift");
   const formValues = watch();
   const isFormValid =
@@ -85,7 +85,10 @@ const TransactionFormDetails = ({
     >
       {!isEditMode && order.status === "Pending" && <PendingBanner />}
       <ProductFormDetails />
-      <RecipientFormDetails isGift={watchCheckGiftField} />
+      <RecipientFormDetails
+        isGift={watchCheckGiftField}
+        resetField={resetField}
+      />
       {!isFinishedOrder ? (
         <ActionBar />
       ) : (
