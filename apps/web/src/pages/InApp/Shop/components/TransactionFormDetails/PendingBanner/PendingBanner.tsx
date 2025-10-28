@@ -4,6 +4,7 @@ import { shallow } from "zustand/shallow";
 
 import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
 
+import TransactionTimer from "../../TransactionTimer/TransactionTimer";
 import { useTransactionFormStore } from "../transactionFormStore";
 
 import "./PendingBanner.scss";
@@ -18,7 +19,7 @@ const PendingBanner = () => {
         message={
           <>
             You haven’t completed the checkout process for this item/s. Order
-            will close in <span className="timer">{order.timer}</span>
+            will close in <TransactionTimer cooldownTime={order.timer} />
           </>
         }
         status="warning"

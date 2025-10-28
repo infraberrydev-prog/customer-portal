@@ -5,6 +5,7 @@ import { useBreakpoint } from "utils/global";
 import { formatCurrency } from "utils/lib/common";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import TransactionTimer from "pages/InApp/Shop/components/TransactionTimer/TransactionTimer";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
@@ -30,7 +31,9 @@ const CheckoutQR = () => {
         </div>
       </div>
       <div className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
-        <div>Insert timer here</div> {/* to update once component is merged */}
+        <span>
+          Expires in <TransactionTimer cooldownTime={1000} />
+        </span>
         <div>
           <SampleCheckoutQR />
         </div>

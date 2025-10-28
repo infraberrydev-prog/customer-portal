@@ -36,7 +36,7 @@ export const getOrderData = async ({ refNo }: { refNo: number }) => {
     refNo: orderData?.refNo,
     status: orderData?.status,
     type: orderData?.orderType,
-    timer: "00:15:10",
+    timer: 10,
     dateCompleted: "01-Oct-2025",
     dateCancelled: "01-Oct-2025",
     brand: orderData?.brand,
