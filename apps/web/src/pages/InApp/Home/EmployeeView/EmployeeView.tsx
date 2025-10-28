@@ -18,7 +18,7 @@ import { useMemberCardStore } from "./store";
 import { useLinkedIdStore } from "../PayorView/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { getDigitalId } from "services/auth";
-import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { CardTypes, iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { formatToTitleCase } from "utils/lib/common";
 import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
@@ -26,6 +26,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import HomeSlides from "./HomeSlides/HomeSlides";
+import { useReferralsStore } from "pages/InApp/Shop/store";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -97,6 +98,7 @@ const EmployeeView = () => {
   const payorData = usePayorData() as MemberDataForm[];
   const { setMemberCardDetails } = useMemberCardStore();
   const { linkedIds } = useLinkedIdStore();
+  const { updatedBrandsList, isUnlocked } = useReferralsStore();
 
   const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
 
@@ -162,10 +164,34 @@ const EmployeeView = () => {
       idCardType: item.idCardType,
       isVerified: item.isVerified,
     }));
+
+    // const referralCards = updatedBrandsList            // TODO: Preparation for refactoring after demo
+    //   ?.filter((brand) => brand.status === "active")
+    //   ?.map((brand) => ({
+    //     type: "ReferralCard" as CardTypes,
+    //     frontSrc: "",
+    //     backSrc: "",
+    //     isVerified: true,
+    //     brandName: brand.name,
+    // })) as iMNStackedCardDetails[] || [];
+
+    const referralCards = [{
+      type: "ReferralCard" as CardTypes,
+      frontSrc: "",
+      backSrc: "",
+      isVerified: true,
+      idCardType: "MetroDental",
+      brandName: "MetroDental",
+    }];
+
     // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
-    setStackCards([...memberCards, ...otherCards]);
+    if (isUnlocked) {
+      setStackCards([...referralCards, ...memberCards, ...otherCards]);
+    } else {
+      setStackCards([...memberCards, ...otherCards]);
+    }
     setMemberCardDetails(transformedData);
-  }, [linkedIds, transformedData]);
+  }, [linkedIds, transformedData, updatedBrandsList]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>

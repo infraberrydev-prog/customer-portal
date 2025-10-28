@@ -1,0 +1,103 @@
+.referral-card-content {
+  position: relative;
+  width: 100%;
+  //max-width: 250px;
+  //height: 100%;
+  min-height: 150px;
+  padding: 24px 25px 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 20px;
+  max-width: 250px;
+  background: linear-gradient(
+      122.45deg,
+      rgba(192, 202, 205, 0.765) 7.19%,
+      #e6eef1 47.94%,
+      #d5dfe27e 67.83%,
+      #fff 95.65%
+    ),
+    radial-gradient(
+      38.95% 44.81% at 75.38% 57.71%,
+      rgba(217, 224, 226, 0.5) 0%,
+      rgba(255, 255, 255, 0.5) 70%
+    );
+
+  box-shadow: 0px 3.27px 3.27px 0px #00000026;
+
+  border: 1px solid #60656d;
+
+  .member-name {
+    color: #21272a;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .widget-member-id-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 2;
+    .id-card-number-name-cntnr {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+      .member-id-name {
+        color: #21272a;
+        font-size: 12px;
+        font-weight: 700;
+        max-height: 20px;
+        overflow: auto;
+      }
+    }
+
+    .member-id-company-name {
+      color: #21272a;
+      font-size: 8px;
+      font-weight: 700;
+    }
+  }
+
+  .referral-img-bg {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: -3.27px -3.27px 0.55px 0px #0000001a inset,
+      3.27px 4.37px 0.55px 0px #ffffff66 inset;
+  }
+
+  .referral-img-container {
+    z-index: 2;
+    // padding-top: 8px;
+    .referral-img {
+      z-index: 2;
+      width: 64px;
+      &::part(image) {
+        width: 100%;
+        max-width: 120px;
+        max-height: 32px;
+        object-fit: contain;
+        object-position: left;
+      }
+    }
+  }
+
+  .referral-img-watermark {
+    position: absolute;
+    margin: auto;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    width: 50%;
+    opacity: 0.1;
+  }
+}
