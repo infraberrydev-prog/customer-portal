@@ -29,6 +29,7 @@ import Products from "pages/InApp/Shop/Catalog/Products/Products";
 import ViewProduct from "pages/InApp/Shop/Catalog/Products/ViewProduct/ViewProduct";
 import Bag from "pages/InApp/Shop/Bag/Bag";
 import HistoryViewDetails from "pages/InApp/Shop/History/HistoryViewDetails/HistoryViewDetails";
+import TransactionDetails from "pages/InApp/Shop/TransactionDetails/TransactionDetails";
 import QRSuccess from "pages/InApp/Shop/History/QR/QRSuccess/QRSuccess";
 import CheckoutQR from "pages/InApp/Shop/History/QR/CheckoutQR/CheckoutQR";
 
@@ -231,6 +232,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.shop.historyViewDetails,
               element: <HistoryViewDetails />,
+            },
+            {
+              path: ROUTES_URL.shop.transactionDetails,
+              element: <TransactionDetails />,
             },
             {
               path: ROUTES_URL.shop.checkout,

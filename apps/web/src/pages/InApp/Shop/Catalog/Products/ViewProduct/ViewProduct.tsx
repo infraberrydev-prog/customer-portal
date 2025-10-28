@@ -23,14 +23,26 @@ const ViewProduct = () => {
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
 
-  const selectedBrand = updatedBrandsList.find((brand) => brand.name.toLowerCase() === id1?.toLowerCase());
-  const selectedProduct = selectedBrand?.products.find((product) => product.url.toLowerCase() === id2?.toLowerCase());
+  const handleRedirectToTransactionDetails = () => {
+    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
+  };
+
+  const selectedBrand = updatedBrandsList.find(
+    (brand) => brand.name.toLowerCase() === id1?.toLowerCase()
+  );
+  const selectedProduct = selectedBrand?.products.find(
+    (product) => product.url.toLowerCase() === id2?.toLowerCase()
+  );
 
   const relatedProducts: BrandDetails | undefined = selectedBrand
-  ? { ...selectedBrand, products: selectedBrand.products.filter(
-      (product) => product.url.toLowerCase() !== selectedProduct?.url.toLowerCase()
-    )
-  } : undefined;
+    ? {
+        ...selectedBrand,
+        products: selectedBrand.products.filter(
+          (product) =>
+            product.url.toLowerCase() !== selectedProduct?.url.toLowerCase()
+        ),
+      }
+    : undefined;
 
   useEffect(() => {
     setQuantity(1);
@@ -46,22 +58,33 @@ const ViewProduct = () => {
             className="mm-shop-products-back-btn"
             onClick={() => {
               setQuantity(1);
-              goTo(ROUTES_URL.shop.viewBrand.replace(":id", selectedBrand?.name || ""));
+              goTo(
+                ROUTES_URL.shop.viewBrand.replace(
+                  ":id",
+                  selectedBrand?.name || ""
+                )
+              );
             }}
           >
             <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
             Back
           </IonLabel>
         </div>
-        <div className={`mn-flex column gap-32 product-container ${breakpoint}`}>
+        <div
+          className={`mn-flex column gap-32 product-container ${breakpoint}`}
+        >
           <div className={`mn-flex row gap-32 product-wrapper ${breakpoint}`}>
             <div className="product-img-wrapper">
-              <IonImg src={selectedProduct?.image} className="product-img"/>
+              <IonImg src={selectedProduct?.image} className="product-img" />
             </div>
-            <div className="mn-flex column product-details">                    
-              <div className="product-price">{formatCurrency(String(selectedProduct?.price))}</div>
+            <div className="mn-flex column product-details">
+              <div className="product-price">
+                {formatCurrency(String(selectedProduct?.price))}
+              </div>
               <div className="product-name">{selectedProduct?.label}</div>
-              <div className="product-description">{selectedProduct?.description}</div>
+              <div className="product-description">
+                {selectedProduct?.description}
+              </div>
               <div className={`mn-flex row product-btn ${breakpoint}`}>
                 <MNInputStepper value={quantity} onChange={setQuantity} />
                 {isAddedToBag ? (
@@ -70,15 +93,15 @@ const ViewProduct = () => {
                     fill="outline"
                     isFormComponent
                   >
-                    <div className="mn-flex row gap-8 item-center add-bag"> 
-                      <IonIcon src={checkmarkOutline} /> 
+                    <div className="mn-flex row gap-8 item-center add-bag">
+                      <IonIcon src={checkmarkOutline} />
                       Add to bag
                     </div>
                   </MNButton>
-                ):(
+                ) : (
                   <MNButton
                     className="add-bag-btn"
-                    fill="solid" 
+                    fill="solid"
                     color="primary"
                     isFormComponent
                     onClick={() => {
@@ -89,26 +112,24 @@ const ViewProduct = () => {
                       setGoToBag(true);
                     }}
                   >
-                    <div className="mn-flex row gap-8 item-center add-bag"> 
-                      <IonImg src={AddBagIcon} /> 
+                    <div className="mn-flex row gap-8 item-center add-bag">
+                      <IonImg src={AddBagIcon} />
                       Add to bag
                     </div>
                   </MNButton>
-                )}           
+                )}
               </div>
             </div>
-          </div>           
+          </div>
           <div className={`product-benefits ${breakpoint}`}>
             <span className="title"> What You'll Get: </span>
             <div className="contents">
               {selectedProduct?.benefits.map((benefit, index) => {
                 return (
                   <li key={index} className="benefits-section">
-                    <ol className="benefit">
-                      {benefit}
-                    </ol>
+                    <ol className="benefit">{benefit}</ol>
                   </li>
-                )
+                );
               })}
             </div>
           </div>
@@ -120,17 +141,16 @@ const ViewProduct = () => {
       </div>
       {goToBag && (
         <div className="go-to-bag-footer">
-        <MNButton
-          className="go-to-bag-btn"
-          onClick={() => {
-          }}
-        >
-          Go to Bag
-        </MNButton>
-      </div>
+          <MNButton
+            className="go-to-bag-btn"
+            onClick={handleRedirectToTransactionDetails}
+          >
+            Go to Bag
+          </MNButton>
+        </div>
       )}
     </MNPageNavAnimation>
   );
 };
-  
+
 export default ViewProduct;

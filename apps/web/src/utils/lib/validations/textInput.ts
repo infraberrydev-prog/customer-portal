@@ -3,6 +3,7 @@ import { isControlKey } from "../common";
 type ValidationOptions = {
   allowedSymbols?: string; // extra literal symbols, e.g. ".,'&-"
   allowSpace?: boolean; // allow whitespace
+  allowNumeric?: boolean; // allow numbers
 };
 
 // Reusable configurations for common cases
@@ -14,6 +15,15 @@ export const InputValidators = {
     allowedSymbols: symbols,
     allowSpace,
   }),
+  alphaWithCustomSymbols: (
+    symbols: string,
+    allowSpace = true,
+    allowNumeric = false
+  ) => ({
+    allowedSymbols: symbols,
+    allowSpace,
+    allowNumeric,
+  }),
 };
 
 // Helper to safely escape regex special chars (like ., *, +, etc.)
@@ -24,10 +34,12 @@ const escapeRegex = (text: string) =>
 const createValidationRegex = ({
   allowedSymbols = "",
   allowSpace = false,
+  allowNumeric = true,
 }: ValidationOptions) => {
   const space = allowSpace ? "\\s" : "";
+  const numeric = allowNumeric ? "0-9" : "";
   const escapedSymbols = escapeRegex(allowedSymbols);
-  return new RegExp(`^[a-zA-ZñÑ0-9${space}${escapedSymbols}]+$`);
+  return new RegExp(`^[a-zA-ZñÑ${numeric}${space}${escapedSymbols}]+$`);
 };
 
 // Generic validator for key events

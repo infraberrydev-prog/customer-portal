@@ -10,8 +10,8 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useReferralsStore } from "../../store";
 import { MNButton } from "components/MNButton/MNButton";
-import { 
-  allowAlphaNumericWithSymbols, 
+import {
+  allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
 import { DEFAULT_MAX } from "utils/lib/validations";
@@ -51,7 +51,7 @@ const coveredCase = [
         className: "ion-no-padding ion-no-margin",
       },
     ],
-  }
+  },
 ];
 
 const price = [
@@ -74,7 +74,7 @@ const price = [
         className: "ion-no-padding ion-no-margin",
       },
     ],
-  }
+  },
 ];
 
 const sortProducts = [
@@ -89,12 +89,12 @@ const Products = () => {
   const { id } = useParams();
   const { goTo } = useNavigateAnimation();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const { 
-      // dataTable, 
-      // handleSetTableData, 
-      handleSetSearchValue, 
-      searchValue 
-    } = useMNTableUtil();
+  const {
+    // dataTable,
+    // handleSetTableData,
+    handleSetSearchValue,
+    searchValue,
+  } = useMNTableUtil();
   const {
     // page,
     // handleSetTotalPages,
@@ -106,29 +106,29 @@ const Products = () => {
     // handleNextPage,
     // handlePrevPage,
   } = useMNPagination();
-  const { updatedBrandsList, setUpdatedBrandsList, isUnlocked } = useReferralsStore();
-  const selectedBrand = updatedBrandsList.find((brand) => brand.name.toLowerCase() === id?.toLowerCase());
+  const { updatedBrandsList, setUpdatedBrandsList, isUnlocked } =
+    useReferralsStore();
+  const selectedBrand = updatedBrandsList.find(
+    (brand) => brand.name.toLowerCase() === id?.toLowerCase()
+  );
 
   useEffect(() => {
-    if (isUnlocked && 
-        selectedBrand && 
-        selectedBrand.status !== "active") {
+    if (isUnlocked && selectedBrand && selectedBrand.status !== "active") {
       const updatedList = updatedBrandsList.map((brand) =>
         brand.name.toLowerCase() === selectedBrand.name.toLowerCase()
           ? { ...brand, status: "active" }
           : brand
       );
-    
+
       setUpdatedBrandsList(updatedList);
     }
   }, [isUnlocked, selectedBrand, setUpdatedBrandsList]);
-  
 
   // const filteredProducts = brandsList.filter((brand) =>
   //   brand.name.toLowerCase().includes(searchValue.toLowerCase())
   // );
   // const hasResults = filteredProducts.length > 0;
-  
+
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current);
@@ -148,15 +148,16 @@ const Products = () => {
           {`${selectedBrand?.quantity} Products`}
         </div>
       </div>
-      <div className={`mn-status-container 
-        ${selectedBrand?.status === "locked" 
-          ? "deactivated" 
-          : selectedBrand?.status}
+      <div
+        className={`mn-status-container 
+        ${
+          selectedBrand?.status === "locked"
+            ? "deactivated"
+            : selectedBrand?.status
+        }
         brand`}
       >
-        {selectedBrand?.status === "locked" && (
-          <IonImg src={LockedShopIcon} />
-        )}
+        {selectedBrand?.status === "locked" && <IonImg src={LockedShopIcon} />}
         {selectedBrand?.status}
       </div>
     </div>
@@ -180,14 +181,18 @@ const Products = () => {
       sortOptions={sortProducts}
       bottomChkBoxList={price}
       hideDateRange={true}
-      onFilterSubmitted={(/*filters*/) => {
-        // setSelectedFilters?.(filters);
-        handleSetPage(1);
-      }}
-      handleSelectedSort={(/*sortOption*/) => {
-        // setSelectedSort(sortOption);
-        handleSetPage(1);
-      }}
+      onFilterSubmitted={
+        (/*filters*/) => {
+          // setSelectedFilters?.(filters);
+          handleSetPage(1);
+        }
+      }
+      handleSelectedSort={
+        (/*sortOption*/) => {
+          // setSelectedSort(sortOption);
+          handleSetPage(1);
+        }
+      }
       // onResetFilter={() => {setSelectedFilters(null);}}
       isFormatted
     />
@@ -200,19 +205,28 @@ const Products = () => {
           <IonLabel
             className="mm-shop-products-back-btn"
             onClick={() => {
-              goTo(ROUTES_URL.shop.index)
+              goTo(ROUTES_URL.shop.index);
             }}
           >
             <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
             Back
           </IonLabel>
-          <MNButton className="bag" fill="outline" size="medium">
+          <MNButton
+            className="bag"
+            fill="outline"
+            size="medium"
+            onClick={() => {
+              goTo(ROUTES_URL.shop.bag);
+            }}
+          >
             <ProductsIcon />
           </MNButton>
         </div>
         <div className="products-list-container">
           <div className="mn-flex column products-list-cntr">
-            {selectedBrand?.status !== "active" && <TrainingCard logo={selectedBrand?.logo || ""}/>}
+            {selectedBrand?.status !== "active" && (
+              <TrainingCard logo={selectedBrand?.logo || ""} />
+            )}
             {renderBrand}
             <div className={`mn-flex row products-search-filter ${breakpoint}`}>
               {renderSearchBar}
@@ -225,5 +239,5 @@ const Products = () => {
     </MNPageNavAnimation>
   );
 };
-  
+
 export default Products;
