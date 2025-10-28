@@ -5,7 +5,9 @@ import { shallow } from "zustand/shallow";
 import { MNButton } from "components/MNButton/MNButton";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import ROUTES_URL from "routes/constants/routes";
 import { useBreakpoint } from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { formatCurrency } from "utils/lib/common";
 
 import CancelConfirmationDialog from "../CancelConfirmationDialog/CancelConfirmationDialog";
@@ -21,16 +23,17 @@ interface ActionBarProps {
 }
 
 const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
+  const [order] = useTransactionFormStore((store) => [store.order], shallow);
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
-  const [order] = useTransactionFormStore((store) => [store.order], shallow);
+  const { goTo } = useNavigateAnimation();
 
   const handleProceed = () => {
-    console.log("Proceed");
+    goTo(ROUTES_URL.shop.checkout);
   };
 
   const handlePendingContinue = () => {
-    console.log("Continue");
+    goTo(ROUTES_URL.shop.checkout);
   };
 
   return (
