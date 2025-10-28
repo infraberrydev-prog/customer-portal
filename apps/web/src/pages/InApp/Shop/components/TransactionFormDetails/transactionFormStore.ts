@@ -1,7 +1,7 @@
 import { Order } from "types/Shop/order";
 import { createWithEqualityFn } from "zustand/traditional";
 
-type TransactionMode = "edit" | "view";
+export type TransactionMode = "edit" | "view";
 
 export interface State {
   mode: TransactionMode;

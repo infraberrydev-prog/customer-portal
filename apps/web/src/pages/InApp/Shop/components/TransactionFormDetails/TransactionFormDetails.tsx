@@ -12,13 +12,16 @@ import ActionBar from "./ActionBar/ActionBar";
 import ProductFormDetails from "./CardFormDetails/ProductFormDetails/ProductFormDetails";
 import RecipientFormDetails from "./CardFormDetails/RecipientFormDetails/RecipientFormDetails";
 import PendingBanner from "./PendingBanner/PendingBanner";
-import { useTransactionFormStore } from "./transactionFormStore";
+import {
+  TransactionMode,
+  useTransactionFormStore,
+} from "./transactionFormStore";
 
 import "./TransactionFormDetails.scss";
 
 interface TransactionFormDetailsProps {
   refNo: number;
-  // mode: Mode; // TODO: To handle form later in Process Referrals module
+  mode?: TransactionMode;
 }
 
 /**
@@ -27,11 +30,11 @@ interface TransactionFormDetailsProps {
  */
 const TransactionFormDetails = ({
   refNo,
-}: // mode, // TODO: To handle form later in Process Referrals module
-TransactionFormDetailsProps) => {
+  mode = "view",
+}: TransactionFormDetailsProps) => {
   const breakpoint = useBreakpoint();
-  const [setOrder, order, cleanUpStore] = useTransactionFormStore(
-    (store) => [store.setOrder, store.order, store.cleanUpStore],
+  const [setOrder, order, setMode, cleanUpStore] = useTransactionFormStore(
+    (store) => [store.setOrder, store.order, store.setMode, store.cleanUpStore],
     shallow
   );
 
@@ -47,8 +50,10 @@ TransactionFormDetailsProps) => {
   const isDataLoaded = !isLoading && !isRefetching;
   const isFinishedOrder =
     order.status === "Completed" || order.status === "Cancelled";
+  const isEditMode = mode === "edit";
 
   useEffect(() => {
+    setMode(mode);
     if (fetchedOrder) {
       setOrder(fetchedOrder);
     }
@@ -63,10 +68,10 @@ TransactionFormDetailsProps) => {
         <div
           className={`transaction-form-details-container__contents ${breakpoint}`}
         >
-          {order.status === "Pending" && <PendingBanner />}
+          {!isEditMode && order.status === "Pending" && <PendingBanner />}
           <ProductFormDetails />
           <RecipientFormDetails />
-          {!isFinishedOrder && <ActionBar />}
+          {(!isFinishedOrder || isEditMode) && <ActionBar />}
         </div>
       ) : // Loading UI
       !isDataLoaded ? (
