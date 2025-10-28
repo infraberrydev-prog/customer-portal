@@ -31,7 +31,9 @@ const CheckoutQR = () => {
         </div>
       </div>
       <div className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
-        Expires in <TransactionTimer cooldownTime={1000} />
+        <span>
+          Expires in <TransactionTimer cooldownTime={1000} />
+        </span>
         <div>
           <SampleCheckoutQR />
         </div>
