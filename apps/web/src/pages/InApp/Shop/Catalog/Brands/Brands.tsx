@@ -18,7 +18,7 @@ interface BrandsProps {
 const Brands = ({ data }: BrandsProps) => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-console.log("data: ", data);
+
   return (
     <div className="brands-list">
       <div className="mn-flex column brands-list-ctnr">
@@ -26,6 +26,9 @@ console.log("data: ", data);
           <div
             className={`mn-flex row between brands-list-body item-center ${breakpoint}`}
             key={index}
+            onClick={() => {
+              goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
+            }}
           >
             <div className={`mn-flex column brand-details ${breakpoint}`}>
               <div className={`brand-name ${breakpoint}`}>{brand.name}</div>
@@ -35,18 +38,9 @@ console.log("data: ", data);
             </div>
 
             {brand.status === "active" ? (
-              <ArrowRight 
-                onClick={() => {
-                  goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
-                }}
-              />
+              <ArrowRight />
             ) : (
-              <div 
-                className={`unlock-text ${breakpoint}`}
-                onClick={() => {
-                  goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
-                }}
-              >
+              <div className={`unlock-text ${breakpoint}`}>
                 Unlock now
               </div>
             )}

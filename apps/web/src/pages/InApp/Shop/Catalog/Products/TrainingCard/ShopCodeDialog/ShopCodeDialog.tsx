@@ -53,8 +53,8 @@ const ShopCodeDialog = () => {
                 What's a Shop Code?
               </IonLabel>
             </div>
-            <div>
-              Complete your signup to get your shop code. 
+            <div className="mn-content-text">
+              Complete your signup to get your <b>shop code</b>. 
               It lets you unlock the catalog and make your first referral.
             </div>
           </div>
@@ -86,19 +86,19 @@ const ShopCodeDialog = () => {
   } else if (authMultiplePolicy) {
     return (   
       <div className={`shop-code-dialog ${breakpoint}`}>
-        <div className="code-content">
+        <div className="code-content training">
           <div className="mn-flex column gap-8">
             <IonLabel className="mn-content-title">
               Training Link Sent
             </IonLabel>
           </div>
-          <div>
-            We’ve sent the instructions to 
-            {authMultiplePolicy[0].mediflexId.personalInfo.email}.
+          <div className="mn-content-text">
+            We’ve sent the instructions to {" "}
+            <b>{authMultiplePolicy[0].mediflexId.personalInfo.email}</b>.
             Please check to start the training.
           </div>
         </div>
-        <div className="action-btns">
+        <div className="action-btns training">
           <MNButton
             className="unlock-btn"
             fill="solid" 

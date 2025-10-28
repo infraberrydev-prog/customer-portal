@@ -41,9 +41,9 @@
 
         &.text {
           font-size: 18px;
+          margin: 8px 0;
           &.mobile {
-            font-size: 13px;
-            min-width: 190px;
+            font-size: 12px;
           }
           &.tablet {
             font-size: 15px;
@@ -52,6 +52,7 @@
 
         &.email {
           font-size: 14px;
+          margin-top: 8px;
           &.mobile {
             font-size: 9px;
           }

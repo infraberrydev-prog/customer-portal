@@ -36,7 +36,7 @@ const TrainingCard = ({ logo }: { logo: string }) => {
           >
             <div className="training-btn-content">
               {hasCode 
-                ? "Enter Chop Code" 
+                ? "Enter Shop Code" 
                 : "Request Training"
               }
               <IonIcon src={arrowForward} />

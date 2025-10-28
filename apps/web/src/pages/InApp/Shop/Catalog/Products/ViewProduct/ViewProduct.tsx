@@ -1,28 +1,29 @@
 import "./ViewProduct.scss";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useBreakpoint } from "utils/global";
 import { IonIcon, IonImg, IonLabel } from "@ionic/react";
 import { arrowBack, checkmarkOutline } from "ionicons/icons";
 import { AddBagIcon } from "assets/index";
 import { useParams } from "react-router-dom";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useReferralsStore } from "pages/InApp/Shop/store";
 import { MNButton } from "components/MNButton/MNButton";
+import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
 import { formatCurrency } from "utils/lib/common";
-import { brandsList } from "pages/InApp/Shop/dummy";
+import ProductList, { BrandDetails } from "../ProductList/ProductList";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import ROUTES_URL from "routes/constants/routes";
-import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
-import ProductList, { BrandDetails } from "../ProductList/ProductList";
 
 const ViewProduct = () => {
   const breakpoint = useBreakpoint();
   const { id1, id2 } = useParams();
   const { goTo } = useNavigateAnimation();
+  const { updatedBrandsList } = useReferralsStore();
   const [quantity, setQuantity] = useState(1);
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
 
-  const selectedBrand = brandsList.find((brand) => brand.name.toLowerCase() === id1?.toLowerCase());
+  const selectedBrand = updatedBrandsList.find((brand) => brand.name.toLowerCase() === id1?.toLowerCase());
   const selectedProduct = selectedBrand?.products.find((product) => product.url.toLowerCase() === id2?.toLowerCase());
 
   const relatedProducts: BrandDetails | undefined = selectedBrand
@@ -30,6 +31,12 @@ const ViewProduct = () => {
       (product) => product.url.toLowerCase() !== selectedProduct?.url.toLowerCase()
     )
   } : undefined;
+
+  useEffect(() => {
+    setQuantity(1);
+    setIsAddedToBag(false);
+    setGoToBag(false);
+  }, [id2]);
 
   return (
     <MNPageNavAnimation>
