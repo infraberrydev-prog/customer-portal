@@ -30,7 +30,11 @@
       }
     }
     &.laptop {
-      width: 370px;
+      max-width: 375px;
+      .searchbar-input-container {
+        width: 100%;
+        max-width: 375px;
+      }
     }
   }
 }

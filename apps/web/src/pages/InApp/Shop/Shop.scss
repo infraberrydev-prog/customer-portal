@@ -27,8 +27,8 @@
   }
 
   .shop-content {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto 1fr;
     gap: 16px;
     width: 100%;
 
