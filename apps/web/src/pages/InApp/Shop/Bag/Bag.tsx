@@ -18,7 +18,7 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 
 const BAG_ITEMS = [
-  { refNo: 1239128631781, name: "Maxicare", quantity: 3 },
+  { refNo: 1239128631781, name: "Maxicare", quantity: 12 },
   { refNo: 1239128631786, name: "MetroDental", quantity: 1 },
 ];
 
@@ -172,42 +172,47 @@ const Bag = () => {
                   />
                 </div>
               ) : (
-                bagItems.map((item, index) => (
-                  <MNButton
-                    key={index}
-                    className="bag-items"
-                    fill="outline"
-                    onClick={() =>
-                      !isManage
-                        ? handleRedirectToTransactionDetails(item.refNo)
-                        : setValue(
-                            `addItem_${index}`,
-                            !formValues[`addItem_${index}`]
-                          )
-                    }
-                  >
-                    <div className="mn-flex row between gap-32 w-full">
-                      <div className="bag-items-left">
-                        {isManage && (
-                          <div onClick={(e) => e.stopPropagation()}>
-                            <MNFormCheckbox
-                              {...addItem}
-                              name={`addItem_${index}`}
-                              className="bag-items-checkbox"
-                            />
-                          </div>
-                        )}
-                        <SmallBag />
-                        <div className="bag-item-name">{item.name}</div>
+                bagItems.map((item, index) => {
+                  const itemQuantity =
+                    item.quantity < 10 ? item.quantity : "9+";
+
+                  return (
+                    <MNButton
+                      key={index}
+                      className="bag-items"
+                      fill="outline"
+                      onClick={() =>
+                        !isManage
+                          ? handleRedirectToTransactionDetails(item.refNo)
+                          : setValue(
+                              `addItem_${index}`,
+                              !formValues[`addItem_${index}`]
+                            )
+                      }
+                    >
+                      <div className="mn-flex row between gap-32 w-full">
+                        <div className="bag-items-left">
+                          {isManage && (
+                            <div onClick={(e) => e.stopPropagation()}>
+                              <MNFormCheckbox
+                                {...addItem}
+                                name={`addItem_${index}`}
+                                className="bag-items-checkbox"
+                              />
+                            </div>
+                          )}
+                          <SmallBag />
+                          <div className="bag-item-name">{item.name}</div>
+                        </div>
+
+                        <div className="bag-items-right">
+                          <div className="bag-item-qty">{itemQuantity}</div>
+                          <ArrowRight />
+                        </div>
                       </div>
-                      <div className="bag-items-right">
-                        <div className="bag-item-qty">{item.quantity}</div>
-                        <ArrowRight />
-                        {/* to edit once previous MR is merged */}
-                      </div>
-                    </div>
-                  </MNButton>
-                ))
+                    </MNButton>
+                  );
+                })
               )}
             </div>
           </div>
