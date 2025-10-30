@@ -8,6 +8,9 @@
   justify-content: center;
   overflow: hidden;
   &.laptop {
+    .login-verify-card-cntnr {
+      padding: 0 24px;
+    }
     &.is-oona {
       .login-verify-cntnr {
         max-width: 500px;
