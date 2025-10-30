@@ -62,11 +62,7 @@ const Bag = () => {
       setIsManage(false);
       setValue("selectAll", false);
       bagItems.forEach((_, index) => {
-        setValue(`addItem_${index}`, false, {
-          shouldValidate: true,
-          shouldDirty: true,
-          shouldTouch: true,
-        });
+        resetCheckbox(index);
       });
     } else {
       setIsManage(true);
@@ -125,11 +121,7 @@ const Bag = () => {
             setBagItems(updatedItems);
             setValue("selectAll", false);
             bagItems.forEach((_, index) => {
-              setValue(`addItem_${index}`, false, {
-                shouldValidate: true,
-                shouldDirty: true,
-                shouldTouch: true,
-              });
+              resetCheckbox(index);
             });
             hideDialog();
             setIsManage(false);
@@ -138,6 +130,14 @@ const Bag = () => {
         />
       ),
       hideCloseBtn: true,
+    });
+  };
+
+  const resetCheckbox = (index: number) => {
+    setValue(`addItem_${index}`, false, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
     });
   };
 
