@@ -144,22 +144,28 @@ const Products = () => {
   const renderBrand = (
     <div className={`brand-container ${breakpoint}`}>
       <div className={`mn-flex column brand-details ${breakpoint}`}>
-        <div className={`brand-name ${breakpoint}`}>{selectedBrand?.name}</div>
-        <div className={`brand-qty ${breakpoint}`}>
-          {`${selectedBrand?.quantity} Products`}
-        </div>
-      </div>
-      <div
-        className={`mn-status-container 
+        <div className="mn-flex between brand-name-status">
+          <div className={`brand-name ${breakpoint}`}>
+            {selectedBrand?.name}
+          </div>
+          <div
+            className={`mn-status-container 
         ${
           selectedBrand?.status === "locked"
             ? "deactivated"
             : selectedBrand?.status
         }
         brand`}
-      >
-        {selectedBrand?.status === "locked" && <IonImg src={LockedShopIcon} />}
-        {selectedBrand?.status}
+          >
+            {selectedBrand?.status === "locked" && (
+              <IonImg src={LockedShopIcon} />
+            )}
+            {selectedBrand?.status}
+          </div>
+        </div>
+        <div className={`brand-subtext ${breakpoint}`}>
+          Complete your training to get your shop code and start referring.
+        </div>
       </div>
     </div>
   );
