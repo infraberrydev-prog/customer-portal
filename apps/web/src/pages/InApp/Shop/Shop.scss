@@ -26,18 +26,27 @@
     }
   }
 
+  .shop-tab-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin: 0px 2px;
+  }
+
   .shop-content {
     display: grid;
     grid-template-rows: auto 1fr;
     gap: 16px;
     width: 100%;
 
-    &.laptop {
-      border: solid 1px #d6d7d8;
-      border-radius: 12px;
-      background-color: #ffffff;
-      padding: 24px;
-      gap: 24px;
+    &:not(.dashboard) {
+      &.laptop {
+        border: solid 1px #d6d7d8;
+        border-radius: 12px;
+        background-color: #ffffff;
+        padding: 24px;
+        gap: 24px;
+      }
     }
   }
 
