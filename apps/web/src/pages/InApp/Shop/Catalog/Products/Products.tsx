@@ -164,7 +164,9 @@ const Products = () => {
           </div>
         </div>
         <div className={`brand-subtext ${breakpoint}`}>
-          Complete your training to get your shop code and start referring.
+          {isActive
+            ? "You’ve completed the training! The catalog is now active."
+            : "Complete your training to get your shop code and start referring."}
         </div>
       </div>
     </div>
