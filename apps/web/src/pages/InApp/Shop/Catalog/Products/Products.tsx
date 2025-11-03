@@ -111,6 +111,7 @@ const Products = () => {
   const selectedBrand = updatedBrandsList.find(
     (brand) => brand.name.toLowerCase() === id?.toLowerCase()
   );
+  const isActive = selectedBrand?.status === "active";
 
   useEffect(() => {
     if (isUnlocked && selectedBrand && selectedBrand.status !== "active") {
@@ -211,16 +212,18 @@ const Products = () => {
             <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
             Back
           </IonLabel>
-          <MNButton
-            className="bag"
-            fill="outline"
-            size="medium"
-            onClick={() => {
-              goTo(ROUTES_URL.shop.bag);
-            }}
-          >
-            <ProductsIcon />
-          </MNButton>
+          {isActive && (
+            <MNButton
+              className="bag"
+              fill="outline"
+              size="medium"
+              onClick={() => {
+                goTo(ROUTES_URL.shop.bag);
+              }}
+            >
+              <ProductsIcon />
+            </MNButton>
+          )}
         </div>
         <div className="products-list-container">
           <div className="mn-flex column products-list-cntr">
