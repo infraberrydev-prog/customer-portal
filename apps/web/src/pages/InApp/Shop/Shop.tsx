@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { IonButton } from "@ionic/react";
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 
 import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
@@ -25,7 +25,7 @@ import { useSearchParams } from "react-router-dom";
 interface Tab {
   key: number;
   label: string;
-  TabComponent: React.ComponentType;
+  TabComponent: React.ComponentType<{ updateSwiperHeight: () => void }>;
 }
 
 const Shop = () => {
@@ -40,6 +40,9 @@ const Shop = () => {
   const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
     useReferralsStore();
   const swiper = useRef<SwiperRef>(null);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
   const { goTo } = useNavigateAnimation();
   const viewBag = () => goTo(ROUTES_URL.shop.bag);
 
@@ -65,6 +68,12 @@ const Shop = () => {
       swiper.current.swiper.update();
     }
   }, [renderPage, swiper]);
+
+  const updateSwiperHeight = () => {
+    if (swiperInstance) {
+      swiperInstance.updateAutoHeight();
+    }
+  };
 
   // ====JSX
   return (
@@ -107,11 +116,12 @@ const Shop = () => {
             slidesPerView="auto"
             initialSlide={RENDER_PAGE.catalog}
             autoHeight={true}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <div className={`shop-tab-container ${breakpoint}`}>
-                  <TabComponent />
+                <div className={`mn-flex column gap-24 ${breakpoint}`}>
+                  <TabComponent updateSwiperHeight={updateSwiperHeight} />
                 </div>
               </SwiperSlide>
             ))}

@@ -1,9 +1,10 @@
-import { IonSearchbar } from "@ionic/react";
+import { IonSearchbar, IonSpinner } from "@ionic/react";
 import "./Catalog.scss";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import MNDataTableFilterV2, {
   iCategoryType,
+  iFilterForm,
 } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { useBreakpoint } from "utils/global";
 import Brands from "./Brands/Brands";
@@ -13,13 +14,22 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import { useReferralsStore } from "../store";
+import { CatalogsData, iGetCatalogListParams } from "types/Shop/catalog";
+import { useQuery } from "@tanstack/react-query";
+import { getCatalogList } from "services/shop/catalog";
+import { iApiResponse } from "types/Global/global";
+import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
+import { useEffect, useState } from "react";
+// import { useReferralsStore } from "../store";
 
 // const brandsList = [
 //   { name: "MetroDental", quantity: 3, status: "locked" },
 //   { name: "MyHealth", quantity: 6, status: "active" },
 //   { name: "Maxicare", quantity: 2, status: "active" },
 // ];
+interface CatalogProps {
+  updateSwiperHeight?: () => void;
+}
 
 const statusType = [
   {
@@ -44,16 +54,48 @@ const sortAlpha = [
   { label: "Alphabetical Z-A", value: "z-a" },
 ];
 
-const Catalog = () => {
+const Catalog = ({ updateSwiperHeight }: CatalogProps) => {
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const breakpoint = useBreakpoint();
-  const { updatedBrandsList } = useReferralsStore();
+  const debouncedSearch = useDebouncedValue(searchValue, 500);
+  const [filterData, setFilterData] = useState<iFilterForm | null>(null);
+  const [sortValue, setSortValue] = useState<string | null>(null);
 
-  const filteredBrands = updatedBrandsList.filter((brand) =>
-    brand.name.toLowerCase().includes(searchValue.toLowerCase())
-  );
-  const hasResults = filteredBrands.length > 0;
-  
+  const buildParams = () => {
+    const params: iGetCatalogListParams = { name: debouncedSearch };
+
+    // if (filterData) {
+    //   if (filterData.statusTypes?.includes("active")) params.isUnlocked = true;
+    //   if (filterData.statusTypes?.includes("locked")) params.isUnlocked = false;
+    // }
+
+    if (sortValue === "a-z" || sortValue === "z-a") {
+      params.sortBy = "name";
+      params.sortOrder = sortValue === "a-z" ? "ASC" : "DESC";
+    }
+
+    return params;
+  };
+  const { data: catalogsResponse, isFetching } = useQuery<
+    iApiResponse<CatalogsData>
+  >({
+    queryKey: ["GET_CATALOGS", debouncedSearch, filterData, sortValue],
+    queryFn: () => getCatalogList(buildParams()),
+    retry: 0,
+    refetchOnWindowFocus: false,
+  });
+
+  const catalogs = catalogsResponse?.data.catalogs ?? [];
+  const hasResults = catalogs.length > 0;
+
+  useEffect(() => {
+    if (updateSwiperHeight) {
+      setTimeout(() => {
+        updateSwiperHeight();
+      }, 0);
+    }
+  }, [catalogs, isFetching]);
+
   return (
     <div className={`catalog-page`}>
       <div className="mn-flex column gap-24">
@@ -72,15 +114,23 @@ const Catalog = () => {
           <MNDataTableFilterV2
             topChkBoxList={statusType}
             sortOptions={sortAlpha}
-            onFilterSubmitted={() => {}}
-            handleSelectedSort={() => {}}
-            onResetFilter={() => {}}
+            onFilterSubmitted={(data) => setFilterData(data)}
+            handleSelectedSort={(val) => setSortValue(val)}
+            onResetFilter={() => {
+              setFilterData(null);
+              setSortValue(null);
+            }}
             hideDateRange
             isFormatted
           />
         </div>
-        {hasResults ? (
-          <Brands data={filteredBrands} />
+
+        {isFetching ? (
+          <div className="mn-flex item-center spinner">
+            <IonSpinner color="primary" />
+          </div>
+        ) : hasResults ? (
+          <Brands data={catalogs} />
         ) : (
           <div className="brands-no-results">
             <MNNoResultsAvailable

@@ -3,16 +3,10 @@ import "./Brands.scss";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
-
-interface Brand {
-  name: string;
-  quantity: number;
-  status: string;
-}
+import { Catalog } from "types/Shop/catalog";
 
 interface BrandsProps {
-  data: Brand[];
-  searchValue?: string;
+  data: Catalog[];
 }
 
 const Brands = ({ data }: BrandsProps) => {
@@ -22,10 +16,10 @@ const Brands = ({ data }: BrandsProps) => {
   return (
     <div className="brands-list">
       <div className="mn-flex column brands-list-ctnr">
-        {data.map((brand, index) => (
+        {data.map((brand) => (
           <div
             className={`mn-flex row between brands-list-body item-center ${breakpoint}`}
-            key={index}
+            key={brand.id}
             onClick={() => {
               goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
             }}
@@ -34,15 +28,13 @@ const Brands = ({ data }: BrandsProps) => {
               <div className={`brand-name ${breakpoint}`}>{brand.name}</div>
               <div
                 className={`brand-qty ${breakpoint}`}
-              >{`${brand.quantity} Products`}</div>
+              >{`${brand.productCount} Products`}</div>
             </div>
 
-            {brand.status === "active" ? (
+            {brand.isUnlocked ? (
               <ArrowRight />
             ) : (
-              <div className={`unlock-text ${breakpoint}`}>
-                Unlock now
-              </div>
+              <div className={`unlock-text ${breakpoint}`}>Unlock now</div>
             )}
           </div>
         ))}
