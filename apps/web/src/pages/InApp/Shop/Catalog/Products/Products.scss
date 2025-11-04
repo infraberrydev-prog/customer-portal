@@ -45,6 +45,8 @@
               font-size: 18px;
               color: #21272a;
               font-weight: 600;
+              white-space: normal;
+              word-break: break-word;
               &.tablet {
                 font-size: 16px;
               }
