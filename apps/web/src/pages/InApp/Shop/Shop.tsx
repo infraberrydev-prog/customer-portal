@@ -17,7 +17,7 @@ import "./Shop.scss";
 
 import { ProductsIcon } from "assets/index";
 import { brandsList } from "./dummy";
-import { isEmpty } from "lodash";
+import { isEmpty, keyBy } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useSearchParams } from "react-router-dom";
@@ -42,6 +42,9 @@ const Shop = () => {
   const swiper = useRef<SwiperRef>(null);
   const { goTo } = useNavigateAnimation();
   const viewBag = () => goTo(ROUTES_URL.shop.bag);
+
+  const tabsByKey = keyBy(tabs, "key");
+  const currentTab = tabsByKey[renderPage] ?? "";
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
@@ -79,7 +82,9 @@ const Shop = () => {
             <ProductsIcon />
           </MNButton>
         </div>
-        <div className={`shop-content ${breakpoint}`}>
+        <div
+          className={`shop-content ${currentTab.label.toLowerCase()} ${breakpoint}`}
+        >
           <div className="tabs">
             {tabs.map(({ key, label }) => (
               <IonButton
@@ -105,7 +110,7 @@ const Shop = () => {
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <div className={`mn-flex column gap-24 ${breakpoint}`}>
+                <div className={`shop-tab-container ${breakpoint}`}>
                   <TabComponent />
                 </div>
               </SwiperSlide>
