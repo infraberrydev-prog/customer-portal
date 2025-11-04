@@ -44,6 +44,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   isFormComponent?: boolean;
   isNewLetter?: boolean; // temp - dedicated for news letter input
   successMsg?: string;
+  errorMsg?: string;
   showOptionalMarker?: boolean;
   mask?: MaskitoOptions;
   customOnChange?: (value: string | null | undefined) => void;
@@ -81,6 +82,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     isFormComponent,
     isNewLetter,
     successMsg,
+    errorMsg,
     showOptionalMarker,
     mask,
     noInputChck,
@@ -104,9 +106,11 @@ export const MNFormInput = (props: MNFormInputProps) => {
   const breakpoint = useBreakpoint();
   const hasErrors = !!get(errors, name);
 
-  const errorMessage = !isEmpty(get(errors, `${name}.message`))
-    ? get(errors, `${name}.message`)
-    : "Input invalid";
+  const errorMessage = !isEmpty(errorMsg) ? 
+    errorMsg
+    : !isEmpty(get(errors, `${name}.message`))
+      ? get(errors, `${name}.message`)
+      : "Input invalid";
 
   const formLoading = useFormsStore((state) => state.formLoading);
 
