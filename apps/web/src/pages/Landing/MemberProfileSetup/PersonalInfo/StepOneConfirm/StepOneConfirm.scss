@@ -34,6 +34,10 @@
           font-weight: 600;
           color: rgb(0, 0, 0);
         }
+        &.laptop,
+        &.tablet {
+          max-width: unset;
+        }
       }
     }
   }
