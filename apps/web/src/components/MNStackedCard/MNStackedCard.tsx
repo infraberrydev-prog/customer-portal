@@ -124,7 +124,7 @@ const MNStackedCard = ({ cards, data }: iMNStackedCard) => {
                             {authMultiplePolicy[0].mediflexId.personalInfo.nameOnCard?.toUpperCase()}
                           </IonLabel>
                         </div>        
-                        <IonLabel className="member-id-org-name">
+                        <IonLabel className="member-id-org-name rep">
                           AUTHORIZED REPRESENTATIVE
                         </IonLabel>
                       </div>
