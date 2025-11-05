@@ -21,11 +21,15 @@ import { isEmpty, keyBy } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useSearchParams } from "react-router-dom";
+import {
+  updateActiveTab,
+  useSwiperAutoHeight,
+} from "utils/hooks/useSwiperHelpers";
 
 interface Tab {
   key: number;
   label: string;
-  TabComponent: React.ComponentType<{ updateSwiperHeight: () => void }>;
+  TabComponent: React.ComponentType;
 }
 
 const Shop = () => {
@@ -62,18 +66,8 @@ const Shop = () => {
     if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
   }, brandsList);
 
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-      swiper.current.swiper.update();
-    }
-  }, [renderPage, swiper]);
-
-  const updateSwiperHeight = () => {
-    if (swiperInstance) {
-      swiperInstance.updateAutoHeight();
-    }
-  };
+  useSwiperAutoHeight(swiperInstance);
+  updateActiveTab(swiperInstance, renderPage);
 
   // ====JSX
   return (
@@ -121,7 +115,7 @@ const Shop = () => {
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
                 <div className={`mn-flex column gap-24 ${breakpoint}`}>
-                  <TabComponent updateSwiperHeight={updateSwiperHeight} />
+                  <TabComponent />
                 </div>
               </SwiperSlide>
             ))}

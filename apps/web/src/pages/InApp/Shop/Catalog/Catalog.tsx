@@ -19,17 +19,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
-import { useEffect, useState } from "react";
-// import { useReferralsStore } from "../store";
-
-// const brandsList = [
-//   { name: "MetroDental", quantity: 3, status: "locked" },
-//   { name: "MyHealth", quantity: 6, status: "active" },
-//   { name: "Maxicare", quantity: 2, status: "active" },
-// ];
-interface CatalogProps {
-  updateSwiperHeight?: () => void;
-}
+import { useState } from "react";
 
 const statusType = [
   {
@@ -54,7 +44,7 @@ const sortAlpha = [
   { label: "Alphabetical Z-A", value: "z-a" },
 ];
 
-const Catalog = ({ updateSwiperHeight }: CatalogProps) => {
+const Catalog = () => {
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const breakpoint = useBreakpoint();
   const debouncedSearch = useDebouncedValue(searchValue, 500);
@@ -87,14 +77,6 @@ const Catalog = ({ updateSwiperHeight }: CatalogProps) => {
 
   const catalogs = catalogsResponse?.data.catalogs ?? [];
   const hasResults = catalogs.length > 0;
-
-  useEffect(() => {
-    if (updateSwiperHeight) {
-      setTimeout(() => {
-        updateSwiperHeight();
-      }, 0);
-    }
-  }, [catalogs, isFetching]);
 
   return (
     <div className={`catalog-page`}>
