@@ -117,7 +117,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return options;
   }, [isOona]);
 
-  sortOptions = sortOptions ?? DEFAULT_SORT_OPTIONS;
+  sortOptions = !isEmpty(sortOptions) ? sortOptions : DEFAULT_SORT_OPTIONS;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
