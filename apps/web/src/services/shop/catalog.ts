@@ -1,11 +1,10 @@
 import { doGet, getRequestHeaders } from "src/api/api";
+import { CUSTOMER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-import { CatalogsData, iGetCatalogListParams } from "types/Shop/catalog";
-
-const CUSTOMER_API_URL = import.meta.env.VITE_CUSTOMER_API_URL;
+import { CatalogsData, GetCatalogListParams } from "types/Shop/catalog";
 
 export const getCatalogList = async (
-  params?: iGetCatalogListParams
+  params?: GetCatalogListParams
 ): Promise<iApiResponse<CatalogsData>> => {
   const url = new URL(`${CUSTOMER_API_URL}/catalogs-v2`);
 

@@ -18,7 +18,7 @@ export interface CatalogsData {
   total: number;
 }
 
-export interface iGetCatalogListParams {
+export interface GetCatalogListParams {
   catalog_id?: number;
   payorId?: number;
   isActive?: boolean;
@@ -26,5 +26,5 @@ export interface iGetCatalogListParams {
   name?: string;
   sortBy?: string;
   sortOrder?: string;
-  memberExternalId?: string;
+  memberExternalId: string;
 }

@@ -14,7 +14,7 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import { CatalogsData, iGetCatalogListParams } from "types/Shop/catalog";
+import { CatalogsData, GetCatalogListParams } from "types/Shop/catalog";
 import { useQuery } from "@tanstack/react-query";
 import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
@@ -55,7 +55,10 @@ const Catalog = () => {
   const { authUser } = useAuthStore();
 
   const buildParams = () => {
-    const params: iGetCatalogListParams = { name: debouncedSearch };
+    const params: GetCatalogListParams = {
+      name: debouncedSearch,
+      memberExternalId: authUser?.profile?.id || "",
+    };
 
     if (filterData?.statusTypes) {
       const types = filterData.statusTypes.split(",").filter(Boolean);
@@ -82,7 +85,6 @@ const Catalog = () => {
     queryFn: () =>
       getCatalogList({
         ...buildParams(),
-        memberExternalId: authUser?.profile?.id,
       }),
     retry: 0,
     refetchOnWindowFocus: false,
