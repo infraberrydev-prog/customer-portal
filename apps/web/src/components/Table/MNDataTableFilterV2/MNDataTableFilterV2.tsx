@@ -40,6 +40,12 @@ export interface iFilterForm {
 export interface iCategoryType {
   categoryFilterLabel: string;
   categoriesCheck: MNFormCheckboxProps[];
+  /** Optional explicit role for this category group. If provided, classification
+   * of checkbox names will use the role instead of legacy position-based logic.
+   * - 'claim' treats the group's checkbox names as claimTypes
+   * - 'status' treats the group's checkbox names as statusTypes
+   */
+  role?: "claim" | "status";
 }
 interface iMNDataTableFilterV2 {
   onFilterSubmitted: (data: iFilterForm | null) => void;
@@ -120,13 +126,32 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       const claimTypeList: string[] = [];
       const statusTypeList: string[] = [];
 
-      // Get all claim type names for checking
-      const claimTypeNames =
-        topChkBoxList?.[0].categoriesCheck.map((item) => item.name) || [];
+      // Determine classification of checkbox names. New behavior:
+      // - if any category group (top or bottom) provides a `role`, use roles
+      //   to classify names. This allows placing status groups at the top.
+      // - otherwise, preserve legacy behavior where the first group of
+      //   `topChkBoxList` represents claim types.
+
+      const allCategoryGroups: iCategoryType[] = [
+        ...(topChkBoxList || []),
+        ...(bottomChkBoxList || []),
+      ];
+
+      const hasRoles = allCategoryGroups.some((g) => !!g.role);
+
+      let claimTypeNames: string[] = [];
+
+      if (hasRoles) {
+        claimTypeNames = allCategoryGroups
+          .filter((g) => g.role === "claim")
+          .flatMap((g) => g.categoriesCheck.map((item) => item.name));
+      } else {
+        claimTypeNames =
+          topChkBoxList?.[0]?.categoriesCheck.map((item) => item.name) || [];
+      }
 
       Object.entries(filterData).forEach(([key, value]) => {
         if (key !== "dateFrom" && key !== "dateTo" && value) {
-          // Check if the key belongs to claim types
           if (claimTypeNames.includes(key)) {
             claimTypeList.push(key);
           } else {

@@ -22,6 +22,7 @@ export interface iGetCatalogListParams {
   catalog_id?: number;
   payorId?: number;
   isActive?: boolean;
+  locked?: boolean;
   name?: string;
   sortBy?: string;
   sortOrder?: string;

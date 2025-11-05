@@ -20,10 +20,12 @@ import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { useState } from "react";
+import { useAuthStore } from "stores/global/auth";
 
 const statusType = [
   {
     categoryFilterLabel: "Status",
+    role: "status",
     categoriesCheck: [
       {
         label: `Active`,
@@ -50,14 +52,21 @@ const Catalog = () => {
   const debouncedSearch = useDebouncedValue(searchValue, 500);
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
+  const { authUser } = useAuthStore();
 
   const buildParams = () => {
     const params: iGetCatalogListParams = { name: debouncedSearch };
 
-    // if (filterData) {
-    //   if (filterData.statusTypes?.includes("active")) params.isUnlocked = true;
-    //   if (filterData.statusTypes?.includes("locked")) params.isUnlocked = false;
-    // }
+    if (filterData?.statusTypes) {
+      const types = filterData.statusTypes.split(",").filter(Boolean);
+
+      const hasActive = types.includes("active");
+      const hasLocked = types.includes("locked");
+
+      if (hasActive && hasLocked) params.locked = undefined;
+      else if (hasActive) params.locked = false;
+      else if (hasLocked) params.locked = true;
+    }
 
     if (sortValue === "a-z" || sortValue === "z-a") {
       params.sortBy = "name";
@@ -70,7 +79,11 @@ const Catalog = () => {
     iApiResponse<CatalogsData>
   >({
     queryKey: ["GET_CATALOGS", debouncedSearch, filterData, sortValue],
-    queryFn: () => getCatalogList(buildParams()),
+    queryFn: () =>
+      getCatalogList({
+        ...buildParams(),
+        memberExternalId: authUser?.profile?.id,
+      }),
     retry: 0,
     refetchOnWindowFocus: false,
   });
