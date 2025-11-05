@@ -114,7 +114,7 @@ const Shop = () => {
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <div className={`mn-flex column gap-24 ${breakpoint}`}>
+                <div className={`shop-tab-container ${breakpoint}`}>
                   <TabComponent />
                 </div>
               </SwiperSlide>
