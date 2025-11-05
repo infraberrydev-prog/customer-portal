@@ -22,7 +22,7 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useSearchParams } from "react-router-dom";
 import {
-  updateActiveTab,
+  useUpdateActiveTab,
   useSwiperAutoHeight,
 } from "utils/hooks/useSwiperHelpers";
 
@@ -67,7 +67,7 @@ const Shop = () => {
   }, brandsList);
 
   useSwiperAutoHeight(swiperInstance);
-  updateActiveTab(swiperInstance, renderPage);
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   // ====JSX
   return (

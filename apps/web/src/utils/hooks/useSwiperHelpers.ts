@@ -40,11 +40,13 @@ export const useSwiperAutoHeight = (swiper: SwiperClass | null) => {
  * @param swiper - The Swiper instance reference
  * @param renderPage - The index of the target slide
  */
-export const updateActiveTab = (
+export const useUpdateActiveTab = (
   swiper: SwiperClass | null,
   renderPage: number
 ) => {
-  if (!swiper) return;
-  swiper.slideTo(renderPage);
-  swiper.update();
+  useEffect(() => {
+    if (!swiper) return;
+    swiper.slideTo(renderPage);
+    swiper.update();
+  }, [swiper, renderPage]);
 };
