@@ -260,7 +260,7 @@ const OverviewSummary = () => {
       >
         <div className="mn-flex gap-8 column">
           <MNKeyValuePair
-            className="row-item"
+            className={`row-item ${breakpoint}`}
             keyText="Personal Email Address"
             value={
               memberProfileDetails?.memberProfile.profile.personal.email ?? ""
@@ -326,7 +326,7 @@ const OverviewSummary = () => {
       >
         <div className="mn-flex gap-8 column">
           <MNKeyValuePair
-            className="row-item"
+            className={`row-item ${breakpoint}`}
             keyText="First Name"
             value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal
@@ -334,7 +334,7 @@ const OverviewSummary = () => {
             )}
           />
           <MNKeyValuePair
-            className="row-item"
+            className={`row-item ${breakpoint}`}
             keyText="Last Name"
             value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal
@@ -342,7 +342,7 @@ const OverviewSummary = () => {
             )}
           />
           <MNKeyValuePair
-            className="row-item middle-name"
+            className={`row-item ${breakpoint} middle-name`}
             keyText="Middle Name"
             value={formatToTitleCase(
               memberProfileDetails?.memberProfile.profile.personal

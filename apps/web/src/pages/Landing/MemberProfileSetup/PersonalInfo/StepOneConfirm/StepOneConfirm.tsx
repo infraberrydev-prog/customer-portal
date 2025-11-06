@@ -185,18 +185,18 @@ const StepOneConfirm = () => {
             {/* <div className="mn-flex gap-8 confirm-identity-column"> */}
             <div className="confirm-identity-column">
               <MNKeyValuePair
-                className="row-item"
+                className={`row-item ${breakpoint}`}
                 // keyText="Employee ID"
                 keyText="Employee Number"
                 value={employeeId}
               />
               <MNKeyValuePair
-                className="row-item"
+                className={`row-item ${breakpoint}`}
                 keyText="Organization Name"
                 value={organizationName}
               />
               <MNKeyValuePair
-                className="row-item"
+                className={`row-item ${breakpoint}`}
                 keyText="Position"
                 value={position}
               />
@@ -206,7 +206,7 @@ const StepOneConfirm = () => {
                 value={dateHired}
               />
               <MNKeyValuePair
-                className="row-item"
+                className={`row-item ${breakpoint}`}
                 keyText="Work Email Address"
                 value={workEmailAddress}
               />

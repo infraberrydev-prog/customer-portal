@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { IonButton } from "@ionic/react";
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 
 import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
@@ -17,10 +17,14 @@ import "./Shop.scss";
 
 import { ProductsIcon } from "assets/index";
 import { brandsList } from "./dummy";
-import { isEmpty } from "lodash";
+import { isEmpty, keyBy } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useSearchParams } from "react-router-dom";
+import {
+  useUpdateActiveTab,
+  useSwiperAutoHeight,
+} from "utils/hooks/useSwiperHelpers";
 
 interface Tab {
   key: number;
@@ -40,8 +44,14 @@ const Shop = () => {
   const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
     useReferralsStore();
   const swiper = useRef<SwiperRef>(null);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
   const { goTo } = useNavigateAnimation();
   const viewBag = () => goTo(ROUTES_URL.shop.bag);
+
+  const tabsByKey = keyBy(tabs, "key");
+  const currentTab = tabsByKey[renderPage] ?? "";
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
@@ -56,12 +66,8 @@ const Shop = () => {
     if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
   }, brandsList);
 
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-      swiper.current.swiper.update();
-    }
-  }, [renderPage, swiper]);
+  useSwiperAutoHeight(swiperInstance);
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   // ====JSX
   return (
@@ -79,7 +85,9 @@ const Shop = () => {
             <ProductsIcon />
           </MNButton>
         </div>
-        <div className={`shop-content ${breakpoint}`}>
+        <div
+          className={`shop-content ${currentTab.label.toLowerCase()} ${breakpoint}`}
+        >
           <div className="tabs">
             {tabs.map(({ key, label }) => (
               <IonButton
@@ -102,10 +110,11 @@ const Shop = () => {
             slidesPerView="auto"
             initialSlide={RENDER_PAGE.catalog}
             autoHeight={true}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <div className={`mn-flex column gap-24 ${breakpoint}`}>
+                <div className={`shop-tab-container ${breakpoint}`}>
                   <TabComponent />
                 </div>
               </SwiperSlide>

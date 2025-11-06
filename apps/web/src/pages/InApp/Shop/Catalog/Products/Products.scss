@@ -4,7 +4,7 @@
   width: 100%;
   height: 100%;
   padding: 24px;
-  
+
   .products-list-header {
     display: flex;
     flex-direction: row;
@@ -32,9 +32,6 @@
       gap: 24px;
 
       .brand-container {
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
         background-color: #ffffff;
         border-radius: 12px;
         padding: 16px;
@@ -43,54 +40,71 @@
 
         .brand-details {
           gap: 8px;
-          .brand-name {
-            font-size: 16px;
-            color: #21272a;
-            font-weight: 700;
+          .brand-name-status {
+            .brand-name {
+              font-size: 18px;
+              color: #21272a;
+              font-weight: 600;
+              white-space: normal;
+              word-break: break-word;
+              &.tablet {
+                font-size: 16px;
+              }
+              &.mobile {
+                font-size: 14px;
+              }
+            }
           }
-          .brand-qty {
+
+          .brand-subtext {
             color: #60656d;
-            font-weight: 500;
-            font-size: 14px;           
+            font-weight: 400;
+            font-size: 16px;
+            &.tablet {
+              font-size: 14px;
+            }
+            &.mobile {
+              font-size: 12px;
+            }
+          }
+
+          .mn-status-container {
+            &.brand {
+              height: fit-content;
+              padding: 0px 10px;
+              font-size: 14px;
+              font-weight: 600;
+              display: flex;
+              flex-direction: row;
+              gap: 4px;
+            }
           }
         }
-  
-        .mn-status-container {
-          &.brand {
-            height: fit-content;
-            padding: 0px 10px;
-            font-size: 14px;
-            font-weight: 600;
-            display: flex;
-            flex-direction: row;
-            gap: 4px;
-          }
-        }
-      }
-    }
-
-    .mn-flex.row.products-search-filter {
-      gap: 12px;
-      justify-content: flex-start;
-
-      &.mobile,
-      &.tablet {
-        flex-direction: column;
       }
 
-      .mn-dt-sort-filter-container {
-        background-color: #ffffff;
-        margin: unset;
-      }
-      .mn-search-input {
-        margin: unset;
-        padding: unset;
-        width: auto;
+      .mn-flex.row.products-search-filter {
+        gap: 12px;
+        justify-content: flex-start;
 
         &.mobile,
         &.tablet {
-          .searchbar-input-container {
-            width: 100%;
+          flex-direction: column;
+        }
+
+        .mn-dt-sort-filter-container {
+          background-color: #ffffff;
+          margin: unset;
+        }
+        .mn-search-input {
+          margin: unset;
+          padding: unset;
+          width: auto;
+
+          &.mobile,
+          &.tablet {
+            .searchbar-input-container {
+              width: 100%;
+            }
           }
         }
       }

@@ -111,7 +111,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return options;
   }, [isOona]);
 
-  sortOptions = sortOptions ?? DEFAULT_SORT_OPTIONS;
+  sortOptions = !isEmpty(sortOptions) ? sortOptions : DEFAULT_SORT_OPTIONS;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -120,9 +120,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       const claimTypeList: string[] = [];
       const statusTypeList: string[] = [];
 
-      // Get all claim type names for checking
+      // Get all claim type names for checking (preserves existing behavior)
       const claimTypeNames =
         topChkBoxList?.[0].categoriesCheck.map((item) => item.name) || [];
+
+      // // Determine selected checkbox keys (exclude date fields)
+      const selectedKeys = Object.keys(filterData).filter(
+        (key) => key !== "dateFrom" && key !== "dateTo" && !!filterData[key]
+      );
 
       Object.entries(filterData).forEach(([key, value]) => {
         if (key !== "dateFrom" && key !== "dateTo" && value) {
@@ -140,12 +145,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
         dateTo: filterData.dateTo || "",
         claimTypes: claimTypeList.join(","),
         statusTypes: statusTypeList.join(","),
+        selectedKeys,
       };
 
-      if (onFilterSubmitted) {
-        onFilterSubmitted(!isEmpty(filterData) ? payload : null);
-      }
+      onFilterSubmitted(
+        !isEmpty(filterData) ? (payload as unknown as iFilterForm) : null
+      );
     }
+
     setOpenFilter(false);
   };
 

@@ -111,6 +111,7 @@ const Products = () => {
   const selectedBrand = updatedBrandsList.find(
     (brand) => brand.name.toLowerCase() === id?.toLowerCase()
   );
+  const isActive = selectedBrand?.status === "active";
 
   useEffect(() => {
     if (isUnlocked && selectedBrand && selectedBrand.status !== "active") {
@@ -143,22 +144,30 @@ const Products = () => {
   const renderBrand = (
     <div className={`brand-container ${breakpoint}`}>
       <div className={`mn-flex column brand-details ${breakpoint}`}>
-        <div className={`brand-name ${breakpoint}`}>{selectedBrand?.name}</div>
-        <div className={`brand-qty ${breakpoint}`}>
-          {`${selectedBrand?.quantity} Products`}
-        </div>
-      </div>
-      <div
-        className={`mn-status-container 
+        <div className="mn-flex between brand-name-status">
+          <div className={`brand-name ${breakpoint}`}>
+            {selectedBrand?.name}
+          </div>
+          <div
+            className={`mn-status-container 
         ${
           selectedBrand?.status === "locked"
             ? "deactivated"
             : selectedBrand?.status
         }
         brand`}
-      >
-        {selectedBrand?.status === "locked" && <IonImg src={LockedShopIcon} />}
-        {selectedBrand?.status}
+          >
+            {selectedBrand?.status === "locked" && (
+              <IonImg src={LockedShopIcon} />
+            )}
+            {selectedBrand?.status}
+          </div>
+        </div>
+        <div className={`brand-subtext ${breakpoint}`}>
+          {isActive
+            ? "You’ve completed the training! The catalog is now active."
+            : "Complete your training to get your shop code and start referring."}
+        </div>
       </div>
     </div>
   );
@@ -211,16 +220,18 @@ const Products = () => {
             <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />
             Back
           </IonLabel>
-          <MNButton
-            className="bag"
-            fill="outline"
-            size="medium"
-            onClick={() => {
-              goTo(ROUTES_URL.shop.bag);
-            }}
-          >
-            <ProductsIcon />
-          </MNButton>
+          {isActive && (
+            <MNButton
+              className="bag"
+              fill="outline"
+              size="medium"
+              onClick={() => {
+                goTo(ROUTES_URL.shop.bag);
+              }}
+            >
+              <ProductsIcon />
+            </MNButton>
+          )}
         </div>
         <div className="products-list-container">
           <div className="mn-flex column products-list-cntr">

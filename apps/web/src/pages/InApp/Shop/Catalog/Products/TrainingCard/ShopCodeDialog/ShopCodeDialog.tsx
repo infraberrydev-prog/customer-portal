@@ -41,6 +41,7 @@ const ShopCodeDialog = () => {
       ...DEFAULT_NAME_PATTERN("Shop Code"),
     },
     showRequiredMarker: true,
+    errorMsg: "Invalid Shop Code entered"
   };
 
   if (hasCode) {

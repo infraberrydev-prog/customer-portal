@@ -18,11 +18,11 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 
 const BAG_ITEMS = [
-  { refNo: 1239128631781, name: "Maxicare", quantity: 3 },
+  { refNo: 1239128631781, name: "Maxicare", quantity: 12 },
   { refNo: 1239128631786, name: "MetroDental", quantity: 1 },
 ];
 
-interface BagItem {
+interface BagItemsForm {
   refNo: number;
   name: string;
   quantity: number;
@@ -35,7 +35,7 @@ interface iBagItemsForm {
 const Bag = () => {
   const { goTo } = useNavigateAnimation();
   const [isManage, setIsManage] = useState<boolean>(false);
-  const [bagItems, setBagItems] = useState<BagItem[]>(() => {
+  const [bagItems, setBagItems] = useState<BagItemsForm[]>(() => {
     const saved = localStorage.getItem("bagItems");
     return saved ? JSON.parse(saved) : BAG_ITEMS;
   });
@@ -51,7 +51,7 @@ const Bag = () => {
   });
   const { setValue, watch } = useFormMethods;
   const formValues = watch();
-  const anySelected = BAG_ITEMS.some((_, index) =>
+  const anySelected = bagItems.some((_, index) =>
     Boolean(formValues?.[`addItem_${index}`])
   );
   const isRemoveDisabled = !anySelected;
@@ -61,12 +61,8 @@ const Bag = () => {
     if (isManage) {
       setIsManage(false);
       setValue("selectAll", false);
-      BAG_ITEMS.forEach((_, index) => {
-        setValue(`addItem_${index}`, false, {
-          shouldValidate: true,
-          shouldDirty: true,
-          shouldTouch: true,
-        });
+      bagItems.forEach((_, index) => {
+        resetCheckbox(index);
       });
     } else {
       setIsManage(true);
@@ -80,14 +76,14 @@ const Bag = () => {
       if (name === "selectAll") {
         const checked = Boolean(values.selectAll);
         isUpdating.current = true;
-        BAG_ITEMS.forEach((_, index) => setValue(`addItem_${index}`, checked));
+        bagItems.forEach((_, index) => setValue(`addItem_${index}`, checked));
         isUpdating.current = false;
         return;
       }
 
       if (!name?.startsWith("addItem_")) return;
 
-      const allChecked = BAG_ITEMS.every(
+      const allChecked = bagItems.every(
         (_, index) => values[`addItem_${index}`]
       );
       const selectAll = Boolean(values.selectAll);
@@ -99,7 +95,7 @@ const Bag = () => {
     });
 
     return () => subscription.unsubscribe();
-  }, [watch, setValue]);
+  }, [watch, setValue, bagItems]);
 
   useEffect(() => {
     localStorage.setItem("bagItems", JSON.stringify(bagItems));
@@ -123,6 +119,10 @@ const Bag = () => {
             ); // to update when API is ready
 
             setBagItems(updatedItems);
+            setValue("selectAll", false);
+            bagItems.forEach((_, index) => {
+              resetCheckbox(index);
+            });
             hideDialog();
             setIsManage(false);
             showToast("success", { message: "Item/s successfully removed." });
@@ -130,6 +130,14 @@ const Bag = () => {
         />
       ),
       hideCloseBtn: true,
+    });
+  };
+
+  const resetCheckbox = (index: number) => {
+    setValue(`addItem_${index}`, false, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
     });
   };
 
@@ -155,7 +163,7 @@ const Bag = () => {
               </div>
             </div>
 
-            <div className="bag-items-ctnr">
+            <div className="mn-flex column bag-items-ctnr">
               {isEmpty(bagItems) ? (
                 <div className="no-bag-items">
                   <MNNoDataAvailable
@@ -164,35 +172,47 @@ const Bag = () => {
                   />
                 </div>
               ) : (
-                bagItems.map((item, index) => (
-                  <MNButton
-                    key={index}
-                    className="bag-items"
-                    fill="outline"
-                    onClick={() => {
-                      handleRedirectToTransactionDetails(item.refNo);
-                    }}
-                  >
-                    <div className="mn-flex row between gap-32 w-full">
-                      <div className="mn-flex row gap-8 item-center">
-                        {isManage && (
-                          <MNFormCheckbox
-                            {...addItem}
-                            name={`addItem_${index}`}
-                            className="bag-items-checkbox"
-                          />
-                        )}
-                        <SmallBag />
-                        <div className="bag-item-name">{item.name}</div>
+                bagItems.map((item, index) => {
+                  const itemQuantity =
+                    item.quantity < 10 ? item.quantity : "9+";
+
+                  return (
+                    <MNButton
+                      key={index}
+                      className="bag-items"
+                      fill="outline"
+                      onClick={() =>
+                        !isManage
+                          ? handleRedirectToTransactionDetails(item.refNo)
+                          : setValue(
+                              `addItem_${index}`,
+                              !formValues[`addItem_${index}`]
+                            )
+                      }
+                    >
+                      <div className="mn-flex row between gap-32 w-full">
+                        <div className="bag-items-left">
+                          {isManage && (
+                            <div onClick={(e) => e.stopPropagation()}>
+                              <MNFormCheckbox
+                                {...addItem}
+                                name={`addItem_${index}`}
+                                className="bag-items-checkbox"
+                              />
+                            </div>
+                          )}
+                          <SmallBag />
+                          <div className="bag-item-name">{item.name}</div>
+                        </div>
+
+                        <div className="bag-items-right">
+                          <div className="bag-item-qty">{itemQuantity}</div>
+                          <ArrowRight />
+                        </div>
                       </div>
-                      <div className="mn-flex row gap-16 item-center">
-                        <div className="bag-item-qty">{item.quantity}</div>
-                        <ArrowRight />
-                        {/* to edit once previous MR is merged */}
-                      </div>
-                    </div>
-                  </MNButton>
-                ))
+                    </MNButton>
+                  );
+                })
               )}
             </div>
           </div>

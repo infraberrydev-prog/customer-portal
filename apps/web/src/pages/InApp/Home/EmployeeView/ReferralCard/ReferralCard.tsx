@@ -48,7 +48,7 @@ const ReferralCard = ({ data }: { data: ReferralCardDetails }) => {
             {data.name?.toUpperCase()}
           </IonLabel>
         </div>        
-        <IonLabel className="member-id-company-name">
+        <IonLabel className="member-id-company-name rep">
           AUTHORIZED REPRESENTATIVE
         </IonLabel>
       </div>

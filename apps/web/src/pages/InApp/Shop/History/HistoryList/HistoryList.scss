@@ -9,10 +9,16 @@
     &.tablet {
       .searchbar-input-container {
         width: 100%;
+        .searchbar-input.sc-ion-searchbar-md {
+          font-size: unset;
+        }
       }
     }
     &.laptop {
-      width: 370px;
+      .searchbar-input-container {
+        width: 100%;
+        max-width: 375px;
+      }
     }
   }
 
