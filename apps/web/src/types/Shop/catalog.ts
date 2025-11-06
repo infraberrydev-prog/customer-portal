@@ -30,3 +30,40 @@ export interface GetCatalogListParams {
 }
 
 export type CatalogStatus = "active" | "locked";
+
+export interface GetProductListParams {
+  catalogId?: number;
+  memberExternalId?: string;
+  sortBy?: string;
+  sortOrder?: string;
+  productId?: string;
+  productName?: string;
+  coveredCaseIds?: string;
+  priceRange?: string;
+}
+
+interface benefitsParams {
+  id: string;
+  description: string;
+}
+export interface ProductList {
+  id: string;
+  catalogId: string;
+  bannerLink: string;
+  name: string;
+  description: string;
+  unit_price: string;
+  createdAt: string;
+  createdBy: string;
+  isActive: boolean;
+  isDeleted: boolean;
+  benefits: benefitsParams[];
+  coveredCases: [];
+}
+
+export interface ProductListData {
+  catalogProducts: ProductList[];
+  total: number;
+  page: number;
+  limit: number;
+}

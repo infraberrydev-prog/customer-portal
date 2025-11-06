@@ -1,5 +1,5 @@
 import "./Products.scss";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef/*, useState*/ } from "react";
 import { useBreakpoint } from "utils/global";
 import { IonIcon, IonImg, IonLabel, IonSearchbar } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
@@ -17,9 +17,11 @@ import {
 import { DEFAULT_MAX } from "utils/lib/validations";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import MNDataTableFilterV2 from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import MNDataTableFilterV2/*, { iFilterForm }*/ from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import TrainingCard from "./TrainingCard/TrainingCard";
 import ProductList, { BrandDetails } from "./ProductList/ProductList";
+// import { useAuthStore } from "stores/global/auth";
+// import { GetProductListParams } from "types/Shop/catalog";
 
 const coveredCase = [
   {
@@ -89,12 +91,7 @@ const Products = () => {
   const { id } = useParams();
   const { goTo } = useNavigateAnimation();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const {
-    // dataTable,
-    // handleSetTableData,
-    handleSetSearchValue,
-    searchValue,
-  } = useMNTableUtil();
+  const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const {
     // page,
     // handleSetTotalPages,
@@ -140,6 +137,70 @@ const Products = () => {
       handleSetSearchValue(value ?? "");
     }, 500); // 500ms delay
   };
+
+  // const [filterData, setFilterData] = useState<iFilterForm | null>(null);
+  // const [sortValue, setSortValue] = useState<string | null>(null);
+  // const { authUser } = useAuthStore();
+
+  // const buildParams = () => {
+  //   const params: GetProductListParams = {
+  //     catalogId: number;
+  // memberExternalId?: string;
+  // sortBy?: string;
+  // sortOrder?: string;
+  // productId?: string;
+  // productName?: string;
+  // coveredCaseIds?: string;
+  // priceRange?: string;
+  //     name: debouncedSearch,
+  //     memberExternalId: authUser?.profile?.id || "",
+  //     locked: (filterData?.locked === "true"
+  //       ? true
+  //       : filterData?.locked === "false"
+  //       ? false
+  //       : filterData?.locked) as boolean | undefined,
+  //   };
+
+  //   if (sortValue === "a-z" || sortValue === "z-a") {
+  //     params.sortBy = "name";
+  //     params.sortOrder = sortValue === "a-z" ? "ASC" : "DESC";
+  //   }
+
+  //   return params;
+  // };
+  // const handleFilterSubmitted = (data: iFilterForm | null) => {
+  //   if (!data) {
+  //     setFilterData(null);
+  //     return;
+  //   }
+
+  //   const keys = data.selectedKeys ?? [];
+  //   const locked =
+  //     keys.includes("active") && keys.includes("locked")
+  //       ? undefined
+  //       : keys.includes("locked")
+  //       ? true
+  //       : keys.includes("active")
+  //       ? false
+  //       : undefined;
+
+  //   setFilterData({ ...data, locked } as unknown as iFilterForm);
+  // };
+
+  // const { data: catalogsResponse, isFetching } = useQuery<
+  //   iApiResponse<CatalogsData>
+  // >({
+  //   queryKey: ["GET_CATALOGS", debouncedSearch, filterData, sortValue],
+  //   queryFn: () =>
+  //     getCatalogList({
+  //       ...buildParams(),
+  //     }),
+  //   retry: 0,
+  //   refetchOnWindowFocus: false,
+  // });
+
+  // const catalogs = catalogsResponse?.data.catalogs ?? [];
+  // const hasResults = catalogs.length > 0;
 
   const renderBrand = (
     <div className={`brand-container ${breakpoint}`}>
