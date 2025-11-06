@@ -90,12 +90,8 @@ const statusType = [
 ] as iCategoryType[];
 
 const LoaTable = () => {
-  const { 
-    dataTable, 
-    handleSetTableData, 
-    handleSetSearchValue, 
-    searchValue 
-  } = useMNTableUtil();
+  const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
+    useMNTableUtil();
   const {
     page,
     handleSetTotalPages,
@@ -112,10 +108,10 @@ const LoaTable = () => {
   const { goTo } = useNavigateAnimation();
   const { authUser, userAllowedUrls } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const { 
-    setSelectedFilters, 
-    setSelectedSort, 
-    selectedSort, 
+  const {
+    setSelectedFilters,
+    setSelectedSort,
+    selectedSort,
     selectedFilters,
     setRequestedForId,
   } = useLoaTableStore();
@@ -123,7 +119,10 @@ const LoaTable = () => {
   const renderNoData = (
     <>
       <div className="mn-flex gap-8 column loa-no-data">
-        <MNNoDataAvailable icon={<NoLoaFound />} text="No LOA request available." />
+        <MNNoDataAvailable
+          icon={<NoLoaFound />}
+          text="No LOA request available."
+        />
       </div>
     </>
   );
@@ -255,7 +254,6 @@ const LoaTable = () => {
     <MNDataTableFilterV2
       topChkBoxList={coverageType}
       bottomChkBoxList={statusType}
-      hideDateRange
       onFilterSubmitted={(filters) => {
         // console.log(filters, "testFilters");
         setSelectedFilters?.(filters);

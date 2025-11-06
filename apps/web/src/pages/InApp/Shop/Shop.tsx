@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { IonButton } from "@ionic/react";
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 
 import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
@@ -21,6 +21,10 @@ import { isEmpty, keyBy } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
 import { useSearchParams } from "react-router-dom";
+import {
+  useUpdateActiveTab,
+  useSwiperAutoHeight,
+} from "utils/hooks/useSwiperHelpers";
 
 interface Tab {
   key: number;
@@ -40,6 +44,9 @@ const Shop = () => {
   const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
     useReferralsStore();
   const swiper = useRef<SwiperRef>(null);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
   const { goTo } = useNavigateAnimation();
   const viewBag = () => goTo(ROUTES_URL.shop.bag);
 
@@ -59,12 +66,8 @@ const Shop = () => {
     if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
   }, brandsList);
 
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-      swiper.current.swiper.update();
-    }
-  }, [renderPage, swiper]);
+  useSwiperAutoHeight(swiperInstance);
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   // ====JSX
   return (
@@ -107,6 +110,7 @@ const Shop = () => {
             slidesPerView="auto"
             initialSlide={RENDER_PAGE.catalog}
             autoHeight={true}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>

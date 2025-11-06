@@ -1,9 +1,10 @@
-import { IonSearchbar } from "@ionic/react";
+import { IonSearchbar, IonSpinner } from "@ionic/react";
 import "./Catalog.scss";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import MNDataTableFilterV2, {
   iCategoryType,
+  iFilterForm,
 } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import { useBreakpoint } from "utils/global";
 import Brands from "./Brands/Brands";
@@ -13,13 +14,13 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import { useReferralsStore } from "../store";
-
-// const brandsList = [
-//   { name: "MetroDental", quantity: 3, status: "locked" },
-//   { name: "MyHealth", quantity: 6, status: "active" },
-//   { name: "Maxicare", quantity: 2, status: "active" },
-// ];
+import { CatalogsData, GetCatalogListParams } from "types/Shop/catalog";
+import { useQuery } from "@tanstack/react-query";
+import { getCatalogList } from "services/shop/catalog";
+import { iApiResponse } from "types/Global/global";
+import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
+import { useState } from "react";
+import { useAuthStore } from "stores/global/auth";
 
 const statusType = [
   {
@@ -47,13 +48,63 @@ const sortAlpha = [
 const Catalog = () => {
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const breakpoint = useBreakpoint();
-  const { updatedBrandsList } = useReferralsStore();
+  const debouncedSearch = useDebouncedValue(searchValue, 500);
+  const [filterData, setFilterData] = useState<iFilterForm | null>(null);
+  const [sortValue, setSortValue] = useState<string | null>(null);
+  const { authUser } = useAuthStore();
 
-  const filteredBrands = updatedBrandsList.filter((brand) =>
-    brand.name.toLowerCase().includes(searchValue.toLowerCase())
-  );
-  const hasResults = filteredBrands.length > 0;
-  
+  const buildParams = () => {
+    const params: GetCatalogListParams = {
+      name: debouncedSearch,
+      memberExternalId: authUser?.profile?.id || "",
+      locked: (filterData?.locked === "true"
+        ? true
+        : filterData?.locked === "false"
+        ? false
+        : filterData?.locked) as boolean | undefined,
+    };
+
+    if (sortValue === "a-z" || sortValue === "z-a") {
+      params.sortBy = "name";
+      params.sortOrder = sortValue === "a-z" ? "ASC" : "DESC";
+    }
+
+    return params;
+  };
+  const handleFilterSubmitted = (data: iFilterForm | null) => {
+    if (!data) {
+      setFilterData(null);
+      return;
+    }
+
+    const keys = data.selectedKeys ?? [];
+    const locked =
+      keys.includes("active") && keys.includes("locked")
+        ? undefined
+        : keys.includes("locked")
+        ? true
+        : keys.includes("active")
+        ? false
+        : undefined;
+
+    setFilterData({ ...data, locked } as unknown as iFilterForm);
+  };
+
+  const { data: catalogsResponse, isFetching } = useQuery<
+    iApiResponse<CatalogsData>
+  >({
+    queryKey: ["GET_CATALOGS", debouncedSearch, filterData, sortValue],
+    queryFn: () =>
+      getCatalogList({
+        ...buildParams(),
+      }),
+    retry: 0,
+    refetchOnWindowFocus: false,
+  });
+
+  const catalogs = catalogsResponse?.data.catalogs ?? [];
+  const hasResults = catalogs.length > 0;
+
   return (
     <div className={`catalog-page`}>
       <div className="mn-flex column gap-24">
@@ -72,15 +123,23 @@ const Catalog = () => {
           <MNDataTableFilterV2
             topChkBoxList={statusType}
             sortOptions={sortAlpha}
-            onFilterSubmitted={() => {}}
-            handleSelectedSort={() => {}}
-            onResetFilter={() => {}}
+            onFilterSubmitted={handleFilterSubmitted}
+            handleSelectedSort={setSortValue}
+            onResetFilter={() => {
+              setFilterData(null);
+              setSortValue(null);
+            }}
             hideDateRange
             isFormatted
           />
         </div>
-        {hasResults ? (
-          <Brands data={filteredBrands} />
+
+        {isFetching ? (
+          <div className="mn-flex item-center spinner">
+            <IonSpinner color="primary" />
+          </div>
+        ) : hasResults ? (
+          <Brands data={catalogs} />
         ) : (
           <div className="brands-no-results">
             <MNNoResultsAvailable

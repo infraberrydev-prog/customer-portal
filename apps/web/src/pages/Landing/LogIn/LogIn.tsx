@@ -239,12 +239,13 @@ const LogIn = () => {
                     }}
                   />
                 </div>
-                <div
-                  className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                    notVerified ? "notVerified" : ""
-                  }`}
-                >
-                  {!isOona ? (
+
+                {!isOona && (
+                  <div
+                    className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                      notVerified ? "notVerified" : ""
+                    }`}
+                  >
                     <div className="verify-contents">
                       <div className="verify-content-title-desc dark">
                         <div className="verify-content-title">
@@ -263,11 +264,8 @@ const LogIn = () => {
                         </MNButton>
                       </div>
                     </div>
-                  ) : (
-                    // </div>
-                    ""
-                  )}
-                </div>
+                  </div>
+                )}
               </div>
             </SwiperSlide>
             <SwiperSlide>
