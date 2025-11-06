@@ -25,7 +25,6 @@ import { useAuthStore } from "stores/global/auth";
 const statusType = [
   {
     categoryFilterLabel: "Status",
-    role: "status",
     categoriesCheck: [
       {
         label: `Active`,
@@ -58,18 +57,12 @@ const Catalog = () => {
     const params: GetCatalogListParams = {
       name: debouncedSearch,
       memberExternalId: authUser?.profile?.id || "",
+      locked: (filterData?.locked === "true"
+        ? true
+        : filterData?.locked === "false"
+        ? false
+        : filterData?.locked) as boolean | undefined,
     };
-
-    if (filterData?.statusTypes) {
-      const types = filterData.statusTypes.split(",").filter(Boolean);
-
-      const hasActive = types.includes("active");
-      const hasLocked = types.includes("locked");
-
-      if (hasActive && hasLocked) params.locked = undefined;
-      else if (hasActive) params.locked = false;
-      else if (hasLocked) params.locked = true;
-    }
 
     if (sortValue === "a-z" || sortValue === "z-a") {
       params.sortBy = "name";
@@ -78,6 +71,25 @@ const Catalog = () => {
 
     return params;
   };
+  const handleFilterSubmitted = (data: iFilterForm | null) => {
+    if (!data) {
+      setFilterData(null);
+      return;
+    }
+
+    const keys = data.selectedKeys ?? [];
+    const locked =
+      keys.includes("active") && keys.includes("locked")
+        ? undefined
+        : keys.includes("locked")
+        ? true
+        : keys.includes("active")
+        ? false
+        : undefined;
+
+    setFilterData({ ...data, locked } as unknown as iFilterForm);
+  };
+
   const { data: catalogsResponse, isFetching } = useQuery<
     iApiResponse<CatalogsData>
   >({
@@ -111,8 +123,8 @@ const Catalog = () => {
           <MNDataTableFilterV2
             topChkBoxList={statusType}
             sortOptions={sortAlpha}
-            onFilterSubmitted={(data) => setFilterData(data)}
-            handleSelectedSort={(val) => setSortValue(val)}
+            onFilterSubmitted={handleFilterSubmitted}
+            handleSelectedSort={setSortValue}
             onResetFilter={() => {
               setFilterData(null);
               setSortValue(null);
