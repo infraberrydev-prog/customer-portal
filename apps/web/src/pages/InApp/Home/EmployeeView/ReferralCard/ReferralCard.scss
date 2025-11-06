@@ -12,21 +12,20 @@
   overflow: hidden;
   border-radius: 20px;
   max-width: 250px;
+  opacity: 100%;
   background: linear-gradient(
       122.45deg,
-      rgba(192, 202, 205, 0.765) 7.19%,
+      rgba(192, 202, 205, 1) 7.19%,
       #e6eef1 47.94%,
       #d5dfe27e 67.83%,
       #fff 95.65%
     ),
     radial-gradient(
       38.95% 44.81% at 75.38% 57.71%,
-      rgba(217, 224, 226, 0.5) 0%,
-      rgba(255, 255, 255, 0.5) 70%
+      rgba(217, 224, 226, 1) 0%,
+      rgba(255, 255, 255, 1) 70%
     );
-
   box-shadow: 0px 3.27px 3.27px 0px #00000026;
-
   border: 1px solid #60656d;
 
   .member-name {

@@ -19,17 +19,10 @@
     }
     &.stacked {
       position: absolute;
-      top: 25%;
-
-      &.has-referrals {
-        top: 25%;
-        transform: none;
-      }
-      &.no-referrals {
-        top: 35%;
-        transform: none;
-      }
+      top: 20%;
+      transform: none;
     }
+    
     .referral-card-container,
     .mediflex-card-content,
     .payor-card-content,

@@ -33,17 +33,17 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
   // const memberDataArray = data as MemberDataForm[];
   const { referralCard = [], memberCard, otherCard = [] } = cards[0] || {};
   const finalCards = [
-    ...otherCard,
-    ...(!isEmpty(memberCard?.payorCard) ? memberCard.payorCard : []),  
-    ...(!isEmpty(memberCard?.mediflexCard) ? [memberCard.mediflexCard] : []),
     ...(!isEmpty(referralCard) ? referralCard : []),
+    ...(!isEmpty(memberCard?.mediflexCard) ? [memberCard.mediflexCard] : []),
+    ...(!isEmpty(memberCard?.payorCard) ? memberCard.payorCard : []),  
+    ...otherCard,
   ];
 
   return (
     <div className="all-stacked-cards-container">
       <div
         className={`stacked-cards ${breakpoint} 
-                 ${cards.length > 1 && "stacked"}
+                 ${finalCards.length > 1 && "stacked"}
                  ${referralCard.length > 0 ? "has-referrals" : "no-referrals"}
                 `}
         onClick={() => {
@@ -58,10 +58,10 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
           });
         }}
       >
-        {finalCards.map((card, index) => {
+        {finalCards.slice(0, 3).map((card, index) => {
           const displayCard = card.type;
-          const stackIndex = cards.length - 1 - index;
-          const zIndex = index + 1;
+          const stackIndex = index;
+          const zIndex = finalCards.length - index;
           const topOffset = stackIndex * -10;
           const commonStyle = {
             zIndex,
