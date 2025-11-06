@@ -8,6 +8,7 @@ import { useReferralsStore } from "pages/InApp/Shop/store";
 interface ReferralCardDetails {
   name: string;
   brandName: string;
+  display: "stack" | "card";
 }
 
 const ReferralCard = ({ data }: { data: ReferralCardDetails }) => {
@@ -48,7 +49,7 @@ const ReferralCard = ({ data }: { data: ReferralCardDetails }) => {
             {data.name?.toUpperCase()}
           </IonLabel>
         </div>        
-        <IonLabel className="member-id-company-name rep">
+        <IonLabel className={`member-id-company-name rep`}>
           AUTHORIZED REPRESENTATIVE
         </IonLabel>
       </div>

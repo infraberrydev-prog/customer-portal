@@ -80,6 +80,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                     data={{
                       name: cardAppearance.nameOnCard ?? "",
                       brandName: cardAppearance.brandName ?? "",
+                      display: "stack",
                     }}
                   />
                 </div>

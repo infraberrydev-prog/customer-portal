@@ -87,6 +87,7 @@ const MNViewMemberCardDetails = ({
           data={{
             name: authMultiplePolicy[0].mediflexId.personalInfo.nameOnCard,
             brandName: currentCard?.brandName || "",
+            display: "card",
           }}
         />
       ):(

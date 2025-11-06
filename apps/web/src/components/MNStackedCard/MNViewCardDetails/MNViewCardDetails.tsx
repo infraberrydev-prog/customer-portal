@@ -105,12 +105,15 @@ const MNViewCardDetails = ({
       )
     } else if (currentCard.type === "ReferralCard") {
       const displayCard = currentCard as referralCards;
-      <ReferralCard
-        data={{
-          name: displayCard.nameOnCard,
-          brandName: displayCard.brandName || "",
-        }}
-      />
+      return (
+        <ReferralCard
+          data={{
+            name: displayCard.nameOnCard,
+            brandName: displayCard.brandName || "",
+            display: "card",
+          }}
+        />
+      )      
     }
   }
 
