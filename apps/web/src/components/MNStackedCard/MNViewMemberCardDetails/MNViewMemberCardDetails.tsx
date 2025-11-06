@@ -37,7 +37,7 @@ const MNViewMemberCardDetails = ({
   initialIndex,
 }: {
   cards: iMNStackedCardDetails[];
-  memberDataArray: MemberDataForm[];
+  memberDataArray: MemberDataForm[];   // TO DO: remove and refactor IdWidgetMultiplePolicy
   initialIndex?: number;
 }) => {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});

@@ -509,6 +509,7 @@ export interface iMultipleBenefitsInfo {
   coverageStartDate: string;
   coverageEndDate: string;
   plan: iMultiplePlanInfo;
+  accountNumber?: string;
   accountType: string;
   maximumCoverageLimit: string;
   principalName: string | null;
