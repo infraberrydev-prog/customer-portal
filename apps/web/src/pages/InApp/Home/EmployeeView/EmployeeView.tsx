@@ -20,7 +20,7 @@ import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useReferralsStore } from "pages/InApp/Shop/store";
 import { getDigitalId } from "services/auth";
-import { mediflexCard, payorCard, otherCards, referralCards, stackCards } from "./provider";
+import { MediflexCard, PayorCard, OtherCards, ReferralCards, StackCards } from "./provider";
 import { iPayorIdInfo } from "types/User/users";
 import { formatToTitleCase } from "utils/lib/common";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
@@ -94,7 +94,7 @@ const EmployeeView = () => {
   const { setMemberCardDetails } = useMemberCardStore();
   const { linkedIds } = useLinkedIdStore();
   const { updatedBrandsList } = useReferralsStore();
-  const [stackCards, setStackCards] = useState<stackCards[]>();
+  const [stackCards, setStackCards] = useState<StackCards[]>();
 
   const {
     error: errorUserId,
@@ -141,33 +141,33 @@ const EmployeeView = () => {
     const referralCards = updatedBrandsList
       ?.filter((brand) => brand.status === "active")
       ?.map((brand) => ({
-        brandName: brand.name,
-        nameOnCard: mediflex?.personalInfo.nameOnCard,
+        brandName: brand.name || "",
+        nameOnCard: mediflex?.personalInfo.nameOnCard || "",
         cardAssets: {
-          logo: brand.logo,
-          watermark: brand.logo,
-          background: mediflex?.cardBackground,
+          logo: brand.logo || "",
+          watermark: brand.logo || "",
+          background: mediflex?.cardBackground || "",
           thumbnail: "",
         },
         type: "ReferralCard" as CardTypes,
-    })) as referralCards[] || [];
+    })) as ReferralCards[] || [];
 
     const mediflexCard = mediflex && {
-      id: mediflex.personalInfo.externalId,
+      id: mediflex.personalInfo.externalId || "",
       nameOnCard: mediflex.personalInfo.nameOnCard || "",
-      firstName: authUser?.profile.personal.firstName,
-      middleName: authUser?.profile.personal.middleName,
-      lastName: authUser?.profile.personal.lastName,
-      suffix: authUser?.profile.personal.suffix,
-      cardNumber: mediflex.cardNumber,
-      gender: mediflex.personalInfo.gender,
-      dateOfBirth: mediflex.personalInfo.dateOfBirth,
-      currStreetAddress: mediflex.personalInfo.streetAddress,
-      currBarangay: mediflex.personalInfo.barangay,
-      currCityMunicipality: mediflex.personalInfo.cityMunicipality,
-      currProvince: mediflex.personalInfo.province,
-      emailAddress: mediflex.personalInfo.email,
-      mobileNumber: mediflex.personalInfo.mobileNo,
+      firstName: authUser?.profile.personal.firstName || "",
+      middleName: authUser?.profile.personal.middleName || "",
+      lastName: authUser?.profile.personal.lastName || "",
+      suffix: authUser?.profile.personal.suffix || "",
+      cardNumber: mediflex.cardNumber || "",
+      gender: mediflex.personalInfo.gender || "",
+      dateOfBirth: mediflex.personalInfo.dateOfBirth || "",
+      currStreetAddress: mediflex.personalInfo.streetAddress || "",
+      currBarangay: mediflex.personalInfo.barangay || "",
+      currCityMunicipality: mediflex.personalInfo.cityMunicipality || "",
+      currProvince: mediflex.personalInfo.province || "",
+      emailAddress: mediflex.personalInfo.email || "",
+      mobileNumber: mediflex.personalInfo.mobileNo || "",
       employmentCompany: authUser && authUser?.account && authUser?.account.name
         ? authUser?.account.name
         : "",
@@ -180,51 +180,51 @@ const EmployeeView = () => {
       emergencyName: mediflex.emergencyInfo.name || "",
       emergencyAddress: mediflex.emergencyInfo.address || "",
       emergencyMobileNumber: mediflex.emergencyInfo.mobileNo || "",
-      dateCreated: mediflex.dateIssued,
+      dateCreated: mediflex.dateIssued || "",
       isVerified: true,
-      idCardType: mediflex.type,
+      idCardType: mediflex.type || "",
       cardAsset: {
-        logo: mediflex.cardLogo,
-        background: mediflex.cardBackground,
+        logo: mediflex.cardLogo || "",
+        background: mediflex.cardBackground || "",
         watermark: "",
         thumbnail: "",
       },
       type: "MemberCard" as CardTypes,
-    } as mediflexCard;
+    } as MediflexCard;
   
     const payorCard = payors.map((p: iPayorIdInfo) => ({
-      id: p.memberInfo.externalId,
-      cardNumber: p.cardNumber,
-      gender: p.memberInfo.gender,
-      dateOfBirth: p.memberInfo.dateOfBirth,
+      id: p.memberInfo.externalId || "",
+      cardNumber: p.cardNumber || "",
+      gender: p.memberInfo.gender || "",
+      dateOfBirth: p.memberInfo.dateOfBirth || "",
       cardAsset: {
-        logo: p.cardLogo,
-        background: p.cardBackground,
+        logo: p.cardLogo || "",
+        background: p.cardBackground || "",
         watermark: "",
         thumbnail: "",
       },
-      dateCreated: p.dateIssued,
-      dateVerified: p.benefitsInformation?.statusMovementDate,
-      isVerified: p.benefitsInformation?.status === "A",
-      accountType: p.benefitsInformation?.accountType,
+      dateCreated: p.dateIssued || "",
+      dateVerified: p.benefitsInformation?.statusMovementDate || "",
+      isVerified: p.benefitsInformation?.status === "A" || "",
+      accountType: p.benefitsInformation?.accountType || "",
       accountNumber: p.benefitsInformation?.accountNumber || "", 
-      principalName: p.benefitsInformation?.principalName,
-      policyNumber: p.benefitsInformation?.policyNo,
-      nameOnCard: p.memberInfo.nameOnCard,
-      coverageStartDate: p.benefitsInformation?.coverageStartDate,
-      coverageEndDate: p.benefitsInformation?.coverageEndDate,
-      statusMovementDate: p.benefitsInformation?.statusMovementDate,
-      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit,
-      relationship: p.benefitsInformation?.relationship,
+      principalName: p.benefitsInformation?.principalName || "",
+      policyNumber: p.benefitsInformation?.policyNo || "",
+      nameOnCard: p.memberInfo.nameOnCard || "",
+      coverageStartDate: p.benefitsInformation?.coverageStartDate || "",
+      coverageEndDate: p.benefitsInformation?.coverageEndDate || "",
+      statusMovementDate: p.benefitsInformation?.statusMovementDate || "",
+      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit || "",
+      relationship: p.benefitsInformation?.relationship || "",
       dependents: p.benefitsInformation?.dependents || [],
-      plan: p.benefitsInformation?.plan,
-      idCardType: p.type,
-      status: p.benefitsInformation?.status,
+      plan: p.benefitsInformation?.plan || "",
+      idCardType: p.type || "",
+      status: p.benefitsInformation?.status || "",
       type: "MemberCard" as CardTypes,
-    })) as payorCard[];
+    })) as PayorCard[];
   
     const memberCardData = {
-      mediflexCard: (mediflexCard ?? {}) as mediflexCard,
+      mediflexCard: (mediflexCard ?? {}) as MediflexCard,
       payorCard: payorCard ?? [],
     };
 
@@ -238,9 +238,9 @@ const EmployeeView = () => {
         dateCreated: id.dateCreated || "",
         isVerified: !!id.isVerified,
         type: "OtherCard" as CardTypes,
-      })) as otherCards[] : [];
+      })) as OtherCards[] : [];
 
-    const fullStack: stackCards = {
+    const fullStack: StackCards = {
       referralCard: referralCards || [],
       memberCard: memberCardData,
       otherCard: otherCards || [],

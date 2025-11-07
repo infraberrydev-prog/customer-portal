@@ -1,12 +1,12 @@
-import "./PayorCard.scss";
+import "./PayorCardView.scss";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { IonIcon, IonImg, IonLabel } from "@ionic/react";
+import { IonIcon, IonLabel } from "@ionic/react";
 import { eyeOffOutline, eyeOutline, personCircleOutline } from "ionicons/icons";
 import { MediflexWatermark, MedilinkSmallLogo } from "assets/index";
 import { isEmpty } from "lodash";
 import { isPlanCancelled } from "utils/lib/planUtils";
-import { payorCard } from "pages/InApp/Home/EmployeeView/provider";
+import { PayorCard } from "pages/InApp/Home/EmployeeView/provider";
 import { formatCardNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
@@ -17,10 +17,10 @@ import Logo from "assets/logo.svg";
 
 const APP_URL = import.meta.env.VITE_APP_URL;
 
-const PayorCard = ({
+const PayorCardView = ({
   card,
 }:{
-  card: payorCard,
+  card: PayorCard,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const toggleVisibility = () => {
@@ -29,45 +29,40 @@ const PayorCard = ({
   
   const frontView = (
     <>
-      <div className="mn-vmc-card-front">
-        <div className="mn-vmc-card-info">
-          <div className="mn-vmc-personal-card-info">
-            <div className="mn-vmc-details-header">
-              <IonImg
-                className="mn-vmc-img-company"
-                src={card.cardAsset.logo}
-              />
-              <div className="mn-vmc-card-info-content">
+      <div className="mn-vcd-card-front">
+        <div className="mn-vcd-card-info">
+          <div className="mn-vcd-personal-card-info">
+            <div className="mn-vcd-header">
+              <div className="mn-vcd-card-info-content">
                 <div className="photo-cntr">
                   <IonIcon
                     icon={personCircleOutline}
-                    className="mn-vmc-img-photo"
-                    style={{ color: "#DCDEE2" }}
+                    className="mn-vcd-img-photo default"
                   />
-                  <MediflexWatermark className="mn-vmc-watermark" />
+                  <MediflexWatermark className="mn-vcd-watermark" />
                 </div>
               </div>
             </div>
-            <IonLabel className="mn-vmc-member-name">
+            <IonLabel className="mn-vcd-member-name">
               {formatToTitleCase(card.nameOnCard)}
             </IonLabel>
-            <IonLabel className="mn-vmc-member-id">
+            <IonLabel className="mn-vcd-member-id">
               <span>
                 {isVisible
                   ? formatCardNumber(card.cardNumber || "")
                   : maskNumber(card.cardNumber || "")}
               </span>
               <IonIcon
-                className="mn-vmc-member-eye-icon"
+                className="mn-vcd-member-eye-icon"
                 onClick={toggleVisibility}
                 icon={isVisible ? eyeOutline : eyeOffOutline}
               />
             </IonLabel>
-            <IonLabel className="mn-vmc-member-id-label">Card Number</IonLabel>
+            <IonLabel className="mn-vcd-member-id-label">Card Number</IonLabel>
           </div>
         </div>
-        <div className="mn-vmc-details-body">
-          <div className="mn-vmc-qr-card">
+        <div className="mn-vcd-body-header">
+          <div className="mn-vcd-qr-card">
             <QRCodeSVG
               value={`${APP_URL}${ROUTES_URL.member.certificate
                 .replace(/^\//, "")
@@ -81,7 +76,7 @@ const PayorCard = ({
               size={200}
             ></QRCodeSVG>
           </div>
-          <IonLabel className="mn-vmc-details-title">
+          <IonLabel className="mn-vcd-title">
             Member Information
           </IonLabel>
           <div className="mn-flex fields">
@@ -96,8 +91,8 @@ const PayorCard = ({
             </div>
           </div>
         </div>
-        <div className="mn-vmc-details-body">
-          <IonLabel className="mn-vmc-details-title">
+        <div className="mn-vcd-body">
+          <IonLabel className="mn-vcd-title">
             Benefits Information
           </IonLabel>
           {card.idCardType.toLowerCase() === "oona" || IS_DEMO ? (
@@ -324,13 +319,13 @@ const PayorCard = ({
   );
 
   return (
-    <div className="mn-main-vmc-details-cntr">
-      <div className={`mn-vmc-bg-pattern`} />
+    <div className="mn-main-vcd-details-cntr payor">
+      <div className={`mn-vcd-bg-pattern`} />
       {frontView}
-      <div className="mn-vmc-details-footer">
+      <div className="mn-vcd-footer">
         <MedilinkSmallLogo className="verified-icon" />
-        <IonLabel className="mn-vmc-member-id-label">
-          <span className="mn-vmc-label">Date Issued</span>
+        <IonLabel className="mn-vcd-member-id-label">
+          <span className="mn-vcd-label">Date Issued</span>
           {dayjs(card.dateCreated).isValid()
             ? dayjs(card.dateCreated).format(DEFAULT_DATE_FORMAT)
             : "-"}
@@ -340,4 +335,4 @@ const PayorCard = ({
   );
 };
 
-export default PayorCard;
+export default PayorCardView;

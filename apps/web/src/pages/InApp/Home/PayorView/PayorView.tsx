@@ -26,7 +26,7 @@ import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import { getDigitalId } from "services/auth";
 import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
 import { formatToTitleCase } from "utils/lib/common";
-import { mediflexCard, otherCards, payorCard, stackCards } from "../EmployeeView/provider";
+import { MediflexCard, OtherCards, PayorCard, StackCards } from "../EmployeeView/provider";
 import { iPayorIdInfo } from "types/User/users";
 import {
   IdCard,
@@ -129,12 +129,6 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
   },
 ];
 
-// const DEFAULT_CARD = [
-//   {
-//     type: "MemberCard",
-//   },
-// ] as iMNStackedCardDetails[];
-
 const PayorView = () => {
   const {
     authUser,
@@ -151,7 +145,7 @@ const PayorView = () => {
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
-  const [stackCards, setStackCards] = useState<stackCards[]>();
+  const [stackCards, setStackCards] = useState<StackCards[]>();
 
   const {
     error: errorUserIdPayor,
@@ -215,38 +209,38 @@ const PayorView = () => {
     const payors = resDigitalId && resDigitalId.payorId || [];
   
     const payorCard = payors.map((p: iPayorIdInfo) => ({
-      id: p.memberInfo.externalId,
-      cardNumber: p.cardNumber,
-      gender: p.memberInfo.gender,
-      dateOfBirth: p.memberInfo.dateOfBirth,
+      id: p.memberInfo.externalId || "",
+      cardNumber: p.cardNumber || "",
+      gender: p.memberInfo.gender || "",
+      dateOfBirth: p.memberInfo.dateOfBirth || "",
       cardAsset: {
-        logo: p.cardLogo,
-        background: p.cardBackground,
+        logo: p.cardLogo || "",
+        background: p.cardBackground || "",
         watermark: "",
         thumbnail: "",
       },
-      dateCreated: p.dateIssued,
-      dateVerified: p.benefitsInformation?.statusMovementDate,
-      isVerified: p.benefitsInformation?.status === "A",
-      accountType: p.benefitsInformation?.accountType,
+      dateCreated: p.dateIssued || "",
+      dateVerified: p.benefitsInformation?.statusMovementDate || "",
+      isVerified: p.benefitsInformation?.status === "A" || "",
+      accountType: p.benefitsInformation?.accountType || "",
       accountNumber: p.benefitsInformation?.accountNumber || "", 
-      principalName: p.benefitsInformation?.principalName,
-      policyNumber: p.benefitsInformation?.policyNo,
-      nameOnCard: p.memberInfo.nameOnCard,
-      coverageStartDate: p.benefitsInformation?.coverageStartDate,
-      coverageEndDate: p.benefitsInformation?.coverageEndDate,
-      statusMovementDate: p.benefitsInformation?.statusMovementDate,
-      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit,
-      relationship: p.benefitsInformation?.relationship,
+      principalName: p.benefitsInformation?.principalName || "",
+      policyNumber: p.benefitsInformation?.policyNo || "",
+      nameOnCard: p.memberInfo.nameOnCard || "",
+      coverageStartDate: p.benefitsInformation?.coverageStartDate || "",
+      coverageEndDate: p.benefitsInformation?.coverageEndDate || "",
+      statusMovementDate: p.benefitsInformation?.statusMovementDate || "",
+      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit || "",
+      relationship: p.benefitsInformation?.relationship || "",
       dependents: p.benefitsInformation?.dependents || [],
-      plan: p.benefitsInformation?.plan,
-      idCardType: p.type,
-      status: p.benefitsInformation?.status,
+      plan: p.benefitsInformation?.plan || "",
+      idCardType: p.type || "",
+      status: p.benefitsInformation?.status || "",
       type: "MemberCard" as CardTypes,
-    })) as payorCard[];
+    })) as PayorCard[];
   
     const memberCardData = {
-      mediflexCard: {} as mediflexCard,
+      mediflexCard: {} as MediflexCard,
       payorCard: payorCard ?? [],
     };
 
@@ -260,9 +254,9 @@ const PayorView = () => {
         dateCreated: id.dateCreated || "",
         isVerified: !!id.isVerified,
         type: "OtherCard" as CardTypes,
-      })) as otherCards[] : [];
+      })) as OtherCards[] : [];
 
-    const fullStack: stackCards = {
+    const fullStack: StackCards = {
       referralCard: [],
       memberCard: memberCardData,
       otherCard: otherCards || [],

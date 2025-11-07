@@ -5,7 +5,7 @@ import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { isEmpty } from "lodash";
-import { mediflexCard, payorCard, referralCards, otherCards, stackCards } from "pages/InApp/Home/EmployeeView/provider";
+import { MediflexCard, PayorCard, ReferralCards, OtherCards, StackCards } from "pages/InApp/Home/EmployeeView/provider";
 import ReferralCard from "pages/InApp/Home/EmployeeView/ReferralCard/ReferralCard";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 import MNViewCardDetails from "./MNViewCardDetails/MNViewCardDetails";
@@ -22,7 +22,7 @@ export interface iMNStackedCardDetails {
 }
 interface iMNStackedCard {
   // cards: iMNStackedCardDetails[];  // TO DO: refactor IdWidgetMultiplePolicy
-  cards: stackCards[];
+  cards: StackCards[];
   // data?: MemberDataForm[];
 }
 
@@ -69,7 +69,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
           };
 
           if (displayCard === "ReferralCard") {
-            const cardAppearance = card as referralCards;
+            const cardAppearance = card as ReferralCards;
             return (
               <Fragment key={index}>
                 <div
@@ -80,7 +80,6 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                     data={{
                       name: cardAppearance.nameOnCard ?? "",
                       brandName: cardAppearance.brandName ?? "",
-                      display: "stack",
                     }}
                   />
                 </div>
@@ -90,7 +89,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
 
           if (displayCard === "MemberCard") {
             if ("firstName" in card) {
-              const cardAppearance = card as mediflexCard;
+              const cardAppearance = card as MediflexCard;
               return (
                 <Fragment key={index}>
                   <div
@@ -116,7 +115,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                 </Fragment>
               );
             } else {
-              const cardAppearance = card as payorCard;
+              const cardAppearance = card as PayorCard;
               return (
                 <Fragment key={index}>
                   <div
@@ -150,7 +149,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
           }
 
           if (displayCard === "OtherCard") {
-            const cardAppearance = card as otherCards;
+            const cardAppearance = card as OtherCards;
             return (
               <Fragment key={index}>
                 <div

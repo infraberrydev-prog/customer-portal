@@ -1,14 +1,14 @@
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import { MemberPlanStatusType, MemberStatusType } from "types/Global/constants";
 
-export interface cardAsset {
+export interface CardAsset {
   logo: string;
   watermark: string;
   background: string;
   thumbnail: string;
 }
 
-export interface mediflexCard {
+export interface MediflexCard {
   faceUrl?: string;
   id: string;
   nameOnCard: string;
@@ -52,7 +52,7 @@ export interface mediflexCard {
   authorizedSignatory: string;
   accountName?: string;
   accountNumber?: string;
-  cardAsset: cardAsset;
+  cardAsset: CardAsset;
   emergencyName: string;
   emergencyAddress: string;
   emergencyMobileNumber: string;
@@ -64,12 +64,12 @@ export interface mediflexCard {
   type: CardTypes;
 }
 
-export interface payorCard {
+export interface PayorCard {
   id: string;
   cardNumber: string;
   gender: string;
   dateOfBirth: string;
-  cardAsset: cardAsset;
+  cardAsset: CardAsset;
   dateCreated: string;
   dateVerified?: string;
   isVerified: boolean;
@@ -94,19 +94,19 @@ export interface payorCard {
   type: CardTypes;
 }
 
-export interface referralCards {
+export interface ReferralCards {
   brandName: string;
   nameOnCard: string;
-  cardAssets: cardAsset;
+  cardAssets: CardAsset;
   type: CardTypes;
 }
 
-export interface memberCard {
-  mediflexCard: mediflexCard;
-  payorCard: payorCard[];
+export interface MemberCard {
+  mediflexCard: MediflexCard;
+  payorCard: PayorCard[];
 }
 
-export interface otherCards {
+export interface OtherCards {
   description: string;
   idNo: string;
   frontIdUrl?: string;
@@ -117,8 +117,8 @@ export interface otherCards {
   type: CardTypes;
 }
 
-export interface stackCards {
-  referralCard: referralCards[];
-  memberCard: memberCard;
-  otherCard: otherCards[];
+export interface StackCards {
+  referralCard: ReferralCards[];
+  memberCard: MemberCard;
+  otherCard: OtherCards[];
 }

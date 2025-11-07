@@ -1,26 +1,25 @@
-import "./MediflexCard.scss";
+import "./MediflexCardView.scss";
 import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { IonIcon, IonImg, IonLabel } from "@ionic/react";
 import { eyeOffOutline, eyeOutline, personCircleOutline } from "ionicons/icons";
 import { MediflexWatermark, MedilinkSmallLogo } from "assets/index";
 import { isEmpty } from "lodash";
-import { mediflexCard } from "pages/InApp/Home/EmployeeView/provider";
+import { MediflexCard } from "pages/InApp/Home/EmployeeView/provider";
 import { formatCardNumber, formatContactNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
+import { APP_URL } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import PersonalInfo from "components/MNStackedCard/MNViewMemberCardDetails/CardFrontView/PersonalInfo";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
 
-const APP_URL = import.meta.env.VITE_APP_URL;
-
-const MediflexCard = ({
+const MediflexCardView = ({
   card,
   isFlipped,
 }:{
-  card: mediflexCard,
+  card: MediflexCard,
   isFlipped: boolean,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -30,54 +29,53 @@ const MediflexCard = ({
   
   const frontView = (
     <>
-      <div className="mn-vmc-details-header">
+      <div className="mn-vcd-header">
         <IonImg
-          className="mn-vmc-img-company"
+          className="mn-vcd-img-company"
           src={card.cardAsset.logo}
         />
-        <div className="mn-vmc-card-info-content">
+        <div className="mn-vcd-card-info-content">
           <div className="photo-cntr">
             {!isEmpty(card.faceUrl) ? (
               <IonImg
-                className="mn-vmc-img-photo"
+                className="mn-vcd-img-photo"
                 src={card.faceUrl}
               />
             ) : (
               <IonIcon
                 icon={personCircleOutline}
-                className="mn-vmc-img-photo"
-                style={{ color: "#DCDEE2" }}
+                className="mn-vcd-img-photo default"
               />
             )}
-            <MediflexWatermark className="mn-vmc-watermark" />
+            <MediflexWatermark className="mn-vcd-watermark" />
           </div>
         </div>
       </div>
-      <div className="mn-vmc-card-front non-payor">
-        <div className="mn-vmc-card-info">
-          <div className="mn-vmc-personal-card-info">
-            <IonLabel className="mn-vmc-member-name non-payor">
+      <div className="mn-vcd-card-front non-payor">
+        <div className="mn-vcd-card-info">
+          <div className="mn-vcd-personal-card-info">
+            <IonLabel className="mn-vcd-member-name non-payor">
               {formatToTitleCase(card.nameOnCard)}
             </IonLabel>
-            <IonLabel className="mn-vmc-member-id">
+            <IonLabel className="mn-vcd-member-id">
               <span>
                 {isVisible
                   ? formatCardNumber(card.cardNumber || "")
                   : maskNumber(card.cardNumber || "")}
               </span>
               <IonIcon
-                className="mn-vmc-member-eye-icon"
+                className="mn-vcd-member-eye-icon"
                 onClick={toggleVisibility}
                 icon={isVisible ? eyeOutline : eyeOffOutline}
               />
             </IonLabel>
-            <IonLabel className="mn-vmc-member-id-label">
+            <IonLabel className="mn-vcd-member-id-label">
               Card Number
             </IonLabel>
           </div>
         </div>
-        <div className="mn-vmc-details-body">
-          <div className="mn-vmc-qr-card">
+        <div className="mn-vcd-body">
+          <div className="mn-vcd-qr-card">
             <QRCodeSVG
               value={`${APP_URL}${ROUTES_URL.member.certificate
                 .replace(/^\//, "")
@@ -99,8 +97,8 @@ const MediflexCard = ({
 
   const backView = (
     <>
-      <div className="mn-vmc-details-body">
-        <IonLabel className="mn-vmc-details-title">
+      <div className="mn-vcd-body-back">
+        <IonLabel className="mn-vcd-title">
           Employment Information
         </IonLabel>
         <div className="mn-flex fields">
@@ -158,8 +156,8 @@ const MediflexCard = ({
           )}
         </div>
       </div>
-      <div className="mn-vmc-details-body">
-        <IonLabel className="mn-vmc-details-title">
+      <div className="mn-vcd-body-back">
+        <IonLabel className="mn-vcd-title">
           In case of emergency, please notify:
         </IonLabel>
         <div className="mn-flex wrap fields">
@@ -192,13 +190,13 @@ const MediflexCard = ({
   );
 
   return (
-    <div className="mn-main-vmc-details-cntr">
-      <div className={`mn-vmc-bg-pattern`} />
+    <div className="mn-main-vcd-details-cntr">
+      <div className={`mn-vcd-bg-pattern`} />
       {isFlipped ? frontView : backView}
-      <div className="mn-vmc-details-footer">
+      <div className="mn-vcd-footer">
         <MedilinkSmallLogo className="verified-icon" />
-        <IonLabel className="mn-vmc-member-id-label">
-          <span className="mn-vmc-label">Date Issued</span>
+        <IonLabel className="mn-vcd-member-id-label">
+          <span className="mn-vcd-label">Date Issued</span>
           {dayjs(card.dateCreated).isValid()
             ? dayjs(card.dateCreated).format(DEFAULT_DATE_FORMAT)
             : "-"}
@@ -208,4 +206,4 @@ const MediflexCard = ({
   );
 };
 
-export default MediflexCard;
+export default MediflexCardView;
