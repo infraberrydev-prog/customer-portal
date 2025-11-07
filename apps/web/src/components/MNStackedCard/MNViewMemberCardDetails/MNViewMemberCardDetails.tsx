@@ -24,7 +24,6 @@ import { isEmpty } from "lodash";
 import dayjs from "dayjs";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
-import genericMetrodentalThumbnail from "assets/genericPNG/generic-metrodental-thumbnail.png";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
 import { DEMO_THUMBNAIL } from "../../../types/Global/constants";
@@ -37,7 +36,7 @@ const MNViewMemberCardDetails = ({
   initialIndex,
 }: {
   cards: iMNStackedCardDetails[];
-  memberDataArray: MemberDataForm[];
+  memberDataArray: MemberDataForm[];   // TO DO: remove and refactor IdWidgetMultiplePolicy
   initialIndex?: number;
 }) => {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
@@ -259,10 +258,7 @@ const MNViewMemberCardDetails = ({
                       }
                     />
                   </>
-                ) : card.idCardType?.toLowerCase() === "metrodental" ? 
-                (
-                  <IonImg src={genericMetrodentalThumbnail} />
-                 ):(
+                ) : (
                   <>
                     <IonImg 
                       src={

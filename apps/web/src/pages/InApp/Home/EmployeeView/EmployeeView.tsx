@@ -2,7 +2,7 @@ import "./EmployeeView.scss";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { IonLabel, IonSpinner } from "@ionic/react";
-import { compact, isEmpty } from "lodash";
+import { isEmpty } from "lodash";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 // import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
@@ -17,16 +17,17 @@ import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStor
 import { useMemberCardStore } from "./store";
 import { useLinkedIdStore } from "../PayorView/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { getDigitalId } from "services/auth";
-import { CardTypes, iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
-import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
-import { formatToTitleCase } from "utils/lib/common";
-import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
-import ROUTES_URL from "routes/constants/routes";
-import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
-import HomeSlides from "./HomeSlides/HomeSlides";
 import { useReferralsStore } from "pages/InApp/Shop/store";
+import { getDigitalId } from "services/auth";
+import { MediflexCard, PayorCard, OtherCards, ReferralCards, StackCards } from "./provider";
+import { iPayorIdInfo } from "types/User/users";
+import { formatToTitleCase } from "utils/lib/common";
+import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
+import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
+import MNStackedCard, { CardTypes } from "components/MNStackedCard/MNStackedCard";
+import ROUTES_URL from "routes/constants/routes";
+import HomeSlides from "./HomeSlides/HomeSlides";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -79,12 +80,6 @@ const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   },
 ];
 
-const DEFAULT_CARD = [
-  {
-    type: "MemberCard",
-  },
-] as iMNStackedCardDetails[];
-
 const EmployeeView = () => {
   const { 
     authUser,
@@ -98,14 +93,13 @@ const EmployeeView = () => {
   const payorData = usePayorData() as MemberDataForm[];
   const { setMemberCardDetails } = useMemberCardStore();
   const { linkedIds } = useLinkedIdStore();
-  const { updatedBrandsList, isUnlocked } = useReferralsStore();
-
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
+  const { updatedBrandsList } = useReferralsStore();
+  const [stackCards, setStackCards] = useState<StackCards[]>();
 
   const {
     error: errorUserId,
     isError: isErrorUserId,
-    // data: resDigitalId,
+    data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
@@ -141,57 +135,122 @@ const EmployeeView = () => {
   }, [mediflexData, payorData])
 
   useEffect(() => {
-    const otherCards = linkedIds?.length
-      ? (compact(
-          linkedIds.map((card) => {
-            return (
-              card &&
-              card.frontIdUrl && {
-                type: "OtherCard",
-                frontSrc: card.frontIdUrl,
-                backSrc: card.backIdUrl,
-                isVerified: card.isVerified,
-              }
-            );
-          })
-        ) as iMNStackedCardDetails[])
-      : [];
+    const mediflex = resDigitalId && resDigitalId.mediflexId;
+    const payors = resDigitalId && resDigitalId.payorId || [];
 
-    const memberCards = transformedData.map<iMNStackedCardDetails>((item) => ({
-      type: item.type,
-      frontSrc: "",
-      backSrc: "",
-      idCardType: item.idCardType,
-      isVerified: item.isVerified,
-    }));
+    const referralCards = updatedBrandsList
+      ?.filter((brand) => brand.status === "active")
+      ?.map((brand) => ({
+        brandName: brand.name || "",
+        nameOnCard: mediflex?.personalInfo.nameOnCard || "",
+        cardAssets: {
+          logo: brand.logo || "",
+          watermark: brand.logo || "",
+          background: mediflex?.cardBackground || "",
+          thumbnail: "",
+        },
+        type: "ReferralCard" as CardTypes,
+    })) as ReferralCards[] || [];
 
-    // const referralCards = updatedBrandsList            // TODO: Preparation for refactoring after demo
-    //   ?.filter((brand) => brand.status === "active")
-    //   ?.map((brand) => ({
-    //     type: "ReferralCard" as CardTypes,
-    //     frontSrc: "",
-    //     backSrc: "",
-    //     isVerified: true,
-    //     brandName: brand.name,
-    // })) as iMNStackedCardDetails[] || [];
-
-    const referralCards = [{
-      type: "ReferralCard" as CardTypes,
-      frontSrc: "",
-      backSrc: "",
+    const mediflexCard = mediflex && {
+      id: mediflex.personalInfo.externalId || "",
+      nameOnCard: mediflex.personalInfo.nameOnCard || "",
+      firstName: authUser?.profile.personal.firstName || "",
+      middleName: authUser?.profile.personal.middleName || "",
+      lastName: authUser?.profile.personal.lastName || "",
+      suffix: authUser?.profile.personal.suffix || "",
+      cardNumber: mediflex.cardNumber || "",
+      gender: mediflex.personalInfo.gender || "",
+      dateOfBirth: mediflex.personalInfo.dateOfBirth || "",
+      currStreetAddress: mediflex.personalInfo.streetAddress || "",
+      currBarangay: mediflex.personalInfo.barangay || "",
+      currCityMunicipality: mediflex.personalInfo.cityMunicipality || "",
+      currProvince: mediflex.personalInfo.province || "",
+      emailAddress: mediflex.personalInfo.email || "",
+      mobileNumber: mediflex.personalInfo.mobileNo || "",
+      employmentCompany: authUser && authUser?.account && authUser?.account.name
+        ? authUser?.account.name
+        : "",
+      employeeNumber: mediflex.employmentInfo.employeeNo || "",
+      employeePosition: mediflex.employmentInfo.position || "",
+      dateHired: mediflex.employmentInfo.hireDate || "",
+      orgContactNumber: mediflex.employmentInfo.orgContactNo || "",
+      orgAddress: mediflex.employmentInfo.orgAddress || "",
+      authorizedSignatory: mediflex.employmentInfo.authorizedSignatory || "",
+      emergencyName: mediflex.emergencyInfo.name || "",
+      emergencyAddress: mediflex.emergencyInfo.address || "",
+      emergencyMobileNumber: mediflex.emergencyInfo.mobileNo || "",
+      dateCreated: mediflex.dateIssued || "",
       isVerified: true,
-      idCardType: "MetroDental",
-      brandName: "MetroDental",
-    }];
+      idCardType: mediflex.type || "",
+      cardAsset: {
+        logo: mediflex.cardLogo || "",
+        background: mediflex.cardBackground || "",
+        watermark: "",
+        thumbnail: "",
+      },
+      type: "MemberCard" as CardTypes,
+    } as MediflexCard;
+  
+    const payorCard = payors.map((p: iPayorIdInfo) => ({
+      id: p.memberInfo.externalId || "",
+      cardNumber: p.cardNumber || "",
+      gender: p.memberInfo.gender || "",
+      dateOfBirth: p.memberInfo.dateOfBirth || "",
+      cardAsset: {
+        logo: p.cardLogo || "",
+        background: p.cardBackground || "",
+        watermark: "",
+        thumbnail: "",
+      },
+      dateCreated: p.dateIssued || "",
+      dateVerified: p.benefitsInformation?.statusMovementDate || "",
+      isVerified: p.benefitsInformation?.status === "A" || "",
+      accountType: p.benefitsInformation?.accountType || "",
+      accountNumber: p.benefitsInformation?.accountNumber || "", 
+      principalName: p.benefitsInformation?.principalName || "",
+      policyNumber: p.benefitsInformation?.policyNo || "",
+      nameOnCard: p.memberInfo.nameOnCard || "",
+      coverageStartDate: p.benefitsInformation?.coverageStartDate || "",
+      coverageEndDate: p.benefitsInformation?.coverageEndDate || "",
+      statusMovementDate: p.benefitsInformation?.statusMovementDate || "",
+      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit || "",
+      relationship: p.benefitsInformation?.relationship || "",
+      dependents: p.benefitsInformation?.dependents || [],
+      plan: p.benefitsInformation?.plan || "",
+      idCardType: p.type || "",
+      status: p.benefitsInformation?.status || "",
+      type: "MemberCard" as CardTypes,
+    })) as PayorCard[];
+  
+    const memberCardData = {
+      mediflexCard: (mediflexCard ?? {}) as MediflexCard,
+      payorCard: payorCard ?? [],
+    };
 
-    // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
-    if (isUnlocked) {
-      setStackCards([...referralCards, ...memberCards, ...otherCards]);
-    } else {
-      setStackCards([...memberCards, ...otherCards]);
-    }
+    const otherCards = linkedIds?.length ? 
+      linkedIds
+        .filter((id) => !isEmpty(id.frontIdUrl))
+        .map((id) => ({
+          description: id.description || "",
+          idNo: id.idNo || "",
+          frontIdUrl: id.frontIdUrl || "",
+          backIdUrl: id.backIdUrl || "",
+          dateVerified: id.dateVerified || null,
+          dateCreated: id.dateCreated || "",
+          isVerified: !!id.isVerified,
+          type: "OtherCard" as CardTypes,
+        })) as OtherCards[] : [];
+
+    const fullStack: StackCards = {
+      referralCard: referralCards || [],
+      memberCard: memberCardData,
+      otherCard: otherCards || [],
+    };
+
+    setStackCards([fullStack]);
     setMemberCardDetails(transformedData);
-  }, [linkedIds, transformedData, updatedBrandsList]);
+  }, [linkedIds, resDigitalId, transformedData, updatedBrandsList]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -209,7 +268,7 @@ const EmployeeView = () => {
             {!stackCards || !transformedData ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} data={transformedData} />
+              <MNStackedCard cards={stackCards} />
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">

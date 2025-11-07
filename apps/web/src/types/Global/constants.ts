@@ -431,3 +431,6 @@ export const DEMO_THUMBNAIL =
 
 export const DEMO_PAYOR_NAME =
   import.meta.env.VITE_APP_DEMO_PAYOR_NAME;
+
+export const APP_URL = 
+  import.meta.env.VITE_APP_URL;
