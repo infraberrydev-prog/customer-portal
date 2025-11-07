@@ -13,13 +13,19 @@
     height: 100%;
     &.mobile,
     &.tablet {
-      &.stacked {
-        top: 31%;
+      &.stacked,
+      &.no-stack {
+        top: 25%;
       }
     }
     &.stacked {
       position: absolute;
       top: 20%;
+      transform: none;
+    }
+    &.no-stack {
+      position: absolute;
+      top: 15%;
       transform: none;
     }
     

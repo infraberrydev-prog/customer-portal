@@ -229,16 +229,18 @@ const EmployeeView = () => {
     };
 
     const otherCards = linkedIds?.length ? 
-      linkedIds.map((id) => ({
-        description: id.description || "",
-        idNo: id.idNo || "",
-        frontIdUrl: id.frontIdUrl || "",
-        backIdUrl: id.backIdUrl || "",
-        dateVerified: id.dateVerified || null,
-        dateCreated: id.dateCreated || "",
-        isVerified: !!id.isVerified,
-        type: "OtherCard" as CardTypes,
-      })) as OtherCards[] : [];
+      linkedIds
+        .filter((id) => !isEmpty(id.frontIdUrl))
+        .map((id) => ({
+          description: id.description || "",
+          idNo: id.idNo || "",
+          frontIdUrl: id.frontIdUrl || "",
+          backIdUrl: id.backIdUrl || "",
+          dateVerified: id.dateVerified || null,
+          dateCreated: id.dateCreated || "",
+          isVerified: !!id.isVerified,
+          type: "OtherCard" as CardTypes,
+        })) as OtherCards[] : [];
 
     const fullStack: StackCards = {
       referralCard: referralCards || [],

@@ -43,7 +43,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
     <div className="all-stacked-cards-container">
       <div
         className={`stacked-cards ${breakpoint} 
-                 ${finalCards.length > 1 && "stacked"}
+                 ${finalCards.length > 1 ? "stacked" : "no-stack"}
                  ${referralCard.length > 0 ? "has-referrals" : "no-referrals"}
                 `}
         onClick={() => {
