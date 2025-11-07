@@ -21,6 +21,7 @@ import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { useState } from "react";
 import { useAuthStore } from "stores/global/auth";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
 const statusType = [
   {
@@ -90,9 +91,12 @@ const Catalog = () => {
     setFilterData({ ...data, locked } as unknown as iFilterForm);
   };
 
-  const { data: catalogsResponse, isFetching } = useQuery<
-    iApiResponse<CatalogsData>
-  >({
+  const {
+    data: catalogsResponse,
+    isFetching,
+    isError,
+    error,
+  } = useQuery<iApiResponse<CatalogsData>>({
     queryKey: ["GET_CATALOGS", debouncedSearch, filterData, sortValue],
     queryFn: () =>
       getCatalogList({
@@ -100,6 +104,12 @@ const Catalog = () => {
       }),
     retry: 0,
     refetchOnWindowFocus: false,
+  });
+
+  useMNDisplayError({
+    error: error,
+    isError: isError,
+    showUnexpectedErrorMessage: true,
   });
 
   const catalogs = catalogsResponse?.data.catalogs ?? [];
