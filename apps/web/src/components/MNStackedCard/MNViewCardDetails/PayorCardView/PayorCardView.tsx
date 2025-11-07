@@ -10,12 +10,10 @@ import { PayorCard } from "pages/InApp/Home/EmployeeView/provider";
 import { formatCardNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { IS_DEMO } from "types/Global/constants";
+import { IS_DEMO, APP_URL } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
-
-const APP_URL = import.meta.env.VITE_APP_URL;
 
 const PayorCardView = ({
   card,
