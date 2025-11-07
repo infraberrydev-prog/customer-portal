@@ -111,7 +111,7 @@ const Bag = () => {
   //   goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
   // };
 
-  const removeBrandMutation = useMutation({
+  const removeBrand = useMutation({
     mutationFn: removeBrandFromBag,
     onSuccess: () => {
       showToast("success", { message: "Item/s successfully removed." });
@@ -122,15 +122,13 @@ const Bag = () => {
   });
 
   useMNDisplayError({
-    error: removeBrandMutation.error,
-    isError: removeBrandMutation.error ? true : false,
+    error: removeBrand.error,
+    isError: removeBrand.error ? true : false,
     callBackFn() {
       hideDialog();
     },
     showUnexpectedErrorMessage: true,
   });
-
-  console.log("removeBrandMutation.error", removeBrandMutation.error);
 
   const handleRemoveItems = () => {
     showDialog({
@@ -151,7 +149,7 @@ const Bag = () => {
               deletedBy: authUser?.profile.personal.email || "",
             };
 
-            await removeBrandMutation.mutateAsync(payload);
+            await removeBrand.mutateAsync(payload);
 
             hideDialog();
             setIsManage(false);
