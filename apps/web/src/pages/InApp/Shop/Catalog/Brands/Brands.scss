@@ -61,6 +61,8 @@
       .unlock-text {
         font-weight: 600;
         color: var(--ion-color-primary);
+        white-space: nowrap;
+
         &.mobile,
         &.tablet {
           font-size: 14px;

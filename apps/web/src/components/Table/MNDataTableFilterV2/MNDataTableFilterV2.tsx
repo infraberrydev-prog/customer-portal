@@ -192,6 +192,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   };
 
   useEffect(() => {
+    if (!underSwiper) return;
     if (openFilter && filterButtonRef.current) {
       const rect = filterButtonRef.current.getBoundingClientRect();
       setFilterPosition({
@@ -203,6 +204,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   }, [openFilter]);
 
   useEffect(() => {
+    if (!underSwiper) return;
     const handleUpdate = () => {
       if (openFilter && filterButtonRef.current) {
         const rect = filterButtonRef.current.getBoundingClientRect();
