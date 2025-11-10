@@ -147,10 +147,10 @@ const Products = () => {
     };
 
     if (sortValue === "a-z" || sortValue === "z-a") {
-      params.sortBy = "productName";
+      params.sortBy = "name";
       params.sortOrder = sortValue === "a-z" ? "ASC" : "DESC";
     } else if (sortValue === "low-high" || sortValue === "high-low") {
-      params.sortBy = "price";
+      params.sortBy = "id";
       params.sortOrder = sortValue === "low-high" ? "ASC" : "DESC";
     }
 
@@ -263,7 +263,7 @@ const Products = () => {
         </div>
         <div className="products-list-container">
           <div className="mn-flex column products-list-cntr">
-            {!selectedBrand?.isActive && (
+            {!selectedBrand?.isUnlocked && (
               <TrainingCard logo={defaultLogo} />   // TO DO: change upon integration of digital id cards
             )}
             {renderBrand}
