@@ -14,54 +14,47 @@ import RemoveItemDialog from "./RemoveItemDialog/RemoveItemDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { isEmpty } from "lodash";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
-
-const BAG_ITEMS = [
-  { refNo: 1239128631781, name: "Maxicare", quantity: 12 },
-  { refNo: 1239128631786, name: "MetroDental", quantity: 1 },
-];
-
-interface BagItemsForm {
-  refNo: number;
-  name: string;
-  quantity: number;
-}
-interface iBagItemsForm {
-  selectAll?: boolean;
-  [key: string]: boolean | undefined;
-}
+// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+// import ROUTES_URL from "routes/constants/routes";
+import {
+  BagItemsChkBox,
+  ViewBagResponse,
+  RemoveBrandRequest,
+} from "types/Shop/bag";
+import { getViewBag, removeBrandFromBag } from "services/shop/bag";
+import { useAuthStore } from "stores/global/auth";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { IonSpinner } from "@ionic/react";
+import { useFormsStore } from "stores/global/forms";
 
 const Bag = () => {
-  const { goTo } = useNavigateAnimation();
+  // const { goTo } = useNavigateAnimation();
   const [isManage, setIsManage] = useState<boolean>(false);
-  const [bagItems, setBagItems] = useState<BagItemsForm[]>(() => {
-    const saved = localStorage.getItem("bagItems");
-    return saved ? JSON.parse(saved) : BAG_ITEMS;
-  });
+  const { showDialog, hideDialog } = useMNDialogStore();
+  const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
+  const memberExternalId = authUser?.profile?.id || "";
+  const queryClient = useQueryClient();
+  const isUpdating = useRef(false);
   const addItem: MNFormCheckboxProps = {
     label: "",
     name: "addItem",
     className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
   };
-  const { showDialog, hideDialog } = useMNDialogStore();
-  const useFormMethods = useForm<iBagItemsForm>({
+
+  const useFormMethods = useForm<BagItemsChkBox>({
     reValidateMode: "onChange",
     mode: "all",
   });
   const { setValue, watch } = useFormMethods;
   const formValues = watch();
-  const anySelected = bagItems.some((_, index) =>
-    Boolean(formValues?.[`addItem_${index}`])
-  );
-  const isRemoveDisabled = !anySelected;
-  const isUpdating = useRef(false);
 
   const handleHeaderButtonClick = () => {
     if (isManage) {
       setIsManage(false);
       setValue("selectAll", false);
-      bagItems.forEach((_, index) => {
+      bagItemList.forEach((_, index) => {
         resetCheckbox(index);
       });
     } else {
@@ -69,63 +62,102 @@ const Bag = () => {
     }
   };
 
+  const { data: viewBagResponse, isFetching } = useQuery<ViewBagResponse>({
+    queryKey: ["GET_VIEW_BAG", memberExternalId],
+    queryFn: () =>
+      getViewBag({
+        member_external_id: memberExternalId,
+        active_only: true,
+      }),
+    retry: 0,
+    refetchOnWindowFocus: false,
+  });
+
+  const bagItemList = viewBagResponse?.catalogs || [];
+  const anySelected = bagItemList.some((_, index) =>
+    Boolean(formValues?.[`addItem_${index}`])
+  );
+  const isRemoveDisabled = !anySelected;
+
   useEffect(() => {
     const subscription = watch((values, { name }) => {
+      if (!bagItemList) return;
       if (isUpdating.current) return;
 
       if (name === "selectAll") {
         const checked = Boolean(values.selectAll);
         isUpdating.current = true;
-        bagItems.forEach((_, index) => setValue(`addItem_${index}`, checked));
+        bagItemList.forEach((_, index) => {
+          setValue(`addItem_${index}`, checked);
+        });
         isUpdating.current = false;
         return;
       }
 
-      if (!name?.startsWith("addItem_")) return;
-
-      const allChecked = bagItems.every(
-        (_, index) => values[`addItem_${index}`]
-      );
-      const selectAll = Boolean(values.selectAll);
-      if (allChecked === selectAll) return;
-
-      isUpdating.current = true;
-      setValue("selectAll", allChecked);
-      isUpdating.current = false;
+      if (name?.startsWith("addItem_")) {
+        const allChecked = bagItemList.every(
+          (_, index) => values[`addItem_${index}`]
+        );
+        if (values.selectAll !== allChecked) {
+          isUpdating.current = true;
+          setValue("selectAll", allChecked);
+          isUpdating.current = false;
+        }
+      }
     });
 
     return () => subscription.unsubscribe();
-  }, [watch, setValue, bagItems]);
+  }, [watch, setValue, bagItemList]);
 
-  useEffect(() => {
-    localStorage.setItem("bagItems", JSON.stringify(bagItems));
-  }, [bagItems]); // to remove when API is ready
+  // const handleRedirectToTransactionDetails = (id: number) => {
+  //   goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
+  // };
 
-  const handleRedirectToTransactionDetails = (id: number) => {
-    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
-  };
+  const removeBrand = useMutation({
+    mutationFn: removeBrandFromBag,
+    onSuccess: () => {
+      setFormLoading(false);
+      showToast("success", { message: "Item/s successfully removed." });
+      queryClient.invalidateQueries({
+        queryKey: ["GET_VIEW_BAG", memberExternalId],
+      });
+    },
+  });
+
+  useMNDisplayError({
+    error: removeBrand.error,
+    isError: removeBrand.error ? true : false,
+    callBackFn() {
+      hideDialog();
+    },
+    showUnexpectedErrorMessage: true,
+  });
 
   const handleRemoveItems = () => {
     showDialog({
       dialogComponent: (
         <RemoveItemDialog
-          onConfirm={() => {
-            const selectedIndexes = bagItems
-              .map((_, index) => (formValues[`addItem_${index}`] ? index : -1))
-              .filter((i) => i !== -1);
+          onConfirm={async () => {
+            const selectedCatalogIds = bagItemList
+              .map((item, index) =>
+                formValues[`addItem_${index}`] ? item.catalog_id : null
+              )
+              .filter((id): id is number => id !== null);
 
-            const updatedItems = bagItems.filter(
-              (_, index) => !selectedIndexes.includes(index)
-            ); // to update when API is ready
+            if (selectedCatalogIds.length === 0) return;
 
-            setBagItems(updatedItems);
-            setValue("selectAll", false);
-            bagItems.forEach((_, index) => {
-              resetCheckbox(index);
-            });
+            const payload: RemoveBrandRequest = {
+              memberExternalId,
+              catalogIds: selectedCatalogIds,
+              deletedBy: authUser?.profile.personal.email || "",
+            };
+            setFormLoading(true);
+            await removeBrand.mutateAsync(payload);
+
             hideDialog();
             setIsManage(false);
-            showToast("success", { message: "Item/s successfully removed." });
+            setValue("selectAll", false);
+            bagItemList.forEach((_, index) => resetCheckbox(index));
           }}
         />
       ),
@@ -150,7 +182,7 @@ const Bag = () => {
             <div className="mn-flex row between bag-content-header">
               <div className="bag-label">Bag</div>
               <div className="bag-manage-btn">
-                {!isEmpty(bagItems) && (
+                {!isEmpty(bagItemList) && (
                   <MNButton
                     fill="outline"
                     color="primary"
@@ -164,7 +196,11 @@ const Bag = () => {
             </div>
 
             <div className="mn-flex column bag-items-ctnr">
-              {isEmpty(bagItems) ? (
+              {isFetching ? (
+                <div className="mn-flex item-center spinner">
+                  <IonSpinner color="primary" />
+                </div>
+              ) : isEmpty(bagItemList) ? (
                 <div className="no-bag-items">
                   <MNNoDataAvailable
                     icon={<NoBagItems />}
@@ -172,9 +208,9 @@ const Bag = () => {
                   />
                 </div>
               ) : (
-                bagItems.map((item, index) => {
+                bagItemList?.map((item, index) => {
                   const itemQuantity =
-                    item.quantity < 10 ? item.quantity : "9+";
+                    item.total_quantity < 10 ? item.total_quantity : "9+";
 
                   return (
                     <MNButton
@@ -183,8 +219,9 @@ const Bag = () => {
                       fill="outline"
                       onClick={() =>
                         !isManage
-                          ? handleRedirectToTransactionDetails(item.refNo)
-                          : setValue(
+                          ? ""
+                          : //handleRedirectToTransactionDetails(item.refNo)
+                            setValue(
                               `addItem_${index}`,
                               !formValues[`addItem_${index}`]
                             )
@@ -202,7 +239,9 @@ const Bag = () => {
                             </div>
                           )}
                           <SmallBag />
-                          <div className="bag-item-name">{item.name}</div>
+                          <div className="bag-item-name">
+                            {item.catalog_name}
+                          </div>
                         </div>
 
                         <div className="bag-items-right">
@@ -217,7 +256,7 @@ const Bag = () => {
             </div>
           </div>
         </div>
-        {isManage && bagItems.length > 0 && (
+        {isManage && !isEmpty(bagItemList) && (
           <div className="mn-flex row between item-center bag-footer">
             <div>
               <MNFormCheckbox

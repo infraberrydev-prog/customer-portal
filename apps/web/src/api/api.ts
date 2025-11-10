@@ -93,6 +93,16 @@ export const doPatch = ({
   });
 };
 
+export const doPut = <T>({
+  url,
+  headers,
+  data,
+}: {
+  url: string;
+  headers: AxiosRequestHeaders;
+  data: MNRequestBody<T>;
+}) => axios.put(url, data, { headers });
+
 export const doDelete = ({
   url,
   headers,
