@@ -30,7 +30,7 @@ const ViewProduct = () => {
   const breakpoint = useBreakpoint();
 
   const { data: productDetails } = useQuery<iApiResponse<ProductListData>> ({
-    queryKey: ["GET_PRODUCTS_DETAILS", id2],
+    queryKey: ["GET_PRODUCTS_DETAILS", id1, id2],
     queryFn: () =>
       getProductDetails({
         params: {

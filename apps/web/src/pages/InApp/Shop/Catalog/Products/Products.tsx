@@ -106,7 +106,7 @@ const Products = () => {
   const breakpoint = useBreakpoint();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
-  const isActive = selectedBrand?.isActive;
+  const isActive = selectedBrand?.isUnlocked;
 
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
@@ -150,7 +150,7 @@ const Products = () => {
       params.sortBy = "name";
       params.sortOrder = sortValue === "a-z" ? "ASC" : "DESC";
     } else if (sortValue === "low-high" || sortValue === "high-low") {
-      params.sortBy = "id";
+      params.sortBy = "unit_price";
       params.sortOrder = sortValue === "low-high" ? "ASC" : "DESC";
     }
 
@@ -158,7 +158,7 @@ const Products = () => {
   };
 
   const { data: productListResponse, isFetching } = useQuery<iApiResponse<ProductListData>> ({
-    queryKey: ["GET_PRODUCTS", debouncedSearch, filterData, sortValue],
+    queryKey: ["GET_PRODUCTS", debouncedSearch, filterData, productPrice, sortValue],
     queryFn: () =>
       getProductList({
         params: buildParams(),

@@ -34,8 +34,8 @@ export type CatalogStatus = "active" | "locked";
 export type ProductPriceRange = "lt_1000" | "1000_5000" | "gte_5001";
 
 export interface GetProductListParams {
-  catalogId?: number;
-  memberExternalId?: string;
+  catalogId: number;
+  memberExternalId: string;
   sortBy?: string;
   sortOrder?: string;
   productId?: string;
@@ -46,10 +46,10 @@ export interface GetProductListParams {
 
 export interface GetProductDetailsParams {
   catalogId: string;
-  productId?: string;
+  productId: string;
 }
 
-interface benefitsParams {
+interface BenefitsParams {
   id: string;
   description: string;
 }
@@ -64,7 +64,7 @@ export interface ProductList {
   createdBy: string;
   isActive: boolean;
   isDeleted: boolean;
-  benefits: benefitsParams[];
+  benefits: BenefitsParams[];
   coveredCases: [];
 }
 

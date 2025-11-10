@@ -23,7 +23,7 @@ export const getCatalogList = async (
 export const getProductList = async ({
   params,
 }: {
-  params?: GetProductListParams
+  params: GetProductListParams
 }) => {
   const url = new URL(`${CUSTOMER_API_URL}/catalogs/${params?.catalogId}/products`);
 
@@ -45,7 +45,7 @@ export const getProductList = async ({
 export const getProductDetails = async ({
   params,
 }: {
-  params?: GetProductDetailsParams,
+  params: GetProductDetailsParams,
 }) => {
   const url = new URL(`${CUSTOMER_API_URL}/catalogs/${params?.catalogId}/products`);
 
