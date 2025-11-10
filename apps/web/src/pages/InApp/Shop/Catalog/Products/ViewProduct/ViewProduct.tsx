@@ -143,11 +143,13 @@ const ViewProduct = () => {
                 })}
               </div>
             </div>
+          )}      
+          {!isEmpty(relatedProducts) && (
+            <div className={`related-products ${breakpoint}`}>
+              <div className="title"> Related Products </div>
+              <ViewProductList products={relatedProducts as ProductList[]} />
+            </div>
           )}          
-          <div className={`related-products ${breakpoint}`}>
-            <div className="title"> Related Products </div>
-            <ViewProductList products={relatedProducts as ProductList[]} />
-          </div>
         </div>
       </div>
       {goToBag && (
