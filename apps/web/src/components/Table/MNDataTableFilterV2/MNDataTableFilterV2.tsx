@@ -233,7 +233,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
 
-      if (filterRef.current && !filterRef.current.contains(target)) {
+      if (
+        filterRef.current &&
+        !filterRef.current.contains(target) &&
+        filterButtonRef.current &&
+        !filterButtonRef.current.contains(target)
+      ) {
         setOpenFilter(false);
       }
 
