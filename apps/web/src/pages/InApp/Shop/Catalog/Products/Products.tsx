@@ -95,21 +95,17 @@ const sortProducts = [
 ];
 
 const Products = () => {
-  const breakpoint = useBreakpoint();
-  const { goTo } = useNavigateAnimation();
-  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const { authUser } = useAuthStore();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const { handleSetPage } = useMNPagination();
   const { selectedBrand, setProductCatalog } = useReferralsStore();
-  const isActive = selectedBrand?.isActive;
-  // const filteredProducts = brandsList.filter((brand) =>
-  //   brand.name.toLowerCase().includes(searchValue.toLowerCase())
-  // );
-  // const hasResults = filteredProducts.length > 0;
+  const { goTo } = useNavigateAnimation();
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
-  const { authUser } = useAuthStore();
+  const breakpoint = useBreakpoint();
+  const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
+  const isActive = selectedBrand?.isActive;
 
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
@@ -142,16 +138,12 @@ const Products = () => {
 
     setFilterData({ ...data, priceRange } as unknown as iFilterForm);
   };
-  console.log("filter data: ", filterData);
 
   const buildParams = () => {
     const params: GetProductListParams = {
       catalogId: selectedBrand.id,
       memberExternalId: authUser?.profile.id || "",
-      // sortBy: "",
-      // sortOrder: "",
       productName: debouncedSearch,
-      // priceRange: "",
     };
 
     if (sortValue === "a-z" || sortValue === "z-a") {

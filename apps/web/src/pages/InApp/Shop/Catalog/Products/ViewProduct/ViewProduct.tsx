@@ -1,6 +1,7 @@
 import "./ViewProduct.scss";
 import { useEffect, useState } from "react";
 import { useBreakpoint } from "utils/global";
+import { useQuery } from "@tanstack/react-query";
 import { IonIcon, IonImg, IonLabel } from "@ionic/react";
 import { arrowBack, checkmarkOutline } from "ionicons/icons";
 import { AddBagIcon } from "assets/index";
@@ -9,24 +10,23 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useReferralsStore } from "pages/InApp/Shop/store";
 import { MNButton } from "components/MNButton/MNButton";
 import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
+import { ProductList, ProductListData } from "types/Shop/catalog";
 import { formatCurrency } from "utils/lib/common";
+import { getProductDetails } from "services/shop/catalog";
+import { isEmpty } from "lodash";
+import { iApiResponse } from "types/Global/global";
 import ViewProductList from "../ViewProductList/ViewProductList";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import ROUTES_URL from "routes/constants/routes";
-import { ProductList, ProductListData } from "types/Shop/catalog";
-import { isEmpty } from "lodash";
-import { iApiResponse } from "types/Global/global";
-import { useQuery } from "@tanstack/react-query";
-import { getProductDetails } from "services/shop/catalog";
 
-const ViewProduct = () => {
-  const breakpoint = useBreakpoint();
+const ViewProduct = () => {  
   const { id1, id2 } = useParams();
   const { goTo } = useNavigateAnimation();
   const { productCatalog } = useReferralsStore();
   const [quantity, setQuantity] = useState(1);
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
+  const breakpoint = useBreakpoint();
 
   const { data: productDetails } = useQuery<iApiResponse<ProductListData>> ({
     queryKey: ["GET_PRODUCTS_DETAILS"],
@@ -65,12 +65,7 @@ const ViewProduct = () => {
             className="mm-shop-products-back-btn"
             onClick={() => {
               setQuantity(1);
-              goTo(
-                ROUTES_URL.shop.viewBrand.replace(
-                  ":id",
-                  id1 || ""
-                )
-              );
+              goTo(ROUTES_URL.shop.viewBrand.replace(":id", id1 || ""));
             }}
           >
             <IonIcon className="mn-back-icon" src={arrowBack} slot="start" />

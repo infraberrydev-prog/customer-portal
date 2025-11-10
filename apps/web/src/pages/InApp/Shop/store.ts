@@ -8,10 +8,7 @@ export interface State {
   setRenderPage: (renderPage: number) => void;
 
   updatedBrandsList: BrandDetails[];
-  setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => void;  // to remove
-
-  brandCatalog: Catalog[];
-  setBrandCatalog: (brandCatalog: Catalog[]) => void;
+  setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => void;  // to remove on integration for Auth Rep ID
 
   selectedBrand: Catalog;
   setSelectedBrand: (selectedBrand: Catalog) => void;
@@ -39,9 +36,6 @@ export const useReferralsStore = createWithEqualityFn<State>((set) => ({
   updatedBrandsList: [] as BrandDetails[],
   setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) =>
     set({ updatedBrandsList }),
-
-  brandCatalog: [] as Catalog[],
-  setBrandCatalog: (brandCatalog: Catalog[]) => set({ brandCatalog }),
 
   selectedBrand: {} as Catalog,
   setSelectedBrand: (selectedBrand: Catalog) => set({ selectedBrand }),
