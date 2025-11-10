@@ -23,9 +23,10 @@ import { useQuery } from "@tanstack/react-query";
 import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { useReferralsStore } from "../store";
 
 const statusType = [
   {
@@ -51,15 +52,18 @@ const sortAlpha = [
 ];
 
 const Catalog = () => {
+  const { authUser } = useAuthStore();
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
+  const { setHasUnlockedBrands, hasUnlockedBrands } = useReferralsStore();
+
   const breakpoint = useBreakpoint();
   const debouncedSearch = useDebouncedValue(searchValue, 500);
+
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
   const [lockedValue, setLockedValue] = useState<CatalogStatus | undefined>(
     undefined
   );
-  const { authUser } = useAuthStore();
 
   const buildParams = () => {
     const params: GetCatalogListParams = {
@@ -118,6 +122,13 @@ const Catalog = () => {
 
   const catalogs = catalogsResponse?.data.catalogs ?? [];
   const hasResults = catalogs.length > 0;
+
+  useEffect(() => {
+    const hasUnlocked = catalogs.some((brand) => brand.isUnlocked);
+    if (hasUnlockedBrands !== hasUnlocked) {
+      setHasUnlockedBrands(hasUnlocked);
+    }
+  }, [catalogs, hasUnlockedBrands, setHasUnlockedBrands]);
 
   return (
     <div className={`catalog-page`}>

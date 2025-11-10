@@ -10,10 +10,13 @@ export interface State {
   setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => void;
 
   hasCode: boolean;
-  setHasCode: (hasCode: boolean) => void; // TODO: temporary, needs BE integration  
+  setHasCode: (hasCode: boolean) => void; // TODO: temporary, needs BE integration
 
   isUnlocked: boolean;
-  setIsUnlocked: (setIsUnlocked: boolean) => void;  // TODO: temporary, needs BE integration
+  setIsUnlocked: (setIsUnlocked: boolean) => void; // TODO: temporary, needs BE integration
+
+  hasUnlockedBrands: boolean;
+  setHasUnlockedBrands: (value: boolean) => void;
 }
 
 export const useReferralsStore = createWithEqualityFn<State>((set) => ({
@@ -21,11 +24,15 @@ export const useReferralsStore = createWithEqualityFn<State>((set) => ({
   setRenderPage: (renderPage: number) => set({ renderPage }),
 
   updatedBrandsList: [] as BrandDetails[],
-  setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => set({ updatedBrandsList }),
+  setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) =>
+    set({ updatedBrandsList }),
 
   hasCode: false,
   setHasCode: (hasCode: boolean) => set({ hasCode }),
 
   isUnlocked: false,
   setIsUnlocked: (isUnlocked: boolean) => set({ isUnlocked }),
+
+  hasUnlockedBrands: false,
+  setHasUnlockedBrands: (value) => set({ hasUnlockedBrands: value }),
 }));

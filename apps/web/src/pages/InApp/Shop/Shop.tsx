@@ -39,19 +39,23 @@ const Shop = () => {
     { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
   ];
 
-  const [searchParams] = useSearchParams();
-  const breakpoint = useBreakpoint();
+  const { goTo } = useNavigateAnimation();
+  const { hasUnlockedBrands } = useReferralsStore();
   const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
     useReferralsStore();
-  const swiper = useRef<SwiperRef>(null);
+
+  const breakpoint = useBreakpoint();
+
+  const [searchParams] = useSearchParams();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
   );
-  const { goTo } = useNavigateAnimation();
-  const viewBag = () => goTo(ROUTES_URL.shop.bag);
+  const swiper = useRef<SwiperRef>(null);
 
   const tabsByKey = keyBy(tabs, "key");
   const currentTab = tabsByKey[renderPage] ?? "";
+
+  const viewBag = () => goTo(ROUTES_URL.shop.bag);
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
@@ -75,14 +79,16 @@ const Shop = () => {
         <div className="shop-header">
           Shop
           {/* TODO: Create common component for this as it is used in other page */}
-          <MNButton
-            className="bag"
-            fill="outline"
-            size="medium"
-            onClick={viewBag}
-          >
-            <ProductsIcon />
-          </MNButton>
+          {hasUnlockedBrands && (
+            <MNButton
+              className="bag"
+              fill="outline"
+              size="medium"
+              onClick={viewBag}
+            >
+              <ProductsIcon />
+            </MNButton>
+          )}
         </div>
         <div
           className={`shop-content ${currentTab.label.toLowerCase()} ${breakpoint}`}
