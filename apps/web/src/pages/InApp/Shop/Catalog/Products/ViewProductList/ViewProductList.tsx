@@ -6,6 +6,7 @@ import { isEmpty } from "lodash";
 import { formatCurrency } from "utils/lib/common";
 import { ProductList } from "types/Shop/catalog";
 import ROUTES_URL from "routes/constants/routes";
+import NoProductImg from "assets/no-product.png";
 
 interface ProductDetails {
   url: string;
@@ -52,8 +53,9 @@ const ViewProductList = ({
             </div>
           ):(
             <div className="product-img-wrapper">
+              <IonImg src={NoProductImg} className="product-img" />
             </div>
-          )}          
+          )}
           <div className={`mn-flex column product-details ${breakpoint}`}>                    
             <div className="product-price">{formatCurrency(String(product.unit_price))}</div>
             <div className="product-name">{product.name}</div>

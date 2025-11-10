@@ -18,6 +18,7 @@ import { iApiResponse } from "types/Global/global";
 import ViewProductList from "../ViewProductList/ViewProductList";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import NoProductImg from "assets/no-product.png";
 
 const ViewProduct = () => {  
   const { id1, id2 } = useParams();
@@ -76,9 +77,15 @@ const ViewProduct = () => {
           className={`mn-flex column gap-32 product-container ${breakpoint}`}
         >
           <div className={`mn-flex row gap-32 product-wrapper ${breakpoint}`}>
-            <div className="product-img-wrapper">
-              <IonImg src={selectedProduct?.bannerLink} className="product-img" />
-            </div>
+            {!isEmpty(selectedProduct?.bannerLink) ? (
+              <div className="product-img-wrapper">
+                <IonImg src={selectedProduct?.bannerLink} className="product-img" />
+              </div>
+            ):(
+              <div className="product-img-wrapper">
+                <IonImg src={NoProductImg} className="product-img" />
+              </div>
+            )}
             <div className="mn-flex column product-details">
               <div className="product-price">
                 {formatCurrency(String(selectedProduct?.unit_price))}
@@ -123,19 +130,20 @@ const ViewProduct = () => {
               </div>
             </div>
           </div>
-          <div className={`product-benefits ${breakpoint}`}>
-            <span className="title"> What You'll Get: </span>
-            <div className="contents">
-              {!isEmpty(selectedProduct?.benefits) && 
-               selectedProduct?.benefits.map((benefit, index) => {
-                return (
-                  <li key={index} className="benefits-section">
-                    <ol className="benefit">{benefit.description}</ol>
-                  </li>
-                );
-              })}
+          {!isEmpty(selectedProduct?.benefits) && (
+            <div className={`product-benefits ${breakpoint}`}>
+              <span className="title"> What You'll Get: </span>
+              <div className="contents">
+                {selectedProduct?.benefits.map((benefit, index) => {
+                  return (
+                    <li key={index} className="benefits-section">
+                      <ol className="benefit">{benefit.description}</ol>
+                    </li>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}          
           <div className={`related-products ${breakpoint}`}>
             <div className="title"> Related Products </div>
             <ViewProductList products={relatedProducts as ProductList[]} />
