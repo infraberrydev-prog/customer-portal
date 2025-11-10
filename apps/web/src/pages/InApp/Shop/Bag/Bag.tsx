@@ -26,12 +26,14 @@ import { useAuthStore } from "stores/global/auth";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { IonSpinner } from "@ionic/react";
+import { useFormsStore } from "stores/global/forms";
 
 const Bag = () => {
   // const { goTo } = useNavigateAnimation();
   const [isManage, setIsManage] = useState<boolean>(false);
   const { showDialog, hideDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
   const memberExternalId = authUser?.profile?.id || "";
   const queryClient = useQueryClient();
   const isUpdating = useRef(false);
@@ -114,6 +116,7 @@ const Bag = () => {
   const removeBrand = useMutation({
     mutationFn: removeBrandFromBag,
     onSuccess: () => {
+      setFormLoading(false);
       showToast("success", { message: "Item/s successfully removed." });
       queryClient.invalidateQueries({
         queryKey: ["GET_VIEW_BAG", memberExternalId],
@@ -148,7 +151,7 @@ const Bag = () => {
               catalogIds: selectedCatalogIds,
               deletedBy: authUser?.profile.personal.email || "",
             };
-
+            setFormLoading(true);
             await removeBrand.mutateAsync(payload);
 
             hideDialog();
@@ -253,7 +256,7 @@ const Bag = () => {
             </div>
           </div>
         </div>
-        {isManage && bagItemList && (
+        {isManage && !isEmpty(bagItemList) && (
           <div className="mn-flex row between item-center bag-footer">
             <div>
               <MNFormCheckbox
