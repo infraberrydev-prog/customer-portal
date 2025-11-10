@@ -226,6 +226,10 @@ const Products = () => {
       bottomChkBoxList={price}
       hideDateRange={true}
       onFilterSubmitted={handleFilterSubmitted}
+      onResetFilter={() => {
+        setFilterData(null);
+        setProductPrice(undefined);
+      }}
       handleSelectedSort={setSortValue}
       isFormatted
     />
