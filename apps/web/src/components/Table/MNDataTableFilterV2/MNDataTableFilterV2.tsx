@@ -196,7 +196,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       const rect = filterButtonRef.current.getBoundingClientRect();
       setFilterPosition({
         top: rect.y + 4,
-        left: rect.left + window.scrollX,
+        left: rect.left - 100,
         width: rect.width,
       });
     }
@@ -208,7 +208,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
         const rect = filterButtonRef.current.getBoundingClientRect();
         setFilterPosition({
           top: rect.y + 4,
-          left: rect.left + window.scrollX,
+          left: rect.left - 100,
           width: rect.width,
         });
       }

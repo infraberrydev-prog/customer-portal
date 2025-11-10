@@ -69,7 +69,6 @@ const Shop = () => {
   useSwiperAutoHeight(swiperInstance);
   useUpdateActiveTab(swiperInstance, renderPage);
 
-  // ====JSX
   return (
     <MNPageNavAnimation>
       <div className={`shop-page-container ${breakpoint}`}>
