@@ -1,5 +1,5 @@
 import { IonButton, IonRippleEffect, IonSpinner } from "@ionic/react";
-import React from "react";
+import React, { forwardRef } from "react";
 
 import "./MNButton.scss";
 import { useFormsStore } from "../../stores/global/forms";
@@ -18,29 +18,38 @@ interface MNButtonProps extends Partial<OverriddenIonButtonProps> {
   color?: string;
 }
 
-export const MNButton = (props: MNButtonProps) => {
-  const { children, isFormComponent, className, size, disabled, ...restProps } =
-    props;
+export const MNButton = forwardRef<HTMLIonButtonElement, MNButtonProps>(
+  (props, ref) => {
+    const {
+      children,
+      isFormComponent,
+      className,
+      size,
+      disabled,
+      ...restProps
+    } = props;
 
-  const { formLoading } = useFormsStore();
-  return (
-    <IonButton
-      {...restProps}
-      mode="ios"
-      className={`mn-button ${size ? size : ""} ${
-        className ? className : ""
-      }`}
-      // {...(!!color && {
-      //   color: DACOLORS[color],
-      // })}
-      disabled={disabled || (isFormComponent && formLoading)}
-    >
-      <IonRippleEffect type="unbounded"></IonRippleEffect>
-      {isFormComponent && formLoading ? (
-        <IonSpinner name="circular" />
-      ) : (
-        children
-      )}
-    </IonButton>
-  );
-};
+    const { formLoading } = useFormsStore();
+    return (
+      <IonButton
+        {...restProps}
+        ref={ref}
+        mode="ios"
+        className={`mn-button ${size ? size : ""} ${
+          className ? className : ""
+        }`}
+        // {...(!!color && {
+        //   color: DACOLORS[color],
+        // })}
+        disabled={disabled || (isFormComponent && formLoading)}
+      >
+        <IonRippleEffect type="unbounded"></IonRippleEffect>
+        {isFormComponent && formLoading ? (
+          <IonSpinner name="circular" />
+        ) : (
+          children
+        )}
+      </IonButton>
+    );
+  }
+);

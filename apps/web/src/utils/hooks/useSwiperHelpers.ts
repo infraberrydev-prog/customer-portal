@@ -25,9 +25,14 @@ export const useSwiperAutoHeight = (swiper: SwiperClass | null) => {
 
     swiper.on?.("slideChangeTransitionEnd", observeActiveSlide);
 
-    observeActiveSlide();
+    const timeout = setTimeout(() => {
+      if (!swiper) return;
+      observeActiveSlide();
+      swiper.updateAutoHeight?.(300);
+    }, 100);
 
     return () => {
+      clearTimeout(timeout);
       observer.disconnect();
       swiper.off?.("slideChangeTransitionEnd", observeActiveSlide);
     };

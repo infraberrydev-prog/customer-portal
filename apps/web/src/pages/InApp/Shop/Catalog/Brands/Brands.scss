@@ -16,9 +16,11 @@
         height: 84px;
       }
       .brand-details {
+        min-width: 0;
         &.mobile,
         &.tablet {
           gap: 4px;
+          margin-right: 8px;
         }
         &.laptop {
           gap: 8px;
@@ -26,6 +28,11 @@
         .brand-name {
           font-size: 16px;
           color: #21272a;
+          flex: 1;
+          min-width: 0;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
           &.mobile,
           &.tablet {
             font-weight: 600;
@@ -45,6 +52,9 @@
             font-weight: 500;
             font-size: 14px;
           }
+        }
+        .brand-arrow-icon {
+          flex-shrink: 0;
         }
       }
 
