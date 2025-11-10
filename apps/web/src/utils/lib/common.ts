@@ -278,13 +278,9 @@ export const formatPhicNumber = (idNo: string) => {
 export const formatTINnumber = (idNo: string) => {
   if (!idNo || idNo.trim() === "") return "N/A";
 
-  if (/^\d{9}$/.test(idNo)) {
-    return idNo.replace(/(\d{3})(\d{3})(\d{3})/, "$1-$2-$3");
-  } else if (/^\d{12}$/.test(idNo)) {
-    return idNo.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, "$1-$2-$3-$4");
-  }
+  if (idNo.length > 12 || !/^\d+$/.test(idNo)) return "Invalid TIN";
 
-  return "Invalid TIN";
+  return idNo.match(/.{1,3}/g)?.join("-") ?? idNo;
 };
 
 export const currencyMask = maskitoNumberOptionsGenerator({
