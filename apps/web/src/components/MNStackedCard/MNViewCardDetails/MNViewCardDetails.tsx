@@ -107,10 +107,7 @@ const MNViewCardDetails = ({
       const displayCard = currentCard as ReferralCards;
       return (
         <ReferralCard
-          data={{
-            name: displayCard.nameOnCard,
-            brandName: displayCard.brandName || "",
-          }}
+          data={displayCard}
         />
       )      
     }
@@ -178,7 +175,7 @@ const MNViewCardDetails = ({
                       }
                     />
                   </>
-                ) : (card as ReferralCards).brandName ? (
+                ) : (card as ReferralCards).type === "ReferralCard" ? (
                   <>
                     <IonImg 
                       src={genericThumbnail}

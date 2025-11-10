@@ -137,21 +137,23 @@ const EmployeeView = () => {
   useEffect(() => {
     const mediflex = resDigitalId && resDigitalId.mediflexId;
     const payors = resDigitalId && resDigitalId.payorId || [];
+    const referral = resDigitalId && resDigitalId.authRepId || [];
 
-    const referralCards = updatedBrandsList
-      ?.filter((brand) => brand.status === "active")
-      ?.map((brand) => ({
-        brandName: brand.name || "",
-        nameOnCard: mediflex?.personalInfo.nameOnCard || "",
-        cardAssets: {
-          logo: brand.logo || "",
-          watermark: brand.logo || "",
-          background: mediflex?.cardBackground || "",
-          thumbnail: "",
-        },
-        type: "ReferralCard" as CardTypes,
+    const referralCards = referral.map((r: ReferralCards) => ({
+      payor: {
+        code: r.payor.code,
+        name: mediflex?.personalInfo.nameOnCard,
+        cardBackground: r.payor.cardBackground,
+        cardLogo: r.payor.cardLogo,
+      },
+      catalog: {
+        id: r.catalog.id,
+        name: r.catalog.name,
+        description: r.catalog.description,
+      },
+      type: "ReferralCard",
     })) as ReferralCards[] || [];
-
+    
     const mediflexCard = mediflex && {
       id: mediflex.personalInfo.externalId || "",
       nameOnCard: mediflex.personalInfo.nameOnCard || "",
