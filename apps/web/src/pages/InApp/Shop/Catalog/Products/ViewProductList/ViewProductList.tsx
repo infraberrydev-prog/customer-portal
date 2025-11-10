@@ -8,7 +8,7 @@ import { ProductList } from "types/Shop/catalog";
 import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
 
-interface ProductDetails {
+interface ProductDetails {    // TODO: remove once updatedBrandsList can be removed
   url: string;
   label: string;
   price: number;
@@ -17,7 +17,7 @@ interface ProductDetails {
   benefits: string[];
 }
 
-export interface BrandDetails {
+export interface BrandDetails {   // TODO: remove once updatedBrandsList can be removed
   name: string;
   quantity: number;
   status: string;

@@ -258,19 +258,20 @@ const Products = () => {
           )}
         </div>
         <div className="products-list-container">
-          <div className="mn-flex column products-list-cntr">
+          <div className={`mn-flex column products-list-cntr ${breakpoint}`}>
             {!selectedBrand?.isUnlocked && (
               <TrainingCard logo={defaultLogo} />   // TO DO: change upon integration of digital id cards
             )}
             {renderBrand}
-            <div className={`mn-flex row products-search-filter ${breakpoint}`}>
-              {renderSearchBar}
-              {renderFilter}
-            </div>
-            {isFetching ? (
-              <div className="mn-flex item-center spinner">
-                <IonSpinner color="primary" />
+            <div className={`mn-flex column products-list-wrapper ${breakpoint}`}>
+              <div className={`mn-flex row products-search-filter ${breakpoint}`}>
+                {renderSearchBar}
+                {renderFilter}
               </div>
+              {isFetching ? (
+                <div className="mn-flex item-center spinner">
+                  <IonSpinner color="primary" />
+                </div>
               ) : hasResults ? (
                 <ViewProductList products={productList as ProductList[]} />
               ) : (
@@ -282,6 +283,7 @@ const Products = () => {
                   />
                 </div>
               )}
+            </div>
           </div>
         </div>
       </div>
