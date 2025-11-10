@@ -10,39 +10,46 @@ import { useReferralsStore } from "pages/InApp/Shop/store";
 import { MNButton } from "components/MNButton/MNButton";
 import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
 import { formatCurrency } from "utils/lib/common";
-import ProductList, { BrandDetails } from "../ProductList/ProductList";
+import ViewProductList from "../ViewProductList/ViewProductList";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { ProductList, ProductListData } from "types/Shop/catalog";
+import { isEmpty } from "lodash";
+import { iApiResponse } from "types/Global/global";
+import { useQuery } from "@tanstack/react-query";
+import { getProductDetails } from "services/shop/catalog";
 
 const ViewProduct = () => {
   const breakpoint = useBreakpoint();
   const { id1, id2 } = useParams();
   const { goTo } = useNavigateAnimation();
-  const { updatedBrandsList } = useReferralsStore();
+  const { productCatalog } = useReferralsStore();
   const [quantity, setQuantity] = useState(1);
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
+
+  const { data: productDetails } = useQuery<iApiResponse<ProductListData>> ({
+    queryKey: ["GET_PRODUCTS_DETAILS"],
+    queryFn: () =>
+      getProductDetails({
+        params: {
+          catalogId: id1 || "",
+          productId: id2 || "",
+        }
+      }),
+    retry: 0,
+    refetchOnWindowFocus: false,
+  });
+
+  const selectedProduct = productDetails?.data.catalogProducts[0];
 
   const handleRedirectToTransactionDetails = () => {
     goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
   };
 
-  const selectedBrand = updatedBrandsList.find(
-    (brand) => brand.name.toLowerCase() === id1?.toLowerCase()
+  const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
+    (product) => product.id !== selectedProduct?.id
   );
-  const selectedProduct = selectedBrand?.products.find(
-    (product) => product.url.toLowerCase() === id2?.toLowerCase()
-  );
-
-  const relatedProducts: BrandDetails | undefined = selectedBrand
-    ? {
-        ...selectedBrand,
-        products: selectedBrand.products.filter(
-          (product) =>
-            product.url.toLowerCase() !== selectedProduct?.url.toLowerCase()
-        ),
-      }
-    : undefined;
 
   useEffect(() => {
     setQuantity(1);
@@ -61,7 +68,7 @@ const ViewProduct = () => {
               goTo(
                 ROUTES_URL.shop.viewBrand.replace(
                   ":id",
-                  selectedBrand?.name || ""
+                  id1 || ""
                 )
               );
             }}
@@ -75,13 +82,13 @@ const ViewProduct = () => {
         >
           <div className={`mn-flex row gap-32 product-wrapper ${breakpoint}`}>
             <div className="product-img-wrapper">
-              <IonImg src={selectedProduct?.image} className="product-img" />
+              <IonImg src={selectedProduct?.bannerLink} className="product-img" />
             </div>
             <div className="mn-flex column product-details">
               <div className="product-price">
-                {formatCurrency(String(selectedProduct?.price))}
+                {formatCurrency(String(selectedProduct?.unit_price))}
               </div>
-              <div className="product-name">{selectedProduct?.label}</div>
+              <div className="product-name">{selectedProduct?.name}</div>
               <div className="product-description">
                 {selectedProduct?.description}
               </div>
@@ -124,10 +131,11 @@ const ViewProduct = () => {
           <div className={`product-benefits ${breakpoint}`}>
             <span className="title"> What You'll Get: </span>
             <div className="contents">
-              {selectedProduct?.benefits.map((benefit, index) => {
+              {!isEmpty(selectedProduct?.benefits) && 
+               selectedProduct?.benefits.map((benefit, index) => {
                 return (
                   <li key={index} className="benefits-section">
-                    <ol className="benefit">{benefit}</ol>
+                    <ol className="benefit">{benefit.description}</ol>
                   </li>
                 );
               })}
@@ -135,7 +143,7 @@ const ViewProduct = () => {
           </div>
           <div className={`related-products ${breakpoint}`}>
             <div className="title"> Related Products </div>
-            <ProductList products={relatedProducts as BrandDetails} />
+            <ViewProductList products={relatedProducts as ProductList[]} />
           </div>
         </div>
       </div>

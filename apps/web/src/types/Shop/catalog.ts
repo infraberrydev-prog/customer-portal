@@ -42,6 +42,11 @@ export interface GetProductListParams {
   priceRange?: string;
 }
 
+export interface GetProductDetailsParams {
+  catalogId: string;
+  productId?: string;
+}
+
 interface benefitsParams {
   id: string;
   description: string;

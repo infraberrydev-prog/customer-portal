@@ -1,4 +1,4 @@
-import { BrandDetails } from "./Catalog/Products/ProductList/ProductList";
+import { BrandDetails } from "./Catalog/Products/ViewProductList/ViewProductList";
 
 // import MetroDentalLogo from "assets/products/MetroDental/metro-dental-logo.png";
 import MetroDentalLogo from "assets/products/MetroDental/metrodental-logo.svg";

@@ -335,35 +335,37 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           {breakpoint === "laptop" && isFormattedLayout && (
             <div className="filter-by bold">Filter By</div>
           )}
-
-          <div className="mn-flex gap-16 column filter-section">
-            {topChkBoxList?.map((catItem, i) => (
-              <Fragment key={i}>
-                <div
-                  className={`filter-content-header bold ${
-                    isFormattedLayout && "isOona"
-                  } ${breakpoint}`}
-                >
-                  {catItem.categoryFilterLabel}
-                </div>
-                <div className="filter-checkbox-list" key={elemId}>
-                  {catItem.categoriesCheck?.map((chkbox, x) => (
-                    <MNFormCheckbox key={x} {...chkbox} />
-                  ))}
-                </div>
-              </Fragment>
-            ))}
-          </div>
-          <div className="mn-flex gap-16 column filter-section">
-            <div
-              className={`filter-content-header bold ${
-                isFormattedLayout && "isOona"
-              } ${breakpoint}`}
-            >
-              {!hideDateRange &&
-                (isFormattedLayout ? "Date of Request" : "Date Range")}
+          {!isEmpty(topChkBoxList) && (
+            <div className="mn-flex gap-16 column filter-section">
+              {topChkBoxList && topChkBoxList?.map((catItem, i) => (
+                <Fragment key={i}>
+                  <div
+                    className={`filter-content-header bold ${
+                      isFormattedLayout && "isOona"
+                    } ${breakpoint}`}
+                  >
+                    {catItem.categoryFilterLabel}
+                  </div>
+                  <div className="filter-checkbox-list" key={elemId}>
+                    {catItem.categoriesCheck?.map((chkbox, x) => (
+                      <MNFormCheckbox key={x} {...chkbox} />
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
             </div>
-            {!hideDateRange && (
+          )}
+          {!hideDateRange && (
+            <div className="mn-flex gap-16 column filter-section">
+              <div
+                className={`filter-content-header bold ${
+                  isFormattedLayout && "isOona"
+                } ${breakpoint}`}
+              >
+                {!hideDateRange &&
+                  (isFormattedLayout ? "Date of Request" : "Date Range")}
+              </div>
+              
               <div className="mn-flex column item-center gap-16 mn-date-ctnr">
                 <MNFormDateInputV2
                   className="mn-filter-datev2-input"
@@ -374,26 +376,28 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                   {...dateToField}
                 />
               </div>
-            )}
-          </div>
-          <div className="mn-flex gap-16 column">
-            {bottomChkBoxList?.map((catItem, i) => (
-              <Fragment key={i}>
-                <div
-                  className={`filter-content-header bold ${
-                    isFormattedLayout && "isOona"
-                  } ${breakpoint}`}
-                >
-                  {catItem.categoryFilterLabel}
-                </div>
-                <div className="filter-checkbox-list" key={elemId}>
-                  {catItem.categoriesCheck?.map((chkbox, x) => (
-                    <MNFormCheckbox key={x} {...chkbox} />
-                  ))}
-                </div>
-              </Fragment>
-            ))}
-          </div>
+            </div>
+          )}          
+          {!isEmpty(bottomChkBoxList) && (
+            <div className="mn-flex gap-16 column">
+              {bottomChkBoxList?.map((catItem, i) => (
+                <Fragment key={i}>
+                  <div
+                    className={`filter-content-header bold ${
+                      isFormattedLayout && "isOona"
+                    } ${breakpoint}`}
+                  >
+                    {catItem.categoryFilterLabel}
+                  </div>
+                  <div className="filter-checkbox-list" key={elemId}>
+                    {catItem.categoriesCheck?.map((chkbox, x) => (
+                      <MNFormCheckbox key={x} {...chkbox} />
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
+            </div>
+          )}          
         </FormProvider>
         <div className="filter-action-btns">
           <MNButton
