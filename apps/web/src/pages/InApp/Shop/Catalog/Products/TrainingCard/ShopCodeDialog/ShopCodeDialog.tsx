@@ -106,8 +106,10 @@ const ShopCodeDialog = () => {
             color="primary"
             isFormComponent
             onClick={() => {
-              setHasCode(true);
               hideDialog();
+              setTimeout(() => {
+                setHasCode(true);
+              }, 500);
             }}
           >
             <div className="mn-flex row gap-8 item-center unlock"> 
