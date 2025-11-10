@@ -28,3 +28,5 @@ export interface GetCatalogListParams {
   sortOrder?: string;
   memberExternalId: string;
 }
+
+export type CatalogStatus = "active" | "locked";

@@ -14,14 +14,19 @@ import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
 } from "utils/lib/common";
-import { CatalogsData, GetCatalogListParams } from "types/Shop/catalog";
+import {
+  CatalogsData,
+  CatalogStatus,
+  GetCatalogListParams,
+} from "types/Shop/catalog";
 import { useQuery } from "@tanstack/react-query";
 import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { useReferralsStore } from "../store";
 
 const statusType = [
   {
@@ -47,23 +52,28 @@ const sortAlpha = [
 ];
 
 const Catalog = () => {
+  const { authUser } = useAuthStore();
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
+  const { setHasUnlockedBrands, hasUnlockedBrands } = useReferralsStore();
+
   const breakpoint = useBreakpoint();
   const debouncedSearch = useDebouncedValue(searchValue, 500);
+
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
-  const { authUser } = useAuthStore();
+  const [lockedValue, setLockedValue] = useState<CatalogStatus | undefined>(
+    undefined
+  );
 
   const buildParams = () => {
     const params: GetCatalogListParams = {
       name: debouncedSearch,
       memberExternalId: authUser?.profile?.id || "",
-      locked: (filterData?.locked === "true"
-        ? true
-        : filterData?.locked === "false"
-        ? false
-        : filterData?.locked) as boolean | undefined,
     };
+
+    if (lockedValue) {
+      params.locked = lockedValue === "locked";
+    }
 
     if (sortValue === "a-z" || sortValue === "z-a") {
       params.sortBy = "name";
@@ -75,20 +85,18 @@ const Catalog = () => {
   const handleFilterSubmitted = (data: iFilterForm | null) => {
     if (!data) {
       setFilterData(null);
+      setLockedValue(undefined);
       return;
     }
 
     const keys = data.selectedKeys ?? [];
-    const locked =
-      keys.includes("active") && keys.includes("locked")
-        ? undefined
-        : keys.includes("locked")
-        ? true
-        : keys.includes("active")
-        ? false
-        : undefined;
+    keys.includes("active") && !keys.includes("locked")
+      ? setLockedValue("active")
+      : keys.includes("locked") && !keys.includes("active")
+      ? setLockedValue("locked")
+      : setLockedValue(undefined);
 
-    setFilterData({ ...data, locked } as unknown as iFilterForm);
+    setFilterData(data);
   };
 
   const {
@@ -115,6 +123,13 @@ const Catalog = () => {
   const catalogs = catalogsResponse?.data.catalogs ?? [];
   const hasResults = catalogs.length > 0;
 
+  useEffect(() => {
+    const hasUnlocked = catalogs.some((brand) => brand.isUnlocked);
+    if (hasUnlockedBrands !== hasUnlocked) {
+      setHasUnlockedBrands(hasUnlocked);
+    }
+  }, [catalogs, hasUnlockedBrands, setHasUnlockedBrands]);
+
   return (
     <div className={`catalog-page`}>
       <div className="mn-flex column gap-24">
@@ -137,10 +152,11 @@ const Catalog = () => {
             handleSelectedSort={setSortValue}
             onResetFilter={() => {
               setFilterData(null);
-              setSortValue(null);
+              setLockedValue(undefined);
             }}
             hideDateRange
             isFormatted
+            underSwiper
           />
         </div>
 

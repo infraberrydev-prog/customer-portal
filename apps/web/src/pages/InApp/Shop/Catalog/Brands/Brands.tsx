@@ -32,7 +32,9 @@ const Brands = ({ data }: BrandsProps) => {
             </div>
 
             {brand.isUnlocked ? (
-              <ArrowRight />
+              <div className="brand-arrow-icon">
+                <ArrowRight />
+              </div>
             ) : (
               <div className={`unlock-text ${breakpoint}`}>Unlock now</div>
             )}
