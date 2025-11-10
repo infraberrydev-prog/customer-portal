@@ -82,6 +82,11 @@
         }
       }
 
+      .mn-flex.item-center.spinner {
+        justify-content: center;
+        min-height: 200px;
+      }
+
       .mn-flex.row.products-search-filter {
         gap: 12px;
         justify-content: flex-start;

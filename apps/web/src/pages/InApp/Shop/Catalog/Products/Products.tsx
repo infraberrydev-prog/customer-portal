@@ -12,7 +12,7 @@ import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useReferralsStore } from "../../store";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { MNButton } from "components/MNButton/MNButton";
-import { GetProductListParams, ProductList, ProductListData } from "types/Shop/catalog";
+import { GetProductListParams, ProductList, ProductListData, ProductPriceRange } from "types/Shop/catalog";
 import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
@@ -67,20 +67,20 @@ const price = [
     categoriesCheck: [
       {
         label: `Less than Php 1,000.00`,
-        value: "lowest",
-        name: "lowest",
+        value: "lt_1000",
+        name: "lt_1000",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Php 1,000.00 to Php 5,000.00`,
-        value: "middle",
-        name: "middle",
+        value: "1000_5000",
+        name: "1000_5000",
         className: "ion-no-padding ion-no-margin",
       },
       {
         label: `Php 5,001.00 and Above`,
-        value: "highest",
-        name: "highest",
+        value: "gte_5001",
+        name: "gte_5001",
         className: "ion-no-padding ion-no-margin",
       },
     ],
@@ -102,6 +102,7 @@ const Products = () => {
   const { goTo } = useNavigateAnimation();
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
+  const [productPrice, setProductPrice] = useState<ProductPriceRange | undefined>(undefined);
   const breakpoint = useBreakpoint();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
@@ -121,22 +122,20 @@ const Products = () => {
   const handleFilterSubmitted = (data: iFilterForm | null) => {
     if (!data) {
       setFilterData(null);
+      setProductPrice(undefined);
       return;
     }
 
     const keys = data.selectedKeys ?? [];
-    const priceRange =
-      keys.includes("lowest") && keys.includes("middle") && keys.includes("highest")
-        ? undefined
-        : keys.includes("lowest")
-          ? true
-          : keys.includes("middle") 
-            ? true
-            : keys.includes("highest") 
-              ? false
-              : undefined;
-
-    setFilterData({ ...data, priceRange } as unknown as iFilterForm);
+    keys.includes("lt_1000") && !keys.includes("1000_5000") && !keys.includes("gte_5001")
+      ? setProductPrice("lt_1000")
+      : keys.includes("1000_5000") && !keys.includes("gte_5001")
+      ? setProductPrice("1000_5000")
+      : keys.includes("gte_5001")
+      ? setProductPrice("gte_5001")
+      : setProductPrice(undefined);
+    
+    setFilterData(data);
   };
 
   const buildParams = () => {
@@ -144,6 +143,7 @@ const Products = () => {
       catalogId: selectedBrand.id,
       memberExternalId: authUser?.profile.id || "",
       productName: debouncedSearch,
+      priceRange: productPrice || "",
     };
 
     if (sortValue === "a-z" || sortValue === "z-a") {
@@ -153,10 +153,6 @@ const Products = () => {
       params.sortBy = "id";
       params.sortOrder = sortValue === "low-high" ? "ASC" : "DESC";
     }
-
-    if (filterData?.selectedKeys.includes("lowest")) params.priceRange = "lt_1000";
-    if (filterData?.selectedKeys.includes("middle")) params.priceRange = "1000_5000";
-    if (filterData?.selectedKeys.includes("highest")) params.priceRange = "gte_5001";
 
     return params;
   };
