@@ -52,6 +52,7 @@
         }
         .product-name {
           font-size: 12px;
+          line-height: 18px;
         }
         .product-description {
           font-size: 8px;
@@ -67,6 +68,7 @@
         }
         .product-name {
           font-size: 14px;
+          line-height: 18px;
         }
         .product-description {
           font-size: 10px;
@@ -82,12 +84,27 @@
       .product-name {
         font-size: 18px;
         font-weight: 600;
+        line-height: 24px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;      
       }
       .product-description {
         font-size: 12px;
-        height: 32px;
+        // height: 32px;
         text-overflow: ellipsis;
         overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: normal;  
       }
     }
   }

@@ -1,0 +1,72 @@
+import "./ViewProductList.scss";
+import { useBreakpoint } from "utils/global";
+import { IonImg } from "@ionic/react";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { isEmpty } from "lodash";
+import { formatCurrency } from "utils/lib/common";
+import { ProductList } from "types/Shop/catalog";
+import ROUTES_URL from "routes/constants/routes";
+import NoProductImg from "assets/no-product.png";
+
+interface ProductDetails {    // TODO: remove once updatedBrandsList can be removed
+  url: string;
+  label: string;
+  price: number;
+  description: string;
+  image: string;
+  benefits: string[];
+}
+
+export interface BrandDetails {   // TODO: remove once updatedBrandsList can be removed
+  name: string;
+  quantity: number;
+  status: string;
+  logo: string;
+  products: ProductDetails[];
+}
+
+const ViewProductList = ({ 
+  products,
+  isUnlocked,
+}:{ 
+  products: ProductList[],
+  isUnlocked: boolean,
+}) => {
+  const breakpoint = useBreakpoint();
+  const { goTo } = useNavigateAnimation();
+
+  return (
+    <div className={`product-list-items ${breakpoint}`}>
+      {products?.map((product, index) => (
+        <div
+          className={`mn-flex product ${breakpoint} ${isUnlocked ? "" : "locked"}`}
+          key={index}
+          onClick={() => {
+          goTo(
+            ROUTES_URL.shop.viewProduct
+              .replace(":id1", product.catalogId)
+              .replace(":id2", product.id)
+            );
+          }}
+        >
+          {!isEmpty(product.imageUrl) ? (
+            <div className="product-img-wrapper">
+              <IonImg src={product.imageUrl} className="product-img" />
+            </div>
+          ):(
+            <div className="product-img-wrapper">
+              <IonImg src={NoProductImg} className="product-img" />
+            </div>
+          )}
+          <div className={`mn-flex column product-details ${breakpoint}`}>                    
+            <div className="product-price">{formatCurrency(String(product.unit_price))}</div>
+            <div className="product-name">{product.name}</div>
+            <div className="product-description">{product.description}</div>
+          </div>
+        </div>        
+      ))}
+    </div>
+  );
+};
+  
+export default ViewProductList;
