@@ -77,9 +77,9 @@ const ViewProduct = () => {
           className={`mn-flex column gap-32 product-container ${breakpoint}`}
         >
           <div className={`mn-flex row gap-32 product-wrapper ${breakpoint}`}>
-            {!isEmpty(selectedProduct?.bannerLink) ? (
+            {!isEmpty(selectedProduct?.imageUrl) ? (
               <div className="product-img-wrapper">
-                <IonImg src={selectedProduct?.bannerLink} className="product-img" />
+                <IonImg src={selectedProduct?.imageUrl} className="product-img" />
               </div>
             ):(
               <div className="product-img-wrapper">

@@ -107,7 +107,7 @@ const Products = () => {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
   const isActive = selectedBrand?.isUnlocked;
-
+console.log("selected brand: ", selectedBrand);
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current);
@@ -175,7 +175,7 @@ const Products = () => {
 
   const productList = productListResponse?.data.catalogProducts ?? [];
   const hasResults = productList.length > 0;
-
+console.log("product list: ", productList);
   const renderBrand = (
     <div className={`brand-container ${breakpoint}`}>
       <div className={`mn-flex column brand-details ${breakpoint}`}>
@@ -263,9 +263,14 @@ const Products = () => {
         </div>
         <div className="products-list-container">
           <div className={`mn-flex column products-list-cntr ${breakpoint}`}>
-            {!selectedBrand?.isUnlocked && (
-              <TrainingCard logo={defaultLogo} />   // TO DO: change upon integration of digital id cards
-            )}
+            {!selectedBrand?.isUnlocked ? 
+              productList[0]?.bannerLink ? (
+                <TrainingCard logo={productList[0]?.bannerLink} />
+              ):(
+                <TrainingCard logo={defaultLogo} />
+              ):(
+                <></>  
+              )}
             {renderBrand}
             <div className={`mn-flex column products-list-wrapper ${breakpoint}`}>
               <div className={`mn-flex row products-search-filter ${breakpoint}`}>

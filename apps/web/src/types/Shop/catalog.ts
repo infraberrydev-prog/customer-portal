@@ -57,6 +57,7 @@ export interface ProductList {
   id: string;
   catalogId: string;
   bannerLink: string;
+  imageUrl: string;
   name: string;
   description: string;
   unit_price: string;

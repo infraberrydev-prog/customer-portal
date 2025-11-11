@@ -47,9 +47,9 @@ const ViewProductList = ({
             );
           }}
         >
-          {!isEmpty(product.bannerLink) ? (
+          {!isEmpty(product.imageUrl) ? (
             <div className="product-img-wrapper">
-              <IonImg src={product.bannerLink} className="product-img" />
+              <IonImg src={product.imageUrl} className="product-img" />
             </div>
           ):(
             <div className="product-img-wrapper">
