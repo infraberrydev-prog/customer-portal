@@ -41,7 +41,7 @@ const ViewProduct = () => {
     retry: 0,
     refetchOnWindowFocus: false,
   });
-  
+
   const selectedProduct = productDetails?.data?.catalogProduct;
 
   const handleRedirectToTransactionDetails = () => {
@@ -51,7 +51,7 @@ const ViewProduct = () => {
   const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
     (product) => product.id !== selectedProduct?.id
   );
-console.log("selected product: ", selectedProduct);
+
   useEffect(() => {
     setQuantity(1);
     setIsAddedToBag(false);
