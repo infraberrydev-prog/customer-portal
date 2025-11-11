@@ -27,8 +27,10 @@ export interface BrandDetails {   // TODO: remove once updatedBrandsList can be 
 
 const ViewProductList = ({ 
   products,
+  isUnlocked,
 }:{ 
   products: ProductList[],
+  isUnlocked: boolean,
 }) => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
@@ -37,7 +39,7 @@ const ViewProductList = ({
     <div className={`product-list-items ${breakpoint}`}>
       {products?.map((product, index) => (
         <div
-          className={`mn-flex product ${breakpoint} ${product?.isActive ? "" : "locked"}`}
+          className={`mn-flex product ${breakpoint} ${isUnlocked ? "" : "locked"}`}
           key={index}
           onClick={() => {
           goTo(

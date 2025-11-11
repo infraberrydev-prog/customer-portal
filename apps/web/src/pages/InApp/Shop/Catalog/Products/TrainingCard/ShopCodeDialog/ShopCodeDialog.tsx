@@ -6,7 +6,7 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useReferralsStore } from "pages/InApp/Shop/store";
+import { useSelectedBrandStore } from "../../../Brands/store";
 import { MNButton } from "components/MNButton/MNButton";
 import { MNFormInput, MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import { DEFAULT_MIN_MAX, DEFAULT_NAME_PATTERN } from "utils/lib/validations";
@@ -19,7 +19,7 @@ const ShopCodeDialog = () => {
   const breakpoint = useBreakpoint();
   const { authMultiplePolicy } = useAuthStore();
   const { hideDialog } = useMNDialogStore();
-  const { hasCode, setHasCode, setIsUnlocked } = useReferralsStore();
+  const { hasCode, setHasCode, setIsUnlocked } = useSelectedBrandStore();
 
   const useFormMethods = useForm<ShopCode>({
     mode: "all",

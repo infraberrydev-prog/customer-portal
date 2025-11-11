@@ -4,14 +4,14 @@ import { arrowForward } from "ionicons/icons";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useReferralsStore } from "pages/InApp/Shop/store";
+import { useSelectedBrandStore } from "../../Brands/store";
 import genericTrainingImgDesktop from "assets/genericPNG/generic-training-img-desktop-1.png";
 import genericTrainingImgMobile from "assets/genericPNG/generic-training-img-mobile-1.png";
 import ShopCodeDialog from "./ShopCodeDialog/ShopCodeDialog";
 
 const TrainingCard = ({ logo }: { logo: string }) => {
   const breakpoint = useBreakpoint();
-  const { hasCode } = useReferralsStore();
+  const { hasCode } = useSelectedBrandStore();
   const { showDialog } = useMNDialogStore();
   const trainingImg = breakpoint === "laptop" ? genericTrainingImgDesktop : genericTrainingImgMobile;
   const supportEmail = "mediflex_contactus@medilink.com";   // TODO: await BE adjustment on phase 2

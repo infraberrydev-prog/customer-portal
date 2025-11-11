@@ -61,9 +61,7 @@ const Catalog = () => {
 
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
-  const [lockedValue, setLockedValue] = useState<CatalogStatus | undefined>(
-    undefined
-  );
+  const [lockedValue, setLockedValue] = useState<CatalogStatus | undefined>(undefined);
 
   const buildParams = () => {
     const params: GetCatalogListParams = {

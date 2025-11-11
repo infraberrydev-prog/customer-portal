@@ -147,7 +147,10 @@ const ViewProduct = () => {
           {!isEmpty(relatedProducts) && (
             <div className={`related-products ${breakpoint}`}>
               <div className="title"> Related Products </div>
-              <ViewProductList products={relatedProducts as ProductList[]} />
+              <ViewProductList 
+                products={relatedProducts as ProductList[]}
+                isUnlocked={true}
+              />
             </div>
           )}          
         </div>

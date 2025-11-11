@@ -11,6 +11,8 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { useReferralsStore } from "../../store";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
+import { useParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { MNButton } from "components/MNButton/MNButton";
 import { GetProductListParams, ProductList, ProductListData, ProductPriceRange } from "types/Shop/catalog";
 import {
@@ -27,6 +29,7 @@ import TrainingCard from "./TrainingCard/TrainingCard";
 import ViewProductList from "./ViewProductList/ViewProductList";
 import defaultLogo from "assets/card-logo-default.svg";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import { useSelectedBrandStore } from "../Brands/store";
 
 // const coveredCase = [
 //   {
@@ -96,9 +99,11 @@ const sortProducts = [
 
 const Products = () => {
   const { authUser } = useAuthStore();
+  const { id } = useParams();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const { handleSetPage } = useMNPagination();
-  const { selectedBrand, setProductCatalog } = useReferralsStore();
+  const { /*selectedBrand,*/ setProductCatalog } = useReferralsStore();
+  const { selectedBrand, cleanUpBrandStore } = useSelectedBrandStore();
   const { goTo } = useNavigateAnimation();
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
@@ -107,6 +112,7 @@ const Products = () => {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
   const isActive = selectedBrand?.isUnlocked;
+  const location = useLocation();
 
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
@@ -140,7 +146,7 @@ const Products = () => {
 
   const buildParams = () => {
     const params: GetProductListParams = {
-      catalogId: selectedBrand.id,
+      catalogId: Number(id),
       memberExternalId: authUser?.profile.id || "",
       productName: debouncedSearch,
       priceRange: productPrice || "",
@@ -235,6 +241,14 @@ const Products = () => {
     />
   );
 
+  useEffect(() => {
+    return () => {
+      if (!location.pathname.startsWith("/shop/brand")) {
+        cleanUpBrandStore();
+      }
+    };
+  }, [location.pathname]);
+
   return (
     <MNPageNavAnimation>
       <div className="products-list">
@@ -282,7 +296,10 @@ const Products = () => {
                   <IonSpinner color="primary" />
                 </div>
               ) : hasResults ? (
-                <ViewProductList products={productList as ProductList[]} />
+                <ViewProductList 
+                  products={productList as ProductList[]}
+                  isUnlocked={selectedBrand.isUnlocked}
+                />
               ) : (
                 <div className="brands-no-results">
                   <MNNoResultsAvailable

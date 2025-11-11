@@ -2,9 +2,9 @@ import { ArrowRight } from "assets/index";
 import "./Brands.scss";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
+import { useSelectedBrandStore } from "./store";
 import { Catalog } from "types/Shop/catalog";
-import { useReferralsStore } from "../../store";
+import ROUTES_URL from "routes/constants/routes";
 
 interface BrandsProps {
   data: Catalog[];
@@ -13,7 +13,7 @@ interface BrandsProps {
 const Brands = ({ data }: BrandsProps) => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { setSelectedBrand } = useReferralsStore();
+  const { setSelectedBrand } = useSelectedBrandStore();
 
   return (
     <div className="brands-list">
@@ -24,7 +24,7 @@ const Brands = ({ data }: BrandsProps) => {
             key={brand.id}
             onClick={() => {
               setSelectedBrand(brand);
-              goTo(ROUTES_URL.shop.viewBrand.replace(":id", brand.name));
+              goTo(ROUTES_URL.shop.viewBrand.replace(":id", String(brand.id)));
             }}
           >
             <div className={`mn-flex column brand-details ${breakpoint}`}>

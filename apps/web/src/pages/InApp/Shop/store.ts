@@ -1,7 +1,7 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
 import { BrandDetails } from "./Catalog/Products/ViewProductList/ViewProductList";
-import { Catalog, ProductList } from "types/Shop/catalog";
+import { /*Catalog,*/ ProductList } from "types/Shop/catalog";
 
 export interface State {
   renderPage: number;
@@ -10,20 +10,11 @@ export interface State {
   updatedBrandsList: BrandDetails[];
   setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) => void;  // to remove on integration for Auth Rep ID
 
-  selectedBrand: Catalog;
-  setSelectedBrand: (selectedBrand: Catalog) => void;
-
   productCatalog: ProductList[];
   setProductCatalog: (productCatalog: ProductList[]) => void;
 
   selectedProduct: ProductList;
   setSelectedProduct: (selectedProduct: ProductList) => void;
-
-  hasCode: boolean;
-  setHasCode: (hasCode: boolean) => void; // TODO: temporary, needs BE integration
-
-  isUnlocked: boolean;
-  setIsUnlocked: (setIsUnlocked: boolean) => void; // TODO: temporary, needs BE integration
 
   hasUnlockedBrands: boolean;
   setHasUnlockedBrands: (value: boolean) => void;
@@ -37,20 +28,11 @@ export const useReferralsStore = createWithEqualityFn<State>((set) => ({
   setUpdatedBrandsList: (updatedBrandsList: BrandDetails[]) =>
     set({ updatedBrandsList }),
 
-  selectedBrand: {} as Catalog,
-  setSelectedBrand: (selectedBrand: Catalog) => set({ selectedBrand }),
-
   productCatalog: [] as ProductList[],
   setProductCatalog: (productCatalog: ProductList[]) => set({ productCatalog }),
 
   selectedProduct: {} as ProductList, 
   setSelectedProduct: (selectedProduct: ProductList) => set({ selectedProduct }),
-
-  hasCode: false,
-  setHasCode: (hasCode: boolean) => set({ hasCode }),
-
-  isUnlocked: false,
-  setIsUnlocked: (isUnlocked: boolean) => set({ isUnlocked }),
 
   hasUnlockedBrands: false,
   setHasUnlockedBrands: (value) => set({ hasUnlockedBrands: value }),
