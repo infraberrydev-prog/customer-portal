@@ -1,4 +1,4 @@
-import { doGet, getRequestHeaders } from "src/api/api";
+import { doGet, doPost, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
 import {
@@ -9,6 +9,7 @@ import {
   ProductDetailsData,
   ProductListData,
   RequestTrainingParams,
+  UnlockProductListParams,
 } from "types/Shop/catalog";
 
 export const getCatalogList = async (
@@ -80,6 +81,23 @@ export const requestTraining = async ({
     url: url,
     headers,
     params: { ...params },
+  });
+  const apiData = response.data as iApiResponse;
+  return apiData;
+};
+
+export const unlockProductList = async ({
+  params,
+}: {
+  params: UnlockProductListParams;
+}) => {
+  const url = `${CUSTOMER_API_URL}/members/unlock-catalog`;
+
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({
+    url: url,
+    headers,
+    data: { ...params },
   });
   const apiData = response.data as iApiResponse;
   return apiData;

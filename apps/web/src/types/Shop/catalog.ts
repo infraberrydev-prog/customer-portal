@@ -88,3 +88,9 @@ export interface RequestTrainingParams {
   memberExternalId: string;
   catalogId: number;
 }
+
+export interface UnlockProductListParams {
+  code: string;
+  catalogId: number;
+  memberExternalId: string;
+}

@@ -13,6 +13,13 @@ import {
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
 import { DEFAULT_MIN_MAX, DEFAULT_NAME_PATTERN } from "utils/lib/validations";
+import { useMutation } from "@tanstack/react-query";
+import { unlockProductList } from "services/shop/catalog";
+import { useFormsStore } from "stores/global/forms";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { isEmpty } from "lodash";
+import { queryClient } from "routes/RouterQuery";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 
 export interface ShopCode {
   shopCode: string;
@@ -20,7 +27,9 @@ export interface ShopCode {
 
 const ShopCodeDialog = () => {
   const breakpoint = useBreakpoint();
-  const { authMultiplePolicy } = useAuthStore();
+  const { authMultiplePolicy, authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
+  const { handleRefetchUserData } = useInitAuthUser();
   const { hideDialog, setCustomDialogDismiss } = useMNDialogStore();
   const { selectedBrand, setTrainingRequested, setIsUnlocked } =
     useSelectedBrandStore();
@@ -30,15 +39,16 @@ const ShopCodeDialog = () => {
     reValidateMode: "onChange",
   });
 
-  // const { handleSubmit, formState, watch, resetField } = useFormMethods;
-  // const watchForms = watch();
+  const { handleSubmit, formState, watch } = useFormMethods;
+  const watchForms = watch();
+  const isValid = watchForms.shopCode;
 
   const shopCodeField: MNFormInputProps = {
     label: "Shop code",
     name: "shopCode",
     type: "text",
     placeholder: "XXXX-XXXX",
-    maxlength: 8,
+    maxlength: 9,
     rules: {
       required: "This field is required.",
       ...DEFAULT_MIN_MAX,
@@ -47,6 +57,35 @@ const ShopCodeDialog = () => {
     showRequiredMarker: true,
     errorMsg: "Invalid Shop Code entered",
   };
+
+  const unlockProductListMutation = useMutation({
+    mutationFn: unlockProductList,
+    onSuccess: (data) => {
+      if (data?.status?.success) {
+        setIsUnlocked(true);
+        showToast("success", {
+          message: "Catalog successfully unlocked.",
+          hideIcon: true,
+        });
+        queryClient.refetchQueries({
+          queryKey: ["GET_PRODUCTS"],
+        });
+        handleRefetchUserData();
+        hideDialog();
+      } else {
+        throw new Error(data?.status?.message ?? "");
+      }
+    },
+    onSettled: () => {
+      setFormLoading(false);
+    },
+  });
+
+  useMNDisplayError({
+    error: unlockProductListMutation.error,
+    isError: unlockProductListMutation.error ? true : false,
+    showUnexpectedErrorMessage: true,
+  });
 
   if (selectedBrand?.trainingRequested) {
     return (
@@ -70,13 +109,18 @@ const ShopCodeDialog = () => {
               fill="solid"
               color="primary"
               isFormComponent
+              disabled={!isEmpty(formState.errors) || !isValid}
               onClick={() => {
-                setIsUnlocked(true);
-                showToast("success", {
-                  message: "Catalog successfully unlocked.",
-                  hideIcon: true,
-                });
-                hideDialog();
+                handleSubmit(async (data) => {
+                  setFormLoading(true);
+                  await unlockProductListMutation.mutateAsync({
+                    params: {
+                      code: data.shopCode,
+                      catalogId: selectedBrand?.id || 0,
+                      memberExternalId: authUser?.profile.id || "",
+                    },
+                  });
+                })();
               }}
             >
               <div className="mn-flex row gap-8 item-center unlock">
@@ -110,9 +154,6 @@ const ShopCodeDialog = () => {
             onClick={() => {
               hideDialog();
               setCustomDialogDismiss(() => setTrainingRequested(true));
-              // setTimeout(() => {
-              //   setTrainingRequested(true);
-              // }, 10);
             }}
           >
             <div className="mn-flex row gap-8 item-center unlock">Okay</div>

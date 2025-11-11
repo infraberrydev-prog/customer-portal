@@ -12,9 +12,7 @@ export interface BrandState {
   relatedProducts: ProductList[];
   setRelatedProducts: (relatedProducts: ProductList[]) => void;
 
-  isUnlocked: boolean;
-  setIsUnlocked: (setIsUnlocked: boolean) => void;
-
+  setIsUnlocked: (isUnlocked: boolean) => void;
   setTrainingRequested: (trainingRequested: boolean) => void;
   cleanUpBrandStore: () => void;
   cleanUpProductList: () => void;
@@ -31,8 +29,6 @@ export const useSelectedBrandStore = create<BrandState>()(
       relatedProducts: [] as ProductList[],
       setRelatedProducts: (relatedProducts: ProductList[]) =>
         set({ relatedProducts }),
-      isUnlocked: false,
-      setIsUnlocked: (isUnlocked: boolean) => set({ isUnlocked }),
       setTrainingRequested: (trainingRequested: boolean) => {
         set((state) => ({
           ...state,
@@ -42,11 +38,19 @@ export const useSelectedBrandStore = create<BrandState>()(
           },
         }));
       },
+      setIsUnlocked: (isUnlocked: boolean) => {
+        set((state) => ({
+          ...state,
+          selectedBrand: {
+            ...state.selectedBrand,
+            isUnlocked,
+          },
+        }));
+      },
       cleanUpBrandStore: () =>
         set({
           selectedBrand: {} as Catalog,
           relatedProducts: [] as ProductList[],
-          isUnlocked: false,
         }),
       cleanUpProductList: () =>
         set({
