@@ -216,11 +216,11 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       }
     };
 
-    window.addEventListener("scroll", handleUpdate);
+    window.addEventListener("scroll", handleUpdate, true);
     window.addEventListener("resize", handleUpdate);
 
     return () => {
-      window.removeEventListener("scroll", handleUpdate);
+      window.removeEventListener("scroll", handleUpdate, true);
       window.removeEventListener("resize", handleUpdate);
     };
   }, [openFilter]);
@@ -607,12 +607,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                       top: filterPosition.top,
                       left: filterPosition.left,
                       width: filterPosition.width,
-                      zIndex: 9999,
+                      zIndex: 1,
                     }}
                   >
                     {renderForm}
                   </div>,
-                  document.body
+                  document.querySelector(".mn-inner-content") ?? document.body
                 )
               ) : (
                 <div className="ion-padding mn-dt-filter-content-fields">
