@@ -102,8 +102,8 @@ const Products = () => {
   const { id } = useParams();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const { handleSetPage } = useMNPagination();
-  const { /*selectedBrand,*/ setProductCatalog } = useReferralsStore();
-  const { selectedBrand, cleanUpBrandStore } = useSelectedBrandStore();
+  const { setProductCatalog } = useReferralsStore();
+  const { selectedBrand, setSelectedProductList, cleanUpBrandStore } = useSelectedBrandStore();
   const { goTo } = useNavigateAnimation();
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
@@ -176,6 +176,7 @@ const Products = () => {
   useEffect(() => {
     if (productListResponse?.data?.catalogProducts) {
       setProductCatalog(productListResponse.data.catalogProducts);
+      setSelectedProductList(productListResponse.data.catalogProducts);
     }
   }, [productListResponse]);
 

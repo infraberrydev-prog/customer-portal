@@ -7,7 +7,7 @@ import { arrowBack, checkmarkOutline } from "ionicons/icons";
 import { AddBagIcon } from "assets/index";
 import { useParams } from "react-router-dom";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useReferralsStore } from "pages/InApp/Shop/store";
+import { useSelectedBrandStore } from "../../Brands/store";
 import { MNButton } from "components/MNButton/MNButton";
 import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
 import { ProductDetailsData, ProductList } from "types/Shop/catalog";
@@ -23,7 +23,7 @@ import NoProductImg from "assets/no-product.png";
 const ViewProduct = () => {  
   const { id1, id2 } = useParams();
   const { goTo } = useNavigateAnimation();
-  const { productCatalog } = useReferralsStore();
+  const { relatedProducts } = useSelectedBrandStore();
   const [quantity, setQuantity] = useState(1);
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
@@ -48,9 +48,9 @@ const ViewProduct = () => {
     goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
   };
 
-  const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
-    (product) => product.id !== selectedProduct?.id
-  );
+  // const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
+  //   (product) => product.id !== selectedProduct?.id
+  // );
 
   useEffect(() => {
     setQuantity(1);
@@ -150,6 +150,7 @@ const ViewProduct = () => {
               <ViewProductList 
                 products={relatedProducts as ProductList[]}
                 isUnlocked={true}
+                type={"related"}
               />
             </div>
           )}          
