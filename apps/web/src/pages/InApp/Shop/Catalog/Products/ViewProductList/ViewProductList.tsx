@@ -7,6 +7,7 @@ import { formatCurrency } from "utils/lib/common";
 import { ProductList } from "types/Shop/catalog";
 import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
+import { useSelectedBrandStore } from "../../Brands/store";
 
 interface ProductDetails {    // TODO: remove once updatedBrandsList can be removed
   url: string;
@@ -28,24 +29,31 @@ export interface BrandDetails {   // TODO: remove once updatedBrandsList can be 
 const ViewProductList = ({ 
   products,
   isUnlocked,
+  type="list",
 }:{ 
   products: ProductList[],
   isUnlocked: boolean,
+  type?: "list" | "related",
 }) => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
+  const { selectedProductList, setRelatedProducts } = useSelectedBrandStore();
 
   return (
-    <div className={`product-list-items ${breakpoint}`}>
+    <div className={`product-list-items ${breakpoint} ${type}`}>
       {products?.map((product, index) => (
         <div
           className={`mn-flex product ${breakpoint} ${isUnlocked ? "" : "locked"}`}
           key={index}
           onClick={() => {
-          goTo(
-            ROUTES_URL.shop.viewProduct
-              .replace(":id1", product.catalogId)
-              .replace(":id2", product.id)
+            const relatedProducts = selectedProductList?.filter(     // TO DO: Replace with "covered cases" from api response
+              (otherproduct) => otherproduct.id !== product.id
+            );
+            setRelatedProducts(relatedProducts);
+            goTo(
+              ROUTES_URL.shop.viewProduct
+                .replace(":id1", product.catalogId)
+                .replace(":id2", product.id)
             );
           }}
         >

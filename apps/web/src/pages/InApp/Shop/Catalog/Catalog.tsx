@@ -27,6 +27,8 @@ import { useEffect, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useReferralsStore } from "../store";
+import { useSelectedBrandStore } from "./Brands/store";
+import { useLocation } from "react-router-dom";
 
 const statusType = [
   {
@@ -55,9 +57,11 @@ const Catalog = () => {
   const { authUser } = useAuthStore();
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const { setHasUnlockedBrands, hasUnlockedBrands } = useReferralsStore();
+  const {  cleanUpProductList } = useSelectedBrandStore();
 
   const breakpoint = useBreakpoint();
   const debouncedSearch = useDebouncedValue(searchValue, 500);
+  const location = useLocation();
 
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
@@ -80,6 +84,7 @@ const Catalog = () => {
 
     return params;
   };
+
   const handleFilterSubmitted = (data: iFilterForm | null) => {
     if (!data) {
       setFilterData(null);
@@ -127,6 +132,14 @@ const Catalog = () => {
       setHasUnlockedBrands(hasUnlocked);
     }
   }, [catalogs, hasUnlockedBrands, setHasUnlockedBrands]);
+
+  useEffect(() => {
+    return () => {
+      if (!location.pathname.startsWith("/shop")) {
+        cleanUpProductList();
+      }
+    };
+  }, [location.pathname]);
 
   return (
     <div className={`catalog-page`}>
