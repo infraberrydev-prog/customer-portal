@@ -10,6 +10,7 @@
   background-color: #fafafb;
   max-height: 80px;
   transition: background-color 300ms ease-in-out;
+  z-index: 2;
   &.hr {
     background-color: #e0f7fa;
   }

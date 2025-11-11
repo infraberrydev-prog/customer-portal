@@ -25,7 +25,11 @@ const RemoveItemDialog = ({ onConfirm }: RemoveItemDialogProps) => {
         <MNButton fill="outline" color="primary" onClick={hideDialog}>
           Cancel
         </MNButton>
-        <MNButton className="remove-item-btn" onClick={onConfirm}>
+        <MNButton
+          className="remove-item-btn"
+          onClick={onConfirm}
+          isFormComponent
+        >
           Yes, remove
         </MNButton>
       </div>

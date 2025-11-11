@@ -30,6 +30,7 @@ import {
 } from "../../forms/MNFormDateInputV2/MNFormDateInputV2";
 import { closeOutline } from "ionicons/icons";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { createPortal } from "react-dom";
 
 export interface iFilterForm {
   dateFrom: string;
@@ -52,6 +53,7 @@ interface iMNDataTableFilterV2 {
   hideClearSelectOption?: boolean;
   hideDateRange?: boolean;
   isFormatted?: boolean;
+  underSwiper?: boolean;
 }
 
 const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
@@ -65,6 +67,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   hideClearSelectOption,
   hideDateRange,
   isFormatted,
+  underSwiper,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
     mode: "onChange",
@@ -77,6 +80,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
+  const filterButtonRef = useRef<HTMLIonButtonElement>(null);
+  const [filterPosition, setFilterPosition] = useState({
+    top: 0,
+    left: 0,
+    width: 0,
+  });
 
   const dateFromField: MNFormDateInputV2Props = {
     label: "Date From",
@@ -183,6 +192,40 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   };
 
   useEffect(() => {
+    if (!underSwiper) return;
+    if (openFilter && filterButtonRef.current) {
+      const rect = filterButtonRef.current.getBoundingClientRect();
+      setFilterPosition({
+        top: rect.y + 4,
+        left: rect.left - 100,
+        width: rect.width,
+      });
+    }
+  }, [openFilter]);
+
+  useEffect(() => {
+    if (!underSwiper) return;
+    const handleUpdate = () => {
+      if (openFilter && filterButtonRef.current) {
+        const rect = filterButtonRef.current.getBoundingClientRect();
+        setFilterPosition({
+          top: rect.y + 4,
+          left: rect.left - 100,
+          width: rect.width,
+        });
+      }
+    };
+
+    window.addEventListener("scroll", handleUpdate, true);
+    window.addEventListener("resize", handleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", handleUpdate, true);
+      window.removeEventListener("resize", handleUpdate);
+    };
+  }, [openFilter]);
+
+  useEffect(() => {
     if (sort) {
       handleSelectedSort(sort);
     }
@@ -192,7 +235,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
 
-      if (filterRef.current && !filterRef.current.contains(target)) {
+      if (
+        filterRef.current &&
+        !filterRef.current.contains(target) &&
+        filterButtonRef.current &&
+        !filterButtonRef.current.contains(target)
+      ) {
         setOpenFilter(false);
       }
 
@@ -503,6 +551,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       </div>
       <div className={`mn-dt-filter-cntr ${breakpoint}`}>
         <MNButton
+          ref={filterButtonRef}
           fill="clear"
           onClick={() => setOpenFilter(!openFilter)}
           className="mn-dt-filter-cta ion-no-margin"
@@ -548,11 +597,28 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           </IonModal>
         ) : (
           <>
-            {openFilter && (
-              <div className="ion-padding mn-dt-filter-content-fields">
-                {renderForm}
-              </div>
-            )}
+            {openFilter &&
+              (underSwiper ? (
+                createPortal(
+                  <div
+                    className="ion-padding mn-dt-filter-content-fields portal"
+                    style={{
+                      position: "absolute",
+                      top: filterPosition.top,
+                      left: filterPosition.left,
+                      width: filterPosition.width,
+                      zIndex: 1,
+                    }}
+                  >
+                    {renderForm}
+                  </div>,
+                  document.querySelector(".mn-inner-content") ?? document.body
+                )
+              ) : (
+                <div className="ion-padding mn-dt-filter-content-fields">
+                  {renderForm}
+                </div>
+              ))}
           </>
         )}
       </div>

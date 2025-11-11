@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 interface AxiosLikeError extends Error {
   response?: { status?: number; data?: unknown };
@@ -11,12 +12,14 @@ interface iuseMNDisplayError {
   isError: boolean;
   error: AxiosLikeError | null;
   callBackFn?: () => void;
+  showUnexpectedErrorMessage?: boolean;
 }
 
 export const useMNDisplayError = ({
   isError,
   error,
   callBackFn,
+  showUnexpectedErrorMessage = false,
 }: iuseMNDisplayError) => {
   // const { showSnackbar } = useSnackbar(); // TODO: create toast snackbar for future use
   const { showDialog } = useMNDialogStore();
@@ -47,6 +50,10 @@ export const useMNDisplayError = ({
             />
           ),
           hideCloseBtn: true,
+        });
+      } else if (showUnexpectedErrorMessage) {
+        showToast("error", {
+          message: error?.message || "Something went wrong. Please try again.",
         });
       }
       // TODO: Handle error code properly as some of the http code should not be displayed to the user
