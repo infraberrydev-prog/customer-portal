@@ -61,7 +61,7 @@ const TrainingCard = ({ logo }: { logo: string }) => {
     await requestTrainingForBrand.mutateAsync({
       params: {
         memberExternalId: authUser?.profile.id || "",
-        catalogId: selectedBrand.id,
+        catalogId: selectedBrand?.id || 0,
       },
     });
   };
