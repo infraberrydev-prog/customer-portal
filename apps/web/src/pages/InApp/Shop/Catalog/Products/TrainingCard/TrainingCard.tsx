@@ -14,6 +14,7 @@ const TrainingCard = ({ logo }: { logo: string }) => {
   const { hasCode } = useReferralsStore();
   const { showDialog } = useMNDialogStore();
   const trainingImg = breakpoint === "laptop" ? genericTrainingImgDesktop : genericTrainingImgMobile;
+  const supportEmail = "mediflex_contactus@medilink.com";   // TODO: await BE adjustment on phase 2
 
   return (
     <div className={`training-card ${breakpoint}`}>
@@ -43,7 +44,7 @@ const TrainingCard = ({ logo }: { logo: string }) => {
             </div>
           </MNButton>
           <div className={`mn-text desc email ${breakpoint}`}>
-            For more info contact <b>{`<support email>`}</b>
+            For more info contact <b>{supportEmail}</b>
           </div>
         </div>
         <IonImg src={trainingImg} className={`img-wrapper ${breakpoint}`} />
