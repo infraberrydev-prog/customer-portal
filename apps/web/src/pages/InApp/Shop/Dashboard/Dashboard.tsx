@@ -7,8 +7,13 @@ import { isEmpty } from "lodash";
 import { getDashboardUrls, QUERY_KEY } from "services/shop/dashboard";
 
 import "./Dashboard.scss";
+import { useAuthStore } from "stores/global/auth";
+import { useReferralsStore } from "../store";
 
 const Dashboard = () => {
+  const { authUser } = useAuthStore();
+  const { defaultCatalog } = useReferralsStore();
+
   const [loadedFrames, setLoadedFrames] = useState<number[]>([]);
   const [failedFrames, setFailedFrames] = useState<number[]>([]);
 
@@ -21,12 +26,16 @@ const Dashboard = () => {
   };
 
   const { data, isLoading } = useQuery({
-    queryKey: [QUERY_KEY.getDashboardUrls],
+    queryKey: [
+      QUERY_KEY.getDashboardUrls,
+      authUser?.profile.id,
+      defaultCatalog,
+    ],
     queryFn: async () => {
-      const fetchData = await getDashboardUrls();
-      if (fetchData) return fetchData;
-      return null;
+      if (!authUser?.profile.id) return null;
+      return getDashboardUrls(authUser.profile.id, defaultCatalog.name);
     },
+    enabled: !!authUser?.profile.id,
     retry: 1,
   });
 

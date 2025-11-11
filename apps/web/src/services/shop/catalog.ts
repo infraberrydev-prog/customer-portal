@@ -15,6 +15,7 @@ import {
 export const getCatalogList = async (
   params?: GetCatalogListParams
 ): Promise<iApiResponse<CatalogsData>> => {
+<<<<<<< HEAD
   const url = new URL(`${CUSTOMER_API_URL}/catalogs-v2`);
 
   Object.entries(params || {}).forEach(([key, value]) => {
@@ -30,6 +31,16 @@ export const getCatalogList = async (
     CUSTOMER_API_URL
   );
   const response = await doGet({ url: url.toString(), headers });
+=======
+  const url = `${CUSTOMER_API_URL}/catalogs-v2`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+
+  const response = await doGet({
+    url,
+    headers,
+    params: { ...params },
+  });
+>>>>>>> beb1b459 (PHILG-6781 | Integrate dashboard and adjust getCatalogList service for better readability)
 
   return response.data as iApiResponse<CatalogsData>;
 };
