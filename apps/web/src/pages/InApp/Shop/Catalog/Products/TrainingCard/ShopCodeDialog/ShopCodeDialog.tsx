@@ -12,7 +12,6 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { DEFAULT_MIN_MAX, DEFAULT_NAME_PATTERN } from "utils/lib/validations";
 import { useMutation } from "@tanstack/react-query";
 import { unlockProductList } from "services/shop/catalog";
 import { useFormsStore } from "stores/global/forms";
@@ -51,11 +50,21 @@ const ShopCodeDialog = () => {
     maxlength: 9,
     rules: {
       required: "This field is required.",
-      ...DEFAULT_MIN_MAX,
-      ...DEFAULT_NAME_PATTERN("Shop Code"),
+      pattern: {
+        value: /^[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}$/,
+        message:
+          "Shop code must be alphanumeric and must be exactly 8 characters",
+      },
     },
     showRequiredMarker: true,
     errorMsg: "Invalid Shop Code entered",
+    customOnChange: (value) => {
+      const formattedValue =
+        value?.replace(/^([a-zA-Z0-9]{4})([a-zA-Z0-9]{0,4})$/, "$1-$2") ?? "";
+      useFormMethods.setValue("shopCode", formattedValue, {
+        shouldValidate: true,
+      });
+    },
   };
 
   const unlockProductListMutation = useMutation({
