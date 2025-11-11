@@ -10,7 +10,7 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useReferralsStore } from "pages/InApp/Shop/store";
 import { MNButton } from "components/MNButton/MNButton";
 import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
-import { ProductList, ProductListData } from "types/Shop/catalog";
+import { ProductDetailsData, ProductList } from "types/Shop/catalog";
 import { formatCurrency } from "utils/lib/common";
 import { getProductDetails } from "services/shop/catalog";
 import { isEmpty } from "lodash";
@@ -29,7 +29,7 @@ const ViewProduct = () => {
   const [goToBag, setGoToBag] = useState(false);
   const breakpoint = useBreakpoint();
 
-  const { data: productDetails } = useQuery<iApiResponse<ProductListData>> ({
+  const { data: productDetails } = useQuery<iApiResponse<ProductDetailsData>> ({
     queryKey: ["GET_PRODUCTS_DETAILS", id1, id2],
     queryFn: () =>
       getProductDetails({
@@ -41,8 +41,8 @@ const ViewProduct = () => {
     retry: 0,
     refetchOnWindowFocus: false,
   });
-
-  const selectedProduct = productDetails?.data.catalogProducts[0];
+  
+  const selectedProduct = productDetails?.data?.catalogProduct;
 
   const handleRedirectToTransactionDetails = () => {
     goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
@@ -51,7 +51,7 @@ const ViewProduct = () => {
   const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
     (product) => product.id !== selectedProduct?.id
   );
-
+console.log("selected product: ", selectedProduct);
   useEffect(() => {
     setQuantity(1);
     setIsAddedToBag(false);

@@ -75,3 +75,10 @@ export interface ProductListData {
   page: number;
   limit: number;
 }
+
+export interface ProductDetailsData {
+  catalogProduct: ProductList;
+  total: number;
+  page: number;
+  limit: number;
+}
