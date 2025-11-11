@@ -107,7 +107,7 @@ const Products = () => {
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
   const isActive = selectedBrand?.isUnlocked;
-console.log("selected brand: ", selectedBrand);
+
   const handleSearch = (value: string) => {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current);
@@ -175,7 +175,7 @@ console.log("selected brand: ", selectedBrand);
 
   const productList = productListResponse?.data.catalogProducts ?? [];
   const hasResults = productList.length > 0;
-console.log("product list: ", productList);
+
   const renderBrand = (
     <div className={`brand-container ${breakpoint}`}>
       <div className={`mn-flex column brand-details ${breakpoint}`}>
