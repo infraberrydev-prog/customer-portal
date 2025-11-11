@@ -8,6 +8,7 @@ import {
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
 import { UserRoleType } from "../Global/roles";
+import { ReferralCards } from "pages/InApp/Home/EmployeeView/provider";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
@@ -527,6 +528,7 @@ export interface iMultiplePlanInfo extends iPlan {
 export interface iMultiplePolicyData {
   mediflexId: iMediflexIdInfo;
   payorId: iPayorIdInfo[];
+  authRepId?: ReferralCards[];
 }
 
 export interface iMultiplePolicyDataDependent {

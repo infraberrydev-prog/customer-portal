@@ -77,10 +77,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                   style={commonStyle}
                 >
                   <ReferralCard
-                    data={{
-                      name: cardAppearance.nameOnCard ?? "",
-                      brandName: cardAppearance.brandName ?? "",
-                    }}
+                    data={cardAppearance}
                   />
                 </div>
               </Fragment>
