@@ -84,7 +84,7 @@ export interface ProductDetailsData {
   limit: number;
 }
 
-export interface UnlockProductListParams {
+export interface RequestTrainingParams {
   memberExternalId: string;
   catalogId: number;
 }

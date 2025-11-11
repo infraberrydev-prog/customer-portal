@@ -8,7 +8,7 @@ import {
   GetProductListParams,
   ProductDetailsData,
   ProductListData,
-  UnlockProductListParams,
+  RequestTrainingParams,
 } from "types/Shop/catalog";
 
 export const getCatalogList = async (
@@ -71,7 +71,7 @@ export const getProductDetails = async ({
 export const requestTraining = async ({
   params,
 }: {
-  params: UnlockProductListParams;
+  params: RequestTrainingParams;
 }) => {
   const url = `${CUSTOMER_API_URL}/members/training/request`;
 
