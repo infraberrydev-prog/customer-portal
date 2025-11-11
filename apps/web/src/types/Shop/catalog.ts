@@ -9,6 +9,7 @@ export interface Catalog {
   isDeleted: boolean;
   productCount: number;
   isUnlocked: boolean;
+  trainingRequested: boolean;
   platform_fee_percentage: number;
   referral_fee_percentage: number;
 }
@@ -81,4 +82,9 @@ export interface ProductDetailsData {
   total: number;
   page: number;
   limit: number;
+}
+
+export interface UnlockProductListParams {
+  memberExternalId: string;
+  catalogId: number;
 }

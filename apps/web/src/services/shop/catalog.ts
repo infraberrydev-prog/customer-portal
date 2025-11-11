@@ -1,7 +1,15 @@
 import { doGet, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-import { CatalogsData, GetCatalogListParams, GetProductDetailsParams, GetProductListParams, ProductDetailsData, ProductListData } from "types/Shop/catalog";
+import {
+  CatalogsData,
+  GetCatalogListParams,
+  GetProductDetailsParams,
+  GetProductListParams,
+  ProductDetailsData,
+  ProductListData,
+  UnlockProductListParams,
+} from "types/Shop/catalog";
 
 export const getCatalogList = async (
   params?: GetCatalogListParams
@@ -23,9 +31,11 @@ export const getCatalogList = async (
 export const getProductList = async ({
   params,
 }: {
-  params: GetProductListParams
+  params: GetProductListParams;
 }) => {
-  const url = new URL(`${CUSTOMER_API_URL}/catalogs/${params?.catalogId}/products`);
+  const url = new URL(
+    `${CUSTOMER_API_URL}/catalogs/${params?.catalogId}/products`
+  );
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== "") {
@@ -45,7 +55,7 @@ export const getProductList = async ({
 export const getProductDetails = async ({
   params,
 }: {
-  params: GetProductDetailsParams,
+  params: GetProductDetailsParams;
 }) => {
   const { catalogId, productId } = params;
   const url = `${CUSTOMER_API_URL}/catalogs/${catalogId}/products/${productId}`;
@@ -55,5 +65,22 @@ export const getProductDetails = async ({
     headers,
   });
   const apiData = response.data as iApiResponse<ProductDetailsData>;
+  return apiData;
+};
+
+export const requestTraining = async ({
+  params,
+}: {
+  params: UnlockProductListParams;
+}) => {
+  const url = `${CUSTOMER_API_URL}/members/training/request`;
+
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doGet({
+    url: url,
+    headers,
+    params: { ...params },
+  });
+  const apiData = response.data as iApiResponse;
   return apiData;
 };

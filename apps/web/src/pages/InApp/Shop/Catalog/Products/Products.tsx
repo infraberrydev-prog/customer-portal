@@ -2,7 +2,13 @@ import "./Products.scss";
 import { useState, useRef, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useBreakpoint } from "utils/global";
-import { IonIcon, IonImg, IonLabel, IonSearchbar, IonSpinner } from "@ionic/react";
+import {
+  IonIcon,
+  IonImg,
+  IonLabel,
+  IonSearchbar,
+  IonSpinner,
+} from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
 import { LockedShopIcon, NoSearchResult, ProductsIcon } from "assets/index";
 import { useAuthStore } from "stores/global/auth";
@@ -14,7 +20,12 @@ import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { useParams } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { MNButton } from "components/MNButton/MNButton";
-import { GetProductListParams, ProductList, ProductListData, ProductPriceRange } from "types/Shop/catalog";
+import {
+  GetProductListParams,
+  ProductList,
+  ProductListData,
+  ProductPriceRange,
+} from "types/Shop/catalog";
 import {
   allowAlphaNumericWithSymbols,
   handlePasteAlphaNumericWithSymbols,
@@ -24,7 +35,9 @@ import { getProductList } from "services/shop/catalog";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import MNDataTableFilterV2, { iFilterForm } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import MNDataTableFilterV2, {
+  iFilterForm,
+} from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import TrainingCard from "./TrainingCard/TrainingCard";
 import ViewProductList from "./ViewProductList/ViewProductList";
 import defaultLogo from "assets/card-logo-default.svg";
@@ -107,7 +120,9 @@ const Products = () => {
   const { goTo } = useNavigateAnimation();
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
-  const [productPrice, setProductPrice] = useState<ProductPriceRange | undefined>(undefined);
+  const [productPrice, setProductPrice] = useState<
+    ProductPriceRange | undefined
+  >(undefined);
   const breakpoint = useBreakpoint();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
@@ -133,14 +148,16 @@ const Products = () => {
     }
 
     const keys = data.selectedKeys ?? [];
-    keys.includes("lt_1000") && !keys.includes("1000_5000") && !keys.includes("gte_5001")
+    keys.includes("lt_1000") &&
+    !keys.includes("1000_5000") &&
+    !keys.includes("gte_5001")
       ? setProductPrice("lt_1000")
       : keys.includes("1000_5000") && !keys.includes("gte_5001")
       ? setProductPrice("1000_5000")
       : keys.includes("gte_5001")
       ? setProductPrice("gte_5001")
       : setProductPrice(undefined);
-    
+
     setFilterData(data);
   };
 
@@ -163,8 +180,16 @@ const Products = () => {
     return params;
   };
 
-  const { data: productListResponse, isFetching } = useQuery<iApiResponse<ProductListData>> ({
-    queryKey: ["GET_PRODUCTS", debouncedSearch, filterData, productPrice, sortValue],
+  const { data: productListResponse, isFetching } = useQuery<
+    iApiResponse<ProductListData>
+  >({
+    queryKey: [
+      "GET_PRODUCTS",
+      debouncedSearch,
+      filterData,
+      productPrice,
+      sortValue,
+    ],
     queryFn: () =>
       getProductList({
         params: buildParams(),
@@ -192,17 +217,11 @@ const Products = () => {
           </div>
           <div
             className={`mn-status-container 
-        ${
-          !selectedBrand?.isUnlocked
-            ? "deactivated"
-            : "active"
-        }
+        ${!selectedBrand?.isUnlocked ? "deactivated" : "active"}
         brand`}
           >
-            {!selectedBrand?.isUnlocked && (
-              <IonImg src={LockedShopIcon} />
-            )}
-          {!selectedBrand?.isUnlocked ? "Locked" : "Active"}
+            {!selectedBrand?.isUnlocked && <IonImg src={LockedShopIcon} />}
+            {!selectedBrand?.isUnlocked ? "Locked" : "Active"}
           </div>
         </div>
         <div className={`brand-subtext ${breakpoint}`}>
@@ -278,17 +297,22 @@ const Products = () => {
         </div>
         <div className="products-list-container">
           <div className={`mn-flex column products-list-cntr ${breakpoint}`}>
-            {!selectedBrand?.isUnlocked ? 
+            {!selectedBrand?.isUnlocked ? (
               productList[0]?.bannerLink ? (
                 <TrainingCard logo={productList[0]?.bannerLink} />
-              ):(
+              ) : (
                 <TrainingCard logo={defaultLogo} />
-              ):(
-                <></>  
-              )}
+              )
+            ) : (
+              <></>
+            )}
             {renderBrand}
-            <div className={`mn-flex column products-list-wrapper ${breakpoint}`}>
-              <div className={`mn-flex row products-search-filter ${breakpoint}`}>
+            <div
+              className={`mn-flex column products-list-wrapper ${breakpoint}`}
+            >
+              <div
+                className={`mn-flex row products-search-filter ${breakpoint}`}
+              >
                 {renderSearchBar}
                 {renderFilter}
               </div>
@@ -297,7 +321,7 @@ const Products = () => {
                   <IonSpinner color="primary" />
                 </div>
               ) : hasResults ? (
-                <ViewProductList 
+                <ViewProductList
                   products={productList as ProductList[]}
                   isUnlocked={selectedBrand.isUnlocked}
                 />
