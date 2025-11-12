@@ -63,6 +63,15 @@
   line-height: 20px;
   font-size: 14px;
   color: #1f2328;
+  .mn-label-value {
+    white-space: nowrap;
+    overflow: visible;
+  }
+  .mn-sublabel {
+    color: #b3b3b3;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
   .required {
     color: red;
     margin-left: 4px; // Adds a small space before the asterisk, adjust as needed

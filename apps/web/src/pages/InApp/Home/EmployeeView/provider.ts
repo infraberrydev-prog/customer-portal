@@ -95,9 +95,17 @@ export interface PayorCard {
 }
 
 export interface ReferralCards {
-  brandName: string;
-  nameOnCard: string;
-  cardAssets: CardAsset;
+  payor: {
+    code: string;
+    name: string;
+    cardBackground: string;
+    cardLogo: string;
+  },
+  catalog: {
+    id: number;
+    name: string;
+    description: string;
+  }
   type: CardTypes;
 }
 
