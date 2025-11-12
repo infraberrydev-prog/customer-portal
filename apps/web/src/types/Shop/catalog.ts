@@ -36,7 +36,7 @@ export type ProductPriceRange = "lt_1000" | "1000_5000" | "gte_5001";
 
 export interface GetProductListParams {
   catalogId: number;
-  memberExternalId: string;
+  memberExternalId?: string;
   sortBy?: string;
   sortOrder?: string;
   productId?: string;

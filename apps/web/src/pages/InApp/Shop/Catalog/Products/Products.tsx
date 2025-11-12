@@ -162,9 +162,10 @@ const Products = () => {
   };
 
   const buildParams = () => {
+    const isUnlocked = selectedBrand?.isUnlocked ?? false;
     const params: GetProductListParams = {
       catalogId: Number(id),
-      memberExternalId: authUser?.profile.id || "",
+      memberExternalId: isUnlocked ? authUser?.profile.id || "" : undefined,
       productName: debouncedSearch,
       priceRange: productPrice || "",
     };

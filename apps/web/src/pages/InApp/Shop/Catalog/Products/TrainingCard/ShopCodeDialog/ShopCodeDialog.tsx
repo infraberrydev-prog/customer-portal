@@ -17,7 +17,6 @@ import { unlockProductList } from "services/shop/catalog";
 import { useFormsStore } from "stores/global/forms";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { isEmpty } from "lodash";
-import { queryClient } from "routes/RouterQuery";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 
 export interface ShopCode {
@@ -75,9 +74,6 @@ const ShopCodeDialog = () => {
         showToast("success", {
           message: "Catalog successfully unlocked.",
           hideIcon: true,
-        });
-        queryClient.refetchQueries({
-          queryKey: ["GET_PRODUCTS"],
         });
         handleRefetchUserData();
         hideDialog();

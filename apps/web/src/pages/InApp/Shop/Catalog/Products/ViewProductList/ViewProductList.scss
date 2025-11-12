@@ -4,11 +4,6 @@
   column-gap: 12px;
   height: 100%;
 
-  &.locked {
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
   &.mobile {
     justify-content: space-between;
   }
@@ -50,6 +45,11 @@
     padding: 0;
     flex-shrink: 0;
 
+    &.locked {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
     &.mobile {
       width: 150px;
       height: 255px;
@@ -83,7 +83,7 @@
           font-size: 8px;
           height: 24px;
         }
-     }
+      }
 
       &.tablet {
         height: 120px;
@@ -116,7 +116,7 @@
         line-clamp: 2;
         overflow: hidden;
         text-overflow: ellipsis;
-        white-space: normal;      
+        white-space: normal;
       }
       .product-description {
         font-size: 12px;
@@ -129,7 +129,7 @@
         line-clamp: 2;
         overflow: hidden;
         text-overflow: ellipsis;
-        white-space: normal;  
+        white-space: normal;
       }
     }
   }
