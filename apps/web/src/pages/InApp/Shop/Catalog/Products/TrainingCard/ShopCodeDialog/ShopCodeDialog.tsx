@@ -18,6 +18,7 @@ import { useFormsStore } from "stores/global/forms";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { isEmpty } from "lodash";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { createCodePattern } from "utils/lib/validations/codeInput";
 
 export interface ShopCode {
   shopCode: string;
@@ -41,6 +42,7 @@ const ShopCodeDialog = () => {
   const watchForms = watch();
   const isValid = watchForms.shopCode;
 
+  const shopCodePattern = createCodePattern(4, 2);
   const shopCodeField: MNFormInputProps = {
     label: "Shop code",
     name: "shopCode",
@@ -49,20 +51,18 @@ const ShopCodeDialog = () => {
     maxlength: 9,
     rules: {
       required: "This field is required.",
-      pattern: {
-        value: /^[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}$/,
-        message:
-          "Shop code must be alphanumeric and must be exactly 8 characters",
-      },
+      pattern: shopCodePattern.pattern,
     },
     showRequiredMarker: true,
     errorMsg: "Invalid Shop Code entered",
     customOnChange: (value) => {
-      const formattedValue =
-        value?.replace(/^([a-zA-Z0-9]{4})([a-zA-Z0-9]{0,4})$/, "$1-$2") ?? "";
-      useFormMethods.setValue("shopCode", formattedValue, {
-        shouldValidate: true,
-      });
+      useFormMethods.setValue(
+        "shopCode",
+        shopCodePattern.formatter(value ?? ""),
+        {
+          shouldValidate: true,
+        }
+      );
     },
   };
 
