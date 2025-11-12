@@ -39,6 +39,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   className?: string;
   rules?: RegisterOptions;
   label?: string;
+  sublabel?: string;
   showRequiredMarker?: boolean;
   showPasswordHelper?: boolean;
   isFormComponent?: boolean;
@@ -75,6 +76,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     className,
     rules,
     label,
+    sublabel,
     type,
     customOnChange,
     showRequiredMarker,
@@ -106,11 +108,11 @@ export const MNFormInput = (props: MNFormInputProps) => {
   const breakpoint = useBreakpoint();
   const hasErrors = !!get(errors, name);
 
-  const errorMessage = !isEmpty(errorMsg) ? 
-    errorMsg
+  const errorMessage = !isEmpty(errorMsg)
+    ? errorMsg
     : !isEmpty(get(errors, `${name}.message`))
-      ? get(errors, `${name}.message`)
-      : "Input invalid";
+    ? get(errors, `${name}.message`)
+    : "Input invalid";
 
   const formLoading = useFormsStore((state) => state.formLoading);
 
@@ -171,16 +173,19 @@ export const MNFormInput = (props: MNFormInputProps) => {
                     isSmallDevice && "isSmallDevice"
                   }`}
                 >
-                  {label}
-                  {rules !== undefined &&
-                  rules.required !== undefined &&
-                  showRequiredMarker ? (
-                    <span className="required">*</span>
-                  ) : showOptionalMarker ? (
-                    <span className="optional">(optional)</span>
-                  ) : (
-                    <></>
-                  )}
+                  <div className="mn-flex row">
+                    <div className={`mn-label-value`}>{label}</div>
+                    {rules !== undefined &&
+                    rules.required !== undefined &&
+                    showRequiredMarker ? (
+                      <span className="required">*</span>
+                    ) : showOptionalMarker ? (
+                      <span className="optional">(optional)</span>
+                    ) : (
+                      <></>
+                    )}
+                  </div>
+                  {sublabel && <div className="mn-sublabel">{sublabel}</div>}
                 </IonLabel>
               )}
               {noInputChck && (
