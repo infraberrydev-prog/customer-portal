@@ -116,7 +116,8 @@ const Products = () => {
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const { handleSetPage } = useMNPagination();
   const { setProductCatalog } = useReferralsStore();
-  const { selectedBrand, setSelectedProductList, cleanUpBrandStore } = useSelectedBrandStore();
+  const { selectedBrand, setSelectedProductList, cleanUpBrandStore } =
+    useSelectedBrandStore();
   const { goTo } = useNavigateAnimation();
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
@@ -298,15 +299,12 @@ const Products = () => {
         </div>
         <div className="products-list-container">
           <div className={`mn-flex column products-list-cntr ${breakpoint}`}>
-            {!selectedBrand?.isUnlocked ? (
-              productList[0]?.bannerLink ? (
+            {!selectedBrand?.isUnlocked &&
+              (productList[0]?.bannerLink ? (
                 <TrainingCard logo={productList[0]?.bannerLink} />
               ) : (
                 <TrainingCard logo={defaultLogo} />
-              )
-            ) : (
-              <></>
-            )}
+              ))}
             {renderBrand}
             <div
               className={`mn-flex column products-list-wrapper ${breakpoint}`}
