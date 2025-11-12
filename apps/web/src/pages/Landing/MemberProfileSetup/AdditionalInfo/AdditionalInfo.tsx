@@ -111,6 +111,8 @@ const AdditionalInfo = () => {
 
   const emailField: MNFormInputProps = {
     label: "Personal Email Address",
+    sublabel:
+      "Please use a Gmail account (personal @gmail.com or Google Workspace email)",
     name: "personalEmail",
     type: "text",
     placeholder: "email@domain.ph",
