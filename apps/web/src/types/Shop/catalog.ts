@@ -9,6 +9,7 @@ export interface Catalog {
   isDeleted: boolean;
   productCount: number;
   isUnlocked: boolean;
+  trainingRequested: boolean;
   platform_fee_percentage: number;
   referral_fee_percentage: number;
 }
@@ -35,7 +36,7 @@ export type ProductPriceRange = "lt_1000" | "1000_5000" | "gte_5001";
 
 export interface GetProductListParams {
   catalogId: number;
-  memberExternalId: string;
+  memberExternalId?: string;
   sortBy?: string;
   sortOrder?: string;
   productId?: string;
@@ -81,4 +82,15 @@ export interface ProductDetailsData {
   total: number;
   page: number;
   limit: number;
+}
+
+export interface RequestTrainingParams {
+  memberExternalId: string;
+  catalogId: number;
+}
+
+export interface UnlockProductListParams {
+  code: string;
+  catalogId: number;
+  memberExternalId: string;
 }

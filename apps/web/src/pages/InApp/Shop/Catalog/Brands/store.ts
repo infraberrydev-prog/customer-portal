@@ -12,12 +12,8 @@ export interface BrandState {
   relatedProducts: ProductList[];
   setRelatedProducts: (relatedProducts: ProductList[]) => void;
 
-  hasCode: boolean;
-  setHasCode: (hasCode: boolean) => void;
-  
-  isUnlocked: boolean;
-  setIsUnlocked: (setIsUnlocked: boolean) => void;
-
+  setIsUnlocked: (isUnlocked: boolean) => void;
+  setTrainingRequested: (trainingRequested: boolean) => void;
   cleanUpBrandStore: () => void;
   cleanUpProductList: () => void;
 }
@@ -25,27 +21,41 @@ export interface BrandState {
 export const useSelectedBrandStore = create<BrandState>()(
   persist(
     (set) => ({
-        selectedProductList: [] as ProductList[],
-        setSelectedProductList: (selectedProductList: ProductList[]) => set({ selectedProductList }),
-        selectedBrand: {} as Catalog,
-        setSelectedBrand: (selectedBrand: Catalog) => set({ selectedBrand }),
-        relatedProducts: [] as ProductList[],
-        setRelatedProducts: (relatedProducts: ProductList[]) => set({ relatedProducts }),
-        hasCode: false,
-        setHasCode: (hasCode: boolean) => set({ hasCode }),
-        isUnlocked: false,
-        setIsUnlocked: (isUnlocked: boolean) => set({ isUnlocked }),
-        cleanUpBrandStore: () => 
-          set({
-            selectedBrand: {} as Catalog,
-            relatedProducts: [] as ProductList[],
-            hasCode: false,
-            isUnlocked: false,
-          }),
-        cleanUpProductList: () => 
-          set({ 
-            selectedProductList: [] as ProductList[],
-          }),
+      selectedProductList: [] as ProductList[],
+      setSelectedProductList: (selectedProductList: ProductList[]) =>
+        set({ selectedProductList }),
+      selectedBrand: {} as Catalog,
+      setSelectedBrand: (selectedBrand: Catalog) => set({ selectedBrand }),
+      relatedProducts: [] as ProductList[],
+      setRelatedProducts: (relatedProducts: ProductList[]) =>
+        set({ relatedProducts }),
+      setTrainingRequested: (trainingRequested: boolean) => {
+        set((state) => ({
+          ...state,
+          selectedBrand: {
+            ...state.selectedBrand,
+            trainingRequested,
+          },
+        }));
+      },
+      setIsUnlocked: (isUnlocked: boolean) => {
+        set((state) => ({
+          ...state,
+          selectedBrand: {
+            ...state.selectedBrand,
+            isUnlocked,
+          },
+        }));
+      },
+      cleanUpBrandStore: () =>
+        set({
+          selectedBrand: {} as Catalog,
+          relatedProducts: [] as ProductList[],
+        }),
+      cleanUpProductList: () =>
+        set({
+          selectedProductList: [] as ProductList[],
+        }),
     }),
     {
       name: "selected-brand-store", // name of the item in the storage (must be unique)

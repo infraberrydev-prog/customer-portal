@@ -20,14 +20,16 @@ const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 export const useInitAuthUser = () => {
   const { setRenderPage, resetLoginStore, emailAddress } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authUser, authToken,setAuthToken,setAuthUser] = useAuthStore(
+  const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
     (store) => [
       store.authUser,
       store.authToken,
       store.setAuthToken,
       store.setAuthUser,
       // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
-    ], shallow);
+    ],
+    shallow
+  );
 
   const {
     error: errorUserProfile,
@@ -126,7 +128,7 @@ export const useInitAuthUser = () => {
           }
         }
       }
-    } 
+    }
     // todo: enable this if konsulta feature is needed
     // if (respUserDetails) {
     //   if (respKonsultaProfile) {
@@ -165,5 +167,7 @@ export const useInitAuthUser = () => {
     handleFetchUser,
     handleCleanUp,
     handleRefetchUserData,
+    refetchUserProfile,
+    fetchingUserProfile,
   };
 };

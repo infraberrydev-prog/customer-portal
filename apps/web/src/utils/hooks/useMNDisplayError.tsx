@@ -3,6 +3,8 @@ import { useEffect } from "react";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { iApiResponse } from "types/Global/global";
 
 interface AxiosLikeError extends Error {
   response?: { status?: number; data?: unknown };
@@ -52,8 +54,11 @@ export const useMNDisplayError = ({
           hideCloseBtn: true,
         });
       } else if (showUnexpectedErrorMessage) {
+        const msg = (error as AxiosError<iApiResponse>)?.response?.data?.status
+          ?.message;
         showToast("error", {
-          message: error?.message || "Something went wrong. Please try again.",
+          message:
+            msg || error?.message || "Something went wrong. Please try again.",
         });
       }
       // TODO: Handle error code properly as some of the http code should not be displayed to the user
