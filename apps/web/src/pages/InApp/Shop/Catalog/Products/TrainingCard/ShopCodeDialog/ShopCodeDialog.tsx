@@ -17,8 +17,8 @@ import { unlockProductList } from "services/shop/catalog";
 import { useFormsStore } from "stores/global/forms";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { isEmpty } from "lodash";
-import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { createCodePattern } from "utils/lib/validations/codeInput";
+import { queryClient } from "routes/RouterQuery";
 
 export interface ShopCode {
   shopCode: string;
@@ -28,7 +28,6 @@ const ShopCodeDialog = () => {
   const breakpoint = useBreakpoint();
   const { authMultiplePolicy, authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
-  const { handleRefetchUserData } = useInitAuthUser();
   const { hideDialog, setCustomDialogDismiss } = useMNDialogStore();
   const { selectedBrand, setTrainingRequested, setIsUnlocked } =
     useSelectedBrandStore();
@@ -75,7 +74,12 @@ const ShopCodeDialog = () => {
           message: "Catalog successfully unlocked.",
           hideIcon: true,
         });
-        handleRefetchUserData();
+        queryClient.invalidateQueries({
+          queryKey: ["GET_CATALOGS", selectedBrand?.id ?? ""],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ["GET_USER_PROFILE"],
+        });
         hideDialog();
       } else {
         throw new Error(data?.status?.message ?? "");
