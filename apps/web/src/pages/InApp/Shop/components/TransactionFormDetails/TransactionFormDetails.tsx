@@ -62,7 +62,10 @@ const TransactionFormDetails = ({
   const { watch, handleSubmit, resetField } = useFormMethods;
   const watchCheckGiftField = watch("checkGift");
   const formValues = watch();
-  const isFormValid = formValues.fullName && formValues.emailAddress;
+  const isFormValid =
+    formValues.fullName &&
+    formValues.emailAddress &&
+    formValues.billingInfoEmailAddress;
 
   // Side effects
   useEffect(() => {

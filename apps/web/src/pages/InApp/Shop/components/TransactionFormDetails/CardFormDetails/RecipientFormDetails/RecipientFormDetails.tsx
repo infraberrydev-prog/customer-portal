@@ -101,7 +101,7 @@ const RecipientFormDetails = ({
 
       <div className="mn-flex column gap-8">
         {isEditMode ? (
-          <MNFormInput {...formProps.billingInfoNameField} disabled={isGift} />
+          <MNFormInput {...formProps.billingInfoNameField} />
         ) : (
           <MNKeyValuePair
             keyText="Name"
@@ -110,10 +110,16 @@ const RecipientFormDetails = ({
           />
         )}
         {isEditMode ? (
-          <MNFormTextArea
-            {...formProps.billingInfoAddressField}
-            disabled={isGift}
+          <MNFormInput {...formProps.billingInfoEmailAddress} />
+        ) : (
+          <MNKeyValuePair
+            keyText="Email Address"
+            className="no-ellipsis"
+            value={order.billingInfoName}
           />
+        )}
+        {isEditMode ? (
+          <MNFormTextArea {...formProps.billingInfoAddressField} />
         ) : (
           <MNKeyValuePair
             keyText="Address"

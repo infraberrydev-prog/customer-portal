@@ -19,6 +19,7 @@ export interface TransactionForm {
   checkGift: boolean;
   messageToRecipient: string;
   billingInfoName: string;
+  billingInfoEmailAddress: string;
   billingInfoAddress: string;
 }
 
@@ -26,6 +27,7 @@ export const FIELD_NAME_FULL_NAME = "Full Name";
 export const FIELD_NAME_EMAIL_ADDRESS = "Email Address";
 export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message to recipient";
 export const FIELD_NAME_BILLING_INFO_NAME = "Name";
+export const FIELD_NAME_BILLING_INFO_EMAIL_ADDRESS = "Email Address";
 export const FIELD_NAME_BILLING_INFO_ADDRESS = "Address";
 
 export const getFormProps = () => {
@@ -37,6 +39,36 @@ export const getFormProps = () => {
   const max500 = {
     value: 500,
     message: getMaxLengthValidationMsg(500),
+  };
+  const defaultEmailField: MNFormInputProps = {
+    label: FIELD_NAME_EMAIL_ADDRESS,
+    name: "emailAddress",
+    type: "text",
+    placeholder: "Enter Email Address",
+    showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      pattern: emailValidation(),
+      validate: emailValidateChars,
+    },
+    onKeyDown: (e: React.KeyboardEvent) => {
+      const charCode = e.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (e.key === " ") {
+        e.preventDefault();
+      }
+    },
   };
 
   return {
@@ -56,35 +88,8 @@ export const getFormProps = () => {
     } as MNFormInputProps,
 
     emailAddressField: {
-      label: FIELD_NAME_EMAIL_ADDRESS,
-      name: "emailAddress",
-      type: "text",
-      placeholder: "Enter Email Address",
-      showRequiredMarker: true,
-      maxlength: DEFAULT_MAX,
-      rules: {
-        required: "This field is required.",
-        ...DEFAULT_MIN_MAX,
-        pattern: emailValidation(),
-        validate: emailValidateChars,
-      },
-      onKeyDown: (e: React.KeyboardEvent) => {
-        const charCode = e.key;
-        if (
-          charCode === "Backspace" ||
-          charCode === "Delete" ||
-          charCode === "ArrowLeft" ||
-          charCode === "ArrowRight" ||
-          charCode === "Tab"
-        ) {
-          return;
-        }
-
-        if (e.key === " ") {
-          e.preventDefault();
-        }
-      },
-    } as MNFormInputProps,
+      ...defaultEmailField,
+    },
 
     checkGiftField: {
       label: "Purchase as a gift",
@@ -118,6 +123,12 @@ export const getFormProps = () => {
       onKeyDown: (e) => handleInputKeyValidation(e, namValidators),
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
     } as MNFormInputProps,
+
+    billingInfoEmailAddress: {
+      ...defaultEmailField,
+      label: FIELD_NAME_BILLING_INFO_EMAIL_ADDRESS,
+      name: "billingInfoEmailAddress",
+    },
 
     billingInfoAddressField: {
       label: FIELD_NAME_BILLING_INFO_ADDRESS,
