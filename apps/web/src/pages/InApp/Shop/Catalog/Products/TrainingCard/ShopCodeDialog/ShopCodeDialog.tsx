@@ -15,7 +15,6 @@ import {
 import { useMutation } from "@tanstack/react-query";
 import { unlockProductList } from "services/shop/catalog";
 import { useFormsStore } from "stores/global/forms";
-import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { isEmpty } from "lodash";
 import { createCodePattern } from "utils/lib/validations/codeInput";
 import { queryClient } from "routes/RouterQuery";
@@ -37,14 +36,15 @@ const ShopCodeDialog = () => {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, formState, watch } = useFormMethods;
+  const { handleSubmit, formState, watch, setError, clearErrors } = useFormMethods;
   const watchForms = watch();
   const isValid = watchForms.shopCode;
 
+  const shopCodeFieldName = "shopCode";
   const shopCodePattern = createCodePattern(4, 2);
   const shopCodeField: MNFormInputProps = {
     label: "Shop code",
-    name: "shopCode",
+    name: shopCodeFieldName,
     type: "text",
     placeholder: "XXXX-XXXX",
     maxlength: 9,
@@ -53,10 +53,10 @@ const ShopCodeDialog = () => {
       pattern: shopCodePattern.pattern,
     },
     showRequiredMarker: true,
-    errorMsg: "Invalid Shop Code entered",
     customOnChange: (value) => {
+      clearErrors(shopCodeFieldName);
       useFormMethods.setValue(
-        "shopCode",
+        shopCodeFieldName,
         shopCodePattern.formatter(value ?? ""),
         {
           shouldValidate: true,
@@ -85,15 +85,15 @@ const ShopCodeDialog = () => {
         throw new Error(data?.status?.message ?? "");
       }
     },
+    onError: () => {
+      setError(shopCodeFieldName, {
+        type: "manual",
+        message: "Invalid Shop Code entered",
+      });
+    },
     onSettled: () => {
       setFormLoading(false);
     },
-  });
-
-  useMNDisplayError({
-    error: unlockProductListMutation.error,
-    isError: unlockProductListMutation.error ? true : false,
-    showUnexpectedErrorMessage: true,
   });
 
   if (selectedBrand?.trainingRequested) {
