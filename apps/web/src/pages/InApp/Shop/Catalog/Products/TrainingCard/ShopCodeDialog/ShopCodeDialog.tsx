@@ -107,7 +107,7 @@ const ShopCodeDialog = () => {
               </IonLabel>
             </div>
             <div className="mn-content-text">
-              Complete your signup to get your <b>shop code</b>. It lets you
+              Complete your training to get your <b>shop code</b>. It lets you
               unlock the catalog and make your first referral.
             </div>
           </div>
