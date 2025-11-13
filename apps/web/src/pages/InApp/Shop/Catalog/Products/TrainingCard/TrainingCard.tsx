@@ -104,7 +104,7 @@ const TrainingCard = ({ logo }: { logo: string }) => {
           alt="training-banner"
           className={`img-wrapper ${isBigLaptop ? "big-laptop" : ""} ${
             isBigMobile ? "big-mobile" : ""
-          } ${!isBigLaptop && !isBigMobile ? breakpoint : ""}`}
+          } ${!isBigLaptop && !isBigMobile && breakpoint}`}
         />
       </div>
     </div>
