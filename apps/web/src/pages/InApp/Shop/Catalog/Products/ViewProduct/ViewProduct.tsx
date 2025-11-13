@@ -144,12 +144,14 @@ const ViewProduct = () => {
                   </div>
                 )}
                 <div className="mn-flex column product-details">
-                  <div className="product-price">
-                    {formatCurrency(String(selectedProduct?.unit_price))}
-                  </div>
-                  <div className="product-name">{selectedProduct?.name}</div>
-                  <div className="product-description">
-                    {selectedProduct?.description}
+                  <div className="product-info">
+                    <div className="product-price">
+                      {formatCurrency(String(selectedProduct?.unit_price))}
+                    </div>
+                    <div className="product-name">{selectedProduct?.name}</div>
+                    <div className="product-description">
+                      {selectedProduct?.description}
+                    </div>
                   </div>
                   <div className={`mn-flex row product-btn ${breakpoint}`}>
                     <MNInputStepper value={quantity} onChange={setQuantity} />

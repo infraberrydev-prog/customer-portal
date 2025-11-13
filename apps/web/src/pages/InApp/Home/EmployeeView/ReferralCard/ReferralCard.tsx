@@ -23,12 +23,13 @@ const ReferralCard = ({ data }: { data: ReferralCards }) => {
           />
         )}
       </div>
-      <div className="referral-img-container-watermark">
+      {/* TODO: uncomment once BE adjusts input to have complete card assets */}
+      {/* <div className="referral-img-container-watermark">
         <IonImg
           className="referral-img-watermark"
           src={data.payor.cardLogo}
         />
-      </div>
+      </div> */}
       <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
           <IonLabel className="member-id-name">
