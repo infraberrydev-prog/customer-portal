@@ -13,10 +13,14 @@ import { requestTraining } from "services/shop/catalog";
 import { useFormsStore } from "stores/global/forms";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
+import { useWindowSize } from "react-use";
 
 const TrainingCard = ({ logo }: { logo: string }) => {
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
+  const { width } = useWindowSize();
+  const isBigLaptop = width > 1096;
+  const isBigMobile = width > 390 && width < 460;
   const { setFormLoading } = useFormsStore();
   const { selectedBrand } = useSelectedBrandStore();
   const { showDialog } = useMNDialogStore();
@@ -94,7 +98,14 @@ const TrainingCard = ({ logo }: { logo: string }) => {
             For more info contact <b>{supportEmail}</b>
           </div>
         </div>
-        <IonImg src={trainingImg} className={`img-wrapper ${breakpoint}`} />
+        <IonImg
+          key={trainingImg}
+          src={trainingImg}
+          alt="training-banner"
+          className={`img-wrapper ${isBigLaptop ? "big-laptop" : ""} ${
+            isBigMobile ? "big-mobile" : ""
+          } ${!isBigLaptop && !isBigMobile ? breakpoint : ""}`}
+        />
       </div>
     </div>
   );

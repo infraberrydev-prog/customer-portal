@@ -3,12 +3,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-   
+
   .contents {
     display: flex;
     align-items: center;
     flex-direction: row;
-    background: #E6EFFA;
+    background: #e6effa;
     position: relative;
     width: 100%;
     box-shadow: 0px 4px 8px -2px #3339421a;
@@ -18,13 +18,13 @@
       padding: 16px;
       width: 65%;
 
-      &.tablet {
-        width: 70%;
-      }
-      
-      &.laptop {
-        width: 58%;
-      }
+      // &.tablet {
+      //   width: 70%;
+      // }
+
+      // &.laptop {
+      //   width: 58%;
+      // }
 
       .logo-wrapper {
         object-fit: contain;
@@ -64,7 +64,7 @@
 
       .training-btn {
         width: 40%;
-        &.mobile{
+        &.mobile {
           width: 80%;
           .training-btn-content {
             font-size: 12px;
@@ -72,6 +72,9 @@
         }
         &.tablet {
           width: 60%;
+          .training-btn-content {
+            font-size: 14px;
+          }
         }
         .training-btn-content {
           display: flex;
@@ -86,10 +89,34 @@
       right: 0;
       bottom: 0;
 
-      &.laptop {
+      &.big-laptop {
         height: 18rem;
         right: 40px;
         bottom: -80px;
+      }
+
+      &.big-mobile {
+        height: 10rem;
+        right: -16px;
+        bottom: 0px;
+      }
+
+      &.laptop {
+        height: 17.5rem;
+        right: 0px;
+        bottom: -80px;
+      }
+
+      &.tablet {
+        height: 12rem;
+        right: 0px;
+        bottom: 0px;
+      }
+
+      &.mobile {
+        height: 9rem;
+        right: -16px;
+        bottom: 0px;
       }
     }
   }
