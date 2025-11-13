@@ -64,20 +64,20 @@ const RecipientFormDetails = ({
       </IonLabel>
 
       {isEditMode ? (
-        <MNFormInput {...formProps.recipientFullNameField} />
+        <MNFormInput {...formProps.fullNameField} />
       ) : (
         <MNKeyValuePair
-          keyText="Recipient Full Name"
+          keyText="Full Name"
           className="no-ellipsis"
           value={order.recipientName}
         />
       )}
 
       {isEditMode ? (
-        <MNFormInput {...formProps.recipientEmailAddressField} />
+        <MNFormInput {...formProps.emailAddressField} />
       ) : (
         <MNKeyValuePair
-          keyText="Recipient Email Address"
+          keyText="Email Address"
           className="no-ellipsis"
           value={order.recipientEmail}
         />

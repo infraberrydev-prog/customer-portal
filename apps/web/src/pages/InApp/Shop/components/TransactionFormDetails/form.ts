@@ -14,16 +14,16 @@ import {
 } from "utils/lib/validations/textInput";
 
 export interface TransactionForm {
-  recipientFullName: string;
-  recipientEmailAddress: string;
+  fullName: string;
+  emailAddress: string;
   checkGift: boolean;
   messageToRecipient: string;
   billingInfoName: string;
   billingInfoAddress: string;
 }
 
-export const FIELD_NAME_RECIPIENT_FULL_NAME = "Recipient Full Name";
-export const FIELD_NAME_RECIPIENT_EMAIL_ADDRESS = "Recipient Email Address";
+export const FIELD_NAME_FULL_NAME = "Full Name";
+export const FIELD_NAME_EMAIL_ADDRESS = "Email Address";
 export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message to recipient";
 export const FIELD_NAME_BILLING_INFO_NAME = "Name";
 export const FIELD_NAME_BILLING_INFO_ADDRESS = "Address";
@@ -40,9 +40,9 @@ export const getFormProps = () => {
   };
 
   return {
-    recipientFullNameField: {
-      label: FIELD_NAME_RECIPIENT_FULL_NAME,
-      name: "recipientFullName",
+    fullNameField: {
+      label: FIELD_NAME_FULL_NAME,
+      name: "fullName",
       type: "text",
       placeholder: "Enter Full Name",
       showRequiredMarker: true,
@@ -55,9 +55,9 @@ export const getFormProps = () => {
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
     } as MNFormInputProps,
 
-    recipientEmailAddressField: {
-      label: FIELD_NAME_RECIPIENT_EMAIL_ADDRESS,
-      name: "recipientEmailAddress",
+    emailAddressField: {
+      label: FIELD_NAME_EMAIL_ADDRESS,
+      name: "emailAddress",
       type: "text",
       placeholder: "Enter Email Address",
       showRequiredMarker: true,
