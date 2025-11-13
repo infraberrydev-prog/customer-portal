@@ -19,8 +19,8 @@ const TrainingCard = ({ logo }: { logo: string }) => {
   const { authUser } = useAuthStore();
   const breakpoint = useBreakpoint();
   const { width } = useWindowSize();
-  const isBigLaptop = width > 1096;
-  const isBigMobile = width > 390 && width < 460;
+  const isLaptopLarge = width > 1096;
+  const isMobileLarge = width > 390 && width < 460;
   const { setFormLoading } = useFormsStore();
   const { selectedBrand } = useSelectedBrandStore();
   const { showDialog } = useMNDialogStore();
@@ -102,9 +102,9 @@ const TrainingCard = ({ logo }: { logo: string }) => {
           key={trainingImg}
           src={trainingImg}
           alt="training-banner"
-          className={`img-wrapper ${isBigLaptop ? "big-laptop" : ""} ${
-            isBigMobile ? "big-mobile" : ""
-          } ${!isBigLaptop && !isBigMobile && breakpoint}`}
+          className={`img-wrapper ${isLaptopLarge && "laptop-large"} ${
+            isMobileLarge && "mobile-large"
+          } ${!isLaptopLarge && !isMobileLarge && breakpoint}`}
         />
       </div>
     </div>
