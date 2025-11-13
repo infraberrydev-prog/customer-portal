@@ -57,3 +57,36 @@ export type RemoveBrandResponse =
         statusCode?: number;
       };
     };
+
+/* 
+  Add to bag module
+*/
+export interface AddToBagParams {
+  member_external_id: string;
+  products: AddToBagProductParams[];
+  created_by: string;
+}
+
+export interface AddToBagProductParams {
+  catalog_product_id: number;
+  quantity: number;
+}
+
+export interface AddToBagResponse {
+  added: AddToBagAddedResponse[];
+  skipped: AddToBagSkippedResponse[];
+  total_requested: number;
+  total_added: number;
+}
+
+export interface AddToBagAddedResponse {
+  catalog_product_id: number;
+  quantity: number;
+  bag_code: string;
+  added_at: string;
+}
+
+export interface AddToBagSkippedResponse {
+  catalog_product_id: number;
+  reason: string;
+}

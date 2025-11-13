@@ -1,6 +1,8 @@
-import { doGet, doPut, getRequestHeaders } from "src/api/api";
+import { doGet, doPost, doPut, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import {
+  AddToBagParams,
+  AddToBagResponse,
   RemoveBrandRequest,
   RemoveBrandResponse,
   ViewBagResponse,
@@ -50,4 +52,15 @@ export const removeBrandFromBag = async (
       : data.message || "Failed to remove brand.";
 
   throw new Error(msg);
+};
+
+export const addToBag = async (
+  params: AddToBagParams
+): Promise<AddToBagResponse> => {
+  const url = `${CUSTOMER_API_URL}/referral-bags/add-to-bag`;
+
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPost({ url: url, headers, data: { ...params } });
+
+  return response.data as AddToBagResponse;
 };

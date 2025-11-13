@@ -1,7 +1,7 @@
 import "./ViewProduct.scss";
 import { useEffect, useState } from "react";
 import { useBreakpoint } from "utils/global";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { IonIcon, IonImg, IonLabel, IonSpinner } from "@ionic/react";
 import { arrowBack, checkmarkOutline } from "ionicons/icons";
 import { AddBagIcon } from "assets/index";
@@ -27,6 +27,7 @@ import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { addToBag } from "services/shop/bag";
 
 const ViewProduct = () => {
   const { authUser } = useAuthStore();
@@ -37,6 +38,10 @@ const ViewProduct = () => {
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
   const breakpoint = useBreakpoint();
+
+  const memberExternalId = authUser?.profile?.id || "";
+  const memberEmail = authUser?.profile?.personal?.email ?? "";
+  const catalogProductId = Number(id2) ?? 0;
 
   const {
     data: productDetails,
@@ -72,9 +77,26 @@ const ViewProduct = () => {
     refetchOnWindowFocus: false,
   });
 
+  const addToBagMutation = useMutation({
+    mutationFn: addToBag,
+    onSuccess: (data) => {
+      if (data?.total_requested === data?.total_added) {
+        setIsAddedToBag(true);
+        setTimeout(() => {
+          setIsAddedToBag(false);
+        }, 3000);
+        setGoToBag(true);
+      } else {
+        const errorMessage = data?.skipped[0]?.reason ?? "";
+        throw new Error(errorMessage);
+      }
+    },
+  });
+
   useMNDisplayError({
-    error: errorProduct || errorBrand,
-    isError: isErrorProduct || isErrorBrand,
+    error: errorProduct || errorBrand || addToBagMutation.error,
+    isError:
+      isErrorProduct || isErrorBrand || addToBagMutation.error ? true : false,
     showUnexpectedErrorMessage: true,
   });
 
@@ -159,11 +181,11 @@ const ViewProduct = () => {
                       <MNButton
                         className="added-bag-btn"
                         fill="outline"
-                        isFormComponent
+                        disabled
                       >
                         <div className="mn-flex row gap-8 item-center add-bag">
                           <IonIcon src={checkmarkOutline} />
-                          Add to bag
+                          Added to bag
                         </div>
                       </MNButton>
                     ) : (
@@ -171,16 +193,33 @@ const ViewProduct = () => {
                         className="add-bag-btn"
                         fill="solid"
                         color="primary"
-                        isFormComponent
                         onClick={() => {
-                          setIsAddedToBag(true);
-                          setTimeout(() => {
-                            setIsAddedToBag(false);
-                          }, 3000);
-                          setGoToBag(true);
+                          addToBagMutation.mutate({
+                            member_external_id: memberExternalId,
+                            products: [
+                              {
+                                catalog_product_id: catalogProductId,
+                                quantity: quantity,
+                              },
+                            ],
+                            created_by: memberEmail,
+                          });
                         }}
+                        disabled={addToBagMutation.isPending}
                       >
-                        <div className="mn-flex row gap-8 item-center add-bag">
+                        <IonSpinner
+                          name="circular"
+                          className={
+                            !addToBagMutation.isPending ? "mn-display-none" : ""
+                          }
+                        />
+                        <div
+                          className={`mn-flex row gap-8 item-center add-bag ${
+                            addToBagMutation.isPending
+                              ? "mn-visibility-hidden"
+                              : ""
+                          }`}
+                        >
                           <IonImg src={AddBagIcon} />
                           Add to bag
                         </div>
