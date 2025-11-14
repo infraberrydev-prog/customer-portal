@@ -50,9 +50,10 @@ export const createCodePattern = (
   return {
     pattern: {
       value: new RegExp(`^${validationPatterns.join(`\\${delimiter}`)}$`),
-      message: `Code must be in format: ${"XXXX-".repeat(
-        segmentCount - 1
-      )}XXXX)`,
+      // message: `Code must be in format: ${"XXXX-".repeat(
+      //   segmentCount - 1
+      // )}XXXX)`,
+      message: "Invalid Shop Code entered",
     }, formatter,
   };
 };
