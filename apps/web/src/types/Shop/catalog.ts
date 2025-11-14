@@ -48,6 +48,7 @@ export interface GetProductListParams {
 export interface GetProductDetailsParams {
   catalogId: string;
   productId: string;
+  memberExternalId?: string;
 }
 
 interface BenefitsParams {
@@ -66,6 +67,7 @@ export interface ProductList {
   createdBy: string;
   isActive: boolean;
   isDeleted: boolean;
+  inReferralBag?: boolean;
   benefits: BenefitsParams[];
   coveredCases: [];
 }

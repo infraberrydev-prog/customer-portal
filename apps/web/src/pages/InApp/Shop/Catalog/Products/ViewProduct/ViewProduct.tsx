@@ -27,7 +27,7 @@ import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { addToBag } from "services/shop/bag";
+import { addToBag, updateProductQuantity } from "services/shop/bag";
 
 const ViewProduct = () => {
   const { authUser } = useAuthStore();
@@ -48,6 +48,7 @@ const ViewProduct = () => {
     isFetching: isFetchingProduct,
     isError: isErrorProduct,
     error: errorProduct,
+    refetch: refetchProductDetails,
   } = useQuery<iApiResponse<ProductDetailsData>>({
     queryKey: ["GET_PRODUCTS_DETAILS", id1, id2],
     queryFn: () =>
@@ -55,6 +56,7 @@ const ViewProduct = () => {
         params: {
           catalogId: id1 || "",
           productId: id2 || "",
+          memberExternalId: authUser?.profile.id,
         },
       }),
     retry: 0,
@@ -86,10 +88,23 @@ const ViewProduct = () => {
           setIsAddedToBag(false);
         }, 3000);
         setGoToBag(true);
+        refetchProductDetails();
       } else {
         const errorMessage = data?.skipped[0]?.reason ?? "";
         throw new Error(errorMessage);
       }
+    },
+  });
+
+  const updateProductInBagMutation = useMutation({
+    mutationFn: updateProductQuantity,
+    onSuccess: () => {
+      setIsAddedToBag(true);
+      setTimeout(() => {
+        setIsAddedToBag(false);
+      }, 3000);
+      setGoToBag(true);
+      refetchProductDetails();
     },
   });
 
@@ -118,10 +133,19 @@ const ViewProduct = () => {
   useEffect(() => {
     setQuantity(1);
     setIsAddedToBag(false);
-    setGoToBag(false);
   }, [id2]);
 
-  // This is just a fallback but this will not happen in normal scenario
+  useEffect(() => {
+    if (!productDetails) return;
+    const inBag = productDetails.data.catalogProduct?.inReferralBag;
+    if (inBag) {
+      const timer = setTimeout(() => setGoToBag(true), 400);
+      return () => clearTimeout(timer);
+    } else {
+      setGoToBag(false);
+    }
+  }, [productDetails]);
+
   if (!isFetchingBrand && !isFetchingProduct && isEmpty(selectedProduct)) {
     return <p>No data found</p>;
   }
@@ -194,16 +218,24 @@ const ViewProduct = () => {
                         fill="solid"
                         color="primary"
                         onClick={() => {
-                          addToBagMutation.mutate({
-                            member_external_id: memberExternalId,
-                            products: [
-                              {
-                                catalog_product_id: catalogProductId,
-                                quantity: quantity,
-                              },
-                            ],
-                            created_by: memberEmail,
-                          });
+                          if (productDetails?.data.catalogProduct?.inReferralBag) {
+                            updateProductInBagMutation.mutate({
+                              member_external_id: memberExternalId,
+                              catalog_product_id: catalogProductId,
+                              quantity: quantity,   // TODO: ask BE to store quantity in productDetails
+                            })
+                          } else {
+                            addToBagMutation.mutate({
+                              member_external_id: memberExternalId,
+                              products: [
+                                {
+                                  catalog_product_id: catalogProductId,
+                                  quantity: quantity,
+                                },
+                              ],
+                              created_by: memberEmail,
+                            });
+                          }                          
                         }}
                         disabled={addToBagMutation.isPending}
                       >

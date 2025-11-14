@@ -9,6 +9,7 @@ export interface BagItem {
   unit_price: number;
   gross_amount: number;
   product_name: string;
+  product_image_url: string;
 }
 
 export interface CatalogGroup {
@@ -89,4 +90,19 @@ export interface AddToBagAddedResponse {
 export interface AddToBagSkippedResponse {
   catalog_product_id: number;
   reason: string;
+}
+
+export interface UpdateProductQuantityParams {
+  member_external_id: string;
+  catalog_product_id: number;
+  quantity: number; 
+}
+
+export interface UpdateProductQuantityResponse {
+  bag_code: string;
+  catalog_product_id: number;
+  previous_quantity: number;
+  new_quantity: number;
+  updated_at: string;
+  message: string;
 }

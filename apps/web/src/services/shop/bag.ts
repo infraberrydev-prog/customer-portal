@@ -5,6 +5,8 @@ import {
   AddToBagResponse,
   RemoveBrandRequest,
   RemoveBrandResponse,
+  UpdateProductQuantityParams,
+  UpdateProductQuantityResponse,
   ViewBagResponse,
 } from "types/Shop/bag";
 
@@ -63,4 +65,14 @@ export const addToBag = async (
   const response = await doPost({ url: url, headers, data: { ...params } });
 
   return response.data as AddToBagResponse;
+};
+
+export const updateProductQuantity = async (
+  payload: UpdateProductQuantityParams
+): Promise<UpdateProductQuantityResponse> => {
+  const url = `${CUSTOMER_API_URL}/referral-bags/update-quantity`;
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doPut({ url, headers, data: payload });
+
+  return response.data as UpdateProductQuantityResponse;
 };
