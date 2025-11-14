@@ -7,7 +7,10 @@ export const createCodePattern = (
   segmentLength: number,
   segmentCount: number,
   delimiter = "-"
-): { pattern: CodePatternValidation; formatter: (value: string) => string } => {
+): { 
+  pattern: CodePatternValidation; 
+  formatter: (value: string, prevValue?: string) => string
+} => {
   const characterPattern = "a-zA-Z0-9";
   const validationPatterns: string[] = [];
   const formatPatterns: string[] = [];
@@ -23,7 +26,14 @@ export const createCodePattern = (
     }
   }
 
-  const formatter = (input: string) => {
+  const formatter = (input: string, prevValue?: string) => {
+    if (
+      prevValue &&
+      prevValue.length > input.length &&
+      prevValue[prevValue.length - 1] === delimiter
+    ) {
+      return input;
+    }
     const cleaned = input.replace(new RegExp(`[^${characterPattern}]`, "g"), "");
     const parts: string[] = [];
 
