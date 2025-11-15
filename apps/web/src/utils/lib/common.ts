@@ -278,7 +278,7 @@ export const formatPhicNumber = (idNo: string) => {
 export const formatTINnumber = (idNo: string) => {
   if (!idNo || idNo.trim() === "") return "N/A";
 
-  if (idNo.length > 12 || !/^\d+$/.test(idNo)) return "Invalid TIN";
+  if (idNo.length > 12 || !/^\d+$/.test(idNo)) return "Invalid TIN"; // PHILG-6889 should allow 9 digits tin number
 
   return idNo.match(/.{1,3}/g)?.join("-") ?? idNo;
 };
