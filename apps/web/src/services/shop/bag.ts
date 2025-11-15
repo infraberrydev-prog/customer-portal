@@ -33,29 +33,6 @@ export const getViewBag = async (params: {
   return response.data as ViewBagResponse;
 };
 
-export const getViewBagProduct = async (params: {
-  member_external_id: string;
-  catalog_id: number;
-  active_only?: boolean;
-}): Promise<ViewBagResponse> => {
-  const url = new URL(
-    `${CUSTOMER_API_URL}/referral-bags/view-bag/by-catalog`
-  );
-
-  url.searchParams.append("member_external_id", params.member_external_id);
-  if (params.active_only !== undefined) {
-    url.searchParams.append("active_only", String(params.active_only));
-  }
-  if (params.catalog_id !== undefined) {
-    url.searchParams.append("catalog_id", String(params.catalog_id));
-  }
-
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
-  const response = await doGet({ url: url.toString(), headers });
-
-  return response.data as ViewBagResponse;
-};
-
 export const removeBrandFromBag = async (
   payload: RemoveBrandRequest
 ): Promise<RemoveBrandResponse> => {
