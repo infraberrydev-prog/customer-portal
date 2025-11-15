@@ -35,6 +35,7 @@ const ViewProduct = () => {
   const { goTo } = useNavigateAnimation();
   const { relatedProducts } = useSelectedBrandStore();
   const [quantity, setQuantity] = useState(1);
+  const [previousQuantities, setPreviousQuantities] = useState<Record<number, number>>({});
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
   const breakpoint = useBreakpoint();
@@ -82,6 +83,10 @@ const ViewProduct = () => {
   const addToBagMutation = useMutation({
     mutationFn: addToBag,
     onSuccess: (data) => {
+      setPreviousQuantities(prev => ({
+        ...prev,
+        [catalogProductId]: quantity,
+      }));
       if (data?.total_requested === data?.total_added) {
         setIsAddedToBag(true);
         setTimeout(() => {
@@ -98,7 +103,11 @@ const ViewProduct = () => {
 
   const updateProductInBagMutation = useMutation({
     mutationFn: updateProductQuantity,
-    onSuccess: () => {
+    onSuccess: (data) => {
+      setPreviousQuantities(prev => ({
+        ...prev,
+        [data.catalog_product_id]: data.new_quantity, 
+      }));
       setIsAddedToBag(true);
       setTimeout(() => {
         setIsAddedToBag(false);
@@ -218,11 +227,13 @@ const ViewProduct = () => {
                         fill="solid"
                         color="primary"
                         onClick={() => {
+                          const prevQty = previousQuantities[catalogProductId] ?? 0;
                           if (productDetails?.data.catalogProduct?.inReferralBag) {
                             updateProductInBagMutation.mutate({
                               member_external_id: memberExternalId,
                               catalog_product_id: catalogProductId,
-                              quantity: quantity,   // TODO: ask BE to store quantity in productDetails
+                              quantity: prevQty + quantity,   // TO DO: await BE's proper return response 
+                              // sample response ==> productDetails?.data?.catalogProduct?.referralBagQuantity
                             })
                           } else {
                             addToBagMutation.mutate({
