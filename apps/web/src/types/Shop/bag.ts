@@ -9,6 +9,7 @@ export interface BagItem {
   unit_price: number;
   gross_amount: number;
   product_name: string;
+  product_image_url: string;
 }
 
 export interface CatalogGroup {
@@ -57,3 +58,51 @@ export type RemoveBrandResponse =
         statusCode?: number;
       };
     };
+
+/* 
+  Add to bag module
+*/
+export interface AddToBagParams {
+  member_external_id: string;
+  products: AddToBagProductParams[];
+  created_by: string;
+}
+
+export interface AddToBagProductParams {
+  catalog_product_id: number;
+  quantity: number;
+}
+
+export interface AddToBagResponse {
+  added: AddToBagAddedResponse[];
+  skipped: AddToBagSkippedResponse[];
+  total_requested: number;
+  total_added: number;
+}
+
+export interface AddToBagAddedResponse {
+  catalog_product_id: number;
+  quantity: number;
+  bag_code: string;
+  added_at: string;
+}
+
+export interface AddToBagSkippedResponse {
+  catalog_product_id: number;
+  reason: string;
+}
+
+export interface UpdateProductQuantityParams {
+  member_external_id: string;
+  catalog_product_id: number;
+  quantity: number; 
+}
+
+export interface UpdateProductQuantityResponse {
+  bag_code: string;
+  catalog_product_id: number;
+  previous_quantity: number;
+  new_quantity: number;
+  updated_at: string;
+  message: string;
+}

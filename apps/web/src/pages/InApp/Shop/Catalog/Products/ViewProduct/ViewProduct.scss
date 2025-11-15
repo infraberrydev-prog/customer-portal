@@ -95,12 +95,18 @@
             &.add-bag-btn {
               margin: 0;
               width: auto;
+
+              ion-spinner {
+                position: absolute;
+              }
             }
             &.added-bag-btn {
               margin: 0;
               width: auto;
               --background: #24ce91;
               --border-color: #24ce91;
+              color: white;
+              opacity: 1;
             }
           }
         }

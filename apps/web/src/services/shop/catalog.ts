@@ -59,12 +59,16 @@ export const getProductDetails = async ({
   params: GetProductDetailsParams;
 }) => {
   const { catalogId, productId } = params;
-  const url = `${CUSTOMER_API_URL}/catalogs/${catalogId}/products/${productId}`;
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
-  const response = await doGet({
-    url: url.toString(),
-    headers,
+  const url = new URL(`${CUSTOMER_API_URL}/catalogs/${catalogId}/products/${productId}`);
+
+  Object.entries(params || {}).forEach(([key, value]) => {
+    if (value !== undefined && value !== "") {
+      url.searchParams.append(key, String(value));
+    }
   });
+
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const response = await doGet({ url: url.toString(), headers });
   const apiData = response.data as iApiResponse<ProductDetailsData>;
   return apiData;
 };
