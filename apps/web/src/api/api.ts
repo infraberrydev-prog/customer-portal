@@ -103,14 +103,14 @@ export const doPut = <T>({
   data: MNRequestBody<T>;
 }) => axios.put(url, data, { headers });
 
-export const doDelete = ({
+export const doDelete = <T>({
   url,
   headers,
+  data,
 }: {
   url: string;
   headers: AxiosRequestHeaders;
+  data: MNRequestBody<T>;
 }) => {
-  return axios.delete(url, {
-    headers: headers,
-  });
+  return axios.delete(url, { data, headers });
 };

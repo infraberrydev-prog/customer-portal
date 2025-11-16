@@ -14,8 +14,8 @@ import RemoveItemDialog from "./RemoveItemDialog/RemoveItemDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { isEmpty } from "lodash";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
-// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-// import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 import {
   BagItemsChkBox,
   ViewBagResponse,
@@ -29,14 +29,17 @@ import { IonSpinner } from "@ionic/react";
 import { useFormsStore } from "stores/global/forms";
 
 const Bag = () => {
-  // const { goTo } = useNavigateAnimation();
-  const [isManage, setIsManage] = useState<boolean>(false);
-  const { showDialog, hideDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
   const { setFormLoading } = useFormsStore();
-  const memberExternalId = authUser?.profile?.id || "";
+  const { showDialog, hideDialog } = useMNDialogStore();
+
+  const [isManage, setIsManage] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const isUpdating = useRef(false);
+
+  const memberExternalId = authUser?.profile?.id || "";
+
   const addItem: MNFormCheckboxProps = {
     label: "",
     name: "addItem",
@@ -109,9 +112,9 @@ const Bag = () => {
     return () => subscription.unsubscribe();
   }, [watch, setValue, bagItemList]);
 
-  // const handleRedirectToTransactionDetails = (id: number) => {
-  //   goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
-  // };
+  const handleRedirectToTransactionDetails = (id: number) => {
+    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
+  };
 
   const removeBrand = useMutation({
     mutationFn: removeBrandFromBag,
@@ -219,9 +222,8 @@ const Bag = () => {
                       fill="outline"
                       onClick={() =>
                         !isManage
-                          ? ""
-                          : //handleRedirectToTransactionDetails(item.refNo)
-                            setValue(
+                          ? handleRedirectToTransactionDetails(item.catalog_id)
+                          : setValue(
                               `addItem_${index}`,
                               !formValues[`addItem_${index}`]
                             )

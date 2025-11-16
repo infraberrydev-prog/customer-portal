@@ -19,11 +19,14 @@ import "./ActionBar.scss";
 
 interface ActionBarProps {
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
-  isFormValid?: string;
+  isFormValid?: boolean;
 }
 
 const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
-  const [order] = useTransactionFormStore((store) => [store.order], shallow);
+  const [order, totalAmount] = useTransactionFormStore(
+    (store) => [store.order, store.totalAmount],
+    shallow
+  );
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
@@ -42,7 +45,7 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
         <div className="mn-flex row end item-center gap-8">
           <IonLabel className="mn-text no-weight-16 medium">Total:</IonLabel>
           <IonLabel className="mn-text no-weight-16 bold highlight">
-            {formatCurrency(order.total)}
+            {formatCurrency(totalAmount.toString())}
           </IonLabel>
         </div>
 

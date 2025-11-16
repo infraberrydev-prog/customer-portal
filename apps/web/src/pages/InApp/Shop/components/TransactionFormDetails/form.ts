@@ -25,7 +25,7 @@ export interface TransactionForm {
 
 export const FIELD_NAME_FULL_NAME = "Full Name";
 export const FIELD_NAME_EMAIL_ADDRESS = "Email Address";
-export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message to recipient";
+export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message";
 export const FIELD_NAME_BILLING_INFO_NAME = "Name";
 export const FIELD_NAME_BILLING_INFO_EMAIL_ADDRESS = "Email Address";
 export const FIELD_NAME_BILLING_INFO_ADDRESS = "Address";
@@ -97,6 +97,12 @@ export const getFormProps = () => {
       className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
     } as MNFormCheckboxProps,
 
+    billToSelfField: {
+      label: "Bill to myself",
+      name: "billToSelf",
+      className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
+    } as MNFormCheckboxProps,
+
     messageToRecipientField: {
       label: FIELD_NAME_MESSAGE_TO_RECIPIENT,
       name: "messageToRecipient",
@@ -136,12 +142,9 @@ export const getFormProps = () => {
       type: "text",
       placeholder: "Enter Address",
       maxlength: max500.value,
-      showRequiredMarker: true,
-      rules: {
-        required: "This field is required.",
-        maxLength: max500,
-      },
       className: "textarea-min-height",
+      showRequiredMarker: true,
+      optionalLabel: "(Optional)",
     } as MNFormTextAreaProps,
   };
 };

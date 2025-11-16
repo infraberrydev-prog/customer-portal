@@ -13,7 +13,7 @@ import { useTransactionFormStore } from "../../transactionFormStore";
 import CardFormDetails from "../CardFormDetails";
 
 import "./RecipientFormDetails.scss";
-import { UseFormResetField } from "react-hook-form";
+import { UseFormResetField, useWatch } from "react-hook-form";
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
 
@@ -37,12 +37,17 @@ const RecipientFormDetails = ({
     return getFormProps();
   }, []);
 
+  const isBillToSelf = useWatch({
+    name: "billToSelf",
+  });
+
   useEffect(() => {
-    if (isGift) {
+    if (isBillToSelf) {
       const name = `${formatToTitleCase(
         authUser?.profile?.personal?.firstName || ""
       )} ${formatToTitleCase(authUser?.profile?.personal?.lastName || "")}`;
       const currentAddress = authUser?.address?.currentAddress;
+      const currentEmail = authUser?.profile?.personal?.email || "";
       const fullAddress = `${currentAddress?.streetAddress || ""} ${
         currentAddress?.barangay?.description || ""
       } ${currentAddress?.cityMunicipality?.description || ""} ${
@@ -51,11 +56,24 @@ const RecipientFormDetails = ({
       resetField("billingInfoName", {
         defaultValue: name,
       });
+      resetField("billingInfoEmailAddress", {
+        defaultValue: currentEmail,
+      });
       resetField("billingInfoAddress", {
         defaultValue: fullAddress,
       });
+    } else {
+      resetField("billingInfoName", {
+        defaultValue: "",
+      });
+      resetField("billingInfoEmailAddress", {
+        defaultValue: "",
+      });
+      resetField("billingInfoAddress", {
+        defaultValue: "",
+      });
     }
-  }, [isGift, authUser]);
+  }, [isGift, authUser, isBillToSelf]);
 
   return (
     <CardFormDetails className="gap-16 recipient-form-details">
@@ -89,7 +107,7 @@ const RecipientFormDetails = ({
         ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
         : order.messageToRecipient && (
             <MNKeyValuePair
-              keyText="Message to recipient"
+              keyText="Message"
               className="no-ellipsis"
               value={order.messageToRecipient}
             />
@@ -100,8 +118,14 @@ const RecipientFormDetails = ({
       </IonLabel>
 
       <div className="mn-flex column gap-8">
+        {isEditMode && isGift && (
+          <MNFormCheckbox {...formProps.billToSelfField} />
+        )}
         {isEditMode ? (
-          <MNFormInput {...formProps.billingInfoNameField} />
+          <MNFormInput
+            {...formProps.billingInfoNameField}
+            disabled={isBillToSelf}
+          />
         ) : (
           <MNKeyValuePair
             keyText="Name"
@@ -110,7 +134,10 @@ const RecipientFormDetails = ({
           />
         )}
         {isEditMode ? (
-          <MNFormInput {...formProps.billingInfoEmailAddress} />
+          <MNFormInput
+            {...formProps.billingInfoEmailAddress}
+            disabled={isBillToSelf}
+          />
         ) : (
           <MNKeyValuePair
             keyText="Email Address"
@@ -119,7 +146,10 @@ const RecipientFormDetails = ({
           />
         )}
         {isEditMode ? (
-          <MNFormTextArea {...formProps.billingInfoAddressField} />
+          <MNFormTextArea
+            {...formProps.billingInfoAddressField}
+            disabled={isBillToSelf}
+          />
         ) : (
           <MNKeyValuePair
             keyText="Address"
