@@ -17,6 +17,7 @@ export interface TransactionForm {
   fullName: string;
   emailAddress: string;
   checkGift: boolean;
+  billToSelf: boolean;
   messageToRecipient: string;
   billingInfoName: string;
   billingInfoEmailAddress: string;

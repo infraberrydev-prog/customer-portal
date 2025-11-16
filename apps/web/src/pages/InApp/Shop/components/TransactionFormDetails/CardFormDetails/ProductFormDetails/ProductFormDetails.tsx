@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect /*useState*/ } from "react";
 
 import { IonImg, IonLabel } from "@ionic/react";
 import dayjs from "dayjs";
@@ -25,16 +25,24 @@ import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
 
 const ProductFormDetails = () => {
-  const [setTotalAmount, order, orderCatalog, mode] = useTransactionFormStore(
+  const [
+    setTotalAmount,
+    order,
+    orderCatalog,
+    mode,
+    quantities,
+    updateQuantity,
+  ] = useTransactionFormStore(
     (store) => [
       store.setTotalAmount,
       store.order,
       store.orderCatalog,
       store.mode,
+      store.quantities,
+      store.updateQuantity,
     ],
     shallow
   );
-  const [quantities, setQuantities] = useState<Record<number, number>>({});
 
   const brand = orderCatalog.catalogs[0];
   const products = brand.items;
@@ -66,10 +74,7 @@ const ProductFormDetails = () => {
   });
 
   const handleQuantityChange = (id: number, newValue: number) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [id]: newValue,
-    }));
+    updateQuantity(id, newValue);
   };
 
   const computeTotalAmount = () => {
@@ -188,7 +193,6 @@ const ProductFormDetails = () => {
                         className="delete-btn ion-no-padding ion-no-margin"
                         color="medium"
                         fill="clear"
-                        // TODO:
                         onClick={() => {
                           showDialog({
                             hideCloseBtn: true,

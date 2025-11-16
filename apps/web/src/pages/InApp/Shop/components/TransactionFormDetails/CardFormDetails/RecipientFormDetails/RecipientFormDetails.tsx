@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import { IonLabel } from "@ionic/react";
 import { shallow } from "zustand/shallow";
@@ -27,8 +27,8 @@ const RecipientFormDetails = ({
   resetField,
 }: RecipientFormDetailsProps) => {
   const { authUser } = useAuthStore();
-  const [order, mode] = useTransactionFormStore(
-    (store) => [store.order, store.mode],
+  const [order, mode, setFormFields] = useTransactionFormStore(
+    (store) => [store.order, store.mode, store.setFormFields],
     shallow
   );
 
@@ -37,12 +37,16 @@ const RecipientFormDetails = ({
     return getFormProps();
   }, []);
 
-  const isBillToSelf = useWatch({
-    name: "billToSelf",
-  });
+  const checkGift = useWatch({ name: "checkGift" });
+  const billToSelf = useWatch({ name: "billToSelf" });
+  const prevBillToSelfRef = useRef<boolean>(false);
 
   useEffect(() => {
-    if (isBillToSelf) {
+    const prev = prevBillToSelfRef.current;
+    const currentFields = useTransactionFormStore.getState().formFields;
+
+    if (billToSelf && !prev) {
+      // Checkbox was just checked → pre-fill
       const name = `${formatToTitleCase(
         authUser?.profile?.personal?.firstName || ""
       )} ${formatToTitleCase(authUser?.profile?.personal?.lastName || "")}`;
@@ -53,27 +57,41 @@ const RecipientFormDetails = ({
       } ${currentAddress?.cityMunicipality?.description || ""} ${
         currentAddress?.province?.description || ""
       } ${currentAddress?.zipCode || ""}`;
-      resetField("billingInfoName", {
-        defaultValue: name,
+
+      setFormFields({
+        ...currentFields,
+        billingInfoName: name,
+        billingInfoEmailAddress: currentEmail,
+        billingInfoAddress: fullAddress,
       });
-      resetField("billingInfoEmailAddress", {
-        defaultValue: currentEmail,
-      });
-      resetField("billingInfoAddress", {
-        defaultValue: fullAddress,
-      });
-    } else {
-      resetField("billingInfoName", {
-        defaultValue: "",
-      });
-      resetField("billingInfoEmailAddress", {
-        defaultValue: "",
-      });
-      resetField("billingInfoAddress", {
-        defaultValue: "",
-      });
+
+      resetField("billingInfoName", { defaultValue: name });
+      resetField("billingInfoEmailAddress", { defaultValue: currentEmail });
+      resetField("billingInfoAddress", { defaultValue: fullAddress });
     }
-  }, [isGift, authUser, isBillToSelf]);
+
+    if (!billToSelf && prev) {
+      // Checkbox was just unchecked → erase
+      setFormFields({
+        ...currentFields,
+        billingInfoName: "",
+        billingInfoEmailAddress: "",
+        billingInfoAddress: "",
+      });
+
+      resetField("billingInfoName", { defaultValue: "" });
+      resetField("billingInfoEmailAddress", { defaultValue: "" });
+      resetField("billingInfoAddress", { defaultValue: "" });
+    }
+
+    if (!checkGift && billToSelf) {
+      // Uncheck "Bill to Self" if product is no longer a gift
+      setFormFields({ ...currentFields, billToSelf: false });
+      resetField("billToSelf", { defaultValue: false });
+    }
+
+    prevBillToSelfRef.current = billToSelf;
+  }, [billToSelf, checkGift, authUser, resetField, setFormFields]);
 
   return (
     <CardFormDetails className="gap-16 recipient-form-details">
@@ -124,7 +142,7 @@ const RecipientFormDetails = ({
         {isEditMode ? (
           <MNFormInput
             {...formProps.billingInfoNameField}
-            disabled={isBillToSelf}
+            disabled={billToSelf}
           />
         ) : (
           <MNKeyValuePair
@@ -136,7 +154,7 @@ const RecipientFormDetails = ({
         {isEditMode ? (
           <MNFormInput
             {...formProps.billingInfoEmailAddress}
-            disabled={isBillToSelf}
+            disabled={billToSelf}
           />
         ) : (
           <MNKeyValuePair
@@ -148,7 +166,7 @@ const RecipientFormDetails = ({
         {isEditMode ? (
           <MNFormTextArea
             {...formProps.billingInfoAddressField}
-            disabled={isBillToSelf}
+            disabled={billToSelf}
           />
         ) : (
           <MNKeyValuePair

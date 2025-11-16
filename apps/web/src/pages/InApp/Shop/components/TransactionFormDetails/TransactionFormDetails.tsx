@@ -38,13 +38,14 @@ const TransactionFormDetails = ({
   const { authUser } = useAuthStore();
 
   const breakpoint = useBreakpoint();
-  const [setOrderCatalog, orderCatalog, setMode, cleanUpStore] =
+  const [setOrderCatalog, orderCatalog, setMode, formFields, setFormFields] =
     useTransactionFormStore(
       (store) => [
         store.setOrderCatalog,
         store.orderCatalog,
         store.setMode,
-        store.cleanUpStore,
+        store.formFields,
+        store.setFormFields,
       ],
       shallow
     );
@@ -72,10 +73,19 @@ const TransactionFormDetails = ({
   const useFormMethods = useForm<TransactionForm>({
     mode: "all",
     reValidateMode: "onChange",
+    defaultValues: formFields,
   });
+
   const { watch, handleSubmit, resetField, formState } = useFormMethods;
   const { isValid } = formState;
   const watchCheckGiftField = watch("checkGift");
+
+  useEffect(() => {
+    const subscription = watch((values) => {
+      setFormFields(values);
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, setFormFields]);
 
   // Side effects
   useEffect(() => {
@@ -83,8 +93,6 @@ const TransactionFormDetails = ({
     if (fetchedOrder) {
       setOrderCatalog(fetchedOrder);
     }
-
-    return () => cleanUpStore();
   }, [fetchedOrder]);
 
   // JSX
