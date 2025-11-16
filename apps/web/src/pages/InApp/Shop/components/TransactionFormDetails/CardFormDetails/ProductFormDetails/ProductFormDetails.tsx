@@ -44,8 +44,8 @@ const ProductFormDetails = () => {
     shallow
   );
 
-  const brand = orderCatalog.catalogs[0];
-  const products = brand.items;
+  const brand = orderCatalog.catalogs?.[0];
+  const products = brand?.items ?? [];
 
   const { authUser } = useAuthStore();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -82,7 +82,7 @@ const ProductFormDetails = () => {
   };
 
   const computeTotalAmount = () => {
-    return products.reduce((sum, product) => {
+    return products?.reduce((sum, product) => {
       const qty = quantities[product.id] ?? product.quantity;
       const price = product.unit_price;
       return sum + qty * price;
@@ -152,16 +152,19 @@ const ProductFormDetails = () => {
       )}
       <div className="mn-flex column gap-16">
         <IonLabel className="mn-text no-weight-16 bold">
-          {brand.catalog_name}
+          {brand?.catalog_name}
         </IonLabel>
         {products.map((product, index) => {
           return (
             <div className="mn-flex row gap-12" key={index}>
-              <IonImg className="product-img" src={product.product_image_url} />
+              <IonImg
+                className="product-img"
+                src={product?.product_image_url}
+              />
 
               <div className="mn-flex column gap-16 mn-ellipsis w-full">
                 <IonLabel className="mn-text no-weight-14 mn-ellipsis">
-                  {product.product_name}
+                  {product?.product_name}
                 </IonLabel>
 
                 <div
@@ -171,7 +174,7 @@ const ProductFormDetails = () => {
                 >
                   <div className="mn-flex row gap-4 mn-ellipsis">
                     <IonLabel className="mn-text no-weight-14 bold highlight mn-ellipsis">
-                      {formatCurrency(product.unit_price.toString())}
+                      {formatCurrency(product?.unit_price.toString())}
                     </IonLabel>
                   </div>
 
@@ -179,20 +182,20 @@ const ProductFormDetails = () => {
                     <MNKeyValuePair
                       keyText="Qty:"
                       className="no-ellipsis horizontal small"
-                      value={product.quantity.toString()}
+                      value={product?.quantity.toString()}
                     />
                   )}
 
                   {isEditMode && (
                     <div className="mn-flex row gap-16 wrap">
                       <MNInputStepper
-                        key={product.id}
-                        value={quantities[product.id] ?? product.quantity}
+                        key={product?.id}
+                        value={quantities[product.id] ?? product?.quantity}
                         onChange={(val) =>
                           handleQuantityChange(
-                            product.id,
+                            product?.id,
                             val,
-                            brand.catalog_id
+                            brand?.catalog_id
                           )
                         }
                       />
@@ -208,7 +211,7 @@ const ProductFormDetails = () => {
                               <RemoveItemDialog
                                 onConfirm={async () => {
                                   await deleteMutation.mutateAsync({
-                                    id: product.id,
+                                    id: product?.id,
                                     deletedBy:
                                       authUser?.profile?.personal?.email || "",
                                   });
@@ -233,7 +236,7 @@ const ProductFormDetails = () => {
 
       <div className="mn-flex row gap-8 between total-amt">
         <IonLabel className="mn-text no-weight-14 bold">
-          {`Total ${orderCatalog.total_items} item(s)`}
+          {`Total ${orderCatalog?.total_items} item(s)`}
         </IonLabel>
         <IonLabel className="mn-text no-weight-14 bold highlight">
           {formatCurrency(totalAmount)}
