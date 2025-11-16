@@ -73,8 +73,12 @@ const ProductFormDetails = () => {
     showUnexpectedErrorMessage: true,
   });
 
-  const handleQuantityChange = (id: number, newValue: number) => {
-    updateQuantity(id, newValue);
+  const handleQuantityChange = (
+    id: number,
+    newValue: number,
+    catalogId: number
+  ) => {
+    updateQuantity(id, newValue, catalogId);
   };
 
   const computeTotalAmount = () => {
@@ -185,7 +189,11 @@ const ProductFormDetails = () => {
                         key={product.id}
                         value={quantities[product.id] ?? product.quantity}
                         onChange={(val) =>
-                          handleQuantityChange(product.id, val)
+                          handleQuantityChange(
+                            product.id,
+                            val,
+                            brand.catalog_id
+                          )
                         }
                       />
 

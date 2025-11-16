@@ -27,12 +27,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { IonSpinner } from "@ionic/react";
 import { useFormsStore } from "stores/global/forms";
+import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
 
 const Bag = () => {
   const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
+  const { totalQuantities } = useTransactionFormStore();
 
   const [isManage, setIsManage] = useState<boolean>(false);
   const queryClient = useQueryClient();
@@ -83,6 +85,31 @@ const Bag = () => {
   const isRemoveDisabled = !anySelected;
 
   useEffect(() => {
+    if (!viewBagResponse) return;
+
+    const store = useTransactionFormStore.getState();
+
+    const newQuantities: Record<number, number> = { ...store.quantities };
+    const newTotalQuantities: Record<number, number> = {};
+
+    viewBagResponse.catalogs.forEach((catalog) => {
+      let total = 0;
+      catalog.items.forEach((product) => {
+        // Use existing quantity in store if exists, otherwise API value
+        const qty = newQuantities[product.id] ?? product.quantity;
+        newQuantities[product.id] = qty;
+        total += qty;
+      });
+      newTotalQuantities[catalog.catalog_id] = total;
+    });
+
+    useTransactionFormStore.setState({
+      quantities: newQuantities,
+      totalQuantities: newTotalQuantities,
+    });
+  }, [viewBagResponse]);
+
+  useEffect(() => {
     const subscription = watch((values, { name }) => {
       if (!bagItemList) return;
       if (isUpdating.current) return;
@@ -112,8 +139,12 @@ const Bag = () => {
     return () => subscription.unsubscribe();
   }, [watch, setValue, bagItemList]);
 
-  const handleRedirectToTransactionDetails = (id: number) => {
-    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
+  const resetCheckbox = (index: number) => {
+    setValue(`addItem_${index}`, false, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
   };
 
   const removeBrand = useMutation({
@@ -168,12 +199,8 @@ const Bag = () => {
     });
   };
 
-  const resetCheckbox = (index: number) => {
-    setValue(`addItem_${index}`, false, {
-      shouldValidate: true,
-      shouldDirty: true,
-      shouldTouch: true,
-    });
+  const handleRedirectToTransactionDetails = (id: number) => {
+    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
   };
 
   return (
@@ -212,8 +239,9 @@ const Bag = () => {
                 </div>
               ) : (
                 bagItemList?.map((item, index) => {
-                  const itemQuantity =
-                    item.total_quantity < 10 ? item.total_quantity : "9+";
+                  const displayQty =
+                    totalQuantities[item.catalog_id] ?? item.total_quantity;
+                  const itemQuantity = displayQty < 10 ? displayQty : "9+";
 
                   return (
                     <MNButton

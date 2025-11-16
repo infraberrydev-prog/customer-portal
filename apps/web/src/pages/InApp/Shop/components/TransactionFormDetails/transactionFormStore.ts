@@ -21,8 +21,9 @@ export interface State {
   setFormFields: (fields: Partial<TransactionForm>) => void;
 
   quantities: Record<number, number>;
-  updateQuantity: (id: number, qty: number) => void;
+  updateQuantity: (id: number, qty: number, catalogId: number) => void;
   resetQuantities: () => void;
+  totalQuantities: Record<number, number>;
 
   cleanUpStore: () => void;
 }
@@ -50,7 +51,30 @@ export const useTransactionFormStore = createWithEqualityFn<State>((set) => ({
   setOrder: (pOrder) => set({ order: pOrder }),
 
   orderCatalog: defaultOrderCatalog,
-  setOrderCatalog: (pOrderCatalog) => set({ orderCatalog: pOrderCatalog }),
+  setOrderCatalog: (pOrderCatalog) =>
+    set((state) => {
+      const quantities: Record<number, number> = { ...state.quantities };
+      const totalQuantities: Record<number, number> = {};
+
+      pOrderCatalog.catalogs?.forEach((catalog) => {
+        let total = 0;
+
+        catalog.items.forEach((product) => {
+          // Use existing quantity if user already updated it, otherwise use API value
+          const qty = quantities[product.id] ?? product.quantity;
+          quantities[product.id] = qty;
+          total += qty;
+        });
+
+        totalQuantities[catalog.catalog_id] = total;
+      });
+
+      return {
+        orderCatalog: pOrderCatalog,
+        quantities,
+        totalQuantities,
+      };
+    }),
 
   totalAmount: 0,
   setTotalAmount: (amount) => set({ totalAmount: amount }),
@@ -65,14 +89,39 @@ export const useTransactionFormStore = createWithEqualityFn<State>((set) => ({
     })),
 
   quantities: {},
-  updateQuantity: (id, qty) =>
-    set((state) => ({
-      quantities: {
+  totalQuantities: {},
+  updateQuantity: (id, qty, catalogId) =>
+    set((state) => {
+      const newQuantities = {
         ...state.quantities,
         [id]: qty,
-      },
-    })),
-  resetQuantities: () => set({ quantities: {} }),
+      };
+
+      const catalog = state.orderCatalog.catalogs.find(
+        (c) => c.catalog_id === catalogId
+      );
+
+      if (!catalog) return { quantities: newQuantities };
+
+      const total = catalog.items.reduce((sum, item) => {
+        const updatedQty = newQuantities[item.id] ?? 0;
+        return sum + updatedQty;
+      }, 0);
+
+      return {
+        quantities: newQuantities,
+        totalQuantities: {
+          ...state.totalQuantities,
+          [catalogId]: total,
+        },
+      };
+    }),
+
+  resetQuantities: () =>
+    set({
+      quantities: {},
+      totalQuantities: {},
+    }),
 
   cleanUpStore: () =>
     set({
@@ -81,5 +130,6 @@ export const useTransactionFormStore = createWithEqualityFn<State>((set) => ({
       orderCatalog: defaultOrderCatalog,
       formFields: defaultFormFields,
       quantities: {},
+      totalQuantities: {},
     }),
 }));
