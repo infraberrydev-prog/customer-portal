@@ -27,6 +27,15 @@
     );
   box-shadow: 0px 3.27px 3.27px 0px #00000026;
   border: 1px solid #60656d;
+  &.tablet,
+  &.mobile {
+    .referral-img-bg {
+      object-fit: fill;
+      &::part(image) {
+        object-fit: fill;
+      }
+    }
+  }
 
   &.thumbnail {
     min-height: 20px;
