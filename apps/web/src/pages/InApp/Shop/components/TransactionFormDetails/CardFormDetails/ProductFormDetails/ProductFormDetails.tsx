@@ -1,4 +1,4 @@
-import { useEffect /*useState*/ } from "react";
+import { useEffect, useRef } from "react";
 
 import { IonImg, IonLabel } from "@ionic/react";
 import dayjs from "dayjs";
@@ -46,6 +46,7 @@ const ProductFormDetails = () => {
 
   const brand = orderCatalog.catalogs?.[0];
   const products = brand?.items ?? [];
+  const prevProductQuantitiesRef = useRef<Record<number, number>>({});
 
   const { authUser } = useAuthStore();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -116,6 +117,32 @@ const ProductFormDetails = () => {
     );
   };
 
+  const getDisplayQuantity = (productId: number, productQuantity: number) => {
+    const currentQty = quantities[productId];
+    return currentQty !== undefined ? currentQty : productQuantity;
+  };
+
+  useEffect(() => {
+    const currentQuantities = products.reduce((acc, product) => {
+      acc[product.id] = product.quantity;
+      return acc;
+    }, {} as Record<number, number>);
+
+    Object.entries(currentQuantities).forEach(([idStr, newQty]) => {
+      const id = Number(idStr);
+      const prevQty = prevProductQuantitiesRef.current[id];
+      const editedQty = quantities[id];
+
+      // If previous API qty exists, API qty changed, and user-edited qty differs, reset it
+      if (prevQty !== undefined && prevQty !== newQty && editedQty !== newQty) {
+        updateQuantity(id, newQty, brand?.catalog_id);
+      }
+    });
+
+    // Save current API quantities for next comparison
+    prevProductQuantitiesRef.current = currentQuantities;
+  }, [products, quantities, updateQuantity, brand?.catalog_id]);
+
   useEffect(() => {
     setTotalAmount(computeTotalAmount());
   }, [quantities]);
@@ -183,8 +210,9 @@ const ProductFormDetails = () => {
                     <MNKeyValuePair
                       keyText="Qty:"
                       className="no-ellipsis horizontal small"
-                      value={(
-                        quantities[product.id] ?? product.quantity
+                      value={getDisplayQuantity(
+                        product.id,
+                        product.quantity
                       ).toString()}
                     />
                   )}
@@ -193,7 +221,7 @@ const ProductFormDetails = () => {
                     <div className="mn-flex row gap-16 wrap">
                       <MNInputStepper
                         key={product?.id}
-                        value={quantities[product.id] ?? product?.quantity}
+                        value={getDisplayQuantity(product.id, product.quantity)}
                         onChange={(val) =>
                           handleQuantityChange(
                             product?.id,
