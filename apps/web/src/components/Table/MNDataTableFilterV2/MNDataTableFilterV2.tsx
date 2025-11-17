@@ -38,6 +38,12 @@ export interface iFilterForm {
   [key: string]: string;
 }
 
+export interface iFilterMultipleForm {
+  dateFrom: string;
+  dateTo: string;
+  [key: string]: string | string[];
+}
+
 export interface iCategoryType {
   categoryFilterLabel: string;
   categoriesCheck: MNFormCheckboxProps[];

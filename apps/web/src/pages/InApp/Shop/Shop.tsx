@@ -9,8 +9,8 @@ import { useBreakpoint } from "utils/global";
 
 import Catalog from "./Catalog/Catalog";
 import { RENDER_PAGE } from "./config";
-import Dashboard from "./Dashboard/Dashboard";
-import HistoryList from "./History/HistoryList/HistoryList";
+// import Dashboard from "./Dashboard/Dashboard";
+// import HistoryList from "./History/HistoryList/HistoryList";
 import { useReferralsStore } from "./store";
 
 import "./Shop.scss";
@@ -35,8 +35,8 @@ interface Tab {
 const Shop = () => {
   const tabs: Tab[] = [
     { key: RENDER_PAGE.catalog, label: "Catalog", TabComponent: Catalog },
-    { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
-    { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
+    // { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
+    // { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
   ];
 
   const { goTo } = useNavigateAnimation();

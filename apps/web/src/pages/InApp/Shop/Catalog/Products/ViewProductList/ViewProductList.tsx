@@ -3,7 +3,7 @@ import { useBreakpoint } from "utils/global";
 import { IonImg } from "@ionic/react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { isEmpty } from "lodash";
-import { formatCurrency } from "utils/lib/common";
+import { formatCurrency, isValidImageUrl } from "utils/lib/common";
 import { ProductList } from "types/Shop/catalog";
 import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
@@ -59,7 +59,10 @@ const ViewProductList = ({
         >
           {!isEmpty(product.imageUrl) ? (
             <div className="product-img-wrapper">
-              <IonImg src={product.imageUrl} className="product-img" />
+              <IonImg 
+                src={isValidImageUrl(product.imageUrl) ? product.imageUrl : NoProductImg}
+                className="product-img" 
+              />
             </div>
           ):(
             <div className="product-img-wrapper">
