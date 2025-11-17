@@ -78,6 +78,7 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
                 >
                   <ReferralCard
                     data={cardAppearance}
+                    type={"card"}
                   />
                 </div>
               </Fragment>
