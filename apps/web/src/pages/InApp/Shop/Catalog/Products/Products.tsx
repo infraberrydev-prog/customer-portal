@@ -35,9 +35,7 @@ import { getProductList } from "services/shop/catalog";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import MNDataTableFilterV2, {
-  iFilterForm,
-} from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import MNDataTableFilterV2, { iFilterMultipleForm } from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import TrainingCard from "./TrainingCard/TrainingCard";
 import ViewProductList from "./ViewProductList/ViewProductList";
 import defaultLogo from "assets/card-logo-default.svg";
@@ -119,11 +117,9 @@ const Products = () => {
   const { selectedBrand, setSelectedProductList, cleanUpBrandStore } =
     useSelectedBrandStore();
   const { goTo } = useNavigateAnimation();
-  const [filterData, setFilterData] = useState<iFilterForm | null>(null);
+  const [filterData, setFilterData] = useState<iFilterMultipleForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
-  const [productPrice, setProductPrice] = useState<
-    ProductPriceRange | undefined
-  >(undefined);
+  const [productPrice, setProductPrice] = useState<ProductPriceRange[] | undefined>(undefined);
   const breakpoint = useBreakpoint();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
   const debouncedSearch = useDebouncedValue(searchValue, 500);
@@ -141,24 +137,19 @@ const Products = () => {
     }, 500);
   };
 
-  const handleFilterSubmitted = (data: iFilterForm | null) => {
+  const isPriceRange = (value: string): value is ProductPriceRange => {
+    return ["lt_1000", "1000_5000", "gte_5001"].includes(value);
+  };
+
+  const handleFilterSubmitted = (data: iFilterMultipleForm | null) => {
     if (!data) {
       setFilterData(null);
       setProductPrice(undefined);
       return;
     }
 
-    const keys = data.selectedKeys ?? [];
-    keys.includes("lt_1000") &&
-    !keys.includes("1000_5000") &&
-    !keys.includes("gte_5001")
-      ? setProductPrice("lt_1000")
-      : keys.includes("1000_5000") && !keys.includes("gte_5001")
-      ? setProductPrice("1000_5000")
-      : keys.includes("gte_5001")
-      ? setProductPrice("gte_5001")
-      : setProductPrice(undefined);
-
+    const keys = (data.selectedKeys as string[] ?? []).filter(isPriceRange);
+    setProductPrice(keys);
     setFilterData(data);
   };
 
@@ -168,7 +159,7 @@ const Products = () => {
       catalogId: Number(id),
       memberExternalId: isUnlocked ? authUser?.profile.id || "" : undefined,
       productName: debouncedSearch,
-      priceRange: productPrice || "",
+      priceRange: productPrice?.join(",") || "",
     };
 
     if (sortValue === "a-z" || sortValue === "z-a") {

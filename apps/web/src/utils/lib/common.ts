@@ -278,7 +278,7 @@ export const formatPhicNumber = (idNo: string) => {
 export const formatTINnumber = (idNo: string) => {
   if (!idNo || idNo.trim() === "") return "N/A";
 
-  if (idNo.length > 12 || !/^\d+$/.test(idNo)) return "Invalid TIN"; // PHILG-6889 should allow 9 digits tin number
+  if (!/^\d+$/.test(idNo) || idNo.length < 9 || idNo.length > 12) return "Invalid TIN";
 
   return idNo.match(/.{1,3}/g)?.join("-") ?? idNo;
 };
@@ -478,4 +478,10 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
   if (!isValid) {
     e.preventDefault();
   }
+};
+
+export const isValidImageUrl = (url: string | undefined | null): boolean => {
+  if (!url) return false;
+  const cleanUrl = url.split("?")[0].toLowerCase();
+  return cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg") || cleanUrl.endsWith(".png");
 };
