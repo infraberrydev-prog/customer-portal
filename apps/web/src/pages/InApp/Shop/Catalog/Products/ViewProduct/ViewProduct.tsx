@@ -1,15 +1,15 @@
 import "./ViewProduct.scss";
-import { useEffect, useState } from "react";
+import { useEffect, /*useState*/ } from "react";
 import { useBreakpoint } from "utils/global";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { IonIcon, IonImg, IonLabel, IonSpinner } from "@ionic/react";
-import { arrowBack, checkmarkOutline } from "ionicons/icons";
-import { AddBagIcon } from "assets/index";
+import { arrowBack, /*checkmarkOutline*/ } from "ionicons/icons";
+// import { AddBagIcon } from "assets/index";
 import { useParams } from "react-router-dom";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useSelectedBrandStore } from "../../Brands/store";
-import { MNButton } from "components/MNButton/MNButton";
-import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
+// import { MNButton } from "components/MNButton/MNButton";
+// import { MNInputStepper } from "components/MNInputStepper/MNInputStepper";
 import {
   Catalog,
   CatalogsData,
@@ -27,21 +27,21 @@ import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { addToBag, updateProductQuantity } from "services/shop/bag";
+import { addToBag, /*updateProductQuantity*/ } from "services/shop/bag";
 
 const ViewProduct = () => {
   const { authUser } = useAuthStore();
   const { id1, id2 } = useParams();
   const { goTo } = useNavigateAnimation();
   const { relatedProducts } = useSelectedBrandStore();
-  const [quantity, setQuantity] = useState(1);
-  const [isAddedToBag, setIsAddedToBag] = useState(false);
-  const [goToBag, setGoToBag] = useState(false);
+  // const [quantity, setQuantity] = useState(1);
+  // const [isAddedToBag, setIsAddedToBag] = useState(false);
+  // const [goToBag, setGoToBag] = useState(false);
   const breakpoint = useBreakpoint();
 
-  const memberExternalId = authUser?.profile?.id || "";
-  const memberEmail = authUser?.profile?.personal?.email ?? "";
-  const catalogProductId = Number(id2) ?? 0;
+  // const memberExternalId = authUser?.profile?.id || "";
+  // const memberEmail = authUser?.profile?.personal?.email ?? "";
+  // const catalogProductId = Number(id2) ?? 0;
 
   const {
     data: productDetails,
@@ -83,11 +83,11 @@ const ViewProduct = () => {
     mutationFn: addToBag,
     onSuccess: (data) => {
       if (data?.total_requested === data?.total_added) {
-        setIsAddedToBag(true);
-        setTimeout(() => {
-          setIsAddedToBag(false);
-        }, 3000);
-        setGoToBag(true);
+        // setIsAddedToBag(true);
+        // setTimeout(() => {
+        //   setIsAddedToBag(false);
+        // }, 3000);
+        // setGoToBag(true);
         refetchProductDetails();
       } else {
         const errorMessage = data?.skipped[0]?.reason ?? "";
@@ -96,17 +96,17 @@ const ViewProduct = () => {
     },
   });
 
-  const updateProductInBagMutation = useMutation({
-    mutationFn: updateProductQuantity,
-    onSuccess: () => {
-      setIsAddedToBag(true);
-      setTimeout(() => {
-        setIsAddedToBag(false);
-      }, 3000);
-      setGoToBag(true);
-      refetchProductDetails();
-    },
-  });
+  // const updateProductInBagMutation = useMutation({
+  //   mutationFn: updateProductQuantity,
+  //   onSuccess: () => {
+  //     setIsAddedToBag(true);
+  //     setTimeout(() => {
+  //       setIsAddedToBag(false);
+  //     }, 3000);
+  //     setGoToBag(true);
+  //     refetchProductDetails();
+  //   },
+  // });
 
   useMNDisplayError({
     error: errorProduct || errorBrand || addToBagMutation.error,
@@ -122,28 +122,28 @@ const ViewProduct = () => {
     goTo(ROUTES_URL.shop.index);
   }
 
-  const handleRedirectToTransactionDetails = () => {
-    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
-  };
+  // const handleRedirectToTransactionDetails = () => {
+  //   goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
+  // };
 
   // const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
   //   (product) => product.id !== selectedProduct?.id
   // );
 
-  useEffect(() => {
-    setQuantity(1);
-    setIsAddedToBag(false);
-  }, [id2]);
+  // useEffect(() => {
+  //   setQuantity(1);
+  //   setIsAddedToBag(false);
+  // }, [id2]);
 
   useEffect(() => {
     if (!productDetails) return;
-    const inBag = productDetails.data.catalogProduct?.inReferralBag;
-    if (inBag) {
-      const timer = setTimeout(() => setGoToBag(true), 400);
-      return () => clearTimeout(timer);
-    } else {
-      setGoToBag(false);
-    }
+    // const inBag = productDetails.data.catalogProduct?.inReferralBag;
+    // if (inBag) {
+    //   const timer = setTimeout(() => setGoToBag(true), 400);
+    //   return () => clearTimeout(timer);
+    // } else {
+    //   setGoToBag(false);
+    // }
   }, [productDetails]);
 
   if (!isFetchingBrand && !isFetchingProduct && isEmpty(selectedProduct)) {
@@ -157,7 +157,7 @@ const ViewProduct = () => {
           <IonLabel
             className="mm-shop-products-back-btn"
             onClick={() => {
-              setQuantity(1);
+              // setQuantity(1);
               goTo(ROUTES_URL.shop.viewBrand.replace(":id", id1 || ""));
             }}
           >
@@ -199,7 +199,8 @@ const ViewProduct = () => {
                       {selectedProduct?.description}
                     </div>
                   </div>
-                  <div className={`mn-flex row product-btn ${breakpoint}`}>
+                  {/* TODO: temporarily hide "add to bag" features */}
+                  {/* <div className={`mn-flex row product-btn ${breakpoint}`}>
                     <MNInputStepper value={quantity} onChange={setQuantity} />
                     {isAddedToBag ? (
                       <MNButton
@@ -257,7 +258,7 @@ const ViewProduct = () => {
                         </div>
                       </MNButton>
                     )}
-                  </div>
+                  </div> */}
                 </div>
               </div>
               {!isEmpty(selectedProduct?.benefits) && (
@@ -288,7 +289,7 @@ const ViewProduct = () => {
           )}
         </div>
       </div>
-      {goToBag && (
+      {/* {goToBag && (
         <div className="go-to-bag-footer">
           <MNButton
             className="go-to-bag-btn"
@@ -297,7 +298,7 @@ const ViewProduct = () => {
             Go to Bag
           </MNButton>
         </div>
-      )}
+      )} */}
     </MNPageNavAnimation>
   );
 };

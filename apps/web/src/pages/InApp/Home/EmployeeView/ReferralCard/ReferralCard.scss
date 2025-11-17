@@ -1,8 +1,6 @@
 .referral-card-content {
   position: relative;
   width: 100%;
-  //max-width: 250px;
-  //height: 100%;
   min-height: 150px;
   padding: 24px 25px 17px;
   display: flex;
@@ -28,21 +26,37 @@
   box-shadow: 0px 3.27px 3.27px 0px #00000026;
   border: 1px solid #60656d;
 
-  &.mobile {
-    .referral-img-bg {
-      object-fit: fill;
-      &::part(image) {
-        object-fit: fill;
+  &.laptop {
+    &.view {
+      min-width: 420px;
+      min-height: 240px;
+      .widget-member-id-card-info {
+        .id-card-number-name-cntnr {
+          .member-id-name {
+            font-size: 14px;
+          }
+        }
+        .member-id-company-name.rep {
+          font-size: 11px;
+        }
+      }
+      .referral-img-container {
+        .referral-img {
+          &::part(image) {
+            width: 100%;
+            max-width: 200px;
+            max-height: 50px;
+          }
+        }
       }
     }
   }
 
+  &.mobile, 
   &.tablet {
-    .referral-img-bg {
-      object-fit: fill;
-      &::part(image) {
-        object-fit: fill;
-      }
+    &.view {
+      min-width: 330px;
+      min-height: 190px;
     }
   }
 
@@ -132,7 +146,6 @@
 
   .referral-img-container {
     z-index: 2;
-    // padding-top: 8px;
     .referral-img {
       z-index: 2;
       width: 64px;
