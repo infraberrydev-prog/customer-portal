@@ -17,7 +17,7 @@ import {
   ProductDetailsData,
   ProductList,
 } from "types/Shop/catalog";
-import { formatCurrency } from "utils/lib/common";
+import { formatCurrency, isValidImageUrl } from "utils/lib/common";
 import { getCatalogList, getProductDetails } from "services/shop/catalog";
 import { isEmpty } from "lodash";
 import { iApiResponse } from "types/Global/global";
@@ -35,7 +35,6 @@ const ViewProduct = () => {
   const { goTo } = useNavigateAnimation();
   const { relatedProducts } = useSelectedBrandStore();
   const [quantity, setQuantity] = useState(1);
-  const [previousQuantities, setPreviousQuantities] = useState<Record<number, number>>({});
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
   const breakpoint = useBreakpoint();
@@ -83,10 +82,6 @@ const ViewProduct = () => {
   const addToBagMutation = useMutation({
     mutationFn: addToBag,
     onSuccess: (data) => {
-      setPreviousQuantities(prev => ({
-        ...prev,
-        [catalogProductId]: quantity,
-      }));
       if (data?.total_requested === data?.total_added) {
         setIsAddedToBag(true);
         setTimeout(() => {
@@ -103,11 +98,7 @@ const ViewProduct = () => {
 
   const updateProductInBagMutation = useMutation({
     mutationFn: updateProductQuantity,
-    onSuccess: (data) => {
-      setPreviousQuantities(prev => ({
-        ...prev,
-        [data.catalog_product_id]: data.new_quantity, 
-      }));
+    onSuccess: () => {
       setIsAddedToBag(true);
       setTimeout(() => {
         setIsAddedToBag(false);
@@ -189,7 +180,7 @@ const ViewProduct = () => {
                 {!isEmpty(selectedProduct?.imageUrl) ? (
                   <div className="product-img-wrapper">
                     <IonImg
-                      src={selectedProduct?.imageUrl}
+                      src={isValidImageUrl(selectedProduct?.imageUrl) ? selectedProduct?.imageUrl : NoProductImg }
                       className="product-img"
                     />
                   </div>
@@ -227,13 +218,11 @@ const ViewProduct = () => {
                         fill="solid"
                         color="primary"
                         onClick={() => {
-                          const prevQty = previousQuantities[catalogProductId] ?? 0;
                           if (productDetails?.data.catalogProduct?.inReferralBag) {
                             updateProductInBagMutation.mutate({
                               member_external_id: memberExternalId,
                               catalog_product_id: catalogProductId,
-                              quantity: prevQty + quantity,   // TO DO: await BE's proper return response 
-                              // sample response ==> productDetails?.data?.catalogProduct?.referralBagQuantity
+                              quantity: (productDetails?.data?.catalogProduct?.referralBagQuantity || 0) + quantity,
                             })
                           } else {
                             addToBagMutation.mutate({
