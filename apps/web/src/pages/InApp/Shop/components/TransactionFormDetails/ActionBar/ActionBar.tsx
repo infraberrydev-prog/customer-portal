@@ -23,16 +23,19 @@ interface ActionBarProps {
 }
 
 const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
-  const [order, totalAmount] = useTransactionFormStore(
-    (store) => [store.order, store.totalAmount],
+  const [order, totalAmount, setMode, mode] = useTransactionFormStore(
+    (store) => [store.order, store.totalAmount, store.setMode, store.mode],
     shallow
   );
   const breakpoint = useBreakpoint();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
+  const isSummary = mode === "summary";
+
   const handleProceed = () => {
-    goTo(ROUTES_URL.shop.checkout);
+    // goTo(ROUTES_URL.shop.checkout);
+    setMode("summary");
   };
 
   const handlePendingContinue = () => {
@@ -94,7 +97,16 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
               </MNButton>
             </>
           ) : (
-            onSubmit && (
+            onSubmit &&
+            (isSummary ? (
+              <MNButton
+                size="small"
+                color="primary w-auto"
+                onClick={handlePendingContinue}
+              >
+                <IonLabel className="previous-text">Continue</IonLabel>
+              </MNButton>
+            ) : (
               <MNButton
                 size="small"
                 color="primary w-auto"
@@ -103,7 +115,7 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
               >
                 <IonLabel className="previous-text">Proceed</IonLabel>
               </MNButton>
-            )
+            ))
           )}
         </div>
       </div>

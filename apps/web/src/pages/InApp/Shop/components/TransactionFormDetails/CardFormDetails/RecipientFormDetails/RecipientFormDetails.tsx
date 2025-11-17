@@ -13,7 +13,7 @@ import { useTransactionFormStore } from "../../transactionFormStore";
 import CardFormDetails from "../CardFormDetails";
 
 import "./RecipientFormDetails.scss";
-import { UseFormResetField, useWatch } from "react-hook-form";
+import { useFormContext, UseFormResetField, useWatch } from "react-hook-form";
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
 
@@ -26,9 +26,13 @@ const RecipientFormDetails = ({
   isGift,
   resetField,
 }: RecipientFormDetailsProps) => {
+  const formContext = useFormContext();
+  if (!formContext) return null;
+  const { control } = formContext;
+
   const { authUser } = useAuthStore();
-  const [order, mode, setFormFields] = useTransactionFormStore(
-    (store) => [store.order, store.mode, store.setFormFields],
+  const [mode, setFormFields, formFields] = useTransactionFormStore(
+    (store) => [store.mode, store.setFormFields, store.formFields],
     shallow
   );
 
@@ -37,8 +41,8 @@ const RecipientFormDetails = ({
     return getFormProps();
   }, []);
 
-  const checkGift = useWatch({ name: "checkGift" });
-  const billToSelf = useWatch({ name: "billToSelf" });
+  const checkGift = useWatch({ control, name: "checkGift" });
+  const billToSelf = useWatch({ control, name: "billToSelf" });
   const prevBillToSelfRef = useRef<boolean>(false);
 
   useEffect(() => {
@@ -105,7 +109,7 @@ const RecipientFormDetails = ({
         <MNKeyValuePair
           keyText="Full Name"
           className="no-ellipsis"
-          value={order.recipientName}
+          value={formFields.fullName}
         />
       )}
 
@@ -115,19 +119,19 @@ const RecipientFormDetails = ({
         <MNKeyValuePair
           keyText="Email Address"
           className="no-ellipsis"
-          value={order.recipientEmail}
+          value={formFields.emailAddress}
         />
       )}
 
-      {isEditMode && <MNFormCheckbox {...formProps.checkGiftField} />}
+      <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
 
       {isEditMode
         ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
-        : order.messageToRecipient && (
+        : formFields.messageToRecipient && (
             <MNKeyValuePair
               keyText="Message"
               className="no-ellipsis"
-              value={order.messageToRecipient}
+              value={formFields.messageToRecipient}
             />
           )}
 
@@ -148,7 +152,7 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Name"
             className="no-ellipsis"
-            value={order.billingInfoName}
+            value={formFields.billingInfoName}
           />
         )}
         {isEditMode ? (
@@ -160,7 +164,7 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Email Address"
             className="no-ellipsis"
-            value={order.billingInfoName}
+            value={formFields.billingInfoEmailAddress}
           />
         )}
         {isEditMode ? (
@@ -172,7 +176,7 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Address"
             className="no-ellipsis"
-            value={order.billingInfoAddress}
+            value={formFields.billingInfoAddress}
           />
         )}
       </div>

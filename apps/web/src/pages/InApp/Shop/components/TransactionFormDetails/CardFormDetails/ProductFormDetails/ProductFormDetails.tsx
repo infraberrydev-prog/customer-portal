@@ -52,6 +52,7 @@ const ProductFormDetails = () => {
   const queryClient = useQueryClient();
 
   const isEditMode = mode === "edit";
+  const isSummary = mode === "summary";
 
   const deleteMutation = useMutation({
     mutationFn: deleteOrder,
@@ -122,7 +123,7 @@ const ProductFormDetails = () => {
   return (
     <CardFormDetails className="product-form-details">
       <div className="mn-flex column gap-8">
-        {!isEditMode ? (
+        {!isEditMode && !isSummary ? (
           <ReferenceNumber
             refNo={order.refNo}
             orderType={order.type}
@@ -131,16 +132,16 @@ const ProductFormDetails = () => {
         ) : (
           <IonLabel className="mn-font-lg bold">Transaction Details</IonLabel>
         )}
-        {!isEditMode && (
+        {!isEditMode && !isSummary && (
           <div
-            className={`mn-status-container ${order.status.toLowerCase()} small`}
+            className={`mn-status-container ${order?.status?.toLowerCase()} small`}
           >
             {order.status}
           </div>
         )}
       </div>
 
-      {!isEditMode && (
+      {!isEditMode && !isSummary && (
         <div className="mn-flex column gap-8">
           <MNKeyValuePair
             keyText="Order Type:"
@@ -182,7 +183,9 @@ const ProductFormDetails = () => {
                     <MNKeyValuePair
                       keyText="Qty:"
                       className="no-ellipsis horizontal small"
-                      value={product?.quantity.toString()}
+                      value={(
+                        quantities[product.id] ?? product.quantity
+                      ).toString()}
                     />
                   )}
 

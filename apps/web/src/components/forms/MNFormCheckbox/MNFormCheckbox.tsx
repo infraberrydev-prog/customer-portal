@@ -14,6 +14,7 @@ export interface MNFormCheckboxProps {
   className?: string;
   rules?: RegisterOptions;
   isFormComponent?: boolean;
+  disabled?: boolean;
 }
 
 /**
@@ -58,7 +59,7 @@ export const MNFormCheckbox = (props: MNFormCheckboxProps) => {
                 role="mn-checkbox"
                 labelPlacement="end"
                 onIonChange={({ detail: { checked } }) => onChange(checked)}
-                disabled={isFormComponent && formLoading}
+                disabled={props.disabled || (isFormComponent && formLoading)}
               />
               <div
                 className={`mn-check-label ${!isOona && "dark"} ${
