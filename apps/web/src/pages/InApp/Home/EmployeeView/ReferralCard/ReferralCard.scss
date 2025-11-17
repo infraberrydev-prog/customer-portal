@@ -100,9 +100,16 @@
     left: 0;
     height: 100%;
     width: 100%;
+    object-fit: contain;
     border-radius: 20px;
     box-shadow: -3.27px -3.27px 0.55px 0px #0000001a inset,
       3.27px 4.37px 0.55px 0px #ffffff66 inset;
+    &::part(image) {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: inherit;
+    }
   }
 
   .referral-img-container {
@@ -132,5 +139,25 @@
     height: 100%;
     width: 50%;
     opacity: 0.1;
+  }
+}
+
+// Mobile override
+.referral-card-content.mobile {
+  .referral-img-bg {
+    object-fit: fill;
+    &::part(image) {
+      object-fit: fill;
+    }
+  }
+}
+
+// Tablet override
+.referral-card-content.tablet {
+  .referral-img-bg {
+    object-fit: fill;
+    &::part(image) {
+      object-fit: fill;
+    }
   }
 }
