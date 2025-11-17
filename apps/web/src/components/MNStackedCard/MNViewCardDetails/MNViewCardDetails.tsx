@@ -108,6 +108,7 @@ const MNViewCardDetails = ({
       return (
         <ReferralCard
           data={displayCard}
+          type={"view"}
         />
       )      
     }

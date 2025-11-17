@@ -4,13 +4,19 @@ import { useWindowSize } from "react-use";
 import { useBreakpoint } from "utils/global";
 import { ReferralCards } from "../provider";
 
-const ReferralCard = ({ data }: { data: ReferralCards }) => {
+const ReferralCard = ({ 
+  data,
+  type="view",
+}: { 
+  data: ReferralCards,
+  type: "card" | "view",
+}) => {
   const breakpoint = useBreakpoint();
   const { width } = useWindowSize();
   const isSmallestDevice = width == 360;
 
   return (
-    <div className={`referral-card-content ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`}>
+    <div className={`referral-card-content ${breakpoint} ${isSmallestDevice && "isSmallestDevice"} ${type}`}>
       <IonImg 
         className={`referral-img-bg`}
         src={data.payor.cardBackground}
