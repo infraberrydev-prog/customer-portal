@@ -22,9 +22,11 @@ import { useFormsStore } from "stores/global/forms";
 import { useMutation } from "@tanstack/react-query";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { CreateOrderRequest, CreateOrderResponse } from "types/Shop/order";
+import { updateProductQuantity } from "services/shop/bag";
+import { UpdateProductQuantityParams } from "types/Shop/bag";
 
 interface ActionBarProps {
-  refNo: number;
+  refNo?: number;
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
   isFormValid?: boolean;
 }
@@ -35,13 +37,39 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
   const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
-  const [order, totalAmount, setMode, mode] = useTransactionFormStore(
-    (store) => [store.order, store.totalAmount, store.setMode, store.mode],
-    shallow
-  );
+  const [order, totalAmount, setMode, mode, orderCatalog, quantities] =
+    useTransactionFormStore(
+      (store) => [
+        store.order,
+        store.totalAmount,
+        store.setMode,
+        store.mode,
+        store.orderCatalog,
+        store.quantities,
+      ],
+      shallow
+    );
   const breakpoint = useBreakpoint();
 
   const isSummary = mode === "summary";
+
+  const updateAllQuantities = async () => {
+    if (!orderCatalog?.catalogs) return;
+
+    for (const catalog of orderCatalog.catalogs) {
+      for (const product of catalog.items) {
+        const qty = quantities[product.id] ?? product.quantity;
+
+        const payload: UpdateProductQuantityParams = {
+          member_external_id: authUser?.profile?.id || "",
+          catalog_product_id: product.catalog_product_id,
+          quantity: qty,
+        };
+
+        await updateProductQuantity(payload);
+      }
+    }
+  };
 
   const mutation = useMutation<CreateOrderResponse, Error, CreateOrderRequest>({
     mutationFn: createOrder,
@@ -61,11 +89,12 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
 
   const submitCallback = async (data: TransactionForm) => {
     setFormLoading(true);
+    await updateAllQuantities();
     const payload = {
       memberExternalId: authUser?.profile?.id || "",
       statusId: 1,
       orderTypeId: data.checkGift === false ? 1 : 2,
-      catalogId: refNo,
+      catalogId: refNo ?? 0,
       isGift: data.checkGift,
       message: data.messageToRecipient || null,
       recipientEmail: data.emailAddress,
