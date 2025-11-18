@@ -3,23 +3,23 @@ import { useEffect, useRef, useState } from "react";
 import { IonButton } from "@ionic/react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 
-// import { MNButton } from "components/MNButton/MNButton";
+import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import { useBreakpoint } from "utils/global";
 
 import Catalog from "./Catalog/Catalog";
 import { RENDER_PAGE } from "./config";
-// import Dashboard from "./Dashboard/Dashboard";
-// import HistoryList from "./History/HistoryList/HistoryList";
+import Dashboard from "./Dashboard/Dashboard";
+import HistoryList from "./History/HistoryList/HistoryList";
 import { useReferralsStore } from "./store";
 
 import "./Shop.scss";
 
-// import { ProductsIcon } from "assets/index";
+import { ProductsIcon } from "assets/index";
 import { brandsList } from "./dummy";
 import { isEmpty, keyBy } from "lodash";
-// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-// import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 import { useSearchParams } from "react-router-dom";
 import {
   useUpdateActiveTab,
@@ -35,12 +35,12 @@ interface Tab {
 const Shop = () => {
   const tabs: Tab[] = [
     { key: RENDER_PAGE.catalog, label: "Catalog", TabComponent: Catalog },
-    // { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
-    // { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
+    { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
+    { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
   ];
 
-  // const { goTo } = useNavigateAnimation();
-  // const { hasUnlockedBrands } = useReferralsStore();
+  const { goTo } = useNavigateAnimation();
+  const { hasUnlockedBrands } = useReferralsStore();
   const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
     useReferralsStore();
 
@@ -55,7 +55,7 @@ const Shop = () => {
   const tabsByKey = keyBy(tabs, "key");
   const currentTab = tabsByKey[renderPage] ?? "";
 
-  // const viewBag = () => goTo(ROUTES_URL.shop.bag);
+  const viewBag = () => goTo(ROUTES_URL.shop.bag);
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
@@ -80,7 +80,7 @@ const Shop = () => {
           Shop
           {/* TODO: Create common component for this as it is used in other page */}
           {/* TODO: temporarily hide "add to bag" features */}
-          {/* {hasUnlockedBrands && (
+          {hasUnlockedBrands && (
             <MNButton
               className="bag"
               fill="outline"
@@ -89,7 +89,7 @@ const Shop = () => {
             >
               <ProductsIcon />
             </MNButton>
-          )} */}
+          )}
         </div>
         <div
           className={`shop-content ${currentTab.label.toLowerCase()} ${breakpoint}`}
