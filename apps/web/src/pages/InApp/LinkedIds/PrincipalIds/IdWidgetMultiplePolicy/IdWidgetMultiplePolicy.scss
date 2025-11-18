@@ -11,7 +11,7 @@
       flex-direction: column;
       align-items: center;
       width: 100%;
-      min-height: 435px;
+      max-height: max-content;
       .principal-card-container {
         width: 100%;
         height: 100%;
@@ -32,10 +32,13 @@
       }
       .principal-widget {
         width: 100%;
+        max-height: fit-content;
+        padding: 20px 16px 16px 16px;
+        gap: 16px;
         .di-details-contents {
           display: flex;
           flex-direction: column;
-          row-gap: 6px;
+          row-gap: 16px;
         }
       }
     }
