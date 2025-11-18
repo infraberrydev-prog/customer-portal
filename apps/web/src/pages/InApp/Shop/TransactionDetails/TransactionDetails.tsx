@@ -4,6 +4,8 @@ import { useParams } from "react-router-dom";
 import TransactionFormDetails from "../components/TransactionFormDetails/TransactionFormDetails";
 
 import "./TransactionDetails.scss";
+import { shallow } from "zustand/shallow";
+import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
 
 /**
  * This page component displays order form.
@@ -11,11 +13,18 @@ import "./TransactionDetails.scss";
  */
 const TransactionDetails = () => {
   const { id } = useParams();
+  const [setMode, mode] = useTransactionFormStore(
+    (store) => [store.setMode, store.mode],
+    shallow
+  );
 
   return (
     <MNPageNavAnimation>
       <div className="transaction-details-container">
-        <MNBackButton label="Back" />
+        <MNBackButton
+          label="Back"
+          onClick={mode === "summary" ? () => setMode("edit") : undefined}
+        />
         <TransactionFormDetails refNo={Number(id)} mode="edit" />
       </div>
     </MNPageNavAnimation>

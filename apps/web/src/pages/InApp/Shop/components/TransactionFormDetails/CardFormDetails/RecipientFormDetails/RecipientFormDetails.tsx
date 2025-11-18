@@ -26,11 +26,12 @@ const RecipientFormDetails = ({
   isGift,
   resetField,
 }: RecipientFormDetailsProps) => {
+  const { authUser } = useAuthStore();
+
   const formContext = useFormContext();
   if (!formContext) return null;
   const { control } = formContext;
 
-  const { authUser } = useAuthStore();
   const [mode, setFormFields, formFields] = useTransactionFormStore(
     (store) => [store.mode, store.setFormFields, store.formFields],
     shallow
@@ -108,7 +109,7 @@ const RecipientFormDetails = ({
       ) : (
         <MNKeyValuePair
           keyText="Full Name"
-          className="no-ellipsis"
+          className="recipient-data"
           value={formFields.fullName}
         />
       )}
@@ -118,19 +119,21 @@ const RecipientFormDetails = ({
       ) : (
         <MNKeyValuePair
           keyText="Email Address"
-          className="no-ellipsis"
+          className="recipient-data"
           value={formFields.emailAddress}
         />
       )}
 
-      <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
+      {(isEditMode || (!isEditMode && checkGift)) && (
+        <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
+      )}
 
       {isEditMode
         ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
         : formFields.messageToRecipient && (
             <MNKeyValuePair
               keyText="Message"
-              className="no-ellipsis"
+              className="recipient-data"
               value={formFields.messageToRecipient}
             />
           )}
@@ -151,7 +154,7 @@ const RecipientFormDetails = ({
         ) : (
           <MNKeyValuePair
             keyText="Name"
-            className="no-ellipsis"
+            className="recipient-data"
             value={formFields.billingInfoName}
           />
         )}
@@ -163,7 +166,7 @@ const RecipientFormDetails = ({
         ) : (
           <MNKeyValuePair
             keyText="Email Address"
-            className="no-ellipsis"
+            className="recipient-data"
             value={formFields.billingInfoEmailAddress}
           />
         )}
@@ -175,7 +178,7 @@ const RecipientFormDetails = ({
         ) : (
           <MNKeyValuePair
             keyText="Address"
-            className="no-ellipsis"
+            className="recipient-data"
             value={formFields.billingInfoAddress}
           />
         )}
