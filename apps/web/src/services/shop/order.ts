@@ -1,10 +1,12 @@
 import {
+  CreateOrderRequest,
+  CreateOrderResponse,
   GetOrderDataParams,
   GetOrderDataResponse /*Order*/,
 } from "types/Shop/order";
 // import { getHistoryList } from "./history";
 import { CUSTOMER_API_URL } from "src/api/constants";
-import { doDelete, doGet, getRequestHeaders } from "src/api/api";
+import { doDelete, doGet, doPost, getRequestHeaders } from "src/api/api";
 import { AxiosRequestHeaders } from "axios";
 
 export type QUERY_KEY_TYPE = "getOrderData";
@@ -63,4 +65,16 @@ export const deleteOrder = async ({
     success: boolean;
     message: string;
   };
+};
+
+export const createOrder = async (payload: CreateOrderRequest) => {
+  const data = { ...payload };
+  const url = `${CUSTOMER_API_URL}/referral-transactions/from-bag`;
+
+  const headers = await getRequestHeaders();
+  const response = await doPost({ url, headers, data });
+
+  const respData = response.data;
+
+  return respData?.data as CreateOrderResponse;
 };

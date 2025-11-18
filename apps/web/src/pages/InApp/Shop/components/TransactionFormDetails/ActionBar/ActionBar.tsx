@@ -16,30 +16,77 @@ import { useTransactionFormStore } from "../transactionFormStore";
 
 import qrphImg from "assets/qrph.png";
 import "./ActionBar.scss";
+import { useAuthStore } from "stores/global/auth";
+import { createOrder } from "services/shop/order";
+import { useFormsStore } from "stores/global/forms";
+import { useMutation } from "@tanstack/react-query";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { CreateOrderRequest, CreateOrderResponse } from "types/Shop/order";
 
 interface ActionBarProps {
+  refNo: number;
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
   isFormValid?: boolean;
 }
 
-const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
+const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
+  const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
+  const { showDialog, hideDialog } = useMNDialogStore();
+  const { goTo } = useNavigateAnimation();
+
   const [order, totalAmount, setMode, mode] = useTransactionFormStore(
     (store) => [store.order, store.totalAmount, store.setMode, store.mode],
     shallow
   );
   const breakpoint = useBreakpoint();
-  const { showDialog, hideDialog } = useMNDialogStore();
-  const { goTo } = useNavigateAnimation();
 
   const isSummary = mode === "summary";
 
+  const mutation = useMutation<CreateOrderResponse, Error, CreateOrderRequest>({
+    mutationFn: createOrder,
+    onSuccess: () => {
+      setFormLoading(false);
+      goTo(ROUTES_URL.shop.checkout);
+    },
+    onError: () => {
+      setFormLoading(false);
+    },
+  });
+
+  useMNDisplayError({
+    isError: mutation.isError,
+    error: mutation.error,
+  });
+
+  const submitCallback = async (data: TransactionForm) => {
+    setFormLoading(true);
+    const payload = {
+      memberExternalId: authUser?.profile?.id || "",
+      statusId: 1,
+      orderTypeId: data.checkGift === false ? 1 : 2,
+      catalogId: refNo,
+      isGift: data.checkGift,
+      message: data.messageToRecipient || null,
+      recipientEmail: data.emailAddress,
+      recipientName: data.fullName,
+      recipientFullAddress: data.billingInfoAddress,
+      billingName: data.billingInfoName,
+      billingEmail: data.billingInfoEmailAddress,
+      billingFullAddress: data.billingInfoAddress,
+      createdBy: authUser?.profile?.id || "",
+    };
+
+    mutation.mutate(payload);
+  };
+
   const handleProceed = () => {
-    // goTo(ROUTES_URL.shop.checkout);
     setMode("summary");
   };
 
   const handlePendingContinue = () => {
-    goTo(ROUTES_URL.shop.checkout);
+    if (!onSubmit) return;
+    onSubmit(submitCallback)();
   };
 
   return (
@@ -103,6 +150,7 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
                 size="small"
                 color="primary w-auto"
                 onClick={handlePendingContinue}
+                isFormComponent
               >
                 <IonLabel className="previous-text">Continue</IonLabel>
               </MNButton>

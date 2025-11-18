@@ -111,7 +111,11 @@ const TransactionFormDetails = ({
         //   <ActionBar />
         // ) : (
         isEditMode && (
-          <ActionBar onSubmit={handleSubmit} isFormValid={isValid} />
+          <ActionBar
+            refNo={refNo}
+            onSubmit={handleSubmit}
+            isFormValid={isValid}
+          />
         )
         // )
       }

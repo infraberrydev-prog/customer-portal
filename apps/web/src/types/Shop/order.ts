@@ -58,3 +58,31 @@ export interface GetOrderDataResponse {
   total_amount: number;
   last_updated: string;
 }
+
+export interface CreateOrderRequest {
+  memberExternalId: string;
+  statusId: number;
+  orderTypeId: number;
+  catalogId: number;
+  isGift: boolean;
+  message: string | null;
+  recipientEmail: string;
+  recipientName: string;
+  recipientFullAddress: string;
+  billingName: string;
+  billingEmail: string;
+  billingFullAddress: string;
+  createdBy: string;
+}
+
+export interface CreateOrderResponse {
+  id: number;
+  reference_number: string;
+  status_id: number;
+  products: unknown[];
+  sbc_qr_response: {
+    responseCode: string;
+    responseMessage: string;
+    qrString: string;
+  };
+}
