@@ -10,7 +10,7 @@ import {
   IonSpinner,
 } from "@ionic/react";
 import { arrowBack } from "ionicons/icons";
-import { LockedShopIcon, NoSearchResult, /*ProductsIcon*/ } from "assets/index";
+import { LockedShopIcon, NoSearchResult, ProductsIcon } from "assets/index";
 import { useAuthStore } from "stores/global/auth";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNPagination } from "utils/hooks/useMNPagination";
@@ -19,7 +19,7 @@ import { useReferralsStore } from "../../store";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { useParams } from "react-router-dom";
 import { useLocation } from "react-router-dom";
-// import { MNButton } from "components/MNButton/MNButton";
+import { MNButton } from "components/MNButton/MNButton";
 import {
   GetProductListParams,
   ProductList,
@@ -276,7 +276,7 @@ const Products = () => {
             Back
           </IonLabel>
           {/* TODO: temporarily hide "add to bag" features */}
-          {/* {isActive && (
+          {isActive && (
             <MNButton
               className="bag"
               fill="outline"
@@ -287,7 +287,7 @@ const Products = () => {
             >
               <ProductsIcon />
             </MNButton>
-          )} */}
+          )}
         </div>
         <div className="products-list-container">
           <div className={`mn-flex column products-list-cntr ${breakpoint}`}>
