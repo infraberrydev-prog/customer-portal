@@ -92,7 +92,7 @@ const Shop = () => {
           )}
         </div>
         <div
-          className={`shop-content ${currentTab.label.toLowerCase()} ${breakpoint}`}
+          className={`shop-content ${currentTab?.label?.toLowerCase()} ${breakpoint}`}
         >
           <div className="tabs">
             {tabs.map(({ key, label }) => (

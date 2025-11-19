@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 import { IonLabel } from "@ionic/react";
 import { shallow } from "zustand/shallow";
@@ -13,7 +13,7 @@ import { useTransactionFormStore } from "../../transactionFormStore";
 import CardFormDetails from "../CardFormDetails";
 
 import "./RecipientFormDetails.scss";
-import { UseFormResetField } from "react-hook-form";
+import { useFormContext, UseFormResetField, useWatch } from "react-hook-form";
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
 
@@ -27,8 +27,13 @@ const RecipientFormDetails = ({
   resetField,
 }: RecipientFormDetailsProps) => {
   const { authUser } = useAuthStore();
-  const [order, mode] = useTransactionFormStore(
-    (store) => [store.order, store.mode],
+
+  const formContext = useFormContext();
+  if (!formContext) return null;
+  const { control } = formContext;
+
+  const [mode, setFormFields, formFields] = useTransactionFormStore(
+    (store) => [store.mode, store.setFormFields, store.formFields],
     shallow
   );
 
@@ -37,25 +42,61 @@ const RecipientFormDetails = ({
     return getFormProps();
   }, []);
 
+  const checkGift = useWatch({ control, name: "checkGift" });
+  const billToSelf = useWatch({ control, name: "billToSelf" });
+  const prevBillToSelfRef = useRef<boolean>(false);
+
   useEffect(() => {
-    if (isGift) {
+    const prev = prevBillToSelfRef.current;
+    const currentFields = useTransactionFormStore.getState().formFields;
+
+    if (billToSelf && !prev) {
+      // Checkbox was just checked → pre-fill
       const name = `${formatToTitleCase(
         authUser?.profile?.personal?.firstName || ""
       )} ${formatToTitleCase(authUser?.profile?.personal?.lastName || "")}`;
       const currentAddress = authUser?.address?.currentAddress;
+      const currentEmail = authUser?.profile?.personal?.email || "";
       const fullAddress = `${currentAddress?.streetAddress || ""} ${
         currentAddress?.barangay?.description || ""
       } ${currentAddress?.cityMunicipality?.description || ""} ${
         currentAddress?.province?.description || ""
       } ${currentAddress?.zipCode || ""}`;
-      resetField("billingInfoName", {
-        defaultValue: name,
+
+      setFormFields({
+        ...currentFields,
+        billingInfoName: name,
+        billingInfoEmailAddress: currentEmail,
+        billingInfoAddress: fullAddress,
       });
-      resetField("billingInfoAddress", {
-        defaultValue: fullAddress,
-      });
+
+      resetField("billingInfoName", { defaultValue: name });
+      resetField("billingInfoEmailAddress", { defaultValue: currentEmail });
+      resetField("billingInfoAddress", { defaultValue: fullAddress });
     }
-  }, [isGift, authUser]);
+
+    if (!billToSelf && prev) {
+      // Checkbox was just unchecked → erase
+      setFormFields({
+        ...currentFields,
+        billingInfoName: "",
+        billingInfoEmailAddress: "",
+        billingInfoAddress: "",
+      });
+
+      resetField("billingInfoName", { defaultValue: "" });
+      resetField("billingInfoEmailAddress", { defaultValue: "" });
+      resetField("billingInfoAddress", { defaultValue: "" });
+    }
+
+    if (!checkGift && billToSelf) {
+      // Uncheck "Bill to Self" if product is no longer a gift
+      setFormFields({ ...currentFields, billToSelf: false });
+      resetField("billToSelf", { defaultValue: false });
+    }
+
+    prevBillToSelfRef.current = billToSelf;
+  }, [billToSelf, checkGift, authUser, resetField, setFormFields]);
 
   return (
     <CardFormDetails className="gap-16 recipient-form-details">
@@ -64,34 +105,36 @@ const RecipientFormDetails = ({
       </IonLabel>
 
       {isEditMode ? (
-        <MNFormInput {...formProps.recipientFullNameField} />
+        <MNFormInput {...formProps.fullNameField} />
       ) : (
         <MNKeyValuePair
-          keyText="Recipient Full Name"
-          className="no-ellipsis"
-          value={order.recipientName}
+          keyText="Full Name"
+          className="recipient-data"
+          value={formFields.fullName}
         />
       )}
 
       {isEditMode ? (
-        <MNFormInput {...formProps.recipientEmailAddressField} />
+        <MNFormInput {...formProps.emailAddressField} />
       ) : (
         <MNKeyValuePair
-          keyText="Recipient Email Address"
-          className="no-ellipsis"
-          value={order.recipientEmail}
+          keyText="Email Address"
+          className="recipient-data"
+          value={formFields.emailAddress}
         />
       )}
 
-      {isEditMode && <MNFormCheckbox {...formProps.checkGiftField} />}
+      {(isEditMode || (!isEditMode && checkGift)) && (
+        <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
+      )}
 
       {isEditMode
         ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
-        : order.messageToRecipient && (
+        : formFields.messageToRecipient && (
             <MNKeyValuePair
-              keyText="Message to recipient"
-              className="no-ellipsis"
-              value={order.messageToRecipient}
+              keyText="Message"
+              className="recipient-data"
+              value={formFields.messageToRecipient}
             />
           )}
 
@@ -100,25 +143,43 @@ const RecipientFormDetails = ({
       </IonLabel>
 
       <div className="mn-flex column gap-8">
+        {isEditMode && isGift && (
+          <MNFormCheckbox {...formProps.billToSelfField} />
+        )}
         {isEditMode ? (
-          <MNFormInput {...formProps.billingInfoNameField} disabled={isGift} />
+          <MNFormInput
+            {...formProps.billingInfoNameField}
+            disabled={billToSelf}
+          />
         ) : (
           <MNKeyValuePair
             keyText="Name"
-            className="no-ellipsis"
-            value={order.billingInfoName}
+            className="recipient-data"
+            value={formFields.billingInfoName}
+          />
+        )}
+        {isEditMode ? (
+          <MNFormInput
+            {...formProps.billingInfoEmailAddress}
+            disabled={billToSelf}
+          />
+        ) : (
+          <MNKeyValuePair
+            keyText="Email Address"
+            className="recipient-data"
+            value={formFields.billingInfoEmailAddress}
           />
         )}
         {isEditMode ? (
           <MNFormTextArea
             {...formProps.billingInfoAddressField}
-            disabled={isGift}
+            disabled={billToSelf}
           />
         ) : (
           <MNKeyValuePair
             keyText="Address"
-            className="no-ellipsis"
-            value={order.billingInfoAddress}
+            className="recipient-data"
+            value={formFields.billingInfoAddress}
           />
         )}
       </div>

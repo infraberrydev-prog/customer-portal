@@ -16,24 +16,123 @@ import { useTransactionFormStore } from "../transactionFormStore";
 
 import qrphImg from "assets/qrph.png";
 import "./ActionBar.scss";
+import { useAuthStore } from "stores/global/auth";
+import { createOrder } from "services/shop/order";
+import { useFormsStore } from "stores/global/forms";
+import { useMutation } from "@tanstack/react-query";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { CreateOrderRequest, CreateOrderResponse } from "types/Shop/order";
+import { updateProductQuantity } from "services/shop/bag";
+import { UpdateProductQuantityParams } from "types/Shop/bag";
 
 interface ActionBarProps {
+  refNo?: number;
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
-  isFormValid?: string;
+  isFormValid?: boolean;
 }
 
-const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
-  const [order] = useTransactionFormStore((store) => [store.order], shallow);
-  const breakpoint = useBreakpoint();
+const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
+  const { authUser } = useAuthStore();
+  const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
+  const [order, totalAmount, setMode, mode, orderCatalog, quantities] =
+    useTransactionFormStore(
+      (store) => [
+        store.order,
+        store.totalAmount,
+        store.setMode,
+        store.mode,
+        store.orderCatalog,
+        store.quantities,
+      ],
+      shallow
+    );
+  const breakpoint = useBreakpoint();
+
+  const isSummary = mode === "summary";
+
+  const updateQuantityMutation = useMutation({
+    mutationFn: (payload: UpdateProductQuantityParams) =>
+      updateProductQuantity(payload),
+    onError: () => {
+      setFormLoading(false);
+    },
+  });
+
+  const updateAllQuantities = async () => {
+    if (!orderCatalog?.catalogs) return;
+
+    for (const catalog of orderCatalog.catalogs) {
+      for (const product of catalog.items) {
+        const qty = quantities[product.id] ?? product.quantity;
+
+        const payload: UpdateProductQuantityParams = {
+          member_external_id: authUser?.profile?.id || "",
+          catalog_product_id: product.catalog_product_id,
+          quantity: qty,
+        };
+
+        try {
+          await updateQuantityMutation.mutateAsync(payload);
+        } catch (err) {
+          console.error("Failed to update quantity", err);
+          return;
+        }
+      }
+    }
+  };
+
+  const createOrderMutation = useMutation<
+    CreateOrderResponse,
+    Error,
+    CreateOrderRequest
+  >({
+    mutationFn: createOrder,
+    onSuccess: () => {
+      setFormLoading(false);
+      goTo(ROUTES_URL.shop.checkout);
+    },
+    onError: () => {
+      setFormLoading(false);
+    },
+  });
+
+  useMNDisplayError({
+    isError: createOrderMutation.isError || updateQuantityMutation.isError,
+    error: createOrderMutation.error || updateQuantityMutation.error,
+  });
+
+  const submitCallback = async (data: TransactionForm) => {
+    setFormLoading(true);
+    await updateAllQuantities();
+    const payload = {
+      memberExternalId: authUser?.profile?.id || "",
+      statusId: 1, // 1 for pending
+      orderTypeId: data.checkGift === false ? 1 : 2, // 1 for referral, 2 for gift
+      catalogId: refNo ?? 0,
+      isGift: data.checkGift,
+      message: data.messageToRecipient || null,
+      recipientEmail: data.emailAddress,
+      recipientName: data.fullName,
+      recipientFullAddress: data.billingInfoAddress,
+      billingName: data.billingInfoName,
+      billingEmail: data.billingInfoEmailAddress,
+      billingFullAddress: data.billingInfoAddress,
+      createdBy: authUser?.profile?.id || "",
+    };
+
+    createOrderMutation.mutate(payload);
+  };
+
   const handleProceed = () => {
-    goTo(ROUTES_URL.shop.checkout);
+    setMode("summary");
   };
 
   const handlePendingContinue = () => {
-    goTo(ROUTES_URL.shop.checkout);
+    if (!onSubmit) return;
+    onSubmit(submitCallback)();
   };
 
   return (
@@ -42,7 +141,7 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
         <div className="mn-flex row end item-center gap-8">
           <IonLabel className="mn-text no-weight-16 medium">Total:</IonLabel>
           <IonLabel className="mn-text no-weight-16 bold highlight">
-            {formatCurrency(order.total)}
+            {formatCurrency(totalAmount.toString())}
           </IonLabel>
         </div>
 
@@ -91,7 +190,17 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
               </MNButton>
             </>
           ) : (
-            onSubmit && (
+            onSubmit &&
+            (isSummary ? (
+              <MNButton
+                size="small"
+                color="primary w-auto"
+                onClick={handlePendingContinue}
+                isFormComponent
+              >
+                <IonLabel className="previous-text">Continue</IonLabel>
+              </MNButton>
+            ) : (
               <MNButton
                 size="small"
                 color="primary w-auto"
@@ -100,7 +209,7 @@ const ActionBar = ({ onSubmit, isFormValid }: ActionBarProps) => {
               >
                 <IonLabel className="previous-text">Proceed</IonLabel>
               </MNButton>
-            )
+            ))
           )}
         </div>
       </div>

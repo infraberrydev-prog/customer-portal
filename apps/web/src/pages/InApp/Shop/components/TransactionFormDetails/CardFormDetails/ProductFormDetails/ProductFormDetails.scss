@@ -2,6 +2,8 @@
   &.product-form-details {
     .product-img {
       flex-shrink: 0;
+      height: 80px;
+      width: 80px;
     }
 
     .total-amt {

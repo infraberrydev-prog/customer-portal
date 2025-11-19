@@ -123,7 +123,12 @@ const ViewProduct = () => {
   }
 
   const handleRedirectToTransactionDetails = () => {
-    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", "1239128631786"));
+    goTo(
+      ROUTES_URL.shop.transactionDetails.replace(
+        ":id",
+        productBrand?.id.toString()
+      )
+    );
   };
 
   // const relatedProducts = productCatalog?.filter(     // TO DO: Replace with "covered cases" from api response
@@ -180,7 +185,11 @@ const ViewProduct = () => {
                 {!isEmpty(selectedProduct?.imageUrl) ? (
                   <div className="product-img-wrapper">
                     <IonImg
-                      src={isValidImageUrl(selectedProduct?.imageUrl) ? selectedProduct?.imageUrl : NoProductImg }
+                      src={
+                        isValidImageUrl(selectedProduct?.imageUrl)
+                          ? selectedProduct?.imageUrl
+                          : NoProductImg
+                      }
                       className="product-img"
                     />
                   </div>
@@ -219,12 +228,16 @@ const ViewProduct = () => {
                         fill="solid"
                         color="primary"
                         onClick={() => {
-                          if (productDetails?.data.catalogProduct?.inReferralBag) {
+                          if (
+                            productDetails?.data.catalogProduct?.inReferralBag
+                          ) {
                             updateProductInBagMutation.mutate({
                               member_external_id: memberExternalId,
                               catalog_product_id: catalogProductId,
-                              quantity: (productDetails?.data?.catalogProduct?.referralBagQuantity || 0) + quantity,
-                            })
+                              quantity:
+                                (productDetails?.data?.catalogProduct
+                                  ?.referralBagQuantity || 0) + quantity,
+                            });
                           } else {
                             addToBagMutation.mutate({
                               member_external_id: memberExternalId,
@@ -236,7 +249,7 @@ const ViewProduct = () => {
                               ],
                               created_by: memberEmail,
                             });
-                          }                          
+                          }
                         }}
                         disabled={addToBagMutation.isPending}
                       >

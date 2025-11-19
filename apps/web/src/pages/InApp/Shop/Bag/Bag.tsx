@@ -14,8 +14,8 @@ import RemoveItemDialog from "./RemoveItemDialog/RemoveItemDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { isEmpty } from "lodash";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
-// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-// import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 import {
   BagItemsChkBox,
   ViewBagResponse,
@@ -27,16 +27,21 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { IonSpinner } from "@ionic/react";
 import { useFormsStore } from "stores/global/forms";
+import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
 
 const Bag = () => {
-  // const { goTo } = useNavigateAnimation();
-  const [isManage, setIsManage] = useState<boolean>(false);
-  const { showDialog, hideDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
   const { setFormLoading } = useFormsStore();
-  const memberExternalId = authUser?.profile?.id || "";
+  const { showDialog, hideDialog } = useMNDialogStore();
+  const { totalQuantities } = useTransactionFormStore();
+
+  const [isManage, setIsManage] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const isUpdating = useRef(false);
+
+  const memberExternalId = authUser?.profile?.id || "";
+
   const addItem: MNFormCheckboxProps = {
     label: "",
     name: "addItem",
@@ -80,6 +85,31 @@ const Bag = () => {
   const isRemoveDisabled = !anySelected;
 
   useEffect(() => {
+    if (!viewBagResponse) return;
+
+    const store = useTransactionFormStore.getState();
+
+    const newQuantities: Record<number, number> = { ...store.quantities };
+    const newTotalQuantities: Record<number, number> = {};
+
+    viewBagResponse.catalogs.forEach((catalog) => {
+      let total = 0;
+      catalog.items.forEach((product) => {
+        // Use existing quantity in store if exists, otherwise API value
+        const qty = newQuantities[product.id] ?? product.quantity;
+        newQuantities[product.id] = qty;
+        total += qty;
+      });
+      newTotalQuantities[catalog.catalog_id] = total;
+    });
+
+    useTransactionFormStore.setState({
+      quantities: newQuantities,
+      totalQuantities: newTotalQuantities,
+    });
+  }, [viewBagResponse]);
+
+  useEffect(() => {
     const subscription = watch((values, { name }) => {
       if (!bagItemList) return;
       if (isUpdating.current) return;
@@ -109,9 +139,13 @@ const Bag = () => {
     return () => subscription.unsubscribe();
   }, [watch, setValue, bagItemList]);
 
-  // const handleRedirectToTransactionDetails = (id: number) => {
-  //   goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
-  // };
+  const resetCheckbox = (index: number) => {
+    setValue(`addItem_${index}`, false, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+  };
 
   const removeBrand = useMutation({
     mutationFn: removeBrandFromBag,
@@ -165,12 +199,8 @@ const Bag = () => {
     });
   };
 
-  const resetCheckbox = (index: number) => {
-    setValue(`addItem_${index}`, false, {
-      shouldValidate: true,
-      shouldDirty: true,
-      shouldTouch: true,
-    });
+  const handleRedirectToTransactionDetails = (id: number) => {
+    goTo(ROUTES_URL.shop.transactionDetails.replace(":id", id.toString()));
   };
 
   return (
@@ -209,8 +239,9 @@ const Bag = () => {
                 </div>
               ) : (
                 bagItemList?.map((item, index) => {
-                  const itemQuantity =
-                    item.total_quantity < 10 ? item.total_quantity : "9+";
+                  const displayQty =
+                    totalQuantities[item.catalog_id] ?? item.total_quantity;
+                  const itemQuantity = displayQty < 10 ? displayQty : "9+";
 
                   return (
                     <MNButton
@@ -219,9 +250,8 @@ const Bag = () => {
                       fill="outline"
                       onClick={() =>
                         !isManage
-                          ? ""
-                          : //handleRedirectToTransactionDetails(item.refNo)
-                            setValue(
+                          ? handleRedirectToTransactionDetails(item.catalog_id)
+                          : setValue(
                               `addItem_${index}`,
                               !formValues[`addItem_${index}`]
                             )
