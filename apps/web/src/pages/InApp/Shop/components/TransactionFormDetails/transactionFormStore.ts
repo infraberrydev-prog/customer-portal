@@ -60,10 +60,11 @@ export const useTransactionFormStore = createWithEqualityFn<State>((set) => ({
         let total = 0;
 
         catalog.items.forEach((product) => {
-          // Use existing quantity if user already updated it, otherwise use API value
-          const qty = quantities[product.id] ?? product.quantity;
-          quantities[product.id] = qty;
-          total += qty;
+          // Only set quantity if it's not already in state.quantities
+          if (!(product.id in quantities)) {
+            quantities[product.id] = product.quantity;
+          }
+          total += quantities[product.id];
         });
 
         totalQuantities[catalog.catalog_id] = total;
