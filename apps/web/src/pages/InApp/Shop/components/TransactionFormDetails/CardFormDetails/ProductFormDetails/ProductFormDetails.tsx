@@ -23,6 +23,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteOrder, QUERY_KEY } from "services/shop/order";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
 
 const ProductFormDetails = () => {
   const [
@@ -49,6 +51,7 @@ const ProductFormDetails = () => {
   const prevProductQuantitiesRef = useRef<Record<number, number>>({});
 
   const { authUser } = useAuthStore();
+  const { goTo } = useNavigateAnimation();
   const { showDialog, hideDialog } = useMNDialogStore();
   const queryClient = useQueryClient();
 
@@ -246,6 +249,13 @@ const ProductFormDetails = () => {
                                     deletedBy:
                                       authUser?.profile?.personal?.email || "",
                                   });
+                                  products.length === 1 &&
+                                    goTo(
+                                      ROUTES_URL.shop.viewBrand.replace(
+                                        ":id",
+                                        brand.catalog_id.toString()
+                                      )
+                                    );
                                 }}
                               />
                             ),
