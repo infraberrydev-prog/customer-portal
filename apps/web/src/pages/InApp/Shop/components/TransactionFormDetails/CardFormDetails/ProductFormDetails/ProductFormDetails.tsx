@@ -68,7 +68,10 @@ const ProductFormDetails = () => {
         queryKey: [QUERY_KEY.getOrderData],
       });
       showToast("success", {
-        message: "Item/s successfully removed.",
+        message:
+          products.length > 1
+            ? "Item/s successfully removed."
+            : "Bag successfully cleared.",
         hideIcon: true,
       });
       hideDialog();
