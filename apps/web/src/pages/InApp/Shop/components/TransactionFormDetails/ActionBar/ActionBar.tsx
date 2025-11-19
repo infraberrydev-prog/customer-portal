@@ -53,6 +53,14 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
 
   const isSummary = mode === "summary";
 
+  const updateQuantityMutation = useMutation({
+    mutationFn: (payload: UpdateProductQuantityParams) =>
+      updateProductQuantity(payload),
+    onError: () => {
+      setFormLoading(false);
+    },
+  });
+
   const updateAllQuantities = async () => {
     if (!orderCatalog?.catalogs) return;
 
@@ -66,12 +74,21 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
           quantity: qty,
         };
 
-        await updateProductQuantity(payload);
+        try {
+          await updateQuantityMutation.mutateAsync(payload);
+        } catch (err) {
+          console.error("Failed to update quantity", err);
+          return;
+        }
       }
     }
   };
 
-  const mutation = useMutation<CreateOrderResponse, Error, CreateOrderRequest>({
+  const createOrderMutation = useMutation<
+    CreateOrderResponse,
+    Error,
+    CreateOrderRequest
+  >({
     mutationFn: createOrder,
     onSuccess: () => {
       setFormLoading(false);
@@ -83,8 +100,8 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
   });
 
   useMNDisplayError({
-    isError: mutation.isError,
-    error: mutation.error,
+    isError: createOrderMutation.isError || updateQuantityMutation.isError,
+    error: createOrderMutation.error || updateQuantityMutation.error,
   });
 
   const submitCallback = async (data: TransactionForm) => {
@@ -92,8 +109,8 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
     await updateAllQuantities();
     const payload = {
       memberExternalId: authUser?.profile?.id || "",
-      statusId: 1,
-      orderTypeId: data.checkGift === false ? 1 : 2,
+      statusId: 1, // 1 for pending
+      orderTypeId: data.checkGift === false ? 1 : 2, // 1 for referral, 2 for gift
       catalogId: refNo ?? 0,
       isGift: data.checkGift,
       message: data.messageToRecipient || null,
@@ -106,7 +123,7 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
       createdBy: authUser?.profile?.id || "",
     };
 
-    mutation.mutate(payload);
+    createOrderMutation.mutate(payload);
   };
 
   const handleProceed = () => {
