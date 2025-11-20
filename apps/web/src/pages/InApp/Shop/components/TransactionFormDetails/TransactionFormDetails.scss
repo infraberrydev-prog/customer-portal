@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  height: 100%;
 
   .center-spinner {
     display: flex;
@@ -15,5 +16,11 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+  }
+
+  .mn-key-text {
+    &.laptop {
+      width: 375px;
+    }
   }
 }

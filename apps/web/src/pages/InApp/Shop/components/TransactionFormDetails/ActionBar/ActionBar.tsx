@@ -245,7 +245,7 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
 
       <div className="mn-flex row item-center gap-16">
         <IonImg src={qrphImg} />
-        <IonLabel className="mn-key-text info">
+        <IonLabel className={`mn-key-text info ${breakpoint}`}>
           A QR code will be generated. Open your bank or e-wallet app, scan the
           code, and complete your payment.
         </IonLabel>

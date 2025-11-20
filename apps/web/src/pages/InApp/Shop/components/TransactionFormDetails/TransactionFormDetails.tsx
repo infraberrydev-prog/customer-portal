@@ -62,7 +62,7 @@ const TransactionFormDetails = ({
   );
 
   const {
-    isLoading: isOrderLoading,
+    isFetching: isOrderLoading,
     isRefetching: isOrderRefetching,
     data: fetchedOrder,
   } = useQuery({
@@ -79,7 +79,7 @@ const TransactionFormDetails = ({
   const isOrderLoaded = !isOrderLoading && !isOrderRefetching;
 
   const {
-    isLoading: isHistoryDetailLoading,
+    isFetching: isHistoryDetailLoading,
     isRefetching: isHistoryDetailRefetching,
     data: fetchedDetail,
   } = useQuery<HistoryDetailResponse>({
@@ -154,7 +154,7 @@ const TransactionFormDetails = ({
       {(isOrderLoaded && !isEmpty(orderCatalog)) ||
       (isHistoryDetailLoaded && !isEmpty(order)) ? (
         <FormProvider {...useFormMethods}>{mainContent}</FormProvider>
-      ) : !isOrderLoaded && !isHistoryDetailLoaded ? (
+      ) : isOrderLoading || isHistoryDetailLoading ? (
         <div className="center-spinner">
           <IonSpinner color="primary" />
         </div>
