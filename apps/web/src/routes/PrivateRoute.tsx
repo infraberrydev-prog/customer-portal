@@ -30,8 +30,8 @@ import ViewProduct from "pages/InApp/Shop/Catalog/Products/ViewProduct/ViewProdu
 import Bag from "pages/InApp/Shop/Bag/Bag";
 import HistoryViewDetails from "pages/InApp/Shop/History/HistoryViewDetails/HistoryViewDetails";
 import TransactionDetails from "pages/InApp/Shop/TransactionDetails/TransactionDetails";
-import QRSuccess from "pages/InApp/Shop/History/QR/QRSuccess/QRSuccess";
-import CheckoutQR from "pages/InApp/Shop/History/QR/CheckoutQR/CheckoutQR";
+import QRSuccess from "pages/InApp/Shop/TransactionDetails/QR/QRSuccess/QRSuccess";
+import CheckoutQR from "pages/InApp/Shop/TransactionDetails/QR/CheckoutQR/CheckoutQR";
 
 const PrivateRoutes = () => {
   return [

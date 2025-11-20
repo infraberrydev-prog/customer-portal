@@ -3,13 +3,15 @@ import "./CheckoutQR.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { formatCurrency } from "utils/lib/common";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import TransactionTimer from "pages/InApp/Shop/components/TransactionTimer/TransactionTimer";
+import { useLocation } from "react-router-dom";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
-  const { goTo } = useNavigateAnimation();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const amountParam = params.get("amount") || "0";
+  const refParam = params.get("ref") || "";
+  const qrParam = params.get("qr") || "";
   return (
     <div className={`mn-flex column gap-24 checkout-qr-page ${breakpoint}`}>
       <div
@@ -25,23 +27,20 @@ const CheckoutQR = () => {
         <div className="mn-flex row between checkout-qr-amount">
           <div className="checkout-qr-amount-label">Payment amount:</div>
           <div className="checkout-qr-amount-value">
-            {formatCurrency("8016")}
+            {formatCurrency(amountParam)}
           </div>
-          {/* to update once api is available */}
         </div>
       </div>
       <div className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
-        <span>
-          Expires in <TransactionTimer cooldownTime={1000} />
-        </span>
+        <span>Reference Number</span>
+        <div className="checkout-qr-ref">{refParam}</div>
         <div>
-          <SampleCheckoutQR
-            onClick={() => {
-              goTo(ROUTES_URL.shop.paymentSuccess);
-            }}
-          />
+          {qrParam ? (
+            <img src={qrParam} alt="Checkout QR" />
+          ) : (
+            <SampleCheckoutQR />
+          )}
         </div>
-        {/* to update once api is available */}
       </div>
       <div className={`mn-flex checkout-qr-button ${breakpoint}`}>
         <MNButton className="save-qr-btn" fill="outline">

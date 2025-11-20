@@ -90,9 +90,15 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
     CreateOrderRequest
   >({
     mutationFn: createOrder,
-    onSuccess: () => {
+    onSuccess: (data) => {
       setFormLoading(false);
-      goTo(ROUTES_URL.shop.checkout);
+      const responseAmount = (data as unknown as { amount?: number }).amount;
+      const amountParam = ((responseAmount ?? totalAmount) as number).toString();
+      const refParam = data?.reference_number ?? "";
+      const altQr = (data?.sbc_qr_response as unknown as { qrcode?: string })?.qrcode;
+      const qrParam = data?.sbc_qr_response?.qrString ?? altQr ?? "";
+      const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(amountParam)}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+      goTo(url);
     },
     onError: () => {
       setFormLoading(false);
