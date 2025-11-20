@@ -44,7 +44,6 @@ const RecipientFormDetails = ({
     return getFormProps();
   }, []);
 
-  const checkGift = useWatch({ control, name: "checkGift" });
   const billToSelf = useWatch({ control, name: "billToSelf" });
   const prevBillToSelfRef = useRef<boolean>(false);
 
@@ -95,14 +94,14 @@ const RecipientFormDetails = ({
       resetField("billingInfoAddress", { defaultValue: "" });
     }
 
-    if (!checkGift && billToSelf) {
+    if (!isGift && billToSelf) {
       // Uncheck "Bill to Self" if product is no longer a gift
       setFormFields({ ...currentFields, billToSelf: false });
       resetField("billToSelf", { defaultValue: false });
     }
 
     prevBillToSelfRef.current = billToSelf;
-  }, [billToSelf, checkGift, authUser, resetField, setFormFields]);
+  }, [billToSelf, isGift, authUser, resetField, setFormFields]);
 
   return (
     <CardFormDetails className="gap-16 recipient-form-details">
@@ -130,7 +129,7 @@ const RecipientFormDetails = ({
         />
       )}
 
-      {(isEditMode || (!isEditMode && checkGift)) && (
+      {(isEditMode || (!isEditMode && isGift)) && (
         <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
       )}
 
@@ -143,8 +142,8 @@ const RecipientFormDetails = ({
           value={formFields.messageToRecipient}
         />
       ) : (
-        isViewMode &&
-        order.billingAddress && (
+        order.isGift &&
+        isViewMode && (
           <MNKeyValuePair
             keyText="Message"
             className="recipient-data"
