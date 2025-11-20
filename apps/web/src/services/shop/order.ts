@@ -75,6 +75,6 @@ export const createOrder = async (payload: CreateOrderRequest) => {
   const response = await doPost({ url, headers, data });
 
   const respData = response.data;
-
-  return respData?.data as CreateOrderResponse;
+  const normalized = (respData && respData.data) ? respData.data : respData;
+  return normalized as CreateOrderResponse;
 };

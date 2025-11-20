@@ -4,6 +4,8 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { formatCurrency } from "utils/lib/common";
 import { useLocation } from "react-router-dom";
+import { useRef } from "react";
+import html2canvas from "html2canvas";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
@@ -12,6 +14,18 @@ const CheckoutQR = () => {
   const amountParam = params.get("amount") || "0";
   const refParam = params.get("ref") || "";
   const qrParam = params.get("qr") || "";
+  const qrCardRef = useRef<HTMLDivElement>(null);
+
+  const handleSave = async () => {
+    const el = qrCardRef.current;
+    if (!el) return;
+    const canvas = await html2canvas(el);
+    const dataUrl = canvas.toDataURL("image/png");
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = refParam ? `QR-${refParam}.png` : "QR-code.png";
+    link.click();
+  };
   return (
     <div className={`mn-flex column gap-24 checkout-qr-page ${breakpoint}`}>
       <div
@@ -31,7 +45,7 @@ const CheckoutQR = () => {
           </div>
         </div>
       </div>
-      <div className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
+      <div ref={qrCardRef} className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
         {refParam ? (
           <div className="checkout-qr-ref">{`Ref#${refParam}`}</div>
         ) : (
@@ -46,7 +60,7 @@ const CheckoutQR = () => {
         </div>
       </div>
       <div className={`mn-flex checkout-qr-button ${breakpoint}`}>
-        <MNButton className="save-qr-btn" fill="outline">
+        <MNButton className="save-qr-btn" fill="outline" onClick={handleSave}>
           <DownloadIcon />
           <div className="save-qr-btn-text">Save QR Code</div>
         </MNButton>
