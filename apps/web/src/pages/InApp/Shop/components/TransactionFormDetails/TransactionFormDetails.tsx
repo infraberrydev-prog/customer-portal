@@ -20,6 +20,7 @@ import {
 } from "./transactionFormStore";
 
 import "./TransactionFormDetails.scss";
+import { useAuthStore } from "stores/global/auth";
 
 interface TransactionFormDetailsProps {
   refNo: number;
@@ -34,11 +35,20 @@ const TransactionFormDetails = ({
   refNo,
   mode = "view",
 }: TransactionFormDetailsProps) => {
+  const { authUser } = useAuthStore();
+
   const breakpoint = useBreakpoint();
-  const [setOrder, order, setMode, cleanUpStore] = useTransactionFormStore(
-    (store) => [store.setOrder, store.order, store.setMode, store.cleanUpStore],
-    shallow
-  );
+  const [setOrderCatalog, orderCatalog, setMode, formFields, setFormFields] =
+    useTransactionFormStore(
+      (store) => [
+        store.setOrderCatalog,
+        store.orderCatalog,
+        store.setMode,
+        store.formFields,
+        store.setFormFields,
+      ],
+      shallow
+    );
 
   const {
     isLoading,
@@ -46,36 +56,43 @@ const TransactionFormDetails = ({
     data: fetchedOrder,
   } = useQuery({
     queryKey: [QUERY_KEY.getOrderData, refNo],
-    queryFn: () => getOrderData({ refNo }),
+    queryFn: () =>
+      getOrderData({
+        member_external_id: authUser?.profile?.id || "",
+        catalog_id: refNo,
+        active_only: true,
+      }),
   });
 
   const isDataLoaded = !isLoading && !isRefetching;
-  const isFinishedOrder =
-    order.status === "Completed" || order.status === "Cancelled";
+  // const isFinishedOrder =
+  //   order.status === "Completed" || order.status === "Cancelled";
   const isEditMode = mode === "edit";
 
   // For Edit mode only
   const useFormMethods = useForm<TransactionForm>({
     mode: "all",
     reValidateMode: "onChange",
+    defaultValues: formFields,
   });
-  const { watch, handleSubmit, resetField } = useFormMethods;
+
+  const { watch, handleSubmit, resetField, formState } = useFormMethods;
+  const { isValid } = formState;
   const watchCheckGiftField = watch("checkGift");
-  const formValues = watch();
-  const isFormValid =
-    formValues.recipientFullName &&
-    formValues.recipientEmailAddress &&
-    formValues.recipientEmailAddress &&
-    formValues.recipientFullName;
+
+  useEffect(() => {
+    const subscription = watch((values) => {
+      setFormFields(values);
+    });
+    return () => subscription.unsubscribe();
+  }, [watch, setFormFields]);
 
   // Side effects
   useEffect(() => {
     setMode(mode);
     if (fetchedOrder) {
-      setOrder(fetchedOrder);
+      setOrderCatalog(fetchedOrder);
     }
-
-    return () => cleanUpStore();
   }, [fetchedOrder]);
 
   // JSX
@@ -83,25 +100,31 @@ const TransactionFormDetails = ({
     <div
       className={`transaction-form-details-container__contents ${breakpoint}`}
     >
-      {!isEditMode && order.status === "Pending" && <PendingBanner />}
+      {!isEditMode && /*order.status === "Pending" &&*/ <PendingBanner />}
       <ProductFormDetails />
       <RecipientFormDetails
         isGift={watchCheckGiftField}
         resetField={resetField}
       />
-      {!isFinishedOrder ? (
-        <ActionBar />
-      ) : (
+      {
+        // !isFinishedOrder ? (
+        //   <ActionBar />
+        // ) : (
         isEditMode && (
-          <ActionBar onSubmit={handleSubmit} isFormValid={isFormValid} />
+          <ActionBar
+            refNo={refNo}
+            onSubmit={handleSubmit}
+            isFormValid={isValid}
+          />
         )
-      )}
+        // )
+      }
     </div>
   );
 
   return (
     <div className="transaction-form-details-container">
-      {isDataLoaded && !isEmpty(order) ? (
+      {isDataLoaded && !isEmpty(orderCatalog) ? (
         isEditMode ? (
           <FormProvider {...useFormMethods}>{mainContent}</FormProvider>
         ) : (

@@ -14,18 +14,21 @@ import {
 } from "utils/lib/validations/textInput";
 
 export interface TransactionForm {
-  recipientFullName: string;
-  recipientEmailAddress: string;
+  fullName: string;
+  emailAddress: string;
   checkGift: boolean;
+  billToSelf: boolean;
   messageToRecipient: string;
   billingInfoName: string;
+  billingInfoEmailAddress: string;
   billingInfoAddress: string;
 }
 
-export const FIELD_NAME_RECIPIENT_FULL_NAME = "Recipient Full Name";
-export const FIELD_NAME_RECIPIENT_EMAIL_ADDRESS = "Recipient Email Address";
-export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message to recipient";
+export const FIELD_NAME_FULL_NAME = "Full Name";
+export const FIELD_NAME_EMAIL_ADDRESS = "Email Address";
+export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message";
 export const FIELD_NAME_BILLING_INFO_NAME = "Name";
+export const FIELD_NAME_BILLING_INFO_EMAIL_ADDRESS = "Email Address";
 export const FIELD_NAME_BILLING_INFO_ADDRESS = "Address";
 
 export const getFormProps = () => {
@@ -38,11 +41,41 @@ export const getFormProps = () => {
     value: 500,
     message: getMaxLengthValidationMsg(500),
   };
+  const defaultEmailField: MNFormInputProps = {
+    label: FIELD_NAME_EMAIL_ADDRESS,
+    name: "emailAddress",
+    type: "text",
+    placeholder: "Enter Email Address",
+    showRequiredMarker: true,
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      pattern: emailValidation(),
+      validate: emailValidateChars,
+    },
+    onKeyDown: (e: React.KeyboardEvent) => {
+      const charCode = e.key;
+      if (
+        charCode === "Backspace" ||
+        charCode === "Delete" ||
+        charCode === "ArrowLeft" ||
+        charCode === "ArrowRight" ||
+        charCode === "Tab"
+      ) {
+        return;
+      }
+
+      if (e.key === " ") {
+        e.preventDefault();
+      }
+    },
+  };
 
   return {
-    recipientFullNameField: {
-      label: FIELD_NAME_RECIPIENT_FULL_NAME,
-      name: "recipientFullName",
+    fullNameField: {
+      label: FIELD_NAME_FULL_NAME,
+      name: "fullName",
       type: "text",
       placeholder: "Enter Full Name",
       showRequiredMarker: true,
@@ -55,40 +88,19 @@ export const getFormProps = () => {
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
     } as MNFormInputProps,
 
-    recipientEmailAddressField: {
-      label: FIELD_NAME_RECIPIENT_EMAIL_ADDRESS,
-      name: "recipientEmailAddress",
-      type: "text",
-      placeholder: "Enter Email Address",
-      showRequiredMarker: true,
-      maxlength: DEFAULT_MAX,
-      rules: {
-        required: "This field is required.",
-        ...DEFAULT_MIN_MAX,
-        pattern: emailValidation(),
-        validate: emailValidateChars,
-      },
-      onKeyDown: (e: React.KeyboardEvent) => {
-        const charCode = e.key;
-        if (
-          charCode === "Backspace" ||
-          charCode === "Delete" ||
-          charCode === "ArrowLeft" ||
-          charCode === "ArrowRight" ||
-          charCode === "Tab"
-        ) {
-          return;
-        }
-
-        if (e.key === " ") {
-          e.preventDefault();
-        }
-      },
-    } as MNFormInputProps,
+    emailAddressField: {
+      ...defaultEmailField,
+    },
 
     checkGiftField: {
       label: "Purchase as a gift",
       name: "checkGift",
+      className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
+    } as MNFormCheckboxProps,
+
+    billToSelfField: {
+      label: "Bill to myself",
+      name: "billToSelf",
       className: "share-info-consent-chkbox ion-no-padding ion-no-margin",
     } as MNFormCheckboxProps,
 
@@ -119,18 +131,21 @@ export const getFormProps = () => {
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
     } as MNFormInputProps,
 
+    billingInfoEmailAddress: {
+      ...defaultEmailField,
+      label: FIELD_NAME_BILLING_INFO_EMAIL_ADDRESS,
+      name: "billingInfoEmailAddress",
+    },
+
     billingInfoAddressField: {
       label: FIELD_NAME_BILLING_INFO_ADDRESS,
       name: "billingInfoAddress",
       type: "text",
       placeholder: "Enter Address",
       maxlength: max500.value,
-      showRequiredMarker: true,
-      rules: {
-        required: "This field is required.",
-        maxLength: max500,
-      },
       className: "textarea-min-height",
+      showRequiredMarker: true,
+      optionalLabel: "(Optional)",
     } as MNFormTextAreaProps,
   };
 };

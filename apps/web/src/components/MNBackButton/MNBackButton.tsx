@@ -7,16 +7,17 @@ import { useNavigateAnimation } from "../../utils/hooks/useNavigateAnimation";
 interface iGLButton {
   label: string;
   backUrl?: string;
+  onClick?: () => void;
 }
 
-const MNBackButton: FC<iGLButton> = ({ label, backUrl }) => {
+const MNBackButton: FC<iGLButton> = ({ label, backUrl, onClick }) => {
   const { goTo } = useNavigateAnimation();
   const handleNavigateBack = () => {
-    if (backUrl) {
-      goTo(backUrl, -1);
-    } else {
-      goTo(-1, -1);
+    if (onClick) {
+      onClick();
+      return;
     }
+    goTo(backUrl ?? -1, -1);
   };
   return (
     <button className="mn-back-btn" onClick={handleNavigateBack}>

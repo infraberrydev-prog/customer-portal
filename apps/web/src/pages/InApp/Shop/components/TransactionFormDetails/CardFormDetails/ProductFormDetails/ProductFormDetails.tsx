@@ -1,5 +1,4 @@
-import { useState } from "react";
-
+import { useEffect, useRef } from "react";
 import { IonImg, IonLabel } from "@ionic/react";
 import dayjs from "dayjs";
 import { shallow } from "zustand/shallow";
@@ -19,24 +18,116 @@ import { TrashIcon } from "assets/index";
 import { useMNDialogStore } from "components/MNDialog/store";
 import RemoveItemDialog from "pages/InApp/Shop/Bag/RemoveItemDialog/RemoveItemDialog";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { deleteOrder, QUERY_KEY } from "services/shop/order";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { useAuthStore } from "stores/global/auth";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import { UpdateProductQuantityParams } from "types/Shop/bag";
+import { updateProductQuantity } from "services/shop/bag";
+import { debounce } from "lodash";
 
 const ProductFormDetails = () => {
-  const [order, mode] = useTransactionFormStore(
-    (store) => [store.order, store.mode],
+  const [
+    setTotalAmount,
+    order,
+    orderCatalog,
+    mode,
+    quantities,
+    updateQuantity,
+  ] = useTransactionFormStore(
+    (store) => [
+      store.setTotalAmount,
+      store.order,
+      store.orderCatalog,
+      store.mode,
+      store.quantities,
+      store.updateQuantity,
+    ],
     shallow
   );
-  const [quantities, setQuantities] = useState<Record<number, number>>({});
 
+  const brand = orderCatalog.catalogs?.[0];
+  const products = brand?.items ?? [];
+  const quantitiesRef = useRef<Record<number, number>>(quantities);
+  const prevProductQuantitiesRef = useRef<Record<number, number>>({});
+
+  const { authUser } = useAuthStore();
   const { showDialog, hideDialog } = useMNDialogStore();
+  const queryClient = useQueryClient();
+  const { goTo } = useNavigateAnimation();
 
   const isEditMode = mode === "edit";
+  const isSummary = mode === "summary";
 
-  const handleQuantityChange = (id: number, newValue: number) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [id]: newValue,
-    }));
+  const deleteMutation = useMutation({
+    mutationFn: deleteOrder,
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [QUERY_KEY.getOrderData],
+      });
+      showToast("success", {
+        message:
+          products.length > 1
+            ? "Item/s successfully removed."
+            : "Bag successfully cleared.",
+        hideIcon: true,
+      });
+      hideDialog();
+    },
+  });
+
+  const updateQuantityMutation = useMutation({
+    mutationFn: (payload: UpdateProductQuantityParams) =>
+      updateProductQuantity(payload),
+  });
+
+  const updateAllQuantities = async () => {
+    if (!orderCatalog?.catalogs) return;
+
+    for (const catalog of orderCatalog.catalogs) {
+      for (const product of catalog.items) {
+        const qty = quantitiesRef.current[product.id] ?? product.quantity;
+        const payload: UpdateProductQuantityParams = {
+          member_external_id: authUser?.profile?.id || "",
+          catalog_product_id: product.catalog_product_id,
+          quantity: qty,
+        };
+
+        try {
+          await updateQuantityMutation.mutateAsync(payload);
+        } catch (err) {
+          console.error("Failed to update quantity", err);
+          return;
+        }
+      }
+    }
   };
+
+  useMNDisplayError({
+    error: deleteMutation.error || updateQuantityMutation.error,
+    isError: deleteMutation.isError || updateQuantityMutation.isError,
+    showUnexpectedErrorMessage: true,
+  });
+
+  const handleQuantityChange = (
+    id: number,
+    newValue: number,
+    catalogId: number
+  ) => {
+    updateQuantity(id, newValue, catalogId);
+  };
+
+  const computeTotalAmount = () => {
+    return products?.reduce((sum, product) => {
+      const qty = quantities[product.id] ?? product.quantity;
+      const price = product.unit_price;
+      return sum + qty * price;
+    }, 0);
+  };
+
+  const totalAmount = computeTotalAmount().toString();
 
   const renderOrderDate = () => {
     const valueKeyPair = {
@@ -62,10 +153,56 @@ const ProductFormDetails = () => {
     );
   };
 
+  const getDisplayQuantity = (productId: number, productQuantity: number) => {
+    const currentQty = quantities[productId];
+    return currentQty !== undefined ? currentQty : productQuantity;
+  };
+
+  useEffect(() => {
+    const currentQuantities = products.reduce((acc, product) => {
+      acc[product.id] = product.quantity;
+      return acc;
+    }, {} as Record<number, number>);
+
+    Object.entries(currentQuantities).forEach(([idStr, newQty]) => {
+      const id = Number(idStr);
+      const prevQty = prevProductQuantitiesRef.current[id];
+      const editedQty = quantities[id];
+
+      // If previous API qty exists, API qty changed, and user-edited qty differs, reset it
+      if (prevQty !== undefined && prevQty !== newQty && editedQty !== newQty) {
+        updateQuantity(id, newQty, brand?.catalog_id);
+      }
+    });
+
+    // Save current API quantities for next comparison
+    prevProductQuantitiesRef.current = currentQuantities;
+  }, [products, quantities, updateQuantity, brand?.catalog_id]);
+
+  useEffect(() => {
+    setTotalAmount(computeTotalAmount());
+  }, [quantities]);
+
+  useEffect(() => {
+    quantitiesRef.current = quantities;
+  }, [quantities]);
+
+  useEffect(() => {
+    const debouncedUpdate = debounce(() => {
+      updateAllQuantities();
+    }, 1000); // wait 1s after last quantity change
+
+    debouncedUpdate();
+
+    return () => {
+      debouncedUpdate.cancel();
+    };
+  }, [quantities]);
+
   return (
     <CardFormDetails className="product-form-details">
       <div className="mn-flex column gap-8">
-        {!isEditMode ? (
+        {!isEditMode && !isSummary ? (
           <ReferenceNumber
             refNo={order.refNo}
             orderType={order.type}
@@ -74,16 +211,16 @@ const ProductFormDetails = () => {
         ) : (
           <IonLabel className="mn-font-lg bold">Transaction Details</IonLabel>
         )}
-        {!isEditMode && (
+        {!isEditMode && !isSummary && (
           <div
-            className={`mn-status-container ${order.status.toLowerCase()} small`}
+            className={`mn-status-container ${order?.status?.toLowerCase()} small`}
           >
             {order.status}
           </div>
         )}
       </div>
 
-      {!isEditMode && (
+      {!isEditMode && !isSummary && (
         <div className="mn-flex column gap-8">
           <MNKeyValuePair
             keyText="Order Type:"
@@ -93,16 +230,23 @@ const ProductFormDetails = () => {
           {renderOrderDate()}
         </div>
       )}
+
       <div className="mn-flex column gap-16">
-        <IonLabel className="mn-text no-weight-16 bold">{order.brand}</IonLabel>
-        {order.products.map((product, index) => {
+        <IonLabel className="mn-text no-weight-16 bold">
+          {brand?.catalog_name}
+        </IonLabel>
+
+        {products.map((product, index) => {
           return (
             <div className="mn-flex row gap-12" key={index}>
-              <IonImg className="product-img" src={product.image} />
+              <IonImg
+                className="product-img"
+                src={product?.product_image_url}
+              />
 
               <div className="mn-flex column gap-16 mn-ellipsis w-full">
                 <IonLabel className="mn-text no-weight-14 mn-ellipsis">
-                  {product.label}
+                  {product?.product_name}
                 </IonLabel>
 
                 <div
@@ -112,7 +256,7 @@ const ProductFormDetails = () => {
                 >
                   <div className="mn-flex row gap-4 mn-ellipsis">
                     <IonLabel className="mn-text no-weight-14 bold highlight mn-ellipsis">
-                      {formatCurrency(product.amount)}
+                      {formatCurrency(product?.unit_price.toString())}
                     </IonLabel>
                   </div>
 
@@ -120,38 +264,49 @@ const ProductFormDetails = () => {
                     <MNKeyValuePair
                       keyText="Qty:"
                       className="no-ellipsis horizontal small"
-                      value={product.qty.toString()}
+                      value={getDisplayQuantity(
+                        product.id,
+                        product.quantity
+                      ).toString()}
                     />
                   )}
 
                   {isEditMode && (
                     <div className="mn-flex row gap-16 wrap">
                       <MNInputStepper
-                        key={index}
-                        value={quantities[index] ?? 1}
-                        onChange={(val) => handleQuantityChange(index, val)}
+                        key={product?.id}
+                        value={getDisplayQuantity(product.id, product.quantity)}
+                        onChange={(val) =>
+                          handleQuantityChange(
+                            product?.id,
+                            val,
+                            brand?.catalog_id
+                          )
+                        }
                       />
 
                       <MNButton
                         className="delete-btn ion-no-padding ion-no-margin"
                         color="medium"
                         fill="clear"
-                        // TODO:
                         onClick={() => {
                           showDialog({
                             hideCloseBtn: true,
                             dialogComponent: (
                               <RemoveItemDialog
-                                onConfirm={() => {
-                                  // TODO: Need API integration
-                                  // TODO: Should reflect the changes in the component
-                                  console.log("Removed");
-
-                                  showToast("success", {
-                                    message: "Item/s successfully removed.",
-                                    hideIcon: true,
+                                onConfirm={async () => {
+                                  await deleteMutation.mutateAsync({
+                                    id: product?.id,
+                                    deletedBy:
+                                      authUser?.profile?.personal?.email || "",
                                   });
-                                  hideDialog();
+                                  products.length === 1 &&
+                                    goTo(
+                                      ROUTES_URL.shop.viewBrand.replace(
+                                        ":id",
+                                        brand.catalog_id.toString()
+                                      )
+                                    );
                                 }}
                               />
                             ),
@@ -173,10 +328,10 @@ const ProductFormDetails = () => {
 
       <div className="mn-flex row gap-8 between total-amt">
         <IonLabel className="mn-text no-weight-14 bold">
-          {`Total ${order.products.length} item(s)`}
+          {`Total ${orderCatalog?.total_items} item(s)`}
         </IonLabel>
         <IonLabel className="mn-text no-weight-14 bold highlight">
-          {formatCurrency(order.total)}
+          {formatCurrency(totalAmount)}
         </IonLabel>
       </div>
     </CardFormDetails>
