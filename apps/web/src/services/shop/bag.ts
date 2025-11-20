@@ -27,7 +27,12 @@ export const getViewBag = async (params: {
     url.searchParams.append("catalog_id", String(params.catalog_id));
   }
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doGet({ url: url.toString(), headers });
 
   return response.data as ViewBagResponse;
@@ -37,7 +42,12 @@ export const removeBrandFromBag = async (
   payload: RemoveBrandRequest
 ): Promise<RemoveBrandResponse> => {
   const url = `${CUSTOMER_API_URL}/referral-bags/remove-catalog`;
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
 
   const response = await doPut({ url, headers, data: payload });
   const data = response.data as RemoveBrandResponse;
@@ -61,7 +71,12 @@ export const addToBag = async (
 ): Promise<AddToBagResponse> => {
   const url = `${CUSTOMER_API_URL}/referral-bags/add-to-bag`;
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doPost({ url: url, headers, data: { ...params } });
 
   return response.data as AddToBagResponse;
@@ -71,7 +86,12 @@ export const updateProductQuantity = async (
   payload: UpdateProductQuantityParams
 ): Promise<UpdateProductQuantityResponse> => {
   const url = `${CUSTOMER_API_URL}/referral-bags/update-quantity`;
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doPut({ url, headers, data: payload });
 
   return response.data as UpdateProductQuantityResponse;
