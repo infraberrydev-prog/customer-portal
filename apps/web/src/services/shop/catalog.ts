@@ -23,7 +23,12 @@ export const getCatalogList = async (
     }
   });
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doGet({ url: url.toString(), headers });
 
   return response.data as iApiResponse<CatalogsData>;
@@ -44,7 +49,12 @@ export const getProductList = async ({
     }
   });
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doGet({
     url: url.toString(),
     headers,
@@ -59,7 +69,9 @@ export const getProductDetails = async ({
   params: GetProductDetailsParams;
 }) => {
   const { catalogId, productId } = params;
-  const url = new URL(`${CUSTOMER_API_URL}/catalogs/${catalogId}/products/${productId}`);
+  const url = new URL(
+    `${CUSTOMER_API_URL}/catalogs/${catalogId}/products/${productId}`
+  );
 
   Object.entries(params || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== "") {
@@ -67,7 +79,12 @@ export const getProductDetails = async ({
     }
   });
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doGet({ url: url.toString(), headers });
   const apiData = response.data as iApiResponse<ProductDetailsData>;
   return apiData;
@@ -80,7 +97,12 @@ export const requestTraining = async ({
 }) => {
   const url = `${CUSTOMER_API_URL}/members/training/request`;
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doGet({
     url: url,
     headers,
@@ -97,7 +119,12 @@ export const unlockProductList = async ({
 }) => {
   const url = `${CUSTOMER_API_URL}/members/unlock-catalog`;
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doPost({
     url: url,
     headers,
