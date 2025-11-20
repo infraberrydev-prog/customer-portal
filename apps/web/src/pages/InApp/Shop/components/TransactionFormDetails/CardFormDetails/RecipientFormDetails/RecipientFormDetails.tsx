@@ -59,11 +59,15 @@ const RecipientFormDetails = ({
       )} ${formatToTitleCase(authUser?.profile?.personal?.lastName || "")}`;
       const currentAddress = authUser?.address?.currentAddress;
       const currentEmail = authUser?.profile?.personal?.email || "";
-      const fullAddress = `${currentAddress?.streetAddress || ""} ${
-        currentAddress?.barangay?.description || ""
-      } ${currentAddress?.cityMunicipality?.description || ""} ${
-        currentAddress?.province?.description || ""
-      } ${currentAddress?.zipCode || ""}`;
+      const fullAddress = [
+        currentAddress?.streetAddress,
+        currentAddress?.barangay?.description,
+        currentAddress?.cityMunicipality?.description,
+        currentAddress?.province?.description,
+        currentAddress?.zipCode,
+      ]
+        .filter(Boolean)
+        .join(" ");
 
       setFormFields({
         ...currentFields,
