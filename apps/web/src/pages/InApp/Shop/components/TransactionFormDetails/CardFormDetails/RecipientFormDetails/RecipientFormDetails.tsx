@@ -32,12 +32,14 @@ const RecipientFormDetails = ({
   if (!formContext) return null;
   const { control } = formContext;
 
-  const [mode, setFormFields, formFields] = useTransactionFormStore(
-    (store) => [store.mode, store.setFormFields, store.formFields],
+  const [order, mode, setFormFields, formFields] = useTransactionFormStore(
+    (store) => [store.order, store.mode, store.setFormFields, store.formFields],
     shallow
   );
 
   const isEditMode = mode === "edit";
+  const isSummary = mode === "summary";
+  const isViewMode = mode === "view";
   const formProps = useMemo(() => {
     return getFormProps();
   }, []);
@@ -110,7 +112,7 @@ const RecipientFormDetails = ({
         <MNKeyValuePair
           keyText="Full Name"
           className="recipient-data"
-          value={formFields.fullName}
+          value={isViewMode ? order.recipientName : formFields.fullName}
         />
       )}
 
@@ -120,7 +122,7 @@ const RecipientFormDetails = ({
         <MNKeyValuePair
           keyText="Email Address"
           className="recipient-data"
-          value={formFields.emailAddress}
+          value={isViewMode ? order.recipientEmail : formFields.emailAddress}
         />
       )}
 
@@ -128,15 +130,24 @@ const RecipientFormDetails = ({
         <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
       )}
 
-      {isEditMode
-        ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
-        : formFields.messageToRecipient && (
-            <MNKeyValuePair
-              keyText="Message"
-              className="recipient-data"
-              value={formFields.messageToRecipient}
-            />
-          )}
+      {isEditMode ? (
+        isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
+      ) : isGift && isSummary ? (
+        <MNKeyValuePair
+          keyText="Message"
+          className="recipient-data"
+          value={formFields.messageToRecipient}
+        />
+      ) : (
+        isViewMode &&
+        order.billingAddress && (
+          <MNKeyValuePair
+            keyText="Message"
+            className="recipient-data"
+            value={order.messageToRecipient}
+          />
+        )
+      )}
 
       <IonLabel className="mn-text no-weight-16 bold">
         Billing Information
@@ -155,7 +166,7 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Name"
             className="recipient-data"
-            value={formFields.billingInfoName}
+            value={isViewMode ? order.billingName : formFields.billingInfoName}
           />
         )}
         {isEditMode ? (
@@ -167,7 +178,11 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Email Address"
             className="recipient-data"
-            value={formFields.billingInfoEmailAddress}
+            value={
+              isViewMode
+                ? order.billingEmail
+                : formFields.billingInfoEmailAddress
+            }
           />
         )}
         {isEditMode ? (
@@ -179,7 +194,9 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Address"
             className="recipient-data"
-            value={formFields.billingInfoAddress}
+            value={
+              isViewMode ? order.billingAddress : formFields.billingInfoAddress
+            }
           />
         )}
       </div>

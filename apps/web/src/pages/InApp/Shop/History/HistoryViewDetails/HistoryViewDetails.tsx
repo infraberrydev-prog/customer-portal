@@ -14,7 +14,7 @@ const HistoryViewDetails = () => {
     <MNPageNavAnimation>
       <div className="history-view-details-container">
         <MNBackButton label="Back" />
-        <TransactionFormDetails refNo={Number(id)} />
+        <TransactionFormDetails refNo={id ?? ""} mode={"view"} />
       </div>
     </MNPageNavAnimation>
   );
