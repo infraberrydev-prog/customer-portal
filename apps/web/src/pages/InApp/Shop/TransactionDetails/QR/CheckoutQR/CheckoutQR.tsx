@@ -32,11 +32,14 @@ const CheckoutQR = () => {
         </div>
       </div>
       <div className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
-        <span>Reference Number</span>
-        <div className="checkout-qr-ref">{refParam}</div>
+        {refParam ? (
+          <div className="checkout-qr-ref">{`Ref#${refParam}`}</div>
+        ) : (
+          <span>Reference Number</span>
+        )}
         <div>
           {qrParam ? (
-            <img src={qrParam} alt="Checkout QR" />
+            <img src={qrParam} alt={refParam ? `Checkout QR - Ref#${refParam}` : "Checkout QR"} />
           ) : (
             <SampleCheckoutQR />
           )}

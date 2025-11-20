@@ -53,6 +53,8 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
 
   const isSummary = mode === "summary";
 
+  
+
   const updateQuantityMutation = useMutation({
     mutationFn: (payload: UpdateProductQuantityParams) =>
       updateProductQuantity(payload),
@@ -74,12 +76,12 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
           quantity: qty,
         };
 
-        try {
-          await updateQuantityMutation.mutateAsync(payload);
-        } catch (err) {
-          console.error("Failed to update quantity", err);
-          return;
-        }
+      try {
+        await updateQuantityMutation.mutateAsync(payload);
+      } catch (err) {
+        console.error("Failed to update quantity", err);
+        continue;
+      }
       }
     }
   };
@@ -92,11 +94,18 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
     mutationFn: createOrder,
     onSuccess: (data) => {
       setFormLoading(false);
-      const responseAmount = (data as unknown as { amount?: number }).amount;
-      const amountParam = ((responseAmount ?? totalAmount) as number).toString();
-      const refParam = data?.reference_number ?? "";
-      const altQr = (data?.sbc_qr_response as unknown as { qrcode?: string })?.qrcode;
-      const qrParam = data?.sbc_qr_response?.qrString ?? altQr ?? "";
+      type SbcQrResponse = {
+        qrcode?: string;
+      };
+      type ExtendedResponse = CreateOrderResponse & {
+        amount?: number;
+        sbc_qr_response?: SbcQrResponse;
+      };
+      const response = data as ExtendedResponse;
+      const responseAmount = typeof response.amount === "number" ? response.amount : undefined;
+      const amountParam = String(responseAmount ?? totalAmount ?? 0);
+      const refParam = response.reference_number || "";
+      const qrParam = response.sbc_qr_response?.qrcode || "";
       const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(amountParam)}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
       goTo(url);
     },
@@ -140,6 +149,8 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
     if (!onSubmit) return;
     onSubmit(submitCallback)();
   };
+
+  
 
   return (
     <div className={`transaction-action-bar ${breakpoint}`}>
@@ -218,6 +229,7 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
             ))
           )}
         </div>
+        
       </div>
 
       <div className="mn-flex row item-center gap-16">
