@@ -22,7 +22,8 @@ export const getOrderData = async (
   const headers: AxiosRequestHeaders = await getRequestHeaders(
     true,
     "authUser",
-    "authToken"
+    "authToken",
+    CUSTOMER_API_URL
   );
 
   const response = await doGet({
@@ -55,7 +56,12 @@ export const deleteOrder = async ({
   };
 
   const url = `${CUSTOMER_API_URL}/referral-bags/${id}`;
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
 
   const response = await doDelete({ url, headers, data });
 
@@ -71,7 +77,12 @@ export const createOrder = async (payload: CreateOrderRequest) => {
   const data = { ...payload };
   const url = `${CUSTOMER_API_URL}/referral-transactions/from-bag`;
 
-  const headers = await getRequestHeaders();
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
   const response = await doPost({ url, headers, data });
 
   const respData = response.data;
