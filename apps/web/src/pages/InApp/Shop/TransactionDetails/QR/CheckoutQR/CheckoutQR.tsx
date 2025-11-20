@@ -1,19 +1,18 @@
-import { DownloadIcon, QRPHSmall, SampleCheckoutQR } from "assets/index";
+import { DownloadIcon, QRPHSmall } from "assets/index";
 import "./CheckoutQR.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { formatCurrency } from "utils/lib/common";
-import { useLocation } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useRef } from "react";
 import html2canvas from "html2canvas";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
-  const location = useLocation();
-  const params = new URLSearchParams(location.search);
-  const amountParam = params.get("amount") || "0";
-  const refParam = params.get("ref") || "";
-  const qrParam = params.get("qr") || "";
+  const [searchParams] = useSearchParams();
+  const amountParam = searchParams.get("amount") || "0";
+  const refParam = searchParams.get("ref") || "";
+  const qrParam = searchParams.get("qr") || "";
   const qrCardRef = useRef<HTMLDivElement>(null);
 
   const handleSave = async () => {
@@ -46,18 +45,12 @@ const CheckoutQR = () => {
         </div>
       </div>
       <div ref={qrCardRef} className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
-        {refParam ? (
-          <div className="checkout-qr-ref">{`Ref#${refParam}`}</div>
+        {refParam && <div className="checkout-qr-ref">{`Ref#${refParam}`}</div>}
+        {qrParam ? (
+          <img src={qrParam} alt={refParam ? `Checkout QR - Ref#${refParam}` : "Checkout QR"} />
         ) : (
-          <span>Reference Number</span>
+          <div className="checkout-qr-noqr">No Available QR</div>
         )}
-        <div>
-          {qrParam ? (
-            <img src={qrParam} alt={refParam ? `Checkout QR - Ref#${refParam}` : "Checkout QR"} />
-          ) : (
-            <SampleCheckoutQR />
-          )}
-        </div>
       </div>
       <div className={`mn-flex checkout-qr-button ${breakpoint}`}>
         <MNButton className="save-qr-btn" fill="outline" onClick={handleSave}>
