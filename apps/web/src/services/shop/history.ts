@@ -19,7 +19,12 @@ export const getHistoryList = async ({
 }) => {
   const url = `${CUSTOMER_API_URL}/referral/history`;
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
 
   const response = await doGet({
     url,
@@ -38,7 +43,12 @@ export const getHistoryDetail = async ({
 }): Promise<HistoryDetailResponse> => {
   const url = `${CUSTOMER_API_URL}/referral/transaction-detail`;
 
-  const headers = await getRequestHeaders(true, "authUser", "authToken");
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
 
   const response = await doGet({
     url,
