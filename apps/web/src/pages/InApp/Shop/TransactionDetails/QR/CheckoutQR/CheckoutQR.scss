@@ -36,12 +36,28 @@
     padding: 16px;
     justify-content: center;
     align-items: center;
+    gap: 0;
     background-color: white;
+    .checkout-qr-ref {
+      font-size: 14px;
+      font-weight: 600;
+      color: #21272a;
+      text-align: center;
+      margin-bottom: 0;
+      line-height: 1.2;
+    }
 
     svg {
       max-width: 100%;
       height: auto;
       object-fit: contain;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0;
     }
     &.laptop,
     &.tablet {
