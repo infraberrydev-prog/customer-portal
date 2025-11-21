@@ -117,9 +117,8 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
       const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
         amountParam
       )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
-      goTo(url);
       cleanUpStore();
-      goTo(ROUTES_URL.shop.checkout);
+      goTo(url);
     },
     onError: () => {
       setFormLoading(false);
