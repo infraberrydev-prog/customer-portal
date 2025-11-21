@@ -60,7 +60,6 @@ const ProductFormDetails = () => {
   const { goTo } = useNavigateAnimation();
 
   const isEditMode = mode === "edit";
-  const isSummary = mode === "summary";
   const isView = mode === "view";
 
   const deleteMutation = useMutation({
@@ -278,18 +277,22 @@ const ProductFormDetails = () => {
                   </IonLabel>
                 </div>
 
-                {!isView && isSummary && (
+                {!isEditMode && (
                   <MNKeyValuePair
                     keyText="Qty:"
                     className="no-ellipsis horizontal small"
-                    value={getDisplayQuantity(
-                      product.id,
-                      product.quantity
-                    )?.toString()}
+                    value={
+                      isView
+                        ? product.quantity.toString()
+                        : getDisplayQuantity(
+                            product.id,
+                            product.quantity
+                          )?.toString()
+                    }
                   />
                 )}
 
-                {!isView && isEditMode && (
+                {isEditMode && (
                   <div className="mn-flex row gap-16 wrap">
                     <MNInputStepper
                       key={product.id}
@@ -330,14 +333,6 @@ const ProductFormDetails = () => {
                       <TrashIcon />
                     </MNButton>
                   </div>
-                )}
-
-                {isView && (
-                  <MNKeyValuePair
-                    keyText="Qty:"
-                    className="no-ellipsis horizontal small"
-                    value={product.quantity.toString()}
-                  />
                 )}
               </div>
             </div>
