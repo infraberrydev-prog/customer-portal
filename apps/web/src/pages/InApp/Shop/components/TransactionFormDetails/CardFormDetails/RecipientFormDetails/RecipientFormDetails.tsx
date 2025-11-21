@@ -40,6 +40,12 @@ const RecipientFormDetails = ({
   const isEditMode = mode === "edit";
   const isSummary = mode === "summary";
   const isViewMode = mode === "view";
+  const shouldShowMessage =
+    (isSummary && isGift) || (isViewMode && order.isGift);
+  const messageValue = isSummary
+    ? formFields.messageToRecipient
+    : order.messageToRecipient;
+
   const formProps = useMemo(() => {
     return getFormProps();
   }, []);
@@ -133,24 +139,15 @@ const RecipientFormDetails = ({
         <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
       )}
 
-      {isEditMode ? (
-        isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
-      ) : isGift && isSummary ? (
-        <MNKeyValuePair
-          keyText="Message"
-          className="recipient-data"
-          value={formFields.messageToRecipient}
-        />
-      ) : (
-        order.isGift &&
-        isViewMode && (
-          <MNKeyValuePair
-            keyText="Message"
-            className="recipient-data"
-            value={order.messageToRecipient}
-          />
-        )
-      )}
+      {isEditMode
+        ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
+        : shouldShowMessage && (
+            <MNKeyValuePair
+              keyText="Message"
+              className="recipient-data"
+              value={messageValue}
+            />
+          )}
 
       <IonLabel className="mn-text no-weight-16 bold">
         Billing Information

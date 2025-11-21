@@ -26,12 +26,12 @@ import { updateProductQuantity } from "services/shop/bag";
 import { UpdateProductQuantityParams } from "types/Shop/bag";
 
 interface ActionBarProps {
-  refNo?: number;
+  id?: number;
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
   isFormValid?: boolean;
 }
 
-const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
+const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
   const { authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -137,7 +137,7 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
       memberExternalId: authUser?.profile?.id || "",
       statusId: 1, // 1 for pending
       orderTypeId: data.checkGift === false ? 1 : 2, // 1 for referral, 2 for gift
-      catalogId: refNo ?? 0,
+      catalogId: id ?? 0,
       isGift: data.checkGift,
       message: data.messageToRecipient || null,
       recipientEmail: data.emailAddress,

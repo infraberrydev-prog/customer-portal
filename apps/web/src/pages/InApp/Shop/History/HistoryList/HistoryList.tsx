@@ -41,7 +41,7 @@ const HistoryList = () => {
   });
 
   const handleRedirectToViewDetails = (id: string) => {
-    goTo(ROUTES_URL.shop.historyViewDetails.replace(":id", id.toString()));
+    goTo(ROUTES_URL.shop.historyViewDetails.replace(":id", id));
   };
 
   // JSX

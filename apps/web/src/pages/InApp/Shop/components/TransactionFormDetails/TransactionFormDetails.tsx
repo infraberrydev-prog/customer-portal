@@ -25,7 +25,7 @@ import { HistoryDetailResponse } from "types/Shop/history";
 import { getHistoryDetail } from "services/shop/history";
 
 interface TransactionFormDetailsProps {
-  refNo: string;
+  id: string;
   mode?: TransactionMode;
 }
 
@@ -34,7 +34,7 @@ interface TransactionFormDetailsProps {
  * It is named "Transaction" to align with the screen header, which is labeled "Transaction Details".
  */
 const TransactionFormDetails = ({
-  refNo,
+  id,
   mode = "view",
 }: TransactionFormDetailsProps) => {
   const { authUser } = useAuthStore();
@@ -66,14 +66,14 @@ const TransactionFormDetails = ({
     isRefetching: isOrderRefetching,
     data: fetchedOrder,
   } = useQuery({
-    queryKey: [QUERY_KEY.getOrderData, refNo],
+    queryKey: [QUERY_KEY.getOrderData, id],
     queryFn: () =>
       getOrderData({
         member_external_id: authUser?.profile?.id || "",
-        catalog_id: Number(refNo),
+        catalog_id: Number(id),
         active_only: true,
       }),
-    enabled: !!Number(refNo),
+    enabled: !!Number(id),
   });
 
   const isOrderLoaded = !isOrderLoading && !isOrderRefetching;
@@ -83,12 +83,12 @@ const TransactionFormDetails = ({
     isRefetching: isHistoryDetailRefetching,
     data: fetchedDetail,
   } = useQuery<HistoryDetailResponse>({
-    queryKey: ["historyDetail", refNo],
+    queryKey: ["historyDetail", id],
     queryFn: () =>
       getHistoryDetail({
-        params: { referenceNumber: refNo },
+        params: { referenceNumber: id },
       }),
-    enabled: !!refNo && isOrderLoaded && !fetchedOrder,
+    enabled: !!id && isOrderLoaded && !fetchedOrder,
   });
 
   const isHistoryDetailLoaded =
@@ -141,7 +141,7 @@ const TransactionFormDetails = ({
         <ActionBar />
       ) : (
         <ActionBar
-          refNo={Number(refNo)}
+          id={Number(id)}
           onSubmit={handleSubmit}
           isFormValid={isValid}
         />
