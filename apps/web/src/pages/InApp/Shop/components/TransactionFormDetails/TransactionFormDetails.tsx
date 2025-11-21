@@ -13,7 +13,7 @@ import ActionBar from "./ActionBar/ActionBar";
 import ProductFormDetails from "./CardFormDetails/ProductFormDetails/ProductFormDetails";
 import RecipientFormDetails from "./CardFormDetails/RecipientFormDetails/RecipientFormDetails";
 import { TransactionForm } from "./form";
-import PendingBanner from "./PendingBanner/PendingBanner";
+// import PendingBanner from "./PendingBanner/PendingBanner";
 import {
   TransactionMode,
   useTransactionFormStore,
@@ -21,9 +21,11 @@ import {
 
 import "./TransactionFormDetails.scss";
 import { useAuthStore } from "stores/global/auth";
+import { HistoryDetailResponse } from "types/Shop/history";
+import { getHistoryDetail } from "services/shop/history";
 
 interface TransactionFormDetailsProps {
-  refNo: number;
+  id: string;
   mode?: TransactionMode;
 }
 
@@ -32,42 +34,68 @@ interface TransactionFormDetailsProps {
  * It is named "Transaction" to align with the screen header, which is labeled "Transaction Details".
  */
 const TransactionFormDetails = ({
-  refNo,
+  id,
   mode = "view",
 }: TransactionFormDetailsProps) => {
   const { authUser } = useAuthStore();
 
   const breakpoint = useBreakpoint();
-  const [setOrderCatalog, orderCatalog, setMode, formFields, setFormFields] =
-    useTransactionFormStore(
-      (store) => [
-        store.setOrderCatalog,
-        store.orderCatalog,
-        store.setMode,
-        store.formFields,
-        store.setFormFields,
-      ],
-      shallow
-    );
+  const [
+    setOrder,
+    order,
+    setOrderCatalog,
+    orderCatalog,
+    setMode,
+    formFields,
+    setFormFields,
+  ] = useTransactionFormStore(
+    (store) => [
+      store.setOrder,
+      store.order,
+      store.setOrderCatalog,
+      store.orderCatalog,
+      store.setMode,
+      store.formFields,
+      store.setFormFields,
+    ],
+    shallow
+  );
 
   const {
-    isLoading,
-    isRefetching,
+    isFetching: isOrderLoading,
+    isRefetching: isOrderRefetching,
     data: fetchedOrder,
   } = useQuery({
-    queryKey: [QUERY_KEY.getOrderData, refNo],
+    queryKey: [QUERY_KEY.getOrderData, id],
     queryFn: () =>
       getOrderData({
         member_external_id: authUser?.profile?.id || "",
-        catalog_id: refNo,
+        catalog_id: Number(id),
         active_only: true,
       }),
+    enabled: !!Number(id),
   });
 
-  const isDataLoaded = !isLoading && !isRefetching;
-  // const isFinishedOrder =
-  //   order.status === "Completed" || order.status === "Cancelled";
+  const isOrderLoaded = !isOrderLoading && !isOrderRefetching;
+
+  const {
+    isFetching: isHistoryDetailLoading,
+    isRefetching: isHistoryDetailRefetching,
+    data: fetchedDetail,
+  } = useQuery<HistoryDetailResponse>({
+    queryKey: ["historyDetail", id],
+    queryFn: () =>
+      getHistoryDetail({
+        params: { referenceNumber: id },
+      }),
+    enabled: !!id && isOrderLoaded && !fetchedOrder,
+  });
+
+  const isHistoryDetailLoaded =
+    !isHistoryDetailLoading && !isHistoryDetailRefetching;
+
   const isEditMode = mode === "edit";
+  const isSummary = mode === "summary";
 
   // For Edit mode only
   const useFormMethods = useForm<TransactionForm>({
@@ -93,49 +121,44 @@ const TransactionFormDetails = ({
     if (fetchedOrder) {
       setOrderCatalog(fetchedOrder);
     }
-  }, [fetchedOrder]);
+    if (fetchedDetail) {
+      setOrder(fetchedDetail.data);
+    }
+  }, [fetchedOrder, fetchedDetail]);
 
   // JSX
   const mainContent = (
     <div
       className={`transaction-form-details-container__contents ${breakpoint}`}
     >
-      {!isEditMode && /*order.status === "Pending" &&*/ <PendingBanner />}
+      {/* {!isEditMode && order.status === "Pending" && <PendingBanner />} */}
       <ProductFormDetails />
       <RecipientFormDetails
         isGift={watchCheckGiftField}
         resetField={resetField}
       />
-      {
-        // !isFinishedOrder ? (
-        //   <ActionBar />
-        // ) : (
-        isEditMode && (
-          <ActionBar
-            refNo={refNo}
-            onSubmit={handleSubmit}
-            isFormValid={isValid}
-          />
-        )
-        // )
-      }
+      {!isEditMode && !isSummary ? (
+        <ActionBar />
+      ) : (
+        <ActionBar
+          id={Number(id)}
+          onSubmit={handleSubmit}
+          isFormValid={isValid}
+        />
+      )}
     </div>
   );
 
   return (
     <div className="transaction-form-details-container">
-      {isDataLoaded && !isEmpty(orderCatalog) ? (
-        isEditMode ? (
-          <FormProvider {...useFormMethods}>{mainContent}</FormProvider>
-        ) : (
-          mainContent
-        ) // Loading UI
-      ) : !isDataLoaded ? (
+      {(isOrderLoaded && !isEmpty(orderCatalog)) ||
+      (isHistoryDetailLoaded && !isEmpty(order)) ? (
+        <FormProvider {...useFormMethods}>{mainContent}</FormProvider>
+      ) : isOrderLoading || isHistoryDetailLoading ? (
         <div className="center-spinner">
           <IonSpinner color="primary" />
         </div>
       ) : (
-        // Fallback for no order data fetched
         <p>No data</p>
       )}
     </div>

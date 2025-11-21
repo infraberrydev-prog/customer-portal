@@ -16,28 +16,32 @@ import SearchField from "./SearchField/SearchField";
 import "./HistoryList.scss";
 
 import { NoSearchResult } from "assets/index";
+import { useAuthStore } from "stores/global/auth";
 
 const HistoryList = () => {
+  const { authUser } = useAuthStore();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const { goTo } = useNavigateAnimation();
 
+  const memberExternalId = authUser?.profile?.id;
+
   const { data, isLoading } = useQuery({
-    queryKey: [QUERY_KEY.getHistoryList],
+    queryKey: [QUERY_KEY.getHistoryList, searchValue],
     queryFn: async () => {
       const fetchData = await getHistoryList({
-        searchValue,
+        params: {
+          memberExternalId: memberExternalId || "",
+          search: searchValue,
+        },
       });
-      if (fetchData) {
-        return fetchData;
-      } else {
-        return null;
-      }
+
+      return fetchData ?? null;
     },
     retry: 1,
   });
 
-  const handleRedirectToViewDetails = (id: number) => {
-    goTo(ROUTES_URL.shop.historyViewDetails.replace(":id", id.toString()));
+  const handleRedirectToViewDetails = (id: string) => {
+    goTo(ROUTES_URL.shop.historyViewDetails.replace(":id", id));
   };
 
   // JSX
@@ -50,7 +54,7 @@ const HistoryList = () => {
       );
     }
 
-    if (!data || data.length === 0) {
+    if (!data || data.data.length === 0) {
       if (searchValue) {
         return (
           <div className="mn-flex gap-8 column loa-no-data">
@@ -74,24 +78,24 @@ const HistoryList = () => {
 
     return (
       <div className="mn-flex gap-16 column history-card-list">
-        {data?.map((item, index) => (
+        {data?.data.map((item, index) => (
           <MNButton
             key={index}
             className="history-card-button"
             fill="outline"
             onClick={() => {
-              handleRedirectToViewDetails(item.refNo);
+              handleRedirectToViewDetails(item.referenceNumber);
             }}
           >
             <div className="history-card-button-contents">
               <div className="history-card-button-contents__column">
                 <ReferenceNumber
-                  refNo={item.refNo}
-                  orderType={item.orderType}
+                  refNo={item.referenceNumber}
+                  orderType={item.isGift ? 2 : 1}
                   customClass="mn-text no-weight-16 bold no-ellipsis"
                 />
                 <IonLabel className="mn-key-text-no-weight regular">
-                  {item.brand}
+                  {item.catalog}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight regular">
                   {item.recipientName}
@@ -107,7 +111,7 @@ const HistoryList = () => {
                   {item.status}
                 </IonLabel>
                 <IonLabel className="mn-key-text-no-weight bold text-highlight">
-                  {formatCurrency(item.total)}
+                  {formatCurrency(item.total.toString())}
                 </IonLabel>
               </div>
             </div>

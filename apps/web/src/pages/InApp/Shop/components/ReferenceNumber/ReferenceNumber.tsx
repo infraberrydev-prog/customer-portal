@@ -4,8 +4,8 @@ import { GiftIcon, TagIcon } from "assets/index";
 import "./ReferenceNumber.scss";
 
 interface ReferenceNumberProps {
-  refNo: number;
-  orderType: number;
+  refNo: string;
+  orderType: 1 | 2;
   customClass?: string;
 }
 
@@ -17,7 +17,7 @@ const ReferenceNumber = ({
   return (
     <IonLabel className={`shop__ref-number-label mn-ellipsis ${customClass}`}>
       <span className="shop__ref-number-icon">
-        {orderType === 0 ? <TagIcon /> : <GiftIcon />}
+        {orderType === 1 ? <TagIcon /> : <GiftIcon />}
       </span>
       <span className="mn-ellipsis">{`#${refNo}`}</span>
     </IonLabel>
