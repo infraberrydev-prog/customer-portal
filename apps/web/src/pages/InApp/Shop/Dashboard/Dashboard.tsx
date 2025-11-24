@@ -25,7 +25,7 @@ const Dashboard = () => {
     setFailedFrames((prev) => (prev.includes(index) ? prev : [...prev, index]));
   };
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: [
       QUERY_KEY.getDashboardUrls,
       authUser?.profile.id,
@@ -43,6 +43,33 @@ const Dashboard = () => {
     setLoadedFrames([]);
   }, [data]);
 
+  useEffect(() => {
+    if (!data?.expiresAt) return;
+
+    const now = new Date();
+    const expiry = new Date(data.expiresAt);
+
+    const bufferMs = 60 * 1000;
+
+    const msUntilExpiry = expiry.getTime() - now.getTime();
+
+    if (msUntilExpiry <= bufferMs) {
+      // If expired or about to expire soon, delay refetch by buffer to avoid rapid loops
+      const timer = setTimeout(() => {
+        refetch();
+      }, bufferMs);
+
+      return () => clearTimeout(timer);
+    }
+
+    // Normal timer to refetch at expiry time minus buffer
+    const timer = setTimeout(() => {
+      refetch();
+    }, msUntilExpiry - bufferMs);
+
+    return () => clearTimeout(timer);
+  }, [data, refetch]);
+
   return (
     <div className="shop-dashboard-container">
       {isLoading ? (
@@ -50,7 +77,7 @@ const Dashboard = () => {
           <IonSpinner color="primary" />
         </div>
       ) : !isEmpty(data) && data ? (
-        data.map((url, i) => (
+        data?.embedUrls?.map((url: string, i: number) => (
           <div className="iframe-container" key={i}>
             {!loadedFrames.includes(i) ? (
               <IonSpinner color="primary" className="loaded" key={i} />
