@@ -28,6 +28,7 @@ import { UpdateProductQuantityParams } from "types/Shop/bag";
 import { updateProductQuantity } from "services/shop/bag";
 import { debounce } from "lodash";
 import { DisplayProduct } from "types/Shop/order";
+import { useFormsStore } from "stores/global/forms";
 
 const ProductFormDetails = () => {
   const [
@@ -58,6 +59,7 @@ const ProductFormDetails = () => {
   const { showDialog, hideDialog } = useMNDialogStore();
   const queryClient = useQueryClient();
   const { goTo } = useNavigateAnimation();
+  const { setFormLoading } = useFormsStore();
 
   const isEditMode = mode === "edit";
   const isView = mode === "view";
@@ -76,6 +78,10 @@ const ProductFormDetails = () => {
         hideIcon: true,
       });
       hideDialog();
+      setFormLoading(false);
+    },
+    onError: () => {
+      setFormLoading(false);
     },
   });
 
@@ -312,6 +318,7 @@ const ProductFormDetails = () => {
                           dialogComponent: (
                             <RemoveItemDialog
                               onConfirm={async () => {
+                                setFormLoading(true);
                                 await deleteMutation.mutateAsync({
                                   id: product.id,
                                   deletedBy:
