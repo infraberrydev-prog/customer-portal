@@ -79,6 +79,7 @@
   
     .mdeflex-other-card {
       overflow: hidden;
+      max-height: 150px;
       &::part(image) {
         object-fit: fill;
         border-radius: 10px;

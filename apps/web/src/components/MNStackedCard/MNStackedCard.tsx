@@ -14,8 +14,8 @@ import MNViewCardDetails from "./MNViewCardDetails/MNViewCardDetails";
 export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard" | "ReferralCard";
 export interface iMNStackedCardDetails {
   type: CardTypes;
-  frontSrc?: string;
-  backSrc?: string;
+  frontIdUrl?: string;
+  backIdUrl?: string;
   idNumber?: string;
   idCardType?: string;
   brandName?: string;

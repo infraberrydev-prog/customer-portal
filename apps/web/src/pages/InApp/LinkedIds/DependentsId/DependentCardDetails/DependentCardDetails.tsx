@@ -10,18 +10,18 @@ import {
   personCircleOutline,
 } from "ionicons/icons";
 import { MedilinkSmallLogo, MediflexWatermark, SiteLogo } from "assets/index";
-import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
-import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
-import CardFrontView from "./CardFrontView/CardFrontView";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberDependentsStore } from "../useDependentsStore";
 import { isEmpty } from "lodash";
-import { iMNStackedCardDetails } from "../../../../../components/MNStackedCard/MNStackedCard";
+import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
 import { maskNumber, formatCardNumber } from "utils/lib/common";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { DEMO_THUMBNAIL, IS_DEMO } from "types/Global/constants";
+import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
+import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
+import CardFrontView from "./CardFrontView/CardFrontView";
 
 export interface iDependentCardThumbnail extends iMNStackedCardDetails {
   data?: MemberDataForm;
@@ -218,12 +218,12 @@ const DependentCardDetails = ({
                   </>
                 )}
               </div>
-            ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
+            ) : card.frontIdUrl && !isEmpty(card.frontIdUrl) ? (
               <IonImg
                 className={`mn-mdeflex-other-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
                 }`}
-                src={card.frontSrc}
+                src={card.frontIdUrl}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
                 }}
