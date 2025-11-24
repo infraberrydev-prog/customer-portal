@@ -8,9 +8,7 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import Logo from "assets/logo.svg";
 import isEmpty from "lodash/isEmpty";
 import ROUTES_URL from "routes/constants/routes";
-import { IS_DEMO } from "types/Global/constants";
-
-const APP_URL = import.meta.env.VITE_APP_URL;
+import { IS_DEMO, APP_URL } from "types/Global/constants";
 
 const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   return (
