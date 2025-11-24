@@ -104,7 +104,7 @@ const TransactionFormDetails = ({
       }),
     retry: 0,
     refetchOnWindowFocus: false,
-    enabled: !!id,
+    enabled: !!id && isOrderLoaded && !fetchedOrder,
   });
 
   const isHistoryDetailLoaded =

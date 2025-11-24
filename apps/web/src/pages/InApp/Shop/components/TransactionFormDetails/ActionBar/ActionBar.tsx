@@ -131,7 +131,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     },
   });
 
-  const cancelOrderMutation = useMutation({
+  const cancelTransactionMutation = useMutation({
     mutationFn: ({ id }: { id: number }) => cancelTransaction({ id }),
     onSuccess: () => {
       showToast("success", {
@@ -149,12 +149,12 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     isError:
       createOrderMutation.isError ||
       updateQuantityMutation.isError ||
-      cancelOrderMutation.isError,
+      cancelTransactionMutation.isError,
 
     error:
       createOrderMutation.error ||
       updateQuantityMutation.error ||
-      cancelOrderMutation.error,
+      cancelTransactionMutation.error,
   });
 
   const submitCallback = async (data: TransactionForm) => {
@@ -225,7 +225,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
                       <CancelConfirmationDialog
                         onConfirm={() => {
                           if (order.transactionID) {
-                            cancelOrderMutation.mutate({
+                            cancelTransactionMutation.mutate({
                               id: order.transactionID,
                             });
                           }
