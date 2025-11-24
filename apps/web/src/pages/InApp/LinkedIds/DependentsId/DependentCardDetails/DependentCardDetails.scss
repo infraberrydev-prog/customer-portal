@@ -205,24 +205,25 @@
         justify-content: center;
         align-items: center;
         flex-direction: column;
+        overflow: hidden;
+        margin-top: 3px;
         .e-signature-cntr {
           display: flex;
           justify-content: flex-end;
           flex-direction: column;
-          margin-bottom: 10px;
           position: relative;
           align-items: center;
-          height: 50px;
+          height: 40px;
           .e-sign-photo {
-            width: 100px;
+            height: 100%;
             position: absolute;
-            top: 20%;
           }
           .e-sign-label {
             position: relative;
             color: #666668;
             font-weight: 400;
             font-size: 12px;
+            line-height: 16px;
           }
         }
 
