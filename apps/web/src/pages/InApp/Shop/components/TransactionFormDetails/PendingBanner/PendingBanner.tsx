@@ -1,16 +1,16 @@
 import { IonIcon } from "@ionic/react";
 import { warningOutline } from "ionicons/icons";
-import { shallow } from "zustand/shallow";
+// import { shallow } from "zustand/shallow";
 
 import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
 
 import TransactionTimer from "../../TransactionTimer/TransactionTimer";
-import { useTransactionFormStore } from "../transactionFormStore";
+// import { useTransactionFormStore } from "../transactionFormStore";
 
 import "./PendingBanner.scss";
 
 const PendingBanner = () => {
-  const [order] = useTransactionFormStore((store) => [store.order], shallow);
+  // const [order] = useTransactionFormStore((store) => [store.order], shallow);
 
   return (
     <div className="pending-banner-container">
@@ -19,7 +19,7 @@ const PendingBanner = () => {
         message={
           <>
             You haven’t completed the checkout process for this item/s. Order
-            will close in <TransactionTimer cooldownTime={order.timer} />
+            will close in <TransactionTimer cooldownTime={300} />
           </>
         }
         status="warning"

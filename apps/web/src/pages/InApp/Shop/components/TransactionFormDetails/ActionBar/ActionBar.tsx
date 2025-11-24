@@ -26,34 +26,41 @@ import { updateProductQuantity } from "services/shop/bag";
 import { UpdateProductQuantityParams } from "types/Shop/bag";
 
 interface ActionBarProps {
-  refNo?: number;
+  id?: number;
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
   isFormValid?: boolean;
 }
 
-const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
+const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
   const { authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
-  const [order, totalAmount, setMode, mode, orderCatalog, quantities] =
-    useTransactionFormStore(
-      (store) => [
-        store.order,
-        store.totalAmount,
-        store.setMode,
-        store.mode,
-        store.orderCatalog,
-        store.quantities,
-      ],
-      shallow
-    );
+  const [
+    order,
+    totalAmount,
+    setMode,
+    mode,
+    orderCatalog,
+    quantities,
+    cleanUpStore,
+  ] = useTransactionFormStore(
+    (store) => [
+      store.order,
+      store.totalAmount,
+      store.setMode,
+      store.mode,
+      store.orderCatalog,
+      store.quantities,
+      store.cleanUpStore,
+    ],
+    shallow
+  );
   const breakpoint = useBreakpoint();
 
   const isSummary = mode === "summary";
-
-  
+  const isView = mode === "view";
 
   const updateQuantityMutation = useMutation({
     mutationFn: (payload: UpdateProductQuantityParams) =>
@@ -76,12 +83,12 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
           quantity: qty,
         };
 
-      try {
-        await updateQuantityMutation.mutateAsync(payload);
-      } catch (err) {
-        console.error("Failed to update quantity", err);
-        continue;
-      }
+        try {
+          await updateQuantityMutation.mutateAsync(payload);
+        } catch (err) {
+          console.error("Failed to update quantity", err);
+          continue;
+        }
       }
     }
   };
@@ -102,11 +109,15 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
         sbc_qr_response?: SbcQrResponse;
       };
       const response = data as ExtendedResponse;
-      const responseAmount = typeof response.amount === "number" ? response.amount : undefined;
+      const responseAmount =
+        typeof response.amount === "number" ? response.amount : undefined;
       const amountParam = String(responseAmount ?? totalAmount ?? 0);
       const refParam = response.reference_number || "";
       const qrParam = response.sbc_qr_response?.qrcode || "";
-      const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(amountParam)}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+      const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
+        amountParam
+      )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+      cleanUpStore();
       goTo(url);
     },
     onError: () => {
@@ -126,7 +137,7 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
       memberExternalId: authUser?.profile?.id || "",
       statusId: 1, // 1 for pending
       orderTypeId: data.checkGift === false ? 1 : 2, // 1 for referral, 2 for gift
-      catalogId: refNo ?? 0,
+      catalogId: id ?? 0,
       isGift: data.checkGift,
       message: data.messageToRecipient || null,
       recipientEmail: data.emailAddress,
@@ -150,20 +161,20 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
     onSubmit(submitCallback)();
   };
 
-  
-
   return (
     <div className={`transaction-action-bar ${breakpoint}`}>
       <div className="mn-flex row end item-center gap-8 wrap no-shrink">
         <div className="mn-flex row end item-center gap-8">
           <IonLabel className="mn-text no-weight-16 medium">Total:</IonLabel>
           <IonLabel className="mn-text no-weight-16 bold highlight">
-            {formatCurrency(totalAmount.toString())}
+            {formatCurrency(
+              isView ? order?.totalPrice?.toString() : totalAmount.toString()
+            )}
           </IonLabel>
         </div>
 
         <div className="mn-flex row end item-center gap-8">
-          {order.status === "Pending" ? (
+          {order.status === "Pending" && isView ? (
             <>
               <MNButton
                 size="small"
@@ -229,12 +240,11 @@ const ActionBar = ({ refNo, onSubmit, isFormValid }: ActionBarProps) => {
             ))
           )}
         </div>
-        
       </div>
 
       <div className="mn-flex row item-center gap-16">
         <IonImg src={qrphImg} />
-        <IonLabel className="mn-key-text info">
+        <IonLabel className={`mn-key-text info ${breakpoint}`}>
           A QR code will be generated. Open your bank or e-wallet app, scan the
           code, and complete your payment.
         </IonLabel>

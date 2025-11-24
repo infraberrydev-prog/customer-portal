@@ -32,17 +32,24 @@ const RecipientFormDetails = ({
   if (!formContext) return null;
   const { control } = formContext;
 
-  const [mode, setFormFields, formFields] = useTransactionFormStore(
-    (store) => [store.mode, store.setFormFields, store.formFields],
+  const [order, mode, setFormFields, formFields] = useTransactionFormStore(
+    (store) => [store.order, store.mode, store.setFormFields, store.formFields],
     shallow
   );
 
   const isEditMode = mode === "edit";
+  const isSummary = mode === "summary";
+  const isViewMode = mode === "view";
+  const shouldShowMessage =
+    (isSummary && isGift) || (isViewMode && order.isGift);
+  const messageValue = isSummary
+    ? formFields.messageToRecipient
+    : order.messageToRecipient;
+
   const formProps = useMemo(() => {
     return getFormProps();
   }, []);
 
-  const checkGift = useWatch({ control, name: "checkGift" });
   const billToSelf = useWatch({ control, name: "billToSelf" });
   const prevBillToSelfRef = useRef<boolean>(false);
 
@@ -57,11 +64,15 @@ const RecipientFormDetails = ({
       )} ${formatToTitleCase(authUser?.profile?.personal?.lastName || "")}`;
       const currentAddress = authUser?.address?.currentAddress;
       const currentEmail = authUser?.profile?.personal?.email || "";
-      const fullAddress = `${currentAddress?.streetAddress || ""} ${
-        currentAddress?.barangay?.description || ""
-      } ${currentAddress?.cityMunicipality?.description || ""} ${
-        currentAddress?.province?.description || ""
-      } ${currentAddress?.zipCode || ""}`;
+      const fullAddress = [
+        currentAddress?.streetAddress,
+        currentAddress?.barangay?.description,
+        currentAddress?.cityMunicipality?.description,
+        currentAddress?.province?.description,
+        currentAddress?.zipCode,
+      ]
+        .filter(Boolean)
+        .join(" ");
 
       setFormFields({
         ...currentFields,
@@ -89,14 +100,14 @@ const RecipientFormDetails = ({
       resetField("billingInfoAddress", { defaultValue: "" });
     }
 
-    if (!checkGift && billToSelf) {
+    if (!isGift && billToSelf) {
       // Uncheck "Bill to Self" if product is no longer a gift
       setFormFields({ ...currentFields, billToSelf: false });
       resetField("billToSelf", { defaultValue: false });
     }
 
     prevBillToSelfRef.current = billToSelf;
-  }, [billToSelf, checkGift, authUser, resetField, setFormFields]);
+  }, [billToSelf, isGift, authUser, resetField, setFormFields]);
 
   return (
     <CardFormDetails className="gap-16 recipient-form-details">
@@ -110,7 +121,7 @@ const RecipientFormDetails = ({
         <MNKeyValuePair
           keyText="Full Name"
           className="recipient-data"
-          value={formFields.fullName}
+          value={isViewMode ? order.recipientName : formFields.fullName}
         />
       )}
 
@@ -120,21 +131,21 @@ const RecipientFormDetails = ({
         <MNKeyValuePair
           keyText="Email Address"
           className="recipient-data"
-          value={formFields.emailAddress}
+          value={isViewMode ? order.recipientEmail : formFields.emailAddress}
         />
       )}
 
-      {(isEditMode || (!isEditMode && checkGift)) && (
+      {(isEditMode || (!isEditMode && isGift)) && (
         <MNFormCheckbox {...formProps.checkGiftField} disabled={!isEditMode} />
       )}
 
       {isEditMode
         ? isGift && <MNFormTextArea {...formProps.messageToRecipientField} />
-        : formFields.messageToRecipient && (
+        : shouldShowMessage && (
             <MNKeyValuePair
               keyText="Message"
               className="recipient-data"
-              value={formFields.messageToRecipient}
+              value={messageValue}
             />
           )}
 
@@ -155,7 +166,7 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Name"
             className="recipient-data"
-            value={formFields.billingInfoName}
+            value={isViewMode ? order.billingName : formFields.billingInfoName}
           />
         )}
         {isEditMode ? (
@@ -167,7 +178,11 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Email Address"
             className="recipient-data"
-            value={formFields.billingInfoEmailAddress}
+            value={
+              isViewMode
+                ? order.billingEmail
+                : formFields.billingInfoEmailAddress
+            }
           />
         )}
         {isEditMode ? (
@@ -179,7 +194,9 @@ const RecipientFormDetails = ({
           <MNKeyValuePair
             keyText="Address"
             className="recipient-data"
-            value={formFields.billingInfoAddress}
+            value={
+              isViewMode ? order.billingAddress : formFields.billingInfoAddress
+            }
           />
         )}
       </div>

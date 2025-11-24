@@ -1,7 +1,7 @@
 import "./LoginCredentials.scss";
 import "swiper/css";
 import { useEffect, useRef, useState } from "react";
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { SiteLogo } from "assets/index";
 import { shallow } from "zustand/shallow";
 import { AxiosError } from "axios";
@@ -21,6 +21,7 @@ import { useLoginStore } from "../LogIn/useLoginStore";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 import { LoginCredentialsData } from "types/User/users";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useSwiperAutoHeight } from "utils/hooks/useSwiperHelpers";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -44,6 +45,11 @@ const LoginCredentials = () => {
   const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
   const [loginCredentialsData, setLoginCredentialsData] =
     useState<null | LoginCredentialsData>(null);
+
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
+  useSwiperAutoHeight(swiperInstance);
 
   // TODO: refactor this - use swiper, follow the login of Login, if submit should slide to OTP screen
   useEffect(() => {
@@ -133,6 +139,7 @@ const LoginCredentials = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             {!isOona && <SiteLogo className="login-credentials-form-logo" />}
             <SwiperSlide>

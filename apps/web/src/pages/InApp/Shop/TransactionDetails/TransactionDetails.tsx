@@ -25,7 +25,7 @@ const TransactionDetails = () => {
           label="Back"
           onClick={mode === "summary" ? () => setMode("edit") : undefined}
         />
-        <TransactionFormDetails refNo={Number(id)} mode="edit" />
+        <TransactionFormDetails id={id ?? ""} mode="edit" />
       </div>
     </MNPageNavAnimation>
   );

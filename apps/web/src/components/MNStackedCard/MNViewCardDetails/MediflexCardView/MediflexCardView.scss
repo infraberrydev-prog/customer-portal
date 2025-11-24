@@ -52,7 +52,7 @@
           object-position: center;
 
           &.default {
-            color: #DCDEE2;
+            color: #dcdee2;
           }
         }
         .mn-vcd-watermark {
@@ -72,7 +72,7 @@
       gap: 10px;
       margin-top: 15px;
       justify-content: center;
-      
+
       .mn-vcd-personal-card-info {
         display: flex;
         flex-direction: column;
@@ -95,7 +95,7 @@
           display: flex;
           align-items: center;
           gap: 10px;
-        
+
           .mn-vcd-member-eye-icon {
             cursor: pointer;
           }
@@ -106,9 +106,9 @@
           font-weight: 400;
           font-size: 12px;
         }
-      }      
+      }
     }
-      
+
     .mn-vcd-body {
       position: relative;
       display: flex;
@@ -120,13 +120,41 @@
       border: 1px solid #d6d7d8;
       box-shadow: 0px 5px 5px #e8e8e8;
       margin-top: 15px;
-      
+
       .mn-vcd-qr-card {
         display: flex;
         justify-content: center;
         margin-bottom: 15px;
       }
-    } 
+    }
+  }
+
+  .verification-cntr {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    margin-top: 3px;
+    .e-signature-cntr {
+      display: flex;
+      justify-content: flex-end;
+      flex-direction: column;
+      position: relative;
+      align-items: center;
+      height: 40px;
+      .e-sign-photo {
+        height: 100%;
+        position: absolute;
+      }
+      .e-sign-label {
+        position: relative;
+        color: #666668;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
   }
 
   // Back View
@@ -168,7 +196,7 @@
           font-weight: 400;
           font-size: 12px;
         }
-      
+
         .mn-key-value {
           color: #1f2328;
           font-weight: 600;
@@ -184,7 +212,7 @@
         width: 255px;
       }
     }
-    
+
     .sign-back-cntr {
       .e-signature-cntr {
         .e-sign-label {
@@ -197,7 +225,7 @@
           margin-bottom: -15px;
           width: 29px;
         }
-    
+
         .e-sign-name {
           color: #1f2328;
           font-size: 14px;

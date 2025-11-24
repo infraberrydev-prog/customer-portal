@@ -27,6 +27,7 @@ import ROUTES_URL from "routes/constants/routes";
 import { UpdateProductQuantityParams } from "types/Shop/bag";
 import { updateProductQuantity } from "services/shop/bag";
 import { debounce } from "lodash";
+import { DisplayProduct } from "types/Shop/order";
 
 const ProductFormDetails = () => {
   const [
@@ -59,7 +60,7 @@ const ProductFormDetails = () => {
   const { goTo } = useNavigateAnimation();
 
   const isEditMode = mode === "edit";
-  const isSummary = mode === "summary";
+  const isView = mode === "view";
 
   const deleteMutation = useMutation({
     mutationFn: deleteOrder,
@@ -127,7 +128,7 @@ const ProductFormDetails = () => {
     }, 0);
   };
 
-  const totalAmount = computeTotalAmount().toString();
+  const totalAmount = computeTotalAmount()?.toString();
 
   const renderOrderDate = () => {
     const valueKeyPair = {
@@ -157,6 +158,27 @@ const ProductFormDetails = () => {
     const currentQty = quantities[productId];
     return currentQty !== undefined ? currentQty : productQuantity;
   };
+
+  const displayProducts: DisplayProduct[] = isView
+    ? (order.productList ?? []).map((p, index) => ({
+        id: index,
+        name: p.name,
+        imageUrl: p.imageUrl,
+        unitPrice: p.amount,
+        quantity: p.quantity,
+      }))
+    : products.map((p) => ({
+        id: p.id,
+        name: p.product_name,
+        imageUrl: p.product_image_url,
+        unitPrice: p.unit_price,
+        quantity: p.quantity,
+      }));
+
+  const totalQuantity = displayProducts.reduce((sum, product) => {
+    const qty = quantities[product.id] ?? product.quantity;
+    return sum + qty;
+  }, 0);
 
   useEffect(() => {
     const currentQuantities = products.reduce((acc, product) => {
@@ -202,16 +224,16 @@ const ProductFormDetails = () => {
   return (
     <CardFormDetails className="product-form-details">
       <div className="mn-flex column gap-8">
-        {!isEditMode && !isSummary ? (
+        {isView ? (
           <ReferenceNumber
-            refNo={order.refNo}
-            orderType={order.type}
+            refNo={order?.referenceNumber?.toString()}
+            orderType={order.isGift ? 2 : 1}
             customClass="mn-font-lg bold"
           />
         ) : (
           <IonLabel className="mn-font-lg bold">Transaction Details</IonLabel>
         )}
-        {!isEditMode && !isSummary && (
+        {isView && (
           <div
             className={`mn-status-container ${order?.status?.toLowerCase()} small`}
           >
@@ -220,12 +242,12 @@ const ProductFormDetails = () => {
         )}
       </div>
 
-      {!isEditMode && !isSummary && (
+      {isView && (
         <div className="mn-flex column gap-8">
           <MNKeyValuePair
             keyText="Order Type:"
             className="no-ellipsis horizontal"
-            value={order.type === 0 ? "Referral" : "Gift"}
+            value={order.isGift ? "Gift" : "Referral"}
           />
           {renderOrderDate()}
         </div>
@@ -233,105 +255,101 @@ const ProductFormDetails = () => {
 
       <div className="mn-flex column gap-16">
         <IonLabel className="mn-text no-weight-16 bold">
-          {brand?.catalog_name}
+          {isView ? order.catalog : brand?.catalog_name}
         </IonLabel>
+        {displayProducts.map((product) => (
+          <div className="mn-flex row gap-12" key={product.id}>
+            <IonImg className="product-img" src={product.imageUrl} />
 
-        {products.map((product, index) => {
-          return (
-            <div className="mn-flex row gap-12" key={index}>
-              <IonImg
-                className="product-img"
-                src={product?.product_image_url}
-              />
+            <div className="mn-flex column gap-16 mn-ellipsis w-full">
+              <IonLabel className="mn-text no-weight-14 mn-ellipsis">
+                {product.name}
+              </IonLabel>
 
-              <div className="mn-flex column gap-16 mn-ellipsis w-full">
-                <IonLabel className="mn-text no-weight-14 mn-ellipsis">
-                  {product?.product_name}
-                </IonLabel>
-
-                <div
-                  className={`mn-flex ${
-                    isEditMode ? "row wrap between" : "column"
-                  } gap-4 w-full`}
-                >
-                  <div className="mn-flex row gap-4 mn-ellipsis">
-                    <IonLabel className="mn-text no-weight-14 bold highlight mn-ellipsis">
-                      {formatCurrency(product?.unit_price.toString())}
-                    </IonLabel>
-                  </div>
-
-                  {!isEditMode && (
-                    <MNKeyValuePair
-                      keyText="Qty:"
-                      className="no-ellipsis horizontal small"
-                      value={getDisplayQuantity(
-                        product.id,
-                        product.quantity
-                      ).toString()}
-                    />
-                  )}
-
-                  {isEditMode && (
-                    <div className="mn-flex row gap-16 wrap">
-                      <MNInputStepper
-                        key={product?.id}
-                        value={getDisplayQuantity(product.id, product.quantity)}
-                        onChange={(val) =>
-                          handleQuantityChange(
-                            product?.id,
-                            val,
-                            brand?.catalog_id
-                          )
-                        }
-                      />
-
-                      <MNButton
-                        className="delete-btn ion-no-padding ion-no-margin"
-                        color="medium"
-                        fill="clear"
-                        onClick={() => {
-                          showDialog({
-                            hideCloseBtn: true,
-                            dialogComponent: (
-                              <RemoveItemDialog
-                                onConfirm={async () => {
-                                  await deleteMutation.mutateAsync({
-                                    id: product?.id,
-                                    deletedBy:
-                                      authUser?.profile?.personal?.email || "",
-                                  });
-                                  products.length === 1 &&
-                                    goTo(
-                                      ROUTES_URL.shop.viewBrand.replace(
-                                        ":id",
-                                        brand.catalog_id.toString()
-                                      )
-                                    );
-                                }}
-                              />
-                            ),
-                          });
-                        }}
-                      >
-                        <TrashIcon />
-                      </MNButton>
-                    </div>
-                  )}
+              <div
+                className={`mn-flex ${
+                  isEditMode ? "row wrap between" : "column"
+                } gap-4 w-full`}
+              >
+                <div className="mn-flex row gap-4 mn-ellipsis">
+                  <IonLabel className="mn-text no-weight-14 bold highlight mn-ellipsis">
+                    {formatCurrency(product.unitPrice.toString())}
+                  </IonLabel>
                 </div>
+
+                {!isEditMode && (
+                  <MNKeyValuePair
+                    keyText="Qty:"
+                    className="no-ellipsis horizontal small"
+                    value={
+                      isView
+                        ? product.quantity.toString()
+                        : getDisplayQuantity(
+                            product.id,
+                            product.quantity
+                          )?.toString()
+                    }
+                  />
+                )}
+
+                {isEditMode && (
+                  <div className="mn-flex row gap-16 wrap">
+                    <MNInputStepper
+                      key={product.id}
+                      value={getDisplayQuantity(product.id, product.quantity)}
+                      onChange={(val) =>
+                        handleQuantityChange(product.id, val, brand?.catalog_id)
+                      }
+                    />
+
+                    <MNButton
+                      className="delete-btn ion-no-padding ion-no-margin"
+                      color="medium"
+                      fill="clear"
+                      onClick={() => {
+                        showDialog({
+                          hideCloseBtn: true,
+                          dialogComponent: (
+                            <RemoveItemDialog
+                              onConfirm={async () => {
+                                await deleteMutation.mutateAsync({
+                                  id: product.id,
+                                  deletedBy:
+                                    authUser?.profile?.personal?.email || "",
+                                });
+                                displayProducts.length === 1 &&
+                                  goTo(
+                                    ROUTES_URL.shop.viewBrand.replace(
+                                      ":id",
+                                      brand?.catalog_id?.toString()
+                                    )
+                                  );
+                              }}
+                            />
+                          ),
+                        });
+                      }}
+                    >
+                      <TrashIcon />
+                    </MNButton>
+                  </div>
+                )}
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       <div className="mn-divider"></div>
 
       <div className="mn-flex row gap-8 between total-amt">
         <IonLabel className="mn-text no-weight-14 bold">
-          {`Total ${orderCatalog?.total_items} item(s)`}
+          {`Total ${
+            isView ? order.totalNumberOfProducts : totalQuantity
+          } item(s)`}
         </IonLabel>
         <IonLabel className="mn-text no-weight-14 bold highlight">
-          {formatCurrency(totalAmount)}
+          {formatCurrency(isView ? order?.totalPrice?.toString() : totalAmount)}
         </IonLabel>
       </div>
     </CardFormDetails>

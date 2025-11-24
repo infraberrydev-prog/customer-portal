@@ -1,4 +1,11 @@
-import { HistoryData } from "types/Shop/history";
+import { doGet, getRequestHeaders } from "src/api/api";
+import { CUSTOMER_API_URL } from "src/api/constants";
+import {
+  HistoryDetailParams,
+  HistoryDetailResponse,
+  ReferralHistoryParams,
+  ReferralHistoryResponse,
+} from "types/Shop/history";
 
 export type QUERY_KEY_TYPE = "getHistoryList";
 export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
@@ -6,68 +13,49 @@ export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
 };
 
 export const getHistoryList = async ({
-  searchValue,
+  params,
 }: {
-  searchValue?: string;
+  params: ReferralHistoryParams;
 }) => {
-  console.log("searchValue", searchValue); // TODO: remove during API integration
-  // TODO: API integration
-  return [
-    // Referral
-    {
-      refNo: 1239128631786,
-      brand: "MetroDental",
-      recipientName: "Carlo Jung",
-      recipientEmail: "carojung@gmail.com",
-      status: "Completed",
-      total: "8016.00",
-      orderType: 0,
-    },
-    {
-      refNo: 1239128631559,
-      brand: "MetroDental",
-      recipientName: "Max Verstappen",
-      recipientEmail: "maxvrstpn@gmail.com",
-      status: "Pending",
-      total: "9999.00",
-      orderType: 0,
-    },
-    {
-      refNo: 1239128632232,
-      brand: "MetroDental",
-      recipientName: "John Smith",
-      recipientEmail: "johnsmith@gmail.com",
-      status: "Cancelled",
-      total: "19999.00",
-      orderType: 0,
-    },
-    // Gift
-    {
-      refNo: 1239128631781,
-      brand: "Maxicare",
-      recipientName: "Carlo Jung",
-      recipientEmail: "carojung@gmail.com",
-      status: "Completed",
-      total: "8016.00",
-      orderType: 1,
-    },
-    {
-      refNo: 1239128631552,
-      brand: "Maxicare",
-      recipientName: "Max Verstappen",
-      recipientEmail: "maxvrstpn@gmail.com",
-      status: "Pending",
-      total: "9999.00",
-      orderType: 1,
-    },
-    {
-      refNo: 1239128632233,
-      brand: "Maxicare",
-      recipientName: "John Smith",
-      recipientEmail: "johnsmith@gmail.com",
-      status: "Cancelled",
-      total: "19999.00",
-      orderType: 1,
-    },
-  ] as HistoryData[];
+  const url = `${CUSTOMER_API_URL}/referral/history`;
+
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
+
+  const response = await doGet({
+    url,
+    headers,
+    params: { ...params },
+  });
+
+  const apiData = response.data as ReferralHistoryResponse;
+  return apiData;
+};
+
+export const getHistoryDetail = async ({
+  params,
+}: {
+  params: HistoryDetailParams;
+}): Promise<HistoryDetailResponse> => {
+  const url = `${CUSTOMER_API_URL}/referral/transaction-detail`;
+
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
+
+  const response = await doGet({
+    url,
+    headers,
+    params: { ...params },
+  });
+
+  const apiData = response.data as HistoryDetailResponse;
+  return apiData;
 };

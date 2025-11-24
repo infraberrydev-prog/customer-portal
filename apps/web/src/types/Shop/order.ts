@@ -1,22 +1,29 @@
-import { Product } from "./product";
+export interface OrderProduct {
+  imageUrl: string;
+  name: string;
+  amount: number;
+  quantity: number;
+  totalPrice: number;
+}
 
 export interface Order {
-  refNo: number;
-  // TODO: Create status types
+  referenceNumber: string;
   status: string;
-  // TODO: Create order types
-  type: number;
-  timer: number;
-  dateCompleted?: string;
-  dateCancelled?: string;
-  brand: string;
-  products: Product[];
-  total: string;
+  orderType: string;
+  dateCancelled: string | null;
+  dateCompleted: string | null;
+  catalog: string;
+  productList: OrderProduct[];
+  totalNumberOfProducts: number;
+  totalPrice: number;
   recipientName: string;
   recipientEmail: string;
-  messageToRecipient?: string;
-  billingInfoName: string;
-  billingInfoAddress: string;
+  messageToRecipient: string;
+  recipientAddress: string;
+  isGift: boolean;
+  billingName: string;
+  billingEmail: string;
+  billingAddress: string;
 }
 
 export interface GetOrderDataParams {
@@ -86,3 +93,11 @@ export interface CreateOrderResponse {
     qrString: string;
   };
 }
+
+export type DisplayProduct = {
+  id: number;
+  name: string;
+  imageUrl: string;
+  unitPrice: number;
+  quantity: number;
+};
