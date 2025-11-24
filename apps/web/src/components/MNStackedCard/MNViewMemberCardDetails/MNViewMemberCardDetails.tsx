@@ -55,7 +55,9 @@ const MNViewMemberCardDetails = ({
   const currentCard = cards[selectedThumbnail - 1];
 
   return (
-    <div className={`mn-main-card-parent-container ${breakpoint}`}>
+    <div className={`mn-main-card-parent-container ${breakpoint} 
+                    ${currentCard.type === "MemberCard" ? "member-card" : ""}`}
+    >
       <IonIcon
         src={closeOutline}
         className={`mn-close-card ${
