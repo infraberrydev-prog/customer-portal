@@ -319,7 +319,7 @@ const PayorCardView = ({
   );
 
   return (
-    <div className="mn-main-vcd-details-cntr payor">
+    <div className={`mn-main-vcd-details-cntr payor ${breakpoint}`}>
       <div className={`mn-vcd-bg-pattern`} />
       {frontView}
       <div className="mn-vcd-footer">

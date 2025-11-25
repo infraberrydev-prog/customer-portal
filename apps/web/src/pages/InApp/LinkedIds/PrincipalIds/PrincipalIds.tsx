@@ -115,7 +115,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
     
     return [...(memberCardDetails ?? []), ...transformedVerifiedIds] as MemberDataForm[];
   }, [memberCardDetails])
-
+console.log("member cards: ", memberCardDetails);
   const isPhilHealthVerified = !isEmpty(
     find(
       combinedIds,
