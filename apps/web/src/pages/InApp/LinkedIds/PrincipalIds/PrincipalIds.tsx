@@ -72,7 +72,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
   // }, [page, resDigitalId?.payorId]);
 
   const combinedIds = useMemo(() => {
-    // const transformDigitalIds = 
+    // const transformDigitalIds =
     //   memberCardDetails?.map((card) => ({
     //     nameOnCard: card.nameOnCard || "",
     //     accountName: "",
@@ -92,7 +92,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
     //     principalName: card.principalName || "",
     //     idCardType: card.idCardType,
     //   })) || [];
-        
+
     const transformedVerifiedIds =
       verifiedIds?.map((id) => ({
         nameOnCard: id.description || "",
@@ -112,10 +112,13 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         principalName: id.principalName || "",
         idCardType: id.type || "",
       })) || [];
-    
-    return [...(memberCardDetails ?? []), ...transformedVerifiedIds] as MemberDataForm[];
-  }, [memberCardDetails])
-console.log("member cards: ", memberCardDetails);
+
+    return [
+      ...(memberCardDetails ?? []),
+      ...transformedVerifiedIds,
+    ] as MemberDataForm[];
+  }, [memberCardDetails]);
+
   const isPhilHealthVerified = !isEmpty(
     find(
       combinedIds,
@@ -169,13 +172,14 @@ console.log("member cards: ", memberCardDetails);
         });
       }
       if (respError.statusCode === 440) {
-        showDialog({ 
-          dialogComponent: 
-            <WarningLogOut 
+        showDialog({
+          dialogComponent: (
+            <WarningLogOut
               title={sessionTimeOut.title}
               label={sessionTimeOut.label}
-            />, 
-          hideCloseBtn: true 
+            />
+          ),
+          hideCloseBtn: true,
         });
       }
     }
@@ -186,7 +190,7 @@ console.log("member cards: ", memberCardDetails);
       <div className={`mn-flex item-center between wrap gap-4 ${breakpoint}`}>
         {viewProfile ? (
           <IonLabel className="di-title linked">Linked IDs</IonLabel>
-        ):(
+        ) : (
           <IonLabel className="di-title">Verified IDs</IonLabel>
         )}
         {hideVerifyId ? (
