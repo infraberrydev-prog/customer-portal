@@ -115,7 +115,7 @@ export const useMediflexData = () => {
       motherMaidenFirstName: authUser?.profile?.personal?.motherFirstName,
       motherMaidenMiddleName: authUser?.profile?.personal?.motherMiddleName,
       motherMaidenLastName: authUser?.profile?.personal?.motherLastName,
-      employmentCompany: "", // waiting for BE adjustment 
+      employmentCompany: authUser?.employmentInformation?.name, // waiting for BE adjustment 
       employeeNumber: authUser?.employmentInformation?.employeeId,
       employeePosition: authUser?.employmentInformation?.position,
       employeeTin: authUser?.employmentInformation?.tinNumber,

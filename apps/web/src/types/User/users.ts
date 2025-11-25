@@ -101,6 +101,7 @@ export interface iMemberbiometrics {
   eSignatureUrl: null | string;
 }
 export interface iMemberEmployment {
+  name: string;
   employeeId: string;
   position: string;
   dateHired: string;

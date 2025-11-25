@@ -33,7 +33,6 @@
       .principal-widget {
         width: 100%;
         max-height: fit-content;
-        padding: 20px 16px 16px 16px;
         gap: 16px;
         .di-details-contents {
           display: flex;
@@ -117,7 +116,7 @@
       border-style: solid;
       border-color: #d6d7d8;
       background-color: #ffffff;
-      padding: 8px 16px 16px 16px;
+      padding: 20px 16px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
