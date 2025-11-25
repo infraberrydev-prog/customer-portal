@@ -100,12 +100,6 @@ const RecipientFormDetails = ({
       resetField("billingInfoAddress", { defaultValue: "" });
     }
 
-    if (!isGift && billToSelf) {
-      // Uncheck "Bill to Self" if product is no longer a gift
-      setFormFields({ ...currentFields, billToSelf: false });
-      resetField("billToSelf", { defaultValue: false });
-    }
-
     prevBillToSelfRef.current = billToSelf;
   }, [billToSelf, isGift, authUser, resetField, setFormFields]);
 
@@ -154,9 +148,7 @@ const RecipientFormDetails = ({
       </IonLabel>
 
       <div className="mn-flex column gap-8">
-        {isEditMode && isGift && (
-          <MNFormCheckbox {...formProps.billToSelfField} />
-        )}
+        {isEditMode && <MNFormCheckbox {...formProps.billToSelfField} />}
         {isEditMode ? (
           <MNFormInput
             {...formProps.billingInfoNameField}

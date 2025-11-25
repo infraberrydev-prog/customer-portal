@@ -83,6 +83,8 @@ export const getFormProps = () => {
       rules: {
         required: "This field is required.",
         maxLength: max100,
+        validate: (v) =>
+          v.trim().length > 0 || "This field cannot be empty or spaces only.",
       },
       onKeyDown: (e) => handleInputKeyValidation(e, namValidators),
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
@@ -126,6 +128,8 @@ export const getFormProps = () => {
       rules: {
         required: "This field is required.",
         maxLength: max100,
+        validate: (v) =>
+          v.trim().length > 0 || "This field cannot be empty or spaces only.",
       },
       onKeyDown: (e) => handleInputKeyValidation(e, namValidators),
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
