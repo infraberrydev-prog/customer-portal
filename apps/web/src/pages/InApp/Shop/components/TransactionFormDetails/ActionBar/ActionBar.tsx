@@ -31,9 +31,15 @@ interface ActionBarProps {
   id?: number;
   onSubmit?: UseFormHandleSubmit<TransactionForm>;
   isFormValid?: boolean;
+  getValues?: () => TransactionForm;
 }
 
-const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
+const ActionBar = ({
+  id,
+  onSubmit,
+  isFormValid,
+  getValues,
+}: ActionBarProps) => {
   const { authUser } = useAuthStore();
   const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
@@ -47,6 +53,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     orderCatalog,
     quantities,
     paymentDetails,
+    setFormFields,
     cleanUpStore,
   ] = useTransactionFormStore(
     (store) => [
@@ -57,6 +64,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
       store.orderCatalog,
       store.quantities,
       store.paymentDetails,
+      store.setFormFields,
       store.cleanUpStore,
     ],
     shallow
@@ -196,6 +204,10 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
   };
 
   const handleProceed = () => {
+    if (getValues) {
+      const values = getValues();
+      setFormFields(values);
+    }
     setMode("summary");
   };
 

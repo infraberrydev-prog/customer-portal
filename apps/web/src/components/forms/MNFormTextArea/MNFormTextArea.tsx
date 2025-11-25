@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import isEmpty from "lodash/isEmpty";
 import { IonIcon, IonLabel, IonTextarea } from "@ionic/react";
 import { alertCircleOutline, mailOutline } from "ionicons/icons";
@@ -69,15 +69,6 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
     formState: { errors },
   } = useFormContext();
 
-  const ref = useRef<HTMLIonTextareaElement>(null);
-  const restoreCaret = (pos: number) => {
-    requestAnimationFrame(() => {
-      ref.current?.getInputElement().then((el) => {
-        el.setSelectionRange(pos, pos);
-      });
-    });
-  };
-
   const hasErrors = !!errors && errors[name] && !isEmpty(errors[name]?.message);
 
   const formLoading = useFormsStore((state) => state.formLoading);
@@ -133,7 +124,6 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
               )}
             </IonLabel>
             <IonTextarea
-              ref={ref}
               {...remainingProps}
               readonly={isFormComponent && formLoading}
               aria-labelledby={`${name}-label`}
@@ -144,15 +134,9 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
                 noMargin ? "no-margin" : ""
               }  ${className !== undefined ? className : ""}`} // !workaround istouched in react-hook-form not working??
               value={value || ""}
-              onIonInput={async (e) => {
-                const el = await ref.current?.getInputElement();
-                const pos = el?.selectionStart ?? 0;
-
-                const next = e.detail.value ?? "";
-                handleChange(next);
-                onChange(next);
-
-                restoreCaret(pos);
+              onIonInput={({ detail: { value } }) => {
+                handleChange(value); // Process the input value with truncation logic
+                onChange(value); // Update form context with controlled value
               }}
               fill="outline"
               maxlength={maxlength}
