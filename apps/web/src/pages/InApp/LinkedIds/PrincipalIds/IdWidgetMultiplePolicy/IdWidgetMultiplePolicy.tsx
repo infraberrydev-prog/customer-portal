@@ -62,7 +62,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                     accountType: "MemberCard",
                     cardLogo: card?.cardLogo,
                     cardBackground: card?.cardBackground,
-                    cardWatermark: card?.cardWatermark ?? "",
+                    cardWatermark: card?.idCardType?.toLowerCase() === "oona"   // TODO: revise to actual watermark
+                      ? card?.cardWatermark 
+                      : card?.cardLogo,    
                     employmentCompany:
                       authUser && authUser?.account && authUser?.account.name
                         ? authUser?.account.name
