@@ -50,6 +50,7 @@ const TransactionFormDetails = ({
     orderCatalog,
     setMode,
     formFields,
+    setFormFields,
     setPaymentDetails,
   ] = useTransactionFormStore(
     (store) => [
@@ -59,6 +60,7 @@ const TransactionFormDetails = ({
       store.orderCatalog,
       store.setMode,
       store.formFields,
+      store.setFormFields,
       store.setPaymentDetails,
     ],
     shallow
@@ -123,6 +125,10 @@ const TransactionFormDetails = ({
     useFormMethods;
   const { isValid } = formState;
   const watchCheckGiftField = watch("checkGift");
+
+  useEffect(() => {
+    return () => setFormFields(getValues());
+  }, [getValues]);
 
   // Side effects
   useEffect(() => {
