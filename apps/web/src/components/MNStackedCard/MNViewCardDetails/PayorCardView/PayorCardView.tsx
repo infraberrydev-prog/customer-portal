@@ -14,6 +14,7 @@ import { IS_DEMO, APP_URL } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
+import { useBreakpoint } from "utils/global";
 
 const PayorCardView = ({
   card,
@@ -21,13 +22,14 @@ const PayorCardView = ({
   card: PayorCard,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
+  const breakpoint = useBreakpoint();
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
   
   const frontView = (
     <>
-      <div className="mn-vcd-card-front">
+      <div className={`mn-vcd-card-front ${breakpoint}`}>
         <div className="mn-vcd-card-info">
           <div className="mn-vcd-personal-card-info">
             <div className="mn-vcd-header">
@@ -317,7 +319,7 @@ const PayorCardView = ({
   );
 
   return (
-    <div className="mn-main-vcd-details-cntr payor">
+    <div className={`mn-main-vcd-details-cntr payor ${breakpoint}`}>
       <div className={`mn-vcd-bg-pattern`} />
       {frontView}
       <div className="mn-vcd-footer">

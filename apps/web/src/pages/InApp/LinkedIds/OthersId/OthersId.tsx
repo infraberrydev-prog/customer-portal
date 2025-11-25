@@ -69,8 +69,8 @@ const OtherIds = ({ cards }: {cards: iMemberLinkedId[]}) => {
     return paginatedMemberLinkedIds
       .map((id) => ({
         type: "OtherCard",
-        frontSrc: id.frontIdUrl || "",
-        backSrc: id.backIdUrl || "",
+        frontIdUrl: id.frontIdUrl || "",
+        backIdUrl: id.backIdUrl || "",
       }));
   }, [paginatedMemberLinkedIds]);
 

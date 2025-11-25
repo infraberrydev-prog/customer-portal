@@ -115,20 +115,22 @@ export const useMediflexData = () => {
       motherMaidenFirstName: authUser?.profile?.personal?.motherFirstName,
       motherMaidenMiddleName: authUser?.profile?.personal?.motherMiddleName,
       motherMaidenLastName: authUser?.profile?.personal?.motherLastName,
-      employmentCompany: "", // waiting for BE adjustment 
+      employmentCompany: authMultiplePolicy[0].mediflexId?.employmentInfo?.name,
       employeeNumber: authUser?.employmentInformation?.employeeId,
       employeePosition: authUser?.employmentInformation?.position,
       employeeTin: authUser?.employmentInformation?.tinNumber,
       dateHired: authUser?.employmentInformation?.dateHired,
       employmentType: "", // waiting for BE adjustment
-      orgContactNumber: authUser?.account?.orgContactNumber,
-      orgAddress: [
-        authUser?.account?.orgAddress.streetAddress,
-        authUser?.account?.orgAddress.barangay.description,
-        authUser?.account?.orgAddress.cityMunicipality.description,
-        authUser?.account?.orgAddress.province.description,
-        // authUser?.account?.orgAddress.zipCode,
-      ].join(', '),
+      // orgContactNumber: authUser?.account?.orgContactNumber,
+      orgContactNumber: "", // waiting for BE adjustment
+      // orgAddress: [
+      //   authUser?.account?.orgAddress.streetAddress,
+      //   authUser?.account?.orgAddress.barangay.description,
+      //   authUser?.account?.orgAddress.cityMunicipality.description,
+      //   authUser?.account?.orgAddress.province.description,
+      //   // authUser?.account?.orgAddress.zipCode,
+      // ].join(', '),
+      orgAddress: "", // waiting for BE adjustment
       authorizedESig: authUser?.account?.authorizedESignUrl,
       authorizedSignatory: authUser?.account?.authorizedSignatory,
       cardLogo: authMultiplePolicy[0].mediflexId.cardLogo, // to change mapping

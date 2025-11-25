@@ -1,15 +1,17 @@
+import "./CardFrontView.scss";
 import { IonImg, IonLabel } from "@ionic/react";
-import { KeyValuePair } from "../../../../pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
+import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { isEmpty } from "lodash";
-import { formatContactNumber } from "../../../../utils/global";
+import { formatContactNumber, useBreakpoint } from "utils/global";
 import { formatToTitleCase } from "utils/lib/common";
 import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 
 const PersonalInfo = () => {
   const mediflexData = useMediflexData() as MemberDataForm;
+  const breakpoint = useBreakpoint();
 
   return (
-    <>
+    <div className={`mn-vmc-personal-info ${breakpoint}`}>
       <IonLabel className="mn-vmc-details-title">Personal Information</IonLabel>
       <div className="mn-flex fields">
         <div className="col-6">
@@ -93,7 +95,7 @@ const PersonalInfo = () => {
           </div>
         )}
       </div>
-    </>
+    </div>
   );
 };
 

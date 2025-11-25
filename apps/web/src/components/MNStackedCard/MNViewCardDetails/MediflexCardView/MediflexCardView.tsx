@@ -5,6 +5,7 @@ import { IonIcon, IonImg, IonLabel } from "@ionic/react";
 import { eyeOffOutline, eyeOutline, personCircleOutline } from "ionicons/icons";
 import { MediflexWatermark, MedilinkSmallLogo } from "assets/index";
 import { isEmpty } from "lodash";
+import { useBreakpoint } from "utils/global";
 import { MediflexCard } from "pages/InApp/Home/EmployeeView/provider";
 import { formatCardNumber, formatContactNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
@@ -22,6 +23,7 @@ const MediflexCardView = ({
   card: MediflexCard,
   isFlipped: boolean,
 }) => {
+  const breakpoint = useBreakpoint();
   const [isVisible, setIsVisible] = useState(false);
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -190,7 +192,7 @@ const MediflexCardView = ({
   );
 
   return (
-    <div className="mn-main-vcd-details-cntr">
+    <div className={`mn-main-vcd-details-cntr ${breakpoint}`}>
       <div className={`mn-vcd-bg-pattern`} />
       {isFlipped ? frontView : backView}
       <div className="mn-vcd-footer">

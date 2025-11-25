@@ -157,8 +157,6 @@ export interface iDependentId extends iMemberLinkedId {
   principalName?: string;
   policyNumber: string;
   nameOnCard: string;
-  frontSrc?: string;
-  backSrc?: string;
   faceUrl?: string;
   cardLogo?: string;
   cardBackground?: string;
@@ -473,6 +471,7 @@ export interface iMediflexIdInfo {
 }
 
 export interface iMultipleEmploymentInfo {
+  name: string;
   employeeNo: string | null;
   position: string | null;
   hireDate: string | null;
