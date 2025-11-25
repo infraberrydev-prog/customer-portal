@@ -30,6 +30,7 @@ import { debounce } from "lodash";
 import { DisplayProduct } from "types/Shop/order";
 import { useFormsStore } from "stores/global/forms";
 import { useBreakpoint } from "utils/global";
+import NoProductImg from "assets/no-product.png";
 
 const ProductFormDetails = () => {
   const [
@@ -268,7 +269,10 @@ const ProductFormDetails = () => {
         </IonLabel>
         {displayProducts.map((product) => (
           <div className="mn-flex row gap-12" key={product.id}>
-            <IonImg className="product-img" src={product.imageUrl} />
+            <IonImg
+              className="product-img"
+              src={product.imageUrl ? product.imageUrl : NoProductImg}
+            />
 
             <div className="mn-flex column gap-16 mn-ellipsis w-full">
               <IonLabel className="mn-text no-weight-14 mn-ellipsis">
