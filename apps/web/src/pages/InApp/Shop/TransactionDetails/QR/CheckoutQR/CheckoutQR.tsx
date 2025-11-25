@@ -3,9 +3,10 @@ import "./CheckoutQR.scss";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { formatCurrency } from "utils/lib/common";
-import { useSearchParams } from "react-router-dom";
-import { useRef } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { useEffect, useRef } from "react";
 import html2canvas from "html2canvas";
+import ROUTES_URL from "routes/constants/routes";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
@@ -14,6 +15,9 @@ const CheckoutQR = () => {
   const refParam = searchParams.get("ref") || "";
   const qrParam = searchParams.get("qr") || "";
   const qrCardRef = useRef<HTMLDivElement>(null);
+  const navigate = useNavigate();
+
+  const qrLabel = `Reference no.: ${refParam}`;
 
   const handleSave = async () => {
     const el = qrCardRef.current;
@@ -25,6 +29,22 @@ const CheckoutQR = () => {
     link.download = refParam ? `QR-${refParam}.png` : "QR-code.png";
     link.click();
   };
+
+  useEffect(() => {
+    // Push a dummy entry so that back button stays in this page once,
+    window.history.pushState(null, "", window.location.href);
+
+    const onPopState = () => {
+      navigate(ROUTES_URL.shop.index, { replace: true });
+    };
+
+    window.addEventListener("popstate", onPopState);
+
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [navigate]);
+
   return (
     <div className={`mn-flex column gap-24 checkout-qr-page ${breakpoint}`}>
       <div
@@ -44,10 +64,16 @@ const CheckoutQR = () => {
           </div>
         </div>
       </div>
-      <div ref={qrCardRef} className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}>
-        {refParam && <div className="checkout-qr-ref">{`Ref#${refParam}`}</div>}
+      <div
+        ref={qrCardRef}
+        className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}
+      >
+        {refParam && <div className="checkout-qr-ref">{qrLabel}</div>}
         {qrParam ? (
-          <img src={qrParam} alt={refParam ? `Checkout QR - Ref#${refParam}` : "Checkout QR"} />
+          <img
+            src={qrParam}
+            alt={refParam ? `Checkout QR - ${qrLabel}` : "Checkout QR"}
+          />
         ) : (
           <div className="checkout-qr-noqr">No Available QR</div>
         )}

@@ -29,6 +29,8 @@ import { updateProductQuantity } from "services/shop/bag";
 import { debounce } from "lodash";
 import { DisplayProduct } from "types/Shop/order";
 import { useFormsStore } from "stores/global/forms";
+import { useBreakpoint } from "utils/global";
+import NoProductImg from "assets/no-product.png";
 
 const ProductFormDetails = () => {
   const [
@@ -57,9 +59,10 @@ const ProductFormDetails = () => {
 
   const { authUser } = useAuthStore();
   const { showDialog, hideDialog } = useMNDialogStore();
-  const queryClient = useQueryClient();
   const { goTo } = useNavigateAnimation();
   const { setFormLoading } = useFormsStore();
+  const queryClient = useQueryClient();
+  const breakpoint = useBreakpoint();
 
   const isEditMode = mode === "edit";
   const isView = mode === "view";
@@ -233,7 +236,9 @@ const ProductFormDetails = () => {
           <ReferenceNumber
             refNo={order?.referenceNumber?.toString()}
             orderType={order.isGift ? 2 : 1}
-            customClass="mn-font-lg bold"
+            customClass={`${
+              breakpoint !== "mobile" ? "mn-font-lg" : "mn-font-custom-mobile"
+            } bold`}
           />
         ) : (
           <IonLabel className="mn-font-lg bold">Transaction Details</IonLabel>
@@ -264,7 +269,10 @@ const ProductFormDetails = () => {
         </IonLabel>
         {displayProducts.map((product) => (
           <div className="mn-flex row gap-12" key={product.id}>
-            <IonImg className="product-img" src={product.imageUrl} />
+            <IonImg
+              className="product-img"
+              src={product.imageUrl ? product.imageUrl : NoProductImg}
+            />
 
             <div className="mn-flex column gap-16 mn-ellipsis w-full">
               <IonLabel className="mn-text no-weight-14 mn-ellipsis">

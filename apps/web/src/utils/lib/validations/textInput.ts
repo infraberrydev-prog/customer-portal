@@ -68,3 +68,6 @@ export const handleInputPasteValidation = (
     e.preventDefault();
   }
 };
+
+export const validateNotEmpty = (v: string) =>
+  v.trim().length > 0 || "This field cannot be empty or spaces only.";

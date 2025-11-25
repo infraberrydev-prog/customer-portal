@@ -128,6 +128,21 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
 
   sortOptions = !isEmpty(sortOptions) ? sortOptions : DEFAULT_SORT_OPTIONS;
 
+  const getTotalCheckboxCount = (list?: iCategoryType[]) => {
+    if (!list) return 0;
+    return list.reduce(
+      (acc, group) => acc + (group.categoriesCheck?.length ?? 0),
+      0
+    );
+  };
+
+  const totalTopCheckboxes = getTotalCheckboxCount(topChkBoxList);
+  const totalBottomCheckboxes = getTotalCheckboxCount(bottomChkBoxList);
+
+  const isShortFilter = totalTopCheckboxes < 3 && totalBottomCheckboxes < 3;
+
+  const initialBreakpoint = isShortFilter ? 1 : 0.65;
+
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
 
@@ -343,22 +358,23 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           )}
           {!isEmpty(topChkBoxList) && (
             <div className="mn-flex gap-16 column filter-section">
-              {topChkBoxList && topChkBoxList?.map((catItem, i) => (
-                <Fragment key={i}>
-                  <div
-                    className={`filter-content-header bold ${
-                      isFormattedLayout && "isOona"
-                    } ${breakpoint}`}
-                  >
-                    {catItem.categoryFilterLabel}
-                  </div>
-                  <div className="filter-checkbox-list" key={elemId}>
-                    {catItem.categoriesCheck?.map((chkbox, x) => (
-                      <MNFormCheckbox key={x} {...chkbox} />
-                    ))}
-                  </div>
-                </Fragment>
-              ))}
+              {topChkBoxList &&
+                topChkBoxList?.map((catItem, i) => (
+                  <Fragment key={i}>
+                    <div
+                      className={`filter-content-header bold ${
+                        isFormattedLayout && "isOona"
+                      } ${breakpoint}`}
+                    >
+                      {catItem.categoryFilterLabel}
+                    </div>
+                    <div className="filter-checkbox-list" key={elemId}>
+                      {catItem.categoriesCheck?.map((chkbox, x) => (
+                        <MNFormCheckbox key={x} {...chkbox} />
+                      ))}
+                    </div>
+                  </Fragment>
+                ))}
             </div>
           )}
           {!hideDateRange && (
@@ -371,7 +387,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 {!hideDateRange &&
                   (isFormattedLayout ? "Date of Request" : "Date Range")}
               </div>
-              
+
               <div className="mn-flex column item-center gap-16 mn-date-ctnr">
                 <MNFormDateInputV2
                   className="mn-filter-datev2-input"
@@ -383,7 +399,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 />
               </div>
             </div>
-          )}          
+          )}
           {!isEmpty(bottomChkBoxList) && (
             <div className="mn-flex gap-16 column">
               {bottomChkBoxList?.map((catItem, i) => (
@@ -403,7 +419,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 </Fragment>
               ))}
             </div>
-          )}          
+          )}
         </FormProvider>
         <div className="filter-action-btns">
           <MNButton
@@ -582,7 +598,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             className="mn-dt-filter-modal"
             mode="ios"
             breakpoints={[0.25, 0.75, 1]}
-            initialBreakpoint={0.65}
+            initialBreakpoint={initialBreakpoint}
           >
             <IonHeader translucent>
               <IonToolbar className="mn-dt-filter-modal-header">
