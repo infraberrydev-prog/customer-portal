@@ -99,6 +99,23 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     }
   };
 
+  const navigateToCheckout = (
+    amount: number | undefined | null,
+    referenceNumber: string | undefined | null,
+    qrCode: string | undefined | null
+  ) => {
+    const amountParam = String(amount ?? 0);
+    const refParam = referenceNumber || "";
+    const qrParam = qrCode || "";
+
+    const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
+      amountParam
+    )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+
+    cleanUpStore();
+    goTo(url);
+  };
+
   const createOrderMutation = useMutation<
     CreateOrderResponse,
     Error,
@@ -106,7 +123,6 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
   >({
     mutationFn: createOrder,
     onSuccess: (data) => {
-      setFormLoading(false);
       type SbcQrResponse = {
         qrcode?: string;
       };
@@ -116,17 +132,14 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
       };
       const response = data as ExtendedResponse;
       const responseAmount =
-        typeof response.amount === "number" ? response.amount : undefined;
-      const amountParam = String(responseAmount ?? totalAmount ?? 0);
-      const refParam = response.reference_number || "";
-      const qrParam = response.sbc_qr_response?.qrcode || "";
-      const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
-        amountParam
-      )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
-      cleanUpStore();
-      goTo(url);
+        typeof response.amount === "number" ? response.amount : totalAmount;
+      navigateToCheckout(
+        responseAmount,
+        response.reference_number,
+        response.sbc_qr_response?.qrcode
+      );
     },
-    onError: () => {
+    onSettled: () => {
       setFormLoading(false);
     },
   });
@@ -142,6 +155,9 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
       queryClient.invalidateQueries({
         queryKey: ["historyDetail", order.referenceNumber],
       });
+    },
+    onSettled: () => {
+      setFormLoading(false);
     },
   });
 
@@ -189,14 +205,11 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
   };
 
   const handlePendingContinuePayment = () => {
-    const amountParam = String(paymentDataDetails?.amount);
-    const refParam = paymentData?.reference_number || "";
-    const qrParam = paymentDataDetails?.qrcode || "";
-    const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
-      amountParam
-    )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
-    cleanUpStore();
-    goTo(url);
+    navigateToCheckout(
+      paymentDataDetails?.amount,
+      paymentData?.reference_number,
+      paymentDataDetails?.qrcode
+    );
   };
 
   return (
@@ -224,6 +237,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
                     dialogComponent: (
                       <CancelConfirmationDialog
                         onConfirm={() => {
+                          setFormLoading(true);
                           if (order.transactionID) {
                             cancelTransactionMutation.mutate({
                               id: order.transactionID,

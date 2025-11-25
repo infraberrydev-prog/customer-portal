@@ -78,9 +78,8 @@ const ProductFormDetails = () => {
         hideIcon: true,
       });
       hideDialog();
-      setFormLoading(false);
     },
-    onError: () => {
+    onSettled: () => {
       setFormLoading(false);
     },
   });

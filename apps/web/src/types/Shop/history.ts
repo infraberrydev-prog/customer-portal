@@ -44,7 +44,7 @@ export interface HistoryDetailResponse {
 export interface ReferralTransactionParams {
   transactionId?: number;
   memberExternalId?: string;
-  referenceNumber?: string;
+  referenceNumber: string;
 }
 
 export interface ReferralTransactionResponse {
@@ -72,4 +72,10 @@ export interface ReferralTransactionPayment {
   merchant_ref_no: string;
   merchant_status: string;
   created_at: string;
+}
+
+export interface CancelTransactionResponse {
+  id: number;
+  status_id: number;
+  completed_at: string | null;
 }

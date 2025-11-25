@@ -1,6 +1,7 @@
 import { doGet, doPut, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import {
+  CancelTransactionResponse,
   HistoryDetailParams,
   HistoryDetailResponse,
   ReferralHistoryParams,
@@ -66,11 +67,7 @@ export const cancelTransaction = async ({
   id,
 }: {
   id: number;
-}): Promise<{
-  id: number;
-  status_id: number;
-  completed_at: string | null;
-}> => {
+}): Promise<CancelTransactionResponse> => {
   const url = `${CUSTOMER_API_URL}/referral-transactions/${id}/status`;
 
   const headers = await getRequestHeaders(

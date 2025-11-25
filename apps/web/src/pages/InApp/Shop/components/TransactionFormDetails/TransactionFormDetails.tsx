@@ -82,6 +82,7 @@ const TransactionFormDetails = ({
   });
 
   const isOrderLoaded = !isOrderLoading && !isOrderRefetching;
+  const runHistoryDetailsApi = !!id && isOrderLoaded && !fetchedOrder;
 
   const {
     isFetching: isHistoryDetailLoading,
@@ -93,7 +94,7 @@ const TransactionFormDetails = ({
       getHistoryDetail({
         params: { referenceNumber: id },
       }),
-    enabled: !!id && isOrderLoaded && !fetchedOrder,
+    enabled: runHistoryDetailsApi,
   });
 
   const { data: fetchedPaymentDetail } = useQuery<ReferralTransactionResponse>({
@@ -104,7 +105,7 @@ const TransactionFormDetails = ({
       }),
     retry: 0,
     refetchOnWindowFocus: false,
-    enabled: !!id && isOrderLoaded && !fetchedOrder,
+    enabled: runHistoryDetailsApi,
   });
 
   const isHistoryDetailLoaded =
