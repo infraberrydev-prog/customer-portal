@@ -17,6 +17,8 @@ const CheckoutQR = () => {
   const qrCardRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
+  const qrLabel = `Reference no.: ${refParam}`;
+
   const handleSave = async () => {
     const el = qrCardRef.current;
     if (!el) return;
@@ -66,11 +68,11 @@ const CheckoutQR = () => {
         ref={qrCardRef}
         className={`mn-flex column gap-8 checkout-qr-code ${breakpoint}`}
       >
-        {refParam && <div className="checkout-qr-ref">{`Ref#${refParam}`}</div>}
+        {refParam && <div className="checkout-qr-ref">{qrLabel}</div>}
         {qrParam ? (
           <img
             src={qrParam}
-            alt={refParam ? `Checkout QR - Ref#${refParam}` : "Checkout QR"}
+            alt={refParam ? `Checkout QR - ${qrLabel}` : "Checkout QR"}
           />
         ) : (
           <div className="checkout-qr-noqr">No Available QR</div>
