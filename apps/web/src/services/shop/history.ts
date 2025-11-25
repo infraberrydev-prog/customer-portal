@@ -1,10 +1,13 @@
-import { doGet, getRequestHeaders } from "src/api/api";
+import { doGet, doPut, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import {
+  CancelTransactionResponse,
   HistoryDetailParams,
   HistoryDetailResponse,
   ReferralHistoryParams,
   ReferralHistoryResponse,
+  ReferralTransactionParams,
+  ReferralTransactionResponse,
 } from "types/Shop/history";
 
 export type QUERY_KEY_TYPE = "getHistoryList";
@@ -57,5 +60,56 @@ export const getHistoryDetail = async ({
   });
 
   const apiData = response.data as HistoryDetailResponse;
+  return apiData;
+};
+
+export const cancelTransaction = async ({
+  id,
+}: {
+  id: number;
+}): Promise<CancelTransactionResponse> => {
+  const url = `${CUSTOMER_API_URL}/referral-transactions/${id}/status`;
+
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
+
+  const response = await doPut({
+    url,
+    headers,
+    data: { statusId: 3 },
+  });
+
+  const apiData = response.data;
+
+  return {
+    ...apiData,
+  };
+};
+
+export const getTransactionDetail = async ({
+  params,
+}: {
+  params: ReferralTransactionParams;
+}): Promise<ReferralTransactionResponse> => {
+  const url = `${CUSTOMER_API_URL}/referral-transactions/with-payments`;
+
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
+
+  const response = await doGet({
+    url,
+    headers,
+    params: { ...params },
+  });
+
+  const apiData = response.data as ReferralTransactionResponse;
   return apiData;
 };

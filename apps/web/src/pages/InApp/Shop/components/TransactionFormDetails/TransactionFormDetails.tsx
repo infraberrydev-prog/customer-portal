@@ -21,8 +21,11 @@ import {
 
 import "./TransactionFormDetails.scss";
 import { useAuthStore } from "stores/global/auth";
-import { HistoryDetailResponse } from "types/Shop/history";
-import { getHistoryDetail } from "services/shop/history";
+import {
+  HistoryDetailResponse,
+  ReferralTransactionResponse,
+} from "types/Shop/history";
+import { getHistoryDetail, getTransactionDetail } from "services/shop/history";
 
 interface TransactionFormDetailsProps {
   id: string;
@@ -48,6 +51,7 @@ const TransactionFormDetails = ({
     setMode,
     formFields,
     setFormFields,
+    setPaymentDetails,
   ] = useTransactionFormStore(
     (store) => [
       store.setOrder,
@@ -57,6 +61,7 @@ const TransactionFormDetails = ({
       store.setMode,
       store.formFields,
       store.setFormFields,
+      store.setPaymentDetails,
     ],
     shallow
   );
@@ -77,18 +82,30 @@ const TransactionFormDetails = ({
   });
 
   const isOrderLoaded = !isOrderLoading && !isOrderRefetching;
+  const runHistoryDetailsApi = !!id && isOrderLoaded && !fetchedOrder;
 
   const {
     isFetching: isHistoryDetailLoading,
     isRefetching: isHistoryDetailRefetching,
-    data: fetchedDetail,
+    data: fetchedHistoryDetail,
   } = useQuery<HistoryDetailResponse>({
     queryKey: ["historyDetail", id],
     queryFn: () =>
       getHistoryDetail({
         params: { referenceNumber: id },
       }),
-    enabled: !!id && isOrderLoaded && !fetchedOrder,
+    enabled: runHistoryDetailsApi,
+  });
+
+  const { data: fetchedPaymentDetail } = useQuery<ReferralTransactionResponse>({
+    queryKey: ["GET_TRANSACTION_DETAIL", id],
+    queryFn: () =>
+      getTransactionDetail({
+        params: { referenceNumber: id },
+      }),
+    retry: 0,
+    refetchOnWindowFocus: false,
+    enabled: runHistoryDetailsApi,
   });
 
   const isHistoryDetailLoaded =
@@ -121,10 +138,13 @@ const TransactionFormDetails = ({
     if (fetchedOrder) {
       setOrderCatalog(fetchedOrder);
     }
-    if (fetchedDetail) {
-      setOrder(fetchedDetail.data);
+    if (fetchedHistoryDetail) {
+      setOrder(fetchedHistoryDetail.data);
     }
-  }, [fetchedOrder, fetchedDetail]);
+    if (fetchedPaymentDetail) {
+      setPaymentDetails(fetchedPaymentDetail);
+    }
+  }, [fetchedOrder, fetchedHistoryDetail, fetchedPaymentDetail]);
 
   // JSX
   const mainContent = (

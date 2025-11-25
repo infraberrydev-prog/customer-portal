@@ -7,6 +7,7 @@ export interface OrderProduct {
 }
 
 export interface Order {
+  transactionID: number;
   referenceNumber: string;
   status: string;
   orderType: string;

@@ -24,6 +24,8 @@ import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { CreateOrderRequest, CreateOrderResponse } from "types/Shop/order";
 import { updateProductQuantity } from "services/shop/bag";
 import { UpdateProductQuantityParams } from "types/Shop/bag";
+import { cancelTransaction } from "services/shop/history";
+import { queryClient } from "routes/RouterQuery";
 
 interface ActionBarProps {
   id?: number;
@@ -44,6 +46,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     mode,
     orderCatalog,
     quantities,
+    paymentDetails,
     cleanUpStore,
   ] = useTransactionFormStore(
     (store) => [
@@ -53,6 +56,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
       store.mode,
       store.orderCatalog,
       store.quantities,
+      store.paymentDetails,
       store.cleanUpStore,
     ],
     shallow
@@ -61,6 +65,8 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
 
   const isSummary = mode === "summary";
   const isView = mode === "view";
+  const paymentData = paymentDetails?.data[0];
+  const paymentDataDetails = paymentData?.payments[0];
 
   const updateQuantityMutation = useMutation({
     mutationFn: (payload: UpdateProductQuantityParams) =>
@@ -93,6 +99,23 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     }
   };
 
+  const navigateToCheckout = (
+    amount: number | undefined | null,
+    referenceNumber: string | undefined | null,
+    qrCode: string | undefined | null
+  ) => {
+    const amountParam = String(amount ?? 0);
+    const refParam = referenceNumber || "";
+    const qrParam = qrCode || "";
+
+    const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
+      amountParam
+    )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+
+    cleanUpStore();
+    goTo(url);
+  };
+
   const createOrderMutation = useMutation<
     CreateOrderResponse,
     Error,
@@ -100,7 +123,6 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
   >({
     mutationFn: createOrder,
     onSuccess: (data) => {
-      setFormLoading(false);
       type SbcQrResponse = {
         qrcode?: string;
       };
@@ -110,24 +132,45 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
       };
       const response = data as ExtendedResponse;
       const responseAmount =
-        typeof response.amount === "number" ? response.amount : undefined;
-      const amountParam = String(responseAmount ?? totalAmount ?? 0);
-      const refParam = response.reference_number || "";
-      const qrParam = response.sbc_qr_response?.qrcode || "";
-      const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
-        amountParam
-      )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
-      cleanUpStore();
-      goTo(url);
+        typeof response.amount === "number" ? response.amount : totalAmount;
+      navigateToCheckout(
+        responseAmount,
+        response.reference_number,
+        response.sbc_qr_response?.qrcode
+      );
     },
-    onError: () => {
+    onSettled: () => {
+      setFormLoading(false);
+    },
+  });
+
+  const cancelTransactionMutation = useMutation({
+    mutationFn: ({ id }: { id: number }) => cancelTransaction({ id }),
+    onSuccess: () => {
+      showToast("success", {
+        message: "Referral successfully cancelled",
+        hideIcon: true,
+      });
+      hideDialog();
+      queryClient.invalidateQueries({
+        queryKey: ["historyDetail", order.referenceNumber],
+      });
+    },
+    onSettled: () => {
       setFormLoading(false);
     },
   });
 
   useMNDisplayError({
-    isError: createOrderMutation.isError || updateQuantityMutation.isError,
-    error: createOrderMutation.error || updateQuantityMutation.error,
+    isError:
+      createOrderMutation.isError ||
+      updateQuantityMutation.isError ||
+      cancelTransactionMutation.isError,
+
+    error:
+      createOrderMutation.error ||
+      updateQuantityMutation.error ||
+      cancelTransactionMutation.error,
   });
 
   const submitCallback = async (data: TransactionForm) => {
@@ -161,6 +204,14 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
     onSubmit(submitCallback)();
   };
 
+  const handlePendingContinuePayment = () => {
+    navigateToCheckout(
+      paymentDataDetails?.amount,
+      paymentData?.reference_number,
+      paymentDataDetails?.qrcode
+    );
+  };
+
   return (
     <div className={`transaction-action-bar ${breakpoint}`}>
       <div className="mn-flex row end item-center gap-8 wrap no-shrink">
@@ -186,16 +237,12 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
                     dialogComponent: (
                       <CancelConfirmationDialog
                         onConfirm={() => {
-                          // TODO: Need API integration
-                          // TODO: Should reflect the changes in the component
-                          console.log("Cancelled");
-
-                          showToast("success", {
-                            message: "Referral successfully cancelled",
-                            hideIcon: true,
-                          });
-                          hideDialog();
-                          // TODO: Change implementation to scroll during API integration
+                          setFormLoading(true);
+                          if (order.transactionID) {
+                            cancelTransactionMutation.mutate({
+                              id: order.transactionID,
+                            });
+                          }
                           window.scrollTo({
                             top: 0,
                             left: 0,
@@ -212,7 +259,7 @@ const ActionBar = ({ id, onSubmit, isFormValid }: ActionBarProps) => {
               <MNButton
                 size="small"
                 color="primary w-auto"
-                onClick={handlePendingContinue}
+                onClick={handlePendingContinuePayment}
               >
                 <IonLabel className="previous-text">Continue</IonLabel>
               </MNButton>
