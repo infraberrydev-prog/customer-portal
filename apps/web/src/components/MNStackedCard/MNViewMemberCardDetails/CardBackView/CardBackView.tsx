@@ -2,13 +2,15 @@ import "./CardBackView.scss";
 import { IonImg, IonLabel } from "@ionic/react";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
-import { formatContactNumber } from "utils/global";
+import { formatContactNumber, useBreakpoint } from "utils/global";
 import { MEMBER_ACCOUNT_TYPE_CONFIG } from "types/Global/constants";
 import { isEmpty } from "lodash";
 
 const CardBackView = ({ data }: { data: MemberDataForm }) => {
+  const breakpoint = useBreakpoint();
+
   return (
-    <>
+    <div className={`mn-vmc-back-view ${breakpoint}`}>
       {data.employmentType != MEMBER_ACCOUNT_TYPE_CONFIG.C.id && (
         <div className="mn-vmc-details-body">
           <IonLabel className="mn-vmc-details-title">
@@ -91,17 +93,14 @@ const CardBackView = ({ data }: { data: MemberDataForm }) => {
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Mobile Number"
-            value={
-              data && !isEmpty(data.emergencyMobileNumber)
-                ? formatContactNumber(
-                  data.emergencyMobileNumber ?? ""
-                  ) ?? "-"
-                : "-"
+            value={data?.emergencyMobileNumber
+              ? formatContactNumber(data.emergencyMobileNumber)
+              : "-"
             }
           />
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

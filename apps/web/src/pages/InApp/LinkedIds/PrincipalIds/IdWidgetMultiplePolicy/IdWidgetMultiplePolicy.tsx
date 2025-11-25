@@ -62,7 +62,9 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                     accountType: "MemberCard",
                     cardLogo: card?.cardLogo,
                     cardBackground: card?.cardBackground,
-                    cardWatermark: card?.cardWatermark ?? "",
+                    cardWatermark: card?.idCardType?.toLowerCase() === "oona"   // TODO: revise to actual watermark
+                      ? card?.cardWatermark 
+                      : card?.cardLogo,    
                     employmentCompany:
                       authUser && authUser?.account && authUser?.account.name
                         ? authUser?.account.name
@@ -88,14 +90,17 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
                     {card?.idCardType?.toLowerCase() === "mediflex"
-                      ? "Mediflex ID"
-                      : IS_DEMO
-                      ? DEMO_PAYOR_NAME
-                      : card?.idCardType?.toLowerCase() === "oona"
-                      ? "Oona"
-                      : card.idCardType === "PHI"
-                      ? "PhilHealth ID"
-                      : card.idCardType}
+                      ? card.employmentCompany 
+                        ? card.employmentCompany 
+                        : "Medilink Network Inc."
+                          : IS_DEMO
+                            ? DEMO_PAYOR_NAME
+                            : card?.idCardType?.toLowerCase() === "oona"
+                              ? "Oona"
+                              : card.idCardType === "PHI"
+                                ? "PhilHealth ID"
+                                : card.idCardType
+                    }
                   </IonLabel>
 
                   <div className="di-verified">

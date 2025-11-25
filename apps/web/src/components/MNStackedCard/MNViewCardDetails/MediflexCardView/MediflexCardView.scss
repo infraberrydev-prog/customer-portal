@@ -1,3 +1,38 @@
+%fields-base {
+  width: 275px !important;
+  margin-bottom: 5px;
+
+  .col-6 {
+    width: 50% !important;
+
+    .no-ellipsis .mn-ellipsis {
+      text-wrap: auto;
+      white-space: normal;
+    }
+  }
+
+  .col-12 {
+    width: 100% !important;
+
+    .mn-flex.column .mn-key-value.mn-ellipsis {
+      text-wrap: wrap;
+      text-overflow: none;
+    }
+  }
+
+  .mn-key-text {
+    color: #a3a7ab;
+    font-weight: 400;
+    font-size: 12px;
+  }
+
+  .mn-key-value {
+    color: #1f2328;
+    font-weight: 600;
+    font-size: 14px;
+  }
+}
+
 .mn-main-vcd-details-cntr {
   position: relative;
   background: linear-gradient(
@@ -8,6 +43,10 @@
   border-radius: 12px;
   padding: 24px 15px 15px 15px;
   width: 100%;
+
+  &.laptop {
+    width: 345px;
+  }
 
   .mn-vcd-bg-pattern {
     z-index: 0;
@@ -126,6 +165,20 @@
         justify-content: center;
         margin-bottom: 15px;
       }
+
+      .mn-vmc-personal-info {
+        .mn-vmc-details-title {
+          z-index: 1;
+          color: #21272a;
+          font-weight: 700;
+          font-size: 14px;
+          margin-bottom: 5px;
+        }
+        
+        .mn-flex.fields {
+          @extend %fields-base;
+        }
+      }
     }
   }
 
@@ -178,31 +231,8 @@
       margin-bottom: 5px;
     }
 
-    .mn-flex {
-      .fields {
-        width: 275px !important;
-        margin-bottom: 5px;
-        .col-6 {
-          width: 50% !important;
-          .no-ellipsis {
-            .mn-ellipsis {
-              text-wrap: auto;
-              white-space: normal;
-            }
-          }
-        }
-        .mn-key-text {
-          color: #a3a7ab;
-          font-weight: 400;
-          font-size: 12px;
-        }
-
-        .mn-key-value {
-          color: #1f2328;
-          font-weight: 600;
-          font-size: 14px;
-        }
-      }
+    .mn-flex.fields {
+      @extend %fields-base;
     }
 
     .backcard-address-container {

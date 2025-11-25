@@ -3,14 +3,15 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 660px;
-  height: 90vh;
+  min-width: 90dvw;
+  height: 90dvh;
   position: relative;
   overflow: hidden;
   &.mobile,
   &.tablet {
-    width: 100%;
-    height: 90vh;
+    &.member-card {
+      width: 345px;
+    }
     .mn-close-card {
       &.other-card-close {
         margin-left: auto;
@@ -19,15 +20,11 @@
     }
     .mn-vmc-details-main-bg {
       margin-top: 60px;
-      width: 345px;
     }
-    // .other-card {
-    //   top: 200px;
-    // }
     .mn-main-card-details-container {
       display: flex;
       justify-content: center;
-      width: 100%;
+      // width: 100%;
     }
     .mn-card-image-container {
       min-width: unset;
@@ -61,8 +58,7 @@
   }
   .mn-main-card-details-container {
     overflow-y: auto;
-    width: 100%;
-    max-width: 345px;
+    align-self: center;
   }
   .mn-card-image-container {
     flex: 1 1 auto;
@@ -94,10 +90,6 @@
     z-index: 2;
     cursor: pointer;
     margin: auto;
-    // &.other-card {
-    //   //top: 170px;
-    //   margin: auto;
-    // }
   }
   .mn-close-card {
     right: 0px;
@@ -118,7 +110,7 @@
   }
   .mn-vmc-details-main-bg {
     background: transparent;
-    // height: 100%;
+    width: 100%;
     .mn-main-vmc-details-cntr {
       position: relative;
       background: linear-gradient(
@@ -283,7 +275,6 @@
 
     &.other-card-thumbnail {
       max-width: 537px;
-      //margin-top: 100px;
     }
   }
 
@@ -342,7 +333,6 @@
   .mn-card-image-container {
     max-width: 440px;
     min-width: 360px;
-    //min-height: 260px;
     display: flex;
     align-items: center;
     flex-direction: column;

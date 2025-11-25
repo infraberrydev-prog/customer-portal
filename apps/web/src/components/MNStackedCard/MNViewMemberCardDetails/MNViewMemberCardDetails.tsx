@@ -55,7 +55,9 @@ const MNViewMemberCardDetails = ({
   const currentCard = cards[selectedThumbnail - 1];
 
   return (
-    <div className={`mn-main-card-parent-container ${breakpoint}`}>
+    <div className={`mn-main-card-parent-container ${breakpoint} 
+                    ${currentCard.type === "MemberCard" ? "member-card" : ""}`}
+    >
       <IonIcon
         src={closeOutline}
         className={`mn-close-card ${
@@ -178,14 +180,14 @@ const MNViewMemberCardDetails = ({
             <IonImg
               className="mn-card-image-content"
               src={
-                isFlipped || !currentCard.backSrc
-                  ? currentCard.frontSrc
-                  : currentCard.backSrc
+                isFlipped || !currentCard.backIdUrl
+                  ? currentCard.frontIdUrl
+                  : currentCard.backIdUrl
               }
               title={"image"}
               onClick={() => {}}
             />
-            {cards[selectedThumbnail - 1].backSrc && (
+            {cards[selectedThumbnail - 1].backIdUrl && (
               <MNButton
                 onClick={() => toggleFlip(selectedThumbnail - 1)}
                 className="id-img-flip-btn"
@@ -226,7 +228,7 @@ const MNViewMemberCardDetails = ({
                 } ${cards.length >= 5 && "smallest"}`}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
-                  if (!card.backSrc) {
+                  if (!card.backIdUrl) {
                     setFlippedCards((prev) => ({
                       ...prev,
                       [index]: prev[index] !== undefined ? prev[index] : true,
@@ -272,15 +274,15 @@ const MNViewMemberCardDetails = ({
                   </>
                 )}
               </div>
-            ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
+            ) : card.frontIdUrl && !isEmpty(card.frontIdUrl) ? (
               <IonImg
                 className={`mn-mdeflex-other-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
                 } ${cards.length >= 5 && "smallest"}`}
-                src={card.frontSrc}
+                src={card.frontIdUrl}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
-                  if (!card.backSrc) {
+                  if (!card.backIdUrl) {
                     setFlippedCards((prev) => ({
                       ...prev,
                       [index]: prev[index] !== undefined ? prev[index] : true,

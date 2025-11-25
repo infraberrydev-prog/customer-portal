@@ -16,13 +16,13 @@ import isEmpty from "lodash/isEmpty";
 import ROUTES_URL from "routes/constants/routes";
 import Logo from "assets/logo.svg";
 import PersonalInfo from "./PersonalInfo";
-import { IS_DEMO } from "types/Global/constants";
-
-const APP_URL = import.meta.env.VITE_APP_URL;
+import { IS_DEMO, APP_URL } from "types/Global/constants";
+import { useBreakpoint } from "utils/global";
 
 const CardFrontView = ({ data }: { data: MemberDataForm }) => {
   const { authUser } = useAuthStore();
   const [isVisible, setIsVisible] = useState(false);
+  const breakpoint = useBreakpoint();
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
@@ -30,7 +30,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
 
   if (data.idCardType === "mediflex") {
     return (
-      <div className="mn-vmc-card-front non-payor">
+      <div className={`mn-vmc-card-front non-payor ${breakpoint}`}>
         <div className="mn-vmc-card-info">
           <div className="mn-vmc-personal-card-info">
             <IonLabel className="mn-vmc-member-name non-payor">
@@ -55,7 +55,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             </IonLabel>
           </div>
         </div>
-        <div className="mn-vmc-details-body">
+        <div className={`mn-vmc-details-body ${breakpoint}`}>
           <div className="mn-vmc-qr-card">
             <QRCodeSVG
               value={`${APP_URL}${ROUTES_URL.member.certificate
@@ -99,7 +99,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <IonLabel className="mn-vmc-member-id-label">Card Number</IonLabel>
           </div>
         </div>
-        <div className="mn-vmc-details-body">
+        <div className={`mn-vmc-details-body ${breakpoint}`}>
           <div className="mn-vmc-qr-card">
             <QRCodeSVG
               value={`${APP_URL}${ROUTES_URL.member.certificate
@@ -148,7 +148,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             </>
           )}
         </div>
-        <div className="mn-vmc-details-body">
+        <div className={`mn-vmc-details-body ${breakpoint}`}>
           <IonLabel className="mn-vmc-details-title">
             Benefits Information
           </IonLabel>

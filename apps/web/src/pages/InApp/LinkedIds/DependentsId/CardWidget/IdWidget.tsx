@@ -35,7 +35,7 @@ const IdWidget: React.FC<IdWidgetProps> = ({ cards }) => {
           cards={
             cards.map((card) => {
               return {
-                frontSrc: "",
+                frontIdUrl: "",
                 type: "DependentCard",
                 data: card,
                 idCardType: card.idCardType,
