@@ -34,7 +34,7 @@ const Bag = () => {
   const { goTo } = useNavigateAnimation();
   const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
-  const { totalQuantities } = useTransactionFormStore();
+  const { totalQuantities, cleanUpStore } = useTransactionFormStore();
 
   const [isManage, setIsManage] = useState<boolean>(false);
   const queryClient = useQueryClient();
@@ -152,6 +152,11 @@ const Bag = () => {
     onSuccess: () => {
       setFormLoading(false);
       showToast("success", { message: "Item/s successfully removed." });
+      hideDialog();
+      setIsManage(false);
+      setValue("selectAll", false);
+      bagItemList.forEach((_, index) => resetCheckbox(index));
+      cleanUpStore();
       queryClient.invalidateQueries({
         queryKey: ["GET_VIEW_BAG", memberExternalId],
       });
@@ -187,11 +192,6 @@ const Bag = () => {
             };
             setFormLoading(true);
             await removeBrand.mutateAsync(payload);
-
-            hideDialog();
-            setIsManage(false);
-            setValue("selectAll", false);
-            bagItemList.forEach((_, index) => resetCheckbox(index));
           }}
         />
       ),

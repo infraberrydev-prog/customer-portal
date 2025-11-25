@@ -96,6 +96,9 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
+        if (value !== text) {
+          setText(value ?? "");
+        }
         return (
           <div className="mn-text-area-cta ion-invalid">
             <IonLabel

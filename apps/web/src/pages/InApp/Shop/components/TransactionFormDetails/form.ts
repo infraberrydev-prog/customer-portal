@@ -11,6 +11,7 @@ import {
   handleInputKeyValidation,
   handleInputPasteValidation,
   InputValidators,
+  validateNotEmpty,
 } from "utils/lib/validations/textInput";
 
 export interface TransactionForm {
@@ -83,6 +84,7 @@ export const getFormProps = () => {
       rules: {
         required: "This field is required.",
         maxLength: max100,
+        validate: validateNotEmpty,
       },
       onKeyDown: (e) => handleInputKeyValidation(e, namValidators),
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
@@ -126,6 +128,7 @@ export const getFormProps = () => {
       rules: {
         required: "This field is required.",
         maxLength: max100,
+        validate: validateNotEmpty,
       },
       onKeyDown: (e) => handleInputKeyValidation(e, namValidators),
       onPaste: (e) => handleInputPasteValidation(e, namValidators),
