@@ -173,7 +173,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                     isSmallDevice && "isSmallDevice"
                   }`}
                 >
-                  <div className="mn-flex row">
+                  <div className="mn-flex row input">
                     <div className={`mn-label-value`}>{label}</div>
                     {rules !== undefined &&
                     rules.required !== undefined &&
