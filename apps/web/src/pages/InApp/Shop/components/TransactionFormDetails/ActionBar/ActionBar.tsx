@@ -109,16 +109,31 @@ const ActionBar = ({
 
   const navigateToCheckout = (
     amount: number | undefined | null,
-    referenceNumber: string | undefined | null,
-    qrCode: string | undefined | null
+    referenceNumber: string | undefined | null
+    // TODO: Uncomment once the QRPH has finalized
+    // qrCode: string | undefined | null
   ) => {
     const amountParam = String(amount ?? 0);
     const refParam = referenceNumber || "";
-    const qrParam = qrCode || "";
+    // TODO: Uncomment once the QRPH has finalized
+    // const qrParam = qrCode || "";
 
+    // TODO: Uncomment once the QRPH has finalized
+    // const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
+    //   amountParam
+    // )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+
+    // TODO: Remove once the QRPH has finalized
+    // Instead of qr, set catalog's payor code in order to display only the bank details of metro dental for metro dental products only
+    const catalog =
+      (isSummary
+        ? orderCatalog?.catalogs?.[0]?.catalog_name
+        : order?.catalog) ?? "";
     const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
       amountParam
-    )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+    )}&ref=${encodeURIComponent(refParam)}&catalog=${encodeURIComponent(
+      catalog
+    )}`;
 
     cleanUpStore();
     goTo(url);
@@ -143,8 +158,9 @@ const ActionBar = ({
         typeof response.amount === "number" ? response.amount : totalAmount;
       navigateToCheckout(
         responseAmount,
-        response.reference_number,
-        response.sbc_qr_response?.qrcode
+        response.reference_number
+        // TODO: Uncomment once the QRPH has finalized
+        // response.sbc_qr_response?.qrcode
       );
     },
     onSettled: () => {
@@ -219,8 +235,9 @@ const ActionBar = ({
   const handlePendingContinuePayment = () => {
     navigateToCheckout(
       paymentDataDetails?.amount,
-      paymentData?.reference_number,
-      paymentDataDetails?.qrcode
+      paymentData?.reference_number
+      // TODO: Uncomment once the QRPH has finalized
+      // paymentDataDetails?.qrcode
     );
   };
 
