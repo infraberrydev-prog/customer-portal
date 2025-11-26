@@ -26,9 +26,13 @@ const ProfileInfoWidget = () => {
   const accountStatus = authUser?.profile?.statusDescription.toLowerCase();
 
   return (
-    <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
+    <div
+      className={`mn-flex column gap-8 mn-card ${
+        isSmallDevice ? "card-padding-custom" : "card-padding-24"
+      }`}
+    >
       {/* Member Photo & ID Section */}
-      <div className="mn-flex column gap-16">
+      <div className="profile-info-widget mn-flex column gap-16">
         <div className={`profile-headline ${isSmallDevice && "isSmallDevice"}`}>
           <div className="profile-photo-content">
             {isStatusActive && authUser?.biometrics?.faceBiometricsUrl ? (
@@ -150,6 +154,7 @@ const ProfileInfoWidget = () => {
               <span
                 style={{
                   display: "flex",
+                  width: "290px",
                   alignItems: "center",
                   marginBottom: "8px",
                   gap: "4px",

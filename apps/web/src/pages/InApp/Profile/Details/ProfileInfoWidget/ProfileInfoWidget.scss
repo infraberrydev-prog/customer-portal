@@ -1,4 +1,4 @@
-.mn-flex.column.gap-16 {
+.profile-info-widget.mn-flex.column.gap-16 {
   .profile-headline {
     background-color: #f2f4f8;
     border: none;
@@ -96,4 +96,8 @@
   .mn-key-pair-container {
     width: 290px;
   }
+}
+
+.card-padding-custom {
+  padding: 20px;
 }

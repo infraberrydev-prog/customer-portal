@@ -8,7 +8,7 @@ const EmploymentInfoWidget = () => {
 
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
-      <div className="mn-flex column gap-16">
+      <div className="employment-widget mn-flex column gap-16">
         <div className="profile-details-subtitle">Employment Information</div>
 
         <div className="mn-flex between wrap gap-8">
