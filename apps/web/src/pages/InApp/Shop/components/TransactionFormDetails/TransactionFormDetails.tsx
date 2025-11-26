@@ -113,8 +113,7 @@ const TransactionFormDetails = ({
   const isHistoryDetailLoaded =
     !isHistoryDetailLoading && !isHistoryDetailRefetching;
 
-  const isEditMode = mode === "edit";
-  const isSummary = mode === "summary";
+  const isView = mode === "view";
 
   // For Edit mode only
   const useFormMethods = useForm<TransactionForm>({
@@ -161,9 +160,7 @@ const TransactionFormDetails = ({
         isGift={watchCheckGiftField}
         resetField={resetField}
       />
-      {!isEditMode && !isSummary ? (
-        <ActionBar />
-      ) : (
+      {(!isView || order.status === "Pending") && (
         <ActionBar
           id={Number(id)}
           onSubmit={handleSubmit}
