@@ -153,7 +153,6 @@ const ProfileInfoWidget = () => {
                   alignItems: "center",
                   marginBottom: "8px",
                   gap: "4px",
-                  width: "285px",
                   wordBreak: "break-word",
                 }}
               >
