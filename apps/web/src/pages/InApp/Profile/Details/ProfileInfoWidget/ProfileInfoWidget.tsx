@@ -147,7 +147,7 @@ const ProfileInfoWidget = () => {
           />
         </div>
 
-        <div className="mn-flex between wrap gap-8 email">
+        <div className="mn-flex between wrap gap-8">
           <MNKeyValuePair
             keyText="Personal Email Address"
             value={
