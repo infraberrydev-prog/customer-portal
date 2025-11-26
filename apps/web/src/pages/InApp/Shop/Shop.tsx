@@ -1,30 +1,31 @@
 import { useEffect, useRef, useState } from "react";
 
 import { IonButton } from "@ionic/react";
+import { isEmpty, keyBy } from "lodash";
+import { useSearchParams } from "react-router-dom";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 
 import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import { useRouteAnimationStore } from "stores/navigation/animation";
 import { useBreakpoint } from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import {
+  useSwiperAutoHeight,
+  useUpdateActiveTab,
+} from "utils/hooks/useSwiperHelpers";
 
 import Catalog from "./Catalog/Catalog";
 import { RENDER_PAGE } from "./config";
 import Dashboard from "./Dashboard/Dashboard";
+import { brandsList } from "./dummy";
 import HistoryList from "./History/HistoryList/HistoryList";
 import { useReferralsStore } from "./store";
 
 import "./Shop.scss";
 
 import { ProductsIcon } from "assets/index";
-import { brandsList } from "./dummy";
-import { isEmpty, keyBy } from "lodash";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import { useSearchParams } from "react-router-dom";
-import {
-  useUpdateActiveTab,
-  useSwiperAutoHeight,
-} from "utils/hooks/useSwiperHelpers";
 
 interface Tab {
   key: number;
@@ -46,6 +47,7 @@ const Shop = () => {
 
   const breakpoint = useBreakpoint();
 
+  const { prevUrl } = useRouteAnimationStore();
   const [searchParams] = useSearchParams();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
@@ -69,6 +71,12 @@ const Shop = () => {
   useEffect(() => {
     if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
   }, brandsList);
+
+  useEffect(() => {
+    if (typeof prevUrl === "string" && !prevUrl.startsWith("/shop")) {
+      setRenderPage(RENDER_PAGE.catalog);
+    }
+  }, [prevUrl]);
 
   useSwiperAutoHeight(swiperInstance);
   useUpdateActiveTab(swiperInstance, renderPage);
