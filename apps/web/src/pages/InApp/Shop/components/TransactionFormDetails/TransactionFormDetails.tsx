@@ -26,6 +26,7 @@ import {
   ReferralTransactionResponse,
 } from "types/Shop/history";
 import { getHistoryDetail, getTransactionDetail } from "services/shop/history";
+import ROUTES_URL from "routes/constants/routes";
 
 interface TransactionFormDetailsProps {
   id: string;
@@ -127,7 +128,11 @@ const TransactionFormDetails = ({
   const watchCheckGiftField = watch("checkGift");
 
   useEffect(() => {
-    return () => setFormFields(getValues());
+    return () => {
+      if (location.pathname !== ROUTES_URL.shop.checkout) {
+        setFormFields(getValues());
+      }
+    };
   }, [getValues]);
 
   // Side effects
