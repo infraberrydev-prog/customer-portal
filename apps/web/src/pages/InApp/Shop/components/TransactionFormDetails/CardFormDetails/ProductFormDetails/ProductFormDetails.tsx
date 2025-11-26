@@ -66,6 +66,7 @@ const ProductFormDetails = () => {
 
   const isEditMode = mode === "edit";
   const isView = mode === "view";
+  const isSummary = mode === "summary";
 
   const deleteMutation = useMutation({
     mutationFn: deleteOrder,
@@ -241,7 +242,9 @@ const ProductFormDetails = () => {
             } bold`}
           />
         ) : (
-          <IonLabel className="mn-font-lg bold">Transaction Details</IonLabel>
+          <IonLabel className="mn-font-lg bold">
+            {isSummary ? "Review Summary" : "Transaction Details"}
+          </IonLabel>
         )}
         {isView && (
           <div
