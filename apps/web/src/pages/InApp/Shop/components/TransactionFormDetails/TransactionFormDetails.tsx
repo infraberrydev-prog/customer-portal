@@ -80,6 +80,7 @@ const TransactionFormDetails = ({
         active_only: true,
       }),
     enabled: !!Number(id),
+    refetchOnWindowFocus: false,
   });
 
   const isOrderLoaded = !isOrderLoading && !isOrderRefetching;
