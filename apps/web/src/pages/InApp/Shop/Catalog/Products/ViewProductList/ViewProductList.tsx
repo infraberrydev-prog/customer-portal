@@ -9,23 +9,6 @@ import ROUTES_URL from "routes/constants/routes";
 import NoProductImg from "assets/no-product.png";
 import { useSelectedBrandStore } from "../../Brands/store";
 
-interface ProductDetails {    // TODO: remove once updatedBrandsList can be removed
-  url: string;
-  label: string;
-  price: number;
-  description: string;
-  image: string;
-  benefits: string[];
-}
-
-export interface BrandDetails {   // TODO: remove once updatedBrandsList can be removed
-  name: string;
-  quantity: number;
-  status: string;
-  logo: string;
-  products: ProductDetails[];
-}
-
 const ViewProductList = ({ 
   products,
   isUnlocked,

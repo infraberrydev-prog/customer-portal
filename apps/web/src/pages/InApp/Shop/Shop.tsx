@@ -1,13 +1,11 @@
+import "./Shop.scss";
 import { useEffect, useRef, useState } from "react";
-
-import { IonButton } from "@ionic/react";
-import { isEmpty, keyBy } from "lodash";
 import { useSearchParams } from "react-router-dom";
+import { IonButton } from "@ionic/react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
-
+import { ProductsIcon } from "assets/index";
+import { keyBy } from "lodash";
 import { MNButton } from "components/MNButton/MNButton";
-import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import ROUTES_URL from "routes/constants/routes";
 import { useRouteAnimationStore } from "stores/navigation/animation";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
@@ -15,17 +13,13 @@ import {
   useSwiperAutoHeight,
   useUpdateActiveTab,
 } from "utils/hooks/useSwiperHelpers";
-
-import Catalog from "./Catalog/Catalog";
-import { RENDER_PAGE } from "./config";
-import Dashboard from "./Dashboard/Dashboard";
-import { brandsList } from "./dummy";
-import HistoryList from "./History/HistoryList/HistoryList";
 import { useReferralsStore } from "./store";
-
-import "./Shop.scss";
-
-import { ProductsIcon } from "assets/index";
+import { RENDER_PAGE } from "./config";
+import ROUTES_URL from "routes/constants/routes";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import Catalog from "./Catalog/Catalog";
+import Dashboard from "./Dashboard/Dashboard";
+import HistoryList from "./History/HistoryList/HistoryList";
 
 interface Tab {
   key: number;
@@ -42,8 +36,7 @@ const Shop = () => {
 
   const { goTo } = useNavigateAnimation();
   const { hasUnlockedBrands } = useReferralsStore();
-  const { setRenderPage, renderPage, updatedBrandsList, setUpdatedBrandsList } =
-    useReferralsStore();
+  const { setRenderPage, renderPage } = useReferralsStore();
 
   const breakpoint = useBreakpoint();
 
@@ -67,10 +60,6 @@ const Shop = () => {
     const toTab = Number(searchParams.get("renderPage"));
     if (toTab) setRenderPage(toTab);
   }, [searchParams]);
-
-  useEffect(() => {
-    if (isEmpty(updatedBrandsList)) setUpdatedBrandsList(brandsList);
-  }, brandsList);
 
   useEffect(() => {
     if (typeof prevUrl === "string" && !prevUrl.startsWith("/shop")) {
