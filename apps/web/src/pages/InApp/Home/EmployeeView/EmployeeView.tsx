@@ -18,7 +18,6 @@ import { useMemberCardStore } from "./store";
 import { useLinkedIdStore } from "../PayorView/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
-import { useReferralsStore } from "pages/InApp/Shop/store";
 import { getDigitalId } from "services/auth";
 import { MediflexCard, PayorCard, OtherCards, ReferralCards, StackCards } from "./provider";
 import { iPayorIdInfo } from "types/User/users";
@@ -93,7 +92,6 @@ const EmployeeView = () => {
   const payorData = usePayorData() as MemberDataForm[];
   const { setMemberCardDetails } = useMemberCardStore();
   const { linkedIds } = useLinkedIdStore();
-  const { updatedBrandsList } = useReferralsStore();
   const [stackCards, setStackCards] = useState<StackCards[]>();
 
   const {
@@ -252,7 +250,7 @@ const EmployeeView = () => {
 
     setStackCards([fullStack]);
     setMemberCardDetails(transformedData);
-  }, [linkedIds, resDigitalId, transformedData, updatedBrandsList]);
+  }, [linkedIds, resDigitalId, transformedData]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
