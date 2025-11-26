@@ -62,9 +62,10 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                     accountType: "MemberCard",
                     cardLogo: card?.cardLogo,
                     cardBackground: card?.cardBackground,
-                    cardWatermark: card?.idCardType?.toLowerCase() === "oona"   // TODO: revise to actual watermark
-                      ? card?.cardWatermark 
-                      : card?.cardLogo,    
+                    cardWatermark:
+                      card?.idCardType?.toLowerCase() === "oona" // TODO: revise to actual watermark
+                        ? card?.cardWatermark
+                        : card?.cardLogo,
                     employmentCompany:
                       authUser && authUser?.account && authUser?.account.name
                         ? authUser?.account.name
@@ -90,17 +91,16 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                 <div className="di-label-logo">
                   <IonLabel className="di-id-label">
                     {card?.idCardType?.toLowerCase() === "mediflex"
-                      ? card.employmentCompany 
-                        ? card.employmentCompany 
+                      ? card.employmentCompany
+                        ? card.employmentCompany
                         : "Medilink Network Inc."
-                          : IS_DEMO
-                            ? DEMO_PAYOR_NAME
-                            : card?.idCardType?.toLowerCase() === "oona"
-                              ? "Oona"
-                              : card.idCardType === "PHI"
-                                ? "PhilHealth ID"
-                                : card.idCardType
-                    }
+                      : IS_DEMO
+                      ? DEMO_PAYOR_NAME
+                      : card?.idCardType?.toLowerCase() === "oona"
+                      ? "Oona"
+                      : card.idCardType === "PHI"
+                      ? "PhilHealth ID"
+                      : card.idCardType}
                   </IonLabel>
 
                   <div className="di-verified">
@@ -130,11 +130,12 @@ const IdWidgetMultiplePolicy: React.FC<IdWidgetProps> = ({ cards }) => {
                     />
                   )}
                 <MNKeyValuePair
-                  keyText={"Card Number"}
+                  keyText="Card Number"
                   value={
-                    card.idCardType !== "PHI"
+                    card.cardNumber &&
+                    (card.idCardType !== "PHI"
                       ? formatCardNumberSpace(card.cardNumber)
-                      : card.cardNumber
+                      : card.cardNumber)
                   }
                 />
                 <MNKeyValuePair
