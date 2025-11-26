@@ -1,4 +1,4 @@
-import { IonImg, IonLabel } from "@ionic/react";
+import { IonLabel } from "@ionic/react";
 import { UseFormHandleSubmit } from "react-hook-form";
 import { shallow } from "zustand/shallow";
 
@@ -14,7 +14,6 @@ import CancelConfirmationDialog from "../CancelConfirmationDialog/CancelConfirma
 import { TransactionForm } from "../form";
 import { useTransactionFormStore } from "../transactionFormStore";
 
-import qrphImg from "assets/qrph.png";
 import "./ActionBar.scss";
 import { useAuthStore } from "stores/global/auth";
 import { createOrder } from "services/shop/order";
@@ -318,13 +317,14 @@ const ActionBar = ({
         </div>
       </div>
 
-      <div className="mn-flex row item-center gap-16">
+      {/* TODO: Uncomment once the QRPH has finalized */}
+      {/* <div className="mn-flex row item-center gap-16">
         <IonImg src={qrphImg} />
         <IonLabel className={`mn-key-text info ${breakpoint}`}>
           A QR code will be generated. Open your bank or e-wallet app, scan the
           code, and complete your payment.
         </IonLabel>
-      </div>
+      </div> */}
     </div>
   );
 };
