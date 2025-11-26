@@ -151,9 +151,9 @@ const ProfileInfoWidget = () => {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  height: "24px",
                   marginBottom: "8px",
                   gap: "4px",
+                  width: "285px",
                 }}
               >
                 <div className="verified-icon">
