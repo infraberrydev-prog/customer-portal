@@ -154,11 +154,11 @@ const ProfileInfoWidget = () => {
               <span
                 style={{
                   display: "flex",
-                  width: "290px",
+                  maxWidth: "365px",
                   alignItems: "center",
                   marginBottom: "8px",
                   gap: "4px",
-                  wordBreak: "break-word",
+                  wordBreak: "break-all",
                 }}
               >
                 <div className="verified-icon">
