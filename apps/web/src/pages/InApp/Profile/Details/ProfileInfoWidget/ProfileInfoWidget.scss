@@ -108,7 +108,10 @@
 
   .profile-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(clamp(50px, 25%, 300px), 1fr)
+    );
     gap: 16px;
     width: 100%;
   }
