@@ -30,7 +30,7 @@ const AddressWidget = () => {
     >
       <div className="mn-flex column gap-16">
         <div className="profile-details-subtitle">Current Address</div>
-        <div className="mn-flex between wrap gap-8">
+        <div className="address-widget-grid">
           <MNKeyValuePair
             keyText="Street Address"
             value={formatToTitleCase(
@@ -80,7 +80,7 @@ const AddressWidget = () => {
         ) : (
           <>
             <div className="profile-details-subtitle">Permanent Address</div>
-            <div className="mn-flex between wrap gap-8">
+            <div className="address-widget-grid">
               <MNKeyValuePair
                 keyText="Street Address"
                 value={formatToTitleCase(

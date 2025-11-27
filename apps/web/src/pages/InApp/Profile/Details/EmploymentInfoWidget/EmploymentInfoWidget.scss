@@ -1,11 +1,18 @@
 .employment-widget.mn-flex.column.gap-16 {
+  .employment-widget-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(365px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  .mn-key-pair-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
   .mn-flex.between.wrap.gap-8 {
-    .mn-key-pair-container {
-      width: 365px;
-      .mn-key-value {
-        word-break: break-all;
-      }
-    }
     &.email {
       .mn-key-pair-container {
         .mn-key-value.mn-ellipsis {
@@ -14,5 +21,17 @@
         }
       }
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .employment-widget-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .employment-widget-grid {
+    grid-template-columns: 1fr;
   }
 }

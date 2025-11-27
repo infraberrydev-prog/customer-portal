@@ -92,9 +92,44 @@
       }
     }
   }
+  .email-value {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    word-break: break-all;
+    width: 100%; // take full width of the grid column
+  }
+
+  .email-value .verified-icon {
+    flex-shrink: 0; // ensure icon does not shrink
+    width: 16px;
+    height: 16px;
+  }
+
+  .profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(365px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
 
   .mn-key-pair-container {
-    width: 365px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
   }
 }
 
