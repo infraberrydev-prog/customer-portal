@@ -18,14 +18,14 @@ import DependentsId from "./DependentsId/DependentsId";
 import PrincipalIds from "./PrincipalIds/PrincipalIds";
 import OtherIds from "./OthersId/OthersId";
 import { compact, concat, filter } from "lodash";
+import { VERIFY_IDS_CONFIG } from "types/Global/constants";
 
 const MemberLinkedIds = () => {
   const breakpoint = useBreakpoint();
   const [authUser, isDependentAccount] = useAuthStore(
-    (store) => [
-      store.authUser, 
-      store.isDependentAccount,
-    ], shallow);
+    (store) => [store.authUser, store.isDependentAccount],
+    shallow
+  );
   const { renderPage, setRenderPage } = useIdWidgetStore();
   const { linkedIds } = useLinkedIdStore();
   const swiper = useRef<SwiperRef>(null);
@@ -50,18 +50,20 @@ const MemberLinkedIds = () => {
 
   const filterLinkedIds = linkedIds
     ? (compact(
-        linkedIds.map((card) => {
-          return ({
-            type: card.type,
-            description: card.description,
-            cardNumber: card.idNo,
-            frontIdUrl: card.frontIdUrl,
-            backIdUrl: card.backIdUrl,
-            dateVerified: card.dateVerified,
-            dateCreated: card.dateCreated,
-            isVerified: card.isVerified,
-          });
-        })
+        linkedIds
+          .filter((card) => card.type !== VERIFY_IDS_CONFIG.philHealthId.id)
+          .map((card) => {
+            return {
+              type: card.type,
+              description: card.description,
+              cardNumber: card.idNo,
+              frontIdUrl: card.frontIdUrl,
+              backIdUrl: card.backIdUrl,
+              dateVerified: card.dateVerified,
+              dateCreated: card.dateCreated,
+              isVerified: card.isVerified,
+            };
+          })
       ) as iMemberLinkedId[])
     : [];
 
@@ -147,7 +149,7 @@ const MemberLinkedIds = () => {
                   //   idWidgetType="other"
                   //   memberLinkedIds={filterLinkedIds as iMemberLinkedId[]}
                   // />
-                  <OtherIds cards={filterLinkedIds as iMemberLinkedId[]}/>
+                  <OtherIds cards={filterLinkedIds as iMemberLinkedId[]} />
                 )}
               </SwiperSlide>
             </Swiper>
