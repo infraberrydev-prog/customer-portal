@@ -100,7 +100,7 @@ const PrincipalIds: FC<PrincipalIdsProps> = ({
         accountNumber: "",
         policyNumber: "",
         type: "OtherCard" as CardTypes,
-        cardNumber: id.cardNumber || "",
+        cardNumber: id.idNo || "",
         id: id.id || "",
         dateVerified: id.dateVerified || "",
         dateCreated: id.dateCreated || "",
