@@ -145,8 +145,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
 
   const totalFilterItems = totalCheckboxCount + dateFieldCount;
 
-  const isShortFilter = totalFilterItems < 5;
-  const isAverageFilter = totalFilterItems > 5 && totalFilterItems < 10;
+  const isShortFilter = totalFilterItems <= 5;
+  const isAverageFilter = totalFilterItems > 5 && totalFilterItems <= 10;
   const isLongFilter = totalFilterItems > 10;
 
   const initialBreakpoint = isShortFilter
