@@ -1,7 +1,7 @@
 .employment-widget.mn-flex.column.gap-16 {
   .employment-widget-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(365px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 16px;
     width: 100%;
   }

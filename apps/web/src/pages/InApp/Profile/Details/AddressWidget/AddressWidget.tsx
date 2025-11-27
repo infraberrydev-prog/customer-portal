@@ -28,7 +28,7 @@ const AddressWidget = () => {
     <div
       className={`mn-flex column gap-8 mn-card card-padding-24 address-widget-container ${breakpoint}`}
     >
-      <div className="mn-flex column gap-16">
+      <div className="address-widget mn-flex column gap-16">
         <div className="profile-details-subtitle">Current Address</div>
         <div className="address-widget-grid">
           <MNKeyValuePair
@@ -51,14 +51,12 @@ const AddressWidget = () => {
             keyText="Barangay"
             value={authUser?.address?.currentAddress?.barangay?.description}
           />
-        </div>
-        <div className="mn-flex between wrap gap-8">
+
           <MNKeyValuePair
             keyText="ZIP Code"
             value={authUser?.address?.currentAddress?.zipCode}
           />
         </div>
-
         {isSameAddress(
           authUser?.address?.currentAddress,
           authUser?.address?.permanentAddress
@@ -106,8 +104,6 @@ const AddressWidget = () => {
                   authUser?.address?.permanentAddress?.barangay?.description
                 }
               />
-            </div>
-            <div className="mn-flex between wrap gap-8">
               <MNKeyValuePair
                 keyText="ZIP Code"
                 value={authUser?.address?.permanentAddress?.zipCode}
