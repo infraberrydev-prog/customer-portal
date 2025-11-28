@@ -25,7 +25,7 @@ const Dashboard = () => {
     setFailedFrames((prev) => (prev.includes(index) ? prev : [...prev, index]));
   };
 
-  const { data, isLoading, refetch } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: [
       QUERY_KEY.getDashboardUrls,
       authUser?.profile.id,
@@ -35,40 +35,13 @@ const Dashboard = () => {
       if (!authUser?.profile.id) return null;
       return getDashboardUrls(authUser.profile.id, defaultCatalog.name);
     },
-    enabled: !!authUser?.profile.id,
+    enabled: !!authUser?.profile.id && !!defaultCatalog.name,
     retry: 1,
   });
 
   useEffect(() => {
     setLoadedFrames([]);
   }, [data]);
-
-  useEffect(() => {
-    if (!data?.expiresAt) return;
-
-    const now = new Date();
-    const expiry = new Date(data.expiresAt);
-
-    const bufferMs = 60 * 1000;
-
-    const msUntilExpiry = expiry.getTime() - now.getTime();
-
-    if (msUntilExpiry <= bufferMs) {
-      // If expired or about to expire soon, delay refetch by buffer to avoid rapid loops
-      const timer = setTimeout(() => {
-        refetch();
-      }, bufferMs);
-
-      return () => clearTimeout(timer);
-    }
-
-    // Normal timer to refetch at expiry time minus buffer
-    const timer = setTimeout(() => {
-      refetch();
-    }, msUntilExpiry - bufferMs);
-
-    return () => clearTimeout(timer);
-  }, [data, refetch]);
 
   return (
     <div className="shop-dashboard-container">
