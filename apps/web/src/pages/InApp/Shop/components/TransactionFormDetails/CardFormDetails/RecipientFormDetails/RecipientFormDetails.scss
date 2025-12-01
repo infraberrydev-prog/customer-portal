@@ -1,0 +1,38 @@
+.card-form-details-container {
+  &.recipient-form-details {
+    gap: 16px;
+  }
+
+  .mn-input-cta {
+    gap: 4px;
+  }
+
+  .textarea-min-height {
+    min-height: 120px !important;
+  }
+
+  .textarea-input-like {
+    --padding-top: 12px;
+    min-height: 32px !important;
+  }
+
+  .mn-character-count {
+    text-align: end;
+  }
+
+  .recipient-data {
+    width: 100%;
+  }
+
+  .mn-checkbox-content .mn-checkbox[disabled] {
+    --background: #f6f7f7;
+    --background-checked: #f6f7f7;
+
+    --border-color: #d6d7d8;
+    --border-color-checked: #d6d7d8;
+
+    --checkbox-background-checked: #f6f7f7;
+
+    --checkmark-color: #a3a7ab;
+  }
+}

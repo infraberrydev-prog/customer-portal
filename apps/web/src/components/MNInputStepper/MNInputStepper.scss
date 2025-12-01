@@ -1,0 +1,57 @@
+.mn-input-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  height: 100%;
+
+  &.mobile {
+    .quantity-btn {
+      &.minus,
+      &.plus {
+        align-self: center;
+      }
+    }
+  }
+
+  .quantity-btn {
+    color: #60656D;
+    background: #ffffff;
+    padding: 8px 12px;
+    font-size: 18px;
+    cursor: pointer;
+  
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    &:first-of-type {
+      border-right: 1px solid #ccc;
+      height: 100%;
+    }
+
+    &:last-of-type {
+      border-left: 1px solid #ccc;
+      height: 100%;
+    }
+  }
+  
+  .quantity-value {
+    min-width: 44px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+}

@@ -8,7 +8,7 @@ import {
   IonPopover,
   IonContent,
 } from "@ionic/react";
-import { compact, isEmpty } from "lodash";
+import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -21,9 +21,13 @@ import { usePayorData } from "../EmployeeView/MemberCard/provider";
 import { useMemberCardStore } from "../EmployeeView/store";
 import { useLinkedIdStore } from "./store";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
-import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
+import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
+import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import { getDigitalId } from "services/auth";
 import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
+import { formatToTitleCase } from "utils/lib/common";
+import { MediflexCard, OtherCards, PayorCard, StackCards } from "../EmployeeView/provider";
+import { iPayorIdInfo } from "types/User/users";
 import {
   IdCard,
   DependentCard,
@@ -35,15 +39,13 @@ import {
   ReimbursementIconDisabled,
 } from "assets/index";
 import { alertCircleOutline } from "ionicons/icons";
-import { formatToTitleCase } from "utils/lib/common";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
-import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
+import { IS_DEMO } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
+import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
-import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
-import { IS_DEMO } from "types/Global/constants";
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -127,12 +129,6 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
   },
 ];
 
-const DEFAULT_CARD = [
-  {
-    type: "MemberCard",
-  },
-] as iMNStackedCardDetails[];
-
 const PayorView = () => {
   const {
     authUser,
@@ -149,14 +145,12 @@ const PayorView = () => {
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
-
-  const [stackCards, setStackCards] =
-    useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
+  const [stackCards, setStackCards] = useState<StackCards[]>();
 
   const {
     error: errorUserIdPayor,
     isError: isErrorUserIdPayor,
-    // data: resDigitalId,
+    data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
@@ -212,39 +206,65 @@ const PayorView = () => {
   }, [payorData]);
 
   useEffect(() => {
-    const otherCards = linkedIds?.length
-      ? (compact(
-          linkedIds.map((card) => {
-            return (
-              card &&
-              card.frontIdUrl && {
-                type: "OtherCard",
-                frontSrc: card.frontIdUrl,
-                backSrc: card.backIdUrl,
-                isVerified: card.isVerified,
-              }
-            );
-          })
-        ) as iMNStackedCardDetails[])
-      : [];
+    const payors = resDigitalId && resDigitalId.payorId || [];
+  
+    const payorCard = payors.map((p: iPayorIdInfo) => ({
+      id: p.memberInfo.externalId || "",
+      cardNumber: p.cardNumber || "",
+      gender: p.memberInfo.gender || "",
+      dateOfBirth: p.memberInfo.dateOfBirth || "",
+      cardAsset: {
+        logo: p.cardLogo || "",
+        background: p.cardBackground || "",
+        watermark: "",
+        thumbnail: "",
+      },
+      dateCreated: p.dateIssued || "",
+      dateVerified: p.benefitsInformation?.statusMovementDate || "",
+      isVerified: p.benefitsInformation?.status === "A" || "",
+      accountType: p.benefitsInformation?.accountType || "",
+      accountNumber: p.benefitsInformation?.accountNumber || "", 
+      principalName: p.benefitsInformation?.principalName || "",
+      policyNumber: p.benefitsInformation?.policyNo || "",
+      nameOnCard: p.memberInfo.nameOnCard || "",
+      coverageStartDate: p.benefitsInformation?.coverageStartDate || "",
+      coverageEndDate: p.benefitsInformation?.coverageEndDate || "",
+      statusMovementDate: p.benefitsInformation?.statusMovementDate || "",
+      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit || "",
+      relationship: p.benefitsInformation?.relationship || "",
+      dependents: p.benefitsInformation?.dependents || [],
+      plan: p.benefitsInformation?.plan || "",
+      idCardType: p.type || "",
+      status: p.benefitsInformation?.status || "",
+      type: "MemberCard" as CardTypes,
+    })) as PayorCard[];
+  
+    const memberCardData = {
+      mediflexCard: {} as MediflexCard,
+      payorCard: payorCard ?? [],
+    };
 
-    const payorCards = transformedData.map<iMNStackedCardDetails>((item) => ({
-      type: item.type,
-      frontSrc: "",
-      backSrc: "",
-      idCardType: item.idCardType,
-      isVerified: item.isVerified,
-    }));
+    const otherCards = linkedIds?.length ? 
+      linkedIds.map((id) => ({
+        description: id.description || "",
+        idNo: id.idNo || "",
+        frontIdUrl: id.frontIdUrl || "",
+        backIdUrl: id.backIdUrl || "",
+        dateVerified: id.dateVerified || null,
+        dateCreated: id.dateCreated || "",
+        isVerified: !!id.isVerified,
+        type: "OtherCard" as CardTypes,
+      })) as OtherCards[] : [];
 
-    setStackCards([...payorCards, ...otherCards]);
+    const fullStack: StackCards = {
+      referralCard: [],
+      memberCard: memberCardData,
+      otherCard: otherCards || [],
+    };
+
+    setStackCards([fullStack]);
     setMemberCardDetails(transformedData);
-  }, [linkedIds, transformedData]);
-
-  // useEffect(() => {
-  //   return () => {
-  //     setStackCards(DEFAULT_CARD);
-  //   };
-  // }, []);
+  }, [linkedIds, resDigitalId, transformedData]);
 
   const { plansUnderWindowPeriod } = useWindowPeriodByAuth();
 
@@ -270,7 +290,7 @@ const PayorView = () => {
             {!stackCards || !transformedData ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} data={transformedData} />
+              <MNStackedCard cards={stackCards} />
             )}
           </div>
           <div className="payor-options secondary mn-bd-color">

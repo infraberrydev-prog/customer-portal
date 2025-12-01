@@ -1,0 +1,100 @@
+.checkout-qr-page {
+  height: 100%;
+  width: 100%;
+  padding: 32px 16px;
+  &.laptop,
+  &.tablet {
+    align-items: center;
+  }
+
+  .checkout-qr-payment {
+    border: 1px solid #d6d7d8;
+    border-radius: 12px;
+    padding: 16px;
+    background-color: white;
+    &.laptop,
+    &.tablet {
+      width: 616px;
+      max-width: 100%;
+    }
+    .checkout-qr-text {
+      font-size: 14px;
+      font-weight: 400;
+      color: #60656d;
+    }
+    .checkout-qr-amount {
+      font-size: 16px;
+      font-weight: 700;
+      color: #21272a;
+      .checkout-qr-amount-value {
+        color: var(--ion-color-primary);
+      }
+    }
+  }
+  .checkout-qr-code {
+    border: 1px solid #d6d7d8;
+    border-radius: 12px;
+    padding: 16px;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    background-color: white;
+    .checkout-qr-ref {
+      font-size: 14px;
+      font-weight: 600;
+      color: #21272a;
+      text-align: center;
+      margin-bottom: 0;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    // TODO: Remove later once QRPH is fully functional
+    .metd-bank-details {
+      align-self: flex-start;
+      margin: 10px;
+
+      .checkout-qr-info {
+        font-size: 12px;
+        color: #b70000;
+        margin-bottom: 10px;
+      }
+      .mn-key-pair-container {
+        width: 100%;
+      }
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin: 0;
+    }
+    &.laptop,
+    &.tablet {
+      width: 616px;
+      max-width: 100%;
+    }
+  }
+  .checkout-qr-button {
+    .save-qr-btn {
+      --border-color: #d6d7d8;
+      color: #383f49;
+      background-color: white;
+      .save-qr-btn-text {
+        margin-left: 8px;
+      }
+    }
+    &.laptop,
+    &.tablet {
+      width: 616px;
+      max-width: 100%;
+    }
+  }
+}

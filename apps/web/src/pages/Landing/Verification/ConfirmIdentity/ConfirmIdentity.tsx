@@ -95,11 +95,15 @@ const ConfirmIdentity = () => {
 
         {isContinueSetup && (
           <div className="confirm-alert gray-notice">
-            <IonLabel className="confirm-alert-text">
+            {/* <IonLabel className="confirm-alert-text">
               You've already set up your member profile and verified your
               account. This additional step simply involves capturing your
               <b>{` Facial Biometrics `}</b> via <b>{` kiosk `}</b> as
               additional data in your member profile.
+            </IonLabel> */}
+            <IonLabel className="confirm-alert-text">
+              You've already set up your member profile and verified your
+              account.
             </IonLabel>
           </div>
         )}

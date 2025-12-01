@@ -10,7 +10,7 @@ import {
 } from "ionicons/icons";
 import { MNButton } from "components/MNButton/MNButton";
 import { MedilinkSmallLogo, MediflexWatermark, SiteLogo } from "assets/index";
-import { useAuthStore } from "../../../stores/global/auth";
+import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
@@ -18,7 +18,8 @@ import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import {
   IS_DEMO,
   MEMBER_ACCOUNT_TYPE_CONFIG,
-} from "../../../types/Global/constants";
+  DEMO_THUMBNAIL,
+} from "types/Global/constants";
 import { iMNStackedCardDetails } from "../MNStackedCard";
 import { isEmpty } from "lodash";
 import dayjs from "dayjs";
@@ -26,7 +27,6 @@ import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import CardFrontView from "./CardFrontView/CardFrontView";
 import CardBackView from "./CardBackView/CardBackView";
-import { DEMO_THUMBNAIL } from "../../../types/Global/constants";
 
 const MNViewMemberCardDetails = ({
   cards,
@@ -34,7 +34,7 @@ const MNViewMemberCardDetails = ({
   initialIndex,
 }: {
   cards: iMNStackedCardDetails[];
-  memberDataArray: MemberDataForm[];
+  memberDataArray: MemberDataForm[];   // TO DO: remove and refactor IdWidgetMultiplePolicy
   initialIndex?: number;
 }) => {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
@@ -55,7 +55,9 @@ const MNViewMemberCardDetails = ({
   const currentCard = cards[selectedThumbnail - 1];
 
   return (
-    <div className={`mn-main-card-parent-container ${breakpoint}`}>
+    <div className={`mn-main-card-parent-container ${breakpoint} 
+                    ${currentCard.type === "MemberCard" ? "member-card" : ""}`}
+    >
       <IonIcon
         src={closeOutline}
         className={`mn-close-card ${
@@ -76,7 +78,7 @@ const MNViewMemberCardDetails = ({
           }
         }}
       />
-      {currentCard?.type === "MemberCard" ? (
+      {currentCard.type === "MemberCard" ? (
         isFlipped ? (
           <div className={`mn-main-card-details-container ${breakpoint}`}>
             <div className={`mn-vmc-details-main-bg `}>
@@ -94,7 +96,7 @@ const MNViewMemberCardDetails = ({
                     )}
                   <div className="mn-vmc-card-info-content">
                     <div className="photo-cntr">
-                      {data.faceUrl ? (
+                      {!isEmpty(data.faceUrl) ? (
                         <IonImg
                           className="mn-vmc-img-photo"
                           src={data.faceUrl}
@@ -178,14 +180,14 @@ const MNViewMemberCardDetails = ({
             <IonImg
               className="mn-card-image-content"
               src={
-                isFlipped || !currentCard.backSrc
-                  ? currentCard.frontSrc
-                  : currentCard.backSrc
+                isFlipped || !currentCard.backIdUrl
+                  ? currentCard.frontIdUrl
+                  : currentCard.backIdUrl
               }
               title={"image"}
               onClick={() => {}}
             />
-            {cards[selectedThumbnail - 1].backSrc && (
+            {cards[selectedThumbnail - 1].backIdUrl && (
               <MNButton
                 onClick={() => toggleFlip(selectedThumbnail - 1)}
                 className="id-img-flip-btn"
@@ -219,14 +221,14 @@ const MNViewMemberCardDetails = ({
       >
         {cards.map((card, index) => (
           <Fragment key={index}>
-            {card.type === "MemberCard" || card.type === "DependentCard" ? (
+            {card.type === "MemberCard" || card.type === "DependentCard" || card.type === "ReferralCard" ? (
               <div
                 className={`mn-medicard-thumbnail-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
                 } ${cards.length >= 5 && "smallest"}`}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
-                  if (!card.backSrc) {
+                  if (!card.backIdUrl) {
                     setFlippedCards((prev) => ({
                       ...prev,
                       [index]: prev[index] !== undefined ? prev[index] : true,
@@ -272,15 +274,15 @@ const MNViewMemberCardDetails = ({
                   </>
                 )}
               </div>
-            ) : card.frontSrc && !isEmpty(card.frontSrc) ? (
+            ) : card.frontIdUrl && !isEmpty(card.frontIdUrl) ? (
               <IonImg
                 className={`mn-mdeflex-other-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
                 } ${cards.length >= 5 && "smallest"}`}
-                src={card.frontSrc}
+                src={card.frontIdUrl}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
-                  if (!card.backSrc) {
+                  if (!card.backIdUrl) {
                     setFlippedCards((prev) => ({
                       ...prev,
                       [index]: prev[index] !== undefined ? prev[index] : true,

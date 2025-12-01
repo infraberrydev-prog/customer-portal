@@ -1,0 +1,21 @@
+.Toastify {
+  &__toast {
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  &__toast-body {
+    padding: 0px;
+    margin: 0px;
+  }
+
+  &__close-button {
+    align-self: unset;
+    opacity: 1;
+  }
+}

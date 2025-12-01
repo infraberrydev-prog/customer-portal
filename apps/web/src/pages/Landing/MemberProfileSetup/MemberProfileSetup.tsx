@@ -18,17 +18,20 @@ import { useMNLoaderStore } from "../../../components/MNLoader/store";
 import { GenderType } from "../../../types/Global/constants";
 import { useVerifyProfileStore } from "../Verification/store";
 import PersonalInfo from "./PersonalInfo/PersonalInfo";
-import ESigInfo from "./ESigInfo/ESigInfo";
+// import ESigInfo from "./ESigInfo/ESigInfo";
 import AdditionalInfo from "./AdditionalInfo/AdditionalInfo";
 import OverviewSummary from "./OverviewSummary/OverviewSummary";
 import { MNLoader } from "../../../components/MNLoader/MNLoader";
-import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
+import {
+  formatToTitleCase,
+  formatToTitleCaseExtensionName,
+} from "utils/lib/common";
 
 const stepComponents = {
   [RENDER_PAGE.stepOne]: PersonalInfo,
-  [RENDER_PAGE.stepTwo]: ESigInfo,
-  [RENDER_PAGE.stepThree]: AdditionalInfo,
-  [RENDER_PAGE.stepFour]: OverviewSummary,
+  // [RENDER_PAGE.stepTwo]: ESigInfo,
+  [RENDER_PAGE.stepTwo]: AdditionalInfo,
+  [RENDER_PAGE.stepThree]: OverviewSummary,
 };
 const stepKey = Object.keys(STEPPER_HEADER) as (keyof typeof STEPPER_HEADER)[];
 
@@ -57,13 +60,21 @@ const MemberProfileSetup = () => {
 
   const { loadingMemberProfile } = useMemberDetailsProvider({
     firstName:
-      formatToTitleCase(initialProfileDetails?.memberProfile.profile.personal.firstName) ?? "",
+      formatToTitleCase(
+        initialProfileDetails?.memberProfile.profile.personal.firstName
+      ) ?? "",
     middleName:
-      formatToTitleCase(initialProfileDetails?.memberProfile.profile.personal.middleName) ?? "",
+      formatToTitleCase(
+        initialProfileDetails?.memberProfile.profile.personal.middleName
+      ) ?? "",
     lastName:
-      formatToTitleCase(initialProfileDetails?.memberProfile.profile.personal.lastName) ?? "",
-    suffix: 
-      formatToTitleCaseExtensionName(initialProfileDetails?.memberProfile.profile.personal.suffix) ?? "",
+      formatToTitleCase(
+        initialProfileDetails?.memberProfile.profile.personal.lastName
+      ) ?? "",
+    suffix:
+      formatToTitleCaseExtensionName(
+        initialProfileDetails?.memberProfile.profile.personal.suffix
+      ) ?? "",
     dateOfBirth:
       initialProfileDetails?.memberProfile.profile.personal.dateOfBirth ?? "",
     gender:
@@ -75,6 +86,7 @@ const MemberProfileSetup = () => {
     if (memberProfileDetails && memberProfileDetails.currentStep) {
       setCurrentSteps(memberProfileDetails.currentStep - 1); // render page start at 0
     }
+    console.log(memberProfileDetails?.currentStep, "currentSTep");
   }, [memberProfileDetails, memberProfileDetails?.currentStep]);
 
   useEffect(() => {

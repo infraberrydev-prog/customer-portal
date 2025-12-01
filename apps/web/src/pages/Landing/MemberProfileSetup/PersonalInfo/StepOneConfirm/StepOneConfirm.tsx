@@ -4,35 +4,38 @@ import { useMemberProfileSetupStore } from "../../store";
 import { shallow } from "zustand/shallow";
 import {
   formatContactNumber,
-  formatCurrency,
-  formatToTitleCase,
-  formatToTitleCaseExtensionName,
+  formatTINnumber,
+  // formatCurrency,
+  // formatToTitleCase,
+  // formatToTitleCaseExtensionName,
 } from "../../../../../utils/lib/common";
 import { MNKeyValuePair } from "../../../../../components/MNKeyValuePair/MNKeyValuePair";
-import { isEmpty } from "lodash";
+// import { isEmpty } from "lodash";
 
-import { IonCheckbox } from "@ionic/react";
-import { iAddress } from "types/User/users";
+// import { IonCheckbox } from "@ionic/react";
+// import { iAddress } from "types/User/users";
 import MNAccordionWrapper from "../../../../../components/MNAccordionWrapper/MNAccordionWrapper";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { IS_DEMO } from "types/Global/constants";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { IS_DEMO } from "types/Global/constants";
 
 const StepOneConfirm = () => {
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
+  // const { isOona } = useSubdomainStore();
   const [memberProfileDetails] = useMemberProfileSetupStore(
     (store) => [store.memberProfileDetails],
     shallow
   );
 
-  const emergencyContact =
-    memberProfileDetails?.memberProfile?.emergencyContact;
+  // const emergencyContact =
+  //   memberProfileDetails?.memberProfile?.emergencyContact;
 
-  const { name, address, contactNumber } = emergencyContact || {};
-  const hasEmergencyContactDetails = name || address || contactNumber;
+  // const { name, address, contactNumber } = emergencyContact || {};
+  // const hasEmergencyContactDetails = name || address || contactNumber;
 
   const employmentInformation =
     memberProfileDetails?.memberProfile?.employmentInformation;
+
+  const organizationName = memberProfileDetails?.memberProfile?.account?.name;
 
   const {
     employeeId,
@@ -40,26 +43,27 @@ const StepOneConfirm = () => {
     workMobileNumber,
     position,
     workEmailAddress,
+    tinNumber,
   } = employmentInformation || {};
 
   const hasEmploymentInfo =
     employeeId || dateHired || workMobileNumber || position || workEmailAddress;
 
-  const isSameAddress = (current: iAddress, permanent: iAddress): boolean => {
-    if (!current || !permanent) return false;
+  // const isSameAddress = (current: iAddress, permanent: iAddress): boolean => {
+  //   if (!current || !permanent) return false;
 
-    return (
-      current.streetAddress === permanent.streetAddress &&
-      current.province?.code === permanent.province?.code &&
-      current.cityMunicipality?.code === permanent.cityMunicipality?.code &&
-      current.barangay?.code === permanent.barangay?.code &&
-      current.zipCode === permanent.zipCode
-    );
-  };
+  //   return (
+  //     current.streetAddress === permanent.streetAddress &&
+  //     current.province?.code === permanent.province?.code &&
+  //     current.cityMunicipality?.code === permanent.cityMunicipality?.code &&
+  //     current.barangay?.code === permanent.barangay?.code &&
+  //     current.zipCode === permanent.zipCode
+  //   );
+  // };
   return (
     <div className={`step-one-confirm ${breakpoint}`}>
       <div className="details-section">
-        <MNAccordionWrapper
+        {/* <MNAccordionWrapper
           title="Member Information"
           defaultOpen={true}
           classStyles="profile-setup-accordion"
@@ -167,50 +171,64 @@ const StepOneConfirm = () => {
               </div>
             </div>
           </div>
-        </MNAccordionWrapper>
+        </MNAccordionWrapper> */}
       </div>
       {hasEmploymentInfo && (
-        <div className="details-section">
+        // <div className="details-section">
+        <div className="mn-flex column">
           <MNAccordionWrapper
             title="Employment Information"
             defaultOpen={true}
             classStyles="profile-setup-accordion"
           >
-            <div className="details-section-content">
-              <div className="mn-flex gap-8 confirm-identity-column">
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Employee ID"
-                  value={employeeId}
-                />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Hire Date"
-                  value={dateHired}
-                />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Work Contact Number"
-                  value={formatContactNumber(workMobileNumber ?? "")}
-                />
-              </div>
-              <div className="mn-flex gap-8 confirm-identity-column">
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Position"
-                  value={position}
-                />
-                <MNKeyValuePair
-                  className="row-item"
-                  keyText="Work Email Address"
-                  value={workEmailAddress}
-                />
-              </div>
+            {/* <div className="details-section-content"> */}
+            {/* <div className="mn-flex gap-8 confirm-identity-column"> */}
+            <div className="confirm-identity-column">
+              <MNKeyValuePair
+                className={`row-item ${breakpoint}`}
+                // keyText="Employee ID"
+                keyText="Employee Number"
+                value={employeeId}
+              />
+              <MNKeyValuePair
+                className={`row-item ${breakpoint}`}
+                keyText="Organization Name"
+                value={organizationName}
+              />
+              <MNKeyValuePair
+                className={`row-item ${breakpoint}`}
+                keyText="Position"
+                value={position}
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Hire Date"
+                value={dateHired}
+              />
+              <MNKeyValuePair
+                className={`row-item ${breakpoint}`}
+                keyText="Work Email Address"
+                value={workEmailAddress}
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="Work Contact Number"
+                value={formatContactNumber(workMobileNumber ?? "")}
+              />
+              <MNKeyValuePair
+                className="row-item"
+                keyText="TIN"
+                value={formatTINnumber(String(tinNumber))}
+              />
+              {/* </div> */}
+              {/* <div className="mn-flex gap-8 confirm-identity-column"> */}
             </div>
+            {/* </div> */}
+            {/* </div> */}
           </MNAccordionWrapper>
         </div>
       )}
-      {memberProfileDetails &&
+      {/* {memberProfileDetails &&
         memberProfileDetails?.memberProfile.accountDetails &&
         memberProfileDetails?.memberProfile.accountDetails.accountNumber && (
           <div className="details-section">
@@ -223,7 +241,9 @@ const StepOneConfirm = () => {
                 <div className="mn-flex column gap-8 w-full">
                   <MNKeyValuePair
                     className="row-item"
-                    keyText={isOona || IS_DEMO ? "Policy Number" : "Account Number"}
+                    keyText={
+                      isOona || IS_DEMO ? "Policy Number" : "Account Number"
+                    }
                     value={
                       memberProfileDetails?.memberProfile.accountDetails
                         ?.accountNumber
@@ -262,8 +282,8 @@ const StepOneConfirm = () => {
                       className="row-item"
                       keyText={isOona ? "Plan" : "Plan Type"}
                       value={
-                        memberProfileDetails?.memberProfile.accountDetails
-                          ?.plan?.description
+                        memberProfileDetails?.memberProfile.accountDetails?.plan
+                          ?.description
                       }
                     />
                   </div>
@@ -271,7 +291,8 @@ const StepOneConfirm = () => {
                     <MNKeyValuePair
                       className="row-item"
                       keyText="Maximum Coverage Limit"
-                      value={formatCurrency(  // TODO: PHILG-5225 - BE should give currency
+                      value={formatCurrency(
+                        // TODO: PHILG-5225 - BE should give currency
                         memberProfileDetails?.memberProfile.accountDetails
                           ?.maximumCoverageLimit
                       )}
@@ -281,9 +302,9 @@ const StepOneConfirm = () => {
               </div>
             </MNAccordionWrapper>
           </div>
-        )}
+        )} */}
 
-      {memberProfileDetails?.memberProfile.address &&
+      {/* {memberProfileDetails?.memberProfile.address &&
         memberProfileDetails?.memberProfile.address?.currentAddress &&
         !isEmpty(
           memberProfileDetails?.memberProfile.address?.currentAddress?.province
@@ -345,9 +366,9 @@ const StepOneConfirm = () => {
               </div>
             </MNAccordionWrapper>
           </div>
-        )}
+        )} */}
 
-      {memberProfileDetails?.memberProfile.address &&
+      {/* {memberProfileDetails?.memberProfile.address &&
         memberProfileDetails?.memberProfile.address?.permanentAddress &&
         !isEmpty(
           memberProfileDetails?.memberProfile.address?.permanentAddress
@@ -426,8 +447,8 @@ const StepOneConfirm = () => {
               </div>
             </MNAccordionWrapper>
           </div>
-        )}
-      {hasEmergencyContactDetails && (
+        )} */}
+      {/* {hasEmergencyContactDetails && (
         <div className="details-section">
           <MNAccordionWrapper
             title="Emergency Contact Details"
@@ -458,7 +479,7 @@ const StepOneConfirm = () => {
             </div>
           </MNAccordionWrapper>
         </div>
-      )}
+      )} */}
     </div>
   );
 };

@@ -2,14 +2,14 @@ import "./EmployeeView.scss";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { IonLabel, IonSpinner } from "@ionic/react";
-import { compact, isEmpty } from "lodash";
+import { isEmpty } from "lodash";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
 // import NonMemberView from "pages/InApp/KonsultaProfile/NonMemberView/NonMemberView";
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { IdCard, DependentCard, Profile } from "assets/index";
+import { IdCard, DependentCard, Profile, LinkIdsIcon, ReferralsIcon } from "assets/index";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -17,35 +17,49 @@ import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStor
 import { useMemberCardStore } from "./store";
 import { useLinkedIdStore } from "../PayorView/store";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { getDigitalId } from "services/auth";
-import { iMNStackedCardDetails } from "components/MNStackedCard/MNStackedCard";
-import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
-import { formatToTitleCase } from "utils/lib/common";
-import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
-import HomeBanner from "./HomeBanner/HomeBanner";
-import ROUTES_URL from "routes/constants/routes";
-import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
+import { getDigitalId } from "services/auth";
+import { MediflexCard, PayorCard, OtherCards, ReferralCards, StackCards } from "./provider";
+import { iPayorIdInfo } from "types/User/users";
+import { formatToTitleCase } from "utils/lib/common";
+import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
+import { MemberDataForm, useMediflexData, usePayorData } from "./MemberCard/provider";
+import MNStackedCard, { CardTypes } from "components/MNStackedCard/MNStackedCard";
+import ROUTES_URL from "routes/constants/routes";
+import HomeSlides from "./HomeSlides/HomeSlides";
+
+// const HOME_OPTIONS_EMPLOYEE = [
+//   {
+//     title: "View Your Verified IDs",
+//     url: ROUTES_URL.memberLinkedIds.index,
+//     logo: IdCard,
+//   },
+//   {
+//     title: "View Your Other IDs",
+//     // message: "Explore our range of products and services",
+//     url: ROUTES_URL.memberLinkedIds.index,
+//     logo: DependentCard,
+//   },
+//   {
+//     title: "View Your Profile",
+//     // message: "Update your personal information",
+//     url: ROUTES_URL.profile.index,
+//     logo: Profile,
+//   },
+// ];
 
 const HOME_OPTIONS_EMPLOYEE = [
   {
-    title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: IdCard,
+    title: "Shop",
+    url: ROUTES_URL.shop.index,
+    logo: ReferralsIcon,
   },
   {
-    title: "View Your Other IDs",
-    // message: "Explore our range of products and services",
+    title: "Link IDs",
     url: ROUTES_URL.memberLinkedIds.index,
-    logo: DependentCard,
+    logo: LinkIdsIcon,
   },
-  {
-    title: "View Your Profile",
-    // message: "Update your personal information",
-    url: ROUTES_URL.profile.index,
-    logo: Profile,
-  },
-];
+]
 
 const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   {
@@ -65,12 +79,6 @@ const HOME_OPTIONS_PAYOR_PRINCIPAL = [
   },
 ];
 
-const DEFAULT_CARD = [
-  {
-    type: "MemberCard",
-  },
-] as iMNStackedCardDetails[];
-
 const EmployeeView = () => {
   const { 
     authUser,
@@ -84,13 +92,12 @@ const EmployeeView = () => {
   const payorData = usePayorData() as MemberDataForm[];
   const { setMemberCardDetails } = useMemberCardStore();
   const { linkedIds } = useLinkedIdStore();
-
-  const [stackCards, setStackCards] = useState<iMNStackedCardDetails[]>(DEFAULT_CARD);
+  const [stackCards, setStackCards] = useState<StackCards[]>();
 
   const {
     error: errorUserId,
     isError: isErrorUserId,
-    // data: resDigitalId,
+    data: resDigitalId,
     // isFetching: fetchingUserProfile,
     // refetch: refetchUserProfile,
   } = useQuery({
@@ -126,33 +133,124 @@ const EmployeeView = () => {
   }, [mediflexData, payorData])
 
   useEffect(() => {
-    const otherCards = linkedIds?.length
-      ? (compact(
-          linkedIds.map((card) => {
-            return (
-              card &&
-              card.frontIdUrl && {
-                type: "OtherCard",
-                frontSrc: card.frontIdUrl,
-                backSrc: card.backIdUrl,
-                isVerified: card.isVerified,
-              }
-            );
-          })
-        ) as iMNStackedCardDetails[])
-      : [];
+    const mediflex = resDigitalId && resDigitalId.mediflexId;
+    const payors = resDigitalId && resDigitalId.payorId || [];
+    const referral = resDigitalId && resDigitalId.authRepId || [];
 
-    const memberCards = transformedData.map<iMNStackedCardDetails>((item) => ({
-      type: item.type,
-      frontSrc: "",
-      backSrc: "",
-      idCardType: item.idCardType,
-      isVerified: item.isVerified,
-    }));
-    // setStackCards([{ type: "MemberCard" }, ...payorCards, ...otherCards]); //do not delete. for reference
-    setStackCards([...memberCards, ...otherCards]);
+    const referralCards = referral.map((r: ReferralCards) => ({
+      payor: {
+        code: r.payor.code,
+        name: mediflex?.personalInfo.nameOnCard,
+        cardBackground: r.payor.cardBackground,
+        cardLogo: r.payor.cardLogo,
+      },
+      catalog: {
+        id: r.catalog.id,
+        name: r.catalog.name,
+        description: r.catalog.description,
+      },
+      type: "ReferralCard",
+    })) as ReferralCards[] || [];
+    
+    const mediflexCard = mediflex && {
+      id: mediflex.personalInfo.externalId || "",
+      nameOnCard: mediflex.personalInfo.nameOnCard || "",
+      firstName: authUser?.profile.personal.firstName || "",
+      middleName: authUser?.profile.personal.middleName || "",
+      lastName: authUser?.profile.personal.lastName || "",
+      suffix: authUser?.profile.personal.suffix || "",
+      cardNumber: mediflex.cardNumber || "",
+      gender: mediflex.personalInfo.gender || "",
+      dateOfBirth: mediflex.personalInfo.dateOfBirth || "",
+      currStreetAddress: mediflex.personalInfo.streetAddress || "",
+      currBarangay: mediflex.personalInfo.barangay || "",
+      currCityMunicipality: mediflex.personalInfo.cityMunicipality || "",
+      currProvince: mediflex.personalInfo.province || "",
+      emailAddress: mediflex.personalInfo.email || "",
+      mobileNumber: mediflex.personalInfo.mobileNo || "",
+      employmentCompany: authUser && authUser?.account && authUser?.account.name
+        ? authUser?.account.name
+        : "",
+      employeeNumber: mediflex.employmentInfo.employeeNo || "",
+      employeePosition: mediflex.employmentInfo.position || "",
+      dateHired: mediflex.employmentInfo.hireDate || "",
+      orgContactNumber: mediflex.employmentInfo.orgContactNo || "",
+      orgAddress: mediflex.employmentInfo.orgAddress || "",
+      authorizedSignatory: mediflex.employmentInfo.authorizedSignatory || "",
+      emergencyName: mediflex.emergencyInfo.name || "",
+      emergencyAddress: mediflex.emergencyInfo.address || "",
+      emergencyMobileNumber: mediflex.emergencyInfo.mobileNo || "",
+      dateCreated: mediflex.dateIssued || "",
+      isVerified: true,
+      idCardType: mediflex.type || "",
+      cardAsset: {
+        logo: mediflex.cardLogo || "",
+        background: mediflex.cardBackground || "",
+        watermark: "",
+        thumbnail: "",
+      },
+      type: "MemberCard" as CardTypes,
+    } as MediflexCard;
+  
+    const payorCard = payors.map((p: iPayorIdInfo) => ({
+      id: p.memberInfo.externalId || "",
+      cardNumber: p.cardNumber || "",
+      gender: p.memberInfo.gender || "",
+      dateOfBirth: p.memberInfo.dateOfBirth || "",
+      cardAsset: {
+        logo: p.cardLogo || "",
+        background: p.cardBackground || "",
+        watermark: "",
+        thumbnail: "",
+      },
+      dateCreated: p.dateIssued || "",
+      dateVerified: p.benefitsInformation?.statusMovementDate || "",
+      isVerified: p.benefitsInformation?.status === "A" || "",
+      accountType: p.benefitsInformation?.accountType || "",
+      accountNumber: p.benefitsInformation?.accountNumber || "", 
+      principalName: p.benefitsInformation?.principalName || "",
+      policyNumber: p.benefitsInformation?.policyNo || "",
+      nameOnCard: p.memberInfo.nameOnCard || "",
+      coverageStartDate: p.benefitsInformation?.coverageStartDate || "",
+      coverageEndDate: p.benefitsInformation?.coverageEndDate || "",
+      statusMovementDate: p.benefitsInformation?.statusMovementDate || "",
+      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit || "",
+      relationship: p.benefitsInformation?.relationship || "",
+      dependents: p.benefitsInformation?.dependents || [],
+      plan: p.benefitsInformation?.plan || "",
+      idCardType: p.type || "",
+      status: p.benefitsInformation?.status || "",
+      type: "MemberCard" as CardTypes,
+    })) as PayorCard[];
+  
+    const memberCardData = {
+      mediflexCard: (mediflexCard ?? {}) as MediflexCard,
+      payorCard: payorCard ?? [],
+    };
+
+    const otherCards = linkedIds?.length ? 
+      linkedIds
+        .filter((id) => !isEmpty(id.frontIdUrl))
+        .map((id) => ({
+          description: id.description || "",
+          idNo: id.idNo || "",
+          frontIdUrl: id.frontIdUrl || "",
+          backIdUrl: id.backIdUrl || "",
+          dateVerified: id.dateVerified || null,
+          dateCreated: id.dateCreated || "",
+          isVerified: !!id.isVerified,
+          type: "OtherCard" as CardTypes,
+        })) as OtherCards[] : [];
+
+    const fullStack: StackCards = {
+      referralCard: referralCards || [],
+      memberCard: memberCardData,
+      otherCard: otherCards || [],
+    };
+
+    setStackCards([fullStack]);
     setMemberCardDetails(transformedData);
-  }, [linkedIds, transformedData]);
+  }, [linkedIds, resDigitalId, transformedData]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -170,7 +268,7 @@ const EmployeeView = () => {
             {!stackCards || !transformedData ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
-              <MNStackedCard cards={stackCards} data={transformedData} />
+              <MNStackedCard cards={stackCards} />
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
@@ -196,13 +294,13 @@ const EmployeeView = () => {
                   </div>
                 ))
               : HOME_OPTIONS_EMPLOYEE.map((option, index) => (
-                  <div className="employee-option" key={index}>
+                  <div className="employee-option shop" key={index}>
                     <IonLabel
                       className="home-option-title"
                       onClick={() => {
-                        if (index == 0) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
+                        // if (index == 0) {
+                        //   setRenderPage(RENDER_PAGE_IDS.verified);
+                        // }
                         if (index == 1) {
                           setRenderPage(RENDER_PAGE_IDS.other);
                         }
@@ -217,8 +315,8 @@ const EmployeeView = () => {
                 ))}
           </div>
         </div>
-        <div className="mn-flex column gap-16">
-          <HomeBanner />
+        <div className="mn-flex column gap-16 banner">
+          <HomeSlides />
           {/* {kppSignUp} */}
         </div>
 

@@ -22,6 +22,7 @@ export interface MNFormTextAreaProps
   className?: string;
   rules?: RegisterOptions;
   label?: string;
+  optionalLabel?: string;
   showRequiredMarker?: boolean;
   value?: string;
   isFormComponent?: boolean;
@@ -52,6 +53,7 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
     className,
     rules,
     label,
+    optionalLabel,
     // type,
     customOnChange,
     showRequiredMarker,
@@ -74,7 +76,7 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
   const [text, setText] = useState<string>(value || "");
   const remainingCharacters =
     maxlength !== undefined ? maxlength - text.length : undefined;
-    
+
   const handleChange = (newValue: string | null | undefined) => {
     const safeValue = newValue ?? "";
 
@@ -94,10 +96,13 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
       control={control}
       name={name}
       render={({ field: { value, onChange } }) => {
+        if (value !== text) {
+          setText(value ?? "");
+        }
         return (
           <div className="mn-text-area-cta ion-invalid">
             <IonLabel
-              className={`mn-text-area-label dark ${
+              className={` mn-flex row mn-text-area-label dark ${
                 isSmallDevice && "isSmallDevice"
               }`}
             >
@@ -107,7 +112,15 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
               showRequiredMarker ? (
                 <span className="required">*</span>
               ) : (
-                <></>
+                optionalLabel && (
+                  <div
+                    className={`optional-label ${
+                      isSmallDevice && "isSmallDevice"
+                    }`}
+                  >
+                    {optionalLabel}
+                  </div>
+                )
               )}
             </IonLabel>
             <IonTextarea
@@ -150,11 +163,10 @@ export const MNFormTextArea = (props: MNFormTextAreaProps) => {
               </div>
             </IonTextarea>
 
-              <div className="mn-character-count">
-                Characters remaining: {remainingCharacters}/
-                {maxlength ?? "Unlimited"}
-              </div>
-
+            <div className="mn-character-count">
+              Characters remaining: {remainingCharacters}/
+              {maxlength ?? "Unlimited"}
+            </div>
           </div>
         );
       }}

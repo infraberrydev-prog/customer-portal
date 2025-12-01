@@ -10,10 +10,18 @@ import { useAuthStore } from "../../../stores/global/auth";
 import { compact, concat, filter } from "lodash";
 import { iMemberLinkedId } from "../../../types/User/users";
 import PrincipalIds from "../LinkedIds/PrincipalIds/PrincipalIds";
+import { useEffect } from "react";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { IonSpinner } from "@ionic/react";
 
 const Profile = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
+  const { refetchUserProfile, fetchingUserProfile } = useInitAuthUser();
+
+  useEffect(() => {
+    refetchUserProfile();
+  }, [refetchUserProfile]);
 
   const allLinkIds = compact(
     concat(authUser?.verifyIds, authUser?.linkedIds) || []
@@ -27,7 +35,9 @@ const Profile = () => {
   return (
     <MNPageNavAnimation>
       <div className={`profile-details-page ${breakpoint}`}>
-        <div className="profile-details-header">Profile</div>
+        <div className="profile-details-header">
+          Profile {fetchingUserProfile && <IonSpinner color="primary" />}
+        </div>
         <div className="profile-details-container">
           <ProfileInfoWidget />
           {authUser?.account.type.code === MEMBER_ACCOUNT_TYPE_CONFIG.C.id &&

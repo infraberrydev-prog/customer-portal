@@ -1,6 +1,7 @@
 import axios, { AxiosRequestHeaders } from "axios";
 import { iServicePayload } from "../types/Global/global";
 import { AuthToken } from "../types/User/users";
+import { CUSTOMER_API_URL, CUSTOMER_API_X_API_KEY } from "./constants";
 
 type MNRequestBody<T = Record<string, unknown>> = T;
 
@@ -26,10 +27,12 @@ export const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
 export const getRequestHeaders = async (
   authenticated = false,
   storageKey = "authUser",
-  tokenKey = "authToken"
+  tokenKey = "authToken",
+  origin = ""
 ) => {
   let headers: Partial<AxiosRequestHeaders> = {
     "Content-Type": "application/json",
+    "X-API-KEY": getXApiKey(origin) || undefined,
   };
 
   if (authenticated) {
@@ -57,7 +60,7 @@ export const doGet = ({
 }: {
   url: string;
   headers: AxiosRequestHeaders;
-  params?: iServicePayload | Record<string, string>;
+  params?: iServicePayload | Record<string, unknown>;
 }) => {
   return axios.get(url, {
     headers: headers,
@@ -93,14 +96,33 @@ export const doPatch = ({
   });
 };
 
-export const doDelete = ({
+export const doPut = <T>({
   url,
   headers,
+  data,
 }: {
   url: string;
   headers: AxiosRequestHeaders;
+  data: MNRequestBody<T>;
+}) => axios.put(url, data, { headers });
+
+export const doDelete = <T>({
+  url,
+  headers,
+  data,
+}: {
+  url: string;
+  headers: AxiosRequestHeaders;
+  data: MNRequestBody<T>;
 }) => {
-  return axios.delete(url, {
-    headers: headers,
-  });
+  return axios.delete(url, { data, headers });
+};
+
+const getXApiKey = (origin: string) => {
+  switch (origin) {
+    case CUSTOMER_API_URL:
+      return CUSTOMER_API_X_API_KEY;
+    default:
+      return "";
+  }
 };

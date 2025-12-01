@@ -94,6 +94,9 @@ ion-content::part(scroll) {
 .medium {
   font-weight: 600;
 }
+.regular {
+  font-weight: 400;
+}
 
 .mn-redirect-link {
   cursor: pointer;
@@ -124,6 +127,12 @@ ion-content::part(scroll) {
     line-height: 24px;
     letter-spacing: 0%;
   }
+  &.info {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 14px;
+    color: #60656d;
+  }
   &.no-weight-14 {
     font-size: 14px;
     line-height: 24px;
@@ -137,6 +146,9 @@ ion-content::part(scroll) {
   &.center {
     text-align: center;
   }
+  &.highlight {
+    color: $primaryColor;
+  }
 }
 .mn-flex {
   display: flex;
@@ -149,6 +161,9 @@ ion-content::part(scroll) {
   &.between {
     justify-content: space-between;
   }
+  &.end {
+    justify-content: flex-end;
+  }
   &.column {
     flex-direction: column;
   }
@@ -158,6 +173,9 @@ ion-content::part(scroll) {
   &.row-reverse {
     flex-direction: row-reverse;
     justify-content: start;
+  }
+  &.no-shrink {
+    flex-shrink: 0;
   }
   &.gap-4 {
     gap: 4px;
@@ -356,7 +374,8 @@ ion-content::part(scroll) {
     color: #0158bc;
   }
 
-  &.approved {
+  &.approved,
+  &.completed {
     background-color: #e6efea;
     color: #005826;
     max-width: fit-content;
@@ -370,7 +389,15 @@ ion-content::part(scroll) {
     max-height: fit-content;
   }
 
-  &.declined {
+  &.pending {
+    background-color: #fffbe6;
+    color: #6b5902;
+    max-width: fit-content;
+    max-height: fit-content;
+  }
+
+  &.declined,
+  &.cancelled {
     background-color: #fae6e6;
     color: #b70000;
     max-width: fit-content;
@@ -382,6 +409,12 @@ ion-content::part(scroll) {
     color: #b70000;
     max-width: fit-content;
     max-height: fit-content;
+  }
+
+  &.small {
+    font-size: 12px;
+    line-height: 16px;
+    padding: 2px 8px;
   }
 }
 
@@ -497,4 +530,12 @@ ion-content::part(scroll) {
       letter-spacing: 0%;
     }
   }
+}
+
+.mn-display-none {
+  display: none;
+}
+
+.mn-visibility-hidden {
+  visibility: hidden;
 }

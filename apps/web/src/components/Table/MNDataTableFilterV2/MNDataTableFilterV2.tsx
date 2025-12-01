@@ -30,11 +30,18 @@ import {
 } from "../../forms/MNFormDateInputV2/MNFormDateInputV2";
 import { closeOutline } from "ionicons/icons";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { createPortal } from "react-dom";
 
 export interface iFilterForm {
   dateFrom: string;
   dateTo: string;
   [key: string]: string;
+}
+
+export interface iFilterMultipleForm {
+  dateFrom: string;
+  dateTo: string;
+  [key: string]: string | string[];
 }
 
 export interface iCategoryType {
@@ -51,6 +58,8 @@ interface iMNDataTableFilterV2 {
   className?: string | "";
   hideClearSelectOption?: boolean;
   hideDateRange?: boolean;
+  isFormatted?: boolean;
+  underSwiper?: boolean;
 }
 
 const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
@@ -62,6 +71,9 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   bottomChkBoxList,
   className,
   hideClearSelectOption,
+  hideDateRange,
+  isFormatted,
+  underSwiper,
 }) => {
   const useFormMethods = useForm<iFilterForm>({
     mode: "onChange",
@@ -74,6 +86,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   const [elemId, setElemId] = useState(""); // note: this to force hydrate the element
   const filterRef = useRef<HTMLDivElement>(null);
   const sortRef = useRef<HTMLDivElement>(null);
+  const filterButtonRef = useRef<HTMLIonButtonElement>(null);
+  const [filterPosition, setFilterPosition] = useState({
+    top: 0,
+    left: 0,
+    width: 0,
+  });
 
   const dateFromField: MNFormDateInputV2Props = {
     label: "Date From",
@@ -108,7 +126,22 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return options;
   }, [isOona]);
 
-  sortOptions = DEFAULT_SORT_OPTIONS;
+  sortOptions = !isEmpty(sortOptions) ? sortOptions : DEFAULT_SORT_OPTIONS;
+
+  const getTotalCheckboxCount = (list?: iCategoryType[]) => {
+    if (!list) return 0;
+    return list.reduce(
+      (acc, group) => acc + (group.categoriesCheck?.length ?? 0),
+      0
+    );
+  };
+
+  const totalTopCheckboxes = getTotalCheckboxCount(topChkBoxList);
+  const totalBottomCheckboxes = getTotalCheckboxCount(bottomChkBoxList);
+
+  const isShortFilter = totalTopCheckboxes < 3 && totalBottomCheckboxes < 3;
+
+  const initialBreakpoint = isShortFilter ? 1 : 0.65;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);
@@ -117,9 +150,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       const claimTypeList: string[] = [];
       const statusTypeList: string[] = [];
 
-      // Get all claim type names for checking
+      // Get all claim type names for checking (preserves existing behavior)
       const claimTypeNames =
         topChkBoxList?.[0].categoriesCheck.map((item) => item.name) || [];
+
+      // // Determine selected checkbox keys (exclude date fields)
+      const selectedKeys = Object.keys(filterData).filter(
+        (key) => key !== "dateFrom" && key !== "dateTo" && !!filterData[key]
+      );
 
       Object.entries(filterData).forEach(([key, value]) => {
         if (key !== "dateFrom" && key !== "dateTo" && value) {
@@ -137,12 +175,14 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
         dateTo: filterData.dateTo || "",
         claimTypes: claimTypeList.join(","),
         statusTypes: statusTypeList.join(","),
+        selectedKeys,
       };
 
-      if (onFilterSubmitted) {
-        onFilterSubmitted(!isEmpty(filterData) ? payload : null);
-      }
+      onFilterSubmitted(
+        !isEmpty(filterData) ? (payload as unknown as iFilterForm) : null
+      );
     }
+
     setOpenFilter(false);
   };
 
@@ -173,6 +213,40 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   };
 
   useEffect(() => {
+    if (!underSwiper) return;
+    if (openFilter && filterButtonRef.current) {
+      const rect = filterButtonRef.current.getBoundingClientRect();
+      setFilterPosition({
+        top: rect.y + 4,
+        left: rect.left - 100,
+        width: rect.width,
+      });
+    }
+  }, [openFilter]);
+
+  useEffect(() => {
+    if (!underSwiper) return;
+    const handleUpdate = () => {
+      if (openFilter && filterButtonRef.current) {
+        const rect = filterButtonRef.current.getBoundingClientRect();
+        setFilterPosition({
+          top: rect.y + 4,
+          left: rect.left - 100,
+          width: rect.width,
+        });
+      }
+    };
+
+    window.addEventListener("scroll", handleUpdate, true);
+    window.addEventListener("resize", handleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", handleUpdate, true);
+      window.removeEventListener("resize", handleUpdate);
+    };
+  }, [openFilter]);
+
+  useEffect(() => {
     if (sort) {
       handleSelectedSort(sort);
     }
@@ -182,7 +256,12 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as Node;
 
-      if (filterRef.current && !filterRef.current.contains(target)) {
+      if (
+        filterRef.current &&
+        !filterRef.current.contains(target) &&
+        filterButtonRef.current &&
+        !filterButtonRef.current.contains(target)
+      ) {
         setOpenFilter(false);
       }
 
@@ -219,8 +298,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       return false;
     return true;
   };
-
-  const renderSortOptions = !isOona ? (
+  const isFormattedLayout = isOona || isFormatted;
+  const renderSortOptions = !isFormattedLayout ? (
     <div className="mn-sort-options-content">
       {sortOptions.map((option) => (
         <MNButton
@@ -235,7 +314,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           {option.label}
         </MNButton>
       ))}
-      {!hideClearSelectOption && !isOona && (
+      {!hideClearSelectOption && !isFormattedLayout && (
         <MNButton
           fill="clear"
           expand="block"
@@ -274,73 +353,85 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     return (
       <div className="mn-filter-contents" ref={filterRef}>
         <FormProvider {...useFormMethods}>
-          {breakpoint === "laptop" && isOona && (
+          {breakpoint === "laptop" && isFormattedLayout && (
             <div className="filter-by bold">Filter By</div>
           )}
+          {!isEmpty(topChkBoxList) && (
+            <div className="mn-flex gap-16 column filter-section">
+              {topChkBoxList &&
+                topChkBoxList?.map((catItem, i) => (
+                  <Fragment key={i}>
+                    <div
+                      className={`filter-content-header bold ${
+                        isFormattedLayout && "isOona"
+                      } ${breakpoint}`}
+                    >
+                      {catItem.categoryFilterLabel}
+                    </div>
+                    <div className="filter-checkbox-list" key={elemId}>
+                      {catItem.categoriesCheck?.map((chkbox, x) => (
+                        <MNFormCheckbox key={x} {...chkbox} />
+                      ))}
+                    </div>
+                  </Fragment>
+                ))}
+            </div>
+          )}
+          {!hideDateRange && (
+            <div className="mn-flex gap-16 column filter-section">
+              <div
+                className={`filter-content-header bold ${
+                  isFormattedLayout && "isOona"
+                } ${breakpoint}`}
+              >
+                {!hideDateRange &&
+                  (isFormattedLayout ? "Date of Request" : "Date Range")}
+              </div>
 
-          <div className="mn-flex gap-16 column filter-section">
-            {topChkBoxList?.map((catItem, i) => (
-              <Fragment key={i}>
-                <div
-                  className={`filter-content-header bold ${
-                    isOona && "isOona"
-                  } ${breakpoint}`}
-                >
-                  {catItem.categoryFilterLabel}
-                </div>
-                <div className="filter-checkbox-list" key={elemId}>
-                  {catItem.categoriesCheck?.map((chkbox, x) => (
-                    <MNFormCheckbox key={x} {...chkbox} />
-                  ))}
-                </div>
-              </Fragment>
-            ))}
-          </div>
-          <div className="mn-flex gap-16 column filter-section">
-            <div
-              className={`filter-content-header bold ${
-                isOona && "isOona"
-              } ${breakpoint}`}
-            >
-              {isOona ? "Date of Request" : "Date Range"}
+              <div className="mn-flex column item-center gap-16 mn-date-ctnr">
+                <MNFormDateInputV2
+                  className="mn-filter-datev2-input"
+                  {...dateFromField}
+                />
+                <MNFormDateInputV2
+                  className="mn-filter-datev2-input"
+                  {...dateToField}
+                />
+              </div>
             </div>
-            <div className="mn-flex column item-center gap-16 mn-date-ctnr">
-              <MNFormDateInputV2
-                className="mn-filter-datev2-input"
-                {...dateFromField}
-              />
-              <MNFormDateInputV2
-                className="mn-filter-datev2-input"
-                {...dateToField}
-              />
+          )}
+          {!isEmpty(bottomChkBoxList) && (
+            <div className="mn-flex gap-16 column">
+              {bottomChkBoxList?.map((catItem, i) => (
+                <Fragment key={i}>
+                  <div
+                    className={`filter-content-header bold ${
+                      isFormattedLayout && "isOona"
+                    } ${breakpoint}`}
+                  >
+                    {catItem.categoryFilterLabel}
+                  </div>
+                  <div className="filter-checkbox-list" key={elemId}>
+                    {catItem.categoriesCheck?.map((chkbox, x) => (
+                      <MNFormCheckbox key={x} {...chkbox} />
+                    ))}
+                  </div>
+                </Fragment>
+              ))}
             </div>
-          </div>
-          <div className="mn-flex gap-16 column">
-            {bottomChkBoxList?.map((catItem, i) => (
-              <Fragment key={i}>
-                <div
-                  className={`filter-content-header bold ${
-                    isOona && "isOona"
-                  } ${breakpoint}`}
-                >
-                  {catItem.categoryFilterLabel}
-                </div>
-                <div className="filter-checkbox-list" key={elemId}>
-                  {catItem.categoriesCheck?.map((chkbox, x) => (
-                    <MNFormCheckbox key={x} {...chkbox} />
-                  ))}
-                </div>
-              </Fragment>
-            ))}
-          </div>
+          )}
         </FormProvider>
         <div className="filter-action-btns">
           <MNButton
             fill="outline"
-            {...(isOona ? { className: "neutral" } : { color: "primary" })}
+            {...(isFormattedLayout
+              ? { className: "neutral" }
+              : { color: "primary" })}
             onClick={resetFields}
           >
-            <IonLabel className={isOona ? "filter-action-btns-text" : ""}>
+            <IonLabel
+              className={isFormattedLayout ? "filter-action-btns-text" : ""}
+            >
               Reset
             </IonLabel>
           </MNButton>
@@ -387,7 +478,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                     style={{ paddingInlineStart: 16 }}
                     className="ion-text-start"
                   >
-                    {isOona ? "Sort" : "Sort Options"}
+                    {isFormattedLayout ? "Sort" : "Sort Options"}
                   </IonTitle>
                   <IonButton
                     slot="end"
@@ -401,7 +492,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
               <div className="ion-padding">{renderSortOptions}</div>
             </IonModal>
           </>
-        ) : !isOona ? (
+        ) : !isFormattedLayout ? (
           <IonSelect
             mode="md"
             className="mn-dt-sort-selection"
@@ -442,7 +533,8 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             style={{ position: "relative" }}
             ref={sortRef}
           >
-            <div
+            <MNButton
+              fill="clear"
               className="mn-dt-sort-selection-label"
               onClick={() => setOpenSortModal((prev) => !prev)}
             >
@@ -451,7 +543,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
                 Sort
                 {sort && <div className="mn-sort-marker" />}
               </div>
-            </div>
+            </MNButton>
 
             {openSortModal && (
               <div className="mn-dt-sort-radio-group-popup">
@@ -485,6 +577,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       </div>
       <div className={`mn-dt-filter-cntr ${breakpoint}`}>
         <MNButton
+          ref={filterButtonRef}
           fill="clear"
           onClick={() => setOpenFilter(!openFilter)}
           className="mn-dt-filter-cta ion-no-margin"
@@ -505,13 +598,15 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
             className="mn-dt-filter-modal"
             mode="ios"
             breakpoints={[0.25, 0.75, 1]}
-            initialBreakpoint={0.65}
+            initialBreakpoint={initialBreakpoint}
           >
             <IonHeader translucent>
               <IonToolbar className="mn-dt-filter-modal-header">
                 <IonTitle
                   slot="start"
-                  className={`mn-dt-filter-modal-title ${isOona && "isOona"}`}
+                  className={`mn-dt-filter-modal-title ${
+                    isFormattedLayout && "isOona"
+                  }`}
                 >
                   Filter
                 </IonTitle>
@@ -528,11 +623,28 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
           </IonModal>
         ) : (
           <>
-            {openFilter && (
-              <div className="ion-padding mn-dt-filter-content-fields">
-                {renderForm}
-              </div>
-            )}
+            {openFilter &&
+              (underSwiper ? (
+                createPortal(
+                  <div
+                    className="ion-padding mn-dt-filter-content-fields portal"
+                    style={{
+                      position: "absolute",
+                      top: filterPosition.top,
+                      left: filterPosition.left,
+                      width: filterPosition.width,
+                      zIndex: 1,
+                    }}
+                  >
+                    {renderForm}
+                  </div>,
+                  document.querySelector(".mn-inner-content") ?? document.body
+                )
+              ) : (
+                <div className="ion-padding mn-dt-filter-content-fields">
+                  {renderForm}
+                </div>
+              ))}
           </>
         )}
       </div>

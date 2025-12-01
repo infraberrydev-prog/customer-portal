@@ -1,54 +1,77 @@
-.backcard-address-container {
-  width: 255px;
-  overflow: hidden;
-}
-.backcard-address {
-  width: 255px;
-}
-.no-ellipsis {
-  .mn-ellipsis {
-    text-wrap: auto;
-    white-space: normal;
-  }
-}
-.fields {
-  width: 275px;
-  margin-bottom: 5px;
-  &.half {
-    width: 135px;
-  }
-  .col-6 {
-    width: 50% !important;
-  }
-  .mn-key-text {
-    color: #a3a7ab;
-    font-weight: 400;
-    font-size: 12px;
-  }
-
-  .mn-key-value {
-    color: #1f2328;
-    font-weight: 600;
-    font-size: 14px;
-  }
-}
-.sign-back-cntr {
-  .e-signature-cntr {
-    .e-sign-label {
+.mn-vmc-back-view {
+  &.mobile {
+    .mn-key-text {
       color: #a3a7ab;
       font-weight: 400;
       font-size: 12px;
     }
-    .e-sign-back-photo {
-      margin-left: 20px;
-      margin-bottom: -15px;
-      width: 29px;
+    .mn-key-value {
+      color: #1f2328;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .mn-vmc-details-body {
+      .mn-flex.column.wrap.gap-8 {
+        .mn-flex.column.backcard-address.no-ellipsis {
+          .mn-ellipsis {
+            width: 55dvw;
+          }
+        }
+      }
+    }
+  }
+  .backcard-address-container {
+    width: 255px;
+    overflow: hidden;
+  }
+  .backcard-address {
+    width: 255px;
+  }
+  .no-ellipsis {    
+    .mn-ellipsis {
+      text-wrap: auto;
+      white-space: normal;
+    }
+  }
+  .fields {
+    width: 275px;
+    margin-bottom: 5px;
+    &.half {
+      width: 135px;
+    }
+    .col-6 {
+      width: 50% !important;
+    }
+    .mn-key-text {
+      color: #a3a7ab;
+      font-weight: 400;
+      font-size: 12px;
     }
 
-    .e-sign-name {
+    .mn-key-value {
       color: #1f2328;
+      font-weight: 600;
       font-size: 14px;
-      font-weight: 400;
+    }
+  }
+  .sign-back-cntr {
+    .e-signature-cntr {
+      .e-sign-label {
+        color: #a3a7ab;
+        font-weight: 400;
+        font-size: 12px;
+      }
+      .e-sign-back-photo {
+        margin-left: 20px;
+        margin-bottom: -15px;
+        width: 29px;
+      }
+
+      .e-sign-name {
+        color: #1f2328;
+        font-size: 14px;
+        font-weight: 400;
+      }
     }
   }
 }

@@ -1,0 +1,174 @@
+.product {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  &.laptop {
+    width: calc(100dvw - 18.5em);
+  }
+
+  &.mobile {
+    min-height: 100%;
+    height: auto;
+    padding: 16px;
+  }
+
+  .product-header {
+    .mm-shop-products-back-btn {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      font-weight: 600;
+      column-gap: 8px;
+    }
+  }
+
+  .mn-flex.column.gap-32.product-container {
+    margin: 24px 0;
+    justify-content: space-between;
+    &.mobile,
+    &.tablet {
+      align-items: center;
+      gap: 12px;
+      .mn-flex.row.gap-32.product-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        .product-img-wrapper {
+          width: 100%;
+        }
+        .mn-flex.column.product-details {
+          width: 100%;
+        }
+      }
+    }
+    .mn-flex.row.gap-32.product-wrapper {
+      .product-img-wrapper {
+        width: 30%;
+        align-self: center;
+      }
+
+      .mn-flex.column.product-details {
+        width: 70%;
+        background-color: #ffffff;
+        border-radius: 12px;
+        padding: 24px;
+        gap: 12px;
+        border: 1px solid #d6d7d8;
+        justify-content: space-between;
+
+        .product-info {
+          display: flex;
+          flex-direction: column;
+          .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--ion-color-primary);
+          }
+          .product-name {
+            font-size: 24px;
+            font-weight: 600;
+          }
+          .product-description {
+            font-size: 16px;
+            color: #60656d;
+            padding-bottom: 32px;
+          }
+        }        
+        .mn-flex.row.product-btn {
+          align-items: center;
+          width: 100%;
+          gap: 24px;
+
+          &.mobile {
+            gap: 8px;
+            .mn-button {
+              &.add-bag-btn {
+                width: 100%;
+              }
+            }
+          }
+
+          .mn-button {
+            &.add-bag-btn {
+              margin: 0;
+              width: auto;
+
+              ion-spinner {
+                position: absolute;
+              }
+            }
+            &.added-bag-btn {
+              margin: 0;
+              width: auto;
+              --background: #24ce91;
+              --border-color: #24ce91;
+              color: white;
+              opacity: 1;
+            }
+          }
+        }
+      }
+    }
+
+    .product-benefits {
+      width: 100%;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #d6d7d8;
+      color: #60656d;
+
+      .title {
+        font-weight: 600;
+      }
+      .contents {
+        margin-left: 24px;
+        li.benefits-section {
+          .benefit {
+            padding: 0 0 0 4px;
+            margin: 4px 0;
+          }
+        }
+      }
+    }
+
+    .related-products {
+      width: 100%;
+      &.mobile,
+      &.tablet {
+        .title {
+          font-weight: 400;
+          padding: 12px 0 8px 0;
+          font-size: 18px;
+        }
+      }
+
+      .title {
+        color: #60656d;
+        font-weight: 700;
+        font-size: 20px;
+        padding-bottom: 32px;
+      }
+    }
+
+    .spinner {
+      justify-content: center;
+      height: calc(100dvh - 275px);
+    }
+  }
+}
+.go-to-bag-footer {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: #fff;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+}

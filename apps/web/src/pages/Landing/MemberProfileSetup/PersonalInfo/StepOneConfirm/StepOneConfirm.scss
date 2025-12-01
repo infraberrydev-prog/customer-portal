@@ -2,6 +2,46 @@
   display: flex;
   flex-direction: column;
   margin: 24px 0px;
+  &.laptop,
+  &.tablet {
+    .confirm-identity-column {
+      display: flex;
+      // width: 50%;
+      flex-direction: column;
+      gap: 8px;
+      .row-item,
+      .row-item-empty {
+        width: 100%;
+        min-width: 138px;
+        max-width: 300px;
+        row-gap: 8px;
+
+        &.row-item.emergency-address {
+          max-width: 600px;
+          .mn-key-value.mn-elipsis {
+            text-wrap: wrap;
+          }
+        }
+        &.full {
+          max-width: unset;
+        }
+        .mn-key-text {
+          font-size: 1rem;
+          margin: 0.5rem 0 0.1rem 0;
+        }
+        .mn-key-value {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: rgb(0, 0, 0);
+        }
+        &.laptop,
+        &.tablet {
+          max-width: unset;
+        }
+      }
+    }
+  }
+
   .profile-setup-accordion {
     .mn-accordion-children {
       padding: 12px;
@@ -49,38 +89,9 @@
           flex-direction: row;
         }
       }
-      .confirm-identity-column {
-        width: 50%;
-        flex-direction: column;
-        row-gap: 0;
-      }
       .address-row {
         flex-direction: row;
         column-gap: 0;
-      }
-      .row-item,
-      .row-item-empty {
-        width: 100%;
-        min-width: 138px;
-        max-width: 300px;
-        &.row-item.emergency-address {
-          max-width: 600px;
-          .mn-key-value.mn-elipsis {
-            text-wrap: wrap;
-          }
-        }
-        &.full {
-          max-width: unset;
-        }
-        .mn-key-text {
-          font-size: 1rem;
-          margin: 0.5rem 0 0.1rem 0;
-        }
-        .mn-key-value {
-          font-size: 1rem;
-          font-weight: 600;
-          color: rgb(0, 0, 0);
-        }
       }
     }
   }
@@ -111,15 +122,23 @@
             }
           }
         }
-        .row-item {
-          gap: 8px;
-          .mn-key-text {
-            font-size: 16px;
-            margin: 0;
-          }
-          .mn-key-value {
-            font-size: 16px;
-          }
+      }
+    }
+    .confirm-identity-column {
+      display: flex;
+      // width: 50%;
+      flex-direction: column;
+      row-gap: 0;
+      gap: 8px;
+      .row-item {
+        gap: 4px;
+        .mn-key-text {
+          font-size: 12px;
+          margin: 0;
+        }
+        .mn-key-value {
+          font-size: 14px;
+          font-weight: 600;
         }
       }
     }

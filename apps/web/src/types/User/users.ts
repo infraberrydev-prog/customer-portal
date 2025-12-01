@@ -8,6 +8,7 @@ import {
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
 import { UserRoleType } from "../Global/roles";
+import { ReferralCards } from "pages/InApp/Home/EmployeeView/provider";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
@@ -62,6 +63,7 @@ export interface iVerifyMemberDetails {
 
 export interface iMemberProfile {
   id: string;
+  referrerCode: number;
   status: MemberStatusType;
   statusDescription: string;
   cardInformation: iCardInformation;
@@ -155,8 +157,6 @@ export interface iDependentId extends iMemberLinkedId {
   principalName?: string;
   policyNumber: string;
   nameOnCard: string;
-  frontSrc?: string;
-  backSrc?: string;
   faceUrl?: string;
   cardLogo?: string;
   cardBackground?: string;
@@ -175,7 +175,7 @@ export interface iPrincipalMultipleId {
   dateCreated: string;
   frontIdUrl?: string;
   backIdUrl?: string;
-  isVerified: boolean,
+  isVerified: boolean;
   cardLogo: string;
   cardBackground: string;
   principalName: string;
@@ -471,6 +471,7 @@ export interface iMediflexIdInfo {
 }
 
 export interface iMultipleEmploymentInfo {
+  name: string;
   employeeNo: string | null;
   position: string | null;
   hireDate: string | null;
@@ -508,6 +509,7 @@ export interface iMultipleBenefitsInfo {
   coverageStartDate: string;
   coverageEndDate: string;
   plan: iMultiplePlanInfo;
+  accountNumber?: string;
   accountType: string;
   maximumCoverageLimit: string;
   principalName: string | null;
@@ -525,6 +527,7 @@ export interface iMultiplePlanInfo extends iPlan {
 export interface iMultiplePolicyData {
   mediflexId: iMediflexIdInfo;
   payorId: iPayorIdInfo[];
+  authRepId?: ReferralCards[];
 }
 
 export interface iMultiplePolicyDataDependent {

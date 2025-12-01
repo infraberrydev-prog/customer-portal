@@ -24,7 +24,14 @@ import LoaView from "pages/InApp/Loa/LoaView/LoaView";
 import ReimbursementRequest from "pages/InApp/Reimbursement/ReimbursementRequest/ReimbursementRequest";
 import ReimbursementView from "pages/InApp/Reimbursement/ReimbursementView/ReimbursementView";
 import ReimbursementViewDetails from "pages/InApp/Reimbursement/ReimbursementViewDetails/ReimbursementViewDetails";
-
+import Shop from "pages/InApp/Shop/Shop";
+import Products from "pages/InApp/Shop/Catalog/Products/Products";
+import ViewProduct from "pages/InApp/Shop/Catalog/Products/ViewProduct/ViewProduct";
+import Bag from "pages/InApp/Shop/Bag/Bag";
+import HistoryViewDetails from "pages/InApp/Shop/History/HistoryViewDetails/HistoryViewDetails";
+import TransactionDetails from "pages/InApp/Shop/TransactionDetails/TransactionDetails";
+import QRSuccess from "pages/InApp/Shop/TransactionDetails/QR/QRSuccess/QRSuccess";
+import CheckoutQR from "pages/InApp/Shop/TransactionDetails/QR/CheckoutQR/CheckoutQR";
 
 const PrivateRoutes = () => {
   return [
@@ -200,6 +207,43 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.reimbursement.viewDetails,
               element: <ReimbursementViewDetails />,
+            },
+          ],
+        },
+        {
+          element: <Outlet />, // accessPermision
+          children: [
+            {
+              path: ROUTES_URL.shop.index,
+              element: <Shop />,
+            },
+            {
+              path: ROUTES_URL.shop.viewBrand,
+              element: <Products />,
+            },
+            {
+              path: ROUTES_URL.shop.viewProduct,
+              element: <ViewProduct />,
+            },
+            {
+              path: ROUTES_URL.shop.bag,
+              element: <Bag />,
+            },
+            {
+              path: ROUTES_URL.shop.historyViewDetails,
+              element: <HistoryViewDetails />,
+            },
+            {
+              path: ROUTES_URL.shop.transactionDetails,
+              element: <TransactionDetails />,
+            },
+            {
+              path: ROUTES_URL.shop.checkout,
+              element: <CheckoutQR />,
+            },
+            {
+              path: ROUTES_URL.shop.paymentSuccess,
+              element: <QRSuccess />,
             },
           ],
         },

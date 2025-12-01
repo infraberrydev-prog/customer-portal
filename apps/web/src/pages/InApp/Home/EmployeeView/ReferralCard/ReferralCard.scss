@@ -1,0 +1,174 @@
+.referral-card-content {
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  padding: 24px 25px 17px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 20px;
+  max-width: 250px;
+  opacity: 100%;
+  background: linear-gradient(
+      122.45deg,
+      rgba(192, 202, 205, 1) 7.19%,
+      #e6eef1 47.94%,
+      #d5dfe27e 67.83%,
+      #fff 95.65%
+    ),
+    radial-gradient(
+      38.95% 44.81% at 75.38% 57.71%,
+      rgba(217, 224, 226, 1) 0%,
+      rgba(255, 255, 255, 1) 70%
+    );
+  box-shadow: 0px 3.27px 3.27px 0px #00000026;
+  border: 1px solid #60656d;
+
+  &.laptop {
+    &.view {
+      min-width: 420px;
+      min-height: 240px;
+      .widget-member-id-card-info {
+        .id-card-number-name-cntnr {
+          .member-id-name {
+            font-size: 14px;
+          }
+        }
+        .member-id-company-name.rep {
+          font-size: 11px;
+        }
+      }
+      .referral-img-container {
+        .referral-img {
+          &::part(image) {
+            width: 100%;
+            max-width: 200px;
+            max-height: 50px;
+          }
+        }
+      }
+    }
+  }
+
+  &.mobile, 
+  &.tablet {
+    &.view {
+      min-width: 330px;
+      min-height: 190px;
+    }
+  }
+
+  &.thumbnail {
+    min-height: 20px;
+    max-height: 24px;
+    border-radius: 2px;
+    padding: 4.5px 5px;
+    box-shadow: none;
+    border: none;
+    .member-name {
+      font-size: 4px;
+    }
+    .widget-member-id-card-info {
+      .id-card-number-name-cntnr {
+        .member-id-name {
+          font-size: 6px;
+          max-height: 10px;
+        }
+      }
+  
+      .member-id-company-name.rep {
+        font-size: 2px;
+      }
+    }  
+    .referral-img-container {
+      .referral-img {
+        width: 24px;
+        &::part(image) {
+          width: 100%;
+          max-width: 60px;
+          max-height: 40px;
+        }
+      }
+    }
+  }
+
+  .member-name {
+    color: #21272a;
+    font-weight: 700;
+    font-size: 24px;
+  }
+
+  .widget-member-id-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 2;
+    .id-card-number-name-cntnr {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+      .member-id-name {
+        color: #21272a;
+        font-size: 12px;
+        font-weight: 700;
+        max-height: 20px;
+        overflow: auto;
+      }
+    }
+
+    .member-id-company-name.rep {
+      color: #084962;
+      font-size: 8px;
+      font-weight: 700;
+    }
+  }
+
+  .referral-img-bg {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: -3.27px -3.27px 0.55px 0px #0000001a inset,
+      3.27px 4.37px 0.55px 0px #ffffff66 inset;
+    &::part(image) {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: inherit;
+    }
+  }
+
+  .referral-img-container {
+    z-index: 2;
+    .referral-img {
+      z-index: 2;
+      width: 64px;
+      &::part(image) {
+        width: 100%;
+        max-width: 120px;
+        max-height: 32px;
+        object-fit: contain;
+        object-position: left;
+      }
+    }
+  }
+
+  .referral-img-watermark {
+    position: absolute;
+    margin: auto;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    height: 100%;
+    width: 50%;
+    opacity: 0.1;
+  }
+}

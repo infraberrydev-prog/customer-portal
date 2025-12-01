@@ -88,6 +88,22 @@ import NoResultsLoaReimbursement from "./no-results-loa-reimbursement.svg?react"
 import OonaOtherClaim from "./oona-other-claims-icon.svg?react";
 import OonaLogoId from "./oona-logo-id.svg?react";
 import LinkAngled from "./link-angled.svg?react";
+import ArrowRight from "./arrow-right.svg?react";
+import ReferralsIcon from "./referrals-icon.svg?react";
+import LinkIdsIcon from "./link-id-icon.svg?react";
+import ShopSidebarIcon from "./shop-sidebar-icon.svg?react";
+import LinkIdSidebarIcon from "./link-ids-sidebar-icon.svg?react";
+import TagIcon from "./tag.svg?react";
+import GiftIcon from "./gift.svg?react";
+import UnlockShopIcon from "./unlock-shop-icon.svg";
+import LockedShopIcon from "./locked-shop-icon.svg";
+import AddBagIcon from "./add-bag-icon.svg";
+import SmallBag from "./small-bag.svg?react";
+import NoBagItems from "./no-bag-items.svg?react";
+import QRPHSmall from "./qr-ph-small.svg?react";
+import QRPHSuccess from "./qr-ph-success.svg?react";
+
+import SampleCheckoutQR from "./sample-checkout-qr.svg?react";
 
 export {
   MNIWatermark,
@@ -175,4 +191,19 @@ export {
   OonaOtherClaim,
   OonaLogoId,
   LinkAngled,
+  ArrowRight,
+  ReferralsIcon,
+  LinkIdsIcon,
+  ShopSidebarIcon,
+  LinkIdSidebarIcon,
+  TagIcon,
+  GiftIcon,
+  UnlockShopIcon,
+  LockedShopIcon,
+  AddBagIcon,
+  SmallBag,
+  NoBagItems,
+  QRPHSmall,
+  SampleCheckoutQR,
+  QRPHSuccess,
 };

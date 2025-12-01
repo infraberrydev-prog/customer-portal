@@ -22,11 +22,19 @@ export const stripMarkdown = (markdown: string): string => {
   return plainText;
 };
 
-export const formatTime = (seconds: number): string => {
+export const formatTime = (seconds: number, hrFormat = false): string => {
   const minutes = Math.floor(seconds / 60)
     .toString()
     .padStart(2, "0");
   const secs = (seconds % 60).toString().padStart(2, "0");
+
+  if (hrFormat) {
+    const hrs = Math.floor(seconds / 3600)
+      .toString()
+      .padStart(2, "0");
+    return `${hrs}:${minutes}:${secs}`;
+  }
+
   return `${minutes}:${secs}`;
 };
 
@@ -81,7 +89,10 @@ export const formatCurrency = (value: string, hidden?: boolean): string => {
     currency: "PHP",
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
-  }).format(numeric);
+  })
+    .format(numeric)
+    // add space between the currency and amount
+    .replace(/([^\d.,]+)/, "$1 ");
 
   return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };
@@ -267,13 +278,9 @@ export const formatPhicNumber = (idNo: string) => {
 export const formatTINnumber = (idNo: string) => {
   if (!idNo || idNo.trim() === "") return "N/A";
 
-  if (/^\d{9}$/.test(idNo)) {
-    return idNo.replace(/(\d{3})(\d{3})(\d{3})/, "$1-$2-$3");
-  } else if (/^\d{12}$/.test(idNo)) {
-    return idNo.replace(/(\d{3})(\d{3})(\d{3})(\d{3})/, "$1-$2-$3-$4");
-  }
+  if (!/^\d+$/.test(idNo) || idNo.length < 9 || idNo.length > 12) return "Invalid TIN";
 
-  return "Invalid TIN";
+  return idNo.match(/.{1,3}/g)?.join("-") ?? idNo;
 };
 
 export const currencyMask = maskitoNumberOptionsGenerator({
@@ -471,4 +478,10 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
   if (!isValid) {
     e.preventDefault();
   }
+};
+
+export const isValidImageUrl = (url: string | undefined | null): boolean => {
+  if (!url) return false;
+  const cleanUrl = url.split("?")[0].toLowerCase();
+  return cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg") || cleanUrl.endsWith(".png");
 };

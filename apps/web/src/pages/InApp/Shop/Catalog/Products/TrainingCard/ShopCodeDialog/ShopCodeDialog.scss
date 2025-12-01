@@ -1,0 +1,65 @@
+.shop-code-dialog {
+  padding: 24px;
+  //width: 250px;
+  text-align: center;
+
+  &.mobile {
+    padding: 12px;
+    .code-content {
+      margin: 12px;
+    }
+  }
+
+  &.laptop,
+  &.tablet {
+    max-width: 500px;
+  }
+  
+  .code-content {
+    margin: 2px 0 24px 0;
+    text-align: left;
+
+    &.training {
+      margin: 24px 0 4px 0;
+      text-align: center;
+      .mn-flex.column.gap-8 {
+        .mn-content-title {
+          font-weight: 600;
+          font-size: 20px;
+        }
+      }
+    }
+
+    .mn-flex.column.gap-8 {
+      .mn-content-title {
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+    .mn-content-text {
+      color: #60656D;
+    }
+  }
+  
+  .action-btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+
+    &.training {
+      .mn-button {
+        width: 100%;
+      }
+    }
+    
+    .mn-button {
+      margin-top: 16px;
+      width: 12rem;
+      .unlock-btn {
+        padding: 8px 12px;
+      }
+    }
+  }
+}
+  
