@@ -278,7 +278,8 @@ export const formatPhicNumber = (idNo: string) => {
 export const formatTINnumber = (idNo: string) => {
   if (!idNo || idNo.trim() === "") return "N/A";
 
-  if (!/^\d+$/.test(idNo) || idNo.length < 9 || idNo.length > 12) return "Invalid TIN";
+  if (!/^\d+$/.test(idNo) || idNo.length < 9 || idNo.length > 12)
+    return "Invalid TIN";
 
   return idNo.match(/.{1,3}/g)?.join("-") ?? idNo;
 };
@@ -483,5 +484,44 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
 export const isValidImageUrl = (url: string | undefined | null): boolean => {
   if (!url) return false;
   const cleanUrl = url.split("?")[0].toLowerCase();
-  return cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg") || cleanUrl.endsWith(".png");
+  return (
+    cleanUrl.endsWith(".jpg") ||
+    cleanUrl.endsWith(".jpeg") ||
+    cleanUrl.endsWith(".png")
+  );
+};
+
+const currencySymbols: Record<string, string> = {
+  USD: "$",
+  PHP: "₱",
+  SGD: "S$",
+};
+
+export const checkCurrency = (
+  raw: string | number | null | undefined,
+  defaultCode = "PHP"
+) => {
+  if (!raw && raw !== 0) return "-";
+
+  let str = String(raw).trim().replace(/,/g, "");
+
+  // Detect 3-letter currency code
+  const code = /^[A-Za-z]{3}/.test(str)
+    ? str.substring(0, 3).toUpperCase()
+    : defaultCode;
+
+  const symbol = currencySymbols[code] ?? `${code} `;
+
+  // Remove currency code + any symbols (₱, $, S$)
+  str = str
+    .replace(/^[A-Za-z]{3}/, "")
+    .replace(/[$₱]|S\$/g, "")
+    .trim();
+
+  const amount = Number(str);
+  if (isNaN(amount)) return "-";
+
+  return `${symbol} ${amount.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+  })}`;
 };
