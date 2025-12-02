@@ -1,4 +1,4 @@
-import { IonLabel } from "@ionic/react";
+import { IonImg, IonLabel } from "@ionic/react";
 import { UseFormHandleSubmit } from "react-hook-form";
 import { shallow } from "zustand/shallow";
 
@@ -14,6 +14,7 @@ import CancelConfirmationDialog from "../CancelConfirmationDialog/CancelConfirma
 import { TransactionForm } from "../form";
 import { useTransactionFormStore } from "../transactionFormStore";
 
+import qrphImg from "assets/qrph.png";
 import "./ActionBar.scss";
 import { useAuthStore } from "stores/global/auth";
 import { createOrder } from "services/shop/order";
@@ -108,31 +109,16 @@ const ActionBar = ({
 
   const navigateToCheckout = (
     amount: number | undefined | null,
-    referenceNumber: string | undefined | null
-    // TODO: Uncomment once the QRPH has finalized
-    // qrCode: string | undefined | null
+    referenceNumber: string | undefined | null,
+    qrCode: string | undefined | null
   ) => {
     const amountParam = String(amount ?? 0);
     const refParam = referenceNumber || "";
-    // TODO: Uncomment once the QRPH has finalized
-    // const qrParam = qrCode || "";
+    const qrParam = qrCode || "";
 
-    // TODO: Uncomment once the QRPH has finalized
-    // const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
-    //   amountParam
-    // )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
-
-    // TODO: Remove once the QRPH has finalized
-    // Instead of qr, set catalog's payor code in order to display only the bank details of metro dental for metro dental products only
-    const catalog =
-      (isSummary
-        ? orderCatalog?.catalogs?.[0]?.catalog_name
-        : order?.catalog) ?? "";
     const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
       amountParam
-    )}&ref=${encodeURIComponent(refParam)}&catalog=${encodeURIComponent(
-      catalog
-    )}`;
+    )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
 
     cleanUpStore();
     goTo(url);
@@ -157,9 +143,8 @@ const ActionBar = ({
         typeof response.amount === "number" ? response.amount : totalAmount;
       navigateToCheckout(
         responseAmount,
-        response.reference_number
-        // TODO: Uncomment once the QRPH has finalized
-        // response.sbc_qr_response?.qrcode
+        response.reference_number,
+        response.sbc_qr_response?.qrcode
       );
     },
     onSettled: () => {
@@ -234,9 +219,8 @@ const ActionBar = ({
   const handlePendingContinuePayment = () => {
     navigateToCheckout(
       paymentDataDetails?.amount,
-      paymentData?.reference_number
-      // TODO: Uncomment once the QRPH has finalized
-      // paymentDataDetails?.qrcode
+      paymentData?.reference_number,
+      paymentDataDetails?.qrcode
     );
   };
 
@@ -317,14 +301,13 @@ const ActionBar = ({
         </div>
       </div>
 
-      {/* TODO: Uncomment once the QRPH has finalized */}
-      {/* <div className="mn-flex row item-center gap-16">
+      <div className="mn-flex row item-center gap-16">
         <IonImg src={qrphImg} />
         <IonLabel className={`mn-key-text info ${breakpoint}`}>
           A QR code will be generated. Open your bank or e-wallet app, scan the
           code, and complete your payment.
         </IonLabel>
-      </div> */}
+      </div>
     </div>
   );
 };
