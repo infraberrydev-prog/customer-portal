@@ -7,7 +7,7 @@ import {
 import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import dayjs from "dayjs";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatCurrency, formatToTitleCase } from "utils/lib/common";
 
 export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
   {
@@ -72,12 +72,11 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     cell: ({ row }: CustomRow<iReimbursementList>) => (
       <div>
         <IonLabel>
-          {row.original.amount
-            ? `₱${Number(row.original.amount).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}`
-            : "-"}
+          {formatCurrency(
+            String(row.original.amount),
+            false,
+            row.original.currencyCode
+          )}
         </IonLabel>
       </div>
     ),
@@ -89,12 +88,11 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     cell: ({ row }: CustomRow<iReimbursementList>) => (
       <div>
         <IonLabel>
-          {row.original.amount
-            ? `$${Number(row.original.amount).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}`
-            : "-"}
+          {formatCurrency(
+            String(row.original.amountForeign),
+            false,
+            row.original.currencyCodeForeign || "USD"
+          )}
         </IonLabel>
       </div>
     ),

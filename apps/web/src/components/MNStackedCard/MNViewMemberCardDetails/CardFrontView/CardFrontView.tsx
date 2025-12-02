@@ -7,8 +7,8 @@ import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provide
 import { QRCodeSVG } from "qrcode.react";
 import { useAuthStore } from "stores/global/auth";
 import {
-  checkCurrency,
   formatCardNumber,
+  formatDynamicCurrency,
   formatToTitleCase,
   maskNumber,
 } from "utils/lib/common";
@@ -203,7 +203,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={checkCurrency(data?.maximumCoverageLimit)}
+                    value={formatDynamicCurrency(data?.maximumCoverageLimit)}
                   />
                 </div>
               </div>
@@ -289,7 +289,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={checkCurrency(data?.maximumCoverageLimit)}
+                    value={formatDynamicCurrency(data?.maximumCoverageLimit)}
                   />
                 </div>
               </div>

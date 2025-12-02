@@ -31,7 +31,7 @@ import {
   maskNumber,
   formatCardNumber,
   formatToTitleCase,
-  checkCurrency,
+  formatDynamicCurrency,
 } from "../../../utils/lib/common";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
@@ -257,7 +257,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <div className="col-6">
                                   <KeyValuePair
                                     keyText="Maximum Coverage Limit"
-                                    value={checkCurrency(
+                                    value={formatDynamicCurrency(
                                       dependentData?.max_coverage_limit
                                     )}
                                   />
@@ -291,7 +291,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                 <div className="col-6">
                                   <KeyValuePair
                                     keyText="Maximum Coverage Limit"
-                                    value={checkCurrency(
+                                    value={formatDynamicCurrency(
                                       dependentData?.max_coverage_limit
                                     )}
                                   />

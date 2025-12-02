@@ -75,27 +75,7 @@ export const toIsoDateTime = (dateTimeString: Date): string => {
   return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
 };
 // TODO: PHILG-5225 - BE should give currency
-export const formatCurrency = (value: string, hidden?: boolean): string => {
-  if (!value || value.trim() === "") return "0";
 
-  // Keep digits and the first decimal point only
-  const cleaned = value
-    .replace(/[^\d.]/g, "")
-    .replace(/^([^.]*)\.(.*)\./, "$1.$2");
-  const numeric = parseFloat(cleaned) || 0;
-
-  const formatted = new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency: "PHP",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-    .format(numeric)
-    // add space between the currency and amount
-    .replace(/([^\d.,]+)/, "$1 ");
-
-  return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
-};
 const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
 const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
 const ACCESS_KEY_ID = import.meta.env.VITE_APP_AWS_S3_ACCESS_KEY_ID;
@@ -491,37 +471,78 @@ export const isValidImageUrl = (url: string | undefined | null): boolean => {
   );
 };
 
-const currencySymbols: Record<string, string> = {
-  USD: "$",
-  PHP: "₱",
-  SGD: "S$",
+/*-------------------------CURRENCY-------------------------*/
+
+export const formatCurrency = (
+  value: string,
+  hidden?: boolean,
+  code = "PHP"
+): string => {
+  if (!value || value.trim() === "") return "-";
+
+  // Keep digits and the first decimal point only
+  const cleaned = value
+    .replace(/[^\d.]/g, "")
+    .replace(/^([^.]*)\.(.*)\./, "$1.$2");
+  const numeric = parseFloat(cleaned) || 0;
+
+  const formatted = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: code || "PHP",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+    .format(numeric)
+    // add space between the currency and amount
+    .replace(/([^\d.,]+)/, "$1 ");
+
+  return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
 };
 
-export const checkCurrency = (
+export const formatDynamicCurrency = (
   raw: string | number | null | undefined,
   defaultCode = "PHP"
-) => {
-  if (!raw && raw !== 0) return "-";
+): string => {
+  if (raw === null || raw === undefined || String(raw).trim() === "")
+    return "-";
 
-  let str = String(raw).trim().replace(/,/g, "");
+  let str = String(raw).trim();
 
-  // Detect 3-letter currency code
-  const code = /^[A-Za-z]{3}/.test(str)
-    ? str.substring(0, 3).toUpperCase()
-    : defaultCode;
+  // Detect 3-letter currency code at the start (USD, PHP, etc.)
+  const codeMatch = str.match(/^([A-Za-z]{3})/);
+  const symbolMatch = str.match(/^([^\d.-]+)/);
 
-  const symbol = currencySymbols[code] ?? `${code} `;
+  let code: string | null = null;
+  let symbol: string | null = null;
 
-  // Remove currency code + any symbols (₱, $, S$)
-  str = str
-    .replace(/^[A-Za-z]{3}/, "")
-    .replace(/[$₱]|S\$/g, "")
-    .trim();
+  if (codeMatch) {
+    code = codeMatch[1].toUpperCase();
+    str = str.slice(3).trim(); // remove code from string
+  } else if (symbolMatch) {
+    symbol = symbolMatch[0].trim();
+    str = str.slice(symbol.length).trim(); // remove symbol from string
+  } else {
+    code = defaultCode;
+  }
 
-  const amount = Number(str);
-  if (isNaN(amount)) return "-";
+  // Remove commas for parsing
+  str = str.replace(/,/g, "");
 
-  return `${symbol} ${amount.toLocaleString("en-US", {
-    minimumFractionDigits: 2,
-  })}`;
+  const numeric = parseFloat(str);
+  if (isNaN(numeric)) return "-";
+
+  // If there is a symbol, preserve it with a space
+  if (symbol) {
+    return `${symbol} ${numeric.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+  }
+
+  // If there is a code (or default code), use formatCurrency to convert to symbol
+  if (code) {
+    return formatCurrency(String(numeric), false, code);
+  }
+
+  return "-"; // fallback
 };
