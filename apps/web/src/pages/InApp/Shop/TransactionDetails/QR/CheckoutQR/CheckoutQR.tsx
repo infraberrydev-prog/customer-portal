@@ -7,18 +7,25 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect, useRef } from "react";
 import html2canvas from "html2canvas";
 import ROUTES_URL from "routes/constants/routes";
-import { IonLabel, IonSpinner } from "@ionic/react";
+import { IonIcon, IonLabel, IonSpinner } from "@ionic/react";
 import { getTransactionDetail } from "services/shop/history";
 import { usePollingQuery } from "utils/hooks/usePollingQuery";
 import { isEmpty } from "lodash";
+import { getPaymentStatus, QUERY_KEY } from "services/shop/order";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { GetPaymentStatusResponse } from "types/Shop/order";
+import { refreshOutline } from "ionicons/icons";
+import { useFormsStore } from "stores/global/forms";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
+  const { goTo } = useNavigateAnimation();
   const [searchParams] = useSearchParams();
   const amountParam = searchParams.get("amount") || "0";
   const refParam = searchParams.get("ref") || "";
   const qrCardRef = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+  const { setFormLoading } = useFormsStore();
 
   const qrLabel = `Reference no.: ${refParam}`;
 
@@ -38,6 +45,30 @@ const CheckoutQR = () => {
   const fetchedQrCode = fetchedPaymentDetail?.data[0]?.payments[0]?.qrcode;
   const isFetchingPoolingPaymentDetail =
     isFetchingPaymentDetail || !pollingStoppedFetchingPaymentDetail;
+
+  const checkPaymentStatus = (data: GetPaymentStatusResponse | undefined) => {
+    const paymentStatus = data?.payment_status?.toLowerCase();
+
+    return {
+      isPending: paymentStatus === "pending" || !paymentStatus,
+      isSuccess: paymentStatus === "success",
+    };
+  };
+
+  const {
+    data: fetchedPaymentStatus,
+    isFetching: isFetchingPaymentStatus,
+    pollingStopped: pollingStoppedFetchingPaymentStatus,
+    restartPolling: restartPollingPaymentStatus,
+  } = usePollingQuery({
+    queryKey: [QUERY_KEY.getPaymentStatus, refParam],
+    queryFn: () => getPaymentStatus({ referenceNumber: refParam }),
+    stopCondition: (data) => !checkPaymentStatus(data).isPending,
+    enabled: !isEmpty(fetchedQrCode),
+  });
+
+  const isFetchingPoolingPaymentStatus =
+    isFetchingPaymentStatus || !pollingStoppedFetchingPaymentStatus;
 
   const handleSave = async () => {
     const el = qrCardRef.current;
@@ -61,9 +92,26 @@ const CheckoutQR = () => {
     window.addEventListener("popstate", onPopState);
 
     return () => {
+      setFormLoading(false);
       window.removeEventListener("popstate", onPopState);
     };
   }, [navigate]);
+
+  useEffect(() => {
+    if (isFetchingPoolingPaymentStatus) {
+      return;
+    }
+    setFormLoading(false);
+    if (checkPaymentStatus(fetchedPaymentStatus).isSuccess) {
+      const url = new URL(
+        ROUTES_URL.shop.paymentSuccess,
+        window.location.origin
+      );
+      url.searchParams.append("amount", amountParam);
+      url.searchParams.append("ref", refParam);
+      goTo(`${url.pathname}${url.search}`);
+    }
+  }, [fetchedPaymentStatus, isFetchingPoolingPaymentStatus]);
 
   return (
     <div className={`mn-flex column gap-24 checkout-qr-page ${breakpoint}`}>
@@ -108,15 +156,29 @@ const CheckoutQR = () => {
           />
         )}
       </div>
-      <div className={`mn-flex checkout-qr-button ${breakpoint}`}>
+      <div className={`mn-flex column checkout-qr-button ${breakpoint}`}>
         <MNButton
-          className="save-qr-btn"
+          className="action-btn"
           fill="outline"
           onClick={handleSave}
           disabled={isEmpty(fetchedQrCode) || isFetchingPoolingPaymentDetail}
         >
           <DownloadIcon />
-          <div className="save-qr-btn-text">Save QR Code</div>
+          <div className="action-btn-text">Save QR Code</div>
+        </MNButton>
+
+        <MNButton
+          className="action-btn"
+          fill="outline"
+          onClick={() => {
+            setFormLoading(true);
+            restartPollingPaymentStatus();
+          }}
+          disabled={isEmpty(fetchedQrCode) || isFetchingPoolingPaymentDetail}
+          isFormComponent
+        >
+          <IonIcon src={refreshOutline}></IonIcon>
+          <div className="action-btn-text">Refresh Payment Status</div>
         </MNButton>
       </div>
     </div>

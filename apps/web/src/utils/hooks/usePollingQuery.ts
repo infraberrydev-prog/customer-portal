@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import {
   Query,
   QueryKey,
@@ -74,7 +74,7 @@ export function usePollingQuery<T, TQueryKey extends QueryKey = QueryKey>({
   // Reset poll count when enabling polling again
   useEffect(() => {
     if (enabled && !previousEnabled.current) {
-      reset();
+      init();
     }
     previousEnabled.current = enabled;
   }, [enabled]);
@@ -108,5 +108,11 @@ export function usePollingQuery<T, TQueryKey extends QueryKey = QueryKey>({
     ...options,
   });
 
-  return { ...queryResult, pollingStopped };
+  // Manual restart function
+  const restartPolling = useCallback(() => {
+    init();
+    queryResult.refetch();
+  }, [queryResult]);
+
+  return { ...queryResult, pollingStopped, restartPolling };
 }

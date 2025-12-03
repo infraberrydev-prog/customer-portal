@@ -103,3 +103,11 @@ export type DisplayProduct = {
   unitPrice: number;
   quantity: number;
 };
+
+export interface GetPaymentStatusParams {
+  referenceNumber: string;
+}
+
+export interface GetPaymentStatusResponse {
+  payment_status: string;
+}
