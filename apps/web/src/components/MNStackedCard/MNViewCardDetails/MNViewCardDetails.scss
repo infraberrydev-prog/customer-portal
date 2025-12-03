@@ -1,4 +1,482 @@
-// TO DO: add styling
 .mn-main-card-parent-container {
-  min-width: 90dvw;
+  width: 90dvw;
+
+  &.mobile,
+  &.tablet {
+    .mn-main-card-details-container {
+      .mn-main-card-details-main-bg {
+        .mn-main-vcd-details-cntr,
+        .member-card-flip-btn {
+          max-width: 316px;
+        }
+      }
+    }
+
+    .mn-card-thumbnail {
+      width: 100%;
+      .mn-medicard-thumbnail-card,
+      .mn-mdeflex-other-card {
+        &.active-thumbnail {
+          &.smallest {
+            height: 35px;
+            width: 60px;
+          }
+        }
+        &.smallest {
+          height: 25px;
+          width: 40px;
+        }
+      }
+      .mn-medicard-thumbnail-card {
+        .mn-thumbnail-sitelogo-placeholder {
+          width: 15px;
+        }
+      }
+    }
+  }
+
+  .mn-next-card,
+  .mn-close-card,
+  .mn-prev-card {
+    position: absolute;
+    top: 0px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    background-color: rgb(104 102 102 / 70%);
+    z-index: 2;
+    cursor: pointer;
+    margin: auto;
+  }
+  .mn-close-card {
+    right: 0px;
+  }
+  .mn-next-card {
+    right: 0px;
+    bottom: 0px;
+  }
+  .mn-prev-card {
+    left: 0px;
+    bottom: 0px;
+  }
+
+  .mn-main-card-details-container {
+    height: 80dvh;
+    overflow-y: auto;
+    &.other-card {
+      display: flex;
+    }
+    .mn-main-card-details-main-bg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 12px;
+      &.other-card-wrapper {
+        flex: 1;
+        align-items: center;
+        overflow: auto; 
+        justify-content: center;
+        .mn-card-image-content {
+          max-width: 560px;
+          border: 3px solid #d6d7d8;
+          border-radius: 22px;
+          overflow: hidden;
+          &.landscape {
+            &.laptop {
+              width: 560px;
+            }
+            &.mobile,
+            &.tablet {
+              min-width: 0;
+              width: 100%;
+            }
+          }
+          &.portrait {
+            &.mobile,
+            &.tablet {
+              max-width: 340px;
+            }
+          }
+        }
+      }
+      .member-card-flip-btn {
+        max-width: 345px;
+      }
+      .id-img-flip-btn {
+        max-width: 560px;
+      }
+    }
+  }
+
+  .mn-card-thumbnail {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    .mn-medicard-thumbnail-card,
+    .mn-mdeflex-other-card {
+      width: 50px;
+      height: 32px;
+      background-color: #dcdee2;
+      border-radius: 5px;
+      border: 3px solid #dcdee2;
+      cursor: pointer;
+      &.active-thumbnail {
+        width: 83px;
+        height: 52px;
+      }
+      &.smallest {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+
+  // &.mobile,
+  // &.tablet {
+  //   &.member-card {
+  //     width: 345px;
+  //   }
+  //   .mn-close-card {
+  //     &.other-card-close {
+  //       margin-left: auto;
+  //       margin-right: 0px;
+  //     }
+  //   }
+  //   .mn-vmc-details-main-bg {
+  //     margin-top: 60px;
+  //   }
+  //   .mn-main-card-details-container {
+  //     display: flex;
+  //     justify-content: center;
+  //     // width: 100%;
+  //   }
+  //   .mn-card-image-container {
+  //     min-width: unset;
+  //     .id-img-flip-btn {
+  //       position: absolute;
+  //       bottom: 60px;
+  //     }
+  //   }
+  //   .mn-card-thumbnail {
+  //     max-width: 307px;
+  //     width: 100%;
+  //     .mn-medicard-thumbnail-card,
+  //     .mn-mdeflex-other-card {
+  //       &.active-thumbnail {
+  //         &.smallest {
+  //           height: 35px;
+  //           width: 60px;
+  //         }
+  //       }
+  //       &.smallest {
+  //         height: 25px;
+  //         width: 40px;
+  //       }
+  //     }
+  //     .mn-medicard-thumbnail-card {
+  //       .mn-thumbnail-sitelogo-placeholder {
+  //         width: 15px;
+  //       }
+  //     }
+  //   }
+  // }
+  // .mn-main-card-details-container {
+  //   overflow-y: auto;
+  //   align-self: center;
+  // }
+  // .mn-card-image-container {
+  //   flex: 1 1 auto;
+  //   overflow: auto;
+  //   display: flex;
+  //   align-items: center;
+  //   justify-content: center;
+  //   .img-id-flip-container {
+  //     display: flex;
+  //     align-items: center;
+  //     justify-content: center;
+  //     position: relative;
+  //     .id-img-flip-btn {
+  //       position: absolute;
+  //       bottom: -62px;
+  //     }
+  //   }
+  // }
+  // .mn-next-card,
+  // .mn-close-card,
+  // .mn-prev-card {
+  //   position: absolute;
+  //   top: 0px;
+  //   color: #fff;
+  //   width: 40px;
+  //   height: 40px;
+  //   padding: 4px;
+  //   background-color: rgb(104 102 102 / 70%);
+  //   z-index: 2;
+  //   cursor: pointer;
+  //   margin: auto;
+  // }
+  // .mn-close-card {
+  //   right: 0px;
+  // }
+  // .mn-next-card {
+  //   top: 0px;
+  //   right: 0px;
+  //   bottom: 0px;
+  // }
+  // .mn-prev-card {
+  //   top: 0px;
+  //   left: 0px;
+  //   bottom: 0px;
+  // }
+
+  // .member-card-flip-btn {
+  //   margin-top: 16px !important;
+  // }
+  // .mn-vmc-details-main-bg {
+  //   background: transparent;
+  //   width: 100%;
+  //   .mn-main-vmc-details-cntr {
+  //     position: relative;
+  //     background: linear-gradient(
+  //       180deg,
+  //       rgba(229, 232, 237, 1) 0%,
+  //       rgba(242, 244, 248, 1) 20%
+  //     );
+  //     border-radius: 12px;
+  //     padding: 24px 15px 15px 15px;
+  //     width: 100%;
+  //     .mn-vmc-bg-pattern {
+  //       z-index: 0;
+  //       left: 0;
+  //       top: 0;
+  //       position: absolute;
+  //       width: 100%;
+  //       height: 100%;
+  //       opacity: 0.8;
+  //       background-repeat: no-repeat;
+  //       background-image: url("/src/assets/company-id-bg-pattern.png");
+  //     }
+
+  //     .mn-vmc-details-header {
+  //       display: flex;
+  //       flex-direction: column;
+  //       align-items: center;
+  //       gap: 10px;
+  //       .mn-vmc-img-company {
+  //         z-index: 1;
+  //         height: 40px;
+  //         width: 100%;
+  //         max-width: 200px;
+  //         object-fit: contain;
+  //       }
+  //       .mn-vmc-card-info-content {
+  //         z-index: 1;
+
+  //         .photo-cntr {
+  //           display: flex;
+  //           justify-content: center;
+  //           position: relative;
+
+  //           .mn-vmc-img-photo {
+  //             width: 120px;
+  //             height: 120px;
+  //             // border: 2px solid #E4E0D8;
+  //             box-shadow: 0px 10px 10px #d9d9d9;
+  //             border-radius: 60px;
+  //             overflow: hidden;
+  //             object-fit: cover;
+  //             object-position: center;
+  //           }
+
+  //           .mn-vmc-watermark {
+  //             position: absolute;
+  //             left: 65%;
+  //             bottom: 10px;
+  //             width: 70px;
+  //             height: 70px;
+  //           }
+  //         }
+  //       }
+  //     }
+
+  //     .verification-cntr {
+  //       display: flex;
+  //       justify-content: center;
+  //       align-items: center;
+  //       flex-direction: column;
+  //       overflow: hidden;
+  //       margin-top: 3px;
+  //       .e-signature-cntr {
+  //         display: flex;
+  //         justify-content: flex-end;
+  //         flex-direction: column;
+  //         position: relative;
+  //         align-items: center;
+  //         height: 40px;
+  //         .e-sign-photo {
+  //           height: 100%;
+  //           position: absolute;
+  //         }
+  //         .e-sign-label {
+  //           position: relative;
+  //           color: #666668;
+  //           font-weight: 400;
+  //           font-size: 12px;
+  //           line-height: 16px;
+  //         }
+  //       }
+
+  //       .verify-images {
+  //         display: flex;
+  //         justify-content: space-evenly;
+  //         gap: 10px;
+  //         width: 100%;
+  //         .verified-card {
+  //           display: flex;
+  //           align-items: center;
+  //           gap: 5px;
+
+  //           .verified-card-view-img {
+  //             width: 55px;
+  //           }
+  //           .verified-card-view-qr {
+  //             width: 46px;
+  //           }
+
+  //           .verified-icon {
+  //             width: 12px;
+  //           }
+  //         }
+  //       }
+  //     }
+
+  //     .mn-vmc-details-footer {
+  //       display: flex;
+  //       justify-content: space-between;
+  //       margin-top: 15px;
+
+  //       .mn-vmc-member-id-label {
+  //         font-weight: 400;
+  //         font-size: 10px;
+
+  //         .mn-vmc-label {
+  //           color: #a3a7ab;
+  //           margin-right: 5px;
+  //         }
+  //       }
+  //     }
+  //   }
+  //   .mn-vmc-member-card-cta {
+  //     margin-top: 20px;
+  //     padding: 2px;
+
+  //     .mn-vmc-member-card-cta-close {
+  //       --background: #f6f7f7;
+  //       color: var(--ion-color-primary);
+  //     }
+  //   }
+  // }
+  // .mn-card-thumbnail {
+  //   margin-top: 20px;
+  //   display: flex;
+  //   justify-content: center;
+  //   flex-direction: row;
+  //   align-items: center;
+  //   gap: 10px;
+  //   .mn-medicard-thumbnail-card,
+  //   .mn-mdeflex-other-card {
+  //     width: 50px;
+  //     height: 32px;
+  //     background-color: #dcdee2;
+  //     border-radius: 5px;
+  //     border: 3px solid #dcdee2;
+  //     cursor: pointer;
+  //     &.active-thumbnail {
+  //       width: 83px;
+  //       height: 52px;
+  //     }
+  //   }
+
+  //   &.other-card-thumbnail {
+  //     max-width: 537px;
+  //   }
+  // }
+
+  // .mn-card-image-content {
+  //   border: 3px solid #d6d7d8;
+  //   border-radius: 22px;
+  //   overflow: hidden;
+  // }
+  // .mn-card-thumbnail-cta {
+  //   padding-top: 10px;
+  //   min-height: 60px;
+  // }
+
+  // .mn-medicard-thumbnail-card {
+  //   position: relative;
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+
+  //   .mn-thumbnail-sitelogo-placeholder {
+  //     position: absolute;
+  //     width: 11px;
+  //     height: 7px;
+  //     left: 2px;
+  //     top: 2px;
+  //   }
+  //   .mn-thumbnail-sitelogo-watermark {
+  //     position: absolute;
+  //     margin: auto;
+  //     width: 30px;
+  //     height: 20px;
+  //     opacity: 0.1;
+  //     top: 0;
+  //     left: 0;
+  //     right: 0;
+  //     bottom: 0;
+  //   }
+
+  //   &.active-thumbnail {
+  //     .mn-thumbnail-sitelogo-placeholder {
+  //       width: 20px;
+  //       height: 10px;
+  //     }
+  //     .mn-thumbnail-sitelogo-watermark {
+  //       width: 50px;
+  //     }
+  //   }
+  // }
+
+  // .disabled {
+  //   opacity: 0.4;
+  //   pointer-events: none;
+  //   cursor: default;
+  // }
+
+  // .mn-card-image-container {
+  //   max-width: 440px;
+  //   min-width: 360px;
+  //   display: flex;
+  //   align-items: center;
+  //   flex-direction: column;
+  //   gap: 4px;
+  // }
 }
+
+ion-modal:has(.mn-main-card-details-container) {
+  --background: trasparent;
+  --box-shadow: none;
+}
+
+// .mn-dialog:has(.mn-main-card-parent-container) {
+//   --border-radius: 0px;
+//   --background: trasparent;
+//   --box-shadow: none;
+//   padding-left: 10px;
+//   padding-right: 10px;
+// }

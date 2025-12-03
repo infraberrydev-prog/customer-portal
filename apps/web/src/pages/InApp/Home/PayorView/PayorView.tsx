@@ -1,5 +1,5 @@
 import "./PayorView.scss";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   IonLabel,
@@ -8,7 +8,8 @@ import {
   IonPopover,
   IonContent,
 } from "@ionic/react";
-import { isEmpty } from "lodash";
+import { alertCircleOutline } from "ionicons/icons";
+import { isEmpty, isEqual } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -17,17 +18,20 @@ import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useWindowPeriodByAuth } from "utils/hooks/useWindowPeriod";
 import { useMemberCoverageStore } from "stores/global/memberCoverages";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { usePayorData } from "../EmployeeView/MemberCard/provider";
 import { useMemberCardStore } from "../EmployeeView/store";
-import { useLinkedIdStore } from "./store";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
-import { CardTypes } from "components/MNStackedCard/MNStackedCard";
-import { getDigitalId } from "services/auth";
+import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
+import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
 import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
 import { formatToTitleCase } from "utils/lib/common";
-import { MediflexCard, OtherCards, PayorCard, StackCards } from "../EmployeeView/provider";
-import { iPayorIdInfo } from "types/User/users";
+import { 
+  otherCardsData, 
+  payorCardsData, 
+  payorCardsDependentData, 
+  // referralCardsData, 
+  StackCards 
+} from "../EmployeeView/provider";
 import {
   IdCard,
   DependentCard,
@@ -38,7 +42,7 @@ import {
   LinkIdIcon,
   ReimbursementIconDisabled,
 } from "assets/index";
-import { alertCircleOutline } from "ionicons/icons";
+
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { IS_DEMO } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
@@ -132,42 +136,18 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
 const PayorView = () => {
   const {
     authUser,
+    isPrincipalAccount,
     isDependentAccount,
     userAllowedUrls,
-    setAuthMultiplePolicy,
   } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const payorData = usePayorData();
-  const { setMemberCardDetails } = useMemberCardStore();
-  const { linkedIds } = useLinkedIdStore();
+  const { idCards, setIdCards } = useMemberCardStore();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
-  const [stackCards, setStackCards] = useState<StackCards[]>();
-
-  const {
-    error: errorUserIdPayor,
-    isError: isErrorUserIdPayor,
-    data: resDigitalId,
-    // isFetching: fetchingUserProfile,
-    // refetch: refetchUserProfile,
-  } = useQuery({
-    queryKey: ["GET_USER_ID_PAYOR"],
-    queryFn: async () => {
-      const authExternalId =
-        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
-      if (!authExternalId) return null;
-      const resp = await getDigitalId({ externalId: authExternalId });
-      if (resp && resp.data) {
-        setAuthMultiplePolicy([{ ...resp.data }]);
-      }
-      return resp.data;
-    },
-    refetchOnWindowFocus: false,
-    retry: 1,
-  });
+  const [stackCards, setStackCards] = useState<StackCards>();
 
   const { error: errorCoveragePayor, isError: isErrorCoveragePayor } = useQuery(
     {
@@ -190,81 +170,55 @@ const PayorView = () => {
   );
 
   useMNDisplayError({
-    error: errorUserIdPayor || errorCoveragePayor,
-    isError: isErrorUserIdPayor || isErrorCoveragePayor,
+    error: errorCoveragePayor,
+    isError: isErrorCoveragePayor,
   });
 
   const memberId = authUser?.profile?.id;
-  const { refetcMemberLinkedIdList } = useFetchLinkedIds(memberId);
+  const { resDigitalId, refetchUserProfile } = useFetchDigitalIds();
+  const { dependentIds, refetchDependentIds } = useFetchDependentIds();
+  const { memberLinkedIdListData, refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useEffect(() => {
-    if (memberId) refetcMemberLinkedIdList();
-  }, [memberId]);
-
-  const transformedData = useMemo(() => {
-    return payorData;
-  }, [payorData]);
+    if (!memberId) return;
+    if (isEmpty(idCards)) {
+      refetchUserProfile();
+      refetchMemberLinkedIdList();
+      if (isPrincipalAccount) {
+        refetchDependentIds();
+      }
+    }
+  }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {
     const payors = resDigitalId && resDigitalId.payorId || [];
-  
-    const payorCard = payors.map((p: iPayorIdInfo) => ({
-      id: p.memberInfo.externalId || "",
-      cardNumber: p.cardNumber || "",
-      gender: p.memberInfo.gender || "",
-      dateOfBirth: p.memberInfo.dateOfBirth || "",
-      cardAsset: {
-        logo: p.cardLogo || "",
-        background: p.cardBackground || "",
-        watermark: "",
-        thumbnail: "",
-      },
-      dateCreated: p.dateIssued || "",
-      dateVerified: p.benefitsInformation?.statusMovementDate || "",
-      isVerified: p.benefitsInformation?.status === "A" || "",
-      accountType: p.benefitsInformation?.accountType || "",
-      accountNumber: p.benefitsInformation?.accountNumber || "", 
-      principalName: p.benefitsInformation?.principalName || "",
-      policyNumber: p.benefitsInformation?.policyNo || "",
-      nameOnCard: p.memberInfo.nameOnCard || "",
-      coverageStartDate: p.benefitsInformation?.coverageStartDate || "",
-      coverageEndDate: p.benefitsInformation?.coverageEndDate || "",
-      statusMovementDate: p.benefitsInformation?.statusMovementDate || "",
-      maximumCoverageLimit: p.benefitsInformation?.maximumCoverageLimit || "",
-      relationship: p.benefitsInformation?.relationship || "",
-      dependents: p.benefitsInformation?.dependents || [],
-      plan: p.benefitsInformation?.plan || "",
-      idCardType: p.type || "",
-      status: p.benefitsInformation?.status || "",
-      type: "MemberCard" as CardTypes,
-    })) as PayorCard[];
-  
+    // const referral = resDigitalId && resDigitalId.authRepId || [];
+    const dependentPayor = dependentIds && dependentIds.payorId || [];
+    const others = memberLinkedIdListData && memberLinkedIdListData.data || [];
+
     const memberCardData = {
-      mediflexCard: {} as MediflexCard,
-      payorCard: payorCard ?? [],
+      mediflexCard: [],
+      payorCard: payorCardsData(payors) ?? [],
     };
 
-    const otherCards = linkedIds?.length ? 
-      linkedIds.map((id) => ({
-        description: id.description || "",
-        idNo: id.idNo || "",
-        frontIdUrl: id.frontIdUrl || "",
-        backIdUrl: id.backIdUrl || "",
-        dateVerified: id.dateVerified || null,
-        dateCreated: id.dateCreated || "",
-        isVerified: !!id.isVerified,
-        type: "OtherCard" as CardTypes,
-      })) as OtherCards[] : [];
+    const memberCardDependentsData = {
+      mediflexCard: [],
+      payorCard: payorCardsDependentData(dependentPayor) ?? [],
+    };
 
     const fullStack: StackCards = {
-      referralCard: [],
-      memberCard: memberCardData,
-      otherCard: otherCards || [],
+      // referralCards: referralCardsData(referral, payors[0]?.memberInfo?.nameOnCard || "") || [],
+      referralCards: [],
+      memberCards: memberCardData,
+      dependentCards: memberCardDependentsData,
+      otherCards: otherCardsData(others) || [],
     };
 
-    setStackCards([fullStack]);
-    setMemberCardDetails(transformedData);
-  }, [linkedIds, resDigitalId, transformedData]);
+    if (!isEqual(idCards, fullStack)) {
+      setStackCards(fullStack);
+      setIdCards(fullStack);
+    }
+  }, [resDigitalId, dependentIds, memberLinkedIdListData]);
 
   const { plansUnderWindowPeriod } = useWindowPeriodByAuth();
 
@@ -287,7 +241,7 @@ const PayorView = () => {
 
         <div className={`card-container ${isOona ? "isOona" : ""}`}>
           <div className={`card-stacks-container ${isOona ? "isOona" : ""}`}>
-            {!stackCards || !transformedData ? (
+            {!stackCards ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
               <MNStackedCard cards={stackCards} />

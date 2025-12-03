@@ -1,42 +1,28 @@
 import "./MNStackedCard.scss";
-import { IonImg } from "@ionic/react";
-import { Fragment } from "react";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { isEmpty } from "lodash";
-import { MediflexCard, PayorCard, ReferralCards, OtherCards, StackCards } from "pages/InApp/Home/EmployeeView/provider";
-import ReferralCard from "pages/InApp/Home/EmployeeView/ReferralCard/ReferralCard";
-import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
+import { RenderCard } from "./MNViewCardDetails/RenderCard";
+import { StackCards } from "pages/InApp/Home/EmployeeView/provider";
 import MNViewCardDetails from "./MNViewCardDetails/MNViewCardDetails";
 
-
 export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard" | "ReferralCard";
-export interface iMNStackedCardDetails {
-  type: CardTypes;
-  frontIdUrl?: string;
-  backIdUrl?: string;
-  idNumber?: string;
-  idCardType?: string;
-  brandName?: string;
-}
 interface iMNStackedCard {
-  // cards: iMNStackedCardDetails[];  // TO DO: refactor IdWidgetMultiplePolicy
-  cards: StackCards[];
-  // data?: MemberDataForm[];
+  cards: StackCards;
 }
 
 const MNStackedCard = ({ cards }: iMNStackedCard) => {
-  const { isOona } = useSubdomainStore();
-  const { showDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
-  // const memberDataArray = data as MemberDataForm[];
-  const { referralCard = [], memberCard, otherCard = [] } = cards[0] || {};
+  const { showDialog } = useMNDialogStore();
+  
+  const { referralCards = [], memberCards, dependentCards, otherCards = [] } = cards || {};
   const finalCards = [
-    ...(!isEmpty(referralCard) ? referralCard : []),
-    ...(!isEmpty(memberCard?.mediflexCard) ? [memberCard.mediflexCard] : []),
-    ...(!isEmpty(memberCard?.payorCard) ? memberCard.payorCard : []),  
-    ...otherCard,
+    ...(!isEmpty(referralCards) ? referralCards : []),
+    ...(!isEmpty(memberCards?.mediflexCard) ? memberCards.mediflexCard : []),
+    ...(!isEmpty(memberCards?.payorCard) ? memberCards.payorCard : []), 
+    ...(!isEmpty(dependentCards.mediflexCard) ? dependentCards.mediflexCard : []),
+    ...(!isEmpty(dependentCards.payorCard) ? dependentCards.payorCard : []), 
+    ...otherCards,
   ];
 
   return (
@@ -44,130 +30,29 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
       <div
         className={`stacked-cards ${breakpoint} 
                  ${finalCards.length > 1 ? "stacked" : "no-stack"}
-                 ${referralCard.length > 0 ? "has-referrals" : "no-referrals"}
+                 ${referralCards.length > 0 ? "has-referrals" : "no-referrals"}
                 `}
         onClick={() => {
           showDialog({
             dialogComponent: (
-              // <MNViewMemberCardDetails
-              //   cards={cards}
-              // />
-              <MNViewCardDetails cards={cards} />
+              <MNViewCardDetails 
+                cards={cards}
+              />
             ),
             hideCloseBtn: true,
           });
         }}
       >
-        {finalCards.slice(0, 3).map((card, index) => {
-          const displayCard = card.type;
-          const stackIndex = index;
-          const zIndex = finalCards.length - index;
-          const topOffset = stackIndex * -10;
-          const commonStyle = {
-            zIndex,
-            top: `${topOffset}px`,
-          };
-
-          if (displayCard === "ReferralCard") {
-            const cardAppearance = card as ReferralCards;
-            return (
-              <Fragment key={index}>
-                <div
-                  className={`referral-card-container ${breakpoint}`}
-                  style={commonStyle}
-                >
-                  <ReferralCard
-                    data={cardAppearance}
-                    type={"card"}
-                  />
-                </div>
-              </Fragment>
-            );
-          }
-
-          if (displayCard === "MemberCard") {
-            if ("firstName" in card) {
-              const cardAppearance = card as MediflexCard;
-              return (
-                <Fragment key={index}>
-                  <div
-                    className={`mediflex-card-content ${breakpoint} ${
-                      isOona ? "isOona" : ""
-                    } ${finalCards.length > 1 ? "stack-card" : ""}`}
-                    style={commonStyle}
-                  >
-                    <MemberCard
-                      data={{
-                        nameOnCard: cardAppearance.nameOnCard,
-                        cardNumber: cardAppearance.cardNumber,
-                        accountType: displayCard,
-                        cardLogo: cardAppearance.cardAsset.logo,
-                        cardBackground: cardAppearance.cardAsset.background,
-                        cardWatermark: cardAppearance.cardAsset.watermark,
-                        employmentCompany: cardAppearance.employmentCompany,
-                      }}
-                      mode="widget"
-                      type={cardAppearance.idCardType}
-                    />
-                  </div>
-                </Fragment>
-              );
-            } else {
-              const cardAppearance = card as PayorCard;
-              return (
-                <Fragment key={index}>
-                  <div
-                    className={`payor-card-content ${breakpoint} ${
-                      isOona ? "isOona" : ""
-                    } ${finalCards.length > 1 ? "stack-card" : ""}`}
-                    style={commonStyle}
-                  >
-                    <MemberCard
-                      data={{
-                        nameOnCard: cardAppearance.nameOnCard,
-                        cardNumber: cardAppearance.cardNumber,
-                        principalName: cardAppearance.principalName,
-                        policyNumber: cardAppearance.policyNumber,
-                        accountType: cardAppearance.accountType,
-                        cardLogo: cardAppearance.cardAsset.logo,
-                        cardBackground: cardAppearance.cardAsset.background,
-                        cardWatermark: cardAppearance.cardAsset.watermark,
-                        employmentCompany: cardAppearance.accountType === "Principal" 
-                          ? cardAppearance.nameOnCard
-                          : cardAppearance.principalName,
-                        idCardType: cardAppearance.idCardType,
-                      }}
-                      mode="widget"
-                      type={cardAppearance.idCardType}
-                    />
-                  </div>
-                </Fragment>
-              );
-            }
-          }
-
-          if (displayCard === "OtherCard") {
-            const cardAppearance = card as OtherCards;
-            return (
-              <Fragment key={index}>
-                <div
-                  className={`other-card-container ${breakpoint}`}
-                  style={commonStyle}
-                >
-                  <IonImg
-                    className={`mdeflex-other-card ${
-                      cards.length > 1 ? "stack-card" : ""
-                    }`}
-                    style={commonStyle}
-                    src={cardAppearance.frontIdUrl}
-                  />
-                </div>
-              </Fragment>
-            );
-          }
-
-          return null;
-        })}
+        {finalCards.slice(0, 3).map((card, index) => (
+          <RenderCard
+            key={index}
+            card={card}
+            displayCard={card.type}
+            index={index}
+            zIndex={finalCards.length - index}
+            mode="stack"
+          />
+        ))}
       </div>
     </div>
   );

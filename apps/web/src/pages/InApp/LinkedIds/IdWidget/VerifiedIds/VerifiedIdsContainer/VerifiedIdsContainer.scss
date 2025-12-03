@@ -1,0 +1,75 @@
+.verified-ids-widget-container {
+  border-radius: 10px;
+  border: 1px solid #d6d7d8;
+  flex: 1 1 auto;
+  min-width: 0;
+  &.mobile,
+  &.tablet {
+    .verified-ids-container {
+      padding: 20px;
+      .verified-ids-header {
+        margin-bottom: 8px;
+        .verified-ids-title.widget {
+          font-size: 16px;
+          font-weight: 600;
+        }
+      }
+      .verified-ids-details-contents {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        .mn-key-pair-container {
+          max-width: 100%;
+        }
+      }
+    }
+  }
+
+  .verified-ids-container {
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+    padding: 16px;
+    .verified-ids-header {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      column-gap: 16px;
+      .verified-ids-title.widget {
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .verified-ids-verified {
+        display: flex;
+        align-items: center;
+        column-gap: 8px;
+        color: #13ADEA;
+        font-weight: 600;
+      }
+    }
+    .verified-ids-details-contents {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+      .mn-key-pair-container {
+        max-width: 15dvw;
+      }
+      .mn-flex.column.gap-8 {
+        .other-card-title {
+          font-size: 14px;
+          font-weight: 400;
+          line-height: 20px;
+          color: #60656d;
+        }
+        .mn-flex.gap-8.id-photo {
+          .profile-image-thumbnails {
+            .mn-thumbnail-img {
+              border: 2px solid #dcdee2;
+              border-radius: 2px;
+            }
+          }
+        }
+      }
+    }
+  }
+}

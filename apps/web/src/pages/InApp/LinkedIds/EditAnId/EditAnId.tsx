@@ -1,6 +1,5 @@
-import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import "./EditAnId.scss";
-import MNBackButton from "components/MNBackButton/MNBackButton";
+import { useEffect, useMemo } from "react";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { IonLabel } from "@ionic/react";
 import {
@@ -22,28 +21,29 @@ import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { awsUploadPhotoToS3, fileToBase64 } from "../../../../utils/lib/common";
-import { useAuthStore } from "../../../../stores/global/auth";
-import { memberEditLinkedId } from "../../../../services/memberManagement";
+import { awsUploadPhotoToS3, fileToBase64 } from "utils/lib/common";
+import { useAuthStore } from "stores/global/auth";
+import { memberEditLinkedId } from "services/memberManagement";
 import { isEmpty } from "lodash";
-import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
-import { useFormsStore } from "../../../../stores/global/forms";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useFormsStore } from "stores/global/forms";
 import { AxiosError } from "axios";
 import {
   DEFAULT_ID_MAX,
   getMaxLengthValidationMsg,
   ID_PATTERN,
-} from "../../../../utils/lib/validations";
-import { useEffect, useMemo } from "react";
+} from "utils/lib/validations";
 import { useMemberEditIdStore } from "./store";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { shallow } from "zustand/shallow";
 import { useNavigationBlocker } from "utils/hooks/useNavigationBlocker";
 import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNBackButton from "components/MNBackButton/MNBackButton";
 import DiscardChangesDialog from "./DiscardChangesDialog/DiscardChangesDialog";
 import SaveChangesDialog from "./SaveChangesDialog/SaveChangesDialog";
-import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -100,7 +100,7 @@ const EditAnId = () => {
             ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
             : "",
       },
-      idNumber: memberEditIdDetails?.cardNumber ?? "",
+      idNumber: memberEditIdDetails?.idNo ?? "",
       idPhotoFront: memberEditIdDetails?.frontIdUrl
         ? memberEditIdDetails?.frontIdUrl
         : undefined,

@@ -1,0 +1,76 @@
+.verified-ids {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  height: 100%;
+  width: 100%;
+
+  &.mobile {
+    .mn-button.add-ids-btn {
+      width: 100%;
+    }
+  }
+
+  &.mobile,
+  &.tablet {
+    .verified-ids-title {
+      font-weight: 700;
+    }
+    .verified-ids-list {
+      row-gap: 24px;
+      .verified-ids-widget {
+        display: flex;
+        flex-direction: column;
+        row-gap: 16px;
+        .verified-ids-card-container {
+          align-self: center;
+        }
+      }
+    }
+  }
+
+  .verified-ids-title {
+    font-size: 20px;
+    font-weight: 600;
+    &.linked {
+      font-size: 16px;
+    }
+  }
+  .mn-button.add-ids-btn {
+    width: 200px;
+  }
+  .verified-ids-list {
+    display: flex;
+    flex-direction: column;
+    row-gap: 16px;
+    .verified-ids-widget {
+      display: flex;
+      flex-direction: row;
+      column-gap: 24px;      
+      .verified-ids-card-container {
+        display: flex;
+        flex-shrink: 0;
+        width: 250px;
+        height: 150px;
+        .mediflex-card-content {
+          width: 250px;
+          height: 150px;
+        }
+        .other-card-container {
+          border-radius: 20px;
+          .mdeflex-other-card {
+            width: 250px;
+            height: 150px;
+            object-fit: fill;
+            border-radius: 10px;
+            overflow: hidden;
+          }
+        }
+        .referral-card-container {
+          width: 250px;
+        }
+      }
+    }
+  }
+}

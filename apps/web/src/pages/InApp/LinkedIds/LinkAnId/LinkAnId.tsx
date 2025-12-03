@@ -186,7 +186,7 @@ const LinkAnId = () => {
             : "",
         });
         if (respAddNewId && respAddNewId.status.success) {
-          handleRefetchUserData();
+          await handleRefetchUserData();
           showDialog({
             dialogComponent: (
               <MemberLinkIdSuccessDialog

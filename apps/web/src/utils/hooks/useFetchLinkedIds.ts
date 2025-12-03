@@ -1,31 +1,30 @@
 import { useQuery } from "@tanstack/react-query";
 import { getMemberLinkIdList } from "services/memberManagement";
-import { useLinkedIdStore } from "pages/InApp/Home/PayorView/store";
 import { useMNDisplayError } from "./useMNDisplayError";
+import { useAuthStore } from "stores/global/auth";
+import { isEmpty } from "lodash";
 
-export const useFetchLinkedIds = (memberId?: string) => {
-  const { setLinkedIds } = useLinkedIdStore();
+export const useFetchLinkedIds = () => {
+  const { authUser } = useAuthStore();
 
   const {
-    refetch: refetcMemberLinkedIdList,
+    refetch: refetchMemberLinkedIdList,
     data: memberLinkedIdListData,
     isFetching: isFetchingMemberLinkedIdList,
     error: errorMemberLinkedIdList,
     isError: isErrorMemberLinkedIdList,
   } = useQuery({
-    queryKey: ["GET_MEMBER_LINK_ID_LIST", memberId],
+    queryKey: ["GET_MEMBER_LINK_ID_LIST"],
     queryFn: async () => {
+      const authExternalId =
+        authUser && !isEmpty(authUser) ? authUser.profile.id : "";
       const resp = await getMemberLinkIdList({
-        memberExternalId: memberId || "",
+        memberExternalId: authExternalId || "",
         pageNumber: 1,
         displayPerPage: 10,
       });
-      if (resp) {
-        setLinkedIds(resp.data);
-      }
       return resp;
     },
-    enabled: false,
     refetchOnWindowFocus: false,
     retry: 1,
   });
@@ -36,7 +35,7 @@ export const useFetchLinkedIds = (memberId?: string) => {
   });
 
   return {
-    refetcMemberLinkedIdList,
+    refetchMemberLinkedIdList,
     memberLinkedIdListData,
     isFetchingMemberLinkedIdList,
     errorMemberLinkedIdList,
