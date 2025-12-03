@@ -88,6 +88,7 @@ export interface CreateOrderResponse {
   reference_number: string;
   status_id: number;
   products: unknown[];
+  // 📝 sbc_qr_response: Unused, but kept here in case it’s needed in the future, since the BE includes it in the response payload.
   sbc_qr_response: {
     responseCode: string;
     responseMessage: string;

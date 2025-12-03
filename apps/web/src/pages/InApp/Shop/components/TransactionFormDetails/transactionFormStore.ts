@@ -1,7 +1,6 @@
 import { GetOrderDataResponse, Order } from "types/Shop/order";
 import { createWithEqualityFn } from "zustand/traditional";
 import { TransactionForm } from "./form";
-import { ReferralTransactionResponse } from "types/Shop/history";
 
 export type TransactionMode = "edit" | "view" | "summary";
 
@@ -20,9 +19,6 @@ export interface State {
 
   formFields: TransactionForm;
   setFormFields: (fields: Partial<TransactionForm>) => void;
-
-  paymentDetails?: ReferralTransactionResponse;
-  setPaymentDetails: (data?: ReferralTransactionResponse) => void;
 
   quantities: Record<number, number>;
   updateQuantity: (id: number, qty: number, catalogId: number) => void;
@@ -92,9 +88,6 @@ export const useTransactionFormStore = createWithEqualityFn<State>((set) => ({
         ...fields,
       },
     })),
-
-  paymentDetails: undefined,
-  setPaymentDetails: (data) => set({ paymentDetails: data }),
 
   quantities: {},
   totalQuantities: {},

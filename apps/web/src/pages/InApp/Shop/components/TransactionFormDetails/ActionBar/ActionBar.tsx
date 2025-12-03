@@ -52,7 +52,6 @@ const ActionBar = ({
     mode,
     orderCatalog,
     quantities,
-    paymentDetails,
     setFormFields,
     cleanUpStore,
   ] = useTransactionFormStore(
@@ -63,7 +62,6 @@ const ActionBar = ({
       store.mode,
       store.orderCatalog,
       store.quantities,
-      store.paymentDetails,
       store.setFormFields,
       store.cleanUpStore,
     ],
@@ -73,8 +71,6 @@ const ActionBar = ({
 
   const isSummary = mode === "summary";
   const isView = mode === "view";
-  const paymentData = paymentDetails?.data[0];
-  const paymentDataDetails = paymentData?.payments[0];
 
   const updateQuantityMutation = useMutation({
     mutationFn: (payload: UpdateProductQuantityParams) =>
@@ -109,16 +105,14 @@ const ActionBar = ({
 
   const navigateToCheckout = (
     amount: number | undefined | null,
-    referenceNumber: string | undefined | null,
-    qrCode: string | undefined | null
+    referenceNumber: string | undefined | null
   ) => {
     const amountParam = String(amount ?? 0);
     const refParam = referenceNumber || "";
-    const qrParam = qrCode || "";
 
     const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
       amountParam
-    )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
+    )}&ref=${encodeURIComponent(refParam)}`;
 
     cleanUpStore();
     goTo(url);
@@ -141,11 +135,7 @@ const ActionBar = ({
       const response = data as ExtendedResponse;
       const responseAmount =
         typeof response.amount === "number" ? response.amount : totalAmount;
-      navigateToCheckout(
-        responseAmount,
-        response.reference_number,
-        response.sbc_qr_response?.qrcode
-      );
+      navigateToCheckout(responseAmount, response.reference_number);
     },
     onSettled: () => {
       setFormLoading(false);
@@ -217,11 +207,7 @@ const ActionBar = ({
   };
 
   const handlePendingContinuePayment = () => {
-    navigateToCheckout(
-      paymentDataDetails?.amount,
-      paymentData?.reference_number,
-      paymentDataDetails?.qrcode
-    );
+    navigateToCheckout(order?.totalPrice, order?.referenceNumber);
   };
 
   return (
