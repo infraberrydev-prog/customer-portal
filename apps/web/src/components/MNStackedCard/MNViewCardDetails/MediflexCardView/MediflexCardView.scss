@@ -240,6 +240,12 @@
       overflow: hidden;
       .backcard-address {
         width: 255px;
+        &.no-ellipsis {
+          .mn-ellipsis {
+            text-wrap: auto;
+            white-space: normal;
+          }
+        }
       }
     }
 

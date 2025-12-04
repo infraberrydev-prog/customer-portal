@@ -64,8 +64,8 @@ const MNViewCardDetails = ({
     if (currentCard.type === "MemberCard") {
       if ("idCardType" in currentCard && currentCard.idCardType === "mediflex") {
         return (
-          <div className={`mn-main-card-details-container`}>
-            <div className={`mn-main-card-details-main-bg`}>
+          <div className="mn-main-card-details-container">
+            <div className="mn-main-card-details-main-bg">
               <MediflexCardView card={currentCard as MediflexCard} isFlipped={isFlipped} />
               <MNButton
                 className="member-card-flip-btn ion-no-margin"
@@ -79,8 +79,8 @@ const MNViewCardDetails = ({
         );
       } else {
         return (
-          <div className={`mn-main-card-details-container`}>
-            <div className={`mn-main-card-details-main-bg`}>
+          <div className="mn-main-card-details-container">
+            <div className="mn-main-card-details-main-bg">
               <PayorCardView card={currentCard as PayorCard} />
             </div>
           </div>
@@ -89,7 +89,7 @@ const MNViewCardDetails = ({
     } else if (currentCard.type === "OtherCard") {
       const displayCard = currentCard as OtherCards;
       return (
-        <div className={`mn-main-card-details-container other-card`}>
+        <div className="mn-main-card-details-container other-card">
           <div className="mn-main-card-details-main-bg other-card-wrapper">
             <IonImg
               className={`mn-card-image-content ${breakpoint} ${imageOrientation}`}
@@ -118,10 +118,13 @@ const MNViewCardDetails = ({
     } else if (currentCard.type === "ReferralCard") {
       const displayCard = currentCard as ReferralCards;
       return (
-        <ReferralCard
-          data={displayCard}
-          type={"view"}
-        />
+        <div className="mn-main-card-details-container referral-card">
+          <div className="mn-main-card-details-main-bg referral-card-wrapper"></div>
+            <ReferralCard
+              data={displayCard}
+              type={"view"}
+            />
+        </div>
       )      
     }
   }

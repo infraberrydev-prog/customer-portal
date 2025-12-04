@@ -9,7 +9,7 @@ import {
   IonContent,
 } from "@ionic/react";
 import { alertCircleOutline } from "ionicons/icons";
-import { isEmpty, isEqual } from "lodash";
+import { isEmpty } from "lodash";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -214,10 +214,8 @@ const PayorView = () => {
       otherCards: otherCardsData(others) || [],
     };
 
-    if (!isEqual(idCards, fullStack)) {
-      setStackCards(fullStack);
-      setIdCards(fullStack);
-    }
+    setStackCards(fullStack);
+    setIdCards(fullStack);
   }, [resDigitalId, dependentIds, memberLinkedIdListData]);
 
   const { plansUnderWindowPeriod } = useWindowPeriodByAuth();

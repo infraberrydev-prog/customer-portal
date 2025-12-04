@@ -1,13 +1,13 @@
+import "./MNViewCardDetails.scss";
 import { Fragment, useRef, useState } from "react";
 import { IonImg } from "@ionic/react";
+import { useBreakpoint } from "utils/global";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { renderImgOrientation } from "./renderImgOrientation";
 import { ReferralCards, MediflexCard, PayorCard, OtherCards } from "pages/InApp/Home/EmployeeView/provider";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import ReferralCard from "pages/InApp/Home/EmployeeView/ReferralCard/ReferralCard";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
-import { useBreakpoint } from "utils/global";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { renderImgOrientation } from "./renderImgOrientation";
-
 export interface RenderCardImageParams {
   card: ReferralCards | MediflexCard | PayorCard | OtherCards | MediflexCard[];
   displayCard: CardTypes;

@@ -107,3 +107,8 @@
     }
   }
 }
+
+ion-modal:has(.referral-card-container) {
+  --background: trasparent;
+  --box-shadow: none;
+}

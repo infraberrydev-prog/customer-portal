@@ -31,7 +31,7 @@ import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
-import { isEmpty, isEqual } from "lodash";
+import { isEmpty } from "lodash";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -135,10 +135,6 @@ const EmployeeView = () => {
       dependentCards: memberCardDependentsData,
       otherCards: otherCardsData(others) || [],
     };
-
-    if (!isEmpty(idCards) && isEqual(idCards, fullStack)) {
-      return;
-    }
 
     setStackCards(fullStack);
     setIdCards(fullStack);

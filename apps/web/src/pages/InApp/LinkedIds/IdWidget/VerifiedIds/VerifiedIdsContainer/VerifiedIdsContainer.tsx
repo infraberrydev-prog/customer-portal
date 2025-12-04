@@ -147,14 +147,9 @@ const VerifiedIdsContainer = ({
       </div>
       <div className="verified-ids-details-contents">
         <MNKeyValuePair
-          keyText={"Catalog ID"}
-          value={card.catalog.id}
+          keyText={"Date Verified"}
+          value={"01-NOV-2025"}    // awaiting BE adjustment
         />
-        <MNKeyValuePair
-          keyText={"Catalog Description"}
-          value={card.catalog.description}
-        />
-        <></>
       </div>
     </div>
   );
