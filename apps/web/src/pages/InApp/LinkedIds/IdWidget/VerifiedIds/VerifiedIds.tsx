@@ -3,6 +3,7 @@ import { IonIcon, IonLabel } from "@ionic/react";
 import { addOutline } from "ionicons/icons";
 import { NoIDsIcon } from "assets/index";
 import { filter, isEmpty } from "lodash";
+import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useIdWidgetStore } from "../useIdWidgetStore";
@@ -18,7 +19,6 @@ import ROUTES_URL from "routes/constants/routes";
 // import MNPagination from "components/MNPagination/MNPagination";
 import MNViewCardDetails from "components/MNStackedCard/MNViewCardDetails/MNViewCardDetails";
 import VerifiedIdsContainer from "./VerifiedIdsContainer/VerifiedIdsContainer";
-import { useAuthStore } from "stores/global/auth";
 
 const VerifiedIds = ({
   viewProfile = false,

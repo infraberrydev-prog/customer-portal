@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMNDisplayError } from "./useMNDisplayError";
-import { useAuthStore } from "stores/global/auth";
 import { isEmpty } from "lodash";
 import { getDigitalId } from "services/auth";
+import { useMNDisplayError } from "./useMNDisplayError";
+import { useAuthStore } from "stores/global/auth";
 
 export const useFetchDigitalIds = () => {
   const { authUser, setAuthMultiplePolicy } = useAuthStore();

@@ -3,7 +3,7 @@ import { doPost, getRequestHeaders } from "../../api/api";
 import {
   iMultiplePolicyDataDependent,
   ViewKppInformation,
-} from "../../types/User/users";
+} from "types/User/users";
 import { iApiResponse } from "types/Global/global";
 // import { ResponseMetaData } from "../../types/Global/global";
 // import { iCompanyMember } from "../../pages/InApp/MemberManagement/MemberTable/Columns";

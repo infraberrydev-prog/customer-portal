@@ -7,11 +7,12 @@ import {
   closeOutline,
   repeatOutline,
 } from "ionicons/icons";
-import { MNButton } from "components/MNButton/MNButton";
+import { isEmpty } from "lodash";
+import { renderImgOrientation } from "./renderImgOrientation";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MediflexCard, OtherCards, PayorCard, ReferralCards, StackCards } from "pages/InApp/Home/EmployeeView/provider";
-import { isEmpty } from "lodash";
+import { MNButton } from "components/MNButton/MNButton";
 import { IS_DEMO, DEMO_THUMBNAIL } from "types/Global/constants";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericMediflexThumbnail from "assets/genericPNG/generic-mediflex-thumbnail.png";
@@ -19,7 +20,6 @@ import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
 import ReferralCard from "pages/InApp/Home/EmployeeView/ReferralCard/ReferralCard";
 import MediflexCardView from "./MediflexCardView/MediflexCardView";
 import PayorCardView from "./PayorCardView/PayorCardView";
-import { renderImgOrientation } from "./renderImgOrientation";
 
 const MNViewCardDetails = ({
   cards,

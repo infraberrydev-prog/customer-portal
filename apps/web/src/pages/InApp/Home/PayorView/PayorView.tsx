@@ -9,7 +9,19 @@ import {
   IonContent,
 } from "@ionic/react";
 import { alertCircleOutline } from "ionicons/icons";
+import {
+  IdCard,
+  DependentCard,
+  Profile,
+  ReimbursementIcon,
+  LoaIcon,
+  LoaIconDisabled,
+  LinkIdIcon,
+  ReimbursementIconDisabled,
+} from "assets/index";
 import { isEmpty } from "lodash";
+import { formatToTitleCase } from "utils/lib/common";
+import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -23,8 +35,6 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
-import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
-import { formatToTitleCase } from "utils/lib/common";
 import { 
   otherCardsData, 
   payorCardsData, 
@@ -32,17 +42,6 @@ import {
   // referralCardsData, 
   StackCards 
 } from "../EmployeeView/provider";
-import {
-  IdCard,
-  DependentCard,
-  Profile,
-  ReimbursementIcon,
-  LoaIcon,
-  LoaIconDisabled,
-  LinkIdIcon,
-  ReimbursementIconDisabled,
-} from "assets/index";
-
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import { IS_DEMO } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";

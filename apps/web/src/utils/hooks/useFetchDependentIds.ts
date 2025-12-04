@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMNDisplayError } from "./useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
 import { getMemberDependents } from "services/kpp/members";
+import { useMNDisplayError } from "./useMNDisplayError";
 
 export const useFetchDependentIds = () => {
   const { authUser, isDependentAccount } = useAuthStore();
@@ -19,7 +19,6 @@ export const useFetchDependentIds = () => {
       const response = await getMemberDependents({
         principalExternalId: authUser?.profile?.id ?? "",
       });
-      // setDependents(response);
       return response;
     },
     enabled: !isDependentAccount,

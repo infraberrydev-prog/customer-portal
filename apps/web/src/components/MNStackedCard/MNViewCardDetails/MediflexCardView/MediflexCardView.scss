@@ -1,31 +1,25 @@
 %fields-base {
-  width: 275px !important;
+  width: 275px;
   margin-bottom: 5px;
-
   .col-6 {
-    width: 50% !important;
-
+    width: 50%;
     .no-ellipsis .mn-ellipsis {
       text-wrap: auto;
       white-space: normal;
     }
   }
-
   .col-12 {
-    width: 100% !important;
-
+    width: 100%;
     .mn-flex.column .mn-key-value.mn-ellipsis {
       text-wrap: wrap;
       text-overflow: none;
     }
   }
-
   .mn-key-text {
     color: #a3a7ab;
     font-weight: 400;
     font-size: 12px;
   }
-
   .mn-key-value {
     color: #1f2328;
     font-weight: 600;

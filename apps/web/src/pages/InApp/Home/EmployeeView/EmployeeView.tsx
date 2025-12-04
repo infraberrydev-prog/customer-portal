@@ -7,7 +7,15 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { IdCard, DependentCard, Profile, LinkIdsIcon, ReferralsIcon } from "assets/index";
+import { 
+  IdCard, 
+  DependentCard, 
+  Profile, 
+  LinkIdsIcon, 
+  ReferralsIcon 
+} from "assets/index";
+import { isEmpty } from "lodash";
+import { formatToTitleCase } from "utils/lib/common";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -26,12 +34,10 @@ import {
   otherCardsData 
 } from "./provider";
 import { iMediflexIdInfo, AuthUser } from "types/User/users";
-import { formatToTitleCase } from "utils/lib/common";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
-import { isEmpty } from "lodash";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {

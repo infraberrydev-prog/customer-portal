@@ -1,8 +1,8 @@
-import { AxiosError } from "axios";
 import { checkConsent } from "services/auth";
-import { ConsentModuleType } from "types/Global/global";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { AxiosError } from "axios";
+import { ConsentModuleType } from "types/Global/global";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 import ShareInfoConsentDialog from "../ShareInfoConsentDialog/ShareInfoConsentDialog";
 
