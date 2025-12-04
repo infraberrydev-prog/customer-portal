@@ -18,7 +18,7 @@ import { RENDER_PAGE } from "./config";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import Catalog from "./Catalog/Catalog";
-// import Dashboard from "./Dashboard/Dashboard";
+import Dashboard from "./Dashboard/Dashboard";
 import HistoryList from "./History/HistoryList/HistoryList";
 
 interface Tab {
@@ -30,7 +30,7 @@ interface Tab {
 const Shop = () => {
   const tabs: Tab[] = [
     { key: RENDER_PAGE.catalog, label: "Catalog", TabComponent: Catalog },
-    // { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
+    { key: RENDER_PAGE.dashboard, label: "Dashboard", TabComponent: Dashboard },
     { key: RENDER_PAGE.history, label: "History", TabComponent: HistoryList },
   ];
 
