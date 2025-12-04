@@ -1,7 +1,7 @@
 import "./CardFrontView.scss";
 import { IonImg, IonLabel } from "@ionic/react";
 import { QRCodeSVG } from "qrcode.react";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatDynamicCurrency, formatToTitleCase } from "utils/lib/common";
 import { isPlanCancelled } from "utils/lib/planUtils";
 import { MemberDataForm } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
@@ -105,11 +105,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <div className="col-6">
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
-                value={
-                  data?.maximumCoverageLimit
-                    ? `${data?.maximumCoverageLimit}`
-                    : "-"
-                }
+                value={formatDynamicCurrency(data?.maximumCoverageLimit)}
               />
             </div>
           )}
@@ -141,11 +137,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
             <div className="col-6">
               <KeyValuePair
                 keyText="Maximum Coverage Limit"
-                value={
-                  data?.maximumCoverageLimit
-                    ? `${data?.maximumCoverageLimit}`
-                    : "-"
-                }
+                value={formatDynamicCurrency(data?.maximumCoverageLimit)}
               />
             </div>
           )}

@@ -8,6 +8,7 @@ import { QRCodeSVG } from "qrcode.react";
 import { useAuthStore } from "stores/global/auth";
 import {
   formatCardNumber,
+  formatDynamicCurrency,
   formatToTitleCase,
   maskNumber,
 } from "utils/lib/common";
@@ -50,9 +51,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 icon={isVisible ? eyeOutline : eyeOffOutline}
               />
             </IonLabel>
-            <IonLabel className="mn-vmc-member-id-label">
-              Card Number
-            </IonLabel>
+            <IonLabel className="mn-vmc-member-id-label">Card Number</IonLabel>
           </div>
         </div>
         <div className={`mn-vmc-details-body ${breakpoint}`}>
@@ -133,17 +132,13 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 </div>
               </div>
               <div className="verification-cntr">
-                {!isEmpty(data.eSign) && 
+                {!isEmpty(data.eSign) &&
                   data.idCardType.toLowerCase() === "oona" && (
                     <div className="e-signature-cntr">
-                      <IonImg
-                        className="e-sign-photo"
-                        src={data.eSign}
-                      />
+                      <IonImg className="e-sign-photo" src={data.eSign} />
                       <div className="e-sign-label">E-signature of Member</div>
                     </div>
-                  )
-                }
+                  )}
               </div>
             </>
           )}
@@ -208,7 +203,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={data?.maximumCoverageLimit ?? "-"}
+                    value={formatDynamicCurrency(data?.maximumCoverageLimit)}
                   />
                 </div>
               </div>
@@ -294,11 +289,7 @@ const CardFrontView = ({ data }: { data: MemberDataForm }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={
-                      data?.maximumCoverageLimit
-                        ? `${data?.maximumCoverageLimit?.toString() ?? ""}`
-                        : "-"
-                    }
+                    value={formatDynamicCurrency(data?.maximumCoverageLimit)}
                   />
                 </div>
               </div>

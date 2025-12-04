@@ -7,7 +7,7 @@ import {
 import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import dayjs from "dayjs";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatCurrency, formatToTitleCase } from "utils/lib/common";
 
 export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
   {
@@ -66,15 +66,33 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     ),
   },
   {
-    accessorKey: "amount",
-    header: "Amount",
+    accessorKey: "phpAmount",
+    header: "Amount in PHP",
     enableSorting: false,
     cell: ({ row }: CustomRow<iReimbursementList>) => (
       <div>
         <IonLabel>
-          {row.original.amount
-            ? `₱${Number(row.original.amount).toLocaleString()}`
-            : "-"}
+          {formatCurrency(
+            String(row.original.amount),
+            false,
+            row.original.currencyCode
+          )}
+        </IonLabel>
+      </div>
+    ),
+  },
+  {
+    accessorKey: "usdAmount",
+    header: "Amount in USD",
+    enableSorting: false,
+    cell: ({ row }: CustomRow<iReimbursementList>) => (
+      <div>
+        <IonLabel>
+          {formatCurrency(
+            String(row.original.amountForeign),
+            false,
+            row.original.currencyCodeForeign || "USD"
+          )}
         </IonLabel>
       </div>
     ),
