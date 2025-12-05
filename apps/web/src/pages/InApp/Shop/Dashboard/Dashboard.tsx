@@ -7,8 +7,13 @@ import { isEmpty } from "lodash";
 import { getDashboardUrls, QUERY_KEY } from "services/shop/dashboard";
 
 import "./Dashboard.scss";
+import { useAuthStore } from "stores/global/auth";
+import { useReferralsStore } from "../store";
 
 const Dashboard = () => {
+  const { authUser } = useAuthStore();
+  const { defaultCatalog } = useReferralsStore();
+
   const [loadedFrames, setLoadedFrames] = useState<number[]>([]);
   const [failedFrames, setFailedFrames] = useState<number[]>([]);
 
@@ -21,12 +26,16 @@ const Dashboard = () => {
   };
 
   const { data, isLoading } = useQuery({
-    queryKey: [QUERY_KEY.getDashboardUrls],
+    queryKey: [
+      QUERY_KEY.getDashboardUrls,
+      authUser?.profile.id,
+      defaultCatalog,
+    ],
     queryFn: async () => {
-      const fetchData = await getDashboardUrls();
-      if (fetchData) return fetchData;
-      return null;
+      if (!authUser?.profile.id) return null;
+      return getDashboardUrls(authUser.profile.id, defaultCatalog.name);
     },
+    enabled: !!authUser?.profile.id && !!defaultCatalog.name,
     retry: 1,
   });
 
@@ -41,7 +50,7 @@ const Dashboard = () => {
           <IonSpinner color="primary" />
         </div>
       ) : !isEmpty(data) && data ? (
-        data.map((url, i) => (
+        data?.embedUrls?.map((url: string, i: number) => (
           <div className="iframe-container" key={i}>
             {!loadedFrames.includes(i) ? (
               <IonSpinner color="primary" className="loaded" key={i} />

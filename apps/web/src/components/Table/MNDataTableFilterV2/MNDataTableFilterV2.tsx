@@ -139,9 +139,23 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   const totalTopCheckboxes = getTotalCheckboxCount(topChkBoxList);
   const totalBottomCheckboxes = getTotalCheckboxCount(bottomChkBoxList);
 
-  const isShortFilter = totalTopCheckboxes < 3 && totalBottomCheckboxes < 3;
+  const totalCheckboxCount = totalTopCheckboxes + totalBottomCheckboxes;
 
-  const initialBreakpoint = isShortFilter ? 1 : 0.65;
+  const dateFieldCount = hideDateRange ? 0 : 2;
+
+  const totalFilterItems = totalCheckboxCount + dateFieldCount;
+
+  const isShortFilter = totalFilterItems <= 5;
+  const isAverageFilter = totalFilterItems > 5 && totalFilterItems <= 10;
+  const isLongFilter = totalFilterItems > 10;
+
+  const initialBreakpoint = isShortFilter
+    ? 1
+    : isAverageFilter
+    ? 0.98
+    : isLongFilter
+    ? 0.55
+    : 1;
 
   const onSubmit: SubmitHandler<iFilterForm> = (data) => {
     const filterData = data && !isEmpty(data) && pickBy(data, identity);

@@ -1,6 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
-import { ProductList } from "types/Shop/catalog";
+import { Catalog, ProductList } from "types/Shop/catalog";
 
 export interface State {
   renderPage: number;
@@ -8,6 +8,9 @@ export interface State {
 
   productCatalog: ProductList[];
   setProductCatalog: (productCatalog: ProductList[]) => void;
+
+  defaultCatalog: Catalog;
+  setDefaultCatalog: (defaultCatalog: Catalog) => void;
 
   selectedProduct: ProductList;
   setSelectedProduct: (selectedProduct: ProductList) => void;
@@ -23,8 +26,12 @@ export const useReferralsStore = createWithEqualityFn<State>((set) => ({
   productCatalog: [] as ProductList[],
   setProductCatalog: (productCatalog: ProductList[]) => set({ productCatalog }),
 
-  selectedProduct: {} as ProductList, 
-  setSelectedProduct: (selectedProduct: ProductList) => set({ selectedProduct }),
+  defaultCatalog: {} as Catalog,
+  setDefaultCatalog: (defaultCatalog: Catalog) => set({ defaultCatalog }),
+
+  selectedProduct: {} as ProductList,
+  setSelectedProduct: (selectedProduct: ProductList) =>
+    set({ selectedProduct }),
 
   hasUnlockedBrands: false,
   setHasUnlockedBrands: (value) => set({ hasUnlockedBrands: value }),

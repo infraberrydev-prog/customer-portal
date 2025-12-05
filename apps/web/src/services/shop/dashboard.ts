@@ -1,15 +1,56 @@
+import { doPost, getRequestHeaders } from "src/api/api";
+import { CUSTOMER_API_URL } from "src/api/constants";
+import { iApiResponse } from "types/Global/global";
+import { ALL_DASHBOARD_IDS } from "types/Shop/dashboard";
+
 export type QUERY_KEY_TYPE = "getDashboardUrls";
 export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
   getDashboardUrls: "getDashboardUrls",
 };
 
-export const getDashboardUrls = async () => {
-  // TODO: API integration
+export const getDashboardUrls = async (
+  authUserId: string,
+  defaultCatalog: string
+): Promise<{ embedUrls: string[]; expiresAt: Date } | null> => {
+  const url = `${CUSTOMER_API_URL}/dashboards/generate`;
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
 
-  return [
-    "https://analytics.medilink.com.ph/wat/eyJ0eXAiOiJKV1QiLCJhbGciOiJSU0EtT0FFUC0yNTYiLCJ6aXAiOiJERUYiLCJlbmMiOiJBMTI4R0NNIiwia2lkIjoiNjY5NzMxM2E0ZjVjODUwMDMzNWE1YTg3In0.qYVK4O2xASOGe5QVpxI-0b7MR87WCJ-Sg8nPAXbG0OxZHveSNFKH8pactIPsfFWZRfqG8HmLZSl6r2Dp6th4qmUEmlEdMNqecdHdi0GR7Yg2nej-5vUNvOxXLkHkMGQbEfYiadRU_cjWz4u8awuK3GCOFE5hNKLAWPP7j1Pfaw-4piLrnAcp5VS5p7WzsAxkgotF7IXm21XmyAmNBTJCgDvTeFGi1t0BouyEOyYY-5q_D1jAcCeDY6YY5UtISStpxGU-BSophwG12ncj_Qc4zXgXqdj3jmqjdMefcL6Ai7ONW-gaGiQI0oiUyanlMr0WUMfuG5cSjmxh4eRgPYXehQ.hFknW7tB-ZY1M8O_.iIcQ74A_uL68aeu-zTkrmXpjn1qqhXLkgmU-Hyj2b2Xy7Jt9o73oJW3fruF6E1tV63kuoKPpulHXkQD-gyKemhEketAJIlzZIMnQqsJRtCHOecF-HjnHzmuJEA9fF5eXnZiqBIGWHznc7qdMqvkREAX0ZxzGCQNF_X5ADXzpNwl66bgAE9cCna6JKSJIqRa4IGjTCpbEEAWLXDNocXyWht6toQdPOihwjKHhlAarSiz1iLv8VZo5uPLPYzI-YSILOBSKGHDCkakb-aXsSNZ6c7R5yIzyzXRM.ma2GLCpGtU86DQ9idX3K4Q/app/main#/dashboards/6902f53b5724100034be6da8?embed=true&t=false&r=false",
-    "https://analytics.medilink.com.ph/wat/eyJ0eXAiOiJKV1QiLCJhbGciOiJSU0EtT0FFUC0yNTYiLCJ6aXAiOiJERUYiLCJlbmMiOiJBMTI4R0NNIiwia2lkIjoiNjY5NzMxM2E0ZjVjODUwMDMzNWE1YTg3In0.CRE-5req1H6D0LhUUyc51X5r_0e8sw28Lb-OLR_4U9gLwL2Craoy2Atygj3kvZvxVGwOU2gIhI7nbqoRTppBsrzUBm0Q7n_KC2r-MnV0XbBfvnU5hdDSM1KG0UyZ0skFJ2T9Um4vRU7fZoc7hmtlU2sJt0E73N0tw-6WKDLtJC0OrZr8onZBLciF-G2I8dTAL5U9krP3ipp74HvPRCbp5IvHEMr6z1tsuqfhHPlzxIBsuecfES_k5IVjhbjUn72xNht4OpE9cx9ZrxXjI_D70y1KmeMVLObzzvdfhENkMEzvxenCDLglXSR8_8t1P4HU9D5oAZdx0Jz1Tp3qrm2hOw.B1IYJnPuMFo1-A9i.OF14iibqXXjAUH4ElDbhQbMocGXcWQq88laM55w2ZppoP4ZriieKP1zGdukoUdh21IDjXS4xVgR5ZQ1rqAE5GrJRvCP3cc7hNbvAm4VMkwiApsp24pSyyQboxFJu1ldBDJ1JB6qCPdMjQmfWpJo9LMgUwZyN7YowTlKQz3_1lnovyl0kQDhCRj2KYPCW4O4q_4w7QfPnrxuB0-6dY3j_8EOOwLXMMEcX34_jRtcbNI_cS_Iv-1v9zF1XPkFcJ9uTbxgYr9QcA7QcirmgRavRmEBcklSZqA.iYsLPHKpZyK2LT0FcFL46w/app/main#/dashboards/69003a94f5b2490034986515?embed=true&t=false&r=false",
-    "https://analytics.medilink.com.ph/wat/eyJ0eXAiOiJKV1QiLCJhbGciOiJSU0EtT0FFUC0yNTYiLCJ6aXAiOiJERUYiLCJlbmMiOiJBMTI4R0NNIiwia2lkIjoiNjY5NzMxM2E0ZjVjODUwMDMzNWE1YTg3In0.Uq7RsSeGbfWzda5yBTZAqfZtCpR-QZWRbBEe41ZfizQgg4psgfW3N-I9JJn_UE8BGtKVTq3CgWwZfRNjD_TYOIjro5RLxLnmZ6hVuuLVeXFwMan_RQzxQENT0lIfwL3xDniunaByAywuy4hzOq-W_pO15RrB43Q7z_9pE5ogy0T6yCitnNcGza4fl2YCtCmpHZOyW5bWoeQF-CVwwk1HKH3cpfiZDnYbJ39raFYidBa-T0ZmA-zOnHq0UF7m9-8QbY9kUE933abXVx4bJmq3FK66MqzDfQh3sXTnnp834HErgU87VslmHm0noiW7hsFiGlEj8aXWzOPXIa0MBG1lag.NrClQZKRJ5ColFCD.p2umm0tBDk1ej6qJcIKMK9GgVcrLW5JEBsXSJrHmNhJY1akYb6rMUGx6Ul-5YYkMZjXdzqJPnypIUbaj804jDfBqwp2ST8IN95Bqj1urS2WoN1WbdAa38HEcxS76Yi5C69tajjSLG6TyTuMWgHlqmHKhia3z7MEdazh_hHw7BNp0NcnGdn7vAbALHpzRI9PtZ8mlVw3rRiRYa5yzmOjvRshgwx-D92wV7JT3zBWXClWe_YrZJpVptDgTKFtEdItt_UaGZ7c24TNI0D0d9LZBaeqGJiHtk75nLFWkYURifnSMeVF2rXSK6yOp38mMc0hhXcqspjI.IKZJlUhM7IP6u2GNO_WX9g/app/main#/dashboards/690069ecf5b2490034986989?embed=true&t=false&r=false",
-    "https://analytics.medilink.com.ph/wat/eyJ0eXAiOiJKV1QiLCJhbGciOiJSU0EtT0FFUC0yNTYiLCJ6aXAiOiJERUYiLCJlbmMiOiJBMTI4R0NNIiwia2lkIjoiNjY5NzMxM2E0ZjVjODUwMDMzNWE1YTg3In0.mM6nM7uTRpqXIJxQ2QrHdbb1oPOH9BH-njSIPlL-wAziiddbDHvaRFusWXyroZCCNpsIl3-auAktRIKvx_HKHDKygdPtpfIvGQ5p-E35Q7rrKq13eBswpi-vtYJjUZXeFOJKI6wEGWMuRI6FZSubUPUQmLATo7oCSA0AZ0NSRqq3hkRAcDKLjNB7c9nw-zQk3zy89ga6BRL29YgJsApquBFQA2nlQu3i7nfTlY5f0Dk_YotqRWQUzfnIJF0DigfURWiq7rl_XCczZIacQg_XDwqYlJ2XlJh3z34JY8cJOY8lQ43MNc94xHxbnrazZxC1CpvGAstcsP9BcGB_Vmyosg.fNkb8G6jUgue2xo0.LY0WfUJ2IElikmK3RBSpvhr7JJ4cg5k_YAuGvFEezupQpHu4MPmUtlANxMrgwq3VZp-wVAwA50VVmezAM85j9Z6OuYnus-wbzbVqEqN3kumMN_OvoXHu0gI4F9IgBhP6xMshCYnHrqz3vkzylfru3qDb9aJQCAy4aojbo4imrZPVJTiVWoXWPjB8xwjomgagYzoAyrXFGTrfr0RBVXw-9I_yeYwDpdFwxnpAqEwYJqt-riLj5USoXWGSwu15R-j1C6G4xNivkbNwoLRu1p39LSwuBAzhAEoB4cWGa9niLxdkrKKz3qQcVtARa7RAs2kDTvBKHw.wjwsLHvotlJvPyAHusv_ZQ/app/main#/dashboards/69006b425724100034be6cea?embed=true&t=false&r=false",
-  ];
+  const data = {
+    dashboardIds: ALL_DASHBOARD_IDS,
+    permissions: ["export"],
+    filters: [
+      {
+        table: "referral_items",
+        column: "referrer_code",
+        datatype: "text",
+        members: [authUserId],
+      },
+      {
+        table: "referral_items",
+        column: "brand_name",
+        datatype: "text",
+        members: [defaultCatalog],
+      },
+    ],
+  };
+
+  const response = await doPost({ url, headers, data });
+  const respData = response.data as iApiResponse<{
+    wat: string;
+    embedUrls: { dashboardUrl: string; embedUrl: string }[];
+    expires_at: Date;
+  }>;
+
+  if (respData?.status?.success && respData?.data?.embedUrls) {
+    return {
+      embedUrls: respData.data.embedUrls.map((item) => item.embedUrl),
+      expiresAt: new Date(respData.data.expires_at),
+    };
+  }
+  return null;
 };

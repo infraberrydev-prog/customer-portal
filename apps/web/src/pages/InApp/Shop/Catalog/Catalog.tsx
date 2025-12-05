@@ -57,7 +57,8 @@ const Catalog = () => {
   const { authUser } = useAuthStore();
   const { searchValue, handleSetSearchValue } = useMNTableUtil();
   const { setHasUnlockedBrands, hasUnlockedBrands } = useReferralsStore();
-  const {  cleanUpProductList } = useSelectedBrandStore();
+  const { cleanUpProductList } = useSelectedBrandStore();
+  const { setDefaultCatalog, defaultCatalog } = useReferralsStore();
 
   const breakpoint = useBreakpoint();
   const debouncedSearch = useDebouncedValue(searchValue, 500);
@@ -65,7 +66,9 @@ const Catalog = () => {
 
   const [filterData, setFilterData] = useState<iFilterForm | null>(null);
   const [sortValue, setSortValue] = useState<string | null>(null);
-  const [lockedValue, setLockedValue] = useState<CatalogStatus | undefined>(undefined);
+  const [lockedValue, setLockedValue] = useState<CatalogStatus | undefined>(
+    undefined
+  );
 
   const buildParams = () => {
     const params: GetCatalogListParams = {
@@ -124,7 +127,14 @@ const Catalog = () => {
   });
 
   const catalogs = catalogsResponse?.data.catalogs ?? [];
+  const firstCatalog = catalogs[0];
   const hasResults = catalogs.length > 0;
+
+  useEffect(() => {
+    if (catalogs.length > 0 && firstCatalog !== defaultCatalog) {
+      setDefaultCatalog(firstCatalog);
+    }
+  }, [catalogs, defaultCatalog, setDefaultCatalog]);
 
   useEffect(() => {
     const hasUnlocked = catalogs.some((brand) => brand.isUnlocked);
