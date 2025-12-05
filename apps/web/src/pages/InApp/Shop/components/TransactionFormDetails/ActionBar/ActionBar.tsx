@@ -20,7 +20,10 @@ import { useAuthStore } from "stores/global/auth";
 import { createOrder } from "services/shop/order";
 import { useFormsStore } from "stores/global/forms";
 import { useMutation } from "@tanstack/react-query";
-import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import {
+  ErrCallBackFnParams,
+  useMNDisplayError,
+} from "utils/hooks/useMNDisplayError";
 import { CreateOrderRequest, CreateOrderResponse } from "types/Shop/order";
 import { updateProductQuantity } from "services/shop/bag";
 import { UpdateProductQuantityParams } from "types/Shop/bag";
@@ -142,6 +145,13 @@ const ActionBar = ({
     },
   });
 
+  const refreshContentAfterCancel = () => {
+    hideDialog();
+    queryClient.invalidateQueries({
+      queryKey: ["historyDetail", order.referenceNumber],
+    });
+  };
+
   const cancelTransactionMutation = useMutation({
     mutationFn: ({ id }: { id: number }) => cancelTransaction({ id }),
     onSuccess: () => {
@@ -149,10 +159,7 @@ const ActionBar = ({
         message: "Referral successfully cancelled",
         hideIcon: true,
       });
-      hideDialog();
-      queryClient.invalidateQueries({
-        queryKey: ["historyDetail", order.referenceNumber],
-      });
+      refreshContentAfterCancel();
     },
     onSettled: () => {
       setFormLoading(false);
@@ -169,6 +176,21 @@ const ActionBar = ({
       createOrderMutation.error ||
       updateQuantityMutation.error ||
       cancelTransactionMutation.error,
+
+    showUnexpectedErrorMessage: cancelTransactionMutation.isError,
+
+    callBackFn: (params?: ErrCallBackFnParams) => {
+      if (cancelTransactionMutation.isError) {
+        if (
+          params?.msg ===
+          "Cannot cancel a transaction that has already been completed."
+        ) {
+          refreshContentAfterCancel();
+          return;
+        }
+        hideDialog();
+      }
+    },
   });
 
   const submitCallback = async (data: TransactionForm) => {
