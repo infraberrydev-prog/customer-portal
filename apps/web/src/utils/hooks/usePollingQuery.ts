@@ -30,14 +30,14 @@ export function usePollingQuery<T, TQueryKey extends QueryKey = QueryKey>({
   queryFn,
 
   /** Polling settings */
-  interval = 1_000, // Every 1sec. request of the API.
+  interval = 1000, // Every 1sec. request of the API.
   maxPolls = Infinity, // Maximum number of requests can be polled.
-  maxElapsedTime = 60_000, // When reached the maximum elapsed time in seconds, the polling will stop.
+  maxElapsedTime = 60000, // When reached the maximum elapsed time in seconds, the polling will stop (Default: 60secs).
   stopCondition,
 
   /** Retry on error with exponential backoff, since it's important to avoid repeatedly hitting the server when an error occurs. */
   retry = 5,
-  retryDelay = (attempt: number) => Math.min(1_000 * 2 ** attempt, 30_000),
+  retryDelay = (attempt: number) => Math.min(1000 * 2 ** attempt, 30000),
 
   /** Enabling settings and other options of useQuery */
   enabled = true,

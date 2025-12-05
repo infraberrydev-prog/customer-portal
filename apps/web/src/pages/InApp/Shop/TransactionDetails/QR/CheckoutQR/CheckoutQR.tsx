@@ -30,6 +30,7 @@ const CheckoutQR = () => {
 
   const qrLabel = `Reference no.: ${refParam}`;
 
+  /** Payment Detail Retrieval */
   const {
     data: fetchedPaymentDetail,
     isFetching: isFetchingPaymentDetail,
@@ -47,6 +48,7 @@ const CheckoutQR = () => {
   const isFetchingPoolingPaymentDetail =
     isFetchingPaymentDetail || !pollingStoppedFetchingPaymentDetail;
 
+  /** Payment Status Retrieval */
   const checkPaymentStatus = (data: GetPaymentStatusResponse | undefined) => {
     const paymentStatus = data?.payment_status?.toUpperCase();
 
@@ -77,33 +79,6 @@ const CheckoutQR = () => {
   const isFetchingPoolingPaymentStatus =
     isFetchingPaymentStatus || !pollingStoppedFetchingPaymentStatus;
 
-  const handleSave = async () => {
-    const el = qrCardRef.current;
-    if (!el) return;
-    const canvas = await html2canvas(el);
-    const dataUrl = canvas.toDataURL("image/png");
-    const link = document.createElement("a");
-    link.href = dataUrl;
-    link.download = refParam ? `QR-${refParam}.png` : "QR-code.png";
-    link.click();
-  };
-
-  useEffect(() => {
-    // Push a dummy entry so that back button stays in this page once,
-    window.history.pushState(null, "", window.location.href);
-
-    const onPopState = () => {
-      navigate(ROUTES_URL.shop.index, { replace: true });
-    };
-
-    window.addEventListener("popstate", onPopState);
-
-    return () => {
-      setFormLoading(false);
-      window.removeEventListener("popstate", onPopState);
-    };
-  }, [navigate]);
-
   useEffect(() => {
     if (isFetchingPoolingPaymentStatus || !requestPaymentStatus) {
       return;
@@ -130,6 +105,35 @@ const CheckoutQR = () => {
     fetchedPaymentStatus,
     isFetchingPoolingPaymentStatus,
   ]);
+
+  /** Save QR Code */
+  const handleSave = async () => {
+    const el = qrCardRef.current;
+    if (!el) return;
+    const canvas = await html2canvas(el);
+    const dataUrl = canvas.toDataURL("image/png");
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = refParam ? `QR-${refParam}.png` : "QR-code.png";
+    link.click();
+  };
+
+  /** General useEffect */
+  useEffect(() => {
+    // Push a dummy entry so that back button stays in this page once,
+    window.history.pushState(null, "", window.location.href);
+
+    const onPopState = () => {
+      navigate(ROUTES_URL.shop.index, { replace: true });
+    };
+
+    window.addEventListener("popstate", onPopState);
+
+    return () => {
+      setFormLoading(false);
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [navigate]);
 
   return (
     <div className={`mn-flex column gap-24 checkout-qr-page ${breakpoint}`}>
