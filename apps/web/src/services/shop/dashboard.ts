@@ -9,7 +9,7 @@ export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
 };
 
 export const getDashboardUrls = async (
-  authUserId: string,
+  referrerCode: string,
   defaultCatalog: string
 ): Promise<{ embedUrls: string[]; expiresAt: Date } | null> => {
   const url = `${CUSTOMER_API_URL}/dashboards/generate`;
@@ -28,7 +28,7 @@ export const getDashboardUrls = async (
         table: "referral_items",
         column: "referrer_code",
         datatype: "text",
-        members: [authUserId],
+        members: [referrerCode],
       },
       {
         table: "referral_items",

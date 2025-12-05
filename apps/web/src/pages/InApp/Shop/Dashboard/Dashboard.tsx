@@ -32,8 +32,11 @@ const Dashboard = () => {
       defaultCatalog,
     ],
     queryFn: async () => {
-      if (!authUser?.profile.id) return null;
-      return getDashboardUrls(authUser.profile.id, defaultCatalog.name);
+      if (!authUser?.profile?.referrerCode) return null;
+      return getDashboardUrls(
+        authUser.profile.referrerCode,
+        defaultCatalog.name
+      );
     },
     enabled: !!authUser?.profile.id && !!defaultCatalog.name,
     retry: 1,
