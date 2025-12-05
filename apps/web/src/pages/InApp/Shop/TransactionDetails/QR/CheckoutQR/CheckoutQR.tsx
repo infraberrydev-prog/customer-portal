@@ -16,6 +16,7 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { GetPaymentStatusResponse } from "types/Shop/order";
 import { refreshOutline } from "ionicons/icons";
 import { useFormsStore } from "stores/global/forms";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 
 const CheckoutQR = () => {
   const breakpoint = useBreakpoint();
@@ -47,13 +48,19 @@ const CheckoutQR = () => {
     isFetchingPaymentDetail || !pollingStoppedFetchingPaymentDetail;
 
   const checkPaymentStatus = (data: GetPaymentStatusResponse | undefined) => {
-    const paymentStatus = data?.payment_status?.toLowerCase();
+    const paymentStatus = data?.payment_status?.toUpperCase();
+
+    const isPending = paymentStatus === "PENDING" || !paymentStatus;
+    const isSuccess = paymentStatus === "SUCCESS" || paymentStatus === "EN00";
+    const isFailed = !isPending && !isSuccess;
 
     return {
-      isPending: paymentStatus === "pending" || !paymentStatus,
-      isSuccess: paymentStatus === "success",
+      isPending,
+      isSuccess,
+      isFailed,
     };
   };
+  const requestPaymentStatus = !isEmpty(fetchedQrCode);
 
   const {
     data: fetchedPaymentStatus,
@@ -64,7 +71,7 @@ const CheckoutQR = () => {
     queryKey: [QUERY_KEY.getPaymentStatus, refParam],
     queryFn: () => getPaymentStatus({ referenceNumber: refParam }),
     stopCondition: (data) => !checkPaymentStatus(data).isPending,
-    enabled: !isEmpty(fetchedQrCode),
+    enabled: requestPaymentStatus,
   });
 
   const isFetchingPoolingPaymentStatus =
@@ -98,11 +105,12 @@ const CheckoutQR = () => {
   }, [navigate]);
 
   useEffect(() => {
-    if (isFetchingPoolingPaymentStatus) {
+    if (isFetchingPoolingPaymentStatus || !requestPaymentStatus) {
       return;
     }
     setFormLoading(false);
-    if (checkPaymentStatus(fetchedPaymentStatus).isSuccess) {
+    const paymentStatus = checkPaymentStatus(fetchedPaymentStatus);
+    if (paymentStatus.isSuccess) {
       const url = new URL(
         ROUTES_URL.shop.paymentSuccess,
         window.location.origin
@@ -110,8 +118,18 @@ const CheckoutQR = () => {
       url.searchParams.append("amount", amountParam);
       url.searchParams.append("ref", refParam);
       goTo(`${url.pathname}${url.search}`);
+      return;
     }
-  }, [fetchedPaymentStatus, isFetchingPoolingPaymentStatus]);
+    if (paymentStatus.isFailed) {
+      showToast("error", {
+        message: "Your payment could not be processed. Please try again",
+      });
+    }
+  }, [
+    requestPaymentStatus,
+    fetchedPaymentStatus,
+    isFetchingPoolingPaymentStatus,
+  ]);
 
   return (
     <div className={`mn-flex column gap-24 checkout-qr-page ${breakpoint}`}>
