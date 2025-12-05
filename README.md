@@ -187,6 +187,120 @@ Ex: “mn-primary-button”, “mn-statuses”
 
 #
 
+## III. Code Guides
+
+**Guide in Creating New ID Card Type for Display**
+
+If there are any new digital card to be rendered, the following should be revised:
+
+1. EmployeeView/provider.ts --> to declare new card type (in interface StackCard) and setup proper mapping based on API
+2. EmployeeView.tsx & PayorView.tsx --> include new card type on "stackCards"
+3. RenderCard.tsx --> to display image of the card (automatically displays on MNStackCards and IdWidget)
+4. MNViewCardDetails.tsx --> to display details of the card (automatically displays on MNStackCards and IdWidget)
+5. (If the card will be included in Linked IDs list) VerifiedIds.tsx, DependentIds.tsx OR OtherIds.tsx --> inclusion of new const value of new card type, as well as adjustment on "formattedCards" and " displayCards"
+6. (If the card will be included in Linked IDs list) VerifiedIdsContainer.tsx, DependentIdsContainer.tsx OR OtherIds.tsx --> inclusion of new const container to display ID Widget details of new card type
+
+For example:
+
+1. EmployeeView/provider.ts
+```
+  ...
+  export interface NewCard {
+    cardNumber: string;
+  }
+  ...
+  // revise StackCards
+  export interface StackCards {
+    referralCards: ReferralCards[];
+    memberCards: MemberCards;
+    dependentCards: MemberCards;
+    otherCards: OtherCards[];
+    newCards: NewCard[];      // new card component
+  }
+  ...
+  export const newCardData = (newCard: {type}[]): NewCard[] => {
+    if (!newCard) return;
+
+    return newCard.map((n: NewCard) => ({
+      cardNumber: n.cardNumber,       // sample API response
+    })) as NewCard[] || [];
+  }
+```
+2. EmployeeView.tsx (and apply similarly to PayorView.tsx)
+```
+  ...
+  const { respNewCard, refetchRespNewCard } = useFetchNewCard();    // create separate hook for API call
+  ...
+  useEffect(() => {
+    const newCard = respNewCard && respNewCard.data || [];            // sample API response
+    ...
+    // revise fullStack ONLY if the new card type should be shown in the home page stack
+    const fullStack: StackCards = {
+      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
+      memberCards: memberCardData,
+      dependentCards: {} as MemberCards,
+      otherCards: otherCardsData(others) || [],
+      newCards: newCardData(newCard) || [],       // render new card component to stack
+    };
+    // revise idCards
+    const idCards: StackCards = {
+      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
+      memberCards: memberCardData,
+      dependentCards: memberCardDependentsData,
+      otherCards: otherCardsData(others) || [],
+      newCards: newCardData(newCard) || [],       // render new card component for consumption on other pages
+    };
+    ...
+  })
+
+```
+3. MNStackCard.tsx
+```
+  // add new type to CardTypes
+  export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard" | "ReferralCard" | "NewCard";
+  ...
+  // IF the card will be displayed in the home page stack, revise "formattedCards"
+  const { referralCards = [], memberCards, otherCards = [], newCards = [] } = cards || {};
+  const finalCards = [
+    ...(!isEmpty(referralCards) ? referralCards : []),
+    ...(!isEmpty(memberCards?.mediflexCard) ? memberCards.mediflexCard : []),
+    ...(!isEmpty(memberCards?.payorCard) ? memberCards.payorCard : []),
+    ...otherCards,
+    ...newCards,      // render new cards to stack
+  ];
+```
+4. MNViewCardDetails.tsx
+```
+  // revise "formattedCards" --> placement matters
+  const formattedCards = [
+    ...(!isEmpty(cards.referralCards) ? cards.referralCards : []),
+    ...(!isEmpty(cards.memberCards.mediflexCard) ? cards.memberCards.mediflexCard : []),
+    ...(!isEmpty(cards.memberCards.payorCard) ? cards.memberCards.payorCard : []),
+    ...(!isEmpty(cards.dependentCards.mediflexCard) ? cards.dependentCards.mediflexCard : []),
+    ...(!isEmpty(cards.dependentCards.payorCard) ? cards.dependentCards.payorCard : []),
+    ...cards.otherCards,
+    ...cards.newCards,
+  ];
+  // revise "displayCard" based on how the card details should appear once clicked, it can either be: (1) similar to "MemberCard" or "ReferralCard" that makes use of a separate component to render the details, or (2) similar to "OtherCard" that create an image component of the card instead
+```
+5. RenderCard.tsx
+```
+  // revise interface
+  export interface RenderCardImageParams {
+    card: ReferralCards | MediflexCard | PayorCard | OtherCards;
+    displayCard: CardTypes;
+    index: number;
+    zIndex?: number;
+    mode?: "stack" | "display";
+  }
+  // similar to revision in MNViewCardDetails.tsx, to render the image of the card will either be creating a new component or rendering the image of the card (if an image URL is included in the API response)
+```
+
+(If the card will be included in Linked IDs list)
+
+6. VerifiedIds.tsx, DependentIds.tsx OR OtherIds.tsx --> inclusion of new const value of new card type, as well as adjustment on "formattedCards" and " displayCards"
+7. VerifiedIdsContainer.tsx, DependentIdsContainer.tsx OR OtherIds.tsx --> inclusion of new const container to display ID Widget details of new card type
+
 **Git + Development Flow:**
 
 Development Phase:
