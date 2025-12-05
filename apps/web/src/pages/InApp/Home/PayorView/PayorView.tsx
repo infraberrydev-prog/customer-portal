@@ -36,6 +36,7 @@ import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
 import { 
+  MemberCards,
   otherCardsData, 
   payorCardsData, 
   payorCardsDependentData, 
@@ -209,12 +210,20 @@ const PayorView = () => {
       // referralCards: referralCardsData(referral, payors[0]?.memberInfo?.nameOnCard || "") || [],
       referralCards: [],
       memberCards: memberCardData,
+      dependentCards: {} as MemberCards,
+      otherCards: otherCardsData(others) || [],
+    };
+
+    const idCards: StackCards = {
+      // referralCards: referralCardsData(referral, payors[0]?.memberInfo?.nameOnCard || "") || [],
+      referralCards: [],
+      memberCards: memberCardData,
       dependentCards: memberCardDependentsData,
       otherCards: otherCardsData(others) || [],
     };
 
     setStackCards(fullStack);
-    setIdCards(fullStack);
+    setIdCards(idCards);
   }, [resDigitalId, dependentIds, memberLinkedIdListData]);
 
   const { plansUnderWindowPeriod } = useWindowPeriodByAuth();

@@ -18,7 +18,7 @@
       font-weight: 700;
     }
     .verified-ids-list {
-      row-gap: 24px;
+      row-gap: 16px;
       .verified-ids-widget {
         display: flex;
         flex-direction: column;
@@ -47,7 +47,7 @@
     .verified-ids-widget {
       display: flex;
       flex-direction: row;
-      column-gap: 24px;      
+      column-gap: 16px;      
       .verified-ids-card-container {
         display: flex;
         flex-shrink: 0;

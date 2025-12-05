@@ -31,7 +31,8 @@ import {
   payorCardsData, 
   mediflexCardDependentData, 
   payorCardsDependentData, 
-  otherCardsData 
+  otherCardsData, 
+  MemberCards
 } from "./provider";
 import { iMediflexIdInfo, AuthUser } from "types/User/users";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
@@ -138,12 +139,19 @@ const EmployeeView = () => {
     const fullStack: StackCards = {
       referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
       memberCards: memberCardData,
+      dependentCards: {} as MemberCards,
+      otherCards: otherCardsData(others) || [],
+    };
+
+    const idCards: StackCards = {
+      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
+      memberCards: memberCardData,
       dependentCards: memberCardDependentsData,
       otherCards: otherCardsData(others) || [],
     };
 
     setStackCards(fullStack);
-    setIdCards(fullStack);
+    setIdCards(idCards);
   }, [resDigitalId, dependentIds, memberLinkedIdListData]);
 
   return (

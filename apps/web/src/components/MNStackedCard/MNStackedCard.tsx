@@ -15,13 +15,11 @@ const MNStackedCard = ({ cards }: iMNStackedCard) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   
-  const { referralCards = [], memberCards, dependentCards, otherCards = [] } = cards || {};
+  const { referralCards = [], memberCards, otherCards = [] } = cards || {};
   const finalCards = [
     ...(!isEmpty(referralCards) ? referralCards : []),
     ...(!isEmpty(memberCards?.mediflexCard) ? memberCards.mediflexCard : []),
-    ...(!isEmpty(memberCards?.payorCard) ? memberCards.payorCard : []), 
-    ...(!isEmpty(dependentCards.mediflexCard) ? dependentCards.mediflexCard : []),
-    ...(!isEmpty(dependentCards.payorCard) ? dependentCards.payorCard : []), 
+    ...(!isEmpty(memberCards?.payorCard) ? memberCards.payorCard : []),
     ...otherCards,
   ];
 

@@ -9,7 +9,7 @@ import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import ReferralCard from "pages/InApp/Home/EmployeeView/ReferralCard/ReferralCard";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
 export interface RenderCardImageParams {
-  card: ReferralCards | MediflexCard | PayorCard | OtherCards | MediflexCard[];
+  card: ReferralCards | MediflexCard | PayorCard | OtherCards;
   displayCard: CardTypes;
   index: number;
   zIndex?: number;

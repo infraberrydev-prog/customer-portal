@@ -12,7 +12,7 @@
       font-weight: 700;
     }
     .dependent-ids-list {
-      row-gap: 24px;
+      row-gap: 16px;
       .dependent-ids-widget {
         display: flex;
         flex-direction: column;
@@ -34,7 +34,7 @@
     .dependent-ids-widget {
       display: flex;
       flex-direction: row;
-      column-gap: 24px;      
+      column-gap: 16px;      
       .dependent-ids-card-container {
         display: flex;
         flex-shrink: 0;
