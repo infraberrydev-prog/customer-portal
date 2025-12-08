@@ -174,9 +174,7 @@ export const mediflexCardData = (mediflex: iMediflexIdInfo[], authUser: AuthUser
     currProvince: m.personalInfo.province || "",
     emailAddress: m.personalInfo.email || "",
     mobileNumber: m.personalInfo.mobileNo || "",
-    employmentCompany: authUser && authUser?.account && authUser?.account.name
-      ? authUser?.account.name
-      : "",
+    employmentCompany: authUser && authUser?.employmentInformation?.name || "",
     employeeNumber: m.employmentInfo.employeeNo || "",
     employeePosition: m.employmentInfo.position || "",
     dateHired: m.employmentInfo.hireDate || "",

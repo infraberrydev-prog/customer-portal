@@ -27,7 +27,7 @@ const VerifiedIdsContainer = ({
         <IonLabel className="verified-ids-title widget">
           {card.employmentCompany
             ? card.employmentCompany
-            : "Medilink Network Inc."
+            : "Mediflex ID"
           }
         </IonLabel>
         <div className="verified-ids-verified">
