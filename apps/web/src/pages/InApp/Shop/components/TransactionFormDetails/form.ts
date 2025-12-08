@@ -158,7 +158,10 @@ export const getFormProps = () => {
       name: "billingTin",
       type: "text",
       placeholder: "Enter TIN",
-      maxlength: max100.value,
+      maxlength: 12,
+      rules: {
+        maxLength: 12,
+      },
       showOptionalMarker: true,
     } as MNFormInputProps,
   };

@@ -73,17 +73,20 @@ const RecipientFormDetails = ({
       ]
         .filter(Boolean)
         .join(" ");
+      const tin = authUser?.employmentInformation?.tinNumber || "";
 
       setFormFields({
         ...currentFields,
         billingInfoName: name,
         billingInfoEmailAddress: currentEmail,
         billingInfoAddress: fullAddress,
+        billingTin: tin,
       });
 
       resetField("billingInfoName", { defaultValue: name });
       resetField("billingInfoEmailAddress", { defaultValue: currentEmail });
       resetField("billingInfoAddress", { defaultValue: fullAddress });
+      resetField("billingTin", { defaultValue: tin });
     }
 
     if (!billToSelf && prev) {
@@ -93,11 +96,13 @@ const RecipientFormDetails = ({
         billingInfoName: "",
         billingInfoEmailAddress: "",
         billingInfoAddress: "",
+        billingTin: "",
       });
 
       resetField("billingInfoName", { defaultValue: "" });
       resetField("billingInfoEmailAddress", { defaultValue: "" });
       resetField("billingInfoAddress", { defaultValue: "" });
+      resetField("billingTin", { defaultValue: "" });
     }
 
     prevBillToSelfRef.current = billToSelf;
@@ -195,11 +200,11 @@ const RecipientFormDetails = ({
           <MNFormInput
             {...formProps.billingTinField}
             disabled={billToSelf}
+            italicize={true}
           />
         ) : (
           <MNKeyValuePair
             keyText="Tax Identificatin Number"
-            className="recipient-data"
             value={
               isViewMode
                 ? order.billingTin
