@@ -180,7 +180,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                     showRequiredMarker ? (
                       <span className="required">*</span>
                     ) : showOptionalMarker ? (
-                      <span className="optional">(optional)</span>
+                      <span className="optional">(Optional)</span>
                     ) : (
                       <></>
                     )}

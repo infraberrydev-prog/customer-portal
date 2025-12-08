@@ -159,8 +159,7 @@ export const getFormProps = () => {
       type: "text",
       placeholder: "Enter TIN",
       maxlength: max100.value,
-      showRequiredMarker: true,
-      optionalLabel: "(Optional)",
+      showOptionalMarker: true,
     } as MNFormInputProps,
   };
 };
