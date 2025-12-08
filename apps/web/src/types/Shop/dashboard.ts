@@ -12,3 +12,12 @@ export const ALL_DASHBOARD_IDS = [
   DASHBOARD_IDS.REFERRALS_PER_PRODUCT,
   DASHBOARD_IDS.REFERRALS_LIST,
 ];
+
+export const DASHBOARD_IDS_WITH_BRAND_NAME_FILTER = [
+  DASHBOARD_IDS.REFERRALS_PER_PRODUCT,
+];
+
+export interface GetDashboardUrlsResponse {
+  embedUrls: string[];
+  expiresAt?: Date;
+}
