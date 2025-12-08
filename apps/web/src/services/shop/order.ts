@@ -5,6 +5,8 @@ import {
   GetOrderDataResponse,
   GetPaymentStatusParams,
   GetPaymentStatusResponse,
+  RedeemVoucherParams,
+  RedeemVoucherResponse,
 } from "types/Shop/order";
 // import { getHistoryList } from "./history";
 import { CUSTOMER_API_URL } from "src/api/constants";
@@ -105,4 +107,16 @@ export const getPaymentStatus = async (params: GetPaymentStatusParams) => {
   const response = await doGet({ url, headers, params: { ...params } });
 
   return response.data as GetPaymentStatusResponse;
+};
+
+export const redeemVoucher = async (payload: RedeemVoucherParams) => {
+  const { apiKey, ...data } = payload;
+  const url = `${CUSTOMER_API_URL}/vouchers/redemption`;
+
+  const headers = await getRequestHeaders();
+  headers["x-api-key"] = apiKey;
+
+  const response = await doPost({ url, headers, data });
+
+  return response.data as RedeemVoucherResponse;
 };
