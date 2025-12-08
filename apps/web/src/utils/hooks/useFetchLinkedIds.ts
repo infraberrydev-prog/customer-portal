@@ -25,6 +25,7 @@ export const useFetchLinkedIds = () => {
       });
       return resp;
     },
+    enabled: !isEmpty(authUser),
     refetchOnWindowFocus: false,
     retry: 1,
   });
