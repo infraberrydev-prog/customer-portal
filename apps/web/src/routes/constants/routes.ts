@@ -72,6 +72,9 @@ const ROUTES_URL = {
     transactionDetails: "/shop/transaction-details/:id",
     checkout: "/shop/checkout",
     paymentSuccess: "/shop/payment-success",
+
+    // Landing
+    redeemVoucher: "/shop/redeem-voucher/:code",
   },
   notAllowed: "/403",
   signUp: "/sign-up",
