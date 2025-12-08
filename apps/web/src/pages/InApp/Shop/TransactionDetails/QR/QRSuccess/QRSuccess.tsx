@@ -5,10 +5,14 @@ import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "routes/constants/routes";
+import { useSearchParams } from "react-router-dom";
 
 const QRSuccess = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
+  const [searchParams] = useSearchParams();
+  const amountParam = searchParams.get("amount") || "0";
+  const refParam = searchParams.get("ref") || "";
 
   return (
     <div className="mn-flex column item-center gap-24 qr-success-page">
@@ -18,9 +22,9 @@ const QRSuccess = () => {
         <QRPHSuccess />
         <div className="mn-flex column gap-8 item-center qr-success-text">
           <div className="payment-successful">Payment Successful!</div>
-          <div className="payment-value">{formatCurrency("8016")}</div>
+          <div className="payment-value">{formatCurrency(amountParam)}</div>
           <div className="payment-reference-number">
-            Reference No.: 1239128631786
+            Reference No.: {refParam}
           </div>
         </div>
       </div>

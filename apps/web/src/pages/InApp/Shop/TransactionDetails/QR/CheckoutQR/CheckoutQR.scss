@@ -49,21 +49,6 @@
       word-break: break-word;
     }
 
-    // TODO: Remove later once QRPH is fully functional
-    .metd-bank-details {
-      align-self: flex-start;
-      margin: 10px;
-
-      .checkout-qr-info {
-        font-size: 12px;
-        color: #b70000;
-        margin-bottom: 10px;
-      }
-      .mn-key-pair-container {
-        width: 100%;
-      }
-    }
-
     svg {
       max-width: 100%;
       height: auto;
@@ -83,11 +68,11 @@
     }
   }
   .checkout-qr-button {
-    .save-qr-btn {
+    .action-btn {
       --border-color: #d6d7d8;
       color: #383f49;
       background-color: white;
-      .save-qr-btn-text {
+      .action-btn-text {
         margin-left: 8px;
       }
     }

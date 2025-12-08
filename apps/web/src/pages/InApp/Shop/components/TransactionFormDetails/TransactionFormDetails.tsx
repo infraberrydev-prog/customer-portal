@@ -21,11 +21,8 @@ import {
 
 import "./TransactionFormDetails.scss";
 import { useAuthStore } from "stores/global/auth";
-import {
-  HistoryDetailResponse,
-  ReferralTransactionResponse,
-} from "types/Shop/history";
-import { getHistoryDetail, getTransactionDetail } from "services/shop/history";
+import { HistoryDetailResponse } from "types/Shop/history";
+import { getHistoryDetail } from "services/shop/history";
 import ROUTES_URL from "routes/constants/routes";
 
 interface TransactionFormDetailsProps {
@@ -52,7 +49,6 @@ const TransactionFormDetails = ({
     setMode,
     formFields,
     setFormFields,
-    setPaymentDetails,
   ] = useTransactionFormStore(
     (store) => [
       store.setOrder,
@@ -62,7 +58,6 @@ const TransactionFormDetails = ({
       store.setMode,
       store.formFields,
       store.setFormFields,
-      store.setPaymentDetails,
     ],
     shallow
   );
@@ -96,17 +91,6 @@ const TransactionFormDetails = ({
       getHistoryDetail({
         params: { referenceNumber: id },
       }),
-    enabled: runHistoryDetailsApi,
-  });
-
-  const { data: fetchedPaymentDetail } = useQuery<ReferralTransactionResponse>({
-    queryKey: ["GET_TRANSACTION_DETAIL", id],
-    queryFn: () =>
-      getTransactionDetail({
-        params: { referenceNumber: id },
-      }),
-    retry: 0,
-    refetchOnWindowFocus: false,
     enabled: runHistoryDetailsApi,
   });
 
@@ -144,10 +128,7 @@ const TransactionFormDetails = ({
     if (fetchedHistoryDetail) {
       setOrder(fetchedHistoryDetail.data);
     }
-    if (fetchedPaymentDetail) {
-      setPaymentDetails(fetchedPaymentDetail);
-    }
-  }, [fetchedOrder, fetchedHistoryDetail, fetchedPaymentDetail]);
+  }, [fetchedOrder, fetchedHistoryDetail]);
 
   // JSX
   const mainContent = (
