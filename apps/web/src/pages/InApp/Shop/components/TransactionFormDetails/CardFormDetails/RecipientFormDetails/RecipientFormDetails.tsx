@@ -191,6 +191,22 @@ const RecipientFormDetails = ({
             }
           />
         )}
+        {isEditMode ? (
+          <MNFormInput
+            {...formProps.billingTinField}
+            disabled={billToSelf}
+          />
+        ) : (
+          <MNKeyValuePair
+            keyText="Tax Identificatin Number"
+            className="recipient-data"
+            value={
+              isViewMode
+                ? order.billingTin
+                : formFields.billingTin
+            }
+          />
+        )}
       </div>
     </CardFormDetails>
   );
