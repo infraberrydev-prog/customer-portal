@@ -24,6 +24,7 @@ export const useSubdomainValidator = (): SubdomainValidatorReturn => {
   let hostNamePrefix =
     urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
   // let hostNamePrefix = "dev-pacific-cross-customer";  // for testing subdomain
+  // let hostNamePrefix = "uat-oona-insurance-customer";  // for testing subdomain
   if (IS_DEMO && !IS_DEMO_HAS_CODE) hostNamePrefix = "uat-oona-insurance-customer";
 
   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);

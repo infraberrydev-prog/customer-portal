@@ -1,4 +1,4 @@
-import { iMemberLinkedId } from "types/User/users";
+import { OtherCards } from "pages/InApp/Home/EmployeeView/provider";
 import { persist } from "zustand/middleware";
 import { createWithEqualityFn } from "zustand/traditional";
 
@@ -6,8 +6,8 @@ export interface State {
   linkedIDChangeOnProgress: boolean;
   setLinkedIDChangeOnProgress: (linkedIDChangeOnProgress: boolean) => void;
 
-  memberEditIdDetails: null | iMemberLinkedId;
-  setMemberEditIdDetails: (memberEditIdDetails: null | iMemberLinkedId) => void;
+  memberEditIdDetails: OtherCards;
+  setMemberEditIdDetails: (memberEditIdDetails: OtherCards) => void;
   resetMemberEditIdDetails: () => void;
 }
 
@@ -17,7 +17,7 @@ export const useMemberEditIdStore = createWithEqualityFn<
 >(
   persist(
     (set) => ({
-      memberEditIdDetails: null,
+      memberEditIdDetails: {} as OtherCards,
       setMemberEditIdDetails: (memberEditIdDetails) =>
         set({ memberEditIdDetails }),
 
@@ -27,7 +27,7 @@ export const useMemberEditIdStore = createWithEqualityFn<
 
       resetMemberEditIdDetails: () =>
         set({
-          memberEditIdDetails: null,
+          memberEditIdDetails: {} as OtherCards,
         }),
     }),
     {

@@ -1,24 +1,24 @@
 import "./LogOutDialog.scss";
+import { IonLabel } from "@ionic/react";
+import { InfoBlueCircleIcon } from "assets";
 import { shallow } from "zustand/shallow";
-import ROUTES_URL from "routes/constants/routes";
+import { logoutUser } from "services/auth";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { queryClient } from "routes/RouterQuery";
+import { useAppSettingsStore } from "stores/global/appSettings";
 import { useAuthStore } from "stores/global/auth";
 import {
   useBreakpoint,
   getApiErrorMsg,
   stopTokenExpiryCheck,
 } from "utils/global";
+import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
+import { useMemberCoverageStore } from "stores/global/memberCoverages";
+import { useMNDialogStore } from "../../../MNDialog/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { MNButton } from "../../../MNButton/MNButton";
-import { useMNDialogStore } from "../../../MNDialog/store";
 import { AxiosError } from "axios";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { logoutUser } from "services/auth";
-import { InfoBlueCircleIcon } from "assets";
-import { IonLabel } from "@ionic/react";
-import { useAppSettingsStore } from "stores/global/appSettings";
-import { useMemberCoverageStore } from "stores/global/memberCoverages";
-import { queryClient } from "routes/RouterQuery";
-import { useLinkedIdStore } from "pages/InApp/Home/PayorView/store";
+import ROUTES_URL from "routes/constants/routes";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
@@ -28,13 +28,16 @@ const LogOutDialog = () => {
     (store) => [store.cleanUpAuth, store.authUser],
     shallow
   );
+  const [cleanUpIdCard] = useMemberCardStore(
+    (store) => [store.cleanUpIdCards],
+    shallow
+  );
   const { setAppSettings } = useAppSettingsStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
-  const { setLinkedIds } = useLinkedIdStore();
 
   const completeLogout = () => {
     cleanUpAuth();
-    setLinkedIds([]);
+    cleanUpIdCard();
     stopTokenExpiryCheck();
     setAppSettings(null);
     setHasLOACoverages(true);

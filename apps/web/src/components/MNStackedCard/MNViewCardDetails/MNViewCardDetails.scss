@@ -1,4 +1,153 @@
-// TO DO: add styling
 .mn-main-card-parent-container {
-  min-width: 90dvw;
+  width: 90dvw;
+
+  &.mobile,
+  &.tablet {
+    .mn-main-card-details-container {
+      .mn-main-card-details-main-bg {
+        .mn-main-vcd-details-cntr,
+        .member-card-flip-btn {
+          max-width: 316px;
+        }
+      }
+    }
+
+    .mn-card-thumbnail {
+      width: 100%;
+      .mn-medicard-thumbnail-card,
+      .mn-mdeflex-other-card {
+        &.active-thumbnail {
+          &.smallest {
+            height: 35px;
+            width: 60px;
+          }
+        }
+        &.smallest {
+          height: 25px;
+          width: 40px;
+        }
+      }
+      .mn-medicard-thumbnail-card {
+        .mn-thumbnail-sitelogo-placeholder {
+          width: 15px;
+        }
+      }
+    }
+  }
+
+  .mn-next-card,
+  .mn-close-card,
+  .mn-prev-card {
+    position: absolute;
+    top: 0px;
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    background-color: rgb(104 102 102 / 70%);
+    z-index: 2;
+    cursor: pointer;
+    margin: auto;
+  }
+  .mn-close-card {
+    right: 0px;
+  }
+  .mn-next-card {
+    right: 0px;
+    bottom: 0px;
+  }
+  .mn-prev-card {
+    left: 0px;
+    bottom: 0px;
+  }
+
+  .mn-main-card-details-container {
+    height: 80dvh;
+    overflow-y: auto;
+    &.other-card {
+      display: flex;
+    }
+    &.referral-card {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+    }
+    .mn-main-card-details-main-bg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      row-gap: 12px;
+      &.other-card-wrapper {
+        flex: 1;
+        align-items: center;
+        overflow: auto; 
+        justify-content: center;
+        .mn-card-image-content {
+          max-width: 560px;
+          border: 3px solid #d6d7d8;
+          border-radius: 22px;
+          overflow: hidden;
+          &.landscape {
+            &.laptop {
+              width: 560px;
+            }
+            &.mobile,
+            &.tablet {
+              min-width: 0;
+              width: 100%;
+            }
+          }
+          &.portrait {
+            &.mobile,
+            &.tablet {
+              max-width: 340px;
+            }
+          }
+        }
+      }
+      .member-card-flip-btn {
+        max-width: 345px;
+      }
+      .id-img-flip-btn {
+        max-width: 560px;
+      }
+    }
+  }
+
+  .mn-card-thumbnail {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    .mn-medicard-thumbnail-card,
+    .mn-mdeflex-other-card {
+      width: 50px;
+      height: 32px;
+      background-color: #dcdee2;
+      border-radius: 5px;
+      border: 3px solid #dcdee2;
+      cursor: pointer;
+      &.active-thumbnail {
+        width: 83px;
+        height: 52px;
+      }
+      &.smallest {
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+
+  .referral-card-container {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+ion-modal:has(.mn-main-card-parent-container) {
+  --background: trasparent;
+  --box-shadow: none;
 }

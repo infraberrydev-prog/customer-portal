@@ -145,7 +145,7 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
                     }
                   />
                 </div>
-                <div className="col-6">
+                <div className={`col-6 ${breakpoint} max-coverage-limit`}>
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
                     value={formatDynamicCurrency(card.maximumCoverageLimit)}

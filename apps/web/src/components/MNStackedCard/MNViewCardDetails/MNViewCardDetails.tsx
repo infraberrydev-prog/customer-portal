@@ -1,5 +1,5 @@
 import "./MNViewCardDetails.scss";
-import { useState, Fragment } from "react";
+import { useState, Fragment, useRef } from "react";
 import { IonImg, IonIcon } from "@ionic/react";
 import {
   chevronForward,
@@ -7,11 +7,12 @@ import {
   closeOutline,
   repeatOutline,
 } from "ionicons/icons";
-import { MNButton } from "components/MNButton/MNButton";
+import { isEmpty } from "lodash";
+import { renderImgOrientation } from "./renderImgOrientation";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MediflexCard, OtherCards, PayorCard, ReferralCards, StackCards } from "pages/InApp/Home/EmployeeView/provider";
-import { isEmpty } from "lodash";
+import { MNButton } from "components/MNButton/MNButton";
 import { IS_DEMO, DEMO_THUMBNAIL } from "types/Global/constants";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericMediflexThumbnail from "assets/genericPNG/generic-mediflex-thumbnail.png";
@@ -24,11 +25,13 @@ const MNViewCardDetails = ({
   cards,
   initialIndex,
 }: {
-  cards: StackCards[];
+  cards: StackCards;
   initialIndex?: number;
 }) => {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const [selectedThumbnail, setSelectedThumbnail] = useState(initialIndex ?? 1);
+  const [imageOrientation, setImageOrientation] = useState<"portrait" | "landscape" | null>(null);
+  const imgRef = useRef<HTMLIonImgElement>(null);
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
 
@@ -39,23 +42,30 @@ const MNViewCardDetails = ({
     }));
   };
 
-  const { referralCard = [], memberCard, otherCard = [] } = cards[0] || {};
   const formattedCards = [
-    ...(!isEmpty(referralCard) ? referralCard : []),
-    ...(!isEmpty(memberCard?.mediflexCard) ? [memberCard.mediflexCard] : []),
-    ...(!isEmpty(memberCard?.payorCard) ? memberCard.payorCard : []),  
-    ...otherCard,
+    ...(!isEmpty(cards.referralCards) ? cards.referralCards : []),
+    ...(!isEmpty(cards.memberCards.mediflexCard) ? cards.memberCards.mediflexCard : []),
+    ...(!isEmpty(cards.memberCards.payorCard) ? cards.memberCards.payorCard : []),
+    ...(!isEmpty(cards.dependentCards.mediflexCard) ? cards.dependentCards.mediflexCard : []),
+    ...(!isEmpty(cards.dependentCards.payorCard) ? cards.dependentCards.payorCard : []),
+    ...cards.otherCards,
   ];
 
   const isFlipped = flippedCards[selectedThumbnail - 1] ?? true;
   const currentCard = formattedCards[selectedThumbnail - 1];
 
+  const handleImageLoad = () => {
+    renderImgOrientation(imgRef.current, setImageOrientation);
+  };
+
   const displayCard = () => {
+    if (!currentCard) return null;
+
     if (currentCard.type === "MemberCard") {
       if ("idCardType" in currentCard && currentCard.idCardType === "mediflex") {
         return (
-          <div className={`mn-main-card-details-container ${breakpoint}`}>
-            <div className={`mn-vmc-details-main-bg `}>
+          <div className="mn-main-card-details-container">
+            <div className="mn-main-card-details-main-bg">
               <MediflexCardView card={currentCard as MediflexCard} isFlipped={isFlipped} />
               <MNButton
                 className="member-card-flip-btn ion-no-margin"
@@ -69,8 +79,8 @@ const MNViewCardDetails = ({
         );
       } else {
         return (
-          <div className={`mn-main-card-details-container ${breakpoint}`}>
-            <div className={`mn-vmc-details-main-bg `}>
+          <div className="mn-main-card-details-container">
+            <div className="mn-main-card-details-main-bg">
               <PayorCardView card={currentCard as PayorCard} />
             </div>
           </div>
@@ -79,10 +89,10 @@ const MNViewCardDetails = ({
     } else if (currentCard.type === "OtherCard") {
       const displayCard = currentCard as OtherCards;
       return (
-        <div className={`mn-card-image-container ${breakpoint}`}>
-          <div className="img-id-flip-container">
+        <div className="mn-main-card-details-container other-card">
+          <div className="mn-main-card-details-main-bg other-card-wrapper">
             <IonImg
-              className="mn-card-image-content"
+              className={`mn-card-image-content ${breakpoint} ${imageOrientation}`}
               src={
                 isFlipped || !displayCard.backIdUrl
                   ? displayCard.frontIdUrl
@@ -90,6 +100,8 @@ const MNViewCardDetails = ({
               }
               title={"image"}
               onClick={() => {}}
+              ref={imgRef}
+              onIonImgDidLoad={handleImageLoad}
             />
             {displayCard.backIdUrl && (
               <MNButton
@@ -106,10 +118,13 @@ const MNViewCardDetails = ({
     } else if (currentCard.type === "ReferralCard") {
       const displayCard = currentCard as ReferralCards;
       return (
-        <ReferralCard
-          data={displayCard}
-          type={"view"}
-        />
+        <div className="mn-main-card-details-container referral-card">
+          <div className="mn-main-card-details-main-bg referral-card-wrapper"></div>
+            <ReferralCard
+              data={displayCard}
+              type={"view"}
+            />
+        </div>
       )      
     }
   }
@@ -157,7 +172,7 @@ const MNViewCardDetails = ({
               <div
                 className={`mn-medicard-thumbnail-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
-                } ${cards.length >= 5 && "smallest"}`}
+                } ${formattedCards.length >= 5 && "smallest"}`}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);
                   setFlippedCards((prev) => ({
@@ -196,7 +211,7 @@ const MNViewCardDetails = ({
               <IonImg
                 className={`mn-mdeflex-other-card ${
                   selectedThumbnail - 1 === index ? "active-thumbnail" : ""
-                } ${cards.length >= 5 && "smallest"}`}
+                } ${formattedCards.length >= 5 && "smallest"}`}
                 src={(card as OtherCards).frontIdUrl}
                 onClick={() => {
                   setSelectedThumbnail(index + 1);

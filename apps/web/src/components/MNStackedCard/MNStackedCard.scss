@@ -30,9 +30,8 @@
     }
     
     .referral-card-container,
-    .mediflex-card-content,
-    .payor-card-content,
-    .other-card-container {
+    .mediflex-card-container,
+    .payor-card-content {
       position: absolute;
       width: 250px;
       height: 150px;
@@ -40,12 +39,11 @@
       transition: top 0.3s ease, z-index 0.3s ease;
   
       &.stack-card {
-        top: 0; // You can optionally add spacing via JS
+        top: 0;
       }
     }
   
-    .mediflex-card-content {
-      // padding: 10px 15px;
+    .mediflex-card-container {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -76,14 +74,41 @@
         left: 0;
       }
     }
+
+    .other-card-container {
+      position: absolute;
+      width: 250px;
+      height: 150px;
+      border-radius: 10px;
+      transition: top 0.3s ease, z-index 0.3s ease;
+
+      &.portrait {
+        .mdeflex-other-card {
+          &::part(image) {
+            object-fit: unset;
+            min-width: 0;
+            width: 200px;
+          }
+        }
+      }
   
-    .mdeflex-other-card {
-      overflow: hidden;
-      max-height: 150px;
-      &::part(image) {
-        object-fit: fill;
-        border-radius: 10px;
+      &.stack-card {
+        top: 0;
+      }
+
+      .mdeflex-other-card {
+        overflow: hidden;
+        max-height: 150px;
+        &::part(image) {
+          object-fit: fill;
+          border-radius: 10px;
+        }
       }
     }
   }
+}
+
+ion-modal:has(.referral-card-container) {
+  --background: trasparent;
+  --box-shadow: none;
 }

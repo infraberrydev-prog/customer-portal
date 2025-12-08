@@ -1,7 +1,7 @@
+import "./MemberIdVerificationFields.scss";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { IonButton, IonInput, IonLabel } from "@ionic/react";
 import { isEmpty } from "lodash";
-import React, { useState, useMemo, useRef, useEffect } from "react";
-import "./MemberIdVerificationFields.scss";
 import { useWindowSize } from "react-use";
 import { MNButton } from "components/MNButton/MNButton";
 interface iMNOtpFields {
