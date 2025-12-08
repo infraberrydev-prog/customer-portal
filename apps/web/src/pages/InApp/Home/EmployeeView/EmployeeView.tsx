@@ -144,10 +144,8 @@ const EmployeeView = () => {
     };
 
     const idCards: StackCards = {
-      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
-      memberCards: memberCardData,
-      dependentCards: memberCardDependentsData,
-      otherCards: otherCardsData(others) || [],
+      ...fullStack,
+      dependentCards: memberCardDependentsData || [],
     };
 
     setStackCards(fullStack);

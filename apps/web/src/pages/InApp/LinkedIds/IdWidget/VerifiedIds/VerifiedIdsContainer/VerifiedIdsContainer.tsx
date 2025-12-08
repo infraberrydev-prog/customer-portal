@@ -156,8 +156,8 @@ const VerifiedIdsContainer = ({
 
   return (
     <div className={`verified-ids-widget-container ${breakpoint}`}>
-      {cardDisplay === "MemberCard" && "firstName" in card && mediflexContainer(card)}
-      {cardDisplay === "MemberCard" && !("firstName" in card) && principalPayorContainer(card as PayorCard)}
+      {(cardDisplay === "MemberCard") && ((card as MediflexCard).idCardType === "mediflex") && mediflexContainer(card as MediflexCard)}
+      {(cardDisplay === "MemberCard") && ((card as PayorCard).idCardType !== "mediflex") && principalPayorContainer(card as PayorCard)}
       {cardDisplay === "OtherCard" && verifiedOtherContainer(card as OtherCards)}
       {cardDisplay === "ReferralCard" && referralContainer(card as ReferralCards)}
     </div>

@@ -114,8 +114,8 @@ const DependentIdsContainer = ({
 
   return (
     <div className={`dependent-ids-widget-container ${breakpoint}`}>
-      {cardDisplay === "MemberCard" && "firstName" in card && mediflexContainer(card)}
-      {cardDisplay === "MemberCard" && !("firstName" in card) && principalPayorContainer(card as PayorCard)}
+      {(cardDisplay === "MemberCard") && (card.idCardType === "mediflex") && mediflexContainer(card as MediflexCard)}
+      {(cardDisplay === "MemberCard") && (card.idCardType !== "mediflex") && principalPayorContainer(card as PayorCard)}
     </div>
   );
 };

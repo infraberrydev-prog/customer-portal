@@ -216,10 +216,8 @@ const PayorView = () => {
 
     const idCards: StackCards = {
       // referralCards: referralCardsData(referral, payors[0]?.memberInfo?.nameOnCard || "") || [],
-      referralCards: [],
-      memberCards: memberCardData,
-      dependentCards: memberCardDependentsData,
-      otherCards: otherCardsData(others) || [],
+      ...fullStack,
+      dependentCards: memberCardDependentsData || [],
     };
 
     setStackCards(fullStack);

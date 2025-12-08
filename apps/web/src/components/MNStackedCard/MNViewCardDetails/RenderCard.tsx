@@ -39,7 +39,7 @@ export const RenderCard = ({
   const handleImageLoad = () => {
     renderImgOrientation(imgRef.current, setImageOrientation);
   };
-
+console.log("card: ", card);
   if (displayCard === "ReferralCard") {
     const c = card as ReferralCards;
     return (
@@ -54,7 +54,7 @@ export const RenderCard = ({
     );
   }
 
-  if (displayCard === "MemberCard" && "firstName" in card) {
+  if (displayCard === "MemberCard" && (card as MediflexCard).idCardType === "mediflex") {
     const c = card as MediflexCard;
     return (
       <Fragment key={index}>
@@ -80,7 +80,7 @@ export const RenderCard = ({
     );
   }
 
-  if (displayCard === "MemberCard") {
+  if (displayCard === "MemberCard" && (card as PayorCard).idCardType !== "mediflex") {
     const c = card as PayorCard;
     return (
       <Fragment key={index}>
