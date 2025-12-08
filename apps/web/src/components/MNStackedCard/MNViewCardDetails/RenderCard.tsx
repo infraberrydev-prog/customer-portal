@@ -39,7 +39,7 @@ export const RenderCard = ({
   const handleImageLoad = () => {
     renderImgOrientation(imgRef.current, setImageOrientation);
   };
-console.log("card: ", card);
+
   if (displayCard === "ReferralCard") {
     const c = card as ReferralCards;
     return (
