@@ -40,6 +40,7 @@ const defaultFormFields: TransactionForm = {
   billingInfoName: "",
   billingInfoEmailAddress: "",
   billingInfoAddress: "",
+  billingTin: "",
 };
 
 export const useTransactionFormStore = createWithEqualityFn<State>((set) => ({

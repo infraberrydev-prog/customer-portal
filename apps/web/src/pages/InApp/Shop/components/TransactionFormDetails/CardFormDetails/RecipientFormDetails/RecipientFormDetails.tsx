@@ -16,6 +16,7 @@ import "./RecipientFormDetails.scss";
 import { useFormContext, UseFormResetField, useWatch } from "react-hook-form";
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
+import { isEmpty } from "lodash";
 
 interface RecipientFormDetailsProps {
   isGift: boolean;
@@ -73,17 +74,20 @@ const RecipientFormDetails = ({
       ]
         .filter(Boolean)
         .join(" ");
+      const tin = authUser?.employmentInformation?.tinNumber || "";
 
       setFormFields({
         ...currentFields,
         billingInfoName: name,
         billingInfoEmailAddress: currentEmail,
         billingInfoAddress: fullAddress,
+        billingTin: tin,
       });
 
       resetField("billingInfoName", { defaultValue: name });
       resetField("billingInfoEmailAddress", { defaultValue: currentEmail });
       resetField("billingInfoAddress", { defaultValue: fullAddress });
+      resetField("billingTin", { defaultValue: tin });
     }
 
     if (!billToSelf && prev) {
@@ -93,11 +97,13 @@ const RecipientFormDetails = ({
         billingInfoName: "",
         billingInfoEmailAddress: "",
         billingInfoAddress: "",
+        billingTin: "",
       });
 
       resetField("billingInfoName", { defaultValue: "" });
       resetField("billingInfoEmailAddress", { defaultValue: "" });
       resetField("billingInfoAddress", { defaultValue: "" });
+      resetField("billingTin", { defaultValue: "" });
     }
 
     prevBillToSelfRef.current = billToSelf;
@@ -188,6 +194,26 @@ const RecipientFormDetails = ({
             className="recipient-data"
             value={
               isViewMode ? order.billingAddress : formFields.billingInfoAddress
+            }
+          />
+        )}
+        {isEditMode ? (
+          <MNFormInput
+            {...formProps.billingTinField}
+            disabled={billToSelf}
+            italicize={true}
+          />
+        ) : (
+          <MNKeyValuePair
+            keyText="Tax Identification Number"
+            value={
+              isViewMode
+                ? !isEmpty(order.billingTin)
+                  ? order.billingTin
+                  : "-"
+                : !isEmpty(formFields.billingTin)
+                  ? formFields.billingTin
+                  : "-"
             }
           />
         )}

@@ -210,6 +210,7 @@ const ActionBar = ({
       billingEmail: data.billingInfoEmailAddress,
       billingFullAddress: data.billingInfoAddress,
       createdBy: authUser?.profile?.id || "",
+      billingTin: data.billingTin,
     };
 
     createOrderMutation.mutate(payload);

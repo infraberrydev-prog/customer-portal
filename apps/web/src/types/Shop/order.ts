@@ -25,6 +25,7 @@ export interface Order {
   billingName: string;
   billingEmail: string;
   billingAddress: string;
+  billingTin?: string;
 }
 
 export interface GetOrderDataParams {
@@ -81,6 +82,7 @@ export interface CreateOrderRequest {
   billingEmail: string;
   billingFullAddress: string;
   createdBy: string;
+  billingTin?: string;
 }
 
 export interface CreateOrderResponse {

@@ -79,6 +79,9 @@
   .optional {
     color: #a3a7ab;
     margin-left: 4px;
+    &.italicize {
+      font-style: italic;
+    }
   }
   &.isSmallDevice {
     font-size: 12px;
