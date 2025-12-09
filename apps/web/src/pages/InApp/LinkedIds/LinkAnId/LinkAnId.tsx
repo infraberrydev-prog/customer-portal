@@ -78,7 +78,7 @@ const LinkAnId = () => {
       .filter(
         ([key]) =>
           !idCards.otherCards
-            ?.map((id) => id.type?.toLowerCase()) // filter out card if already linked
+            ?.map((id) => id.idType?.toLowerCase()) // filter out card if already linked
             .includes(key.toLowerCase())
       )
       .map(([key, value]) => {
