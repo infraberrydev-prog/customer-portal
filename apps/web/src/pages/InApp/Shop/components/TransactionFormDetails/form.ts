@@ -1,7 +1,12 @@
 import { MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormTextAreaProps } from "components/forms/MNFormTextArea/MNFormTextArea";
-import { emailValidateChars, emailValidation } from "utils/lib/common";
+import {
+  allowOnlyNumbers,
+  emailValidateChars,
+  emailValidation,
+  handlePasteOnlyNumbers,
+} from "utils/lib/common";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
@@ -156,7 +161,7 @@ export const getFormProps = () => {
     billingTinField: {
       label: FIELD_NAME_BILLING_TIN,
       name: "billingTin",
-      type: "number",
+      type: "text",
       placeholder: "Enter TIN",
       maxlength: 12,
       rules: {
@@ -166,6 +171,8 @@ export const getFormProps = () => {
           message: "TIN must contain numbers only.",
         },
       },
+      onKeyDown: allowOnlyNumbers,
+      onPaste: handlePasteOnlyNumbers,
       showOptionalMarker: true,
     } as MNFormInputProps,
   };
