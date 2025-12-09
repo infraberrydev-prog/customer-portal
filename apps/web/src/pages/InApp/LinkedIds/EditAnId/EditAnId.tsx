@@ -254,16 +254,6 @@ const EditAnId = () => {
         };
         const responseEditId = await memberEditLinkedId(payload);
         if (responseEditId && responseEditId.status.success) {
-          // handleRefetchUserData();
-          // queryClient.invalidateQueries({
-          //   queryKey: ["GET_MEMBER_LINK_ID_LIST"],
-          // });
-          // const updatedIdCardsData = await refetchMemberLinkedIdList();
-          // const updatedIdCards: StackCards = {
-          //   ...idCards,
-          //   otherCards: otherCardsData(updatedIdCardsData?.data?.data as iLinkedIdListResponse[]) || [],
-          // };
-          // setIdCards(updatedIdCards);
           await updateLinkedIds();
           showToast("success", {
             message: "Successfully updated a Linked ID!",
