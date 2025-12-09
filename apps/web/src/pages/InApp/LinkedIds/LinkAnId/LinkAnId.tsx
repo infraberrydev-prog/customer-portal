@@ -9,7 +9,7 @@ import { memberLinkNewId } from "services/memberManagement";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
-import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useUpdateLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 // import { useRouteAnimationStore } from "stores/navigation/animation";
@@ -55,8 +55,8 @@ interface iLinkAnIdForm {
 const LinkAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { handleRefetchUserData } = useInitAuthUser();
   const { authUser } = useAuthStore();
+  const { updateLinkedIds } = useUpdateLinkedIds();
 
   const useFormMethods = useForm<iLinkAnIdForm>({
     mode: "all",
@@ -186,7 +186,8 @@ const LinkAnId = () => {
             : "",
         });
         if (respAddNewId && respAddNewId.status.success) {
-          await handleRefetchUserData();
+          await updateLinkedIds();
+
           showDialog({
             dialogComponent: (
               <MemberLinkIdSuccessDialog

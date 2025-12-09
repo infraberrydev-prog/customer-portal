@@ -25,7 +25,7 @@ import { awsUploadPhotoToS3, fileToBase64 } from "utils/lib/common";
 import { useAuthStore } from "stores/global/auth";
 import { memberEditLinkedId } from "services/memberManagement";
 import { isEmpty } from "lodash";
-import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useUpdateLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFormsStore } from "stores/global/forms";
 import { AxiosError } from "axios";
 import {
@@ -54,7 +54,6 @@ interface iEditAnIdForm {
 
 const EditAnId = () => {
   const breakpoint = useBreakpoint();
-  const { handleRefetchUserData } = useInitAuthUser();
   const {
     memberEditIdDetails,
     linkedIDChangeOnProgress,
@@ -69,6 +68,7 @@ const EditAnId = () => {
   const { authUser } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { showDialog, hideDialog } = useMNDialogStore();
+  const { updateLinkedIds } = useUpdateLinkedIds();
   const { isBlocked, reset, proceed } = useNavigationBlocker(
     linkedIDChangeOnProgress
   );
@@ -85,19 +85,19 @@ const EditAnId = () => {
     defaultValues: {
       selectId: {
         value:
-          memberEditIdDetails?.type &&
-          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
-            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+          memberEditIdDetails?.idType &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.idType as validIdsType].id
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.idType as validIdsType].id
             : "",
         label:
-          memberEditIdDetails?.type &&
-          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name
-            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].name
+          memberEditIdDetails?.idType &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.idType as validIdsType].name
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.idType as validIdsType].name
             : "",
         key:
-          memberEditIdDetails?.type &&
-          VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
-            ? VALID_IDS_CONFIG[memberEditIdDetails?.type as validIdsType].id
+          memberEditIdDetails?.idType &&
+          VALID_IDS_CONFIG[memberEditIdDetails?.idType as validIdsType].id
+            ? VALID_IDS_CONFIG[memberEditIdDetails?.idType as validIdsType].id
             : "",
       },
       idNumber: memberEditIdDetails?.idNo ?? "",
@@ -254,7 +254,17 @@ const EditAnId = () => {
         };
         const responseEditId = await memberEditLinkedId(payload);
         if (responseEditId && responseEditId.status.success) {
-          handleRefetchUserData();
+          // handleRefetchUserData();
+          // queryClient.invalidateQueries({
+          //   queryKey: ["GET_MEMBER_LINK_ID_LIST"],
+          // });
+          // const updatedIdCardsData = await refetchMemberLinkedIdList();
+          // const updatedIdCards: StackCards = {
+          //   ...idCards,
+          //   otherCards: otherCardsData(updatedIdCardsData?.data?.data as iLinkedIdListResponse[]) || [],
+          // };
+          // setIdCards(updatedIdCards);
+          await updateLinkedIds();
           showToast("success", {
             message: "Successfully updated a Linked ID!",
           });
