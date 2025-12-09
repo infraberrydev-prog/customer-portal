@@ -16,6 +16,7 @@ import "./RecipientFormDetails.scss";
 import { useFormContext, UseFormResetField, useWatch } from "react-hook-form";
 import { useAuthStore } from "stores/global/auth";
 import { formatToTitleCase } from "utils/lib/common";
+import { isEmpty } from "lodash";
 
 interface RecipientFormDetailsProps {
   isGift: boolean;
@@ -204,11 +205,13 @@ const RecipientFormDetails = ({
           />
         ) : (
           <MNKeyValuePair
-            keyText="Tax Identificatin Number"
+            keyText="Tax Identification Number"
             value={
               isViewMode
                 ? order.billingTin
-                : formFields.billingTin
+                : !isEmpty(formFields.billingTin)
+                  ? formFields.billingTin
+                  : "-"
             }
           />
         )}

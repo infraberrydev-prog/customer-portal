@@ -156,11 +156,15 @@ export const getFormProps = () => {
     billingTinField: {
       label: FIELD_NAME_BILLING_TIN,
       name: "billingTin",
-      type: "text",
+      type: "number",
       placeholder: "Enter TIN",
       maxlength: 12,
       rules: {
-        maxLength: 12,
+        maxLength: { value: 12, message: "Maximum length is 12 digits." },
+        pattern: {
+          value: /^[0-9]+$/,
+          message: "TIN must contain numbers only.",
+        },
       },
       showOptionalMarker: true,
     } as MNFormInputProps,
