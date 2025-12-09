@@ -108,7 +108,6 @@ const OtherIds = () => {
         showToast("success", {
           message: "Successfully deleted a Linked ID!",
         });
-        setFormLoading(false);
       }
       hideDialog();
     } catch (error) {
@@ -126,6 +125,7 @@ const OtherIds = () => {
           hideCloseBtn: true 
         });
       }
+    } finally {
       setFormLoading(false);
     }
   };

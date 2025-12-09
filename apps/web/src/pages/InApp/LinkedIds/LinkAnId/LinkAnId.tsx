@@ -228,7 +228,7 @@ const LinkAnId = () => {
         });
       }
       setFormLoading(false);
-    }
+    }   // todo: imitate OtherIds.tsx to make use of finally in setFormLoading(false);
   };
 
   const watchSelectedID = watch("selectId");
