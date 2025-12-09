@@ -4,7 +4,7 @@ import { getMemberDependents } from "services/kpp/members";
 import { useMNDisplayError } from "./useMNDisplayError";
 
 export const useFetchDependentIds = () => {
-  const { authUser, isPrincipalAccount } = useAuthStore();
+  const { authUser, isDependentAccount } = useAuthStore();
 
   const { 
     refetch: refetchDependentIds,
@@ -21,7 +21,7 @@ export const useFetchDependentIds = () => {
       });
       return response;
     },
-    enabled: isPrincipalAccount,
+    enabled: !isDependentAccount,
     retry: 1,
   });
   
