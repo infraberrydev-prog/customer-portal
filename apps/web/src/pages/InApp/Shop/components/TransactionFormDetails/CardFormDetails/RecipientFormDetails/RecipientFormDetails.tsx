@@ -208,7 +208,9 @@ const RecipientFormDetails = ({
             keyText="Tax Identification Number"
             value={
               isViewMode
-                ? order.billingTin
+                ? !isEmpty(order.billingTin)
+                  ? order.billingTin
+                  : "-"
                 : !isEmpty(formFields.billingTin)
                   ? formFields.billingTin
                   : "-"
