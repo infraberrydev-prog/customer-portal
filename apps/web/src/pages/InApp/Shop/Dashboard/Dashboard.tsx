@@ -51,11 +51,21 @@ const Dashboard = () => {
         referrerCode
       );
 
-      const urls = [
-        ...(dataAllBrandName?.embedUrls || []),
-        ...(dataFilterByBrandName?.embedUrls || []),
-      ];
       const earlierExpireAt = dataFilterByBrandName?.expiresAt;
+      const urls = [...(dataAllBrandName?.embedUrls || [])];
+      const filterByBrandNameUrls = dataFilterByBrandName?.embedUrls || [];
+
+      // The URLs are not ordered according to the Figma design due to different filter data.
+      // This ensures the dashboard widgets are displayed in the following order:
+      // 1. MY_EARNINGS
+      // 2. KPI
+      // 3. REFERRALS_PER_PRODUCT --> included in DASHBOARD_IDS_WITH_BRAND_NAME_FILTER which has different filter
+      // 4. REFERRALS_LIST
+      if (!isEmpty(urls) && urls.length > 1) {
+        urls.splice(urls.length - 1, 0, ...filterByBrandNameUrls);
+      } else {
+        urls.push(...filterByBrandNameUrls);
+      }
 
       return { embedUrls: urls, expiresAt: earlierExpireAt };
     },
