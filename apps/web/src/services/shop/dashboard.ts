@@ -1,7 +1,7 @@
 import { doPost, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-import { ALL_DASHBOARD_IDS } from "types/Shop/dashboard";
+import { GetDashboardUrlsResponse } from "types/Shop/dashboard";
 
 export type QUERY_KEY_TYPE = "getDashboardUrls";
 export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
@@ -9,9 +9,10 @@ export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
 };
 
 export const getDashboardUrls = async (
-  authUserId: string,
-  defaultCatalog: string
-): Promise<{ embedUrls: string[]; expiresAt: Date } | null> => {
+  dashboardIds: string[],
+  referrerCode: string,
+  defaultCatalog?: string
+): Promise<GetDashboardUrlsResponse | null> => {
   const url = `${CUSTOMER_API_URL}/dashboards/generate`;
   const headers = await getRequestHeaders(
     true,
@@ -20,23 +21,28 @@ export const getDashboardUrls = async (
     CUSTOMER_API_URL
   );
 
+  const filters = [
+    {
+      table: "referral_items",
+      column: "referrer_code",
+      datatype: "text",
+      members: [referrerCode],
+    },
+  ];
+
+  if (defaultCatalog) {
+    filters.push({
+      table: "referral_items",
+      column: "brand_name",
+      datatype: "text",
+      members: [defaultCatalog],
+    });
+  }
+
   const data = {
-    dashboardIds: ALL_DASHBOARD_IDS,
+    dashboardIds,
     permissions: ["export"],
-    filters: [
-      {
-        table: "referral_items",
-        column: "referrer_code",
-        datatype: "text",
-        members: [authUserId],
-      },
-      {
-        table: "referral_items",
-        column: "brand_name",
-        datatype: "text",
-        members: [defaultCatalog],
-      },
-    ],
+    filters,
   };
 
   const response = await doPost({ url, headers, data });

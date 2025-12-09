@@ -63,7 +63,7 @@ export interface iVerifyMemberDetails {
 
 export interface iMemberProfile {
   id: string;
-  referrerCode: number;
+  referrerCode: string;
   status: MemberStatusType;
   statusDescription: string;
   cardInformation: iCardInformation;

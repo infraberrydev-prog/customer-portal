@@ -23,7 +23,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useReferralsStore } from "../store";
@@ -126,12 +126,19 @@ const Catalog = () => {
     showUnexpectedErrorMessage: true,
   });
 
-  const catalogs = catalogsResponse?.data.catalogs ?? [];
-  const firstCatalog = catalogs[0];
+  const catalogs = useMemo(
+    () => catalogsResponse?.data.catalogs ?? [],
+    [catalogsResponse?.data.catalogs]
+  );
+  const firstCatalog = catalogs.find((catalog) => catalog.isUnlocked);
   const hasResults = catalogs.length > 0;
 
   useEffect(() => {
-    if (catalogs.length > 0 && firstCatalog !== defaultCatalog) {
+    if (
+      catalogs.length > 0 &&
+      firstCatalog !== defaultCatalog &&
+      firstCatalog
+    ) {
       setDefaultCatalog(firstCatalog);
     }
   }, [catalogs, defaultCatalog, setDefaultCatalog]);
