@@ -11,6 +11,7 @@ import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
 import { useUpdateLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 // import { useRouteAnimationStore } from "stores/navigation/animation";
 import { AxiosError } from "axios";
@@ -56,6 +57,7 @@ const LinkAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
   const { authUser } = useAuthStore();
+  const { idCards } = useMemberCardStore();
   const { updateLinkedIds } = useUpdateLinkedIds();
 
   const useFormMethods = useForm<iLinkAnIdForm>({
@@ -75,7 +77,7 @@ const LinkAnId = () => {
     selectOptions: Object.entries(VALID_IDS_CONFIG)
       .filter(
         ([key]) =>
-          !authUser?.linkedIds
+          !idCards.otherCards
             ?.map((id) => id.type?.toLowerCase()) // filter out card if already linked
             .includes(key.toLowerCase())
       )
