@@ -111,3 +111,14 @@ export interface GetPaymentStatusParams {
 export interface GetPaymentStatusResponse {
   payment_status: string;
 }
+
+export interface RedeemVoucherParams {
+  code: string;
+  catalogId: number;
+  apiKey: string;
+}
+
+export interface RedeemVoucherResponse {
+  message: string;
+  code: number;
+}
