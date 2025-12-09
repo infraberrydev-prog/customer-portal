@@ -9,8 +9,9 @@ import { memberLinkNewId } from "services/memberManagement";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
-import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useUpdateLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 // import { useRouteAnimationStore } from "stores/navigation/animation";
 import { AxiosError } from "axios";
@@ -55,8 +56,9 @@ interface iLinkAnIdForm {
 const LinkAnId = () => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
-  const { handleRefetchUserData } = useInitAuthUser();
   const { authUser } = useAuthStore();
+  const { idCards } = useMemberCardStore();
+  const { updateLinkedIds } = useUpdateLinkedIds();
 
   const useFormMethods = useForm<iLinkAnIdForm>({
     mode: "all",
@@ -75,8 +77,8 @@ const LinkAnId = () => {
     selectOptions: Object.entries(VALID_IDS_CONFIG)
       .filter(
         ([key]) =>
-          !authUser?.linkedIds
-            ?.map((id) => id.type?.toLowerCase()) // filter out card if already linked
+          !idCards.otherCards
+            ?.map((id) => id.idType?.toLowerCase()) // filter out card if already linked
             .includes(key.toLowerCase())
       )
       .map(([key, value]) => {
@@ -186,7 +188,8 @@ const LinkAnId = () => {
             : "",
         });
         if (respAddNewId && respAddNewId.status.success) {
-          await handleRefetchUserData();
+          await updateLinkedIds();
+
           showDialog({
             dialogComponent: (
               <MemberLinkIdSuccessDialog
@@ -227,7 +230,7 @@ const LinkAnId = () => {
         });
       }
       setFormLoading(false);
-    }
+    }   // todo: imitate OtherIds.tsx to make use of finally in setFormLoading(false);
   };
 
   const watchSelectedID = watch("selectId");

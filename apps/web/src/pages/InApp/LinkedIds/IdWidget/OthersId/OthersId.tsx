@@ -9,13 +9,13 @@ import { isEmpty, compact, filter } from "lodash";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { MNButton } from "components/MNButton/MNButton";
 import { useAuthStore } from "stores/global/auth";
-import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useMemberEditIdStore } from "../../EditAnId/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useMNPagination } from "utils/hooks/useMNPagination";
 import { useHandleClickAddId } from "../useHandleClickAddId";
 import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
+import { useUpdateLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { memberDeleteLinkedId } from "services/memberManagement";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { OtherCards } from "pages/InApp/Home/EmployeeView/provider";
@@ -29,12 +29,14 @@ import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbn
 import MNPagination from "components/MNPagination/MNPagination";
 import WarningLogOut from "routes/WarningLogOut";
 import MNViewCardDetails from "components/MNStackedCard/MNViewCardDetails/MNViewCardDetails";
+import { useFormsStore } from "stores/global/forms";
 
 const OtherIds = () => {
   const { authUser } = useAuthStore();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { setMemberEditIdDetails } = useMemberEditIdStore();
-  const { handleRefetchUserData } = useInitAuthUser();
+  const { updateLinkedIds } = useUpdateLinkedIds();
+  const { setFormLoading } = useFormsStore();
   const { goTo } = useNavigateAnimation();
   const { idCards } = useMemberCardStore();
   const { otherCards = [] } = idCards || {};
@@ -92,19 +94,20 @@ const OtherIds = () => {
       hideCloseBtn: true,
     });
   };
-
+  
   const removeSelectedFile = async (linkedId: OtherCards) => {
+    setFormLoading(true);
     try {
       const response = await memberDeleteLinkedId({
         memberExternalID: authUser?.profile.id ?? "",
         idNumber: linkedId.idNo,
         idType: linkedId.idType,
       });
-      if (response.status.success) {
+      if (response.status.success) {        
+        await updateLinkedIds();
         showToast("success", {
           message: "Successfully deleted a Linked ID!",
         });
-        await handleRefetchUserData();
       }
       hideDialog();
     } catch (error) {
@@ -122,6 +125,8 @@ const OtherIds = () => {
           hideCloseBtn: true 
         });
       }
+    } finally {
+      setFormLoading(false);
     }
   };
 

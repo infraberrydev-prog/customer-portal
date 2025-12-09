@@ -1,9 +1,9 @@
-import { useBreakpoint } from "utils/global";
-import { MNButton } from "components/MNButton/MNButton";
-import { useMNDialogStore } from "components/MNDialog/store";
 import "./DeleteIdConfirmation.scss";
-import { InfoYellowCircleIcon } from "assets";
 import { IonLabel } from "@ionic/react";
+import { InfoYellowCircleIcon } from "assets";
+import { useBreakpoint } from "utils/global";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { MNButton } from "components/MNButton/MNButton";
 
 interface DeleteIdConfirmationProps {
   onConfirm?: () => void;
