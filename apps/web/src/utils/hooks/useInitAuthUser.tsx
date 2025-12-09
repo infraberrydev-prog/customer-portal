@@ -52,7 +52,7 @@ export const useInitAuthUser = () => {
     retry: 1,
   });
 
-  const { refetcMemberLinkedIdList } = useFetchLinkedIds(authUser?.profile?.id);
+  const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useMNDisplayError({
     error: errorUserProfile,
@@ -159,7 +159,7 @@ export const useInitAuthUser = () => {
 
   const handleRefetchUserData = () => {
     refetchUserProfile();
-    refetcMemberLinkedIdList();
+    refetchMemberLinkedIdList();
     // refetchKPPProfile(); // todo: enable this if KPP is okay
   };
   const handleCleanUp = () => {};

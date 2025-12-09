@@ -1,9 +1,24 @@
-import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import "./LinkAnId.scss";
-import MNBackButton from "components/MNBackButton/MNBackButton";
-import { getApiErrorMsg, useBreakpoint } from "utils/global";
+import { useMemo } from "react";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { IonIcon, IonLabel } from "@ionic/react";
 import { informationCircleOutline } from "ionicons/icons";
+import { isEmpty } from "lodash";
+import { awsUploadPhotoToS3, fileToBase64 } from "utils/lib/common";
+import { memberLinkNewId } from "services/memberManagement";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useAuthStore } from "stores/global/auth";
+import { useFormsStore } from "stores/global/forms";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
+// import { useRouteAnimationStore } from "stores/navigation/animation";
+import { AxiosError } from "axios";
+import { MNButton } from "components/MNButton/MNButton";
+import {
+  MNFormInput,
+  MNFormInputProps,
+} from "components/forms/MNFormInput/MNFormInput";
 import {
   MNFormSelectInput,
   MNFormSelectInputProps,
@@ -13,34 +28,19 @@ import {
   VALID_IDS_CONFIG,
   validIdsType,
 } from "types/Global/constants";
-import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import {
-  MNFormInput,
-  MNFormInputProps,
-} from "components/forms/MNFormInput/MNFormInput";
-import { useMNDialogStore } from "components/MNDialog/store";
-import ListOfValidIdsDialog from "../ListOfValidIdsDialog/ListOfValidIdsDialog";
-import { MNButton } from "components/MNButton/MNButton";
-import MemberLinkIdSuccessDialog from "../IdSuccessDialog/MemberLinkIdSuccessDialog";
-import MNFormFileInput, {
-  MNFormFileInputProps,
-} from "components/forms/MNFormFileInput/MNFormFileInput";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { awsUploadPhotoToS3, fileToBase64 } from "../../../../utils/lib/common";
-import { useAuthStore } from "../../../../stores/global/auth";
-import { memberLinkNewId } from "../../../../services/memberManagement";
-import { isEmpty } from "lodash";
-import { useInitAuthUser } from "../../../../utils/hooks/useInitAuthUser";
-import { useFormsStore } from "../../../../stores/global/forms";
-import { AxiosError } from "axios";
 import {
   DEFAULT_ID_MAX,
   getMaxLengthValidationMsg,
   ID_PATTERN,
-} from "../../../../utils/lib/validations";
-import { useMemo } from "react";
+} from "utils/lib/validations";
+import MNFormFileInput, {
+  MNFormFileInputProps,
+} from "components/forms/MNFormFileInput/MNFormFileInput";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
-// import { useRouteAnimationStore } from "../../../../stores/navigation/animation";
+import ListOfValidIdsDialog from "../ListOfValidIdsDialog/ListOfValidIdsDialog";
+import MemberLinkIdSuccessDialog from "../IdSuccessDialog/MemberLinkIdSuccessDialog";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNBackButton from "components/MNBackButton/MNBackButton";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -186,7 +186,7 @@ const LinkAnId = () => {
             : "",
         });
         if (respAddNewId && respAddNewId.status.success) {
-          handleRefetchUserData();
+          await handleRefetchUserData();
           showDialog({
             dialogComponent: (
               <MemberLinkIdSuccessDialog

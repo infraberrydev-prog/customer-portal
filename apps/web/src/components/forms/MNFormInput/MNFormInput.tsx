@@ -53,6 +53,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   noInputChckDescription?: string;
   prefix?: string;
   updateSwiperHeight?: () => void;
+  italicize?: boolean;
 }
 
 /**
@@ -91,6 +92,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
     noInputChckDescription,
     prefix,
     updateSwiperHeight,
+    italicize,
     ...remainingProps
   } = props;
 
@@ -180,7 +182,7 @@ export const MNFormInput = (props: MNFormInputProps) => {
                     showRequiredMarker ? (
                       <span className="required">*</span>
                     ) : showOptionalMarker ? (
-                      <span className="optional">(optional)</span>
+                      <span className={`optional ${italicize ? "italicize" : ""}`}>(Optional)</span>
                     ) : (
                       <></>
                     )}

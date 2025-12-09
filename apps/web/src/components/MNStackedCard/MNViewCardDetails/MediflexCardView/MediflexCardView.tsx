@@ -12,7 +12,7 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { APP_URL } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
-import PersonalInfo from "components/MNStackedCard/MNViewMemberCardDetails/CardFrontView/PersonalInfo";
+import PersonalInfo from "../PersonalInfo/PersonalInfo";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
 

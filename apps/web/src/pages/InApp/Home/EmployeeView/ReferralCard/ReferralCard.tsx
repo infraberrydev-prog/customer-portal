@@ -6,7 +6,7 @@ import { ReferralCards } from "../provider";
 
 const ReferralCard = ({ 
   data,
-  type="view",
+  type = "view",
 }: { 
   data: ReferralCards,
   type: "card" | "view",

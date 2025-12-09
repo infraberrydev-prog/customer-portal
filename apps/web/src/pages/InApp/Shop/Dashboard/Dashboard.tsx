@@ -5,6 +5,11 @@ import { useQuery } from "@tanstack/react-query";
 import { isEmpty } from "lodash";
 
 import { getDashboardUrls, QUERY_KEY } from "services/shop/dashboard";
+import {
+  ALL_DASHBOARD_IDS,
+  DASHBOARD_IDS_WITH_BRAND_NAME_FILTER,
+  GetDashboardUrlsResponse,
+} from "types/Shop/dashboard";
 
 import "./Dashboard.scss";
 import { useAuthStore } from "stores/global/auth";
@@ -26,17 +31,37 @@ const Dashboard = () => {
   };
 
   const { data, isLoading } = useQuery({
-    queryKey: [
-      QUERY_KEY.getDashboardUrls,
-      authUser?.profile.id,
-      defaultCatalog,
-    ],
-    queryFn: async () => {
-      if (!authUser?.profile.id) return null;
-      return getDashboardUrls(authUser.profile.id, defaultCatalog.name);
+    queryKey: [QUERY_KEY.getDashboardUrls, authUser?.profile?.referrerCode],
+    queryFn: async (): Promise<GetDashboardUrlsResponse | null> => {
+      const referrerCode = authUser?.profile?.referrerCode;
+      if (!referrerCode) return null;
+
+      // Dashboard with brand_name filter
+      // Context: Separate request and filter to ensure dashboards without brand/catalog filtering still display all data.
+      const dataFilterByBrandName = await getDashboardUrls(
+        DASHBOARD_IDS_WITH_BRAND_NAME_FILTER,
+        referrerCode,
+        defaultCatalog.name
+      );
+      // Dashboard without brand_name filter
+      const dataAllBrandName = await getDashboardUrls(
+        ALL_DASHBOARD_IDS.filter(
+          (id) => !DASHBOARD_IDS_WITH_BRAND_NAME_FILTER.includes(id)
+        ),
+        referrerCode
+      );
+
+      const urls = [
+        ...(dataAllBrandName?.embedUrls || []),
+        ...(dataFilterByBrandName?.embedUrls || []),
+      ];
+      const earlierExpireAt = dataFilterByBrandName?.expiresAt;
+
+      return { embedUrls: urls, expiresAt: earlierExpireAt };
     },
     enabled: !!authUser?.profile.id && !!defaultCatalog.name,
     retry: 1,
+    refetchOnWindowFocus: false,
   });
 
   useEffect(() => {

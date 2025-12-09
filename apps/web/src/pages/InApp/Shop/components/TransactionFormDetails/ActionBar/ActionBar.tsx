@@ -1,4 +1,4 @@
-import { IonLabel } from "@ionic/react";
+import { IonImg, IonLabel } from "@ionic/react";
 import { UseFormHandleSubmit } from "react-hook-form";
 import { shallow } from "zustand/shallow";
 
@@ -14,12 +14,16 @@ import CancelConfirmationDialog from "../CancelConfirmationDialog/CancelConfirma
 import { TransactionForm } from "../form";
 import { useTransactionFormStore } from "../transactionFormStore";
 
+import qrphImg from "assets/qrph.png";
 import "./ActionBar.scss";
 import { useAuthStore } from "stores/global/auth";
 import { createOrder } from "services/shop/order";
 import { useFormsStore } from "stores/global/forms";
 import { useMutation } from "@tanstack/react-query";
-import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import {
+  ErrCallBackFnParams,
+  useMNDisplayError,
+} from "utils/hooks/useMNDisplayError";
 import { CreateOrderRequest, CreateOrderResponse } from "types/Shop/order";
 import { updateProductQuantity } from "services/shop/bag";
 import { UpdateProductQuantityParams } from "types/Shop/bag";
@@ -51,7 +55,6 @@ const ActionBar = ({
     mode,
     orderCatalog,
     quantities,
-    paymentDetails,
     setFormFields,
     cleanUpStore,
   ] = useTransactionFormStore(
@@ -62,7 +65,6 @@ const ActionBar = ({
       store.mode,
       store.orderCatalog,
       store.quantities,
-      store.paymentDetails,
       store.setFormFields,
       store.cleanUpStore,
     ],
@@ -72,8 +74,6 @@ const ActionBar = ({
 
   const isSummary = mode === "summary";
   const isView = mode === "view";
-  const paymentData = paymentDetails?.data[0];
-  const paymentDataDetails = paymentData?.payments[0];
 
   const updateQuantityMutation = useMutation({
     mutationFn: (payload: UpdateProductQuantityParams) =>
@@ -109,30 +109,13 @@ const ActionBar = ({
   const navigateToCheckout = (
     amount: number | undefined | null,
     referenceNumber: string | undefined | null
-    // TODO: Uncomment once the QRPH has finalized
-    // qrCode: string | undefined | null
   ) => {
     const amountParam = String(amount ?? 0);
     const refParam = referenceNumber || "";
-    // TODO: Uncomment once the QRPH has finalized
-    // const qrParam = qrCode || "";
 
-    // TODO: Uncomment once the QRPH has finalized
-    // const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
-    //   amountParam
-    // )}&ref=${encodeURIComponent(refParam)}&qr=${encodeURIComponent(qrParam)}`;
-
-    // TODO: Remove once the QRPH has finalized
-    // Instead of qr, set catalog's payor code in order to display only the bank details of metro dental for metro dental products only
-    const catalog =
-      (isSummary
-        ? orderCatalog?.catalogs?.[0]?.catalog_name
-        : order?.catalog) ?? "";
     const url = `${ROUTES_URL.shop.checkout}?amount=${encodeURIComponent(
       amountParam
-    )}&ref=${encodeURIComponent(refParam)}&catalog=${encodeURIComponent(
-      catalog
-    )}`;
+    )}&ref=${encodeURIComponent(refParam)}`;
 
     cleanUpStore();
     goTo(url);
@@ -155,17 +138,19 @@ const ActionBar = ({
       const response = data as ExtendedResponse;
       const responseAmount =
         typeof response.amount === "number" ? response.amount : totalAmount;
-      navigateToCheckout(
-        responseAmount,
-        response.reference_number
-        // TODO: Uncomment once the QRPH has finalized
-        // response.sbc_qr_response?.qrcode
-      );
+      navigateToCheckout(responseAmount, response.reference_number);
     },
     onSettled: () => {
       setFormLoading(false);
     },
   });
+
+  const refreshContentAfterCancel = () => {
+    hideDialog();
+    queryClient.invalidateQueries({
+      queryKey: ["historyDetail", order.referenceNumber],
+    });
+  };
 
   const cancelTransactionMutation = useMutation({
     mutationFn: ({ id }: { id: number }) => cancelTransaction({ id }),
@@ -174,10 +159,7 @@ const ActionBar = ({
         message: "Referral successfully cancelled",
         hideIcon: true,
       });
-      hideDialog();
-      queryClient.invalidateQueries({
-        queryKey: ["historyDetail", order.referenceNumber],
-      });
+      refreshContentAfterCancel();
     },
     onSettled: () => {
       setFormLoading(false);
@@ -194,6 +176,21 @@ const ActionBar = ({
       createOrderMutation.error ||
       updateQuantityMutation.error ||
       cancelTransactionMutation.error,
+
+    showUnexpectedErrorMessage: cancelTransactionMutation.isError,
+
+    callBackFn: (params?: ErrCallBackFnParams) => {
+      if (cancelTransactionMutation.isError) {
+        if (
+          params?.msg ===
+          "Cannot cancel a transaction that has already been completed."
+        ) {
+          refreshContentAfterCancel();
+          return;
+        }
+        hideDialog();
+      }
+    },
   });
 
   const submitCallback = async (data: TransactionForm) => {
@@ -213,6 +210,7 @@ const ActionBar = ({
       billingEmail: data.billingInfoEmailAddress,
       billingFullAddress: data.billingInfoAddress,
       createdBy: authUser?.profile?.id || "",
+      billingTin: data.billingTin,
     };
 
     createOrderMutation.mutate(payload);
@@ -232,12 +230,7 @@ const ActionBar = ({
   };
 
   const handlePendingContinuePayment = () => {
-    navigateToCheckout(
-      paymentDataDetails?.amount,
-      paymentData?.reference_number
-      // TODO: Uncomment once the QRPH has finalized
-      // paymentDataDetails?.qrcode
-    );
+    navigateToCheckout(order?.totalPrice, order?.referenceNumber);
   };
 
   return (
@@ -317,14 +310,13 @@ const ActionBar = ({
         </div>
       </div>
 
-      {/* TODO: Uncomment once the QRPH has finalized */}
-      {/* <div className="mn-flex row item-center gap-16">
+      <div className="mn-flex row item-center gap-16">
         <IonImg src={qrphImg} />
         <IonLabel className={`mn-key-text info ${breakpoint}`}>
           A QR code will be generated. Open your bank or e-wallet app, scan the
           code, and complete your payment.
         </IonLabel>
-      </div> */}
+      </div>
     </div>
   );
 };

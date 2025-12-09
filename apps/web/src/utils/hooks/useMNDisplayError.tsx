@@ -6,14 +6,20 @@ import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { iApiResponse } from "types/Global/global";
 
+export interface ErrCallBackFnParams {
+  status?: number | null;
+  msg?: string;
+}
+
 interface AxiosLikeError extends Error {
   response?: { status?: number; data?: unknown };
   status?: number;
 }
+
 interface iuseMNDisplayError {
   isError: boolean;
   error: AxiosLikeError | null;
-  callBackFn?: () => void;
+  callBackFn?: (params?: ErrCallBackFnParams) => void;
   showUnexpectedErrorMessage?: boolean;
 }
 
@@ -43,6 +49,11 @@ export const useMNDisplayError = ({
         error?.status || // fetch-style
         null;
 
+      const msg =
+        (error as AxiosError<iApiResponse>)?.response?.data?.status?.message ||
+        error?.message ||
+        "Something went wrong. Please try again.";
+
       if (status === 440) {
         showDialog({
           dialogComponent: (
@@ -54,11 +65,8 @@ export const useMNDisplayError = ({
           hideCloseBtn: true,
         });
       } else if (showUnexpectedErrorMessage) {
-        const msg = (error as AxiosError<iApiResponse>)?.response?.data?.status
-          ?.message;
         showToast("error", {
-          message:
-            msg || error?.message || "Something went wrong. Please try again.",
+          message: msg,
         });
       }
       // TODO: Handle error code properly as some of the http code should not be displayed to the user
@@ -68,7 +76,7 @@ export const useMNDisplayError = ({
       //     hideIcon: true,
       //   });
       // }
-      if (callBackFn) callBackFn();
+      if (callBackFn) callBackFn({ status, msg });
     }
   }, [isError, error]);
 };

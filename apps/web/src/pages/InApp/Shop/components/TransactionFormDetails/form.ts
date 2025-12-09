@@ -23,6 +23,7 @@ export interface TransactionForm {
   billingInfoName: string;
   billingInfoEmailAddress: string;
   billingInfoAddress: string;
+  billingTin?: string;
 }
 
 export const FIELD_NAME_FULL_NAME = "Full Name";
@@ -31,6 +32,7 @@ export const FIELD_NAME_MESSAGE_TO_RECIPIENT = "Message";
 export const FIELD_NAME_BILLING_INFO_NAME = "Name";
 export const FIELD_NAME_BILLING_INFO_EMAIL_ADDRESS = "Email Address";
 export const FIELD_NAME_BILLING_INFO_ADDRESS = "Address";
+export const FIELD_NAME_BILLING_TIN = "Tax Identification Number";
 
 export const getFormProps = () => {
   const namValidators = InputValidators.alphaWithCustomSymbols(".,'-");
@@ -150,5 +152,21 @@ export const getFormProps = () => {
       showRequiredMarker: true,
       optionalLabel: "(Optional)",
     } as MNFormTextAreaProps,
+
+    billingTinField: {
+      label: FIELD_NAME_BILLING_TIN,
+      name: "billingTin",
+      type: "number",
+      placeholder: "Enter TIN",
+      maxlength: 12,
+      rules: {
+        maxLength: { value: 12, message: "Maximum length is 12 digits." },
+        pattern: {
+          value: /^[0-9]+$/,
+          message: "TIN must contain numbers only.",
+        },
+      },
+      showOptionalMarker: true,
+    } as MNFormInputProps,
   };
 };

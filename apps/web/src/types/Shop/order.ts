@@ -25,6 +25,7 @@ export interface Order {
   billingName: string;
   billingEmail: string;
   billingAddress: string;
+  billingTin?: string;
 }
 
 export interface GetOrderDataParams {
@@ -81,6 +82,7 @@ export interface CreateOrderRequest {
   billingEmail: string;
   billingFullAddress: string;
   createdBy: string;
+  billingTin?: string;
 }
 
 export interface CreateOrderResponse {
@@ -88,6 +90,7 @@ export interface CreateOrderResponse {
   reference_number: string;
   status_id: number;
   products: unknown[];
+  // 📝 sbc_qr_response: Unused, but kept here in case it’s needed in the future, since the BE includes it in the response payload.
   sbc_qr_response: {
     responseCode: string;
     responseMessage: string;
@@ -102,3 +105,22 @@ export type DisplayProduct = {
   unitPrice: number;
   quantity: number;
 };
+
+export interface GetPaymentStatusParams {
+  referenceNumber: string;
+}
+
+export interface GetPaymentStatusResponse {
+  payment_status: string;
+}
+
+export interface RedeemVoucherParams {
+  code: string;
+  catalogId: number;
+  apiKey: string;
+}
+
+export interface RedeemVoucherResponse {
+  message: string;
+  code: number;
+}
