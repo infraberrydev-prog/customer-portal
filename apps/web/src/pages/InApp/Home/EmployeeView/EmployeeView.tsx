@@ -25,16 +25,9 @@ import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
 import { 
-  StackCards, 
-  referralCardsData, 
-  mediflexCardData, 
-  payorCardsData, 
-  mediflexCardDependentData, 
-  payorCardsDependentData, 
-  otherCardsData, 
+  StackCards,
   MemberCards
 } from "./provider";
-import { iMediflexIdInfo, AuthUser } from "types/User/users";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
@@ -95,14 +88,14 @@ const EmployeeView = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
-  const { idCards, setIdCards } = useMemberCardStore();
+  const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
 
   const memberId = authUser?.profile?.id;
-  const { resDigitalId, refetchUserProfile } = useFetchDigitalIds();
-  const { dependentIds, refetchDependentIds } = useFetchDependentIds();
-  const { memberLinkedIdListData, refetchMemberLinkedIdList } = useFetchLinkedIds();
+  const { refetchUserProfile } = useFetchDigitalIds();
+  const { refetchDependentIds } = useFetchDependentIds();
+  const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useEffect(() => {
     if (!memberId) return;
@@ -116,41 +109,12 @@ const EmployeeView = () => {
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {
-    const mediflex = resDigitalId && [resDigitalId.mediflexId] || [];
-    const payors = resDigitalId && resDigitalId.payorId || [];
-    const referral = resDigitalId && resDigitalId.authRepId || [];
-    const dependentMediflex = dependentIds && dependentIds.mediflexId || [];
-    const dependentPayor = dependentIds && dependentIds.payorId || [];
-    const others = memberLinkedIdListData && memberLinkedIdListData.data || [];
-
-    const memberCardData = {
-      mediflexCard: mediflexCardData(
-        mediflex as iMediflexIdInfo[] ?? [], 
-        authUser as AuthUser
-      ),
-      payorCard: payorCardsData(payors) ?? [],
-    };
-
-    const memberCardDependentsData = {
-      mediflexCard: mediflexCardDependentData(dependentMediflex) ?? [],
-      payorCard: payorCardsDependentData(dependentPayor) ?? [],
-    };
-
     const fullStack: StackCards = {
-      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
-      memberCards: memberCardData,
+      ...idCards,
       dependentCards: {} as MemberCards,
-      otherCards: otherCardsData(others) || [],
     };
-
-    const idCards: StackCards = {
-      ...fullStack,
-      dependentCards: memberCardDependentsData || [],
-    };
-
     setStackCards(fullStack);
-    setIdCards(idCards);
-  }, [resDigitalId, dependentIds, memberLinkedIdListData]);
+  }, [idCards])
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -165,7 +129,7 @@ const EmployeeView = () => {
         </div>
         <div className="card-container">
           <div className="card-stacks-container">
-            {!stackCards  ? (
+            {!stackCards ? (
               <IonSpinner name="crescent"></IonSpinner>
             ) : (
               <MNStackedCard cards={stackCards} />

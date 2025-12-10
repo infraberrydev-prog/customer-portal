@@ -6,6 +6,8 @@ import TransactionFormDetails from "../components/TransactionFormDetails/Transac
 import "./TransactionDetails.scss";
 import { shallow } from "zustand/shallow";
 import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
+import { usePageStore } from "stores/global/page";
+import { useEffect } from "react";
 
 /**
  * This page component displays order form.
@@ -13,10 +15,17 @@ import { useTransactionFormStore } from "../components/TransactionFormDetails/tr
  */
 const TransactionDetails = () => {
   const { id } = useParams();
+  const { pageRef } = usePageStore();
   const [setMode, mode] = useTransactionFormStore(
     (store) => [store.setMode, store.mode],
     shallow
-  );
+  );  
+
+  useEffect(() => {
+    if (pageRef && pageRef.current) {
+      pageRef.current.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [mode]);
 
   return (
     <MNPageNavAnimation>
