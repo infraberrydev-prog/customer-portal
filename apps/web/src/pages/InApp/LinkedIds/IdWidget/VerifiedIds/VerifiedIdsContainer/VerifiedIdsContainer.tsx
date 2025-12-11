@@ -148,7 +148,12 @@ const VerifiedIdsContainer = ({
       <div className="verified-ids-details-contents">
         <MNKeyValuePair
           keyText={"Date Verified"}
-          value={"01-NOV-2025"}    // awaiting BE adjustment
+          value={dayjs(card.catalog.dateIssued).isValid()
+            ? dayjs(card.catalog.dateIssued)
+                .format(DEFAULT_DATE_FORMAT)
+                .toUpperCase()
+            : "-"
+          }
         />
       </div>
     </div>
