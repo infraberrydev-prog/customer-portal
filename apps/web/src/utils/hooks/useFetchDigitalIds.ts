@@ -4,12 +4,19 @@ import { getDigitalId } from "services/auth";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
-import { mediflexCardData, payorCardsData, ReferralCards, referralCardsData, StackCards } from "pages/InApp/Home/EmployeeView/provider";
+import { 
+  MediflexCard, 
+  mediflexCardData, 
+  PayorCard, 
+  payorCardsData, 
+  ReferralCards, 
+  referralCardsData
+} from "pages/InApp/Home/EmployeeView/provider";
 import { AuthUser, iMediflexIdInfo } from "types/User/users";
 
 export const useFetchDigitalIds = () => {
   const { authUser, setAuthMultiplePolicy } = useAuthStore();
-  const { idCards, setIdCards } = useMemberCardStore();
+  const { setIdCards } = useMemberCardStore();
 
   const {
     refetch: refetchUserProfile,
@@ -30,17 +37,15 @@ export const useFetchDigitalIds = () => {
           mediflexCard: mediflexCardData(
             [resp?.data?.mediflexId] as iMediflexIdInfo[], 
             authUser as AuthUser
-          ),
-          payorCard: payorCardsData(resp?.data?.payorId) ?? [],
+          ) as MediflexCard[],
+          payorCard: payorCardsData(resp?.data?.payorId) as PayorCard[] ?? [],
         };
-        const linkedIdCards: StackCards = {
-          ...idCards,
+        setIdCards({
           referralCards: referralCardsData(
             resp?.data?.authRepId as ReferralCards[], 
             memberCardData.mediflexCard[0].nameOnCard) || [],
           memberCards: memberCardData,
-        };
-        setIdCards(linkedIdCards);
+        });
       }
       return resp.data;
     },

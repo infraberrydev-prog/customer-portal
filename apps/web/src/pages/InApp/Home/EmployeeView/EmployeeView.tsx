@@ -110,8 +110,10 @@ const EmployeeView = () => {
 
   useEffect(() => {
     const fullStack: StackCards = {
-      ...idCards,
+      referralCards: idCards.referralCards,
+      memberCards: idCards.memberCards,
       dependentCards: {} as MemberCards,
+      otherCards: idCards.otherCards,
     };
     setStackCards(fullStack);
   }, [idCards])

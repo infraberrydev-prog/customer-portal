@@ -3,11 +3,11 @@ import { useAuthStore } from "stores/global/auth";
 import { getMemberDependents } from "services/kpp/members";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
-import { mediflexCardDependentData, payorCardsDependentData, StackCards } from "pages/InApp/Home/EmployeeView/provider";
+import { mediflexCardDependentData, payorCardsDependentData } from "pages/InApp/Home/EmployeeView/provider";
 
 export const useFetchDependentIds = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
-  const { idCards, setIdCards } = useMemberCardStore();
+  const { setIdCards } = useMemberCardStore();
 
   const { 
     refetch: refetchDependentIds,
@@ -27,11 +27,9 @@ export const useFetchDependentIds = () => {
           mediflexCard: mediflexCardDependentData(response.mediflexId) ?? [],
           payorCard: payorCardsDependentData(response.payorId) ?? [],
         };
-        const linkedIdCards: StackCards = {
-          ...idCards,
+        setIdCards({
           dependentCards: memberCardDependentsData || [],
-        };
-        setIdCards(linkedIdCards);
+        });
         return response;
       }
     },

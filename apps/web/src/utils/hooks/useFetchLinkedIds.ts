@@ -4,12 +4,12 @@ import { isEmpty } from "lodash";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
-import { otherCardsData, StackCards } from "pages/InApp/Home/EmployeeView/provider";
+import { OtherCards, otherCardsData } from "pages/InApp/Home/EmployeeView/provider";
 import { queryClient } from "routes/RouterQuery";
 
 export const useFetchLinkedIds = () => {
   const { authUser } = useAuthStore();
-  const { idCards, setIdCards } = useMemberCardStore();
+  const { setIdCards } = useMemberCardStore();
 
   const {
     refetch: refetchMemberLinkedIdList,
@@ -28,11 +28,9 @@ export const useFetchLinkedIds = () => {
         displayPerPage: 10,
       });
       if (resp && resp.data) {
-        const linkedIdCards: StackCards = {
-          ...idCards,
-          otherCards: otherCardsData(resp.data) || [],
-        };
-        setIdCards(linkedIdCards);
+        setIdCards({
+          otherCards: otherCardsData(resp.data) as OtherCards[] || [],
+        });
       }
       return resp;
     },

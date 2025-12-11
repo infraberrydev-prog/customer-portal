@@ -118,6 +118,7 @@ export interface ReferralCards {
     id: number;
     name: string;
     description: string;
+    dateIssued: string;
   };
   type: CardTypes;
 }
