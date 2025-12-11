@@ -226,32 +226,24 @@ For example:
     })) as NewCard[] || [];
   }
 ```
-2. EmployeeView.tsx (and apply similarly to PayorView.tsx)
+2. useFetchNewCard.tsx
 ```
-  ...
-  const { respNewCard, refetchRespNewCard } = useFetchNewCard();    // create separate hook for API call
-  ...
-  useEffect(() => {
-    const newCard = respNewCard && respNewCard.data || [];            // sample API response
-    ...
-    // revise fullStack ONLY if the new card type should be shown in the home page stack
-    const fullStack: StackCards = {
-      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
-      memberCards: memberCardData,
-      dependentCards: {} as MemberCards,
-      otherCards: otherCardsData(others) || [],
-      newCards: newCardData(newCard) || [],       // render new card component to stack
-    };
-    // revise idCards
-    const idCards: StackCards = {
-      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
-      memberCards: memberCardData,
-      dependentCards: memberCardDependentsData,
-      otherCards: otherCardsData(others) || [],
-      newCards: newCardData(newCard) || [],       // render new card component for consumption on other pages
-    };
-    ...
-  })
+  // note: New file for API call
+  export const useFetchNewCard = () => {
+    const {...} = useQuery({
+      queryKey: ...,
+      queryFn: async () => {
+        const response = await ...
+        if (response) {
+          setIdCards({
+            newCards: response.data || [],
+          });
+          return response;
+        }
+      },
+      ...
+    });
+  }
 
 ```
 3. MNStackCard.tsx

@@ -7,7 +7,7 @@ import "./TransactionDetails.scss";
 import { shallow } from "zustand/shallow";
 import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
 import { usePageStore } from "stores/global/page";
-import { useEffect } from "react";
+import { useScrollToTop } from "utils/hooks/useScrollToTop";
 
 /**
  * This page component displays order form.
@@ -21,11 +21,7 @@ const TransactionDetails = () => {
     shallow
   );  
 
-  useEffect(() => {
-    if (pageRef && pageRef.current) {
-      pageRef.current.scrollTo({ top: 0, behavior: "instant" });
-    }
-  }, [mode]);
+  useScrollToTop(pageRef, mode);
 
   return (
     <MNPageNavAnimation>
