@@ -2,7 +2,7 @@ import { isEmpty } from "lodash";
 import {
   IS_DEMO,
   IS_DEMO_HAS_CODE,
-  // SUB_DOMAINS_SLUGS_CONFIG,
+  SUB_DOMAINS_SLUGS_CONFIG,
 } from "types/Global/constants";
 
 interface SubdomainValidatorReturn {
@@ -28,13 +28,12 @@ export const useSubdomainValidator = (): SubdomainValidatorReturn => {
   let hostNamePrefix =
     urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
   // let hostNamePrefix = "dev-pacific-cross-customer";  // for testing subdomain
+  // let hostNamePrefix = "uat-oona-insurance-customer";  // for testing subdomain
   if (IS_DEMO && !IS_DEMO_HAS_CODE)
     hostNamePrefix = "uat-oona-insurance-customer";
 
-  // const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
-  // const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
-  const validSubDomain = true;
-  hostNamePrefix = "uat-oona-insurance-customer";
+  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
+  const validSubDomain = keyValue.some((slug) => urlHostname.includes(slug));
 
   return {
     validSubDomain,
