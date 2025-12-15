@@ -16,18 +16,20 @@ import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useAuthStore } from "stores/global/auth";
 import { useReimbursementTableStore } from "./ReimbursementTableStore";
-import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import {
+  MemberDataForm,
+  useMediflexData,
+} from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import {
   DEFAULT_MAX,
   DEFAULT_REGEX_SEARCH_VALIDATION,
 } from "utils/lib/validations";
 import { getReimburementList } from "services/payors";
 import { iReimbursementList } from "types/Reimbursement/Reimbursement";
-import { ReimbursementViewColumns } from "./Columns";
 import MNDataTable from "components/Table/MNDataTable/MNDataTable";
-import MNDataTableFilterV2, { 
-  iCategoryType 
-}  from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
+import MNDataTableFilterV2, {
+  iCategoryType,
+} from "components/Table/MNDataTableFilterV2/MNDataTableFilterV2";
 import {
   allowAlphaNumericWithSymbols,
   formatToTitleCase,
@@ -40,6 +42,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MNPagination from "components/MNPagination/MNPagination";
 import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import { getReimbursementViewColumns } from "./Columns";
 
 dayjs.extend(utc);
 
@@ -81,7 +84,7 @@ const claimType = [
         label: `Emergency`,
         name: "emergency",
         className: "ion-no-padding ion-no-margin",
-      },      
+      },
       {
         label: `Maternity`,
         name: "maternity",
@@ -161,12 +164,8 @@ const statusType = [
 ] as iCategoryType[];
 
 const ReimbursementTable = () => {
-  const { 
-    dataTable, 
-    handleSetTableData, 
-    handleSetSearchValue, 
-    searchValue 
-  } = useMNTableUtil();
+  const { dataTable, handleSetTableData, handleSetSearchValue, searchValue } =
+    useMNTableUtil();
   const {
     page,
     handleSetTotalPages,
@@ -181,15 +180,22 @@ const ReimbursementTable = () => {
   const breakpoint = useBreakpoint();
   const isMobile = breakpoint !== "laptop";
   const { goTo } = useNavigateAnimation();
-  const { authUser, userAllowedUrls } = useAuthStore();
+  const { authUser, userAllowedUrls, authMultiplePolicy } = useAuthStore();
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
-  const { 
-    setSelectedFilters, 
-    setSelectedSort, 
-    selectedSort, 
-    selectedFilters 
-  } = useReimbursementTableStore();
+  const { setSelectedFilters, setSelectedSort, selectedSort, selectedFilters } =
+    useReimbursementTableStore();
   const mediflexData = useMediflexData() as MemberDataForm;
+
+  const showUsdColumn =
+    authMultiplePolicy?.some((policy) =>
+      policy.payorId?.some((payor) =>
+        payor.benefitsInformation?.plan.description
+          ?.toUpperCase()
+          .includes("USD")
+      )
+    ) ?? false;
+
+  const ReimbursementViewColumns = getReimbursementViewColumns(showUsdColumn);
 
   const renderNoResults = (
     <>
