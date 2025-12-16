@@ -7,12 +7,7 @@ import { MediflexWatermark, MedilinkSmallLogo } from "assets/index";
 import { isEmpty } from "lodash";
 import { isPlanCancelled } from "utils/lib/planUtils";
 import { PayorCard } from "pages/InApp/Home/EmployeeView/provider";
-import {
-  checkCurrency,
-  formatCardNumber,
-  formatToTitleCase,
-  maskNumber,
-} from "utils/lib/common";
+import { formatCardNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
 import { IS_DEMO, APP_URL } from "types/Global/constants";
@@ -21,13 +16,17 @@ import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
 import { useBreakpoint } from "utils/global";
 
-const PayorCardView = ({ card }: { card: PayorCard }) => {
+const PayorCardView = ({
+  card,
+}:{
+  card: PayorCard,
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const breakpoint = useBreakpoint();
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
-
+  
   const frontView = (
     <>
       <div className={`mn-vcd-card-front ${breakpoint}`}>
@@ -77,7 +76,9 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
               size={200}
             ></QRCodeSVG>
           </div>
-          <IonLabel className="mn-vcd-title">Member Information</IonLabel>
+          <IonLabel className="mn-vcd-title">
+            Member Information
+          </IonLabel>
           <div className="mn-flex fields">
             <div className="col-6">
               <KeyValuePair keyText="Gender" value={card.gender || "--"} />
@@ -91,7 +92,9 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
           </div>
         </div>
         <div className="mn-vcd-body">
-          <IonLabel className="mn-vcd-title">Benefits Information</IonLabel>
+          <IonLabel className="mn-vcd-title">
+            Benefits Information
+          </IonLabel>
           {card.idCardType.toLowerCase() === "oona" || IS_DEMO ? (
             <>
               <div className="mn-flex wrap fields">
@@ -148,7 +151,7 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
                 <div className={`col-6 ${breakpoint} max-coverage-limit`}>
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={checkCurrency(card.maximumCoverageLimit)}
+                    value={card.maximumCoverageLimit ?? "-"}
                   />
                 </div>
               </div>
@@ -234,7 +237,11 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={checkCurrency(card?.maximumCoverageLimit)}
+                    value={
+                      card.maximumCoverageLimit
+                        ? `${card.maximumCoverageLimit?.toString() ?? ""}`
+                        : "-"
+                    }
                   />
                 </div>
               </div>
@@ -255,9 +262,10 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
                     keyText="Organization Name"
                     className="no-ellipsis"
                     value={
-                      card.accountType === "Principal"
+                      card.accountType === "Principal" 
                         ? card.nameOnCard
-                        : card.principalName || "-"
+                        : card.principalName
+                      || "-"
                     }
                   />
                 </div>

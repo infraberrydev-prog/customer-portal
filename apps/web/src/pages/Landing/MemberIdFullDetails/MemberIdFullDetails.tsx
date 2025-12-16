@@ -30,7 +30,6 @@ import {
   maskNumber,
   formatCardNumber,
   formatToTitleCase,
-  checkCurrency,
 } from "../../../utils/lib/common";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
@@ -250,9 +249,14 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Maximum Coverage Limit"
-                                  value={checkCurrency(
-                                    dependentData?.max_coverage_limit
-                                  )}
+                                  value={
+                                    dependentData?.max_coverage_limit !==
+                                      undefined &&
+                                    dependentData?.max_coverage_limit !== null
+                                      ? // TODO: PHILG-5225 - BE should give currency
+                                        dependentData.max_coverage_limit
+                                      : "N/A"
+                                  }
                                 />
                               </div>
                             )}
@@ -283,9 +287,13 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="col-6">
                                 <KeyValuePair
                                   keyText="Maximum Coverage Limit"
-                                  value={checkCurrency(
-                                    dependentData?.max_coverage_limit
-                                  )}
+                                  value={
+                                    dependentData?.max_coverage_limit !==
+                                      undefined &&
+                                    dependentData?.max_coverage_limit !== null
+                                      ? dependentData.max_coverage_limit
+                                      : "N/A"
+                                  }
                                 />
                               </div>
                             )}

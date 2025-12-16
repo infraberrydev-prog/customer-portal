@@ -66,34 +66,14 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     ),
   },
   {
-    accessorKey: "phpAmount",
-    header: "Amount in PHP",
+    accessorKey: "amount",
+    header: "Amount",
     enableSorting: false,
     cell: ({ row }: CustomRow<iReimbursementList>) => (
       <div>
         <IonLabel>
           {row.original.amount
-            ? `₱${Number(row.original.amount).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}`
-            : "-"}
-        </IonLabel>
-      </div>
-    ),
-  },
-  {
-    accessorKey: "usdAmount",
-    header: "Amount in USD",
-    enableSorting: false,
-    cell: ({ row }: CustomRow<iReimbursementList>) => (
-      <div>
-        <IonLabel>
-          {row.original.amount
-            ? `$${Number(row.original.amount).toLocaleString("en-US", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2,
-              })}`
+            ? `₱${Number(row.original.amount).toLocaleString()}`
             : "-"}
         </IonLabel>
       </div>
