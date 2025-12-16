@@ -135,11 +135,7 @@ const Catalog = () => {
   const hasResults = catalogs.length > 0;
 
   useEffect(() => {
-    if (
-      catalogs.length > 0 &&
-      firstUnlockedCatalog !== defaultCatalog &&
-      firstUnlockedCatalog
-    ) {
+    if (catalogs.length > 0 && firstUnlockedCatalog !== defaultCatalog) {
       const tempDefaultCatalog = isEmpty(firstUnlockedCatalog)
         ? catalogs[0]
         : firstUnlockedCatalog;
