@@ -29,6 +29,7 @@ import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useReferralsStore } from "../store";
 import { useSelectedBrandStore } from "./Brands/store";
 import { useLocation } from "react-router-dom";
+import { isEmpty } from "lodash";
 
 const statusType = [
   {
@@ -130,16 +131,19 @@ const Catalog = () => {
     () => catalogsResponse?.data.catalogs ?? [],
     [catalogsResponse?.data.catalogs]
   );
-  const firstCatalog = catalogs.find((catalog) => catalog.isUnlocked);
+  const firstUnlockedCatalog = catalogs.find((catalog) => catalog.isUnlocked);
   const hasResults = catalogs.length > 0;
 
   useEffect(() => {
     if (
       catalogs.length > 0 &&
-      firstCatalog !== defaultCatalog &&
-      firstCatalog
+      firstUnlockedCatalog !== defaultCatalog &&
+      firstUnlockedCatalog
     ) {
-      setDefaultCatalog(firstCatalog);
+      const tempDefaultCatalog = isEmpty(firstUnlockedCatalog)
+        ? catalogs[0]
+        : firstUnlockedCatalog;
+      setDefaultCatalog(tempDefaultCatalog);
     }
   }, [catalogs, defaultCatalog, setDefaultCatalog]);
 
