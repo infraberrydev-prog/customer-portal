@@ -160,10 +160,8 @@ const ReimbursementRequestSummary = ({
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
         // payorCode: authUser?.accountDetails?.payor?.code || "",
-        payorCode:
-          (authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type) || "",
-        payorName:
-          (authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type) || "",
+        payorCode: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
         // note: ^ BE needs to adjust appConfig response instead
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
@@ -206,10 +204,8 @@ const ReimbursementRequestSummary = ({
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
-        payorCode:
-          (authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type) || "",
-        payorName:
-          (authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type) || "",
+        payorCode: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
         // note: ^ BE needs to adjust appConfig response instead
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,

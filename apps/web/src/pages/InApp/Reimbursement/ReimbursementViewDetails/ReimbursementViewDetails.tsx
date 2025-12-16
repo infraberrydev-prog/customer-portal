@@ -12,7 +12,7 @@ import { useParams } from "react-router-dom";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import dayjs from "dayjs";
-import { formatCurrency, formatToTitleCase } from "utils/lib/common";
+import { formatToTitleCase } from "utils/lib/common";
 import { DEFAULT_DATE_TIME_FORMAT } from "utils/lib/validations";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
@@ -71,9 +71,7 @@ const ReimbursementViewDetails: React.FC = () => {
       {!isLoading && !isRefetching ? (
         <div className={`reimbursement-details-page ${breakpoint}`}>
           <MNBackButton label="Back" />
-          <div
-            className={`reimbursement-details-container ${breakpoint} mn-flex column gap-16`}
-          >
+          <div className={`reimbursement-details-container ${breakpoint} mn-flex column gap-16`}>
             <div className="mn-flex column gap-8">
               <div className="mn-flex row wrap items-center gap-8">
                 <IonLabel className="reimbursement-details-form-title mn-font-lg bold">
@@ -83,9 +81,7 @@ const ReimbursementViewDetails: React.FC = () => {
                   {`#${id}`}
                 </IonLabel>
               </div>
-              <div
-                className={`mn-status-container ${reimbursementData?.status.toLowerCase()}`}
-              >
+              <div className={`mn-status-container ${reimbursementData?.status.toLowerCase()}`}>
                 {reimbursementData?.status}
               </div>
             </div>
@@ -112,8 +108,7 @@ const ReimbursementViewDetails: React.FC = () => {
               </IonLabel>
             </div> */}
               <MNAccordionWrapper title="Requestor" defaultOpen={true}>
-                <div
-                  className={`reimbursement-view-details-container-content mn-flex column 
+                <div className={`reimbursement-view-details-container-content mn-flex column 
                                 ${isMobile ? "gap-8" : "gap-16"}`}
                 >
                   <MNKeyValuePair
@@ -147,28 +142,17 @@ const ReimbursementViewDetails: React.FC = () => {
                   defaultOpen={false}
                 >
                   <div className="mn-flex column gap-8">
-                    <div className={`mn-flex ${isMobile && "gap-32"}`}>
-                      <MNKeyValuePair
-                        keyText="Amount in PHP"
-                        className="no-ellipsis"
-                        value={formatCurrency(
-                          String(reimbursementData.amount),
-                          false,
-                          reimbursementData.currencyCode
-                        )}
-                        useCustomStyle
-                      />
-                      <MNKeyValuePair
-                        keyText="Amount in USD"
-                        className="no-ellipsis"
-                        value={formatCurrency(
-                          String(reimbursementData.amountForeign),
-                          false,
-                          reimbursementData.currencyCodeForeign || "USD"
-                        )}
-                        useCustomStyle
-                      />
-                    </div>
+                    <MNKeyValuePair
+                      keyText="Amount"
+                      className="no-ellipsis"
+                      value={`₱ ${Number(
+                        reimbursementData.amount
+                      ).toLocaleString("en-US", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}`}
+                      useCustomStyle
+                    />
                     <MNKeyValuePair
                       keyText="Reference Number"
                       className="no-ellipsis"
@@ -176,7 +160,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                     <MNKeyValuePair
-                      keyText="Date and Time"
+                      keyText = "Date and Time"
                       className="no-ellipsis"
                       value={dayjs(reimbursementData.dateUpdated)
                         .format(DEFAULT_DATE_TIME_FORMAT)
@@ -191,14 +175,8 @@ const ReimbursementViewDetails: React.FC = () => {
                 title="Member Information"
                 defaultOpen={false}
               >
-                <div
-                  className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}
-                >
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="First Name"
                       className="no-ellipsis"
@@ -240,9 +218,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       />
                     )}
                   </div>
-                  <div
-                    className={isMobile ? "mn-flex gap-32" : "member-info-row"}
-                  >
+                  <div className={isMobile ? "mn-flex gap-32" : "member-info-row"}>
                     {isMobile && (
                       <MNKeyValuePair
                         keyText="Extension / Suffix"
@@ -291,14 +267,8 @@ const ReimbursementViewDetails: React.FC = () => {
                 </div>
               </MNAccordionWrapper>
               <MNAccordionWrapper title="Card Information" defaultOpen={false}>
-                <div
-                  className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}
-                >
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Policy Number"
                       className="no-ellipsis"
@@ -318,11 +288,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                   </div>
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText={isOona ? "Plan" : "Plan Type"}
                       className="no-ellipsis"
@@ -342,11 +308,7 @@ const ReimbursementViewDetails: React.FC = () => {
                       useCustomStyle
                     />
                   </div>
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Mobile Number"
                       className="no-ellipsis"
@@ -371,14 +333,8 @@ const ReimbursementViewDetails: React.FC = () => {
                 </div>
               </MNAccordionWrapper>
               <MNAccordionWrapper title="Bank Information" defaultOpen={false}>
-                <div
-                  className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}
-                >
-                  <div
-                    className={
-                      isMobile ? "mn-flex column gap-8" : "member-info-row"
-                    }
-                  >
+                <div className={`mn-flex column ${isMobile ? "gap-8" : "gap-16"}`}>
+                  <div className={isMobile ? "mn-flex column gap-8" : "member-info-row"}>
                     <MNKeyValuePair
                       keyText="Bank Name"
                       className="no-ellipsis bank-custom"
