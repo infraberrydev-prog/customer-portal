@@ -8,8 +8,8 @@ import { isEmpty } from "lodash";
 import { isPlanCancelled } from "utils/lib/planUtils";
 import { PayorCard } from "pages/InApp/Home/EmployeeView/provider";
 import {
+  checkCurrency,
   formatCardNumber,
-  formatDynamicCurrency,
   formatToTitleCase,
   maskNumber,
 } from "utils/lib/common";
@@ -148,7 +148,7 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
                 <div className={`col-6 ${breakpoint} max-coverage-limit`}>
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={formatDynamicCurrency(card.maximumCoverageLimit)}
+                    value={checkCurrency(card.maximumCoverageLimit)}
                   />
                 </div>
               </div>
@@ -234,7 +234,7 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={formatDynamicCurrency(card?.maximumCoverageLimit)}
+                    value={checkCurrency(card?.maximumCoverageLimit)}
                   />
                 </div>
               </div>

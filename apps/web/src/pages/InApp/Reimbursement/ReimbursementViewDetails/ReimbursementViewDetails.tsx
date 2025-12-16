@@ -12,7 +12,7 @@ import { useParams } from "react-router-dom";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import dayjs from "dayjs";
-import { formatCurrency, formatToTitleCase } from "utils/lib/common";
+import { formatToTitleCase } from "utils/lib/common";
 import { DEFAULT_DATE_TIME_FORMAT } from "utils/lib/validations";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 
@@ -151,21 +151,25 @@ const ReimbursementViewDetails: React.FC = () => {
                       <MNKeyValuePair
                         keyText="Amount in PHP"
                         className="no-ellipsis"
-                        value={formatCurrency(
-                          String(reimbursementData.amount),
-                          false,
-                          reimbursementData.currencyCode
-                        )}
+                        value={`₱ ${Number(
+                          // to be updated once api is updated
+                          reimbursementData.amount
+                        ).toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}`}
                         useCustomStyle
                       />
                       <MNKeyValuePair
                         keyText="Amount in USD"
                         className="no-ellipsis"
-                        value={formatCurrency(
-                          String(reimbursementData.amountForeign),
-                          false,
-                          reimbursementData.currencyCodeForeign || "USD"
-                        )}
+                        value={`$ ${Number(
+                          // to be updated once api is updated
+                          reimbursementData.amount
+                        ).toLocaleString("en-US", {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}`}
                         useCustomStyle
                       />
                     </div>

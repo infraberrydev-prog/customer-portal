@@ -25,10 +25,7 @@ export interface iReimbursementList {
   dateOfRequest: string;
   dateOfAvailment: string;
   status: string;
-  currencyCode: string;
-  amount: string;
-  currencyCodeForeign: string;
-  amountForeign: string;
+  amount: number;
 }
 
 export interface iReimbursementResponse {
