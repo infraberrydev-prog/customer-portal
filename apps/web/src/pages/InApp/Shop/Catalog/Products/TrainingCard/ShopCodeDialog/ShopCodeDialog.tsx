@@ -18,6 +18,7 @@ import { useFormsStore } from "stores/global/forms";
 import { isEmpty } from "lodash";
 import { createCodePattern } from "utils/lib/validations/codeInput";
 import { queryClient } from "routes/RouterQuery";
+import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 
 export interface ShopCode {
   shopCode: string;
@@ -31,12 +32,15 @@ const ShopCodeDialog = () => {
   const { selectedBrand, setTrainingRequested, setIsUnlocked } =
     useSelectedBrandStore();
 
+  const { refetchUserProfile } = useInitAuthUser();
+
   const useFormMethods = useForm<ShopCode>({
     mode: "all",
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, formState, watch, setError, clearErrors } = useFormMethods;
+  const { handleSubmit, formState, watch, setError, clearErrors } =
+    useFormMethods;
   const watchForms = watch();
   const isValid = watchForms.shopCode;
 
@@ -67,8 +71,9 @@ const ShopCodeDialog = () => {
 
   const unlockProductListMutation = useMutation({
     mutationFn: unlockProductList,
-    onSuccess: (data) => {
+    onSuccess: async (data) => {
       if (data?.status?.success) {
+        await refetchUserProfile();
         setIsUnlocked(true);
         showToast("success", {
           message: "Catalog successfully unlocked.",
