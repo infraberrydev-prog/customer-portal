@@ -33,8 +33,7 @@ const Dashboard = () => {
   const { data, isLoading } = useQuery({
     queryKey: [QUERY_KEY.getDashboardUrls, authUser?.profile?.referrerCode],
     queryFn: async (): Promise<GetDashboardUrlsResponse | null> => {
-      const referrerCode = authUser?.profile?.referrerCode;
-      if (!referrerCode) return null;
+      const referrerCode = authUser?.profile?.referrerCode ?? "";
 
       // Dashboard with brand_name filter
       // Context: Separate request and filter to ensure dashboards without brand/catalog filtering still display all data.
