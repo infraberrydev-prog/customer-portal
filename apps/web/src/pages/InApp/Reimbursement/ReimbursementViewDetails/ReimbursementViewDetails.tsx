@@ -15,6 +15,7 @@ import dayjs from "dayjs";
 import { formatCurrency, formatToTitleCase } from "utils/lib/common";
 import { DEFAULT_DATE_TIME_FORMAT } from "utils/lib/validations";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { isEmpty } from "lodash";
 
 const ReimbursementViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -39,6 +40,11 @@ const ReimbursementViewDetails: React.FC = () => {
     },
     retry: 0,
   });
+
+  const showUsdAmount =
+    reimbursementData?.currencyCodeForeign === "USD" &&
+    !isEmpty(reimbursementData?.currencyCodeForeign) &&
+    !isEmpty(reimbursementData?.amountForeign);
 
   useMNDisplayError({
     isError,
@@ -158,16 +164,18 @@ const ReimbursementViewDetails: React.FC = () => {
                         )}
                         useCustomStyle
                       />
-                      <MNKeyValuePair
-                        keyText="Amount in USD"
-                        className="no-ellipsis"
-                        value={formatCurrency(
-                          String(reimbursementData.amountForeign),
-                          false,
-                          reimbursementData.currencyCodeForeign || "USD"
-                        )}
-                        useCustomStyle
-                      />
+                      {showUsdAmount && (
+                        <MNKeyValuePair
+                          keyText="Amount in USD"
+                          className="no-ellipsis"
+                          value={formatCurrency(
+                            String(reimbursementData.amountForeign),
+                            false,
+                            reimbursementData.currencyCodeForeign || "USD"
+                          )}
+                          useCustomStyle
+                        />
+                      )}
                     </div>
                     <MNKeyValuePair
                       keyText="Reference Number"
