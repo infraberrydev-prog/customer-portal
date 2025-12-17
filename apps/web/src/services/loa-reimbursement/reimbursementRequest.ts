@@ -81,7 +81,10 @@ export interface viewReimbursementResponse {
   remarks: string;
   dateUpdated: string;
   reimbursementExternalId: string;
+  currencyCode: string;
   amount: string;
+  currencyCodeForeign: string;
+  amountForeign: string;
   principalDependentInfo: {
     requestor: {
       name: string;
@@ -102,7 +105,7 @@ export interface viewReimbursementResponse {
         code: string;
         description: string;
         addOn: string;
-      }
+      };
       accountType: string;
       principalAccount: string;
       mobileNumber: string;
@@ -159,7 +162,7 @@ export const sendReimbursementRequest = async ({
     code: string;
     description: string;
     addOn: string;
-  }
+  };
   accountType: string;
   mobileNumber: string;
   emailAddress: string;
@@ -299,10 +302,9 @@ export const getReimbursementRequiredDocs = async ({
   coverage,
   payorName,
 }: {
-  coverage: string,
-  payorName: string,
+  coverage: string;
+  payorName: string;
 }): Promise<ReimbursementRequiredDocuments> => {
-
   const url = `${USER_API_URL}/reimbursement/get-required-docs`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
   const data = { coverage, payorName };

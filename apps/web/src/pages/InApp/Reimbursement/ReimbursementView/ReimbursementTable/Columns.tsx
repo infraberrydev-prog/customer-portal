@@ -7,9 +7,11 @@ import {
 import { iReimbursementList } from "types/Reimbursement/Reimbursement";
 import dayjs from "dayjs";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { formatToTitleCase } from "utils/lib/common";
+import { formatCurrency, formatToTitleCase } from "utils/lib/common";
 
-export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
+export const getReimbursementViewColumns = (
+  showUsdColumn: boolean
+): CustomColumnDef<iReimbursementList>[] => [
   {
     accessorKey: "memberName",
     header: "Member Name",
@@ -20,14 +22,14 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
         <div>
           <IonLabel
             className="mn-redirect-link"
-            onClick={() => {
+            onClick={() =>
               goTo(
                 ROUTES_URL.reimbursement.viewDetails.replace(
                   ":id",
                   row.original.reimbursementId.toString()
                 )
-              );
-            }}
+              )
+            }
           >
             {formatToTitleCase(row.original.memberName)}
           </IonLabel>
@@ -66,20 +68,6 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     ),
   },
   {
-    accessorKey: "amount",
-    header: "Amount",
-    enableSorting: false,
-    cell: ({ row }: CustomRow<iReimbursementList>) => (
-      <div>
-        <IonLabel>
-          {row.original.amount
-            ? `₱${Number(row.original.amount).toLocaleString()}`
-            : "-"}
-        </IonLabel>
-      </div>
-    ),
-  },
-  {
     accessorKey: "dateOfRequest",
     header: "Date of Request",
     enableSorting: false,
@@ -93,21 +81,21 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
       </div>
     ),
   },
-  // {
-  //   accessorKey: "dateOfAvailment",
-  //   header: "Date of Availment",
-  //   enableSorting: false,
-  //   cell: ({ row }: CustomRow<iReimbursementList>) => (
-  //     <div>
-  //       {/* <IonLabel>{row.original.dateOfAvailment}</IonLabel> */}
-  //       <IonLabel>
-  //         {dayjs(row.original.dateOfAvailment)
-  //           .format("YYYY-MMM-DD")
-  //           .toUpperCase()}
-  //       </IonLabel>
-  //     </div>
-  //   ),
-  // },
+  //   {
+  //     accessorKey: "dateOfAvailment",
+  //     header: "Date of Availment",
+  //     enableSorting: false,
+  //     cell: ({ row }: CustomRow<iReimbursementList>) => (
+  //       <div>
+  //         {/* <IonLabel>{row.original.dateOfAvailment}</IonLabel> */}
+  //         <IonLabel>
+  //           {dayjs(row.original.dateOfAvailment)
+  //             .format("YYYY-MMM-DD")
+  //             .toUpperCase()}
+  //         </IonLabel>
+  //       </div>
+  //     ),
+  //   },
   {
     accessorKey: "status",
     header: "Status",
@@ -115,11 +103,47 @@ export const ReimbursementViewColumns: CustomColumnDef<iReimbursementList>[] = [
     cell: ({ row }: CustomRow<iReimbursementList>) => (
       <div>
         <IonLabel
-          className={`mn-status-container ${row.original.status.toLocaleLowerCase()}`}
+          className={`mn-status-container ${row.original.status.toLowerCase()}`}
         >
           {row.original.status}
         </IonLabel>
       </div>
     ),
   },
+  {
+    accessorKey: "phpAmount",
+    header: "Amount in PHP",
+    enableSorting: false,
+    cell: ({ row }: CustomRow<iReimbursementList>) => (
+      <div>
+        <IonLabel>
+          {formatCurrency(
+            String(row.original.amount),
+            false,
+            row.original.currencyCode
+          )}
+        </IonLabel>
+      </div>
+    ),
+  },
+  ...(showUsdColumn
+    ? [
+        {
+          accessorKey: "usdAmount",
+          header: "Amount in USD",
+          enableSorting: false,
+          cell: ({ row }: CustomRow<iReimbursementList>) => (
+            <div>
+              <IonLabel>
+                {formatCurrency(
+                  String(row.original.amountForeign),
+                  false,
+                  row.original.currencyCodeForeign || "USD"
+                )}
+              </IonLabel>
+            </div>
+          ),
+        },
+      ]
+    : []),
 ];
