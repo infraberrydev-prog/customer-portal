@@ -2,10 +2,12 @@ import "./EmploymentInfoWidget.scss";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { useAuthStore } from "stores/global/auth";
 import { formatTINnumber } from "../../../../../utils/lib/common";
+import { useWindowSize } from "react-use";
 
 const EmploymentInfoWidget = () => {
   const { authUser } = useAuthStore();
-
+  const { width } = useWindowSize();
+  const isDefaultScreenSize = width >= 1652 && width <= 1967;
   return (
     <div className={`mn-flex column gap-8 mn-card card-padding-24`}>
       <div className="employment-widget mn-flex column gap-16">
@@ -24,7 +26,7 @@ const EmploymentInfoWidget = () => {
             value={authUser?.employmentInformation?.dateHired}
           />
           {/* Do not remove: Empty element to match responsive layout */}
-          <MNKeyValuePair keyText="" value={" "} />
+          {isDefaultScreenSize && <MNKeyValuePair keyText="" value={" "} />}
 
           <MNKeyValuePair
             keyText="Work Email Address"
