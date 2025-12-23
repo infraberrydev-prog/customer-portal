@@ -28,7 +28,7 @@
       top: 15%;
       transform: none;
     }
-    
+
     .referral-card-container,
     .mediflex-card-container,
     .payor-card-content {
@@ -37,12 +37,12 @@
       height: 150px;
       border-radius: 10px;
       transition: top 0.3s ease, z-index 0.3s ease;
-  
+
       &.stack-card {
         top: 0;
       }
     }
-  
+
     .mediflex-card-container {
       display: flex;
       flex-direction: column;
@@ -87,11 +87,11 @@
           &::part(image) {
             object-fit: unset;
             min-width: 0;
-            width: 200px;
+            // width: 200px; // Temp fix
           }
         }
       }
-  
+
       &.stack-card {
         top: 0;
       }
