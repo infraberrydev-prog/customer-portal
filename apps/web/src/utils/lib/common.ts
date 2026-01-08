@@ -11,6 +11,8 @@ import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../types/Global/global";
+import { DEFAULT_DATE_FORMAT } from "./validations";
+import dayjs from "dayjs";
 
 const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
 const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
@@ -400,6 +402,15 @@ export function formatToTitleCaseExtensionName(
 export const formatCardNumberSpace = (cardNumber: string): string => {
   const cleaned = cardNumber.replace(/\D/g, "");
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
+};
+
+export const formatValidDate = (
+  date?: string | Date | null,
+  format = DEFAULT_DATE_FORMAT
+): string => {
+  return dayjs(date).isValid() || !isEmpty(date)
+    ? dayjs(date).format(format).toUpperCase()
+    : "-";
 };
 
 /**----------MAPPING RELATED----------*/

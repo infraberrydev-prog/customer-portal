@@ -3,7 +3,7 @@ import { IonLabel } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import { isEmpty } from "lodash";
 import { useBreakpoint } from "utils/global";
-import { formatCardNumberSpace, formatToTitleCase } from "utils/lib/common";
+import { formatCardNumberSpace, formatToTitleCase, formatValidDate } from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import { MediflexCard, OtherCards, PayorCard, ReferralCards } from "pages/InApp/Home/EmployeeView/provider";
@@ -148,12 +148,7 @@ const VerifiedIdsContainer = ({
       <div className="verified-ids-details-contents">
         <MNKeyValuePair
           keyText={"Date Verified"}
-          value={dayjs(card.catalog.dateIssued).isValid()
-            ? dayjs(card.catalog.dateIssued)
-                .format(DEFAULT_DATE_FORMAT)
-                .toUpperCase()
-            : "-"
-          }
+          value={formatValidDate(card.catalog.dateIssued)}
         />
       </div>
     </div>
