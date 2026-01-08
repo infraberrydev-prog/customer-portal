@@ -21,7 +21,7 @@ const TransactionDetails = () => {
     shallow
   );  
 
-  useScrollToTop(pageRef, mode);
+  useScrollToTop(pageRef, mode, false);
 
   return (
     <MNPageNavAnimation>
