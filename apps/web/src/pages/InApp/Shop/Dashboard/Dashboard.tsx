@@ -31,7 +31,11 @@ const Dashboard = () => {
   };
 
   const { data, isLoading } = useQuery({
-    queryKey: [QUERY_KEY.getDashboardUrls, authUser?.profile?.referrerCode],
+    queryKey: [
+      QUERY_KEY.getDashboardUrls,
+      authUser?.profile?.referrerCode,
+      defaultCatalog.name,
+    ],
     queryFn: async (): Promise<GetDashboardUrlsResponse | null> => {
       const referrerCode = authUser?.profile?.referrerCode ?? "";
 
@@ -68,7 +72,7 @@ const Dashboard = () => {
 
       return { embedUrls: urls, expiresAt: earlierExpireAt };
     },
-    enabled: !!authUser?.profile.id && !!defaultCatalog.name,
+    enabled: !!authUser?.profile?.referrerCode && !!defaultCatalog.name,
     retry: 1,
     refetchOnWindowFocus: false,
   });
