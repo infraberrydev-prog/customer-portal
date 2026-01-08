@@ -42,12 +42,7 @@ const VerifiedIdsContainer = ({
         />
         <MNKeyValuePair
           keyText="Date Verified"
-          value={dayjs(card.dateVerified).isValid()
-            ? dayjs(card.dateVerified)
-                .format(DEFAULT_DATE_FORMAT)
-                .toUpperCase()
-            : "-"
-          }
+          value={formatValidDate(card.dateVerified)}
         />
       </div>
     </div>

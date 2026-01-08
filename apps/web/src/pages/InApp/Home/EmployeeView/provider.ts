@@ -165,6 +165,7 @@ export const referralCardsData = (
         id: r.catalog.id,
         name: r.catalog.name,
         description: r.catalog.description,
+        dateIssued: r.catalog.dateIssued,
       },
       type: "ReferralCard",
     })) as ReferralCards[]) || []
