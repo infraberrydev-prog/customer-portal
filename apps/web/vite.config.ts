@@ -16,7 +16,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     plugins: [
       react(),
-      legacy({ polyfills: false }),
+      legacy({ polyfills: false, modernTargets: "defaults" }),
       svgr(),
       license({
         thirdParty: {
