@@ -188,15 +188,17 @@ const PayorView = () => {
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {
+    if (!idCards?.memberCards) return;
+    
     const fullStack: StackCards = {
       // referralCards: idCards.referralCards,
       referralCards: [],
       memberCards: {
         mediflexCard: [],
-        payorCard: idCards.memberCards.payorCard,
+        payorCard: idCards.memberCards.payorCard ?? [],
       },
       dependentCards: {} as MemberCards,
-      otherCards: idCards.otherCards,
+      otherCards: idCards.otherCards ?? [],
     };
     setStackCards(fullStack);
   }, [idCards])

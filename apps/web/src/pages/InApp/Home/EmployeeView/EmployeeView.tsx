@@ -109,11 +109,13 @@ const EmployeeView = () => {
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {
+    if (!idCards?.memberCards) return;
+    
     const fullStack: StackCards = {
-      referralCards: idCards.referralCards,
+      referralCards: idCards.referralCards ?? [],
       memberCards: idCards.memberCards,
       dependentCards: {} as MemberCards,
-      otherCards: idCards.otherCards,
+      otherCards: idCards.otherCards ?? [],
     };
     setStackCards(fullStack);
   }, [idCards])
