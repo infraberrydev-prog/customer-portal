@@ -42,7 +42,8 @@ const ViewProductList = ({
         >
           {!isEmpty(product.imageUrl) ? (
             <div className="product-img-wrapper">
-              <IonImg 
+              <img 
+                key={product.id}
                 src={isValidImageUrl(product.imageUrl) ? product.imageUrl : NoProductImg}
                 className="product-img" 
               />
