@@ -11,9 +11,6 @@ services:
       - CHOKIDAR_USEPOLLING=true
     networks:
       - local
-    volumes:
-      - "./apps/web:/app"
-      - "/app/node_modules"
 networks:
   local:
     driver: bridge
