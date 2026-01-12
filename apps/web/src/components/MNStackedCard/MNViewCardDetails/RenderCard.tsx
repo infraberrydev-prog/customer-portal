@@ -67,9 +67,9 @@ export const RenderCard = ({
               nameOnCard: c.nameOnCard,
               cardNumber: c.cardNumber,
               accountType: displayCard,
-              cardLogo: c.cardAsset.logo,
-              cardBackground: c.cardAsset.background,
-              cardWatermark: c.cardAsset.watermark,
+              cardLogo: c.cardAssets.logo,
+              cardBackground: c.cardAssets.background,
+              cardWatermark: c.cardAssets.watermark,
               employmentCompany: c.employmentCompany,
             }}
             mode="widget"

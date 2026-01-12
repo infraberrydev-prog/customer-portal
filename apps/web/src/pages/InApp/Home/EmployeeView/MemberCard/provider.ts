@@ -133,9 +133,9 @@ export const useMediflexData = () => {
       orgAddress: "", // waiting for BE adjustment
       authorizedESig: authUser?.account?.authorizedESignUrl,
       authorizedSignatory: authUser?.account?.authorizedSignatory,
-      cardLogo: authMultiplePolicy[0].mediflexId.cardLogo, // to change mapping
-      cardBackground: authMultiplePolicy[0].mediflexId.cardBackground, // to change mapping
-      cardWatermark: authUser?.account?.watermarkLogoUrl, // to change mapping
+      cardLogo: authMultiplePolicy[0].mediflexId.cardAssets.logo, // to change mapping
+      cardBackground: authMultiplePolicy[0].mediflexId.cardAssets.background, // to change mapping
+      cardWatermark: authMultiplePolicy[0].mediflexId.cardAssets.watermark, // to change mapping
       emergencyName: authUser?.emergencyContact?.name,
       emergencyAddress: authUser?.emergencyContact?.address,
       emergencyMobileNumber: authUser?.emergencyContact?.contactNumber,
@@ -162,9 +162,9 @@ export const usePayorData = (): MemberDataForm[] => {
       dateOfBirth: payor?.memberInfo?.dateOfBirth,
       eSign: "",
       accountNumber: "",
-      cardLogo: payor.cardLogo, // to change mapping
-      cardBackground: payor.cardBackground, // to change mapping
-      cardWatermark: "", // to change mapping
+      cardLogo: payor.cardAssets.logo, // to change mapping
+      cardBackground: payor.cardAssets.background, // to change mapping
+      cardWatermark: payor.cardAssets.watermark || "", // to change mapping
       dateCreated: payor.dateIssued,
       dateVerified: payor.dateIssued,
       isVerified: true,

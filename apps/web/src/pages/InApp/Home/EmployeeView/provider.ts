@@ -65,7 +65,7 @@ export interface MediflexCard {
   authorizedSignatory: string;
   accountName?: string;
   accountNumber?: string;
-  cardAsset: CardAsset;
+  cardAssets: CardAsset;
   emergencyName: string;
   emergencyAddress: string;
   emergencyMobileNumber: string;
@@ -111,8 +111,7 @@ export interface ReferralCards {
   payor: {
     code: string;
     name: string;
-    cardBackground: string;
-    cardLogo: string;
+    cardAssets: CardAsset;
   };
   catalog: {
     id: number;
@@ -158,8 +157,14 @@ export const referralCardsData = (
       payor: {
         code: r.payor.code,
         name: nameOnCard,
-        cardBackground: r.payor.cardBackground,
-        cardLogo: r.payor.cardLogo,
+        cardAssets: {
+          background: r.payor.cardAssets.background === null || r.payor.cardAssets.background === ""
+            ? r.payor.cardAssets.watermark 
+            : r.payor.cardAssets.background,  // temporary to work on old data
+          logo: r.payor.cardAssets.logo,
+          watermark: r.payor.cardAssets.watermark,
+          thumbnail: r.payor.cardAssets.thumbnail,
+        },
       },
       catalog: {
         id: r.catalog.id,
@@ -208,11 +213,13 @@ export const mediflexCardData = (
       dateCreated: m.dateIssued || "",
       isVerified: true,
       idCardType: m.type || "",
-      cardAsset: {
-        logo: m.cardLogo || "",
-        background: m.cardBackground || "",
-        watermark: "",
-        thumbnail: "",
+      cardAssets: {
+        logo: m.cardAssets.logo,
+        background: m.cardAssets.background === null || m.cardAssets.background === ""
+          ? m.cardAssets.watermark
+          : m.cardAssets.background,  // temporary to work on old data
+        watermark: m.cardAssets.watermark,
+        thumbnail: m.cardAssets.thumbnail,
       },
       type: "MemberCard" as CardTypes,
     })) as MediflexCard[]) || []
@@ -229,10 +236,12 @@ export const payorCardsData = (payors: iPayorIdInfo[]): PayorCard[] => {
       gender: p.memberInfo.gender || "",
       dateOfBirth: p.memberInfo.dateOfBirth || "",
       cardAsset: {
-        logo: p.cardLogo || "",
-        background: p.cardBackground || "",
-        watermark: "",
-        thumbnail: "",
+        logo: p.cardAssets.logo,
+        background: p.cardAssets.background === null || p.cardAssets.background === ""
+          ? p.cardAssets.watermark
+          : p.cardAssets.background,    // temporary to work on old data
+        watermark: p.cardAssets.watermark,
+        thumbnail: p.cardAssets.thumbnail,
       },
       dateCreated: p.dateIssued || "",
       dateVerified: p.benefitsInformation?.statusMovementDate || "",
@@ -290,11 +299,13 @@ export const mediflexCardDependentData = (
     dateCreated: dmediflex.dateIssued || "",
     isVerified: true,
     idCardType: dmediflex.type || "",
-    cardAsset: {
-      logo: dmediflex.cardLogo || "",
-      background: dmediflex.cardBackground || "",
-      watermark: "",
-      thumbnail: "",
+    cardAssets: {
+      logo: dmediflex.cardAssets.logo,
+      background: dmediflex.cardAssets.background === null || dmediflex.cardAssets.background === ""
+        ? dmediflex.cardAssets.watermark 
+        : dmediflex.cardAssets.background,  // temporary to work on old data
+      watermark: dmediflex.cardAssets.watermark,
+      thumbnail: dmediflex.cardAssets.thumbnail,
     },
     type: "MemberCard" as CardTypes,
   })) as MediflexCard[];
@@ -311,10 +322,12 @@ export const payorCardsDependentData = (
     gender: dpayor.memberInfo.gender || "",
     dateOfBirth: dpayor.memberInfo.dateOfBirth || "",
     cardAsset: {
-      logo: dpayor.cardLogo || "",
-      background: dpayor.cardBackground || "",
-      watermark: "",
-      thumbnail: "",
+      logo: dpayor.cardAssets.logo || "",
+      background: dpayor.cardAssets.background === null || dpayor.cardAssets.background === ""
+        ? dpayor.cardAssets.watermark
+        : dpayor.cardAssets.background || "", // temporary to work on old data
+      watermark: dpayor.cardAssets.watermark || "",
+      thumbnail: dpayor.cardAssets.thumbnail || "",
     },
     dateCreated: dpayor.dateIssued || "",
     dateVerified: dpayor.benefitsInformation?.statusMovementDate || "",

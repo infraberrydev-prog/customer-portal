@@ -34,7 +34,7 @@ const MediflexCardView = ({
       <div className="mn-vcd-header">
         <IonImg
           className="mn-vcd-img-company"
-          src={card.cardAsset.logo}
+          src={card.cardAssets.logo}
         />
         <div className="mn-vcd-card-info-content">
           <div className="photo-cntr">
