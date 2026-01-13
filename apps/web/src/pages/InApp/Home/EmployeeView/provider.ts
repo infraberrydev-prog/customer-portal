@@ -82,7 +82,7 @@ export interface PayorCard {
   cardNumber: string;
   gender: string;
   dateOfBirth: string;
-  cardAsset: CardAsset;
+  cardAssets: CardAsset;
   dateCreated: string;
   dateVerified?: string;
   isVerified: boolean;
@@ -235,7 +235,7 @@ export const payorCardsData = (payors: iPayorIdInfo[]): PayorCard[] => {
       cardNumber: p.cardNumber || "",
       gender: p.memberInfo.gender || "",
       dateOfBirth: p.memberInfo.dateOfBirth || "",
-      cardAsset: {
+      cardAssets: {
         logo: p.cardAssets.logo,
         background: p.cardAssets.background === null || p.cardAssets.background === ""
           ? p.cardAssets.watermark
@@ -321,7 +321,7 @@ export const payorCardsDependentData = (
     cardNumber: dpayor.cardNumber || "",
     gender: dpayor.memberInfo.gender || "",
     dateOfBirth: dpayor.memberInfo.dateOfBirth || "",
-    cardAsset: {
+    cardAssets: {
       logo: dpayor.cardAssets.logo || "",
       background: dpayor.cardAssets.background === null || dpayor.cardAssets.background === ""
         ? dpayor.cardAssets.watermark

@@ -97,9 +97,9 @@ export const RenderCard = ({
               principalName: c.principalName,
               policyNumber: c.policyNumber,
               accountType: c.accountType,
-              cardLogo: c.cardAsset.logo,
-              cardBackground: c.cardAsset.background,
-              cardWatermark: c.cardAsset.watermark,
+              cardLogo: c.cardAssets.logo,
+              cardBackground: c.cardAssets.background,
+              cardWatermark: c.cardAssets.watermark,
               employmentCompany:
                 c.accountType === "Principal"
                   ? c.nameOnCard
