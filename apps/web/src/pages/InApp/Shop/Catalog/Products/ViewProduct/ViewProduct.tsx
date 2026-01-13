@@ -184,7 +184,8 @@ const ViewProduct = () => {
               >
                 {!isEmpty(selectedProduct?.imageUrl) ? (
                   <div className="product-img-wrapper">
-                    <IonImg
+                    <img
+                      key={selectedProduct?.id}
                       src={
                         isValidImageUrl(selectedProduct?.imageUrl)
                           ? selectedProduct?.imageUrl
