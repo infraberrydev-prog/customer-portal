@@ -58,6 +58,16 @@ const MNViewCardDetails = ({
     renderImgOrientation(imgRef.current, setImageOrientation);
   };
 
+  const payorThumbnail = (card: PayorCard) => {   // assumption, demo so far has only changed the Payor Cards, but none of the other types
+    if (IS_DEMO) {
+      return DEMO_THUMBNAIL;
+    } else {
+      const cardThumbnail = card.cardAssets.thumbnail ? card.cardAssets.thumbnail : genericOonaThumbnail;
+      // temporary, currently old data does not contain this --> awaiting Sir Teddy's adjustment of old data
+      return cardThumbnail;
+    }
+  }
+
   const displayCard = () => {
     if (!currentCard) return null;
 
@@ -137,24 +147,16 @@ const MNViewCardDetails = ({
         return (
           <IonImg 
             src={
-              IS_DEMO
-                ? DEMO_THUMBNAIL
-                  ? card.cardAssets.thumbnail
-                    : card.cardAssets.thumbnail
-                    : genericMediflexThumbnail
+              card.cardAssets.thumbnail
+                ? card.cardAssets.thumbnail
+                : genericMediflexThumbnail    // temporary, currently old data does not contain this --> awaiting Sir Teddy's adjustment of old data
             }
           />
         );
       } else if ("idCardType" in card && card.idCardType !== "mediflex") {
         return (
           <IonImg 
-            src={
-              IS_DEMO
-                ? DEMO_THUMBNAIL
-                  ? card.cardAssets.thumbnail
-                    : card.cardAssets.thumbnail
-                    : genericOonaThumbnail
-            }
+            src={payorThumbnail(card as PayorCard)}
           />
         );
       }
@@ -177,7 +179,7 @@ const MNViewCardDetails = ({
           src={
             card.payor.cardAssets.thumbnail 
               ? card.payor.cardAssets.thumbnail 
-              : genericThumbnail
+              : genericThumbnail              // temporary, currently old data does not contain this --> awaiting Sir Teddy's adjustment of old data
           }
         />
       )      
