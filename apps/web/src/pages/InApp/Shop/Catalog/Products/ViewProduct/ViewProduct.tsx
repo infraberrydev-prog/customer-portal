@@ -17,7 +17,7 @@ import {
   ProductDetailsData,
   ProductList,
 } from "types/Shop/catalog";
-import { formatCurrency, isValidImageUrl } from "utils/lib/common";
+import { formatCurrency, isValidImageUrl, parseNumber } from "utils/lib/common";
 import { getCatalogList, getProductDetails } from "services/shop/catalog";
 import { isEmpty } from "lodash";
 import { iApiResponse } from "types/Global/global";
@@ -116,6 +116,7 @@ const ViewProduct = () => {
   });
 
   const selectedProduct = productDetails?.data?.catalogProduct;
+  const productPrice = parseNumber(selectedProduct?.unit_price ?? "0") || 0;
   const productBrand: Catalog =
     brandDetails?.data.catalogs[0] ?? ({} as Catalog);
   if (!isEmpty(productBrand) && !productBrand.isUnlocked) {
@@ -210,7 +211,11 @@ const ViewProduct = () => {
                     </div>
                   </div>
                   {/* TODO: temporarily hide "add to bag" features */}
-                  <div className={`mn-flex row product-btn ${breakpoint}`}>
+                  <div
+                    className={`mn-flex row product-btn ${breakpoint} ${
+                      productPrice <= 0 ? "mn-display-none" : ""
+                    }`}
+                  >
                     <MNInputStepper value={quantity} onChange={setQuantity} />
                     {isAddedToBag ? (
                       <MNButton
