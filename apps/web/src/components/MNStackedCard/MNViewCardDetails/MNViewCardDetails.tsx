@@ -58,16 +58,6 @@ const MNViewCardDetails = ({
     renderImgOrientation(imgRef.current, setImageOrientation);
   };
 
-  const payorThumbnail = (card: PayorCard) => {   // assumption, demo so far has only changed the Payor Cards, but none of the other types
-    if (IS_DEMO) {
-      return DEMO_THUMBNAIL;
-    } else {
-      const cardThumbnail = card.cardAssets.thumbnail ? card.cardAssets.thumbnail : genericOonaThumbnail;
-      // temporary, currently old data does not contain this --> awaiting Sir Teddy's adjustment of old data
-      return cardThumbnail;
-    }
-  }
-
   const displayCard = () => {
     if (!currentCard) return null;
 
@@ -139,50 +129,47 @@ const MNViewCardDetails = ({
     }
   }
 
-  const renderThumbnail = (card: MediflexCard | PayorCard | OtherCards | ReferralCards) => {
+  const renderThumbnail = ( cardThumbnail: string, genericCard: string ) => {
+    return cardThumbnail || genericCard;
+  }
+
+  const displayThumbnail = (card: MediflexCard | PayorCard | OtherCards | ReferralCards) => {
     if (!card) return null;
 
-    if (card.type === "MemberCard") {
-      if ("idCardType" in card && card.idCardType === "mediflex") {
+    switch (card.type) {
+      case "MemberCard": {
+        if (!("idCardType" in card)) return null;
+          // Mediflex member ID card
+        if (card.idCardType === "mediflex") {
+          return <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericMediflexThumbnail)} />;
+        } else {
+          // Payor member ID card
+          return IS_DEMO 
+            ? <IonImg src={DEMO_THUMBNAIL} /> 
+            : <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericOonaThumbnail)} />;
+        }
+      }
+      case "OtherCard": {
+        if (!("frontIdUrl" in card)) return null;
+          // Other linked ID card
         return (
           <IonImg 
-            src={
-              card.cardAssets.thumbnail
-                ? card.cardAssets.thumbnail
-                : genericMediflexThumbnail    // temporary, currently old data does not contain this --> awaiting Sir Teddy's adjustment of old data
-            }
-          />
-        );
-      } else if ("idCardType" in card && card.idCardType !== "mediflex") {
-        return (
-          <IonImg 
-            src={payorThumbnail(card as PayorCard)}
+            src={card.frontIdUrl}
+            onClick={() => {
+              if (!(card.backIdUrl)) {
+                setFlippedCards((prev) => ({
+                  ...prev,
+                }));
+              }
+            }}
           />
         );
       }
-    } else if (card.type === "OtherCard") {
-      return (
-        <IonImg 
-          src={(card as OtherCards).frontIdUrl}
-          onClick={() => {
-            if (!((card as OtherCards).backIdUrl)) {
-              setFlippedCards((prev) => ({
-                ...prev,
-              }));
-            }
-          }}
-        />
-      );
-    } else if (card.type === "ReferralCard" && "payor" in card) {
-      return (
-        <IonImg 
-          src={
-            card.payor.cardAssets.thumbnail 
-              ? card.payor.cardAssets.thumbnail 
-              : genericThumbnail              // temporary, currently old data does not contain this --> awaiting Sir Teddy's adjustment of old data
-          }
-        />
-      )      
+      case "ReferralCard": {
+        if (!("payor" in card)) return null;
+        // Referral ID cards
+        return <IonImg src={renderThumbnail(card.payor.cardAssets.thumbnail, genericThumbnail)} />;
+      }
     }
   }
 
@@ -237,7 +224,7 @@ const MNViewCardDetails = ({
                 }));
               }}
             >
-              {renderThumbnail(card)}
+              {displayThumbnail(card)}
             </div>
           </Fragment>
         ))}
