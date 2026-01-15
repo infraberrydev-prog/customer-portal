@@ -129,6 +129,52 @@ const MNViewCardDetails = ({
     }
   }
 
+  const renderThumbnail = ( cardThumbnail: string, genericCard: string ) => {
+    return cardThumbnail || genericCard;
+  }
+
+  const displayThumbnail = (card: MediflexCard | PayorCard | OtherCards | ReferralCards) => {
+    if (!card) return null;
+
+    switch (card.type) {
+      case "MemberCard": {
+        /* NOTE: In the addition of a new payor with its own generic thumbnail, create a new 
+        else-if statement such that the fall back thumbnail is always the Mediflex thumbnail */
+        if (!("idCardType" in card)) return null;
+          // Oona member ID card
+        if (card.idCardType.toLowerCase() === "oona") {
+          return IS_DEMO 
+            ? <IonImg src={DEMO_THUMBNAIL} /> 
+            : <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericOonaThumbnail)} />;
+        } else {
+          // Mediflex or Payor member ID card
+          return <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericMediflexThumbnail)} />; 
+        }
+      }
+      case "OtherCard": {
+        if (!("frontIdUrl" in card)) return null;
+          // Other linked ID card
+        return (
+          <IonImg 
+            src={card.frontIdUrl}
+            onClick={() => {
+              if (!(card.backIdUrl)) {
+                setFlippedCards((prev) => ({
+                  ...prev,
+                }));
+              }
+            }}
+          />
+        );
+      }
+      case "ReferralCard": {
+        if (!("payor" in card)) return null;
+        // Referral ID cards
+        return <IonImg src={renderThumbnail(card.payor.cardAssets.thumbnail, genericThumbnail)} />;
+      }
+    }
+  }
+
   return (
     <div className={`mn-main-card-parent-container ${breakpoint}`}>
       <IonIcon
@@ -166,64 +212,22 @@ const MNViewCardDetails = ({
           selectedThumbnail > 1 ? "other-card-thumbnail" : ""
         }`}
       >
-        {formattedCards.map((card, index) => (    // TO DO: Once refactored by BE, dynamically call "cardAsset.thumbnail"
+        {formattedCards.map((card, index) => (
           <Fragment key={index}>
-            {card.type === "MemberCard" || card.type === "DependentCard" || card.type === "ReferralCard" ? (
-              <div
-                className={`mn-medicard-thumbnail-card ${
-                  selectedThumbnail - 1 === index ? "active-thumbnail" : ""
-                } ${formattedCards.length >= 5 && "smallest"}`}
-                onClick={() => {
-                  setSelectedThumbnail(index + 1);
-                  setFlippedCards((prev) => ({
-                    ...prev,
-                    [index]: prev[index] !== undefined ? prev[index] : true,
-                  }));
-                }}
-              >
-                {(card as PayorCard).idCardType?.toLowerCase() === "oona" ? (
-                  <>
-                    <IonImg
-                      src={
-                        IS_DEMO
-                          ? DEMO_THUMBNAIL
-                          : genericOonaThumbnail
-                      }
-                    />
-                  </>
-                ) : (card as ReferralCards).type === "ReferralCard" ? (
-                  <>
-                    <IonImg 
-                      src={genericThumbnail}
-                    />
-                  </>
-                ):(
-                  <IonImg 
-                    src={
-                      IS_DEMO
-                        ? DEMO_THUMBNAIL 
-                        : genericMediflexThumbnail
-                    }
-                  />
-                )}
-              </div>
-            ) : !isEmpty(formattedCards) && (
-              <IonImg
-                className={`mn-mdeflex-other-card ${
-                  selectedThumbnail - 1 === index ? "active-thumbnail" : ""
-                } ${formattedCards.length >= 5 && "smallest"}`}
-                src={(card as OtherCards).frontIdUrl}
-                onClick={() => {
-                  setSelectedThumbnail(index + 1);
-                  if (!((card as OtherCards).backIdUrl)) {
-                    setFlippedCards((prev) => ({
-                      ...prev,
-                      [index]: prev[index] !== undefined ? prev[index] : true,
-                    }));
-                  }
-                }}
-              />
-            )}
+            <div
+              className={`mn-medicard-thumbnail-card ${
+                selectedThumbnail - 1 === index ? "active-thumbnail" : ""
+              } ${formattedCards.length >= 5 && "smallest"}`}
+              onClick={() => {
+                setSelectedThumbnail(index + 1);
+                setFlippedCards((prev) => ({
+                  ...prev,
+                  [index]: prev[index] !== undefined ? prev[index] : true,
+                }));
+              }}
+            >
+              {displayThumbnail(card)}
+            </div>
           </Fragment>
         ))}
       </div>

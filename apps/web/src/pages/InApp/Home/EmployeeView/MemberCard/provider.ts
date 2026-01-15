@@ -91,7 +91,7 @@ export const useMediflexData = () => {
       middleName: authUser?.profile.personal.middleName,
       lastName: authUser?.profile.personal.lastName,
       suffix: authUser?.profile.personal.suffix,
-      cardNumber: authMultiplePolicy[0].mediflexId.cardNumber, // to change mapping
+      cardNumber: authMultiplePolicy[0].mediflexId.cardNumber,
       gender: authMultiplePolicy[0].mediflexId.personalInfo.gender,
       dateOfBirth: authMultiplePolicy[0].mediflexId.personalInfo.dateOfBirth,
       birthCountry: authUser?.profile?.placeOfBirth?.country.description,
@@ -133,9 +133,9 @@ export const useMediflexData = () => {
       orgAddress: "", // waiting for BE adjustment
       authorizedESig: authUser?.account?.authorizedESignUrl,
       authorizedSignatory: authUser?.account?.authorizedSignatory,
-      cardLogo: authMultiplePolicy[0].mediflexId.cardLogo, // to change mapping
-      cardBackground: authMultiplePolicy[0].mediflexId.cardBackground, // to change mapping
-      cardWatermark: authUser?.account?.watermarkLogoUrl, // to change mapping
+      cardLogo: authMultiplePolicy[0].mediflexId.cardAssets.logo,
+      cardBackground: authMultiplePolicy[0].mediflexId.cardAssets.background,
+      cardWatermark: authMultiplePolicy[0].mediflexId.cardAssets.watermark,
       emergencyName: authUser?.emergencyContact?.name,
       emergencyAddress: authUser?.emergencyContact?.address,
       emergencyMobileNumber: authUser?.emergencyContact?.contactNumber,
@@ -157,14 +157,14 @@ export const usePayorData = (): MemberDataForm[] => {
     return authMultiplePolicy[0].payorId.map((payor): MemberDataForm => ({
       faceUrl: "",
       id: payor.memberInfo.externalId,
-      cardNumber: payor.cardNumber, // to change mapping
+      cardNumber: payor.cardNumber,
       gender: payor.memberInfo.gender,
       dateOfBirth: payor?.memberInfo?.dateOfBirth,
       eSign: "",
       accountNumber: "",
-      cardLogo: payor.cardLogo, // to change mapping
-      cardBackground: payor.cardBackground, // to change mapping
-      cardWatermark: "", // to change mapping
+      cardLogo: payor.cardAssets.logo,
+      cardBackground: payor.cardAssets.background,
+      cardWatermark: payor.cardAssets.watermark || "",
       dateCreated: payor.dateIssued,
       dateVerified: payor.dateIssued,
       isVerified: true,
