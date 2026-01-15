@@ -160,7 +160,7 @@ export const referralCardsData = (
         cardAssets: {
           background: r.payor.cardAssets.background === null || r.payor.cardAssets.background === ""
             ? r.payor.cardAssets.watermark 
-            : r.payor.cardAssets.background,  // temporary to work on old data
+            : r.payor.cardAssets.background,
           logo: r.payor.cardAssets.logo,
           watermark: r.payor.cardAssets.watermark,
           thumbnail: r.payor.cardAssets.thumbnail,
@@ -217,7 +217,7 @@ export const mediflexCardData = (
         logo: m.cardAssets.logo,
         background: m.cardAssets.background === null || m.cardAssets.background === ""
           ? m.cardAssets.watermark
-          : m.cardAssets.background,  // temporary to work on old data
+          : m.cardAssets.background,
         watermark: m.cardAssets.watermark,
         thumbnail: m.cardAssets.thumbnail,
       },
@@ -239,7 +239,7 @@ export const payorCardsData = (payors: iPayorIdInfo[]): PayorCard[] => {
         logo: p.cardAssets.logo,
         background: p.cardAssets.background === null || p.cardAssets.background === ""
           ? p.cardAssets.watermark
-          : p.cardAssets.background,    // temporary to work on old data
+          : p.cardAssets.background,
         watermark: p.cardAssets.watermark,
         thumbnail: p.cardAssets.thumbnail,
       },
@@ -303,7 +303,7 @@ export const mediflexCardDependentData = (
       logo: dmediflex.cardAssets.logo,
       background: dmediflex.cardAssets.background === null || dmediflex.cardAssets.background === ""
         ? dmediflex.cardAssets.watermark 
-        : dmediflex.cardAssets.background,  // temporary to work on old data
+        : dmediflex.cardAssets.background,
       watermark: dmediflex.cardAssets.watermark,
       thumbnail: dmediflex.cardAssets.thumbnail,
     },
@@ -325,7 +325,7 @@ export const payorCardsDependentData = (
       logo: dpayor.cardAssets.logo || "",
       background: dpayor.cardAssets.background === null || dpayor.cardAssets.background === ""
         ? dpayor.cardAssets.watermark
-        : dpayor.cardAssets.background || "", // temporary to work on old data
+        : dpayor.cardAssets.background || "",
       watermark: dpayor.cardAssets.watermark || "",
       thumbnail: dpayor.cardAssets.thumbnail || "",
     },
