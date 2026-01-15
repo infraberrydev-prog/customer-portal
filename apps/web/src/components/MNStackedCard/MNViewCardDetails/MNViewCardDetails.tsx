@@ -138,15 +138,17 @@ const MNViewCardDetails = ({
 
     switch (card.type) {
       case "MemberCard": {
+        /* NOTE: In the addition of a new payor with its own generic thumbnail, create a new 
+        else-if statement such that the fall back thumbnail is always the Mediflex thumbnail */
         if (!("idCardType" in card)) return null;
-          // Mediflex member ID card
-        if (card.idCardType === "mediflex") {
-          return <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericMediflexThumbnail)} />;
-        } else {
-          // Payor member ID card
+          // Oona member ID card
+        if (card.idCardType.toLowerCase() === "oona") {
           return IS_DEMO 
             ? <IonImg src={DEMO_THUMBNAIL} /> 
             : <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericOonaThumbnail)} />;
+        } else {
+          // Mediflex or Payor member ID card
+          return <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericMediflexThumbnail)} />; 
         }
       }
       case "OtherCard": {
