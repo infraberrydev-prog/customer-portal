@@ -8,7 +8,7 @@ import {
 } from "../Global/constants";
 import { iGenericLookUpObj } from "../Global/global";
 import { UserRoleType } from "../Global/roles";
-import { ReferralCards } from "pages/InApp/Home/EmployeeView/provider";
+import { CardAsset, ReferralCards } from "pages/InApp/Home/EmployeeView/provider";
 
 export interface iMemberDetails {
   address: iMemberAddresses;
@@ -467,8 +467,7 @@ export interface iMediflexIdInfo {
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
   emergencyInfo: iMultipleEmergencyInfo;
-  cardLogo: string;
-  cardBackground: string;
+  cardAssets: CardAsset;
 }
 
 export interface iMultipleEmploymentInfo {
@@ -494,8 +493,7 @@ export interface iPayorIdInfo {
   memberInfo: iMultipleMemberInfo;
   benefitsInformation?: iMultipleBenefitsInfo;
   dateVerified?: string;
-  cardLogo: string;
-  cardBackground: string;
+  cardAssets: CardAsset;
 }
 
 export interface iMultipleMemberInfo {
@@ -539,8 +537,7 @@ export interface iMultiplePolicyDataDependent {
 export interface iMediflexIdInfoDependent {
   type: string;
   cardNumber: string;
-  cardBackground: string;
-  cardLogo: string;
+  cardAssets: CardAsset;
   dateIssued: string;
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
@@ -550,8 +547,7 @@ export interface iMediflexIdInfoDependent {
 export interface iPayorIdInfoDependent {
   type: string;
   cardNumber: string;
-  cardBackground: string;
-  cardLogo: string;
+  cardAssets: CardAsset;
   dateIssued: string;
   memberInfo: iMultipleMemberInfo;
   benefitsInformation: iMultipleBenefitsInfo;

@@ -11,6 +11,8 @@ import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../types/Global/global";
+import { DEFAULT_DATE_FORMAT } from "./validations";
+import dayjs from "dayjs";
 
 const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
 const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
@@ -19,7 +21,7 @@ const SECRET_ACCESS_KEY = import.meta.env.VITE_APP_AWS_S3_SECRET_ACCESS_KEY;
 const PREFIX_PATH = import.meta.env.VITE_APP_AWS_S3_PREFIX_PATH;
 const S3_BATCH_UPLOAD_BASE_URL = import.meta.env.VITE_APP_AWS_S3_BASE_URL;
 
-/**----------FILE UPLOAD AND OTHE FILE/IMG RELATED FUNCTIONS----------*/
+/**----------FILE UPLOAD AND OTHER FILE/IMG RELATED FUNCTIONS----------*/
 
 const s3Client = new S3Client({
   region: REGION,
@@ -402,6 +404,15 @@ export const formatCardNumberSpace = (cardNumber: string): string => {
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
 };
 
+export const formatValidDate = (
+  date?: string | Date | null,
+  format = DEFAULT_DATE_FORMAT
+): string => {
+  return dayjs(date).isValid() || !isEmpty(date)
+    ? dayjs(date).format(format).toUpperCase()
+    : "-";
+};
+
 /**----------MAPPING RELATED----------*/
 
 export const getSearchDropdownValueMapper = (
@@ -528,6 +539,13 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
   if (!isValid) {
     e.preventDefault();
   }
+};
+
+/**----------PARSING----------*/
+
+export const parseNumber = (value: string): number | null => {
+  const num = typeof value === "number" ? value : Number(value.trim());
+  return Number.isFinite(num) ? num : null;
 };
 
 /**----------OTHERS----------*/
