@@ -4,7 +4,12 @@ import { IonImg } from "@ionic/react";
 import { useBreakpoint } from "utils/global";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { renderImgOrientation } from "./renderImgOrientation";
-import { ReferralCards, MediflexCard, PayorCard, OtherCards } from "pages/InApp/Home/EmployeeView/provider";
+import {
+  ReferralCards,
+  MediflexCard,
+  PayorCard,
+  OtherCards,
+} from "pages/InApp/Home/EmployeeView/provider";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
 import ReferralCard from "pages/InApp/Home/EmployeeView/ReferralCard/ReferralCard";
 import MemberCard from "pages/InApp/Home/EmployeeView/MemberCard/MemberCard";
@@ -34,7 +39,9 @@ export const RenderCard = ({
   const appliedStyle = mode === "stack" ? commonStyle : {};
   const stackClass = mode === "stack" ? "stack-card" : "";
 
-  const [imageOrientation, setImageOrientation] = useState<"portrait" | "landscape" | null>(null);
+  const [imageOrientation, setImageOrientation] = useState<
+    "portrait" | "landscape" | null
+  >(null);
   const imgRef = useRef<HTMLIonImgElement>(null);
   const handleImageLoad = () => {
     renderImgOrientation(imgRef.current, setImageOrientation);
@@ -54,7 +61,10 @@ export const RenderCard = ({
     );
   }
 
-  if (displayCard === "MemberCard" && (card as MediflexCard).idCardType === "mediflex") {
+  if (
+    displayCard === "MemberCard" &&
+    (card as MediflexCard).idCardType === "mediflex"
+  ) {
     const c = card as MediflexCard;
     return (
       <Fragment key={index}>
@@ -67,9 +77,9 @@ export const RenderCard = ({
               nameOnCard: c.nameOnCard,
               cardNumber: c.cardNumber,
               accountType: displayCard,
-              cardLogo: c.cardAssets.logo,
-              cardBackground: c.cardAssets.background,
-              cardWatermark: c.cardAssets.watermark,
+              cardLogo: c.cardAssets?.logo,
+              cardBackground: c.cardAssets?.background,
+              cardWatermark: c.cardAssets?.watermark,
               employmentCompany: c.employmentCompany,
             }}
             mode="widget"
@@ -80,7 +90,10 @@ export const RenderCard = ({
     );
   }
 
-  if (displayCard === "MemberCard" && (card as PayorCard).idCardType !== "mediflex") {
+  if (
+    displayCard === "MemberCard" &&
+    (card as PayorCard).idCardType !== "mediflex"
+  ) {
     const c = card as PayorCard;
     return (
       <Fragment key={index}>
@@ -97,13 +110,11 @@ export const RenderCard = ({
               principalName: c.principalName,
               policyNumber: c.policyNumber,
               accountType: c.accountType,
-              cardLogo: c.cardAssets.logo,
-              cardBackground: c.cardAssets.background,
-              cardWatermark: c.cardAssets.watermark,
+              cardLogo: c.cardAssets?.logo,
+              cardBackground: c.cardAssets?.background,
+              cardWatermark: c.cardAssets?.watermark,
               employmentCompany:
-                c.accountType === "Principal"
-                  ? c.nameOnCard
-                  : c.principalName,
+                c.accountType === "Principal" ? c.nameOnCard : c.principalName,
               idCardType: c.idCardType,
             }}
             mode="widget"
@@ -122,9 +133,9 @@ export const RenderCard = ({
           className={`other-card-container ${breakpoint} ${stackClass} ${imageOrientation}`}
           style={appliedStyle}
         >
-          <IonImg 
-            className="mdeflex-other-card" 
-            src={c.frontIdUrl} 
+          <IonImg
+            className="mdeflex-other-card"
+            src={c.frontIdUrl}
             ref={imgRef}
             onIonImgDidLoad={handleImageLoad}
           />
