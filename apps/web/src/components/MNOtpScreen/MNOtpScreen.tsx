@@ -1,15 +1,14 @@
-import { IonLabel } from "@ionic/react";
-import { EmailWhiteOutlineIcon } from "../../assets/index";
-import { MNButton } from "../MNButton/MNButton";
-
 import "./MNOtpScreen.scss";
-import MNOtpFields from "./MNOtpFields/MNOtpFields";
 import { FC, memo } from "react";
-import { useBreakpoint } from "../../utils/global";
-import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { maskEmail } from "../../utils/lib/common";
-import { ScreenNames } from "utils/lib/constants";
+import { IonLabel } from "@ionic/react";
+import { EmailWhiteOutlineIcon } from "assets/index";
 import { iResendOtp } from "pages/Landing/LoginCredentials/type";
+import { maskEmail } from "utils/lib/common";
+import { useBreakpoint } from "utils/global";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { MNButton } from "../MNButton/MNButton";
+import { ScreenNames } from "utils/lib/constants";
+import MNOtpFields from "./MNOtpFields/MNOtpFields";
 
 interface iMNOtpScreen extends iResendOtp {
   handleSubmitOTP: (otpCode: string) => void;
@@ -27,17 +26,26 @@ const CONFIG_BY_SCREEN: Record<
   {
     mainText: string;
     emailRequired: boolean;
+    title: string;
   }
 > = {
   [ScreenNames.LOGIN]: {
     mainText:
       "Verify your account by entering the code we sent to your registered email",
     emailRequired: false,
+    title: "Account Verification",
+    
   },
   [ScreenNames.CANT_LOGIN]: {
     mainText: "Verify your account by entering the code we sent to",
     emailRequired: true,
+    title: "Account Verification",
   },
+  [ScreenNames.PRODUCT_ACTIVATION]: {
+    mainText: "To activate, verify your account by entering the code we send to your registered email",
+    emailRequired: false,
+    title: "Verify and Activate",
+  }
 };
 
 const MNOtpScreen: FC<iMNOtpScreen> = ({
@@ -62,7 +70,7 @@ const MNOtpScreen: FC<iMNOtpScreen> = ({
       <div className="otp-screen-ctnr mn-card secondary mn-border-color">
         <div className="otp-screen-title-text dark">
           <EmailWhiteOutlineIcon />
-          <IonLabel className="otp-title">Account Verification</IonLabel>
+          <IonLabel className="otp-title">{displayConfig.title}</IonLabel>
           <div className="subtext-email">
             <IonLabel className="subtext">{displayConfig.mainText}</IonLabel>
             {displayConfig.emailRequired && (
