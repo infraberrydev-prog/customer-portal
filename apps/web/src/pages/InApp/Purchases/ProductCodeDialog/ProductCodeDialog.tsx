@@ -82,7 +82,7 @@ const ProductCodeDialog = () => {
               //   setFormLoading(true);
               // })();
               handleSubmit(() => {
-                setFormLoading(true);
+                setFormLoading(false);
                 hideDialog();
               })();
             }}
