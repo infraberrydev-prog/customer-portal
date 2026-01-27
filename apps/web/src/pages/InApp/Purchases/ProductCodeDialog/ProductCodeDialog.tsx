@@ -1,0 +1,100 @@
+import "./ProductCodeDialog.scss";
+import { FormProvider, useForm } from "react-hook-form";
+import { IonLabel } from "@ionic/react";
+import { isEmpty } from "lodash";
+// import { createCodePattern } from "utils/lib/validations/codeInput";
+import { useBreakpoint } from "utils/global";
+import { useFormsStore } from "stores/global/forms";
+import { MNButton } from "components/MNButton/MNButton";
+import {
+  MNFormInput,
+  MNFormInputProps,
+} from "components/forms/MNFormInput/MNFormInput";
+import { createProductCodePattern } from "utils/lib/validations/codeInput";
+import { useMNDialogStore } from "components/MNDialog/store";
+
+export interface ProductCode {
+  productCode: string;
+}
+
+const ProductCodeDialog = () => {
+  const breakpoint = useBreakpoint();
+  const { setFormLoading } = useFormsStore();
+  const { hideDialog } = useMNDialogStore();
+
+  const useFormMethods = useForm<ProductCode>({
+    mode: "all",
+    reValidateMode: "onChange",
+  });
+
+  const { handleSubmit, formState, watch, clearErrors } = useFormMethods;
+  const watchForms = watch();
+  const isValid = watchForms.productCode;
+
+  const productCodeFieldName = "productCode";
+  const productCodePattern = createProductCodePattern();
+  const productCodeField: MNFormInputProps = {
+    label: "Product code",
+    name: productCodeFieldName,
+    type: "text",
+    placeholder: "Enter Product Code",
+    maxlength: 14,
+    rules: {
+      required: "This field is required.",
+      pattern: productCodePattern.pattern,
+    },
+    showRequiredMarker: true,
+    customOnChange: (value) => {
+      clearErrors(productCodeFieldName);
+      useFormMethods.setValue(
+        productCodeFieldName,
+        productCodePattern.formatter(value ?? ""),
+        {
+          shouldValidate: true,
+        }
+      );
+    },
+  };
+
+  return (
+    <FormProvider {...useFormMethods}>
+      <div className={`shop-code-dialog ${breakpoint}`}>
+        <div className="code-content">
+          <div className="mn-flex column gap-8">
+            <IonLabel className="mn-content-title">
+              Activate Product
+            </IonLabel>
+          </div>
+          <div className="mn-content-text">
+            Enter your product code to activate.
+          </div>
+        </div>
+        <div className="action-btns">
+          <MNFormInput {...productCodeField} />
+          <MNButton
+            className="unlock-btn"
+            fill="solid"
+            color="primary"
+            isFormComponent
+            disabled={!isEmpty(formState.errors) || !isValid}
+            onClick={() => {
+              // handleSubmit(async (data) => {
+              //   setFormLoading(true);
+              // })();
+              handleSubmit(() => {
+                setFormLoading(true);
+                hideDialog();
+              })();
+            }}
+          >
+            <div className="mn-flex row gap-8 item-center unlock">
+              Activate
+            </div>
+          </MNButton>
+        </div>
+      </div>
+    </FormProvider>
+  );
+};
+
+export default ProductCodeDialog;

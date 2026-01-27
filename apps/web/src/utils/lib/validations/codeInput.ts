@@ -57,3 +57,32 @@ export const createCodePattern = (
     }, formatter,
   };
 };
+
+export const createProductCodePattern = () => {
+  const pattern = /^MED\d{4}-\d{6}$/;
+
+  const formatter = (value: string) => {
+    // Remove non-alphanumeric chars
+    const raw = value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+
+    const prefix = raw.slice(0, 3);
+    const firstDigits = raw.slice(3, 7);
+    const lastDigits = raw.slice(7, 13);
+
+    let formatted = prefix;
+
+    if (firstDigits) formatted += firstDigits;
+    if (lastDigits) formatted += `-${lastDigits}`;
+
+    return formatted.slice(0, 14);
+  };
+
+  return {
+    pattern: {
+      value: pattern,
+      message: "Product code must follow BrandCode+ProductCode-6UniqueAlphanumeric format",
+    },
+    formatter,
+  };
+};
+
