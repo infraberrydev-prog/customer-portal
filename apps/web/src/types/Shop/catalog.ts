@@ -3,6 +3,8 @@ export interface Catalog {
   payorId: number;
   name: string;
   description: string;
+  bannerLink: string;
+  supportEmail?: string;
   createdAt: string;
   createdBy: string;
   isActive: boolean;
