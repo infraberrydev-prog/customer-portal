@@ -28,6 +28,9 @@ const TrainingCard = ({ logo }: { logo: string }) => {
     breakpoint === "laptop"
       ? genericTrainingImgDesktop
       : genericTrainingImgMobile;
+  const supportEmail = selectedBrand?.supportEmail
+    ? selectedBrand?.supportEmail 
+    : "mediflex_contactus@medilink.com";
 
   const requestTrainingForBrand = useMutation({
     mutationFn: requestTraining,
@@ -94,7 +97,7 @@ const TrainingCard = ({ logo }: { logo: string }) => {
             </div>
           </MNButton>
           <div className={`mn-text desc email ${breakpoint}`}>
-            For more info contact <b>{selectedBrand?.supportEmail}</b>
+            For more info contact <b>{supportEmail}</b>
           </div>
         </div>
         <IonImg
