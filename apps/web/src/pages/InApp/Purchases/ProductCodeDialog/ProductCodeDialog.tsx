@@ -3,6 +3,7 @@ import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { isEmpty } from "lodash";
 // import { createCodePattern } from "utils/lib/validations/codeInput";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useBreakpoint } from "utils/global";
 import { useFormsStore } from "stores/global/forms";
 import { MNButton } from "components/MNButton/MNButton";
@@ -83,6 +84,9 @@ const ProductCodeDialog = () => {
               // })();
               handleSubmit(() => {
                 setFormLoading(false);
+                showToast("success", {
+                  message: "Product successfully activated.",
+                });
                 hideDialog();
               })();
             }}

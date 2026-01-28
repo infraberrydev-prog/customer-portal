@@ -109,13 +109,6 @@ const EmployeeView = () => {
   const { refetchDependentIds } = useFetchDependentIds();
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
-  const employeeOptions = HOME_OPTIONS_EMPLOYEE.filter(option => {
-    if (unlockedProduct) {
-      return option.title !== "Shop";
-    }
-    return option.title !== "Purchases";
-  });
-
   useEffect(() => {
     if (!memberId) return;
     if (isEmpty(idCards)) {
@@ -192,7 +185,7 @@ const EmployeeView = () => {
                     {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
                   </div>
                 ))
-              : employeeOptions.map((option, index) => (
+              : HOME_OPTIONS_EMPLOYEE.map((option, index) => (
                   <div className="employee-option shop" key={index}>
                     <IonLabel
                       className="home-option-title"

@@ -3,6 +3,7 @@ import { IonLabel } from "@ionic/react";
 import { dummyPurchases } from "./dummy";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { MNButton } from "components/MNButton/MNButton";
 import ProductCodeDialog from "../ProductCodeDialog/ProductCodeDialog";
 
 const PurchasedProducts = ({
@@ -20,18 +21,28 @@ const PurchasedProducts = ({
   return (
     <div className={`purchased-products-page`}>
       <div className="mn-flex column gap-24">
+        {isActive && (
+          <MNButton   // TO DO: fix integration for activate product to allow user to chose which product to activate
+            color="primary"
+            fill="outline"
+            onClick={() => {
+              showDialog({ 
+                dialogComponent: (
+                  <ProductCodeDialog />
+                ),
+                hideCloseBtn: false,
+              });
+            }}
+          >
+            + Activate Product
+          </MNButton>
+        )}
         <div className="mn-flex column purchased-products-ctnr">
           {displayPurchases.map((purchase) => (
             <div
               className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
               key={purchase.id}
               onClick={() => {
-                showDialog({ 
-                  dialogComponent: (
-                    <ProductCodeDialog />
-                  ),
-                  hideCloseBtn: false,
-                });
                 // goTo(ROUTES_URL.shop.viewBrand.replace(":id", String(brand.id)));
               }}
             >
