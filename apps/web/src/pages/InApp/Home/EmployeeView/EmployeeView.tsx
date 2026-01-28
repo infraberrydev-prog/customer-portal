@@ -35,7 +35,7 @@ import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
-import { usePurhcasesStore } from "pages/InApp/Purchases/store";
+import { usePurchasesStore } from "pages/InApp/Purchases/store";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -99,7 +99,7 @@ const EmployeeView = () => {
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
   const { emailRedirected, setEmailRedirected } = useLoginStore();
-  const { unlockedProduct } = usePurhcasesStore();
+  const { unlockedProduct } = usePurchasesStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
