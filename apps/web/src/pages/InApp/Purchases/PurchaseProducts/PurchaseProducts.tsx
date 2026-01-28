@@ -1,10 +1,11 @@
 import "./PurchaseProducts.scss";
-import { IonLabel } from "@ionic/react";
+import { IonIcon, IonLabel } from "@ionic/react";
 import { dummyPurchases } from "./dummy";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
 import ProductCodeDialog from "../ProductCodeDialog/ProductCodeDialog";
+import { addOutline } from "ionicons/icons";
 
 const PurchasedProducts = ({
   isActive=true,
@@ -19,13 +20,13 @@ const PurchasedProducts = ({
   const displayPurchases = isActive ? activePurchases : expiredPurchases;
 
   return (
-    <div className={`purchased-products-page`}>
+    <div className={`purchased-products-page ${breakpoint}`}>
       <div className="mn-flex column gap-24">
         {isActive && (
           <MNButton   // TO DO: fix integration for activate product to allow user to chose which product to activate
             color="primary"
             fill="outline"
-            className="activate-product"
+            className="activate-product-btn"
             onClick={() => {
               showDialog({ 
                 dialogComponent: (
@@ -35,7 +36,7 @@ const PurchasedProducts = ({
               });
             }}
           >
-            + Activate Product
+            <IonIcon src={addOutline}/> Activate Product
           </MNButton>
         )}
         <div className="mn-flex column purchased-products-ctnr">

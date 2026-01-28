@@ -1,7 +1,10 @@
 .product-unlocked-success-dialog {
   padding: 24px;
-  width: 400px;
-   .product-unlocked-icon {
+  min-width: 400px;
+  &.mobile {
+    min-width: 300px;
+  }
+  .product-unlocked-icon {
     display: flex;
     justify-content: center;
     margin-bottom: 20px;
@@ -10,7 +13,7 @@
     font-size: 20px;
     font-weight: 700;
     line-height: 28px;
-     margin-bottom: 16px;
+    margin-bottom: 16px;
     text-align: center;
   }
   .product-unlocked-desc {

@@ -59,30 +59,28 @@ export const createCodePattern = (
 };
 
 export const createProductCodePattern = () => {
-  const pattern = /^MED\d{4}-\d{6}$/;
+  const pattern = /^[A-Z0-9]+-\d{6}$/;
 
   const formatter = (value: string) => {
-    // Remove non-alphanumeric chars
     const raw = value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
 
-    const prefix = raw.slice(0, 3);
-    const firstDigits = raw.slice(3, 7);
-    const lastDigits = raw.slice(7, 13);
+    if (raw.length <= 6) return raw;
+    const prefix = raw.slice(0, raw.length - 6);
+    const lastSix = raw.slice(-6);
 
-    let formatted = prefix;
+    // Only insert dash once there are exactly 6 digits
+    if (lastSix.length === 6) {
+      return `${prefix}-${lastSix}`;
+    }
 
-    if (firstDigits) formatted += firstDigits;
-    if (lastDigits) formatted += `-${lastDigits}`;
-
-    return formatted.slice(0, 14);
+    return raw;
   };
 
   return {
     pattern: {
       value: pattern,
-      message: "Product code must follow BrandCode+ProductCode-6UniqueAlphanumeric format",
+      message: "Invalid product code",
     },
     formatter,
   };
 };
-
