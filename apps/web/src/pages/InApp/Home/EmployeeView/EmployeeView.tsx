@@ -12,7 +12,8 @@ import {
   DependentCard, 
   Profile, 
   LinkIdsIcon, 
-  ReferralsIcon 
+  ReferralsIcon, 
+  PurchaseIcon,
 } from "assets/index";
 import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
@@ -66,7 +67,7 @@ const HOME_OPTIONS_EMPLOYEE = [
   {
     title: "Purchases",
     url: ROUTES_URL.purchases.index,
-    logo: ReferralsIcon,
+    logo: PurchaseIcon,
   },
   {
     title: "Link IDs",

@@ -1,7 +1,6 @@
 import "./MNOtpFields.scss";
-import React, { useState, useRef, useEffect, ReactNode } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { IonInput, IonLabel } from "@ionic/react";
-import { formatTime } from "utils/lib/common";
 import { generateOtpSend } from "services/auth";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { isEmpty } from "lodash";
@@ -14,8 +13,9 @@ import { useWindowSize } from "react-use";
 import { showToast } from "../../MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
 import { MNButton } from "../../MNButton/MNButton";
+import { ScreenNames } from "utils/lib/constants";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
-import { LABEL_BACK_TO_LOGIN, LABEL_PRODUCT_ACTIVATE, LABEL_VERIFY, ScreenNames } from "utils/lib/constants";
+import { CONFIG_BY_SCREEN } from "components/MNOtpScreen/config";
 
 const OTP_COOLDOWN = 300;
 
@@ -27,78 +27,6 @@ interface iMNOtpFields extends iResendOtp {
   triggerBy: ScreenNames;
   isTimerReset: boolean;
 }
-
-const CONFIG_BY_SCREEN: Record<
-  string,
-  {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => ReactNode;
-    btnProceed: string;
-    btnCancel: string;
-  }
-> = {
-  [ScreenNames.LOGIN]: {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
-      let timeLeftText = (
-        <>
-          <span>resend it</span>
-        </>
-      );
-      let spanClass = "resend";
-      if (isCooldown) {
-        timeLeftText = <>resend it in {formatTime(timeLeft)}</>;
-        spanClass = "";
-      }
-
-      return (
-        <span className={spanClass}>
-          Didn't get the code? You can {timeLeftText} or check your email
-          address.
-        </span>
-      );
-    },
-    btnProceed: LABEL_VERIFY,
-    btnCancel: LABEL_BACK_TO_LOGIN,
-  },
-  [ScreenNames.CANT_LOGIN]: {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
-      let timeLeftText = <span>Resend</span>;
-      let spanClass = "resend";
-      if (isCooldown) {
-        timeLeftText = <>Resend it in {formatTime(timeLeft)}</>;
-        spanClass = "";
-      }
-
-      return (
-        <span className={spanClass}>Didn't get the code? {timeLeftText}</span>
-      );
-    },
-    btnProceed: LABEL_VERIFY,
-    btnCancel: LABEL_BACK_TO_LOGIN,
-  },
-  [ScreenNames.PRODUCT_ACTIVATION]: {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
-      let timeLeftText = (
-        <>
-          <span>resend it</span>
-        </>
-      );
-      let spanClass = "resend";
-      if (isCooldown) {
-        timeLeftText = <>resend it in {formatTime(timeLeft)}</>;
-        spanClass = "";
-      }
-
-      return (
-        <span className={spanClass}>
-          Didn't get the code? You can {timeLeftText} or check your email
-          address.
-        </span>
-      );
-    },
-    btnProceed: LABEL_PRODUCT_ACTIVATE,
-    btnCancel: "Cancel",
-  },
-};
 
 const MNOtpFields: React.FC<iMNOtpFields> = ({
   handleVerify,

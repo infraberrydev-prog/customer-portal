@@ -6,6 +6,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { MNButton } from "components/MNButton/MNButton";
 import ProductCodeDialog from "../ProductCodeDialog/ProductCodeDialog";
 import { addOutline } from "ionicons/icons";
+import MNStatusBadge from "components/MNStatusBadge/MNStatusBadge";
 
 const PurchasedProducts = ({
   isActive=true,
@@ -55,11 +56,7 @@ const PurchasedProducts = ({
                 <div className="brand-name">{purchase.brandName}</div>
                 <div className="product-name">{purchase.productName}</div>
                 <div className="mn-flex row gap-16 other-details">
-                  <IonLabel 
-                    className={`mn-status-container ${purchase.status.toLowerCase()}`}
-                  >
-                    {purchase.status}
-                  </IonLabel>
+                  <MNStatusBadge status={purchase.status.toLowerCase()} />
                   <IonLabel className="purchase-date"> Purchase Date: {purchase.purchaseDate} </IonLabel>
                 </div>
               </div>
