@@ -11,9 +11,15 @@ import { isEmpty } from "lodash";
 import { renderImgOrientation } from "./renderImgOrientation";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { MediflexCard, OtherCards, PayorCard, ReferralCards, StackCards } from "pages/InApp/Home/EmployeeView/provider";
+import {
+  MediflexCard,
+  OtherCards,
+  PayorCard,
+  ReferralCards,
+  StackCards,
+} from "pages/InApp/Home/EmployeeView/provider";
 import { MNButton } from "components/MNButton/MNButton";
-import { IS_DEMO, DEMO_THUMBNAIL } from "types/Global/constants";
+import { DEMO_THUMBNAIL, IS_DEMO_NO_CODE } from "types/Global/constants";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericMediflexThumbnail from "assets/genericPNG/generic-mediflex-thumbnail.png";
 import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
@@ -30,7 +36,9 @@ const MNViewCardDetails = ({
 }) => {
   const [flippedCards, setFlippedCards] = useState<Record<number, boolean>>({});
   const [selectedThumbnail, setSelectedThumbnail] = useState(initialIndex ?? 1);
-  const [imageOrientation, setImageOrientation] = useState<"portrait" | "landscape" | null>(null);
+  const [imageOrientation, setImageOrientation] = useState<
+    "portrait" | "landscape" | null
+  >(null);
   const imgRef = useRef<HTMLIonImgElement>(null);
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
@@ -44,10 +52,18 @@ const MNViewCardDetails = ({
 
   const formattedCards = [
     ...(!isEmpty(cards.referralCards) ? cards.referralCards : []),
-    ...(!isEmpty(cards.memberCards.mediflexCard) ? cards.memberCards.mediflexCard : []),
-    ...(!isEmpty(cards.memberCards.payorCard) ? cards.memberCards.payorCard : []),
-    ...(!isEmpty(cards.dependentCards.mediflexCard) ? cards.dependentCards.mediflexCard : []),
-    ...(!isEmpty(cards.dependentCards.payorCard) ? cards.dependentCards.payorCard : []),
+    ...(!isEmpty(cards.memberCards.mediflexCard)
+      ? cards.memberCards.mediflexCard
+      : []),
+    ...(!isEmpty(cards.memberCards.payorCard)
+      ? cards.memberCards.payorCard
+      : []),
+    ...(!isEmpty(cards.dependentCards.mediflexCard)
+      ? cards.dependentCards.mediflexCard
+      : []),
+    ...(!isEmpty(cards.dependentCards.payorCard)
+      ? cards.dependentCards.payorCard
+      : []),
     ...cards.otherCards,
   ];
 
@@ -62,11 +78,17 @@ const MNViewCardDetails = ({
     if (!currentCard) return null;
 
     if (currentCard.type === "MemberCard") {
-      if ("idCardType" in currentCard && currentCard.idCardType === "mediflex") {
+      if (
+        "idCardType" in currentCard &&
+        currentCard.idCardType === "mediflex"
+      ) {
         return (
           <div className="mn-main-card-details-container">
             <div className="mn-main-card-details-main-bg">
-              <MediflexCardView card={currentCard as MediflexCard} isFlipped={isFlipped} />
+              <MediflexCardView
+                card={currentCard as MediflexCard}
+                isFlipped={isFlipped}
+              />
               <MNButton
                 className="member-card-flip-btn ion-no-margin"
                 onClick={() => toggleFlip(selectedThumbnail - 1)}
@@ -84,7 +106,7 @@ const MNViewCardDetails = ({
               <PayorCardView card={currentCard as PayorCard} />
             </div>
           </div>
-        )
+        );
       }
     } else if (currentCard.type === "OtherCard") {
       const displayCard = currentCard as OtherCards;
@@ -105,35 +127,34 @@ const MNViewCardDetails = ({
             />
             {displayCard.backIdUrl && (
               <MNButton
-              onClick={() => toggleFlip(selectedThumbnail - 1)}
-              className="id-img-flip-btn"
-            >
-              <IonIcon src={repeatOutline} />
-              &nbsp; Flip ID
-            </MNButton>
+                onClick={() => toggleFlip(selectedThumbnail - 1)}
+                className="id-img-flip-btn"
+              >
+                <IonIcon src={repeatOutline} />
+                &nbsp; Flip ID
+              </MNButton>
             )}
           </div>
         </div>
-      )
+      );
     } else if (currentCard.type === "ReferralCard") {
       const displayCard = currentCard as ReferralCards;
       return (
         <div className="mn-main-card-details-container referral-card">
           <div className="mn-main-card-details-main-bg referral-card-wrapper"></div>
-            <ReferralCard
-              data={displayCard}
-              type={"view"}
-            />
+          <ReferralCard data={displayCard} type={"view"} />
         </div>
-      )      
+      );
     }
-  }
+  };
 
-  const renderThumbnail = ( cardThumbnail: string, genericCard: string ) => {
+  const renderThumbnail = (cardThumbnail: string, genericCard: string) => {
     return cardThumbnail || genericCard;
-  }
+  };
 
-  const displayThumbnail = (card: MediflexCard | PayorCard | OtherCards | ReferralCards) => {
+  const displayThumbnail = (
+    card: MediflexCard | PayorCard | OtherCards | ReferralCards
+  ) => {
     if (!card) return null;
 
     switch (card.type) {
@@ -141,24 +162,38 @@ const MNViewCardDetails = ({
         /* NOTE: In the addition of a new payor with its own generic thumbnail, create a new 
         else-if statement such that the fall back thumbnail is always the Mediflex thumbnail */
         if (!("idCardType" in card)) return null;
-          // Oona member ID card
+        // Oona member ID card
         if (card.idCardType.toLowerCase() === "oona") {
-          return IS_DEMO 
-            ? <IonImg src={DEMO_THUMBNAIL} /> 
-            : <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericOonaThumbnail)} />;
+          return IS_DEMO_NO_CODE ? (
+            <IonImg src={DEMO_THUMBNAIL} />
+          ) : (
+            <IonImg
+              src={renderThumbnail(
+                card.cardAssets.thumbnail,
+                genericOonaThumbnail
+              )}
+            />
+          );
         } else {
           // Mediflex or Payor member ID card
-          return <IonImg src={renderThumbnail(card.cardAssets.thumbnail, genericMediflexThumbnail)} />; 
+          return (
+            <IonImg
+              src={renderThumbnail(
+                card.cardAssets.thumbnail,
+                genericMediflexThumbnail
+              )}
+            />
+          );
         }
       }
       case "OtherCard": {
         if (!("frontIdUrl" in card)) return null;
-          // Other linked ID card
+        // Other linked ID card
         return (
-          <IonImg 
+          <IonImg
             src={card.frontIdUrl}
             onClick={() => {
-              if (!(card.backIdUrl)) {
+              if (!card.backIdUrl) {
                 setFlippedCards((prev) => ({
                   ...prev,
                 }));
@@ -170,10 +205,17 @@ const MNViewCardDetails = ({
       case "ReferralCard": {
         if (!("payor" in card)) return null;
         // Referral ID cards
-        return <IonImg src={renderThumbnail(card.payor.cardAssets.thumbnail, genericThumbnail)} />;
+        return (
+          <IonImg
+            src={renderThumbnail(
+              card.payor.cardAssets.thumbnail,
+              genericThumbnail
+            )}
+          />
+        );
       }
     }
-  }
+  };
 
   return (
     <div className={`mn-main-card-parent-container ${breakpoint}`}>
@@ -202,7 +244,10 @@ const MNViewCardDetails = ({
           !(formattedCards.length > 1) ? "disabled" : ""
         }`}
         onClick={() => {
-          if (formattedCards.length > 1 && selectedThumbnail < formattedCards.length) {
+          if (
+            formattedCards.length > 1 &&
+            selectedThumbnail < formattedCards.length
+          ) {
             setSelectedThumbnail(selectedThumbnail + 1);
           }
         }}
