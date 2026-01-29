@@ -30,7 +30,7 @@ import InvalidProductCode from "./ProductActivation/InvalidProductCode/InvalidPr
 import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import CancelActivationDialog from "./ProductActivation/CancalActivationDialog/CancelActivationDialog";
+import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
