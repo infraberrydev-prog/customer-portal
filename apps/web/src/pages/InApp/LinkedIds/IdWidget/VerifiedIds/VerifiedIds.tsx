@@ -20,19 +20,18 @@ import ROUTES_URL from "routes/constants/routes";
 import MNViewCardDetails from "components/MNStackedCard/MNViewCardDetails/MNViewCardDetails";
 import VerifiedIdsContainer from "./VerifiedIdsContainer/VerifiedIdsContainer";
 
-const VerifiedIds = ({
-  viewProfile = false,
-}:{
-  viewProfile?: boolean;
-}) => {
+const VerifiedIds = ({ viewProfile = false }: { viewProfile?: boolean }) => {
   const { setRenderPage } = useIdWidgetStore();
   const { goTo } = useNavigateAnimation();
   const { showDialog } = useMNDialogStore();
   const { isPayor } = useAuthStore();
   const { idCards } = useMemberCardStore();
-  const breakpoint = useBreakpoint(); 
+  const breakpoint = useBreakpoint();
   const { referralCards = [], memberCards, otherCards = [] } = idCards || {};
-  const verifiedOtherCards = filter(otherCards, (id: OtherCards) => id.isVerified);
+  const verifiedOtherCards = filter(
+    otherCards,
+    (id: OtherCards) => id.isVerified
+  );
   const isPhilHealthVerified = !isEmpty(verifiedOtherCards);
 
   // const {
@@ -48,9 +47,9 @@ const VerifiedIds = ({
 
   const formattedCards = [
     ...referralCards,
-    ...(memberCards.mediflexCard ? memberCards.mediflexCard : []),
+    ...(memberCards.mediflexCard && !isPayor ? memberCards.mediflexCard : []),
     ...(memberCards.payorCard ? memberCards.payorCard : []),
-    ...verifiedOtherCards
+    ...verifiedOtherCards,
   ];
 
   const displayCards = {
@@ -126,32 +125,27 @@ const VerifiedIds = ({
 
       {!isEmpty(formattedCards) ? (
         <div className="verified-ids-list">
-          {formattedCards.map((card, index) => (
-            !isEmpty(card) && (
-              <div 
-                className="verified-ids-widget"
-                key={index}
-              >
-                <div
-                  className="verified-ids-card-container"
-                  onClick={() => {
-                    handleClickDetails(index);
-                  }}
-                >
-                  <RenderCard
-                    key={index}
-                    card={card}
-                    displayCard={card.type}
-                    index={index}
-                  />
+          {formattedCards.map(
+            (card, index) =>
+              !isEmpty(card) && (
+                <div className="verified-ids-widget" key={index}>
+                  <div
+                    className="verified-ids-card-container"
+                    onClick={() => {
+                      handleClickDetails(index);
+                    }}
+                  >
+                    <RenderCard
+                      key={index}
+                      card={card}
+                      displayCard={card.type}
+                      index={index}
+                    />
+                  </div>
+                  <VerifiedIdsContainer card={card} cardDisplay={card.type} />
                 </div>
-                <VerifiedIdsContainer
-                  card={card}
-                  cardDisplay={card.type}
-                />
-              </div>
-            )
-          ))}
+              )
+          )}
         </div>
       ) : (
         <div className={`no-ids ${breakpoint}`}>

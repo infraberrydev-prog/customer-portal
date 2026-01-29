@@ -6,7 +6,7 @@ import { isEmpty } from "lodash";
 import { useWindowSize } from "react-use";
 import { useBreakpoint } from "utils/global";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { IS_DEMO } from "types/Global/constants";
+import { IS_DEMO, IS_DEMO_NO_CODE } from "types/Global/constants";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import oonaCard from "assets/banners/oonaCard.png";
 
@@ -44,7 +44,7 @@ const DependentMemberCard = ({
   const { isOona } = useSubdomainStore();
   const { width } = useWindowSize();
   const isSmallestDevice = width == 360;
-  
+
   const maskNumber = (text: string) => {
     return text.replace(
       /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
@@ -66,12 +66,12 @@ const DependentMemberCard = ({
         }
         src={
           dependentData.type === "OONA"
-            ? IS_DEMO
+            ? IS_DEMO_NO_CODE
               ? dependentData.cardBackground
                 ? dependentData.cardBackground
                 : oonaCard
               : oonaCard
-            : IS_DEMO
+            : IS_DEMO_NO_CODE
             ? dependentData.cardBackground
               ? dependentData.cardBackground
               : mediflexCard
@@ -86,9 +86,9 @@ const DependentMemberCard = ({
                 ? `mdeflex-img-company ${
                     IS_DEMO ? "demo" : "oona"
                   } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : IS_DEMO && dependentData.type !== "mediflex"
-                ? "demo"
-                : `mdeflex-img-company ${breakpoint}`
+                : `mdeflex-img-company ${
+                    IS_DEMO && dependentData.type !== "mediflex" ? "demo" : ""
+                  } ${breakpoint}`
             }
             src={dependentData.cardLogo}
           />
