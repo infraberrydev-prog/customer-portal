@@ -12,7 +12,8 @@ import {
   DependentCard, 
   Profile, 
   LinkIdsIcon, 
-  ReferralsIcon 
+  ReferralsIcon, 
+  PurchaseIcon,
 } from "assets/index";
 import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
@@ -20,10 +21,12 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMemberCardStore } from "./store";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
+import { useMNDialogStore } from "components/MNDialog/store";
 import { 
   StackCards,
   MemberCards
@@ -32,6 +35,8 @@ import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
+import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
+import { usePurchasesStore } from "pages/InApp/Purchases/store";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -58,6 +63,11 @@ const HOME_OPTIONS_EMPLOYEE = [
     title: "Shop",
     url: ROUTES_URL.shop.index,
     logo: ReferralsIcon,
+  },
+  {
+    title: "Purchases",
+    url: ROUTES_URL.purchases.index,
+    logo: PurchaseIcon,
   },
   {
     title: "Link IDs",
@@ -88,6 +98,9 @@ const EmployeeView = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
+  const { showDialog } = useMNDialogStore();
+  const { emailRedirected, setEmailRedirected } = useLoginStore();
+  const { unlockedProduct } = usePurchasesStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -119,6 +132,18 @@ const EmployeeView = () => {
     };
     setStackCards(fullStack);
   }, [idCards])
+
+  useEffect(() => {
+    if (unlockedProduct && emailRedirected) {
+      showDialog({ 
+        dialogComponent: (
+          <ProductUnlockedSuccessDialog product="MetroDental Platinum Pass" />
+        ),
+        hideCloseBtn: false,
+      });
+      setEmailRedirected(false);
+    }
+  }, [emailRedirected]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>

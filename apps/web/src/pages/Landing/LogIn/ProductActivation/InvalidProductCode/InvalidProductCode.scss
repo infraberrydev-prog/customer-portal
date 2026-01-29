@@ -1,0 +1,18 @@
+.invalid-product-code-cntnr {
+  display: flex;
+  background-color: #ffffff;
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  gap: 26px;
+
+  .form-title-desc {
+    row-gap: 32px;
+    .form-desc {
+      .email {
+        font-weight: 700;
+        color: #119DD5;
+      }
+    }
+  }
+}

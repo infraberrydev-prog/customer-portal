@@ -423,14 +423,12 @@ export const IS_DEMO =
 export const IS_DEMO_HAS_CODE =
   import.meta.env.VITE_APP_IS_DEMO_WITH_PAYOR_CODE === "true" ? true : false;
 
-export const DEMO_LOGO = 
-  import.meta.env.VITE_APP_DEMO_LOGO;
+export const IS_DEMO_NO_CODE = IS_DEMO && !IS_DEMO_HAS_CODE;
 
-export const DEMO_THUMBNAIL = 
-  import.meta.env.VITE_APP_DEMO_THUMBNAIL;
+export const DEMO_LOGO = import.meta.env.VITE_APP_DEMO_LOGO;
 
-export const DEMO_PAYOR_NAME =
-  import.meta.env.VITE_APP_DEMO_PAYOR_NAME;
+export const DEMO_THUMBNAIL = import.meta.env.VITE_APP_DEMO_THUMBNAIL;
 
-export const APP_URL = 
-  import.meta.env.VITE_APP_URL;
+export const DEMO_PAYOR_NAME = import.meta.env.VITE_APP_DEMO_PAYOR_NAME;
+
+export const APP_URL = import.meta.env.VITE_APP_URL;

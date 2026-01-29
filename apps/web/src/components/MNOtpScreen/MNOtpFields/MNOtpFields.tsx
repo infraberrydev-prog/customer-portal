@@ -1,22 +1,21 @@
-import { IonInput, IonLabel } from "@ionic/react";
-import { isEmpty } from "lodash";
-import React, { useState, useRef, useEffect, ReactNode } from "react";
-
 import "./MNOtpFields.scss";
-import { useCountdownTimer } from "../../../utils/hooks/useCountdownTimer";
-import { formatTime } from "../../../utils/lib/common";
-import { MNButton } from "../../MNButton/MNButton";
-import { useWindowSize } from "react-use";
-import { useFormsStore } from "../../../stores/global/forms";
-import { generateOtpSend } from "../../../services/auth";
-import { showToast } from "../../MNToastMessage/MNToastMessage";
-import { getApiErrorMsg, useBreakpoint } from "../../../utils/global";
-import { AxiosError } from "axios";
-import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { RENDER_PAGE } from "pages/Landing/LogIn/config";
-import { ScreenNames } from "utils/lib/constants";
+import React, { useState, useRef, useEffect } from "react";
+import { IonInput, IonLabel } from "@ionic/react";
+import { generateOtpSend } from "services/auth";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
+import { isEmpty } from "lodash";
 import { iResendOtp } from "pages/Landing/LoginCredentials/type";
+import { useCountdownTimer } from "utils/hooks/useCountdownTimer";
+import { useFormsStore } from "stores/global/forms";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useWindowSize } from "react-use";
+import { showToast } from "../../MNToastMessage/MNToastMessage";
+import { AxiosError } from "axios";
+import { MNButton } from "../../MNButton/MNButton";
+import { ScreenNames } from "utils/lib/constants";
+import { RENDER_PAGE } from "pages/Landing/LogIn/config";
+import { CONFIG_BY_SCREEN } from "components/MNOtpScreen/config";
 
 const OTP_COOLDOWN = 300;
 
@@ -28,49 +27,6 @@ interface iMNOtpFields extends iResendOtp {
   triggerBy: ScreenNames;
   isTimerReset: boolean;
 }
-
-const CONFIG_BY_SCREEN: Record<
-  string,
-  {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => ReactNode;
-  }
-> = {
-  [ScreenNames.LOGIN]: {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
-      let timeLeftText = (
-        <>
-          <span>resend it</span>
-        </>
-      );
-      let spanClass = "resend";
-      if (isCooldown) {
-        timeLeftText = <>resend it in {formatTime(timeLeft)}</>;
-        spanClass = "";
-      }
-
-      return (
-        <span className={spanClass}>
-          Didn't get the code? You can {timeLeftText} or check your email
-          address.
-        </span>
-      );
-    },
-  },
-  [ScreenNames.CANT_LOGIN]: {
-    resendTextJsx: (isCooldown: boolean, timeLeft: number) => {
-      let timeLeftText = <span>Resend</span>;
-      let spanClass = "resend";
-      if (isCooldown) {
-        timeLeftText = <>Resend it in {formatTime(timeLeft)}</>;
-        spanClass = "";
-      }
-
-      return (
-        <span className={spanClass}>Didn't get the code? {timeLeftText}</span>
-      );
-    },
-  },
-};
 
 const MNOtpFields: React.FC<iMNOtpFields> = ({
   handleVerify,
@@ -272,7 +228,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
         className="otp-verify-btn"
         onClick={() => handleVerify(otpCode)}
       >
-        Verify
+       {displayConfig.btnProceed} 
       </MNButton>
     </div>
   );
