@@ -76,6 +76,11 @@ const ROUTES_URL = {
     // Landing
     redeemVoucher: "/shop/redeem-voucher/:code/:catalogId",
   },
+  purchases: {
+    index: "/purchases",
+    active: "/purchases/active",
+    expired: "/purchases/expired",
+  },
   notAllowed: "/403",
   signUp: "/sign-up",
   logIn: "/login",

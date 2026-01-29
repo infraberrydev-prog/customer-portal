@@ -57,3 +57,30 @@ export const createCodePattern = (
     }, formatter,
   };
 };
+
+export const createProductCodePattern = () => {
+  const pattern = /^[A-Z0-9]+-\d{6}$/;
+
+  const formatter = (value: string) => {
+    const raw = value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+
+    if (raw.length <= 6) return raw;
+    const prefix = raw.slice(0, raw.length - 6);
+    const lastSix = raw.slice(-6);
+
+    // Only insert dash once there are exactly 6 digits
+    if (lastSix.length === 6) {
+      return `${prefix}-${lastSix}`;
+    }
+
+    return raw;
+  };
+
+  return {
+    pattern: {
+      value: pattern,
+      message: "Invalid product code",
+    },
+    formatter,
+  };
+};
