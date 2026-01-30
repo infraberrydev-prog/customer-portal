@@ -8,6 +8,7 @@ import { useMNDialogStore } from "components/MNDialog/store";
 import { RenderCard } from "components/MNStackedCard/MNViewCardDetails/RenderCard";
 import MNViewCardDetails from "components/MNStackedCard/MNViewCardDetails/MNViewCardDetails";
 import DependentIdsContainer from "./DependentIdsContainer/DependentIdsContainer";
+import { useAuthStore } from "stores/global/auth";
 // import MNPagination from "components/MNPagination/MNPagination";
 // import { useMNPagination } from "utils/hooks/useMNPagination";
 
@@ -25,10 +26,11 @@ const DependentsId = () => {
   // } = useMNPagination();
   const { idCards } = useMemberCardStore();
   const { showDialog } = useMNDialogStore();
+  const { isPayor } = useAuthStore();
 
   const dependentIds = idCards.dependentCards || [];
   const formattedCards = [
-    ...(dependentIds.mediflexCard ? dependentIds.mediflexCard : []),
+    ...(dependentIds.mediflexCard && !isPayor ? dependentIds.mediflexCard : []),
     ...(dependentIds.payorCard ? dependentIds.payorCard : []),
   ];
 
@@ -39,7 +41,7 @@ const DependentsId = () => {
       payorCard: [],
     },
     dependentCards: {
-      mediflexCard: dependentIds.mediflexCard,
+      mediflexCard: isPayor ? [] : dependentIds.mediflexCard,
       payorCard: dependentIds.payorCard,
     },
     otherCards: [],
@@ -66,34 +68,28 @@ const DependentsId = () => {
       </div>
       {!isEmpty(dependentIds) ? (
         <div className="dependent-ids-list">
-        {formattedCards.map((card, index) => (
-          !isEmpty(card) && (
-            <div 
-              className="dependent-ids-widget"
-              key={index}
-            >
-              <div
-                className="dependent-ids-card-container"
-                onClick={() => {
-                  handleClickDetails(index);
-                }}
-              >
-                <RenderCard
-                  key={index}
-                  card={card}
-                  displayCard={card.type}
-                  index={index}
-                />
-              </div>
-              <DependentIdsContainer
-                card={card}
-                cardDisplay={card.type}
-              />
-            </div>
-          )
-        ))}
-      </div>
-        
+          {formattedCards.map(
+            (card, index) =>
+              !isEmpty(card) && (
+                <div className="dependent-ids-widget" key={index}>
+                  <div
+                    className="dependent-ids-card-container"
+                    onClick={() => {
+                      handleClickDetails(index);
+                    }}
+                  >
+                    <RenderCard
+                      key={index}
+                      card={card}
+                      displayCard={card.type}
+                      index={index}
+                    />
+                  </div>
+                  <DependentIdsContainer card={card} cardDisplay={card.type} />
+                </div>
+              )
+          )}
+        </div>
       ) : (
         <div className={`no-ids ${breakpoint}`}>
           <NoIDsIcon className="no-ids-image" />
