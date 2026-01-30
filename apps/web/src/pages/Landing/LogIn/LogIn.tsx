@@ -31,6 +31,7 @@ import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
+import { IS_DEMO } from "types/Global/constants";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -83,10 +84,8 @@ const LogIn = () => {
   const { setOtpError, setIsLocked } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
 
-  const {
-    redirectionActivateProduct, 
-    isInvalidProductCode 
-  } = useProductActivation();
+  const { redirectionActivateProduct, isInvalidProductCode } =
+    useProductActivation();
 
   useEffect(() => {
     if (swiper && swiper.current && swiper.current.swiper) {
@@ -205,7 +204,10 @@ const LogIn = () => {
 
   const backToLogin = () => {
     if (redirectionActivateProduct) {
-      showDialog({ dialogComponent: <CancelActivationDialog />, hideCloseBtn: true });
+      showDialog({
+        dialogComponent: <CancelActivationDialog />,
+        hideCloseBtn: true,
+      });
     } else {
       setRenderPage(RENDER_PAGE.login);
     }
@@ -240,76 +242,81 @@ const LogIn = () => {
                   </div>
                 </div>
               </SwiperSlide>
-            ) : ( 
+            ) : (
               <>
-              <SwiperSlide>
-                <div className="login-verify-card-cntnr">
-                  <div
-                    className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                      notVerified ? "notVerified" : ""
-                    }`}
-                  >
-                    <LoginForm
-                      validSubDomain={validSubDomain}
-                      hostNamePrefix={hostNamePrefix}
-                      updateSwiperHeight={() => {
-                        // Update Swiper height when OTP error changes
-                        setTimeout(() => {
-                          swiper.current?.swiper?.updateAutoHeight?.();
-                        }, 100); // Delay to allow DOM update
-                      }}
-                    />
-                  </div>
-
-                  {(!isOona && !redirectionActivateProduct) && (
+                <SwiperSlide>
+                  <div className="login-verify-card-cntnr">
                     <div
                       className={`login-verify-cntnr mn-card secondary mn-border-color ${
                         notVerified ? "notVerified" : ""
                       }`}
                     >
-                      <div className="verify-contents">
-                        <div className="verify-content-title-desc dark">
-                          <div className="verify-content-title">
-                            Verify Your Account
+                      <LoginForm
+                        validSubDomain={validSubDomain}
+                        hostNamePrefix={hostNamePrefix}
+                        updateSwiperHeight={() => {
+                          // Update Swiper height when OTP error changes
+                          setTimeout(() => {
+                            swiper.current?.swiper?.updateAutoHeight?.();
+                          }, 100); // Delay to allow DOM update
+                        }}
+                      />
+                    </div>
+
+                    {!isOona && !IS_DEMO && !redirectionActivateProduct && (
+                      <div
+                        className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                          notVerified ? "notVerified" : ""
+                        }`}
+                      >
+                        <div className="verify-contents">
+                          <div className="verify-content-title-desc dark">
+                            <div className="verify-content-title">
+                              Verify Your Account
+                            </div>
+                            <div className="verify-content-desc">
+                              Haven’t verified your profile yet? Get started
+                              here.
+                            </div>
+                            <MNButton
+                              className="start-verify-btn ion-no-margin ion-no-padding"
+                              onClick={() => {
+                                goTo(ROUTES_URL.account.verify);
+                              }}
+                            >
+                              Start Verifying Account
+                            </MNButton>
                           </div>
-                          <div className="verify-content-desc">
-                            Haven’t verified your profile yet? Get started here.
-                          </div>
-                          <MNButton
-                            className="start-verify-btn ion-no-margin ion-no-padding"
-                            onClick={() => {
-                              goTo(ROUTES_URL.account.verify);
-                            }}
-                          >
-                            Start Verifying Account
-                          </MNButton>
                         </div>
                       </div>
-                    </div>
-                  )}
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <MNOtpScreen
-                  emailAddress={emailAddress}
-                  handleSubmitOTP={handleSubmit}
-                  isVerifyError={isVerifyError}
-                  onOtpErrorChange={() => {
-                    // Update Swiper height when OTP error changes
-                    setTimeout(() => {
-                      swiper.current?.swiper?.updateAutoHeight?.();
-                    }, 100); // Delay to allow DOM update
-                  }}
-                  triggerBy={redirectionActivateProduct 
-                    ? ScreenNames.PRODUCT_ACTIVATION 
-                    : ScreenNames.LOGIN}
-                  backBtnLabel={redirectionActivateProduct
-                    ? "Cancel"
-                    : LABEL_BACK_TO_LOGIN}
-                  handleClickBack={backToLogin}
-                  isTimerReset={emailAddress != prevEmailAddress}
-                />
-              </SwiperSlide>
+                    )}
+                  </div>
+                </SwiperSlide>
+                <SwiperSlide>
+                  <MNOtpScreen
+                    emailAddress={emailAddress}
+                    handleSubmitOTP={handleSubmit}
+                    isVerifyError={isVerifyError}
+                    onOtpErrorChange={() => {
+                      // Update Swiper height when OTP error changes
+                      setTimeout(() => {
+                        swiper.current?.swiper?.updateAutoHeight?.();
+                      }, 100); // Delay to allow DOM update
+                    }}
+                    triggerBy={
+                      redirectionActivateProduct
+                        ? ScreenNames.PRODUCT_ACTIVATION
+                        : ScreenNames.LOGIN
+                    }
+                    backBtnLabel={
+                      redirectionActivateProduct
+                        ? "Cancel"
+                        : LABEL_BACK_TO_LOGIN
+                    }
+                    handleClickBack={backToLogin}
+                    isTimerReset={emailAddress != prevEmailAddress}
+                  />
+                </SwiperSlide>
               </>
             )}
           </Swiper>
