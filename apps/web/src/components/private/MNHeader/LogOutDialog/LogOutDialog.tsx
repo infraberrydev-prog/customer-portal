@@ -1,51 +1,25 @@
 import "./LogOutDialog.scss";
 import { IonLabel } from "@ionic/react";
 import { InfoBlueCircleIcon } from "assets";
-import { shallow } from "zustand/shallow";
 import { logoutUser } from "services/auth";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { queryClient } from "routes/RouterQuery";
-import { useAppSettingsStore } from "stores/global/appSettings";
-import { useAuthStore } from "stores/global/auth";
-import {
-  useBreakpoint,
-  getApiErrorMsg,
-  stopTokenExpiryCheck,
-} from "utils/global";
-import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
-import { useMemberCoverageStore } from "stores/global/memberCoverages";
+import { useBreakpoint, getApiErrorMsg } from "utils/global";
 import { useMNDialogStore } from "../../../MNDialog/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { MNButton } from "../../../MNButton/MNButton";
 import { AxiosError } from "axios";
 import ROUTES_URL from "routes/constants/routes";
+import { useCleanUpUser } from "utils/hooks/useCleanUpUser";
 
 const LogOutDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const [cleanUpAuth] = useAuthStore(
-    (store) => [store.cleanUpAuth, store.authUser],
-    shallow
-  );
-  const [cleanUpIdCard] = useMemberCardStore(
-    (store) => [store.cleanUpIdCards],
-    shallow
-  );
-  const { setAppSettings } = useAppSettingsStore();
-  const { setHasLOACoverages } = useMemberCoverageStore();
+  const cleanUpUser = useCleanUpUser();
 
   const completeLogout = () => {
-    cleanUpAuth();
-    cleanUpIdCard();
-    stopTokenExpiryCheck();
-    setAppSettings(null);
-    setHasLOACoverages(true);
-    useAuthStore.persist.clearStorage();
-    localStorage.removeItem("authUser");
-    localStorage.clear();
+    cleanUpUser();
     hideDialog();
-    queryClient.clear();
     goTo(ROUTES_URL.logIn, -1);
   };
 
