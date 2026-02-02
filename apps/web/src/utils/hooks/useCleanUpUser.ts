@@ -19,7 +19,6 @@ export const useCleanUpUser = () => {
   const { setHasLOACoverages } = useMemberCoverageStore();
 
   return () => {
-    console.log("CLEAN UUUUPPPP");
     cleanUpAuth();
     cleanUpIdCard();
     stopTokenExpiryCheck();
