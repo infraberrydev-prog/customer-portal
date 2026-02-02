@@ -2,13 +2,10 @@ import { IonLabel } from "@ionic/react";
 import { MNButton } from "../components/MNButton/MNButton";
 import { useMNDialogStore } from "../components/MNDialog/store";
 import { useEffect } from "react";
-import { useAuthStore } from "../stores/global/auth";
-import { shallow } from "zustand/shallow";
 import { useNavigateAnimation } from "../utils/hooks/useNavigateAnimation";
 import ROUTES_URL from "./constants/routes";
 import { InfoYellowCircleIcon } from "../assets";
-import { stopTokenExpiryCheck } from "../utils/global";
-import { queryClient } from "./RouterQuery";
+import { useCleanUpUser } from "utils/hooks/useCleanUpUser";
 
 export const sessionTimeOut = {
   title: "Session Timed Out",
@@ -24,21 +21,13 @@ const WarningLogOut = ({
   label?: string;
 }) => {
   const { setCustomDialogDismiss, hideDialog } = useMNDialogStore();
-  const [cleanUpAuth] = useAuthStore(
-    (store) => [store.cleanUpAuth, store.authUser],
-    shallow
-  );
+  const cleanUpUser = useCleanUpUser();
 
   const { goTo } = useNavigateAnimation();
 
   useEffect(() => {
     setCustomDialogDismiss(() => {
-      cleanUpAuth();
-      stopTokenExpiryCheck();
-      useAuthStore.persist.clearStorage();
-      localStorage.removeItem("authUser");
-      localStorage.clear();
-      queryClient.clear();
+      cleanUpUser();
     });
   }, []);
 
@@ -51,11 +40,7 @@ const WarningLogOut = ({
       <IonLabel className=""> {label} </IonLabel>
       <MNButton
         onClick={() => {
-          cleanUpAuth();
-          stopTokenExpiryCheck();
-          useAuthStore.persist.clearStorage();
-          localStorage.removeItem("authUser");
-          localStorage.clear();
+          cleanUpUser();
           hideDialog();
           goTo(ROUTES_URL.logIn, -1);
         }}
