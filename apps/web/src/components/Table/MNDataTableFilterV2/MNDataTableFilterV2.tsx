@@ -29,8 +29,8 @@ import {
   MNFormDateInputV2Props,
 } from "../../forms/MNFormDateInputV2/MNFormDateInputV2";
 import { closeOutline } from "ionicons/icons";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { createPortal } from "react-dom";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 export interface iFilterForm {
   dateFrom: string;
@@ -108,7 +108,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
   const datefrom = watch("dateFrom");
   const dateto = watch("dateTo");
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
+  const { validSubDomain } = useSubdomainValidator();
 
   const DEFAULT_SORT_OPTIONS = useMemo(() => {
     const options: iFormSearchDropdownProps[] = [
@@ -116,7 +116,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       { label: "Oldest to newest", value: "asc" },
     ];
 
-    if (!isOona) {
+    if (!validSubDomain) {
       options.push(
         { label: "Highest amount to lowest amount", value: "high-low" },
         { label: "Lowest amount to highest amount", value: "low-high" }
@@ -124,7 +124,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
     }
 
     return options;
-  }, [isOona]);
+  }, [validSubDomain]);
 
   sortOptions = !isEmpty(sortOptions) ? sortOptions : DEFAULT_SORT_OPTIONS;
 
@@ -312,7 +312,7 @@ const MNDataTableFilterV2: FC<iMNDataTableFilterV2> = ({
       return false;
     return true;
   };
-  const isFormattedLayout = isOona || isFormatted;
+  const isFormattedLayout = !!validSubDomain || isFormatted;
   const renderSortOptions = !isFormattedLayout ? (
     <div className="mn-sort-options-content">
       {sortOptions.map((option) => (
