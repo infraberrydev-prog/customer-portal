@@ -31,7 +31,7 @@ import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
-import { IS_DEMO } from "types/Global/constants";
+import { isDemoByPayor } from "utils/hooks/usePayor";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -263,33 +263,35 @@ const LogIn = () => {
                       />
                     </div>
 
-                    {!isOona && !IS_DEMO && !redirectionActivateProduct && (
-                      <div
-                        className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                          notVerified ? "notVerified" : ""
-                        }`}
-                      >
-                        <div className="verify-contents">
-                          <div className="verify-content-title-desc dark">
-                            <div className="verify-content-title">
-                              Verify Your Account
+                    {!isOona &&
+                      !isDemoByPayor() &&
+                      !redirectionActivateProduct && (
+                        <div
+                          className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                            notVerified ? "notVerified" : ""
+                          }`}
+                        >
+                          <div className="verify-contents">
+                            <div className="verify-content-title-desc dark">
+                              <div className="verify-content-title">
+                                Verify Your Account
+                              </div>
+                              <div className="verify-content-desc">
+                                Haven’t verified your profile yet? Get started
+                                here.
+                              </div>
+                              <MNButton
+                                className="start-verify-btn ion-no-margin ion-no-padding"
+                                onClick={() => {
+                                  goTo(ROUTES_URL.account.verify);
+                                }}
+                              >
+                                Start Verifying Account
+                              </MNButton>
                             </div>
-                            <div className="verify-content-desc">
-                              Haven’t verified your profile yet? Get started
-                              here.
-                            </div>
-                            <MNButton
-                              className="start-verify-btn ion-no-margin ion-no-padding"
-                              onClick={() => {
-                                goTo(ROUTES_URL.account.verify);
-                              }}
-                            >
-                              Start Verifying Account
-                            </MNButton>
                           </div>
                         </div>
-                      </div>
-                    )}
+                      )}
                   </div>
                 </SwiperSlide>
                 <SwiperSlide>
