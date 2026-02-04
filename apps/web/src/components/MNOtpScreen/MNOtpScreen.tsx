@@ -8,7 +8,6 @@ import { useBreakpoint } from "utils/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { MNButton } from "../MNButton/MNButton";
 import { ScreenNames } from "utils/lib/constants";
-import { CONFIG_BY_SCREEN } from "components/MNOtpScreen/config";
 import MNOtpFields from "./MNOtpFields/MNOtpFields";
 
 interface iMNOtpScreen extends iResendOtp {
@@ -21,6 +20,33 @@ interface iMNOtpScreen extends iResendOtp {
   triggerBy: ScreenNames;
   isTimerReset?: boolean;
 }
+
+const CONFIG_BY_SCREEN: Record<
+  string,
+  {
+    mainText: string;
+    emailRequired: boolean;
+    title: string;
+  }
+> = {
+  [ScreenNames.LOGIN]: {
+    mainText:
+      "Verify your account by entering the code we sent to your registered email",
+    emailRequired: false,
+    title: "Account Verification",
+    
+  },
+  [ScreenNames.CANT_LOGIN]: {
+    mainText: "Verify your account by entering the code we sent to",
+    emailRequired: true,
+    title: "Account Verification",
+  },
+  [ScreenNames.PRODUCT_ACTIVATION]: {
+    mainText: "To activate, verify your account by entering the code we send to your registered email",
+    emailRequired: false,
+    title: "Verify and Activate",
+  }
+};
 
 const MNOtpScreen: FC<iMNOtpScreen> = ({
   handleSubmitOTP,
