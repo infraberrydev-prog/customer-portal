@@ -1,9 +1,7 @@
 import "./PurchaseProducts.scss";
 import { IonLabel } from "@ionic/react";
-import { dummyPurchases } from "./dummy";
 import { useBreakpoint } from "utils/global";
-import { useMNDialogStore } from "components/MNDialog/store";
-import ProductCodeDialog from "../ProductCodeDialog/ProductCodeDialog";
+import { dummyPurchases } from "./dummy";
 
 const PurchasedProducts = ({
   isActive=true,
@@ -11,7 +9,6 @@ const PurchasedProducts = ({
   isActive: boolean;
 }) => {
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
 
   const activePurchases = dummyPurchases.filter((purchase) => purchase.isActive === true);
   const expiredPurchases = dummyPurchases.filter((purchase) => purchase.isActive === false);
@@ -26,12 +23,7 @@ const PurchasedProducts = ({
               className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
               key={purchase.id}
               onClick={() => {
-                showDialog({ 
-                  dialogComponent: (
-                    <ProductCodeDialog />
-                  ),
-                  hideCloseBtn: false,
-                });
+                // setSelectedBrand(brand);
                 // goTo(ROUTES_URL.shop.viewBrand.replace(":id", String(brand.id)));
               }}
             >
