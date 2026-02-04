@@ -1,15 +1,6 @@
 .purchased-products-page {
   height: 100%;
   width: 100%;
-  &.mobile,
-  &.tablet {
-    .activate-product-btn {
-      background-color: #ffffff;
-    }
-  }
-  .activate-product-btn {
-    font-weight: 600;
-  }
   .purchased-products-ctnr {
     .purchased-products-body {
       border-radius: 12px;

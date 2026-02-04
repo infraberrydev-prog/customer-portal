@@ -39,7 +39,7 @@ const ProductCodeDialog = () => {
     name: productCodeFieldName,
     type: "text",
     placeholder: "Enter Product Code",
-    // maxlength: 14,
+    maxlength: 14,
     rules: {
       required: "This field is required.",
       pattern: productCodePattern.pattern,
@@ -59,7 +59,7 @@ const ProductCodeDialog = () => {
 
   return (
     <FormProvider {...useFormMethods}>
-      <div className={`product-code-dialog ${breakpoint}`}>
+      <div className={`shop-code-dialog ${breakpoint}`}>
         <div className="code-content">
           <div className="mn-flex column gap-8">
             <IonLabel className="mn-content-title">
@@ -73,7 +73,7 @@ const ProductCodeDialog = () => {
         <div className="action-btns">
           <MNFormInput {...productCodeField} />
           <MNButton
-            className="activate-btn"
+            className="unlock-btn"
             fill="solid"
             color="primary"
             isFormComponent
@@ -91,7 +91,9 @@ const ProductCodeDialog = () => {
               })();
             }}
           >
-            Activate
+            <div className="mn-flex row gap-8 item-center unlock">
+              Activate
+            </div>
           </MNButton>
         </div>
       </div>

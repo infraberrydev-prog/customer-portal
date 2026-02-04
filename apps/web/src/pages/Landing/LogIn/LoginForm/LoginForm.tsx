@@ -103,7 +103,6 @@ const LoginForm = ({
       pattern: emailValidation(),
       validate: emailValidateChars,
     },
-    showRequiredMarker: redirectionActivateProduct,
   };
 
   const emailWatch = watch("emailAddress");
