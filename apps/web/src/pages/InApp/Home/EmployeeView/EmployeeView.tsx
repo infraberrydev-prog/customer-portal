@@ -20,12 +20,10 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
-import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMemberCardStore } from "./store";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
-import { useMNDialogStore } from "components/MNDialog/store";
 import { 
   StackCards,
   MemberCards
@@ -34,8 +32,6 @@ import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
-import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
-import { usePurhcasesStore } from "pages/InApp/Purchases/store";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -61,11 +57,6 @@ const HOME_OPTIONS_EMPLOYEE = [
   {
     title: "Shop",
     url: ROUTES_URL.shop.index,
-    logo: ReferralsIcon,
-  },
-  {
-    title: "Purchases",
-    url: ROUTES_URL.purchases.index,
     logo: ReferralsIcon,
   },
   {
@@ -97,9 +88,6 @@ const EmployeeView = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
-  const { showDialog } = useMNDialogStore();
-  const { emailRedirected, setEmailRedirected } = useLoginStore();
-  const { unlockedProduct } = usePurhcasesStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -108,13 +96,6 @@ const EmployeeView = () => {
   const { refetchUserProfile } = useFetchDigitalIds();
   const { refetchDependentIds } = useFetchDependentIds();
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
-
-  const employeeOptions = HOME_OPTIONS_EMPLOYEE.filter(option => {
-    if (unlockedProduct) {
-      return option.title !== "Shop";
-    }
-    return option.title !== "Purchases";
-  });
 
   useEffect(() => {
     if (!memberId) return;
@@ -138,18 +119,6 @@ const EmployeeView = () => {
     };
     setStackCards(fullStack);
   }, [idCards])
-
-  useEffect(() => {
-    if (unlockedProduct && emailRedirected) {
-      showDialog({ 
-        dialogComponent: (
-          <ProductUnlockedSuccessDialog product="MetroDental Platinum Pass" />
-        ),
-        hideCloseBtn: false,
-      });
-      setEmailRedirected(false);
-    }
-  }, [emailRedirected]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
@@ -192,7 +161,7 @@ const EmployeeView = () => {
                     {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
                   </div>
                 ))
-              : employeeOptions.map((option, index) => (
+              : HOME_OPTIONS_EMPLOYEE.map((option, index) => (
                   <div className="employee-option shop" key={index}>
                     <IonLabel
                       className="home-option-title"
