@@ -32,7 +32,6 @@ import HistoryViewDetails from "pages/InApp/Shop/History/HistoryViewDetails/Hist
 import TransactionDetails from "pages/InApp/Shop/TransactionDetails/TransactionDetails";
 import QRSuccess from "pages/InApp/Shop/TransactionDetails/QR/QRSuccess/QRSuccess";
 import CheckoutQR from "pages/InApp/Shop/TransactionDetails/QR/CheckoutQR/CheckoutQR";
-import Purchases from "pages/InApp/Purchases/Purchases";
 
 const PrivateRoutes = () => {
   return [
@@ -245,23 +244,6 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.shop.paymentSuccess,
               element: <QRSuccess />,
-            },
-          ],
-        },
-        {
-          element: <Outlet />, // accessPermision
-          children: [
-            {
-              path: ROUTES_URL.purchases.index,
-              element: <Purchases />,
-            },
-            {
-              path: ROUTES_URL.purchases.active,
-              element: <Products />,
-            },
-            {
-              path: ROUTES_URL.purchases.expired,
-              element: <ViewProduct />,
             },
           ],
         },
