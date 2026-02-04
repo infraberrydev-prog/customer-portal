@@ -25,7 +25,6 @@ const PurchasedProducts = ({
           <MNButton   // TO DO: fix integration for activate product to allow user to chose which product to activate
             color="primary"
             fill="outline"
-            className="activate-product"
             onClick={() => {
               showDialog({ 
                 dialogComponent: (

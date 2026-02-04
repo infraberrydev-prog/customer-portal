@@ -9,7 +9,7 @@ export interface State {
   setRenderPage: (renderPage: number) => void;
 }
 
-export const usePurchasesStore = createWithEqualityFn<State>((set) => ({
+export const usePurhcasesStore = createWithEqualityFn<State>((set) => ({
   unlockedProduct: false,
   setUnlockedProduct: (unlockedProduct: boolean) => set({ unlockedProduct }),
 

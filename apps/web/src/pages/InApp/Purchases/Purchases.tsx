@@ -6,7 +6,7 @@ import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { keyBy } from "lodash";
 import { useRouteAnimationStore } from "stores/navigation/animation";
 import { useBreakpoint } from "utils/global";
-import { usePurchasesStore } from "./store";
+import { usePurhcasesStore } from "./store";
 // import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import {
   useSwiperAutoHeight,
@@ -39,7 +39,7 @@ const Purchases = () => {
 
   // const { goTo } = useNavigateAnimation();
   const { prevUrl } = useRouteAnimationStore();
-  const { setRenderPage, renderPage } = usePurchasesStore();
+  const { setRenderPage, renderPage } = usePurhcasesStore();
   const breakpoint = useBreakpoint();
   const [searchParams] = useSearchParams();
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);

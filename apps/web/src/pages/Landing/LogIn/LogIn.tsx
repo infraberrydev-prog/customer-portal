@@ -17,7 +17,6 @@ import { useProductActivation } from "utils/hooks/useProductActivation";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./useSubdomainStore";
 import { useVerifyProfileStore } from "../Verification/store";
-import { usePurchasesStore } from "pages/InApp/Purchases/store";
 import { validateOTPLogin } from "services/auth";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 import { LOGIN_ERRORS } from "utils/global";
@@ -31,6 +30,7 @@ import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelActivationDialog from "./ProductActivation/CancalActivationDialog/CancelActivationDialog";
+import { usePurhcasesStore } from "pages/InApp/Purchases/store";
 import { isDemoByPayor } from "utils/hooks/usePayor";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
@@ -75,7 +75,7 @@ const LogIn = () => {
   const breakpoint = useBreakpoint();
   const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
-  const { setUnlockedProduct } = usePurchasesStore();
+  const { setUnlockedProduct } = usePurhcasesStore();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],

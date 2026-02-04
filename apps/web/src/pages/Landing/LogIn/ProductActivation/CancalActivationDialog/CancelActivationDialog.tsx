@@ -1,4 +1,4 @@
-import "./CancelActivationDialog.scss"
+import "./CancelActivation.scss"
 import { IonLabel } from "@ionic/react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { MNButton } from "components/MNButton/MNButton";
