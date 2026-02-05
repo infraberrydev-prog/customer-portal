@@ -10,8 +10,6 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useAppSettingsStore } from "stores/global/appSettings";
 import { IonImg } from "@ionic/react";
 import { isEmpty } from "lodash";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { DEMO_LOGO, IS_DEMO, IS_DEMO_NO_CODE } from "types/Global/constants";
 
 const useBreakpoint = createBreakpoint({
   mobile: 350,
@@ -30,7 +28,6 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
   const isMobileandTablet = breakpoint === "mobile" || breakpoint === "tablet";
   const { validSubDomain } = useSubdomainValidator();
   const { appSettings } = useAppSettingsStore();
-  const { isOona } = useSubdomainStore();
 
   return isMobileandTablet ? (
     <MobileHeader hideItems={hideItems} />
@@ -47,13 +44,11 @@ const Header: FC<iHeader> = ({ pageRef, hideItems }) => {
         appSettings.profileSettings.logoUrl &&
         !isEmpty(appSettings.profileSettings.logoUrl) ? (
           <IonImg
-            className={`app-settings-logo ${IS_DEMO ? "demo" : ""}`}
-            src={
-              IS_DEMO_NO_CODE ? DEMO_LOGO : appSettings.profileSettings.logoUrl
-            }
+            className={`app-settings-logo`}
+            src={appSettings.profileSettings.logoUrl}
           />
         ) : (
-          !isOona && <HeaderLogo />
+          !validSubDomain && <HeaderLogo />
         )}
       </div>
       {!hideItems && !validSubDomain && (

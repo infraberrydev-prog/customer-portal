@@ -27,11 +27,9 @@ import { iGenericLookUpObj } from "../../../types/Global/global";
 import { getAppConfig } from "../../../services/payors";
 import { useAppSettingsStore } from "../../../stores/global/appSettings";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
-import { useSubdomainStore } from "./useSubdomainStore";
 // import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 import { LOGIN_ERRORS } from "utils/global";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
-import { isDemoByPayor } from "utils/hooks/usePayor";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -74,7 +72,6 @@ const LogIn = () => {
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
   const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
-  const { isOona } = useSubdomainStore();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
@@ -205,9 +202,9 @@ const LogIn = () => {
     <MNPageNavAnimation>
       <div
         className={
-          !isOona
+          !validSubDomain
             ? `login-page-content ${breakpoint}`
-            : `login-page-content ${breakpoint} is-oona`
+            : `login-page-content ${breakpoint} subdomain`
         }
       >
         <div className="mn-bg-pattern" />
@@ -241,7 +238,7 @@ const LogIn = () => {
                   />
                 </div>
 
-                {!isOona && !isDemoByPayor() && (
+                {!validSubDomain && (
                   <div
                     className={`login-verify-cntnr mn-card secondary mn-border-color ${
                       notVerified ? "notVerified" : ""

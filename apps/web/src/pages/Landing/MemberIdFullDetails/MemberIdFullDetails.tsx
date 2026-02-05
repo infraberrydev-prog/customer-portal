@@ -33,10 +33,10 @@ import {
   formatCardNumber,
   formatToTitleCase,
   formatDynamicCurrency,
+  payorConfigByCode,
 } from "../../../utils/lib/common";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
-import { IS_DEMO } from "types/Global/constants";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -113,6 +113,8 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
       showToast("error", { message: "Invalid access" });
     },
   });
+
+  const payorConfig = payorConfigByCode(dependentData?.type ?? "");
 
   const renderCardDetails = useMemo(() => {
     return (
@@ -201,12 +203,12 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="mn-flex wrap fields">
                                 <KeyValuePair
                                   keyText={
-                                    dependentData?.type === "OONA" || IS_DEMO
+                                    payorConfig.isPayor
                                       ? "Policy Number"
                                       : "Account Number"
                                   }
                                   value={
-                                    dependentData?.type === "OONA" || IS_DEMO
+                                    payorConfig.isPayor
                                       ? dependentData?.policyNumber || "-"
                                       : dependentData?.account_number || "N/A"
                                   }
@@ -234,23 +236,19 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                               <div className="mn-flex wrap fields">
                                 <div
                                   className={
-                                    dependentData?.type === "OONA"
-                                      ? "col-12"
-                                      : "col-6"
+                                    payorConfig.isPayor ? "col-12" : "col-6"
                                   }
                                 >
                                   <KeyValuePair
                                     keyText={
-                                      dependentData?.type === "OONA"
-                                        ? "Plan"
-                                        : "Plan Type"
+                                      payorConfig.isPayor ? "Plan" : "Plan Type"
                                     }
                                     value={
                                       dependentData?.plan?.description || "N/A"
                                     }
                                   />
                                 </div>
-                                {dependentData?.type !== "OONA" && (
+                                {!payorConfig.isPayor && (
                                   <div className="col-6">
                                     <KeyValuePair
                                       keyText="Maximum Coverage Limit"
@@ -261,7 +259,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   </div>
                                 )}
                               </div>
-                              {dependentData?.type === "OONA" && (
+                              {payorConfig.isPayor && (
                                 <div className="mn-flex wrap fields">
                                   <KeyValuePair
                                     keyText="Add-On"
@@ -276,7 +274,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                     value={dependentData?.account_type || "N/A"}
                                   />
                                 </div>
-                                {dependentData?.type !== "OONA" ? (
+                                {!payorConfig.isPayor ? (
                                   <div className="col-6">
                                     <KeyValuePair
                                       keyText="Relationship"
@@ -296,7 +294,7 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
                                   </div>
                                 )}
                               </div>
-                              {dependentData?.type === "OONA" && (
+                              {payorConfig.isPayor && (
                                 <div className="mn-flex wrap fields">
                                   <div className="col-6 no-ellipsis">
                                     <KeyValuePair
