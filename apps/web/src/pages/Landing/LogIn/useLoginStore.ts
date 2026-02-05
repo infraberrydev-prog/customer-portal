@@ -26,9 +26,6 @@ export interface State {
 
   token: string;
   setToken: (token: string) => void;
-
-  emailRedirected: boolean;
-  setEmailRedirected: (emailRedirected: boolean) => void;
 }
 
 export const useLoginStore = createWithEqualityFn<State>((set) => ({
@@ -65,7 +62,4 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
 
   token: "",
   setToken: (token: string) => set({ token }),
-
-  emailRedirected: false,
-  setEmailRedirected: (emailRedirected: boolean) => set({ emailRedirected }),
 }));

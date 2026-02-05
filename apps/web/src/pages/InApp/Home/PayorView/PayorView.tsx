@@ -35,13 +35,12 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
-import { 
+import {
   MemberCards,
-  // referralCardsData, 
-  StackCards 
+  // referralCardsData,
+  StackCards,
 } from "../EmployeeView/provider";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
-import { IS_DEMO } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
@@ -131,12 +130,8 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
 ];
 
 const PayorView = () => {
-  const {
-    authUser,
-    isPrincipalAccount,
-    isDependentAccount,
-    userAllowedUrls,
-  } = useAuthStore();
+  const { authUser, isPrincipalAccount, isDependentAccount, userAllowedUrls } =
+    useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
@@ -189,7 +184,7 @@ const PayorView = () => {
 
   useEffect(() => {
     if (!idCards?.memberCards) return;
-    
+
     const fullStack: StackCards = {
       // referralCards: idCards.referralCards,
       referralCards: [],
@@ -201,7 +196,7 @@ const PayorView = () => {
       otherCards: idCards.otherCards ?? [],
     };
     setStackCards(fullStack);
-  }, [idCards])
+  }, [idCards]);
 
   const { plansUnderWindowPeriod } = useWindowPeriodByAuth();
 
@@ -232,7 +227,7 @@ const PayorView = () => {
           </div>
           <div className="payor-options secondary mn-bd-color">
             {validSubDomain
-              ? isOona && !IS_DEMO
+              ? isOona
                 ? HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => {
                     const isDisabled = !userAllowedUrls.includes(option.url);
                     return (
