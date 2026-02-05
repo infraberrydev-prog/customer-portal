@@ -3,21 +3,29 @@ import { IonLabel } from "@ionic/react";
 import { VerifiedIcon } from "assets/index";
 import { isEmpty } from "lodash";
 import { useBreakpoint } from "utils/global";
-import { formatCardNumberSpace, formatToTitleCase, formatValidDate } from "utils/lib/common";
+import {
+  formatCardNumberSpace,
+  formatToTitleCase,
+  formatValidDate,
+} from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
-import { MediflexCard, OtherCards, PayorCard, ReferralCards } from "pages/InApp/Home/EmployeeView/provider";
+import {
+  MediflexCard,
+  OtherCards,
+  PayorCard,
+  ReferralCards,
+} from "pages/InApp/Home/EmployeeView/provider";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { DEMO_PAYOR_NAME, IS_DEMO } from "types/Global/constants";
 import dayjs from "dayjs";
 import MNThumbnailPhotoPreview from "components/MNThumbnailPhotoPreview/MNThumbnailPhotoPreview";
 
-const VerifiedIdsContainer = ({ 
+const VerifiedIdsContainer = ({
   card,
   cardDisplay,
 }: {
-  card: MediflexCard | PayorCard | OtherCards | ReferralCards,
-  cardDisplay: CardTypes,
+  card: MediflexCard | PayorCard | OtherCards | ReferralCards;
+  cardDisplay: CardTypes;
 }) => {
   const breakpoint = useBreakpoint();
 
@@ -25,10 +33,7 @@ const VerifiedIdsContainer = ({
     <div className="verified-ids-container mediflex">
       <div className="verified-ids-header">
         <IonLabel className="verified-ids-title widget">
-          {card.employmentCompany
-            ? card.employmentCompany
-            : "Mediflex ID"
-          }
+          {card.employmentCompany ? card.employmentCompany : "Mediflex ID"}
         </IonLabel>
         <div className="verified-ids-verified">
           Verified
@@ -52,7 +57,7 @@ const VerifiedIdsContainer = ({
     <div className="verified-ids-container payor">
       <div className="verified-ids-header">
         <IonLabel className="verified-ids-title widget">
-          {IS_DEMO ? DEMO_PAYOR_NAME : formatToTitleCase(card?.idCardType)}
+          {formatToTitleCase(card?.idCardType)}
         </IonLabel>
         <div className="verified-ids-verified">
           Verified
@@ -70,11 +75,12 @@ const VerifiedIdsContainer = ({
         />
         <MNKeyValuePair
           keyText="Date Verified"
-          value={dayjs(card.dateVerified).isValid()
-            ? dayjs(card.dateVerified)
-                .format(DEFAULT_DATE_FORMAT)
-                .toUpperCase()
-            : "-"
+          value={
+            dayjs(card.dateVerified).isValid()
+              ? dayjs(card.dateVerified)
+                  .format(DEFAULT_DATE_FORMAT)
+                  .toUpperCase()
+              : "-"
           }
         />
       </div>
@@ -99,11 +105,12 @@ const VerifiedIdsContainer = ({
         />
         <MNKeyValuePair
           keyText="Date Verified"
-          value={dayjs(card.dateVerified).isValid()
-            ? dayjs(card.dateVerified)
-                .format(DEFAULT_DATE_FORMAT)
-                .toUpperCase()
-            : "-"
+          value={
+            dayjs(card.dateVerified).isValid()
+              ? dayjs(card.dateVerified)
+                  .format(DEFAULT_DATE_FORMAT)
+                  .toUpperCase()
+              : "-"
           }
         />
         <div className="mn-flex column gap-8">
@@ -151,10 +158,16 @@ const VerifiedIdsContainer = ({
 
   return (
     <div className={`verified-ids-widget-container ${breakpoint}`}>
-      {(cardDisplay === "MemberCard") && ((card as MediflexCard).idCardType === "mediflex") && mediflexContainer(card as MediflexCard)}
-      {(cardDisplay === "MemberCard") && ((card as PayorCard).idCardType !== "mediflex") && principalPayorContainer(card as PayorCard)}
-      {cardDisplay === "OtherCard" && verifiedOtherContainer(card as OtherCards)}
-      {cardDisplay === "ReferralCard" && referralContainer(card as ReferralCards)}
+      {cardDisplay === "MemberCard" &&
+        (card as MediflexCard).idCardType === "mediflex" &&
+        mediflexContainer(card as MediflexCard)}
+      {cardDisplay === "MemberCard" &&
+        (card as PayorCard).idCardType !== "mediflex" &&
+        principalPayorContainer(card as PayorCard)}
+      {cardDisplay === "OtherCard" &&
+        verifiedOtherContainer(card as OtherCards)}
+      {cardDisplay === "ReferralCard" &&
+        referralContainer(card as ReferralCards)}
     </div>
   );
 };

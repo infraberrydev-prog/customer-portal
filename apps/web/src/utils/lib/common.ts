@@ -13,6 +13,7 @@ import {
 } from "../../types/Global/global";
 import { DEFAULT_DATE_FORMAT } from "./validations";
 import dayjs from "dayjs";
+import { PAYORS } from "types/Global/constants";
 
 const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
 const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
@@ -570,4 +571,20 @@ export const copyToClipboard = (text: string) => {
   }
 
   document.body.removeChild(textarea);
+};
+
+/**----------PAYOR-RELATED----------*/
+export const payorConfigByCode = (code: string) => {
+  // Flag
+  const codes = Object.values(PAYORS).map((payor) => payor.code);
+  const isPayor = codes.includes(code.toUpperCase());
+
+  // CSS Class
+  const codeLowerCase = code.toLowerCase();
+  const payorCssClass = isPayor ? `payor ${codeLowerCase}` : "";
+
+  return {
+    isPayor,
+    cssClass: payorCssClass,
+  };
 };

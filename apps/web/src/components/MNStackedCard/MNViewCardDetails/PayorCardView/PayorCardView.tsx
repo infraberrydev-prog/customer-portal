@@ -12,10 +12,11 @@ import {
   formatDynamicCurrency,
   formatToTitleCase,
   maskNumber,
+  payorConfigByCode,
 } from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { IS_DEMO, APP_URL } from "types/Global/constants";
+import { APP_URL } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
@@ -27,6 +28,7 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
+  const payorConfig = payorConfigByCode(card.idCardType);
 
   const frontView = (
     <>
@@ -92,7 +94,7 @@ const PayorCardView = ({ card }: { card: PayorCard }) => {
         </div>
         <div className="mn-vcd-body">
           <IonLabel className="mn-vcd-title">Benefits Information</IonLabel>
-          {card.idCardType.toLowerCase() === "oona" || IS_DEMO ? (
+          {payorConfig.isPayor ? (
             <>
               <div className="mn-flex wrap fields">
                 <KeyValuePair

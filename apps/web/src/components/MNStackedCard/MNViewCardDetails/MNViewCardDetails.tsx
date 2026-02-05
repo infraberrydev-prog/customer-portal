@@ -19,7 +19,6 @@ import {
   StackCards,
 } from "pages/InApp/Home/EmployeeView/provider";
 import { MNButton } from "components/MNButton/MNButton";
-import { DEMO_THUMBNAIL, IS_DEMO_NO_CODE } from "types/Global/constants";
 import genericThumbnail from "assets/genericPNG/generic-thumbnail.png";
 import genericMediflexThumbnail from "assets/genericPNG/generic-mediflex-thumbnail.png";
 import genericOonaThumbnail from "assets/genericPNG/generic-oona-thumbnail.png";
@@ -164,9 +163,7 @@ const MNViewCardDetails = ({
         if (!("idCardType" in card)) return null;
         // Oona member ID card
         if (card.idCardType.toLowerCase() === "oona") {
-          return IS_DEMO_NO_CODE ? (
-            <IonImg src={DEMO_THUMBNAIL} />
-          ) : (
+          return (
             <IonImg
               src={renderThumbnail(
                 card.cardAssets.thumbnail,

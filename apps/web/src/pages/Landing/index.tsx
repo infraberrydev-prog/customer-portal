@@ -18,39 +18,15 @@ import { MNDialog } from "../../components/MNDialog/MNDialog";
 import ROUTES_URL from "../../routes/constants/routes";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./LogIn/useSubdomainStore";
-import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { SUB_DOMAINS_SLUGS_CONFIG, SUBDOMAINS } from "types/Global/constants";
 import { handleGetAppConfig } from "./LogIn/LogIn";
 import { useAppSettingsStore } from "stores/global/appSettings";
-import { iGenericLookUpObj } from "types/Global/global";
 
 const Footer = lazy(() => import("../../components/public/Footer/Footer"));
 
 interface iLanding {
   children: React.ReactNode;
 }
-
-const subdomains: Record<string, iGenericLookUpObj<string>> = {
-  oona: {
-    code: "OONA",
-    description: "OONA",
-  },
-  aia: {
-    code: "AIA",
-    description: "AIA",
-  },
-  "sunlife-grepa-financials": {
-    code: "SUNLIFE",
-    description: "SUNLIFE",
-  },
-  manulife: {
-    code: "MANULIFE",
-    description: "MANULIFE",
-  },
-  "pacific-cross": {
-    code: "PCROSS",
-    description: "PCROSS",
-  },
-};
 
 const Landing: FC<iLanding> = ({ children }) => {
   const location = useLocation();
@@ -66,7 +42,13 @@ const Landing: FC<iLanding> = ({ children }) => {
   const isSetNewPassword = location?.pathname.includes(path);
   const { setAppSettings } = useAppSettingsStore();
   const { hostNamePrefix } = useSubdomainValidator();
-  const { setIsOona, setIsSunlife, setIsManulife, setIsPcross, cleanUpSubdomain } = useSubdomainStore();
+  const {
+    setIsOona,
+    setIsSunlife,
+    setIsManulife,
+    setIsPcross,
+    cleanUpSubdomain,
+  } = useSubdomainStore();
   const [isLoading, setIsLoading] = useState(true);
 
   const checkingSubdomain = () => {
@@ -90,9 +72,9 @@ const Landing: FC<iLanding> = ({ children }) => {
   const fetchConfig = async () => {
     // const hostname = "uat-oona-insurance-customer";
     try {
-      for (const key in subdomains) {
+      for (const key in SUBDOMAINS) {
         if (hostNamePrefix?.includes(key)) {
-          const config = await handleGetAppConfig(subdomains[key]);
+          const config = await handleGetAppConfig(SUBDOMAINS[key]);
           if (config) {
             setAppSettings(config);
           }
