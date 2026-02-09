@@ -4,7 +4,7 @@ import { MNIWatermark, CardLogo } from "assets";
 // import mediflexCard from "assets/banners/mediflexCard.png";
 // import oonaCard from "assets/banners/oonaCard.png";
 import { useWindowSize } from "react-use";
-import { useBreakpoint } from "../../../../../utils/global";
+import { DEFAULT_WATERMARK, useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { includes } from "lodash";
 import { formatCardNumberSpace, payorConfigByCode } from "utils/lib/common";
@@ -69,11 +69,15 @@ const MemberCard = ({
         {authUser &&
         authUser.account &&
         includes(authUser.account.name.toLowerCase(), "medilink") ? (
-          <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
+          <MNIWatermark className="mdeflex-img-company-watermark" />
         ) : data.cardWatermark && !isEmpty(data.cardWatermark) ? (
           !payorConfig.isPayor && (
             <IonImg
-              className="mdeflex-img-company-watermark"
+              className={`mdeflex-img-company-watermark ${
+                data.cardWatermark.includes(DEFAULT_WATERMARK)
+                  ? "transparent"
+                  : ""
+              }`}
               src={data.cardWatermark}
             />
           )

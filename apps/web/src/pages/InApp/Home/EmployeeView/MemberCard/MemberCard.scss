@@ -168,9 +168,9 @@
     right: 0;
     height: 100%;
     width: 82%;
-    opacity: 0.1;
-    &.mniDefault {
-      opacity: 1;
+    opacity: 1;
+    &.transparent {
+      opacity: 0.1;
     }
   }
 

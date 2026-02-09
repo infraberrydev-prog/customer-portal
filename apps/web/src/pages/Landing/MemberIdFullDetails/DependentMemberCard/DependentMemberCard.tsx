@@ -4,7 +4,7 @@ import { CardLogo } from "assets/index";
 import { formatCardNumberSpace, payorConfigByCode } from "utils/lib/common";
 import { isEmpty } from "lodash";
 import { useWindowSize } from "react-use";
-import { useBreakpoint } from "utils/global";
+import { DEFAULT_WATERMARK, useBreakpoint } from "utils/global";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import oonaCard from "assets/banners/oonaCard.png";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
@@ -86,7 +86,11 @@ const DependentMemberCard = ({
         {dependentData && dependentData.watermarkLogoUrl
           ? !payorConfig.isPayor && (
               <IonImg
-                className="mdeflex-img-company-watermark"
+                className={`mdeflex-img-company-watermark ${
+                  dependentData.watermarkLogoUrl.includes(DEFAULT_WATERMARK)
+                    ? "transparent"
+                    : ""
+                }`}
                 src={dependentData.watermarkLogoUrl}
               />
             )
