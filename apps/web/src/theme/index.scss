@@ -359,7 +359,8 @@ ion-content::part(scroll) {
     color: #005826;
   }
 
-  &.deactivated {
+  &.deactivated,
+  &.expired {
     background-color: #fae6e6;
     color: #b70000;
   }
@@ -397,13 +398,7 @@ ion-content::part(scroll) {
   }
 
   &.declined,
-  &.cancelled {
-    background-color: #fae6e6;
-    color: #b70000;
-    max-width: fit-content;
-    max-height: fit-content;
-  }
-
+  &.cancelled,
   &.rejected {
     background-color: #fae6e6;
     color: #b70000;

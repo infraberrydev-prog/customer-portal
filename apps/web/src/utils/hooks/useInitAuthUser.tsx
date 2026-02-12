@@ -1,24 +1,25 @@
 // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AuthToken, UserRole } from "types/User/users";
 import { useQuery } from "@tanstack/react-query";
+import { find, includes, isEmpty } from "lodash";
 import { getUserProfile } from "services/auth";
 // import { getMemberKppProfile } from "services/kpp/members"; // todo: enable this if konsulta feature is needed
-import { useAuthStore } from "stores/global/auth";
 import { shallow } from "zustand/shallow";
-import { find, includes, isEmpty } from "lodash";
-import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
-import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useFetchLinkedIds } from "./useFetchLinkedIds";
+import { useCheckRedirectionActivate, useProductActivationMutation } from "./useProductActivation";
+import { useAuthStore } from "stores/global/auth";
+import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
+import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
+import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
 export const useInitAuthUser = () => {
-  const { setRenderPage, resetLoginStore, emailAddress } = useLoginStore();
+  const { setRenderPage, resetLoginForm, emailAddress } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
   const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
     (store) => [
@@ -77,7 +78,6 @@ export const useInitAuthUser = () => {
   //   refetchOnWindowFocus: false,
   //   retry: 1,
   // });
-
   // TODO: RBAC - this is RBAC can be a global hooks once RBAC is READY
   useEffect(() => {
     if (!fetchingUserProfile) {
@@ -105,13 +105,13 @@ export const useInitAuthUser = () => {
               "You'll be redirected to Management Portal. Please Try Again",
           });
           setRenderPage(RENDER_PAGE.login);
-          resetLoginStore();
+          resetLoginForm();
           window.open(managementAppUrl);
         } else {
           if (!allowedStatus) {
             showToast("error", { message: "Account is not yet activated" });
             setRenderPage(RENDER_PAGE.login);
-            resetLoginStore();
+            resetLoginForm();
           } else {
             // todo: RBAC - remove this if rbac is okay
             // remove(userRoles as UserRole[], (role) =>
@@ -141,6 +141,32 @@ export const useInitAuthUser = () => {
     fetchingUserProfile,
     // fetchingKppProfile, // todo: enable this if konsulta feature is needed
   ]);
+
+  // Activation of Purchased Product Code
+  const { setActivationSuccess, setIsLoadingActivation, redirectionActivateProduct } = useLoginStore();
+  const { retrievedProductCode } = useCheckRedirectionActivate();
+  const { mutate: activateProduct } = useProductActivationMutation(() => {
+    setActivationSuccess(true);
+    setIsLoadingActivation(false);
+  });
+
+  const hasActivatedRef = useRef(false);
+  useEffect(() => {
+    if (!respUserDetails) return;
+    if (!retrievedProductCode) return;
+    if (!redirectionActivateProduct) return;
+    if (hasActivatedRef.current) return;
+  
+    hasActivatedRef.current = true;
+    setIsLoadingActivation(true);
+  
+    activateProduct(
+      {
+        productCode: retrievedProductCode,
+        memberExternalId: respUserDetails.data.profile.id,
+      },
+    )
+  }, [retrievedProductCode, respUserDetails]);
 
   const handleFetchUser = ({
     email,

@@ -12,7 +12,8 @@ import {
   DependentCard, 
   Profile, 
   LinkIdsIcon, 
-  ReferralsIcon 
+  ReferralsIcon, 
+  PurchaseIcon,
 } from "assets/index";
 import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
@@ -20,10 +21,12 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "pages/InApp/LinkedIds/IdWidget/useIdWidgetStore";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMemberCardStore } from "./store";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
+import { useMNDialogStore } from "components/MNDialog/store";
 import { 
   StackCards,
   MemberCards
@@ -32,6 +35,7 @@ import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
+import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -58,6 +62,11 @@ const HOME_OPTIONS_EMPLOYEE = [
     title: "Shop",
     url: ROUTES_URL.shop.index,
     logo: ReferralsIcon,
+  },
+  {
+    title: "Purchases",
+    url: ROUTES_URL.purchases.index,
+    logo: PurchaseIcon,
   },
   {
     title: "Link IDs",
@@ -88,6 +97,11 @@ const EmployeeView = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
+  const { showDialog } = useMNDialogStore();
+  const {
+    isLoadingActivation,
+    redirectionActivateProduct
+  } = useLoginStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -107,6 +121,19 @@ const EmployeeView = () => {
       }
     }
   }, [memberId, idCards, isPrincipalAccount]);
+  
+  useEffect(() => {
+    if (!redirectionActivateProduct) return;
+
+    showDialog({
+      dialogComponent: (
+        <ProductUnlockedSuccessDialog 
+          product="MetroDental Platinum Pass" 
+        />
+      ),
+      hideCloseBtn: !!isLoadingActivation,
+    });
+  }, [redirectionActivateProduct, isLoadingActivation]);
 
   useEffect(() => {
     if (!idCards?.memberCards) return;
@@ -118,10 +145,17 @@ const EmployeeView = () => {
       otherCards: idCards.otherCards ?? [],
     };
     setStackCards(fullStack);
-  }, [idCards])
+  }, [idCards]);
 
   return (
     <div className={`employee-home ${breakpoint}`}>
+      {/* {!!isLoadingActivation ? (
+        <div className="employee-welcome-options">
+          <div className="mn-flex item-center spinner">
+            <IonSpinner color="primary" />
+          </div>
+        </div>
+      ) : ( */}
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
@@ -191,6 +225,7 @@ const EmployeeView = () => {
         {/* <HealthGoalsWidget />
         <PartnersWidget /> */}
       </div>
+      {/* )} */}
     </div>
   );
 };

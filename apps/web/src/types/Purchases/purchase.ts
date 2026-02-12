@@ -1,0 +1,32 @@
+import { BenefitsParams } from "types/Shop/catalog";
+
+export interface BasePurchaseDetail {
+  imageUrl: string;
+  productName: string;
+  status: string;
+  fullName: string;
+  dateOfBirth: string;
+  purchaseDate: string;
+  repCode: string;
+  benefits: BenefitsParams[];
+}
+
+export interface SubscriptionDetail extends BasePurchaseDetail {
+  cardNumber: string;
+  productCode: string;
+  coverageStartDate: string;
+  coverageEndDate: string;
+}
+
+export interface VoucherDetail extends BasePurchaseDetail {
+  voucherCode: string;
+  expiry: string;
+}
+
+export interface PurchaseDetailRequest {
+  purchaseId: number;
+}
+
+export interface PurchaseDetailResponse
+  extends SubscriptionDetail,
+    VoucherDetail {}
