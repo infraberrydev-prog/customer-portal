@@ -80,6 +80,7 @@ const ROUTES_URL = {
     index: "/purchases",
     active: "/purchases/active",
     expired: "/purchases/expired",
+    viewPurchase: "/purchases/:id",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

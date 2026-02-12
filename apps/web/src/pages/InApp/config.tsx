@@ -45,9 +45,11 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.shop.transactionDetails,
   ROUTES_URL.shop.checkout,
   ROUTES_URL.shop.paymentSuccess,
+  // Purchases
   ROUTES_URL.purchases.index,
   ROUTES_URL.purchases.active,
   ROUTES_URL.purchases.expired,
+  ROUTES_URL.purchases.viewPurchase,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [

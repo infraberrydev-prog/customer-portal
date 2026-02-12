@@ -1,0 +1,52 @@
+.purchase-main-details {
+  .product-card {
+    border-radius: 12px;
+    padding: 16px;
+    gap: 16px;
+    background-color: #f2f4f8;
+
+    ion-img {
+      max-width: 358px;
+      margin: 0 auto;
+    }
+  }
+
+  .purchase-details {
+    display: flex;
+    flex-direction: column;
+    padding-top: 24px;
+    gap: 24px;
+
+    &__header {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      width: auto;
+
+      h1 {
+        margin: 0px;
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 38px;
+        color: #1f2328;
+      }
+    }
+
+    &__body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .card-number-product-code {
+        flex-direction: row;
+        gap: 8px;
+
+        &.mobile {
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}

@@ -33,6 +33,7 @@ import TransactionDetails from "pages/InApp/Shop/TransactionDetails/TransactionD
 import QRSuccess from "pages/InApp/Shop/TransactionDetails/QR/QRSuccess/QRSuccess";
 import CheckoutQR from "pages/InApp/Shop/TransactionDetails/QR/CheckoutQR/CheckoutQR";
 import Purchases from "pages/InApp/Purchases/Purchases";
+import ViewPurchase from "pages/InApp/Purchases/ViewPurchase/ViewPurchase";
 
 const PrivateRoutes = () => {
   return [
@@ -262,6 +263,10 @@ const PrivateRoutes = () => {
             {
               path: ROUTES_URL.purchases.expired,
               element: <ViewProduct />,
+            },
+            {
+              path: ROUTES_URL.purchases.viewPurchase,
+              element: <ViewPurchase />,
             },
           ],
         },
