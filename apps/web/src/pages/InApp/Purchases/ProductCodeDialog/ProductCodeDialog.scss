@@ -1,0 +1,48 @@
+.product-code-dialog {
+  padding: 24px;
+  //width: 250px;
+  text-align: center;
+  
+  &.mobile {
+    padding: 16px 20px;
+    .code-content {
+      margin: 0 0 20px 0;
+    }
+  }
+  &.laptop,
+  &.tablet {
+    max-width: 500px;
+  }
+    
+  .code-content {
+    margin: 2px 0 24px 0;
+    text-align: left;
+    .mn-flex.column.gap-8 {
+      .mn-content-title {
+        font-size: 18px;
+        font-weight: 500;
+      }
+    }
+    .mn-content-text {
+      color: #60656D;
+    }
+  }
+    
+  .action-btns {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 8px;
+
+    .mn-input-cta {
+      row-gap: 4px;
+    }
+  
+    .mn-button {
+      margin-top: 24px;
+      width: 90px;
+      height: 44px;
+    }
+  }
+}
+    
