@@ -1,83 +1,93 @@
-import { IonImg } from "@ionic/react";
-
+import MNImage from "components/MNImage/MNImage";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNPanel from "components/MNPanel/MNPanel";
 import MNStatusBadge from "components/MNStatusBadge/MNStatusBadge";
+import { PurchaseDetailResponse } from "types/Purchases/purchase";
 import { useBreakpoint } from "utils/global";
 
-import NoPurchasedProduct from "assets/no-purchased-product.png";
+import NoPurchasedProductImg from "assets/no-purchased-product.png";
 import "./PurchaseDetails.scss";
 
-// TODO: Add props to pass the product details when API integration
-const PurchaseDetails = () => {
+type Props = {
+  data: PurchaseDetailResponse;
+};
+
+const PurchaseDetails = ({ data }: Props) => {
   const breakpoint = useBreakpoint();
 
   return (
     <MNPanel className="purchase-main-details">
       <div className="product-card">
-        <IonImg src={NoPurchasedProduct} />
+        <MNImage
+          src={data?.imageUrl}
+          fallbackSrc={NoPurchasedProductImg}
+          height={"auto"}
+        />
       </div>
 
       <div className="purchase-details">
         <div className="purchase-details__header">
-          <h1>Platinum Pass</h1>
-          <MNStatusBadge status="active" />
+          {data?.productName && <h1>{data.productName}</h1>}
+          {data?.status && <MNStatusBadge status={data.status} />}
         </div>
 
         <div className="purchase-details__body">
           <div className={`mn-flex card-number-product-code ${breakpoint}`}>
-            {/* Optional */}
-            <MNKeyValuePair
-              keyText="Card Number"
-              className=""
-              value={"4649 6580 8173 0098"}
-            />
+            {data?.cardNumber && (
+              <MNKeyValuePair
+                keyText="Card Number"
+                className=""
+                value={data.cardNumber}
+              />
+            )}
             <MNKeyValuePair
               keyText="Product Code"
               className=""
-              value={"MED0160-123456"}
+              value={data?.productCode ?? data?.voucherCode}
             />
           </div>
           <MNKeyValuePair
             keyText="Full Name"
             className=""
-            value={"Matt Murillo"}
+            value={data?.fullName}
           />
           <MNKeyValuePair
             keyText="Date of Birth"
             className=""
-            value={"16-JUN-1985"}
+            value={data?.dateOfBirth}
           />
           <div className="mn-flex row">
             <MNKeyValuePair
               keyText="Purchase Date"
               className=""
-              value={"08-SEP-2025"}
+              value={data?.purchaseDate}
             />
-            {/* Optional */}
-            <MNKeyValuePair
-              keyText="Expiry Date"
-              className=""
-              value={"No Expiration"}
-            />
+            {data?.expiry && (
+              <MNKeyValuePair
+                keyText="Expiry Date"
+                className=""
+                value={"No Expiration"}
+              />
+            )}
           </div>
-          {/* Optional */}
-          <div className="mn-flex row">
-            <MNKeyValuePair
-              keyText="Coverage Start Date"
-              className=""
-              value={"08-SEP-2025"}
-            />
-            <MNKeyValuePair
-              keyText="Coverage End Date"
-              className=""
-              value={"08-SEP-2026"}
-            />
-          </div>
+          {data?.coverageStartDate && data?.coverageEndDate && (
+            <div className="mn-flex row">
+              <MNKeyValuePair
+                keyText="Coverage Start Date"
+                className=""
+                value={data.coverageStartDate}
+              />
+              <MNKeyValuePair
+                keyText="Coverage End Date"
+                className=""
+                value={data.coverageEndDate}
+              />
+            </div>
+          )}
           <MNKeyValuePair
             keyText="Authorized Representative Code"
             className=""
-            value={"7688hj"}
+            value={data?.repCode}
           />
         </div>
       </div>

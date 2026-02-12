@@ -5,9 +5,14 @@
     gap: 16px;
     background-color: #f2f4f8;
 
-    ion-img {
+    ion-img,
+    ion-skeleton-text {
       max-width: 358px;
       margin: 0 auto;
+    }
+
+    ion-skeleton-text {
+      height: 100%;
     }
   }
 
@@ -31,6 +36,7 @@
         font-weight: 700;
         line-height: 38px;
         color: #1f2328;
+        text-align: center;
       }
     }
 

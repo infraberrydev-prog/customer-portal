@@ -1,44 +1,42 @@
+import { isEmpty } from "lodash";
+import { useParams } from "react-router-dom";
+
 import MNContainer from "components/MNContainer/MNContainer";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import { ProductBenefits } from "pages/InApp/Shop";
-import { BenefitsParams } from "types/Shop/catalog";
 
 import PurchaseDetails from "./components/PurchaseDetails/PurchaseDetails";
+import { usePurchaseDetails } from "./hooks/usePurchaseDetails";
 
 import "./ViewPurchase.scss";
 
 const ViewPurchase = () => {
-  // TODO: id for integration
-  // const { id } = useParams();
+  const { id } = useParams();
+  const { data, isFetching } = usePurchaseDetails(id ?? "");
+
+  const renderContent = () => {
+    if (isEmpty(data)) return <>No data</>;
+
+    return (
+      <>
+        <PurchaseDetails data={data} />
+
+        <ProductBenefits
+          title={`${data.productName} benefits:`}
+          benefits={data.benefits}
+        />
+      </>
+    );
+  };
 
   return (
     <MNPageNavAnimation>
-      <MNContainer className="view-purchase-container" backBtn>
-        <PurchaseDetails />
-
-        <ProductBenefits
-          title="MyWellness+ benefits:"
-          benefits={
-            [
-              {
-                id: "1",
-                description: "Laboratory Tests",
-              },
-              {
-                id: "2",
-                description: "Imaging Service",
-              },
-              {
-                id: "3",
-                description: "Special Examinations",
-              },
-              {
-                id: "4",
-                description: "Added Perks",
-              },
-            ] as BenefitsParams[]
-          }
-        />
+      <MNContainer
+        className="view-purchase-container"
+        backBtn
+        isLoading={isFetching}
+      >
+        {renderContent()}
       </MNContainer>
     </MNPageNavAnimation>
   );
