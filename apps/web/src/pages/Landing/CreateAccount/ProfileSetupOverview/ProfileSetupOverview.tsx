@@ -2,9 +2,6 @@ import "./ProfileSetupOverview.scss";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { /*getApiErrorMsg,*/ useBreakpoint } from "utils/global";
-import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
-import { RENDER_PAGE } from "../config";
-// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 // import { useMemo } from "react";
 // import { shallow } from "zustand/shallow";
 // import { AxiosError } from "axios";
@@ -17,12 +14,15 @@ import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useProfileSetupStore } from "../useProfileSetupStore";
+import ROUTES_URL, { MAIN_WEB_URL } from "routes/constants/routes";
+import { RENDER_PAGE } from "../config";
 import { FormProvider, useForm } from "react-hook-form";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { MNFormCheckbox, MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
-import { MAIN_WEB_URL } from "routes/constants/routes";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
@@ -32,7 +32,7 @@ const ProfileSetupOverview = () => {
   const { profileDetails } = useProfileSetupStore();
   // const { setFormLoading } = useFormsStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
-  // const { goTo } = useNavigateAnimation();
+  const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iProfileSetupConsentForm>({
     mode: "all",
@@ -47,7 +47,8 @@ const ProfileSetupOverview = () => {
   };
   // const watchCheckTerms = watch("chkTerms");
 
-  const handleConfirm = async () => {
+  const handleConfirm = () => {
+    goTo(ROUTES_URL.create.completedSetup);
     // try {
     //   if (memberProfileDetails) {
     //     setFormLoading(true);
