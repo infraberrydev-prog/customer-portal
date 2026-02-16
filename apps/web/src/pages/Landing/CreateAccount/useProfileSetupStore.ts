@@ -8,6 +8,8 @@ export interface State {
 
   profileDetails: iProfileSetupForm;
   setProfileDetails: (profileDetails: iProfileSetupForm) => void;
+
+  cleanupSetupProfile: () => void;
 }
 
 export const useProfileSetupStore = createWithEqualityFn<State>((set) => ({
@@ -16,4 +18,11 @@ export const useProfileSetupStore = createWithEqualityFn<State>((set) => ({
 
   profileDetails: {} as iProfileSetupForm,
   setProfileDetails: (profileDetails: iProfileSetupForm) => set({ profileDetails }),
+
+  cleanupSetupProfile: () => {
+    set({
+      renderPage: RENDER_PAGE.stepOne,
+      profileDetails: {} as iProfileSetupForm,
+    });
+  },
 }));

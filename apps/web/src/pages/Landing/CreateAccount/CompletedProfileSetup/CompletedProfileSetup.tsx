@@ -12,7 +12,7 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 const CompletedProfileSetup = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { profileDetails } = useProfileSetupStore();
+  const { profileDetails, cleanupSetupProfile } = useProfileSetupStore();
 
   if (!profileDetails) return;
   return (
@@ -50,6 +50,7 @@ const CompletedProfileSetup = () => {
               color="primary"
               onClick={() => {
                 goTo(ROUTES_URL.logIn);
+                cleanupSetupProfile();
               }}
             >
               Log in to Mediflex
