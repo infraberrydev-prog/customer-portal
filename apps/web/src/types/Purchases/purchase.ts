@@ -30,3 +30,20 @@ export interface PurchaseDetailRequest {
 export interface PurchaseDetailResponse
   extends SubscriptionDetail,
     VoucherDetail {}
+
+export interface GetPurchaseProductListParams {
+  memberExternalId: string;
+  status?: string;
+  page?: number;
+  limit?: number;
+}
+
+export interface PurchaseProductListData {
+  productId: number;
+  productName: string;
+  productImg: string;
+  catalogName: string;
+  purchaseDate: string;
+  status: string;
+  expiryDate: string;
+}

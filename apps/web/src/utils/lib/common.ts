@@ -154,7 +154,9 @@ export const loadImage = (file: File): Promise<HTMLImageElement> => {
 
 export const isValidImageUrl = (url: string | undefined | null): boolean => {
   if (!url) return false;
+  if (url == "https://example.com/image.jpg") return false;
   const cleanUrl = url.split("?")[0].toLowerCase();
+
   return (
     cleanUrl.endsWith(".jpg") ||
     cleanUrl.endsWith(".jpeg") ||

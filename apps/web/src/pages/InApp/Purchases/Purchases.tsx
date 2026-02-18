@@ -25,11 +25,11 @@ interface Tab {
 
 const Purchases = () => {
   const ActivePurchasedProducts: React.FC = () => (
-    <PurchasedProducts isActive={true} />
+    <PurchasedProducts isActive={"active"} />
   );
 
   const ExpiredPurchasedProducts: React.FC = () => (
-    <PurchasedProducts isActive={false} />
+    <PurchasedProducts isActive={"expired"} />
   );
 
   const tabs: Tab[] = [
@@ -99,9 +99,7 @@ const Purchases = () => {
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <div className={`shop-tab-container ${breakpoint}`}>
-                  <TabComponent />
-                </div>
+                {renderPage === key && <TabComponent />}
               </SwiperSlide>
             ))}
           </Swiper>
