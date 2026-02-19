@@ -17,12 +17,12 @@ import {
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useProfileSetupStore } from "../useProfileSetupStore";
-import ROUTES_URL, { MAIN_WEB_URL } from "routes/constants/routes";
+import ROUTES_URL from "routes/constants/routes";
 import { RENDER_PAGE } from "../config";
-import { FormProvider, useForm } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import { MNFormCheckbox, MNFormCheckboxProps } from "components/forms/MNFormCheckbox/MNFormCheckbox";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
@@ -40,11 +40,6 @@ const ProfileSetupOverview = () => {
   });
   // const { handleSubmit, watch } = useFormMethods;
 
-  const chkTermsField: MNFormCheckboxProps = {
-    label: "",
-    name: "chkTerms",
-    className: "verify-consent-chkbox ion-no-padding ion-no-margin",
-  };
   // const watchCheckTerms = watch("chkTerms");
 
   const handleConfirm = () => {
@@ -206,37 +201,7 @@ const ProfileSetupOverview = () => {
         </div>
       </MNAccordionWrapper>
 
-      <div className="verify-consent-ctnr">
-        <div className="verify-consent-chk-ctnr">
-          <FormProvider {...useFormMethods}>
-            <div className="verify-chk-lbl-ctnr">
-              <MNFormCheckbox {...chkTermsField} />
-              <IonLabel className="verify-consent-text">
-                By providing your personal information, you consent to its
-                collection, use, processing, and storage in accordance with
-                the provisions of the <b>Data Privacy Act of 2012</b> and the
-                platform’s{" "}
-                <a
-                  className="text-terms-policy"
-                  href={`${MAIN_WEB_URL}terms-and-conditions`}
-                  target="_blank"
-                >
-                  <b>Terms & Condition</b>
-                </a>{" "}
-                and{" "}
-                <a
-                  className="text-terms-policy"
-                  href={`${MAIN_WEB_URL}privacy-policy`}
-                  target="_blank"
-                >
-                  <b>Data Privacy Policy</b>
-                </a>
-                .
-              </IonLabel>
-            </div>
-          </FormProvider>
-        </div>
-      </div>
+      <MNVerifyConsent useFormMethods={useFormMethods} />
 
       <div className="mn-flex row gap-8 btns">
         <MNButton

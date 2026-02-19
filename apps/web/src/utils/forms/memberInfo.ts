@@ -1,47 +1,22 @@
-import { isEmpty } from "lodash";
-import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
-import { CityMunicipal, Province } from "types/User/location";
+import { MNFormDateInputProps } from "components/forms/MNFormDateInput/MNFormDateInput";
 import { MNFormDateInputV2Props } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
-import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { MNFormSelectInputProps } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { CIVIL_STATUS_CONFIG, CivilStatusType, GENDER_CONFIG, GenderType } from "types/Global/constants";
-import { emailValidateChars, emailValidation } from "utils/lib/common";
-import { DEFAULT_MAX, DEFAULT_MIN_MAX, DEFAULT_NAME_PATTERN, DEFAULT_NUMBER_ONLY, DEFAULT_PATTERN, getMaxLengthValidationMsg, getMinLengthValidationMsg, SUFFIX_EXTN_PATTERN } from "utils/lib/validations";
+import { CIVIL_STATUS_CONFIG, GENDER_CONFIG } from "types/Global/constants";
+import { emailValidateChars, emailValidation, max21yrsOldDate } from "utils/lib/common";
+import { 
+  DEFAULT_MAX, 
+  DEFAULT_MIN_MAX, 
+  DEFAULT_NAME_PATTERN, 
+  DEFAULT_NUMBER_ONLY, 
+  DEFAULT_PATTERN, 
+  getMaxLengthValidationMsg, 
+  getMinLengthValidationMsg, 
+  SUFFIX_EXTN_PATTERN 
+} from "utils/lib/validations";
 
-export interface iProfileSetupForm {
-  emailAddress: string;
-  mobileNumber: string;
-  firstName: string;
-  lastName: string;
-  middleName: string;
-  suffix?: string;
-  gender: iGenericLookUpObj<GenderType> | iFormSearchDropdownProps | string;
-  dateOfBirth: string;
-  civilStatus: iGenericLookUpObj<CivilStatusType> | iFormSearchDropdownProps | string;
-  currentStreetAddress: string;
-  currentProvince: iFormSearchDropdownProps | string;
-  currentMunicipality: iFormSearchDropdownProps | string;
-  currentBarangay: iFormSearchDropdownProps | string;
-  currentZipCode?: string;
-  motherMaidenFirstName: string;
-  motherMaidenMiddleName: string;
-  motherMaidenLastName: string;
-}
-
-export const ProfileSetupFormProps = ({
-  provinces,
-  cityMunicipals,
-  barangays,
-  isFetchingCityMunicipals,
-  isFetchingBarangays,
-}: {
-  provinces: Province[],
-  cityMunicipals: CityMunicipal[],
-  barangays: CityMunicipal[],
-  isFetchingCityMunicipals: boolean,
-  isFetchingBarangays: boolean,
-}) => {
+export const MemberInfoFormProps = () => {
+    
   return {
 
   // Member Information
@@ -161,12 +136,42 @@ export const ProfileSetupFormProps = ({
     dateOfBirthField: {
       label: "Date of Birth",
       name: "dateOfBirth",
-      // max: max21yrsOldDate,
+      max: max21yrsOldDate,
       rules: {
         required: "This field is required.",
       },
       showRequiredMarker: true,
-    } as MNFormDateInputV2Props,
+    } as MNFormDateInputV2Props | MNFormDateInputProps,
+
+    birthYearField: {
+      label: "Year of Birth",
+      name: "birthYear",
+      type: "text",
+      placeholder: "Enter Year of Birth",
+      showRequiredMarker: true,
+      maxlength: 4,
+      rules: {
+        required: "This field is required.",
+        minLength: { value: 4, message: "Invalid year of birth" },
+        maxLength: { value: 4, message: "Invalid year of birth" },
+        pattern: {
+          value: DEFAULT_NUMBER_ONLY,
+          message: "Invalid year of birth",
+        },
+      },
+      onKeyDown: (e: React.KeyboardEvent) => {
+        const allowedKeys = [
+          "Backspace",
+          "Tab",
+          "ArrowLeft",
+          "ArrowRight",
+          "Delete",
+        ];
+        if (!/^[0-9]$/.test(e.key) && !allowedKeys.includes(e.key)) {
+          e.preventDefault();
+        }
+      },
+    } as  MNFormInputProps,
 
     civilStatusField: {
       label: "Civil Status",
@@ -186,117 +191,7 @@ export const ProfileSetupFormProps = ({
       },
     } as MNFormSelectInputProps,
 
-  // Current Address
-
-    currentStreetAddressField: {
-      label: "Street Address",
-      name: "currentStreetAddress",
-      type: "text",
-      showRequiredMarker: true,
-      placeholder: "Enter Street Address",
-      maxlength: 250,
-      rules: {
-        required: "This field is required.",
-        pattern: {
-          value: /^(?!\s*$)(?!.*\s{2,}).{1,250}$/,
-          message: "Invalid street address",
-        },
-      },
-    } as MNFormInputProps,
-
-    currentProvinceField: {
-      label: "Province",
-      name: "currentProvince",
-      placeholder: "Province",
-      showRequiredMarker: true,
-      disabled: !provinces?.length,
-      hideArrows: true,
-      rules: {
-        required: "This field is required.",
-      },
-      selectOptions: (provinces || []).map((province) => ({
-        value: province.code,
-        key: province.code,
-        label: province.name,
-      })),
-      onSearch: async (query: string) => {
-        return new Promise((resolve) =>
-          setTimeout(() => {
-            const results = (provinces || [])
-              .map((value) => {
-                return {
-                  value: value.code,
-                  key: value.code,
-                  label: value.name,
-                };
-              })
-              .filter((item: { label: string; }) =>
-                item.label.toLowerCase().includes(query.toLowerCase())
-              );
-            resolve(results);
-          }, 500)
-        );
-      },
-    } as MNFormSearchAutoCompleteProps,
-
-    currentMunicipalityField: {
-      label: "Municipality / City",
-      name: "currentMunicipality",
-      type: "text",
-      placeholder: "Municipality / City",
-      showRequiredMarker: true,
-      disabled: isEmpty(cityMunicipals) || isFetchingCityMunicipals,
-      selectOptions: (cityMunicipals || []).map((value) => {
-        return {
-          value: value.code,
-          key: value.code,
-          label: value.name,
-        };
-      }),
-      rules: {
-        required: "This field is required.",
-      },
-    } as MNFormSelectInputProps,
-
-    currentBarangayField: {
-      label: "Barangay",
-      name: "currentBarangay",
-      type: "text",
-      placeholder: "Barangay",
-      showRequiredMarker: true,
-      disabled:
-        isEmpty(barangays) ||
-        isFetchingBarangays ||
-        isEmpty(cityMunicipals) ||
-        isEmpty(provinces),
-      selectOptions: (barangays || []).map((value) => {
-        return {
-          value: value.code,
-          key: value.code,
-          label: value.name,
-        };
-      }),
-      rules: {
-        required: "This field is required.",
-      },
-    } as MNFormSelectInputProps,
-
-    currentZipCodeField: {
-      label: "ZIP Code",
-      name: "currentZipCode",
-      type: "text",
-      placeholder: "Enter Zip code",
-      showOptionalMarker: true,
-      maxlength: 4,
-      rules: {
-        pattern: {
-          value: DEFAULT_NUMBER_ONLY,
-          message: "Invalid ZIP code",
-        },
-      },
-    } as MNFormInputProps,
-
-  // Mother's Maiden Name
+    // Mother's Maiden Name
 
     motherFirstNameField: {
       label: "Mother's Maiden First Name",
@@ -311,7 +206,7 @@ export const ProfileSetupFormProps = ({
       },
       showRequiredMarker: true,
     } as MNFormInputProps,
-
+  
     motherMiddleNameField: {
       label: "Mother's Maiden Middle Name",
       name: "motherMaidenMiddleName",
@@ -327,7 +222,7 @@ export const ProfileSetupFormProps = ({
         ...DEFAULT_NAME_PATTERN("mother's maiden middle name"),
       },
     } as MNFormInputProps,
-
+  
     motherLastNameField: {
       label: "Mother's Maiden Last Name",
       name: "motherMaidenLastName",
@@ -341,6 +236,5 @@ export const ProfileSetupFormProps = ({
       },
       showRequiredMarker: true,
     } as MNFormInputProps,
-
   }
 }

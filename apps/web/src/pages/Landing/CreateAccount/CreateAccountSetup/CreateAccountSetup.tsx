@@ -2,7 +2,7 @@ import "./CreateAccountSetup.scss";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { iFormSearchDropdownProps } from "types/Global/global";
-import { iProfileSetupForm } from "./ProfileSetup/form";
+import { iProfileSetupForm } from "./ProfileSetup/ProfileSetup";
 import { 
   // getApiErrorMsg, 
   useBreakpoint 

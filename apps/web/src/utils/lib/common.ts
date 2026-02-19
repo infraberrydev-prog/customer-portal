@@ -542,6 +542,10 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
   }
 };
 
+export const max21yrsOldDate = new Date(
+  dayjs().subtract(18, "year").format(DEFAULT_DATE_FORMAT)
+);
+
 /**----------PARSING----------*/
 
 export const parseNumber = (value: string): number | null => {

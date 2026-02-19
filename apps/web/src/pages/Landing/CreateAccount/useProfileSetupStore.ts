@@ -1,6 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
-import { iProfileSetupForm } from "./CreateAccountSetup/ProfileSetup/form";
+import { iProfileSetupForm } from "./CreateAccountSetup/ProfileSetup/ProfileSetup";
 
 export interface State {
   renderPage: number;

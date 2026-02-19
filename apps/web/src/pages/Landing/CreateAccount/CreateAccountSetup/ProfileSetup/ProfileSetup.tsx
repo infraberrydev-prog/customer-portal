@@ -1,14 +1,36 @@
 import "./ProfileSetup.scss";
+import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
+import { getBarangays, getCityMunicipals, getProvinces } from "services/location";
 import { useBreakpoint } from "utils/global";
-import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
-import { iProfileSetupForm, ProfileSetupFormProps } from "./form";
-import { MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { MNFormDateInputV2 } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
-import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
 import { useFormContext } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
-import { getBarangays, getCityMunicipals, getProvinces } from "services/location";
-import { iFormSearchDropdownProps } from "types/Global/global";
+import { AddressFormProps } from "utils/forms/addressInfo";
+import { MemberInfoFormProps } from "utils/forms/memberInfo";
+import { CivilStatusType, GenderType } from "types/Global/constants";
+import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
+import { MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import { MNFormDateInputV2, MNFormDateInputV2Props } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
+import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
+
+export interface iProfileSetupForm {
+  emailAddress: string;
+  mobileNumber: string;
+  firstName: string;
+  lastName: string;
+  middleName: string;
+  suffix?: string;
+  gender: iGenericLookUpObj<GenderType> | iFormSearchDropdownProps | string;
+  dateOfBirth: string;
+  civilStatus: iGenericLookUpObj<CivilStatusType> | iFormSearchDropdownProps | string;
+  currentStreetAddress: string;
+  currentProvince: iFormSearchDropdownProps | string;
+  currentMunicipality: iFormSearchDropdownProps | string;
+  currentBarangay: iFormSearchDropdownProps | string;
+  currentZipCode?: string;
+  motherMaidenFirstName: string;
+  motherMaidenMiddleName: string;
+  motherMaidenLastName: string;
+}
 
 const ProfileSetup = () => {
   const { watch } = useFormContext<iProfileSetupForm>();
@@ -47,7 +69,9 @@ const ProfileSetup = () => {
     enabled: !!municipality,
   });
 
-  const formProps = ProfileSetupFormProps({
+  const memberFormProps = MemberInfoFormProps();
+
+  const addressFormProps = AddressFormProps({
     provinces: respProvinces?.data || [],
     cityMunicipals: respCityMunicipal?.data || [],
     barangays: respBarangay?.data || [],
@@ -62,23 +86,26 @@ const ProfileSetup = () => {
       </div>
       <div className="mn-flex column gap-8">
         <div className="mn-flex row gap-16">
-          <MNFormInput {...formProps.emailAddressField} />
-          <MNFormInput {...formProps.mobileNumberField} />
+          <MNFormInput {...memberFormProps.emailAddressField} />
+          <MNFormInput {...memberFormProps.mobileNumberField} />
         </div>
         <div className="mn-flex row gap-16">
-          <MNFormInput {...formProps.firstNameField} />
-          <MNFormInput {...formProps.lastNameField} />
+          <MNFormInput {...memberFormProps.firstNameField} />
+          <MNFormInput {...memberFormProps.lastNameField} />
         </div>
         <div className="mn-flex row gap-16">
-          <MNFormInput {...formProps.middleNameField} />
-          <MNFormInput {...formProps.extensionNameField} />
+          <MNFormInput {...memberFormProps.middleNameField} />
+          <MNFormInput {...memberFormProps.extensionNameField} />
         </div>      
         <div className="mn-flex row gap-16">
-          <MNFormSelectInput {...formProps.genderField} />
-          <MNFormDateInputV2 {...formProps.dateOfBirthField} isFormComponent />
+          <MNFormSelectInput {...memberFormProps.genderField} />
+          <MNFormDateInputV2 
+            {...memberFormProps.dateOfBirthField as MNFormDateInputV2Props} 
+            isFormComponent 
+          />
         </div>     
         <div className="mn-flex row gap-16 col-2">
-          <MNFormSelectInput {...formProps.civilStatusField} />
+          <MNFormSelectInput {...memberFormProps.civilStatusField} />
         </div>
       </div>
     </>
@@ -91,15 +118,15 @@ const ProfileSetup = () => {
       </div>
       <div className="mn-flex column gap-8">
         <div className="mn-flex row gap-16">
-          <MNFormInput {...formProps.currentStreetAddressField} />
+          <MNFormInput {...addressFormProps.currentStreetAddressField} />
         </div>
         <div className="mn-flex row gap-16">
-          <MNFormSearchAutoComplete {...formProps.currentProvinceField} />
-          <MNFormSelectInput {...formProps.currentMunicipalityField} />
+          <MNFormSearchAutoComplete {...addressFormProps.currentProvinceField} />
+          <MNFormSelectInput {...addressFormProps.currentMunicipalityField} />
         </div>    
         <div className="mn-flex row gap-16">
-          <MNFormSelectInput {...formProps.currentBarangayField} />
-          <MNFormInput {...formProps.currentZipCodeField} />
+          <MNFormSelectInput {...addressFormProps.currentBarangayField} />
+          <MNFormInput {...addressFormProps.currentZipCodeField} />
         </div>
       </div>
     </>
@@ -111,9 +138,9 @@ const ProfileSetup = () => {
         <div className="profile-setup-header-title">Mother's Maiden Name</div>
       </div>
       <div className="mn-flex column gap-8">
-        <MNFormInput {...formProps.motherFirstNameField} />
-        <MNFormInput {...formProps.motherMiddleNameField} />
-        <MNFormInput {...formProps.motherLastNameField} />
+        <MNFormInput {...memberFormProps.motherFirstNameField} />
+        <MNFormInput {...memberFormProps.motherMiddleNameField} />
+        <MNFormInput {...memberFormProps.motherLastNameField} />
       </div>    
     </>
   );
