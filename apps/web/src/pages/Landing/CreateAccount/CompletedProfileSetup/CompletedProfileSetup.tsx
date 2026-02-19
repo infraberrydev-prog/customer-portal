@@ -28,10 +28,7 @@ const CompletedProfileSetup = () => {
           </div>
           <div className="mn-flex column gap-8 dark item-center form-title-desc">
             <div className="form-desc">
-              Thank you,
-            </div>
-            <div className="form-desc">
-              you can now login using this email address:
+              Thank you, you can now login using this email address:
             </div>
             <div className="form-desc">
               <b>{profileDetails.emailAddress}</b>

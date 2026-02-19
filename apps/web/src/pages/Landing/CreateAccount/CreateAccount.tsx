@@ -1,10 +1,12 @@
 import "./CreateAccount.scss";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { useBreakpoint } from "utils/global";
 import { useMNLoaderStore } from "components/MNLoader/store";
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import { usePageStore } from "stores/global/page";
+import { useScrollToTop } from "utils/hooks/useScrollToTop";
+import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 import { RENDER_PAGE, STEP_HEADER } from "./config";
 import { MNLoader } from "../../../components/MNLoader/MNLoader";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
@@ -24,71 +26,10 @@ const CreateAccount = () => {
   );
   const swiper = useRef<SwiperRef>(null);
   const { currentSteps } = useMNStepperStore();
-//   const { cleanUpSetup, memberProfileDetails } = useMemberProfileSetupStore(
-//     (store) => {
-//       return {
-//         cleanUpSetup: store.cleanUpSetup,
-//         memberProfileDetails: store.memberProfileDetails,
-//       };
-//     },
-//     shallow
-//   );
   const { contentRef } = usePageStore();
 
-//   const { loadingMemberProfile } = useMemberDetailsProvider({
-//     firstName:
-//       formatToTitleCase(
-//         initialProfileDetails?.memberProfile.profile.personal.firstName
-//       ) ?? "",
-//     middleName:
-//       formatToTitleCase(
-//         initialProfileDetails?.memberProfile.profile.personal.middleName
-//       ) ?? "",
-//     lastName:
-//       formatToTitleCase(
-//         initialProfileDetails?.memberProfile.profile.personal.lastName
-//       ) ?? "",
-//     suffix:
-//       formatToTitleCaseExtensionName(
-//         initialProfileDetails?.memberProfile.profile.personal.suffix
-//       ) ?? "",
-//     dateOfBirth:
-//       initialProfileDetails?.memberProfile.profile.personal.dateOfBirth ?? "",
-//     gender:
-//       initialProfileDetails?.memberProfile.profile.personal.gender ??
-//       ("" as GenderType | string | object),
-//   });
-
-//   useEffect(() => {
-//     if (memberProfileDetails && memberProfileDetails.currentStep) {
-//       setCurrentSteps(memberProfileDetails.currentStep - 1); // render page start at 0
-//     }
-//     console.log(memberProfileDetails?.currentStep, "currentSTep");
-//   }, [memberProfileDetails, memberProfileDetails?.currentStep]);
-
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper && swiperInstance) {
-      swiper.current.swiper.slideTo(currentSteps);
-    }
-  }, [currentSteps, swiper, swiperInstance]);
-
-  const scrollToTop = () => {
-    if (contentRef && contentRef.current) {
-      contentRef.current.scrollToTop(500);
-    }
-  };
-
-  useEffect(() => {
-    if (contentRef && contentRef.current) {
-      scrollToTop();
-    }
-  }, [currentSteps, contentRef]);
-
-//   useEffect(() => {
-//     return () => {
-//       cleanUpSetup();
-//     };
-//   }, []);
+  useUpdateActiveTab(swiperInstance, currentSteps);
+  useScrollToTop(contentRef, currentSteps, false, 500);
 
   const { 
     isMNLoading, 
@@ -101,14 +42,10 @@ const CreateAccount = () => {
 
   return (
     <MNPageNavAnimation>
-      <div
-        className={`public-profile-screen ${breakpoint} 
-          ${/*!memberProfileDetails ? "loading" : ""*/ ""}
-        `}
-      >
+      <div className={`public-profile-screen ${breakpoint}`}>
         <div className="mn-bg-pattern" />
         <div className="pub-profile-setup-container">
-          {!isMNLoading && /*memberProfileDetails &&*/ (
+          {!isMNLoading && (
             <div className="setup-profile-contents mn-card secondary">
               <>
                 <Swiper

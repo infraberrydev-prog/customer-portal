@@ -1,7 +1,7 @@
 import "./LogIn.scss";
 import "swiper/css";
 import { useEffect, useRef, useState } from "react";
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { getAppConfig } from "services/payors";
 import { isEmpty } from "lodash";
@@ -14,6 +14,7 @@ import { useLoginStore } from "./useLoginStore";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 import { useVerifyProfileStore } from "../Verification/store";
 import { validateOTPLogin } from "services/auth";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
@@ -77,12 +78,11 @@ const LogIn = () => {
   );
   const { setOtpError, setIsLocked, redirectionActivateProduct } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
 
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-    }
-  }, [renderPage, swiper]);
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   useEffect(() => {
     return () => {
@@ -220,6 +220,7 @@ const LogIn = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             {/* {!!activationPurchase ? (     // awaiting either BE adjustment or BA/PD adjustment
               <SwiperSlide>

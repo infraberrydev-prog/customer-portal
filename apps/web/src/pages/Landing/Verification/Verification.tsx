@@ -1,21 +1,19 @@
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
-
-import "swiper/css";
 import "./Verification.scss";
-import { useEffect, useRef } from "react";
-
-import { useBreakpoint } from "utils/global";
-// import { RENDER_PAGE } from "./config";
-import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useAuthStore } from "stores/global/auth";
+import "swiper/css";
+import { useEffect, useRef, useState } from "react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { shallow } from "zustand/shallow";
-import DetailsForm from "./DetailsForm/DetailsForm";
+import { useAuthStore } from "stores/global/auth";
+import { useBreakpoint } from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { usePageStore } from "stores/global/page";
+import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 import { useVerifyProfileStore } from "./store";
 import { RENDER_PAGE } from "./config";
+import ROUTES_URL from "routes/constants/routes";
 import ConfirmIdentity from "./ConfirmIdentity/ConfirmIdentity";
-import { usePageStore } from "../../../stores/global/page";
+import DetailsForm from "./DetailsForm/DetailsForm";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 
 const Verification = () => {
   const { goTo } = useNavigateAnimation();
@@ -39,11 +37,10 @@ const Verification = () => {
     }
   }, [renderPage]);
 
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-    }
-  }, [renderPage, swiper]);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   useEffect(() => {
     return () => {
@@ -69,6 +66,7 @@ const Verification = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             <SwiperSlide>
               {RENDER_PAGE.verify === renderPage && <DetailsForm />}

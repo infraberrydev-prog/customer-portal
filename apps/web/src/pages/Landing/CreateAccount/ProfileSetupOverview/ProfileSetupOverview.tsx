@@ -41,7 +41,7 @@ const ProfileSetupOverview = () => {
   // const { handleSubmit, watch } = useFormMethods;
 
   // const watchCheckTerms = watch("chkTerms");
-
+console.log("profile Details: ", profileDetails);
   const handleConfirm = () => {
     goTo(ROUTES_URL.create.completedSetup);
     // try {
@@ -109,7 +109,7 @@ const ProfileSetupOverview = () => {
           </div>
           <div className="mn-flex gap-8">
             <MNKeyValuePair
-              className="row-item"
+              className="row-item "
               keyText="Middle Name"
               value={formatToTitleCase(profileDetails.middleName)}
             />

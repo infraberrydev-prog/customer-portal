@@ -4,24 +4,24 @@ import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { SiteLogo } from "assets/index";
 import { shallow } from "zustand/shallow";
-import { AxiosError } from "axios";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { validateLoginCredentials, validateOTPLogin } from "services/auth";
-import { RENDER_PAGE } from "./config";
 import { useAuthStore } from "stores/global/auth";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+import { useLoginStore } from "../LogIn/useLoginStore";
 import { useLoginCredentialsStore } from "./useLoginCredentialsStore";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useSubdomainStore } from "../LogIn/useSubdomainStore";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useSwiperAutoHeight, useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
+import { RENDER_PAGE } from "./config";
+import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
+import { AxiosError } from "axios";
+import { LoginCredentialsData } from "types/User/users";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
-import { useSubdomainStore } from "../LogIn/useSubdomainStore";
-import { useLoginStore } from "../LogIn/useLoginStore";
-import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
-import { LoginCredentialsData } from "types/User/users";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
-import { useSwiperAutoHeight } from "utils/hooks/useSwiperHelpers";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -50,13 +50,7 @@ const LoginCredentials = () => {
     null
   );
   useSwiperAutoHeight(swiperInstance);
-
-  // TODO: refactor this - use swiper, follow the login of Login, if submit should slide to OTP screen
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-    }
-  }, [renderPage, swiper]);
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   useEffect(() => {
     return () => {

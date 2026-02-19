@@ -1,12 +1,13 @@
 import "./MemberLinkedIds.scss";
 import "swiper/css";
-import { useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import { IonButton } from "@ionic/react";
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { useIdWidgetStore } from "./IdWidget/useIdWidgetStore";
 import { useMemberCardStore } from "../Home/EmployeeView/store";
+import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 import { shallow } from "zustand/shallow";
 import { RENDER_PAGE_IDS } from "./IdWidget/config";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
@@ -21,12 +22,11 @@ const MemberLinkedIds = () => {
   const { renderPage, setRenderPage } = useIdWidgetStore();
   const { idCards } = useMemberCardStore();
   const swiper = useRef<SwiperRef>(null);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
 
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-    }
-  }, [renderPage, swiper]);
+  useUpdateActiveTab(swiperInstance, renderPage);
 
   const handleTabClick = (index: number) => {
     setRenderPage(index);
@@ -85,6 +85,7 @@ const MemberLinkedIds = () => {
                 allowTouchMove={false}
                 slidesPerView={1}
                 initialSlide={renderPage}
+                onSwiper={(instance) => setSwiperInstance(instance)}
               >
                 <SwiperSlide>
                   {renderPage === RENDER_PAGE_IDS.verified && (

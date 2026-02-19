@@ -3,7 +3,6 @@ import { memo, useEffect, useMemo } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { alertCircleOutline } from "ionicons/icons";
 import { IonIcon, IonLabel } from "@ionic/react";
-import { EmailWhiteOutlineIcon } from "assets/index";
 import { 
   getApiErrorMsg, 
   useBreakpoint, 
@@ -220,7 +219,6 @@ const LoginForm = ({
   const loginRedirectionComponent = () => (
     <>
       <div className="form-title-desc dark">
-        <EmailWhiteOutlineIcon />
         <div className="form-title">{`Login and Activate`}</div>
         <div className="form-desc"> Login to your Mediflex portal to activate your product. </div>
       </div>
