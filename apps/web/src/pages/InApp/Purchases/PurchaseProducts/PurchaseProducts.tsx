@@ -4,7 +4,7 @@ import { addOutline } from "ionicons/icons";
 import { NoSearchResult } from "assets/index";
 import { isEmpty } from "lodash";
 import { isValidImageUrl } from "utils/lib/common";
-// import { useAuthStore } from "stores/global/auth";
+import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
@@ -21,14 +21,12 @@ const PurchasedProducts = ({ isActive }: { isActive: string }) => {
   const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
 
-  // const { authUser } = useAuthStore();
+  const { authUser } = useAuthStore();
   const { 
     data: purchaseListData, 
-    // refetch: refetchPurchaseList,
-    // isFetching: isFetchingPurchaseList,
   } = usePurchaseProductList({
-    // memberId: authUser?.account.id ?? "", 
-    memberId: "9xzKvJ96HV",
+    memberId: authUser?.account.id ?? "", 
+    // memberId: "9xzKvJ96HV",
     status: isActive,
   });
   
