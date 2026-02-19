@@ -14,33 +14,24 @@ import ROUTES_URL from "routes/constants/routes";
 import ConfirmIdentity from "./ConfirmIdentity/ConfirmIdentity";
 import DetailsForm from "./DetailsForm/DetailsForm";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import { useScrollToTop } from "utils/hooks/useScrollToTop";
 
 const Verification = () => {
   const { goTo } = useNavigateAnimation();
-  const swiper = useRef<SwiperRef>(null);
-  const breakpoint = useBreakpoint();
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const { contentRef } = usePageStore();
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const [renderPage, setRenderPage] = useVerifyProfileStore(
     (store) => [store.renderPage, store.setRenderPage],
     shallow
   );
-
-  const scrollToTop = () => {
-    if (contentRef && contentRef.current) {
-      contentRef.current.scrollToTop(500); // smooth scroll to top - ionic - react way of scroll top
-    }
-  };
-  useEffect(() => {
-    if (contentRef && contentRef.current) {
-      scrollToTop();
-    }
-  }, [renderPage]);
-
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
   );
+  const swiper = useRef<SwiperRef>(null);
+  const breakpoint = useBreakpoint();
+  
   useUpdateActiveTab(swiperInstance, renderPage);
+  useScrollToTop(contentRef, renderPage, false, 500);
 
   useEffect(() => {
     return () => {
