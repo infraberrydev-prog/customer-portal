@@ -38,19 +38,18 @@ export const getPurchasedProductsList = async (
 ): Promise<iApiResponse<PurchaseProductListData[]>> => {
   const url = new URL(`${CUSTOMER_API_URL}/purchases`);
 
-  Object.entries(params || {}).forEach(([key, value]) => {
-    if (value !== undefined && value !== "") {
-      url.searchParams.append(key, String(value));
-    }
-  });
-
   const headers = await getRequestHeaders(
     true,
     "authUser",
     "authToken",
     CUSTOMER_API_URL
   );
-  const response = await doGet({ url: url.toString(), headers });
+
+  const response = await doGet({ 
+    url: url.toString(), 
+    headers, 
+    params: { ...params } 
+  });
 
   return response.data as iApiResponse<PurchaseProductListData[]>;
 };
