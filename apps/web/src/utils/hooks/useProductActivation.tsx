@@ -14,12 +14,10 @@ export const useCheckRedirectionActivate = () => {
     const hasMode = params.has("mode");
     const hasCode = params.has("code");
     const retrievedProductCode = params.get("code");
-    // const redirectionActivateProduct = hasMode && hasCode;
     setRedirectionActivateProduct(hasMode && hasCode);
 
     return {
       retrievedProductCode,
-      // redirectionActivateProduct,
     };
   }, []);
 };
@@ -42,7 +40,6 @@ export const useProductActivationMutation = (callSuccess?: () => void) => {
       return response;
     },
     onSuccess: callSuccess,
-    
   });
 
   useMNDisplayError({

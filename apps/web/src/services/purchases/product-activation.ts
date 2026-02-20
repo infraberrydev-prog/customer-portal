@@ -1,7 +1,7 @@
 import { doPost, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-import { ActivateProductParams } from "types/Purchases/product-activation";
+import { ActivateProductData, ActivateProductParams } from "types/Purchases/product-activation";
 
 export const activatePurchase = async ({
   params,
@@ -21,6 +21,6 @@ export const activatePurchase = async ({
     headers,
     data: { ...params },
   });
-  const apiData = response.data as iApiResponse;
+  const apiData = response.data as iApiResponse<ActivateProductData>;
   return apiData;
 };

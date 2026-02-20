@@ -36,6 +36,7 @@ import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
+import { usePurchasesStore } from "pages/InApp/Purchases/store";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -110,6 +111,7 @@ const EmployeeView = () => {
   const { refetchUserProfile } = useFetchDigitalIds();
   const { refetchDependentIds } = useFetchDependentIds();
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
+  const { activatedProductDetails } = usePurchasesStore();
 
   useEffect(() => {
     if (!memberId) return;
@@ -128,7 +130,7 @@ const EmployeeView = () => {
     showDialog({
       dialogComponent: (
         <ProductUnlockedSuccessDialog 
-          product="MetroDental Platinum Pass" 
+          product={activatedProductDetails.purchase.name}
         />
       ),
       hideCloseBtn: !!isLoadingActivation,
