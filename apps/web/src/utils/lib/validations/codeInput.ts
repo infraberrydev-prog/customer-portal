@@ -59,7 +59,7 @@ export const createCodePattern = (
 };
 
 export const createProductCodePattern = () => {
-  const pattern = /^[A-Z0-9]+-\d{6}$/;
+  const pattern = /^[A-Z0-9]+-[A-Z0-9]{6}$/;
 
   const formatter = (value: string) => {
     const raw = value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();

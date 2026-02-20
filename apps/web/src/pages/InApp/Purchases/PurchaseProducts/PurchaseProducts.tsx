@@ -40,9 +40,9 @@ const PurchasedProducts = ({
     handlePrevPage,
   } = useMNPagination();
     
-  const { 
-    data: purchaseListData, 
-    isFetching: isFetchingPurchaseList,
+  const {
+    purchaseListData, 
+    isFetchingPurchaseList
   } = usePurchaseProductList({
     memberId: authUser?.profile.id ?? "",
     status: status,

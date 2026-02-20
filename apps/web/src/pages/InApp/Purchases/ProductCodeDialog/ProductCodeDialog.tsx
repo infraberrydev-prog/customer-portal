@@ -1,17 +1,19 @@
 import "./ProductCodeDialog.scss";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
+import { createProductCodePattern } from "utils/lib/validations/codeInput";
 import { isEmpty } from "lodash";
+import { queryClient } from "routes/RouterQuery";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
-import { useFormsStore } from "stores/global/forms";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { useProductActivationMutation } from "utils/hooks/useProductActivation";
 import { MNButton } from "components/MNButton/MNButton";
 import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { createProductCodePattern } from "utils/lib/validations/codeInput";
-import { useMNDialogStore } from "components/MNDialog/store";
 
 export interface ProductCode {
   productCode: string;
@@ -19,7 +21,7 @@ export interface ProductCode {
 
 const ProductCodeDialog = () => {
   const breakpoint = useBreakpoint();
-  const { setFormLoading } = useFormsStore();
+  const { authUser } = useAuthStore();
   const { hideDialog } = useMNDialogStore();
 
   const useFormMethods = useForm<ProductCode>({
@@ -56,6 +58,14 @@ const ProductCodeDialog = () => {
     },
   };
 
+  const { mutate: activateProduct } = useProductActivationMutation(() => {
+    queryClient.invalidateQueries({ queryKey: ["purchaseList"] });
+    showToast("success", {
+      message: "Product successfully activated.",
+    });
+    hideDialog();
+  });
+
   return (
     <FormProvider {...useFormMethods}>
       <div className={`product-code-dialog ${breakpoint}`}>
@@ -78,15 +88,13 @@ const ProductCodeDialog = () => {
             isFormComponent
             disabled={!isEmpty(formState.errors) || !isValid}
             onClick={() => {
-              // handleSubmit(async (data) => {
-              //   setFormLoading(true);
-              // })();
-              handleSubmit(() => {
-                setFormLoading(false);
-                showToast("success", {
-                  message: "Product successfully activated.",
-                });
-                hideDialog();
+              handleSubmit((formData) => {
+                activateProduct(
+                  {
+                    productCode: formData.productCode,
+                    memberExternalId: authUser?.profile.id ?? "",
+                  },
+                )
               })();
             }}
           >
