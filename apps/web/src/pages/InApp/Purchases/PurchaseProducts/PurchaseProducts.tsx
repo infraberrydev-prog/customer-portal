@@ -1,78 +1,146 @@
 import "./PurchaseProducts.scss";
-import { IonIcon, IonLabel } from "@ionic/react";
-import { dummyPurchases } from "./dummy";
+import { ReactNode, useEffect } from "react";
+import { IonLabel, IonSpinner } from "@ionic/react";
+import { NoSearchResult } from "assets/index";
+import { isEmpty } from "lodash";
+import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
-import { useMNDialogStore } from "components/MNDialog/store";
-import { MNButton } from "components/MNButton/MNButton";
-import ProductCodeDialog from "../ProductCodeDialog/ProductCodeDialog";
-import { addOutline } from "ionicons/icons";
-import MNStatusBadge from "components/MNStatusBadge/MNStatusBadge";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { usePurchaseProductList } from "./hooks/usePurchaseProductList";
 import ROUTES_URL from "routes/constants/routes";
+import MNStatusBadge from "components/MNStatusBadge/MNStatusBadge";
+import NoProductImg from "assets/no-product.png";
+import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
+import MNImage from "components/MNImage/MNImage";
+import MNPagination from "components/MNPagination/MNPagination";
+import { useMNPagination } from "utils/hooks/useMNPagination";
 
-const PurchasedProducts = ({ isActive = true }: { isActive: boolean }) => {
+const PurchasedProducts = ({ 
+  status,
+  activateButton,
+  data,
+}: { 
+  status: string,
+  activateButton: ReactNode,
+  data?: (hasData: boolean) => void;
+}) => {
   const breakpoint = useBreakpoint();
-  const { showDialog } = useMNDialogStore();
+  const displayPerPage = breakpoint !== "laptop" ? 5 : 10;
   const { goTo } = useNavigateAnimation();
+  const { authUser } = useAuthStore();
+  const {
+    page,
+    handleSetTotalPages,
+    totalPages,
+    totalRows,
+    // handleSetPage,
+    handleSetTotalRows,
+    handPageClick,
+    handleNextPage,
+    handlePrevPage,
+  } = useMNPagination();
+    
+  const { 
+    data: purchaseListData, 
+    isFetching: isFetchingPurchaseList,
+  } = usePurchaseProductList({
+    memberId: authUser?.profile.id ?? "",
+    status: status,
+    page: page,
+    displayPerPage: displayPerPage,
+  });
 
-  const activePurchases = dummyPurchases.filter(
-    (purchase) => purchase.isActive === true
-  );
-  const expiredPurchases = dummyPurchases.filter(
-    (purchase) => purchase.isActive === false
-  );
-  const displayPurchases = isActive ? activePurchases : expiredPurchases;
+  useEffect(() => {
+    if (purchaseListData?.meta) {
+      handleSetTotalPages(purchaseListData.meta.totalPages);
+      handleSetTotalRows(purchaseListData.meta.totalNumber);
+    }
+  }, [purchaseListData]);
 
+  useEffect(() => {
+    const hasData = !isEmpty(purchaseListData?.data);
+    data?.(hasData);
+  }, [purchaseListData]);
+
+  const renderPagination = (
+    <MNPagination
+      totalRows={totalRows}
+      currentPage={page ?? 1}
+      totalPages={totalPages || 1}
+      onNextPage={handleNextPage}
+      onPrevPage={handlePrevPage}
+      onPageClick={handPageClick}
+      displayPerPage={displayPerPage}
+    />
+  );
+  
   return (
     <div className={`purchased-products-page ${breakpoint}`}>
-      <div className="mn-flex column gap-24">
-        {isActive && (
-          <MNButton // TO DO: fix integration for activate product to allow user to chose which product to activate
-            color="primary"
-            fill="outline"
-            className="activate-product-btn"
-            onClick={() => {
-              showDialog({
-                dialogComponent: <ProductCodeDialog />,
-                hideCloseBtn: false,
-              });
-            }}
-          >
-            <IonIcon src={addOutline} /> Activate Product
-          </MNButton>
-        )}
-        <div className="mn-flex column purchased-products-ctnr">
-          {displayPurchases.map((purchase) => (
-            <div
-              className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
-              key={purchase.id}
-              onClick={() => {
-                goTo(
-                  ROUTES_URL.purchases.viewPurchase.replace(
-                    ":id",
-                    String(purchase.id)
-                  )
-                );
-              }}
-            >
-              <div className="product-img">
-                <img src={purchase.productImg} />
-              </div>
-              <div className={`mn-flex column product-details ${breakpoint}`}>
-                <div className="brand-name">{purchase.brandName}</div>
-                <div className="product-name">{purchase.productName}</div>
-                <div className="mn-flex row gap-16 other-details">
-                  <MNStatusBadge status={purchase.status.toLowerCase()} />
-                  <IonLabel className="purchase-date">
-                    {" "}
-                    Purchase Date: {purchase.purchaseDate}{" "}
-                  </IonLabel>
-                </div>
-              </div>
-            </div>
-          ))}
+      {isFetchingPurchaseList ? (
+        <div className="mn-flex item-center spinner">
+          <IonSpinner color="primary" />
         </div>
-      </div>
+      ): (
+        <div className="mn-flex column gap-24">
+          {(status === "active") && 
+           (breakpoint !== "laptop") &&
+           !isEmpty(purchaseListData?.data) &&
+           (activateButton)}
+          {!isEmpty(purchaseListData?.data) ? (
+            <>
+            <div className="mn-flex column purchased-products-ctnr">
+              {purchaseListData?.data.map((purchase) => (
+                <div
+                  className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
+                  key={purchase.purchaseId}
+                  onClick={() => {
+                    goTo(
+                      ROUTES_URL.purchases.viewPurchase.replace(
+                        ":id",
+                        String(purchase.purchaseId)
+                      )
+                    );
+                  }}
+                >
+                  <div className="product-img">
+                    <MNImage 
+                      src={purchase.productImg} 
+                      fallbackSrc={NoProductImg} 
+                      loadingHeight={"100%"}
+                      height={"auto"}
+                    />
+                  </div>
+                  <div className={`mn-flex column product-details ${breakpoint}`}>
+                    <div className="brand-name">{purchase.catalogName}</div>
+                    <div className="product-name">{purchase.productName}</div>
+                    <div className="mn-flex row gap-16 other-details">
+                      <MNStatusBadge status={purchase.status.toLowerCase()} />
+                      <IonLabel className="purchase-date">
+                        {" "}
+                        Purchase Date: {purchase.purchaseDate}{" "}
+                      </IonLabel>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              
+            </div>
+            <div className="pagination-wrapper">
+            {renderPagination}
+          </div>
+          </>
+          ):(
+            <>
+              <MNNoResultsAvailable
+                icon={<NoSearchResult />}
+                text={status === "active" ? "No active products" : "No expired products"}
+                addButton={status === "active" && activateButton}
+              />
+              
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 };
