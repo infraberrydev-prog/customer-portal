@@ -17,10 +17,12 @@ import { useMNPagination } from "utils/hooks/useMNPagination";
 
 const PurchasedProducts = ({ 
   status,
-  activateButton, 
+  activateButton,
+  data,
 }: { 
   status: string,
   activateButton: ReactNode,
+  data?: (hasData: boolean) => void;
 }) => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
@@ -54,6 +56,11 @@ const PurchasedProducts = ({
     }
   }, [purchaseListData]);
 
+  useEffect(() => {
+    const hasData = !isEmpty(purchaseListData?.data);
+    data?.(hasData);
+  }, [purchaseListData]);
+
   const renderPagination = (
     <MNPagination
       totalRows={totalRows}
@@ -74,7 +81,10 @@ const PurchasedProducts = ({
         </div>
       ): (
         <div className="mn-flex column gap-24">
-          {(status === "active") && (breakpoint !== "laptop") && (activateButton)}
+          {(status === "active") && 
+           (breakpoint !== "laptop") &&
+           !isEmpty(purchaseListData?.data) &&
+           (activateButton)}
           {!isEmpty(purchaseListData?.data) ? (
             <>
             <div className="mn-flex column purchased-products-ctnr">
@@ -92,7 +102,12 @@ const PurchasedProducts = ({
                   }}
                 >
                   <div className="product-img">
-                    <MNImage src={purchase.productImg} fallbackSrc={NoProductImg} />
+                    <MNImage 
+                      src={purchase.productImg} 
+                      fallbackSrc={NoProductImg} 
+                      loadingHeight={"100%"}
+                      height={"auto"}
+                    />
                   </div>
                   <div className={`mn-flex column product-details ${breakpoint}`}>
                     <div className="brand-name">{purchase.catalogName}</div>

@@ -7,7 +7,6 @@ import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { keyBy } from "lodash";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { usePurchasesStore } from "./store";
 import { useRouteAnimationStore } from "stores/navigation/animation";
 import {
@@ -16,7 +15,6 @@ import {
 } from "utils/hooks/useSwiperHelpers";
 import { RENDER_PAGE } from "./config";
 import { MNButton } from "components/MNButton/MNButton";
-// import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import PurchasedProducts from "./PurchaseProducts/PurchaseProducts";
 import ProductCodeDialog from "./ProductCodeDialog/ProductCodeDialog";
@@ -29,11 +27,19 @@ interface Tab {
 
 const Purchases = () => {
   const ActivePurchasedProducts: React.FC = () => (
-    <PurchasedProducts status={"active"} activateButton={activateButton} />
+    <PurchasedProducts 
+      status={"active"} 
+      activateButton={activateButton}
+      data={setHasData} 
+    />
   );
 
   const ExpiredPurchasedProducts: React.FC = () => (
-    <PurchasedProducts status={"expired"} activateButton={activateButton} />
+    <PurchasedProducts 
+      status={"expired"} 
+      activateButton={activateButton} 
+      data={setHasData}
+    />
   );
 
   const tabs: Tab[] = [
@@ -41,7 +47,6 @@ const Purchases = () => {
     { key: RENDER_PAGE.expired, label: "Expired", TabComponent: ExpiredPurchasedProducts },
   ];
 
-  // const { goTo } = useNavigateAnimation();
   const { prevUrl } = useRouteAnimationStore();
   const { setRenderPage, renderPage } = usePurchasesStore();
   const { showDialog } = useMNDialogStore();
@@ -50,6 +55,7 @@ const Purchases = () => {
   const currentTab = tabsByKey[renderPage] ?? "";
   const swiper = useRef<SwiperRef>(null);
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
+  const [hasData, setHasData] = useState(true);
   const [searchParams] = useSearchParams();
 
   const handleTabClick = (index: number) => {
@@ -62,7 +68,7 @@ const Purchases = () => {
       fill="outline"
       className="activate-product-btn"
       onClick={() => {
-        showDialog({    // TO DO: fix integration for activate product to allow user to chose which product to activate
+        showDialog({    // TO DO: fix integration for activate product
           dialogComponent: <ProductCodeDialog />,
           hideCloseBtn: false,
         });
@@ -110,6 +116,7 @@ const Purchases = () => {
             </div>
             {breakpoint === "laptop" && 
              renderPage === RENDER_PAGE.active && 
+             hasData &&
              activateButton}
           </div>
           <Swiper
