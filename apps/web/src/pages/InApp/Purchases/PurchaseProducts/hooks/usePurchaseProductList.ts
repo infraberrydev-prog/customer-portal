@@ -4,9 +4,13 @@ import { getPurchasedProductsList, QUERY_KEY } from "services/purchases/purchase
 export const usePurchaseProductList = ({
   memberId,
   status,
+  page,
+  displayPerPage,
 }:{
   memberId: string;
   status: string;
+  page: number;
+  displayPerPage: number;
 }) => {
 
   return useQuery({
@@ -14,8 +18,8 @@ export const usePurchaseProductList = ({
     queryFn: () => getPurchasedProductsList({ 
       memberExternalId: memberId,
       status: status,
-      page: 1,
-      limit: 10,
+      page: page,
+      limit: displayPerPage,
     }),
     enabled: !!memberId && !!status,
     refetchOnWindowFocus: false,

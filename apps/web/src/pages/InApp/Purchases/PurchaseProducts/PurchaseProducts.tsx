@@ -25,6 +25,7 @@ const PurchasedProducts = ({
   data?: (hasData: boolean) => void;
 }) => {
   const breakpoint = useBreakpoint();
+  const displayPerPage = breakpoint !== "laptop" ? 5 : 10;
   const { goTo } = useNavigateAnimation();
   const { authUser } = useAuthStore();
   const {
@@ -45,9 +46,9 @@ const PurchasedProducts = ({
   } = usePurchaseProductList({
     memberId: authUser?.profile.id ?? "",
     status: status,
+    page: page,
+    displayPerPage: displayPerPage,
   });
-
-  const displayPerPage = breakpoint !== "laptop" ? 5 : 10;
 
   useEffect(() => {
     if (purchaseListData?.meta) {
