@@ -81,12 +81,12 @@ const PurchasedProducts = ({
               {purchaseListData?.data.map((purchase) => (
                 <div
                   className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
-                  key={purchase.productId}
+                  key={purchase.purchaseId}
                   onClick={() => {
                     goTo(
                       ROUTES_URL.purchases.viewPurchase.replace(
                         ":id",
-                        String(purchase.productId)
+                        String(purchase.purchaseId)
                       )
                     );
                   }}

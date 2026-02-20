@@ -39,7 +39,7 @@ export interface GetPurchaseProductListParams {
 }
 
 export interface PurchaseProductListData {
-  productId: number;
+  purchaseId: number;
   productName: string;
   productImg: string;
   catalogName: string;
