@@ -153,6 +153,15 @@
       height: 47px;
     }
   }
+
+  .spinner-container {
+    display: grid;
+    place-items: center;
+    min-height: 100vh; 
+    .spinner-wrapper {
+      top: 50%;
+    }
+  }  
 }
 
 .swiperLogin {

@@ -1,9 +1,10 @@
 import { useMemo } from "react";
 import { activatePurchase } from "services/purchases/product-activation";
 import { useMNDisplayError } from "./useMNDisplayError";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { ActivateProductParams } from "types/Purchases/product-activation";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { QUERY_KEY, validProductCode } from "services/purchases/purchase";
 
 export const useCheckRedirectionActivate = () => {
   const { setRedirectionActivateProduct } = useLoginStore();
@@ -22,6 +23,15 @@ export const useCheckRedirectionActivate = () => {
     };
   }, []);
 };
+
+export const useProductValidityChecker = (productCode: string) => {
+  return useQuery({
+    queryKey: [QUERY_KEY.getProductCodeValidity, productCode],
+    queryFn: () => validProductCode({ productCode: productCode }),
+    enabled: !!productCode,
+    refetchOnWindowFocus: false,
+  });
+}
 
 export const useProductActivationMutation = (callSuccess?: () => void) => {
   const mutation = useMutation({
