@@ -16,6 +16,7 @@ import LoaCancelRequestDialog from "./LoaCancelRequestDialog/LoaCancelRequestDia
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 import ROUTES_URL from "routes/constants/routes";
+import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 
 const LoaRequest = () => {
   const breakpoint = useBreakpoint();
@@ -34,12 +35,8 @@ const LoaRequest = () => {
   const defaultSteps = [LoaHome, LoaConfirmDetails, LoaRequestType];
   const [requestSent, setRequestSent] = useState(false);
 
-  useEffect(() => {
-    if (swiperInstance && loaCurrentStep >= 0) {
-      swiperInstance.slideTo(loaCurrentStep);
-    }
-  }, [loaCurrentStep, swiperInstance]);
-
+  useUpdateActiveTab(swiperInstance, loaCurrentStep);
+  
   // Function to update swiper height
   const updateSwiperHeight = () => {
     if (swiperInstance) {
