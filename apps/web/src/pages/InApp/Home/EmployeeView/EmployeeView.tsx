@@ -37,6 +37,7 @@ import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
 import { usePurchasesStore } from "pages/InApp/Purchases/store";
+import InvalidProductCode from "pages/Landing/LogIn/ProductActivation/InvalidProductCode/InvalidProductCode";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -96,6 +97,7 @@ const HOME_OPTIONS_PAYOR_PRINCIPAL = [
 
 const EmployeeView = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
+  const { activationSuccess } = useLoginStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
@@ -127,14 +129,23 @@ const EmployeeView = () => {
   useEffect(() => {
     if (!redirectionActivateProduct) return;
 
-    showDialog({
-      dialogComponent: (
-        <ProductUnlockedSuccessDialog 
-          product={activatedProductDetails.purchase.name}
-        />
-      ),
-      hideCloseBtn: !!isLoadingActivation,
-    });
+    if (activationSuccess) {
+      showDialog({
+        dialogComponent: (
+          <ProductUnlockedSuccessDialog 
+            product={activationSuccess ? activatedProductDetails.purchase.name : ""}
+          />
+        ),
+        hideCloseBtn: !!isLoadingActivation,
+      });
+    } else {
+      showDialog({
+        dialogComponent: (
+          <InvalidProductCode type={"homepage"}/>
+        ),
+        hideCloseBtn: false,
+      });
+    }
   }, [redirectionActivateProduct, isLoadingActivation]);
 
   useEffect(() => {

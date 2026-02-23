@@ -31,7 +31,7 @@ export const useProductValidityChecker = (productCode: string) => {
   });
 }
 
-export const useProductActivationMutation = (callSuccess?: () => void) => {
+export const useProductActivationMutation = (callSuccess?: () => void, callError?:() => void) => {
   const mutation = useMutation({
     mutationFn: async (params: ActivateProductParams) => {
       const response = await activatePurchase({
@@ -40,6 +40,7 @@ export const useProductActivationMutation = (callSuccess?: () => void) => {
       return response;
     },
     onSuccess: callSuccess,
+    onError: callError,
   });
 
   useMNDisplayError({

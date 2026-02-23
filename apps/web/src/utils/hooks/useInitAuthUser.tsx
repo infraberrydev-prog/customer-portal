@@ -151,6 +151,8 @@ export const useInitAuthUser = () => {
     setActivationSuccess(true);
     setIsLoadingActivation(false);
     if (activateProductData) setActivatedProductDetails(activateProductData.data);
+  }, () => {
+    setActivationSuccess(false);
   });
 
   const hasActivatedRef = useRef(false);
