@@ -1,10 +1,12 @@
 import { useMemo } from "react";
 import { activatePurchase } from "services/purchases/product-activation";
+import { iApiResponse } from "types/Global/global";
+import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { ActivateProductParams } from "types/Purchases/product-activation";
-import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { QUERY_KEY, validProductCode } from "services/purchases/purchase";
+import { validProductCode } from "services/purchases/product-activation";
+import { ActivateProductData, ActivateProductParams } from "types/Purchases/product-activation";
+import { QUERY_KEY } from "services/purchases/purchase";
 
 export const useCheckRedirectionActivate = () => {
   const { setRedirectionActivateProduct } = useLoginStore();
@@ -31,7 +33,10 @@ export const useProductValidityChecker = (productCode: string) => {
   });
 }
 
-export const useProductActivationMutation = (callSuccess?: () => void, callError?:() => void) => {
+export const useProductActivationMutation = (
+  callSuccess?: (data: iApiResponse<ActivateProductData>) => void, 
+  callError?:() => void
+) => {
   const mutation = useMutation({
     mutationFn: async (params: ActivateProductParams) => {
       const response = await activatePurchase({

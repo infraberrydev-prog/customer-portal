@@ -1,62 +1,75 @@
 import "./ProductUnlockedDialog.scss";
 import { useEffect } from "react";
+import { IonSpinner } from "@ionic/react";
 import { SuccessStarsIcon } from "assets/index";
 import { useBreakpoint } from "utils/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { MNButton } from "components/MNButton/MNButton";
-import { IonSpinner } from "@ionic/react";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { usePurchasesStore } from "../store";
+import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
+import InvalidProductCode from "pages/Landing/LogIn/ProductActivation/InvalidProductCode/InvalidProductCode";
 
-const ProductUnlockedSuccessDialog = ({ product }: { product: string }) => {
-  const { hideDialog } = useMNDialogStore();
+const ProductUnlockedSuccessDialog = () => {
   const breakpoint = useBreakpoint();
+  const { hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
-  const { isLoadingActivation, resetActivationPurchase } = useLoginStore();
+  const { isLoadingActivation, resetActivationPurchase, activationSuccess } = useLoginStore();
+  const { activatedProductDetails } = usePurchasesStore();
 
   useEffect(() => {
-    resetActivationPurchase();
+    return () => {
+      resetActivationPurchase();
+    };
   }, []);
+
+  if (activationSuccess && !isLoadingActivation) {
+    return (
+      <div
+        className={`product-unlocked-success-dialog ${breakpoint}`}
+      >
+        <div className="product-unlocked-icon">
+          <SuccessStarsIcon />
+        </div>
+        <div className="product-unlocked-title"> Congratulations! </div>
+        <div className="product-unlocked-desc">
+          You've successfully activated your
+          <span className="product-name"> {activatedProductDetails.purchase.name}</span>.
+        </div>
+
+        <div className="consent-action-btns">
+          <MNButton
+            className="mn-product-unlocked-btn"
+            fill="outline"
+            color="primary"
+            onClick={() => {
+              hideDialog();
+              goTo(ROUTES_URL.purchases.viewPurchase.replace(":id", "1"));
+            }}
+          >
+            View Full Details
+          </MNButton>
+        </div>
+      </div>
+    )
+  } else {
+    <div
+      className={`product-unlocked-success-dialog ${breakpoint}`}
+    >
+      <InvalidProductCode type={"homepage"}/>
+    </div>
+  }
 
   return (
     <div
-      className={`product-unlocked-success-dialog ${breakpoint} ${
-        isLoadingActivation ? "loading" : ""
-      }`}
+      className={`product-unlocked-success-dialog ${breakpoint} loading`}
     >
-      {isLoadingActivation ? (
-        <div className="mn-flex item-center spinner">
-          <IonSpinner color="primary" />
-        </div>
-      ) : (
-        <>
-          <div className="product-unlocked-icon">
-            <SuccessStarsIcon />
-          </div>
-          <div className="product-unlocked-title"> Congratulations! </div>
-          <div className="product-unlocked-desc">
-            You've successfully activated your
-            <span className="product-name"> {product}</span>.
-          </div>
-
-          <div className="consent-action-btns">
-            <MNButton
-              className="mn-product-unlocked-btn"
-              fill="outline"
-              color="primary"
-              onClick={() => {
-                hideDialog();
-                goTo(ROUTES_URL.purchases.viewPurchase.replace(":id", "1"));
-              }}
-            >
-              View Full Details
-            </MNButton>
-          </div>
-        </>
-      )}
+      <div className="mn-flex item-center spinner">
+        <IonSpinner color="primary" />
+      </div>
     </div>
-  );
+  )
 };
 
 export default ProductUnlockedSuccessDialog;

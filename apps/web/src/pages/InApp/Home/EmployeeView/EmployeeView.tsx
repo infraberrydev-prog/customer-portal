@@ -36,8 +36,6 @@ import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
-import { usePurchasesStore } from "pages/InApp/Purchases/store";
-import InvalidProductCode from "pages/Landing/LogIn/ProductActivation/InvalidProductCode/InvalidProductCode";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -97,14 +95,10 @@ const HOME_OPTIONS_PAYOR_PRINCIPAL = [
 
 const EmployeeView = () => {
   const { authUser, isPrincipalAccount } = useAuthStore();
-  const { activationSuccess } = useLoginStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
-  const {
-    isLoadingActivation,
-    redirectionActivateProduct
-  } = useLoginStore();
+  const { redirectionActivateProduct } = useLoginStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -113,7 +107,6 @@ const EmployeeView = () => {
   const { refetchUserProfile } = useFetchDigitalIds();
   const { refetchDependentIds } = useFetchDependentIds();
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
-  const { activatedProductDetails } = usePurchasesStore();
 
   useEffect(() => {
     if (!memberId) return;
@@ -129,24 +122,13 @@ const EmployeeView = () => {
   useEffect(() => {
     if (!redirectionActivateProduct) return;
 
-    if (activationSuccess) {
-      showDialog({
-        dialogComponent: (
-          <ProductUnlockedSuccessDialog 
-            product={activationSuccess ? activatedProductDetails.purchase.name : ""}
-          />
-        ),
-        hideCloseBtn: !!isLoadingActivation,
-      });
-    } else {
-      showDialog({
-        dialogComponent: (
-          <InvalidProductCode type={"homepage"}/>
-        ),
-        hideCloseBtn: false,
-      });
-    }
-  }, [redirectionActivateProduct, isLoadingActivation]);
+    showDialog({
+      dialogComponent: (
+        <ProductUnlockedSuccessDialog />
+      ),
+      hideCloseBtn: false,
+    });
+  }, [redirectionActivateProduct]);
 
   useEffect(() => {
     if (!idCards?.memberCards) return;

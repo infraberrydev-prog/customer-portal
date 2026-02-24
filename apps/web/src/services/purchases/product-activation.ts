@@ -8,7 +8,7 @@ export const activatePurchase = async ({
 }: {
   params: ActivateProductParams;
 }) => {
-  const url = `${CUSTOMER_API_URL}/activate`;
+  const url = `${CUSTOMER_API_URL}/purchases/activate`;
  
   const headers = await getRequestHeaders(
     true,
@@ -22,5 +22,27 @@ export const activatePurchase = async ({
     data: { ...params },
   });
   const apiData = response.data as iApiResponse<ActivateProductData>;
+  return apiData;
+};
+
+export const validProductCode = async ({
+  productCode,
+}:{
+  productCode: string;
+}) => {
+  const url = `${CUSTOMER_API_URL}/purchases/validate`;
+ 
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+    CUSTOMER_API_URL
+  );
+  const response = await doPost({
+    url: url,
+    headers,
+    data: { productCode },
+  });
+  const apiData = response.data as iApiResponse;
   return apiData;
 };
