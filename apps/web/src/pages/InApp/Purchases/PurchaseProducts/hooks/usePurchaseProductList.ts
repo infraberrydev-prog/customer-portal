@@ -11,13 +11,18 @@ export const usePurchaseProductList = ({
   status: string;
   page: number;
   displayPerPage: number;
-}) => {
+}) => {  
   const { 
     data: purchaseListData, 
     isFetching: isFetchingPurchaseList,
     refetch: refetchPurchaseList,
   } = useQuery({
-    queryKey: [QUERY_KEY.getPurchaseDetails, status],
+    queryKey: [
+      QUERY_KEY.getPurchaseDetails, 
+      memberId,
+      status,
+      page,
+    ],
     queryFn: () => getPurchasedProductsList({ 
       memberExternalId: memberId,
       status: status,
