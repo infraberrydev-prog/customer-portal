@@ -75,6 +75,7 @@ export interface MediflexCard {
   idCardType: string;
   status?: MemberStatusType;
   type: CardTypes;
+  isEmployee: boolean;
 }
 
 export interface PayorCard {
@@ -222,6 +223,7 @@ export const mediflexCardData = (
         thumbnail: m.cardAssets.thumbnail,
       },
       type: "MemberCard" as CardTypes,
+      isEmployee: isEmpty(m.employmentInfo),
     })) as MediflexCard[]) || []
   );
 };
@@ -308,6 +310,7 @@ export const mediflexCardDependentData = (
       thumbnail: dmediflex.cardAssets.thumbnail,
     },
     type: "MemberCard" as CardTypes,
+    isEmployee: false,
   })) as MediflexCard[];
 };
 
