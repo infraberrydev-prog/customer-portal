@@ -1,29 +1,34 @@
+import "./ProfileInfoWidget.scss";
 import { IonImg, IonLabel } from "@ionic/react";
 import { UserIcon, VerifiedCheck } from "assets/index";
-import "./ProfileInfoWidget.scss";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import { useAuthStore } from "stores/global/auth";
-import { MEMBER_STATUS_CONFIG } from "../../../../../types/Global/constants";
-import { isEmpty, startCase } from "lodash";
 import { formatContactNumber } from "utils/global";
 import {
   formatCardNumber,
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
-import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
 import { iExclusionFields } from "types/Global/global";
+import { isEmpty, startCase } from "lodash";
+import { useAuthStore } from "stores/global/auth";
+import { useExclusionFieldsBySubdomain } from "utils/hooks/useExclusionFieldsBySubdomain";
 import { useWindowSize } from "react-use";
+import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 
 const ProfileInfoWidget = () => {
   const { authUser } = useAuthStore();
+  const { width } = useWindowSize();
   const excludedFields: iExclusionFields | null =
     useExclusionFieldsBySubdomain();
   const isStatusActive =
     authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
-  const { width } = useWindowSize();
   const isSmallDevice = width <= 380;
   const accountStatus = authUser?.profile?.statusDescription.toLowerCase();
+  const displayBirthPlace = 
+    !(!excludedFields?.placeOfBirthCountry &&
+    !excludedFields?.placeOfBirthProvince &&
+    !excludedFields?.placeOfBirthCity) ||
+    !isEmpty(authUser?.employmentInformation);
 
   return (
     <div
@@ -209,28 +214,26 @@ const ProfileInfoWidget = () => {
           )}
           <MNKeyValuePair keyText="" value=" " />
 
-          {!excludedFields?.placeOfBirthCountry &&
-            !excludedFields?.placeOfBirthProvince &&
-            !excludedFields?.placeOfBirthCity && (
-              <>
-                <MNKeyValuePair
-                  keyText="Place of Birth - Country"
-                  value={authUser?.profile?.placeOfBirth?.country.description}
-                />
-                <MNKeyValuePair
-                  keyText="Place of Birth - Province"
-                  value={authUser?.profile?.placeOfBirth?.province?.description}
-                />
-                <MNKeyValuePair
-                  keyText="Place of Birth - Municipality / City"
-                  value={
-                    authUser?.profile?.placeOfBirth?.cityMunicipality
-                      ?.description
-                  }
-                />
-                <MNKeyValuePair keyText="" value=" " />
-              </>
-            )}
+          {displayBirthPlace && (
+            <>
+              <MNKeyValuePair
+                keyText="Place of Birth - Country"
+                value={authUser?.profile?.placeOfBirth?.country.description}
+              />
+              <MNKeyValuePair
+                keyText="Place of Birth - Province"
+                value={authUser?.profile?.placeOfBirth?.province?.description}
+              />
+              <MNKeyValuePair
+                keyText="Place of Birth - Municipality / City"
+                value={
+                  authUser?.profile?.placeOfBirth?.cityMunicipality
+                    ?.description
+                }
+              />
+              <MNKeyValuePair keyText="" value=" " />
+            </>
+          )}
         </div>
       </div>
     </div>

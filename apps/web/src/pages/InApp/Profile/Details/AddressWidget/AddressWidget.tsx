@@ -5,6 +5,7 @@ import { iAddress } from "types/User/users";
 import { useBreakpoint } from "utils/global";
 import "./AddressWidget.scss";
 import { formatToTitleCase } from "utils/lib/common";
+import { isEmpty } from "lodash";
 
 const AddressWidget = () => {
   const breakpoint = useBreakpoint();
@@ -58,59 +59,62 @@ const AddressWidget = () => {
           />
           <MNKeyValuePair keyText="" value={" "} />
         </div>
-        {isSameAddress(
-          authUser?.address?.currentAddress,
-          authUser?.address?.permanentAddress
-        ) ? (
-          <div className="profile-details-permanent-address">
-            <div className="profile-details-subtitle">Permanent Address</div>
-            <div className="address-same">
-              <IonCheckbox
-                className="mn-checkbox"
-                mode="md"
-                checked={true}
-                disabled={true}
-                role="mn-checkbox"
-                labelPlacement="end"
-              />{" "}
-              Same as current address
+        {!isEmpty(authUser?.employmentInformation) 
+          ? isSameAddress(
+              authUser?.address?.currentAddress,
+              authUser?.address?.permanentAddress
+          ) ? (
+            <div className="profile-details-permanent-address">
+              <div className="profile-details-subtitle">Permanent Address</div>
+              <div className="address-same">
+                <IonCheckbox
+                  className="mn-checkbox"
+                  mode="md"
+                  checked={true}
+                  disabled={true}
+                  role="mn-checkbox"
+                  labelPlacement="end"
+                />{" "}
+                Same as current address
+              </div>
             </div>
-          </div>
-        ) : (
-          <>
-            <div className="profile-details-subtitle">Permanent Address</div>
-            <div className="address-widget-grid">
-              <MNKeyValuePair
-                keyText="Street Address"
-                value={formatToTitleCase(
-                  authUser?.address?.permanentAddress?.streetAddress
-                )}
-              />
-              <MNKeyValuePair
-                keyText="Province"
-                value={
-                  authUser?.address?.permanentAddress?.province?.description
-                }
-              />
-              <MNKeyValuePair
-                keyText="Municipality / City"
-                value={
-                  authUser?.address?.permanentAddress?.cityMunicipality
-                    ?.description
-                }
-              />
-              <MNKeyValuePair
-                keyText="Barangay"
-                value={
-                  authUser?.address?.permanentAddress?.barangay?.description
-                }
-              />
-              <MNKeyValuePair
-                keyText="ZIP Code"
-                value={authUser?.address?.permanentAddress?.zipCode}
-              />
-            </div>
-          </>
+          ) : (
+            <>
+              <div className="profile-details-subtitle">Permanent Address</div>
+              <div className="address-widget-grid">
+                <MNKeyValuePair
+                  keyText="Street Address"
+                  value={formatToTitleCase(
+                    authUser?.address?.permanentAddress?.streetAddress
+                  )}
+                />
+                <MNKeyValuePair
+                  keyText="Province"
+                  value={
+                    authUser?.address?.permanentAddress?.province?.description
+                  }
+                />
+                <MNKeyValuePair
+                  keyText="Municipality / City"
+                  value={
+                    authUser?.address?.permanentAddress?.cityMunicipality
+                      ?.description
+                  }
+                />
+                <MNKeyValuePair
+                  keyText="Barangay"
+                  value={
+                    authUser?.address?.permanentAddress?.barangay?.description
+                  }
+                />
+                <MNKeyValuePair
+                  keyText="ZIP Code"
+                  value={authUser?.address?.permanentAddress?.zipCode}
+                />
+              </div>
+            </>
+          ):(
+          <></>
         )}
       </div>
 
