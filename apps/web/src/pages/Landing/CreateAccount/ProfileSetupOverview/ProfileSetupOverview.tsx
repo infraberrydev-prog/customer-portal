@@ -1,14 +1,7 @@
 import "./ProfileSetupOverview.scss";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import { /*getApiErrorMsg,*/ useBreakpoint } from "utils/global";
-// import { useMemo } from "react";
-// import { shallow } from "zustand/shallow";
-// import { AxiosError } from "axios";
-// import { showToast } from "components/MNToastMessage/MNToastMessage";
-// import { useFormsStore } from "stores/global/forms";
-// import { submitConfirmedProfile } from "services/members";
-// import { queryClient } from "routes/RouterQuery";
+import { useBreakpoint } from "utils/global";
 import {
   formatContactNumber,
   formatToTitleCase,
@@ -17,57 +10,58 @@ import {
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useProfileSetupStore } from "../useProfileSetupStore";
+import { useSignUpProductActivation } from "utils/hooks/useProductActivation";
 import ROUTES_URL from "routes/constants/routes";
 import { RENDER_PAGE } from "../config";
 import { useForm } from "react-hook-form";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
+import dayjs from "dayjs";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
 }
 
 const ProfileSetupOverview = () => {
-  const { profileDetails } = useProfileSetupStore();
-  // const { setFormLoading } = useFormsStore();
+  const { profileDetails, activationCode } = useProfileSetupStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { goTo } = useNavigateAnimation();
+  const { mutate: activateSignUpProduct } = useSignUpProductActivation();
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iProfileSetupConsentForm>({
     mode: "all",
     reValidateMode: "onChange",
   });
   // const { handleSubmit, watch } = useFormMethods;
-
+console.log("activation code: ", activationCode);
   // const watchCheckTerms = watch("chkTerms");
-console.log("profile Details: ", profileDetails);
   const handleConfirm = () => {
     goTo(ROUTES_URL.create.completedSetup);
-    // try {
-    //   if (memberProfileDetails) {
-    //     setFormLoading(true);
-    //     const response = await submitConfirmedProfile({
-    //       memberExternalID: memberProfileDetails.memberProfile.profile.id ?? "",
-    //       currentStepNumber: RENDER_PAGE.stepThree,
-    //     });
-    //     if (response && response.status.success) {
-    //       setFormLoading(false);
-    //       queryClient.invalidateQueries({
-    //         queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
-    //       });
-    //       setCompletedMemberProfileDetails(memberProfileDetails);
-    //       goTo(ROUTES_URL.account.completedSetup);
-    //     }
-    //   }
-    // } catch (error) {
-    //   // console.log("handleSubmitFaceBio -- error -- ", error);
-    //   const errorMsg = getApiErrorMsg(error as AxiosError);
-    //   showToast("error", {
-    //     message: errorMsg,
-    //   });
-    //   setFormLoading(false);
-    // }
+    activateSignUpProduct({
+      activationCode: activationCode,
+      email: profileDetails.emailAddress,
+      firstName: profileDetails.firstName,
+      middleName: profileDetails.middleName,
+      lastName: profileDetails.lastName,
+      extensionName: profileDetails.suffix ?? "",
+      gender: (profileDetails.gender as string)[0],
+      birthDate: dayjs(profileDetails.dateOfBirth).format("YYYY-MM-DD"),
+      civilStatus: (profileDetails.civilStatus as string)[0],
+      currentAddress: {
+        streetAddress: profileDetails.currentStreetAddress,
+        barangay: profileDetails.currentBarangay as string,
+        cityMunicipality: profileDetails.currentMunicipality as string,
+        province: profileDetails.currentProvince as string,
+        zipCode: profileDetails.currentZipCode ?? "",
+      },
+      motherMaidenName: {
+        firstName: profileDetails.motherMaidenFirstName,
+        middleName: profileDetails.motherMaidenMiddleName,
+        lastName: profileDetails.motherMaidenLastName,
+      },
+      mobileNo: profileDetails.mobileNumber,
+    });
   };
 
   if (currentSteps !== RENDER_PAGE.stepTwo) return;

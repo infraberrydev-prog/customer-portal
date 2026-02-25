@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { activatePurchase } from "services/purchases/product-activation";
-import { iApiResponse } from "types/Global/global";
+import { activatePurchase, signUpMediflex } from "services/purchases/product-activation";
+import { iApiResponse, SignUpParams } from "types/Global/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useMutation, useQuery } from "@tanstack/react-query";

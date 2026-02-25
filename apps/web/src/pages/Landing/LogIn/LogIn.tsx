@@ -78,7 +78,11 @@ const LogIn = () => {
     (store) => [store.authUser, store.setAuthUserPayor],
     shallow
   );
-  const { setOtpError, setIsLocked, redirectionActivateProduct } = useLoginStore();
+  const { 
+    setOtpError, 
+    setIsLocked, 
+    redirectionActivateProduct,
+  } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
   const { retrievedProductCode } = useCheckRedirectionActivate();
   const { isError: isProductCodeError, isFetching: isFetchingProductCodeChecker } = useProductValidityChecker(
@@ -265,51 +269,34 @@ const LogIn = () => {
                     />
                   </div>
 
-                {!validSubDomain && !redirectionActivateProduct && (
-                  <div
-                    className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                      notVerified ? "notVerified" : ""
-                    }`}
-                  >
-                    <div className="verify-contents">
-                      <div className="verify-content-title-desc dark">
-                        <div className="verify-content-title">
-                          Verify Your Account
+                  {!validSubDomain && !redirectionActivateProduct && (
+                    <div
+                      className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                        notVerified ? "notVerified" : ""
+                      }`}
+                    >
+                      <div className="verify-contents">
+                        <div className="verify-content-title-desc dark">
+                          <div className="verify-content-title">
+                            Verify Your Account
+                          </div>
+                          <div className="verify-content-desc">
+                            Haven’t verified your profile yet? Get started here.
+                          </div>
+                          <MNButton
+                            className="start-verify-btn ion-no-margin ion-no-padding"
+                            onClick={() => {
+                              goTo(ROUTES_URL.account.verify);
+                            }}
+                          >
+                            Start Verifying Account
+                          </MNButton>
                         </div>
-                        <div className="verify-content-desc">
-                          Haven’t verified your profile yet? Get started here.
-                        </div>
-                        <MNButton
-                          className="start-verify-btn ion-no-margin ion-no-padding"
-                          onClick={() => {
-                            goTo(ROUTES_URL.account.verify);
-                          }}
-                        >
-                          Start Verifying Account
-                        </MNButton>
                       </div>
                     </div>
-                  </div>
-                )}
-              </div>
-            </SwiperSlide>
-            <SwiperSlide>
-              <MNOtpScreen
-                emailAddress={emailAddress}
-                handleSubmitOTP={handleSubmit}
-                isVerifyError={isVerifyError}
-                onOtpErrorChange={() => {
-                  // Update Swiper height when OTP error changes
-                  setTimeout(() => {
-                    swiper.current?.swiper?.updateAutoHeight?.();
-                  }, 100); // Delay to allow DOM update
-                }}
-                triggerBy={ScreenNames.LOGIN}
-                backBtnLabel={LABEL_BACK_TO_LOGIN}
-                handleClickBack={backToLogin}
-                isTimerReset={emailAddress != prevEmailAddress}
-              />
-            </SwiperSlide>
+                  )}
+                </div>
+              </SwiperSlide>
               <SwiperSlide>
                 <MNOtpScreen
                   emailAddress={emailAddress}
