@@ -4,10 +4,11 @@ import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValueP
 import { isEmpty } from "lodash";
 import { formatContactNumber, useBreakpoint } from "utils/global";
 import { formatToTitleCase } from "utils/lib/common";
-import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
 
 const PersonalInfo = () => {
-  const mediflexData = useMediflexData() as MemberDataForm;
+  const { idCards } = useMemberCardStore();
+    const mediflexData = idCards.memberCards.mediflexCard[0];
   const breakpoint = useBreakpoint();
 
   return (

@@ -3,10 +3,11 @@ import { IonLabel } from "@ionic/react";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { formatContactNumber, useBreakpoint } from "utils/global";
 import { formatToTitleCase } from "utils/lib/common";
-import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
 
 const MemberAddressInfo = () => {
-  const mediflexData = useMediflexData() as MemberDataForm;
+  const { idCards } = useMemberCardStore();
+  const mediflexData = idCards.memberCards.mediflexCard[0];
   const breakpoint = useBreakpoint();
 
   const MemberInfo = (

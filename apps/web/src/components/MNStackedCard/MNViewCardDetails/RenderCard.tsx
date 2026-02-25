@@ -77,9 +77,7 @@ export const RenderCard = ({
               nameOnCard: c.nameOnCard,
               cardNumber: c.cardNumber,
               accountType: displayCard,
-              cardLogo: c.cardAssets?.logo,
-              cardBackground: c.cardAssets?.background,
-              cardWatermark: c.cardAssets?.watermark,
+              cardAssets: c.cardAssets,
               employmentCompany: c.employmentCompany,
             }}
             mode="widget"
@@ -110,9 +108,7 @@ export const RenderCard = ({
               principalName: c.principalName,
               policyNumber: c.policyNumber,
               accountType: c.accountType,
-              cardLogo: c.cardAssets?.logo,
-              cardBackground: c.cardAssets?.background,
-              cardWatermark: c.cardAssets?.watermark,
+              cardAssets: c.cardAssets,
               employmentCompany:
                 c.accountType === "Principal" ? c.nameOnCard : c.principalName,
               idCardType: c.idCardType,
