@@ -134,21 +134,6 @@ const Purchases = () => {
                 <TabComponent />
               </SwiperSlide>
             ))}
-            {/* <SwiperSlide>
-              <PurchasedProducts
-                status="active"
-                activateButton={activateButton}
-                data={setHasData}
-              />
-            </SwiperSlide>
-
-            <SwiperSlide>
-              <PurchasedProducts
-                status="expired"
-                activateButton={activateButton}
-                data={setHasData}
-              />
-            </SwiperSlide> */}
           </Swiper>
         </div>
       </div>
