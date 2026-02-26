@@ -14,6 +14,8 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
+import { useFormsStore } from "stores/global/forms";
+import { QUERY_KEY } from "services/purchases/purchase";
 
 export interface ProductCode {
   productCode: string;
@@ -23,13 +25,14 @@ const ProductCodeDialog = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
   const { hideDialog } = useMNDialogStore();
+  const { setFormLoading } = useFormsStore();
 
   const useFormMethods = useForm<ProductCode>({
     mode: "all",
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, formState, watch, clearErrors } = useFormMethods;
+  const { handleSubmit, formState, watch, clearErrors, setError } = useFormMethods;
   const watchForms = watch();
   const isValid = watchForms.productCode;
 
@@ -59,12 +62,22 @@ const ProductCodeDialog = () => {
   };
 
   const { mutate: activateProduct } = useProductActivationMutation(() => {
-    queryClient.invalidateQueries({ queryKey: ["purchaseList"] });
+    queryClient.invalidateQueries({
+      queryKey: [QUERY_KEY.getPurchaseDetails],
+    });
+    setFormLoading(false);
     showToast("success", {
       message: "Product successfully activated.",
     });
     hideDialog();
-  });
+  }, () => {
+    setFormLoading(false);
+    setError("productCode", {
+      type: "manual",
+      message: "Invalid product code.",
+    });
+  }
+  );
 
   return (
     <FormProvider {...useFormMethods}>
@@ -89,6 +102,7 @@ const ProductCodeDialog = () => {
             disabled={!isEmpty(formState.errors) || !isValid}
             onClick={() => {
               handleSubmit((formData) => {
+                setFormLoading(true);
                 activateProduct(
                   {
                     productCode: formData.productCode,

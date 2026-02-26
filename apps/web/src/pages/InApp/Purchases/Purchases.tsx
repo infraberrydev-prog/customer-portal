@@ -35,7 +35,7 @@ const Purchases = () => {
   const { setRenderPage, renderPage } = usePurchasesStore();
   const { showDialog } = useMNDialogStore();
 
-  const activateButton = useMemo(() => (
+  const activateButton = (
     <MNButton
       color="primary"
       fill="outline"
@@ -49,7 +49,7 @@ const Purchases = () => {
     >
       <IonIcon src={addOutline} /> Activate Product
     </MNButton>
-  ), [showDialog]);
+  );
 
   const ActivePurchasedProducts = useMemo(() => () => (
     <PurchasedProducts 

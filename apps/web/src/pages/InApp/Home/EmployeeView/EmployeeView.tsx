@@ -144,13 +144,6 @@ const EmployeeView = () => {
 
   return (
     <div className={`employee-home ${breakpoint}`}>
-      {/* {!!isLoadingActivation ? (
-        <div className="employee-welcome-options">
-          <div className="mn-flex item-center spinner">
-            <IonSpinner color="primary" />
-          </div>
-        </div>
-      ) : ( */}
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
@@ -220,7 +213,6 @@ const EmployeeView = () => {
         {/* <HealthGoalsWidget />
         <PartnersWidget /> */}
       </div>
-      {/* )} */}
     </div>
   );
 };

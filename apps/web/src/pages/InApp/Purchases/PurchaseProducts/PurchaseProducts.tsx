@@ -58,9 +58,10 @@ const PurchasedProducts = ({
   }, [purchaseListData]);
 
   useEffect(() => {
-    const hasData = !isEmpty(purchaseListData?.data);
-    data?.(hasData);
-  }, [purchaseListData]);
+    if (!isFetchingPurchaseList && purchaseListData && status === "active") {
+      data?.(!!purchaseListData.data?.length);
+    }
+  }, [purchaseListData, isFetchingPurchaseList, status]);
 
   const renderPagination = (
     <MNPagination
