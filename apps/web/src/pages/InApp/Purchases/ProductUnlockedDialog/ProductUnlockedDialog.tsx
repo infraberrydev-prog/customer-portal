@@ -9,8 +9,6 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { usePurchasesStore } from "../store";
 import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
-import InvalidProductCode from "pages/Landing/LogIn/ProductActivation/InvalidProductCode/InvalidProductCode";
-
 const ProductUnlockedSuccessDialog = () => {
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
@@ -53,12 +51,6 @@ const ProductUnlockedSuccessDialog = () => {
         </div>
       </div>
     )
-  } else {
-    <div
-      className={`product-unlocked-success-dialog ${breakpoint}`}
-    >
-      <InvalidProductCode type={"homepage"}/>
-    </div>
   }
 
   return (
