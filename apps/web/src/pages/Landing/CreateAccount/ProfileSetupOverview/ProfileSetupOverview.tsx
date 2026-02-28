@@ -18,6 +18,7 @@ import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
 import dayjs from "dayjs";
+import { useFormsStore } from "stores/global/forms";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
@@ -27,40 +28,55 @@ const ProfileSetupOverview = () => {
   const { profileDetails, activationCode } = useProfileSetupStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { goTo } = useNavigateAnimation();
-  const { mutate: activateSignUpProduct } = useSignUpProductActivation();
+  const { setFormLoading } = useFormsStore();
+  const { mutate: activateSignUpProduct } = useSignUpProductActivation(
+    () => {
+      setFormLoading(false);
+      
+      goTo(ROUTES_URL.create.completedSetup);
+    },
+    () => {
+      setFormLoading(false);
+    },
+    () => {
+      setFormLoading(true);
+    },
+  );
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iProfileSetupConsentForm>({
     mode: "all",
     reValidateMode: "onChange",
   });
-  // const { handleSubmit, watch } = useFormMethods;
-console.log("activation code: ", activationCode);
-  // const watchCheckTerms = watch("chkTerms");
+  const { watch } = useFormMethods;
+  const watchCheckTerms = watch("chkTerms");
+
   const handleConfirm = () => {
-    goTo(ROUTES_URL.create.completedSetup);
     activateSignUpProduct({
-      activationCode: activationCode,
-      email: profileDetails.emailAddress,
-      firstName: profileDetails.firstName,
-      middleName: profileDetails.middleName,
-      lastName: profileDetails.lastName,
-      extensionName: profileDetails.suffix ?? "",
-      gender: (profileDetails.gender as string)[0],
-      birthDate: dayjs(profileDetails.dateOfBirth).format("YYYY-MM-DD"),
-      civilStatus: (profileDetails.civilStatus as string)[0],
-      currentAddress: {
-        streetAddress: profileDetails.currentStreetAddress,
-        barangay: profileDetails.currentBarangay as string,
-        cityMunicipality: profileDetails.currentMunicipality as string,
-        province: profileDetails.currentProvince as string,
-        zipCode: profileDetails.currentZipCode ?? "",
+      signUpPayload: {
+        activationCode: activationCode,
+        email: profileDetails.emailAddress,
+        firstName: profileDetails.firstName,
+        middleName: profileDetails.middleName,
+        lastName: profileDetails.lastName,
+        extensionName: profileDetails.suffix ?? "",
+        gender: (profileDetails.gender as string)[0],
+        birthDate: dayjs(profileDetails.dateOfBirth).format("YYYY-MM-DD"),
+        civilStatus: (profileDetails.civilStatus as string)[0],
+        currentAddress: {
+          streetAddress: profileDetails.currentStreetAddress,
+          barangay: profileDetails.currentBarangay as string,
+          cityMunicipality: profileDetails.currentMunicipality as string,
+          province: profileDetails.currentProvince as string,
+          zipCode: profileDetails.currentZipCode ?? "",
+        },
+        motherMaidenName: {
+          firstName: profileDetails.motherMaidenFirstName,
+          middleName: profileDetails.motherMaidenMiddleName,
+          lastName: profileDetails.motherMaidenLastName,
+        },
+        mobileNo: profileDetails.mobileNumber,
       },
-      motherMaidenName: {
-        firstName: profileDetails.motherMaidenFirstName,
-        middleName: profileDetails.motherMaidenMiddleName,
-        lastName: profileDetails.motherMaidenLastName,
-      },
-      mobileNo: profileDetails.mobileNumber,
+      module: "customerregistration",
     });
   };
 
@@ -208,7 +224,11 @@ console.log("activation code: ", activationCode);
         >
           Previous
         </MNButton>
-        <MNButton onClick={handleConfirm} isFormComponent>
+        <MNButton 
+          onClick={handleConfirm}
+          disabled={!watchCheckTerms}
+          isFormComponent
+        >
           Confirm
         </MNButton>
       </div>

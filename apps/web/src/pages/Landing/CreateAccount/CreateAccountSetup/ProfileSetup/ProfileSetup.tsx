@@ -4,6 +4,7 @@ import { getBarangays, getCityMunicipals, getProvinces } from "services/location
 import { useBreakpoint } from "utils/global";
 import { useFormContext } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
+import { useEmailValidationExistence } from "utils/hooks/useEmailValidation";
 import { AddressFormProps } from "utils/forms/addressInfo";
 import { MemberInfoFormProps } from "utils/forms/memberInfo";
 import { CivilStatusType, GenderType } from "types/Global/constants";
@@ -33,7 +34,7 @@ export interface iProfileSetupForm {
 }
 
 const ProfileSetup = () => {
-  const { watch } = useFormContext<iProfileSetupForm>();
+  const { watch, setError, clearErrors } = useFormContext<iProfileSetupForm>();
   const province = watch("currentProvince");
   const municipality = watch("currentMunicipality");
   const breakpoint = useBreakpoint();
@@ -69,7 +70,9 @@ const ProfileSetup = () => {
     enabled: !!municipality,
   });
 
+  const email = watch("emailAddress");
   const memberFormProps = MemberInfoFormProps();
+  const isValidatingEmail = useEmailValidationExistence(email, setError, clearErrors);
 
   const addressFormProps = AddressFormProps({
     provinces: respProvinces?.data || [],
@@ -86,7 +89,10 @@ const ProfileSetup = () => {
       </div>
       <div className="mn-flex column gap-8">
         <div className="mn-flex row gap-16">
-          <MNFormInput {...memberFormProps.emailAddressField} />
+          <MNFormInput 
+            {...memberFormProps.emailAddressField}
+            isValidating={isValidatingEmail}
+          />
           <MNFormInput {...memberFormProps.mobileNumberField} />
         </div>
         <div className="mn-flex row gap-16">

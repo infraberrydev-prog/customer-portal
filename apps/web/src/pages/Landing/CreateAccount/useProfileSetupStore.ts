@@ -1,6 +1,7 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
 import { iProfileSetupForm } from "./CreateAccountSetup/ProfileSetup/ProfileSetup";
+import { SignUpUserParams } from "utils/hooks/useProductActivation";
 
 export interface State {
   renderPage: number;
@@ -11,6 +12,9 @@ export interface State {
 
   profileDetails: iProfileSetupForm;
   setProfileDetails: (profileDetails: iProfileSetupForm) => void;
+
+  newSignupUser: SignUpUserParams;
+  setNewSignupUser: (newSignupUser: SignUpUserParams) => void;
 
   cleanupSetupProfile: () => void;
 }
@@ -25,11 +29,15 @@ export const useProfileSetupStore = createWithEqualityFn<State>((set) => ({
   profileDetails: {} as iProfileSetupForm,
   setProfileDetails: (profileDetails: iProfileSetupForm) => set({ profileDetails }),
 
+  newSignupUser: {} as SignUpUserParams,
+  setNewSignupUser: (newSignupUser: SignUpUserParams) => set({ newSignupUser }),
+
   cleanupSetupProfile: () => {
     set({
       renderPage: RENDER_PAGE.stepOne,
       activationCode: "",
       profileDetails: {} as iProfileSetupForm,
+      newSignupUser: {} as SignUpUserParams,
     });
   },
 }));
