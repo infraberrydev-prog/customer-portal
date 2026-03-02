@@ -223,7 +223,7 @@ export const mediflexCardData = (
         thumbnail: m.cardAssets.thumbnail,
       },
       type: "MemberCard" as CardTypes,
-      isEmployee: isEmpty(m.employmentInfo),
+      isEmployee: !isEmpty(m.employmentInfo?.employeeNo),
     })) as MediflexCard[]) || []
   );
 };
@@ -242,7 +242,9 @@ export const payorCardsData = (payors: iPayorIdInfo[]): PayorCard[] => {
         background: p.cardAssets.background === null || p.cardAssets.background === ""
           ? p.cardAssets.watermark
           : p.cardAssets.background,
-        watermark: p.cardAssets.watermark,
+        watermark: p.cardAssets.background === null || p.cardAssets.background === ""
+          ? "" 
+          : p.cardAssets.watermark,
         thumbnail: p.cardAssets.thumbnail,
       },
       dateCreated: p.dateIssued || "",

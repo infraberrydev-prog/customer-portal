@@ -24,11 +24,11 @@ const ProfileInfoWidget = () => {
     authUser?.profile?.status === MEMBER_STATUS_CONFIG.A.id;
   const isSmallDevice = width <= 380;
   const accountStatus = authUser?.profile?.statusDescription.toLowerCase();
-  const displayBirthPlace = 
-    !(!excludedFields?.placeOfBirthCountry &&
-    !excludedFields?.placeOfBirthProvince &&
-    !excludedFields?.placeOfBirthCity) ||
-    !isEmpty(authUser?.employmentInformation);
+  const hideBirthPlace = 
+    (!!excludedFields?.placeOfBirthCountry &&
+    !!excludedFields?.placeOfBirthProvince &&
+    !!excludedFields?.placeOfBirthCity) ||
+    !!isEmpty(authUser?.employmentInformation);
 
   return (
     <div
@@ -214,7 +214,7 @@ const ProfileInfoWidget = () => {
           )}
           <MNKeyValuePair keyText="" value=" " />
 
-          {displayBirthPlace && (
+          {!hideBirthPlace && (
             <>
               <MNKeyValuePair
                 keyText="Place of Birth - Country"
