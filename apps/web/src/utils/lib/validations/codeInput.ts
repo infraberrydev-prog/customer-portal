@@ -59,10 +59,10 @@ export const createCodePattern = (
 };
 
 export const createProductCodePattern = () => {
-  const pattern = /^[A-Z0-9]+-\d{6}$/;
+  const pattern = /^[A-Za-z0-9]+-[A-Za-z0-9]{6}$/;
 
   const formatter = (value: string) => {
-    const raw = value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    const raw = value.replace(/[^a-zA-Z0-9]/g, "");
 
     if (raw.length <= 6) return raw;
     const prefix = raw.slice(0, raw.length - 6);

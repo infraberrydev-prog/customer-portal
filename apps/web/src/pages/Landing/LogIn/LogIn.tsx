@@ -24,11 +24,13 @@ import { RENDER_PAGE } from "./config";
 import { AxiosError } from "axios";
 import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
-// import InvalidProductCode from "./ProductActivation/InvalidProductCode/InvalidProductCode";
+import InvalidProductCode from "./ProductActivation/InvalidProductCode/InvalidProductCode";
 import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
+import { useCheckRedirectionActivate, useProductValidityChecker } from "utils/hooks/useProductActivation";
+import { IonSpinner } from "@ionic/react";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -78,6 +80,10 @@ const LogIn = () => {
   );
   const { setOtpError, setIsLocked, redirectionActivateProduct } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
+  const { retrievedProductCode } = useCheckRedirectionActivate();
+  const { isError: isProductCodeError, isFetching: isFetchingProductCodeChecker } = useProductValidityChecker(
+    retrievedProductCode ?? ""
+  );
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
   );
@@ -210,6 +216,13 @@ const LogIn = () => {
         }
       >
         <div className="mn-bg-pattern" />
+        {isFetchingProductCodeChecker ? (
+          <div className="spinner-container">
+            <div className="spinner-wrapper">
+              <IonSpinner color="primary" />
+            </div>
+          </div>
+        ):(
         <div className="login-form-container">
           <Swiper
             className="swiperLogin"
@@ -222,7 +235,7 @@ const LogIn = () => {
             initialSlide={renderPage}
             onSwiper={(instance) => setSwiperInstance(instance)}
           >
-            {/* {!!activationPurchase ? (     // awaiting either BE adjustment or BA/PD adjustment
+            {!!redirectionActivateProduct && isProductCodeError ? (
               <SwiperSlide>
                 <div className="login-verify-card-cntnr">
                   <div className="login-verify-cntnr mn-card secondary mn-border-color invalid-product-code">
@@ -230,7 +243,7 @@ const LogIn = () => {
                   </div>
                 </div>
               </SwiperSlide>
-            ) : (  */}
+            ) : ( 
               <>
               <SwiperSlide>
                 <div className="login-verify-card-cntnr">
@@ -318,9 +331,10 @@ const LogIn = () => {
                 />
               </SwiperSlide>
               </>
-            {/* )} */}
+            )}
           </Swiper>
         </div>
+      )}
       </div>
     </MNPageNavAnimation>
   );

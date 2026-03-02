@@ -98,10 +98,7 @@ const EmployeeView = () => {
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
-  const {
-    isLoadingActivation,
-    redirectionActivateProduct
-  } = useLoginStore();
+  const { redirectionActivateProduct } = useLoginStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -127,13 +124,11 @@ const EmployeeView = () => {
 
     showDialog({
       dialogComponent: (
-        <ProductUnlockedSuccessDialog 
-          product="MetroDental Platinum Pass" 
-        />
+        <ProductUnlockedSuccessDialog />
       ),
-      hideCloseBtn: !!isLoadingActivation,
+      hideCloseBtn: false,
     });
-  }, [redirectionActivateProduct, isLoadingActivation]);
+  }, [redirectionActivateProduct]);
 
   useEffect(() => {
     if (!idCards?.memberCards) return;
@@ -149,13 +144,6 @@ const EmployeeView = () => {
 
   return (
     <div className={`employee-home ${breakpoint}`}>
-      {/* {!!isLoadingActivation ? (
-        <div className="employee-welcome-options">
-          <div className="mn-flex item-center spinner">
-            <IonSpinner color="primary" />
-          </div>
-        </div>
-      ) : ( */}
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
@@ -225,7 +213,6 @@ const EmployeeView = () => {
         {/* <HealthGoalsWidget />
         <PartnersWidget /> */}
       </div>
-      {/* )} */}
     </div>
   );
 };

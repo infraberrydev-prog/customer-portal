@@ -1,9 +1,12 @@
 import { useMemo } from "react";
 import { activatePurchase } from "services/purchases/product-activation";
-import { useMNDisplayError } from "./useMNDisplayError";
-import { useMutation } from "@tanstack/react-query";
-import { ActivateProductParams } from "types/Purchases/product-activation";
+import { iApiResponse } from "types/Global/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
+import { useMNDisplayError } from "./useMNDisplayError";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { validProductCode } from "services/purchases/product-activation";
+import { ActivateProductData, ActivateProductParams } from "types/Purchases/product-activation";
+import { QUERY_KEY } from "services/purchases/purchase";
 
 export const useCheckRedirectionActivate = () => {
   const { setRedirectionActivateProduct } = useLoginStore();
@@ -13,17 +16,27 @@ export const useCheckRedirectionActivate = () => {
     const hasMode = params.has("mode");
     const hasCode = params.has("code");
     const retrievedProductCode = params.get("code");
-    // const redirectionActivateProduct = hasMode && hasCode;
     setRedirectionActivateProduct(hasMode && hasCode);
 
     return {
       retrievedProductCode,
-      // redirectionActivateProduct,
     };
   }, []);
 };
 
-export const useProductActivationMutation = (callSuccess?: () => void) => {
+export const useProductValidityChecker = (productCode: string) => {
+  return useQuery({
+    queryKey: [QUERY_KEY.getProductCodeValidity, productCode],
+    queryFn: () => validProductCode({ productCode: productCode }),
+    enabled: !!productCode,
+    refetchOnWindowFocus: false,
+  });
+}
+
+export const useProductActivationMutation = (
+  callSuccess?: (data: iApiResponse<ActivateProductData>) => void, 
+  callError?:() => void
+) => {
   const mutation = useMutation({
     mutationFn: async (params: ActivateProductParams) => {
       const response = await activatePurchase({
@@ -32,7 +45,7 @@ export const useProductActivationMutation = (callSuccess?: () => void) => {
       return response;
     },
     onSuccess: callSuccess,
-    
+    onError: callError,
   });
 
   useMNDisplayError({

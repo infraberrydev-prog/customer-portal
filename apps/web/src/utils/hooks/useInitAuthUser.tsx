@@ -15,6 +15,7 @@ import { useAuthStore } from "stores/global/auth";
 import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
 import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
+import { usePurchasesStore } from "pages/InApp/Purchases/store";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
@@ -144,9 +145,14 @@ export const useInitAuthUser = () => {
 
   // Activation of Purchased Product Code
   const { setActivationSuccess, setIsLoadingActivation, redirectionActivateProduct } = useLoginStore();
+  const { setActivatedProductDetails } = usePurchasesStore();
   const { retrievedProductCode } = useCheckRedirectionActivate();
-  const { mutate: activateProduct } = useProductActivationMutation(() => {
+  const { mutate: activateProduct } = useProductActivationMutation((data) => {
+    setActivatedProductDetails(data.data);
     setActivationSuccess(true);
+    setIsLoadingActivation(false);    
+  }, () => {
+    setActivationSuccess(false);
     setIsLoadingActivation(false);
   });
 

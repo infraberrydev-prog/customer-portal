@@ -1,5 +1,6 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { RENDER_PAGE } from "./config";
+import { ActivateProductData } from "types/Purchases/product-activation";
 
 export interface State {
   unlockedProduct: boolean;
@@ -7,6 +8,9 @@ export interface State {
 
   renderPage: number;
   setRenderPage: (renderPage: number) => void;
+
+  activatedProductDetails: ActivateProductData;
+  setActivatedProductDetails: (activatedProductDetails: ActivateProductData) => void;
 }
 
 export const usePurchasesStore = createWithEqualityFn<State>((set) => ({
@@ -15,4 +19,7 @@ export const usePurchasesStore = createWithEqualityFn<State>((set) => ({
 
   renderPage: RENDER_PAGE.active,
   setRenderPage: (renderPage: number) => set({ renderPage }),
+
+  activatedProductDetails: {} as ActivateProductData,
+  setActivatedProductDetails: (activatedProductDetails: ActivateProductData) => set({ activatedProductDetails }),
 }));

@@ -1,9 +1,9 @@
 .product-unlocked-success-dialog {
   padding: 24px;
-  min-width: 400px;
+  min-width: 300px;
+  max-width: 500px;
   &.loading {
     height: auto;
-    min-width: fit-content;
   }
   &.mobile {
     min-width: 300px;

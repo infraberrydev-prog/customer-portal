@@ -1,5 +1,5 @@
 import "./Purchases.scss";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { addOutline } from "ionicons/icons";
 import { useSearchParams } from "react-router-dom";
 import { IonButton, IonIcon } from "@ionic/react";
@@ -26,41 +26,14 @@ interface Tab {
 }
 
 const Purchases = () => {
-  const ActivePurchasedProducts: React.FC = () => (
-    <PurchasedProducts 
-      status={"active"} 
-      activateButton={activateButton}
-      data={setHasData} 
-    />
-  );
-
-  const ExpiredPurchasedProducts: React.FC = () => (
-    <PurchasedProducts 
-      status={"expired"} 
-      activateButton={activateButton} 
-      data={setHasData}
-    />
-  );
-
-  const tabs: Tab[] = [
-    { key: RENDER_PAGE.active, label: "Active", TabComponent: ActivePurchasedProducts },
-    { key: RENDER_PAGE.expired, label: "Expired", TabComponent: ExpiredPurchasedProducts },
-  ];
-
-  const { prevUrl } = useRouteAnimationStore();
-  const { setRenderPage, renderPage } = usePurchasesStore();
-  const { showDialog } = useMNDialogStore();
   const breakpoint = useBreakpoint();
-  const tabsByKey = keyBy(tabs, "key");
-  const currentTab = tabsByKey[renderPage] ?? "";
   const swiper = useRef<SwiperRef>(null);
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
   const [hasData, setHasData] = useState(true);
   const [searchParams] = useSearchParams();
-
-  const handleTabClick = (index: number) => {
-    setRenderPage(index);
-  };
+  const { prevUrl } = useRouteAnimationStore();
+  const { setRenderPage, renderPage } = usePurchasesStore();
+  const { showDialog } = useMNDialogStore();
 
   const activateButton = (
     <MNButton
@@ -68,7 +41,7 @@ const Purchases = () => {
       fill="outline"
       className="activate-product-btn"
       onClick={() => {
-        showDialog({    // TO DO: fix integration for activate product
+        showDialog({
           dialogComponent: <ProductCodeDialog />,
           hideCloseBtn: false,
         });
@@ -77,6 +50,34 @@ const Purchases = () => {
       <IonIcon src={addOutline} /> Activate Product
     </MNButton>
   );
+
+  const ActivePurchasedProducts = useMemo(() => () => (
+    <PurchasedProducts 
+      status={"active"} 
+      activateButton={activateButton}
+      data={setHasData} 
+    />
+  ), [activateButton]);
+
+  const ExpiredPurchasedProducts = useMemo(() => () => (
+    <PurchasedProducts 
+      status={"expired"} 
+      activateButton={activateButton} 
+      data={setHasData}
+    />
+  ), [activateButton]);
+
+  const tabs: Tab[] = [
+    { key: RENDER_PAGE.active, label: "Active", TabComponent: ActivePurchasedProducts },
+    { key: RENDER_PAGE.expired, label: "Expired", TabComponent: ExpiredPurchasedProducts },
+  ];
+
+  const tabsByKey = keyBy(tabs, "key");
+  const currentTab = tabsByKey[renderPage] ?? "";
+
+  const handleTabClick = (index: number) => {
+    setRenderPage(index);
+  };
 
   useEffect(() => {
     const toTab = Number(searchParams.get("renderPage"));
@@ -130,7 +131,7 @@ const Purchases = () => {
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                {renderPage === key && <TabComponent />}
+                <TabComponent />
               </SwiperSlide>
             ))}
           </Swiper>
