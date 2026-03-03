@@ -218,6 +218,14 @@ export interface iAddress {
   zipCode: string;
 }
 
+export interface iAddressString {
+  streetAddress: string;
+  province: string;
+  cityMunicipality: string;
+  barangay: string;
+  zipCode: string;
+}
+
 export interface iLogInCredentials {
   first_name: string;
   last_name: string;
@@ -450,10 +458,10 @@ export interface iPrincipalId {
 export interface iMultiplePersonalInfo {
   gender: string;
   dateOfBirth: string;
-  streetAddress: string;
-  barangay: string;
-  cityMunicipality: string;
-  province: string;
+  // streetAddress: string;
+  // barangay: string;
+  // cityMunicipality: string;
+  // province: string;
   email: string;
   mobileNo: string;
   nameOnCard: string;
@@ -465,6 +473,7 @@ export interface iMediflexIdInfo {
   type: string;
   cardNumber: string;
   dateIssued: string;
+  addressInfo: iMultipleAddressInfo;
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
   emergencyInfo: iMultipleEmergencyInfo;
@@ -485,6 +494,11 @@ export interface iMultipleEmergencyInfo {
   name: string | null;
   address: string | null;
   mobileNo: string | null;
+}
+
+export interface iMultipleAddressInfo {
+  current: iAddressString;
+  permanent: iAddressString;
 }
 
 export interface iPayorIdInfo {
@@ -543,6 +557,7 @@ export interface iMediflexIdInfoDependent {
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
   emergencyInfo: iMultipleEmergencyInfo;
+  addressInfo: iMultipleAddressInfo;
 }
 
 export interface iPayorIdInfoDependent {
