@@ -70,6 +70,7 @@ const LoginCredentials = () => {
       const response = await validateOTPLogin({
         otp: otpCode,
         token: token,
+        urlHostnameOrigin: hostNamePrefix || "",
       });
       if (response && response.access && response.member) {
         handleFetchUser({

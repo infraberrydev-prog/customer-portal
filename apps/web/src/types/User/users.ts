@@ -21,6 +21,7 @@ export interface iMemberDetails {
   roles: UserRole[];
   accountDetails?: null | iAccountsPayorDetails;
   account: iAccountInformation;
+  canRefer?: boolean | null;
 }
 
 export interface iAccountsPayorDetails {

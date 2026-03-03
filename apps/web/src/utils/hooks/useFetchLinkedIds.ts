@@ -29,7 +29,7 @@ export const useFetchLinkedIds = () => {
       });
       if (resp && resp.data) {
         setIdCards({
-          otherCards: otherCardsData(resp.data) as OtherCards[] || [],
+          otherCards: otherCardsData(resp.data) as OtherCards[],
         });
       }
       return resp;

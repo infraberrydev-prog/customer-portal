@@ -47,3 +47,8 @@ export interface PurchaseProductListData {
   status: string;
   expiryDate: string;
 }
+
+export interface CanReferData {
+  isExists: boolean;
+  canRefer: boolean;
+}
