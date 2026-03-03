@@ -39,10 +39,11 @@ export const useFetchDigitalIds = () => {
       if (resp && resp.data) {
         setAuthMultiplePolicy([{ ...resp.data }]);
         const memberCardData = {
-          mediflexCard: mediflexCardData(
-            [resp?.data?.mediflexId] as iMediflexIdInfo[], 
-            authUser as AuthUser
-          ) as MediflexCard[],
+          mediflexCard: 
+            mediflexCardData(
+              [resp?.data?.mediflexId] as iMediflexIdInfo[], 
+              authUser as AuthUser
+            ) as MediflexCard[],
           payorCard: payorCardsData(resp?.data?.payorId) as PayorCard[] ?? [],
         };
         setIdCards({
