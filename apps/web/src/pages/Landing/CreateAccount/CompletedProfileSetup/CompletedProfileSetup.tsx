@@ -8,18 +8,11 @@ import { useProfileSetupStore } from "../useProfileSetupStore";
 import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { useProductActivationMutation } from "utils/hooks/useProductActivation";
 
 const CompletedProfileSetup = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { profileDetails, newSignupUser, cleanupSetupProfile } = useProfileSetupStore();
-  const { setActivationSuccess, setIsLoadingActivation } = useLoginStore();
-  const { mutate: activateProduct } = useProductActivationMutation(() => {
-    setActivationSuccess(true);
-    setIsLoadingActivation(false);
-  });
+  const { profileDetails, activationCode, cleanupSetupProfile } = useProfileSetupStore();
 
   if (!profileDetails) return;
   return (
@@ -54,13 +47,7 @@ const CompletedProfileSetup = () => {
             <MNButton
                 color="primary"
                 onClick={() => {
-                  activateProduct(
-                    {
-                      productCode: newSignupUser.memberId,
-                      memberExternalId: newSignupUser.activationCode,
-                    },
-                  )
-                  goTo(ROUTES_URL.logIn);
+                  goTo(`${ROUTES_URL.logIn}?mode=0&code=${activationCode}`);
                   cleanupSetupProfile();
                 }}
               >

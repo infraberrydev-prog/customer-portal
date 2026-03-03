@@ -6,7 +6,7 @@ import { useMNDisplayError } from "./useMNDisplayError";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { validProductCode } from "services/purchases/product-activation";
 import { QUERY_KEY } from "services/purchases/purchase";
-import { checkConsent } from "services/auth";
+import { acceptConsent } from "services/auth";
 import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
 import { ActivateProductData, ActivateProductParams, SignUpParams } from "types/Purchases/product-activation";
 import { ConsentModuleType } from "types/Global/global";
@@ -84,10 +84,11 @@ export const useSignUpProductActivation = (
       const memberId = signupResp.data.externalId;
       setNewSignupUser({ memberId: memberId, activationCode: signUpPayload.activationCode })
 
-      // 2️⃣ Check consent using returned memberId
-      const consentResp = await checkConsent({
+      // 2️⃣ Accept consent using returned memberId
+      const consentResp = await acceptConsent({
         memberId: String(memberId),
         module,
+        isAccepted: true,
       });
 
       return {
