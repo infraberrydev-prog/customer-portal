@@ -91,9 +91,9 @@ const PayorView = () => {
 
   useEffect(() => {
     if (!memberId) return;
-    if (isEmpty(idCards) && !idCards?.memberCards) refetchUserProfile();
-    if (isEmpty(idCards) && !idCards?.otherCards) refetchMemberLinkedIdList();
-    if (isPrincipalAccount && !idCards?.dependentCards) refetchDependentIds();
+    if (isEmpty(idCards?.memberCards)) refetchUserProfile();
+    if (isEmpty(idCards?.otherCards)) refetchMemberLinkedIdList();
+    if (isPrincipalAccount && isEmpty(idCards?.dependentCards)) refetchDependentIds();
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {
