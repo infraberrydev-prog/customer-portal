@@ -155,6 +155,7 @@ export const loadImage = (file: File): Promise<HTMLImageElement> => {
 export const isValidImageUrl = (url: string | undefined | null): boolean => {
   if (!url) return false;
   const cleanUrl = url.split("?")[0].toLowerCase();
+
   return (
     cleanUrl.endsWith(".jpg") ||
     cleanUrl.endsWith(".jpeg") ||
@@ -541,6 +542,10 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
     e.preventDefault();
   }
 };
+
+export const max21yrsOldDate = new Date(
+  dayjs().subtract(18, "year").format(DEFAULT_DATE_FORMAT)
+);
 
 /**----------PARSING----------*/
 

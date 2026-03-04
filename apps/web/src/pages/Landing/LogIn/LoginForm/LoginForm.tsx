@@ -3,7 +3,6 @@ import { memo, useEffect, useMemo } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { alertCircleOutline } from "ionicons/icons";
 import { IonIcon, IonLabel } from "@ionic/react";
-import { EmailWhiteOutlineIcon } from "assets/index";
 import { 
   getApiErrorMsg, 
   useBreakpoint, 
@@ -194,7 +193,7 @@ const LoginForm = ({
         <FormProvider {...useFormMethods}>
           <MNFormInput {...emailField} />
           <MNButton
-            className="contact-btn-submit"
+            className="contact-btn-submit" 
             disabled={hasEmptyFields}
             onClick={handleSubmit(onSubmit)}
             isFormComponent
@@ -220,9 +219,8 @@ const LoginForm = ({
   const loginRedirectionComponent = () => (
     <>
       <div className="form-title-desc dark">
-        <EmailWhiteOutlineIcon />
-        <div className="form-title">{`Activate Product`}</div>
-        <div className="form-desc"> Please input the Email Address of the person who will use the product. </div>
+        <div className="form-title">{`Login and Activate`}</div>
+        <div className="form-desc"> Login to your Mediflex portal to activate your product. </div>
       </div>
       <div className="form-fields">
         <FormProvider {...useFormMethods}>
@@ -233,8 +231,29 @@ const LoginForm = ({
             onClick={handleSubmit(onSubmit)}
             isFormComponent
           >
-            Submit
+            Log in
           </MNButton>
+          <div className="mn-policies-container text-center dark activate-purchase">
+            Don't have an account yet?
+          </div>
+          <MNButton
+            className="contact-btn-submit"
+            onClick={() => goTo(ROUTES_URL.create.setup)}
+            isFormComponent
+          >
+            Create an Account
+          </MNButton>
+          <div className="mn-policies-container text-center dark activate-purchase">
+            Can't access your account?
+            <span
+              className="highlight-text"
+              onClick={() => {
+                goTo(ROUTES_URL.loginCredentials);
+              }}
+            >
+              {` Get help`}
+            </span>
+          </div>
         </FormProvider>
       </div>
     </>

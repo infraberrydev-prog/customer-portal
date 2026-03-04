@@ -7,6 +7,7 @@ interface iProps {
   description?: string;
   className?: string;
   isLoaReimbursement?: boolean;
+  addButton?: ReactNode;
 }
 const MNNoResultsAvailable = ({
   icon,
@@ -14,6 +15,7 @@ const MNNoResultsAvailable = ({
   description,
   className,
   isLoaReimbursement,
+  addButton,
 }: iProps) => {
   return (
     <div className={`mn-no-results-available ${className ?? ""}`}>
@@ -28,6 +30,11 @@ const MNNoResultsAvailable = ({
         </div>
         {description && (
           <div className="mn-no-results-available-desc">{description}</div>
+        )}
+        {addButton && (
+          <div className="mn-no-results-action">
+            {addButton}
+          </div>
         )}
       </div>
     </div>

@@ -9,16 +9,6 @@ import {
   IonContent,
 } from "@ionic/react";
 import { alertCircleOutline } from "ionicons/icons";
-import {
-  IdCard,
-  DependentCard,
-  Profile,
-  ReimbursementIcon,
-  LoaIcon,
-  LoaIconDisabled,
-  LinkIdIcon,
-  ReimbursementIconDisabled,
-} from "assets/index";
 import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
 import { getAllMemberCoverages } from "services/loa-reimbursement/loaRequest";
@@ -40,98 +30,26 @@ import {
   // referralCardsData,
   StackCards,
 } from "../EmployeeView/provider";
+import { 
+  HOME_OPTIONS_PAYOR_DEPENDENT, 
+  HOME_OPTIONS_PAYOR_PRINCIPAL, 
+  HOME_OPTIONS_PAYOR_SUBDOMAIN, 
+  HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA 
+} from "utils/hooks/useEmployeeAllowedUrls";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
-import ROUTES_URL from "routes/constants/routes";
+// import ROUTES_URL from "routes/constants/routes";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
-const HOME_OPTIONS_PAYOR_PRINCIPAL = [
-  {
-    title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: IdCard,
-  },
-  {
-    title: "View Your Dependent IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: DependentCard,
-  },
-  {
-    title: "View Your Profile",
-    url: ROUTES_URL.profile.index,
-    logo: Profile,
-  },
-];
-
-const HOME_OPTIONS_PAYOR_DEPENDENT = [
-  {
-    title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: IdCard,
-  },
-  {
-    title: "View Your Other IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: DependentCard,
-  },
-  {
-    title: "View Your Profile",
-    url: ROUTES_URL.profile.index,
-    logo: Profile,
-  },
-];
-
-const HOME_OPTIONS_PAYOR_SUBDOMAIN = [
-  {
-    title: "Request Reimbursement",
-    url: ROUTES_URL.reimbursement.request,
-    logo: ReimbursementIcon,
-    logoDisabled: ReimbursementIconDisabled,
-  },
-  {
-    title: "Request LOA",
-    url: ROUTES_URL.loa.request,
-    logo: LoaIcon,
-    logoDisabled: LoaIconDisabled,
-  },
-  {
-    title: "Link IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: LinkIdIcon,
-  },
-];
-
-const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
-  {
-    title: "Request Reimbursement",
-    url: ROUTES_URL.reimbursement.request,
-    logo: ReimbursementIcon,
-    logoDisabled: ReimbursementIconDisabled,
-  },
-  {
-    title: "Request LOA",
-    url: ROUTES_URL.loa.request,
-    logo: LoaIcon,
-    logoDisabled: LoaIconDisabled,
-  },
-  {
-    title: "Submit Other Claims",
-    url: ROUTES_URL.external.submitOtherClaims,
-    logo: LoaIcon,
-    logoDisabled: LoaIconDisabled,
-  },
-  {
-    title: "Link IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: LinkIdIcon,
-  },
-];
-
 const PayorView = () => {
-  const { authUser, isPrincipalAccount, isDependentAccount, userAllowedUrls } =
-    useAuthStore();
+  const { 
+    authUser, 
+    isPrincipalAccount, 
+    isDependentAccount, 
+    userAllowedUrls 
+  } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
@@ -173,13 +91,9 @@ const PayorView = () => {
 
   useEffect(() => {
     if (!memberId) return;
-    if (isEmpty(idCards)) {
-      refetchUserProfile();
-      refetchMemberLinkedIdList();
-      if (isPrincipalAccount) {
-        refetchDependentIds();
-      }
-    }
+    if (isEmpty(idCards?.memberCards)) refetchUserProfile();
+    if (isEmpty(idCards?.otherCards)) refetchMemberLinkedIdList();
+    if (isPrincipalAccount && isEmpty(idCards?.dependentCards)) refetchDependentIds();
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {

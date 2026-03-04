@@ -15,6 +15,8 @@ import CancelSetup from "../pages/Landing/CancelSetup/CancelSetup";
 import CompletedSetup from "../pages/Landing/CompletedSetup/CompletedSetup";
 import MemberIdFullDetails from "pages/Landing/MemberIdFullDetails/MemberIdFullDetails";
 import RedeemVoucher from "pages/Landing/Shop/RedeemVoucher/RedeemVoucher";
+import CreateAccount from "pages/Landing/CreateAccount/CreateAccount";
+import CompletedProfileSetup from "pages/Landing/CreateAccount/CompletedProfileSetup/CompletedProfileSetup";
 
 const PublicRoutes = () => {
   return [
@@ -64,6 +66,14 @@ const PublicRoutes = () => {
         {
           path: ROUTES_URL.shop.redeemVoucher,
           element: <RedeemVoucher />,
+        },
+        {
+          path: ROUTES_URL.create.setup,
+          element: <CreateAccount />,
+        },
+        { 
+          path: ROUTES_URL.create.completedSetup ,
+          element: <CompletedProfileSetup />,
         },
       ],
     },

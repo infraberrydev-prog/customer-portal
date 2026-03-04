@@ -1,21 +1,23 @@
 import "./Purchases.scss";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { addOutline } from "ionicons/icons";
 import { useSearchParams } from "react-router-dom";
-import { IonButton } from "@ionic/react";
+import { IonButton, IonIcon } from "@ionic/react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react"; 
 import { keyBy } from "lodash";
-import { useRouteAnimationStore } from "stores/navigation/animation";
 import { useBreakpoint } from "utils/global";
+import { useMNDialogStore } from "components/MNDialog/store";
 import { usePurchasesStore } from "./store";
-// import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useRouteAnimationStore } from "stores/navigation/animation";
 import {
   useSwiperAutoHeight,
   useUpdateActiveTab,
 } from "utils/hooks/useSwiperHelpers";
 import { RENDER_PAGE } from "./config";
-// import ROUTES_URL from "routes/constants/routes";
+import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import PurchasedProducts from "./PurchaseProducts/PurchaseProducts";
+import ProductCodeDialog from "./ProductCodeDialog/ProductCodeDialog";
 
 interface Tab {
   key: number;
@@ -24,26 +26,51 @@ interface Tab {
 }
 
 const Purchases = () => {
-  const ActivePurchasedProducts: React.FC = () => (
-    <PurchasedProducts isActive={true} />
+  const breakpoint = useBreakpoint();
+  const swiper = useRef<SwiperRef>(null);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
+  const [hasData, setHasData] = useState(true);
+  const [searchParams] = useSearchParams();
+  const { prevUrl } = useRouteAnimationStore();
+  const { setRenderPage, renderPage } = usePurchasesStore();
+  const { showDialog } = useMNDialogStore();
+
+  const activateButton = (
+    <MNButton
+      color="primary"
+      fill="outline"
+      className="activate-product-btn"
+      onClick={() => {
+        showDialog({
+          dialogComponent: <ProductCodeDialog />,
+          hideCloseBtn: false,
+        });
+      }}
+    >
+      <IonIcon src={addOutline} /> Activate Product
+    </MNButton>
   );
 
-  const ExpiredPurchasedProducts: React.FC = () => (
-    <PurchasedProducts isActive={false} />
-  );
+  const ActivePurchasedProducts = useMemo(() => () => (
+    <PurchasedProducts 
+      status={"active"} 
+      activateButton={activateButton}
+      data={setHasData} 
+    />
+  ), [activateButton]);
+
+  const ExpiredPurchasedProducts = useMemo(() => () => (
+    <PurchasedProducts 
+      status={"expired"} 
+      activateButton={activateButton} 
+      data={setHasData}
+    />
+  ), [activateButton]);
 
   const tabs: Tab[] = [
     { key: RENDER_PAGE.active, label: "Active", TabComponent: ActivePurchasedProducts },
     { key: RENDER_PAGE.expired, label: "Expired", TabComponent: ExpiredPurchasedProducts },
   ];
-
-  // const { goTo } = useNavigateAnimation();
-  const { prevUrl } = useRouteAnimationStore();
-  const { setRenderPage, renderPage } = usePurchasesStore();
-  const breakpoint = useBreakpoint();
-  const [searchParams] = useSearchParams();
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(null);
-  const swiper = useRef<SwiperRef>(null);
 
   const tabsByKey = keyBy(tabs, "key");
   const currentTab = tabsByKey[renderPage] ?? "";
@@ -68,26 +95,31 @@ const Purchases = () => {
 
   return (
     <MNPageNavAnimation>
-      <div className={`shop-page-container ${breakpoint}`}>
-        <div className="shop-header"> Purchases </div>
+      <div className={`purchase-page-container ${breakpoint}`}>
+        <div className="purchase-header"> Purchases </div>
         <div
-          className={`shop-content ${currentTab?.label?.toLowerCase()} ${breakpoint}`}
+          className={`purchase-content ${currentTab?.label?.toLowerCase()} ${breakpoint}`}
         >
-          <div className="tabs">
-            {tabs.map(({ key, label }) => (
-              <IonButton
-                key={key}
-                fill="clear"
-                className={`tab-btn ${
-                  renderPage === key ? "active" : "not-active"
-                } ${breakpoint}`}
-                onClick={() => handleTabClick(key)}
-              >
-                {label}
-              </IonButton>
-            ))}
+          <div className="mn-flex row purchase-header">
+            <div className="tabs">
+              {tabs.map(({ key, label }) => (
+                <IonButton
+                  key={key}
+                  fill="clear"
+                  className={`tab-btn ${
+                    renderPage === key ? "active" : "not-active"
+                  } ${breakpoint}`}
+                  onClick={() => handleTabClick(key)}
+                >
+                  {label}
+                </IonButton>
+              ))}
+            </div>
+            {breakpoint === "laptop" && 
+             renderPage === RENDER_PAGE.active && 
+             hasData &&
+             activateButton}
           </div>
-
           <Swiper
             ref={swiper}
             noSwiping={true}
@@ -99,9 +131,7 @@ const Purchases = () => {
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <div className={`shop-tab-container ${breakpoint}`}>
-                  <TabComponent />
-                </div>
+                <TabComponent />
               </SwiperSlide>
             ))}
           </Swiper>

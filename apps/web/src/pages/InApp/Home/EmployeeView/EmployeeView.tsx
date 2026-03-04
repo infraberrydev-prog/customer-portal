@@ -7,16 +7,9 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 // import MemberCard from "./MemberCard/MemberCard";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
-import { 
-  IdCard, 
-  DependentCard, 
-  Profile, 
-  LinkIdsIcon, 
-  ReferralsIcon, 
-  PurchaseIcon,
-} from "assets/index";
-import { isEmpty } from "lodash";
 import { formatToTitleCase } from "utils/lib/common";
+import { isEmpty } from "lodash";
+import { logoMap } from "utils/hooks/useEmployeeAllowedUrls";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
@@ -33,7 +26,7 @@ import {
 } from "./provider";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
-import ROUTES_URL from "routes/constants/routes";
+// import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
 
@@ -57,51 +50,12 @@ import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedD
 //   },
 // ];
 
-const HOME_OPTIONS_EMPLOYEE = [
-  {
-    title: "Shop",
-    url: ROUTES_URL.shop.index,
-    logo: ReferralsIcon,
-  },
-  {
-    title: "Purchases",
-    url: ROUTES_URL.purchases.index,
-    logo: PurchaseIcon,
-  },
-  {
-    title: "Link IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: LinkIdsIcon,
-  },
-]
-
-const HOME_OPTIONS_PAYOR_PRINCIPAL = [
-  {
-    title: "View Your Verified IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: IdCard,
-  },
-  {
-    title: "View Your Dependent IDs",
-    url: ROUTES_URL.memberLinkedIds.index,
-    logo: DependentCard,
-  },
-  {
-    title: "View Your Profile",
-    url: ROUTES_URL.profile.index,
-    logo: Profile,
-  },
-];
-
 const EmployeeView = () => {
-  const { authUser, isPrincipalAccount } = useAuthStore();
+  const { authUser, isPrincipalAccount, userAllowedHomeOptions } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
-  const {
-    isLoadingActivation,
-    redirectionActivateProduct
-  } = useLoginStore();
+  const { redirectionActivateProduct } = useLoginStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -113,13 +67,9 @@ const EmployeeView = () => {
 
   useEffect(() => {
     if (!memberId) return;
-    if (isEmpty(idCards)) {
-      refetchUserProfile();
-      refetchMemberLinkedIdList();
-      if (isPrincipalAccount) {
-        refetchDependentIds();
-      }
-    }
+    if (isEmpty(idCards?.memberCards)) refetchUserProfile();
+    if (isEmpty(idCards?.otherCards)) refetchMemberLinkedIdList();
+    if (isPrincipalAccount && isEmpty(idCards?.dependentCards)) refetchDependentIds();
   }, [memberId, idCards, isPrincipalAccount]);
   
   useEffect(() => {
@@ -127,13 +77,11 @@ const EmployeeView = () => {
 
     showDialog({
       dialogComponent: (
-        <ProductUnlockedSuccessDialog 
-          product="MetroDental Platinum Pass" 
-        />
+        <ProductUnlockedSuccessDialog />
       ),
-      hideCloseBtn: !!isLoadingActivation,
+      hideCloseBtn: false,
     });
-  }, [redirectionActivateProduct, isLoadingActivation]);
+  }, [redirectionActivateProduct]);
 
   useEffect(() => {
     if (!idCards?.memberCards) return;
@@ -149,13 +97,6 @@ const EmployeeView = () => {
 
   return (
     <div className={`employee-home ${breakpoint}`}>
-      {/* {!!isLoadingActivation ? (
-        <div className="employee-welcome-options">
-          <div className="mn-flex item-center spinner">
-            <IonSpinner color="primary" />
-          </div>
-        </div>
-      ) : ( */}
       <div className="employee-welcome-options">
         <div className="employee-welcome-ctnr">
           <IonLabel className="welcome-greetings">{`Hi, ${
@@ -174,47 +115,29 @@ const EmployeeView = () => {
             )}
           </div>
           <div className="employee-options secondary mn-bd-color">
-            {isPrincipalAccount
-              ? HOME_OPTIONS_PAYOR_PRINCIPAL.map((option, index) => (
-                  <div className="employee-option" key={index}>
-                    <IonLabel
-                      className="home-option-title"
-                      onClick={() => {
-                        if (index == 0) {
-                          setRenderPage(RENDER_PAGE_IDS.verified);
-                        }
-                        if (index == 1) {
-                          setRenderPage(RENDER_PAGE_IDS.dependent);
-                        }
-                        goTo(option.url);
-                      }}
-                    >
-                      <option.logo />
-                      {option.title}
-                    </IonLabel>
-                    {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
-                  </div>
-                ))
-              : HOME_OPTIONS_EMPLOYEE.map((option, index) => (
-                  <div className="employee-option shop" key={index}>
-                    <IonLabel
-                      className="home-option-title"
-                      onClick={() => {
-                        // if (index == 0) {
-                        //   setRenderPage(RENDER_PAGE_IDS.verified);
-                        // }
-                        if (index == 1) {
-                          setRenderPage(RENDER_PAGE_IDS.other);
-                        }
-                        goTo(option.url);
-                      }}
-                    >
-                      <option.logo />
-                      {option.title}
-                    </IonLabel>
-                    {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
-                  </div>
-                ))}
+            {userAllowedHomeOptions.map((option, index) => {
+              const Logo = logoMap[option.logo];
+              return (
+                <div className="employee-option shop" key={index}>
+                  <IonLabel
+                    className="home-option-title"
+                    onClick={() => {
+                      // if (index == 0) {
+                      //   setRenderPage(RENDER_PAGE_IDS.verified);
+                      // }
+                      if (index == 1) {
+                        setRenderPage(RENDER_PAGE_IDS.other);
+                      }
+                      goTo(option.url);
+                    }}
+                  >
+                    <Logo />
+                    {option.title}
+                  </IonLabel>
+                  {/* <IonLabel className="option-msg">{option?.message}</IonLabel> */}
+                </div>
+              )
+            })}
           </div>
         </div>
         <div className="mn-flex column gap-16 banner">
@@ -225,7 +148,6 @@ const EmployeeView = () => {
         {/* <HealthGoalsWidget />
         <PartnersWidget /> */}
       </div>
-      {/* )} */}
     </div>
   );
 };
