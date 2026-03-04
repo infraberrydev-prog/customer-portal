@@ -1,8 +1,8 @@
 import { doGet, getRequestHeaders } from "src/api/api";
-import { CUSTOMER_API_URL } from "src/api/constants";
+import { CUSTOMER_API_URL, USER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-
 import {
+  CanReferData,
   GetPurchaseProductListParams,
   PurchaseDetailRequest,
   PurchaseDetailResponse,
@@ -53,4 +53,21 @@ export const getPurchasedProductsList = async (
   });
 
   return response.data as iApiResponse<PurchaseProductListData[]>;
+};
+
+export const getCanRefer = async (memberExternalId: string) => {
+  const url = new URL(`${USER_API_URL}/users/can-refer/${memberExternalId}`);
+
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken",
+  );
+
+  const response = await doGet({ 
+    url: url.toString(), 
+    headers,
+  });
+
+  return response.data as iApiResponse<CanReferData>;
 };

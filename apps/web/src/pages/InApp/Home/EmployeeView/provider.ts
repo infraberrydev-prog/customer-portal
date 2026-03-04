@@ -66,9 +66,9 @@ export interface MediflexCard {
   accountName?: string;
   accountNumber?: string;
   cardAssets: CardAsset;
-  emergencyName: string;
-  emergencyAddress: string;
-  emergencyMobileNumber: string;
+  emergencyName?: string;
+  emergencyAddress?: string;
+  emergencyMobileNumber?: string;
   dateCreated: string;
   dateVerified?: string;
   isVerified: boolean;
@@ -200,16 +200,16 @@ export const mediflexCardData = (
       currProvince: m.personalInfo.province || "",
       emailAddress: m.personalInfo.email || "",
       mobileNumber: m.personalInfo.mobileNo || "",
-      employmentCompany: m.employmentInfo.name || "",
-      employeeNumber: m.employmentInfo.employeeNo || "",
-      employeePosition: m.employmentInfo.position || "",
-      dateHired: m.employmentInfo.hireDate || "",
-      orgContactNumber: m.employmentInfo.orgContactNo || "",
-      orgAddress: m.employmentInfo.orgAddress || "",
-      authorizedSignatory: m.employmentInfo.authorizedSignatory || "",
-      emergencyName: m.emergencyInfo.name || "",
-      emergencyAddress: m.emergencyInfo.address || "",
-      emergencyMobileNumber: m.emergencyInfo.mobileNo || "",
+      employmentCompany: m.employmentInfo?.name || "",
+      employeeNumber: m.employmentInfo?.employeeNo || "",
+      employeePosition: m.employmentInfo?.position || "",
+      dateHired: m.employmentInfo?.hireDate || "",
+      orgContactNumber: m.employmentInfo?.orgContactNo || "",
+      orgAddress: m.employmentInfo?.orgAddress || "",
+      authorizedSignatory: m.employmentInfo?.authorizedSignatory || "",
+      emergencyName: m.emergencyInfo?.name || "",
+      emergencyAddress: m.emergencyInfo?.address || "",
+      emergencyMobileNumber: m.emergencyInfo?.mobileNo || "",
       dateCreated: m.dateIssued || "",
       isVerified: true,
       idCardType: m.type || "",

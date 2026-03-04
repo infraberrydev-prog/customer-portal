@@ -129,7 +129,7 @@ const MediflexCardView = ({
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Organization Contact Number"
-            value={formatContactNumber(card.orgContactNumber) || "-"}
+            value={formatContactNumber(card?.orgContactNumber) || "-"}
           />
         </div>
         <div className="backcard-address-container mn-flex wrap fields">
