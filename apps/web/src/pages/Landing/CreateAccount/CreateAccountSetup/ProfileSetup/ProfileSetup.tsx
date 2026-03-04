@@ -1,14 +1,19 @@
 import "./ProfileSetup.scss";
-import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
+import { useEffect } from "react";
+import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 import { getBarangays, getCityMunicipals, getProvinces } from "services/location";
+import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
+import { isEmpty } from "lodash";
+import { parsedNoValueField } from "components/forms/MNFormInput/util";
 import { useBreakpoint } from "utils/global";
 import { useFormContext } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
 import { useEmailValidationExistence } from "utils/hooks/useEmailValidation";
+import { useProfileSetupStore } from "../../useProfileSetupStore";
 import { AddressFormProps } from "utils/forms/addressInfo";
 import { MemberInfoFormProps } from "utils/forms/memberInfo";
 import { CivilStatusType, GenderType } from "types/Global/constants";
-import { MNFormInput } from "components/forms/MNFormInput/MNFormInput";
+import { DEFAULT_NO_VALUE, MNFormInput } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import { MNFormDateInputV2, MNFormDateInputV2Props } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
 import MNFormSearchAutoComplete from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -19,25 +24,33 @@ export interface iProfileSetupForm {
   firstName: string;
   lastName: string;
   middleName: string;
+  noMiddleName: boolean;
   suffix?: string;
   gender: iGenericLookUpObj<GenderType> | iFormSearchDropdownProps | string;
   dateOfBirth: string;
   civilStatus: iGenericLookUpObj<CivilStatusType> | iFormSearchDropdownProps | string;
   currentStreetAddress: string;
-  currentProvince: iFormSearchDropdownProps | string;
-  currentMunicipality: iFormSearchDropdownProps | string;
-  currentBarangay: iFormSearchDropdownProps | string;
+  currentProvince: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  currentMunicipality: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  currentBarangay: iGenericLookUpObj | iFormSearchDropdownProps | string;
   currentZipCode?: string;
   motherMaidenFirstName: string;
   motherMaidenMiddleName: string;
+  noMotherMiddleMaidenName: boolean;
   motherMaidenLastName: string;
 }
 
 const ProfileSetup = () => {
-  const { watch, setError, clearErrors } = useFormContext<iProfileSetupForm>();
+  const { 
+    watch, 
+    setError, 
+    clearErrors, 
+    reset,
+  } = useFormContext<iProfileSetupForm>();
   const province = watch("currentProvince");
   const municipality = watch("currentMunicipality");
   const breakpoint = useBreakpoint();
+  const { profileDetails } = useProfileSetupStore();
   
   const { data: respProvinces } = useQuery({
     queryKey: ["GET_CURRENT_ALL_PROVINCES"],
@@ -81,6 +94,40 @@ const ProfileSetup = () => {
     isFetchingCityMunicipals: isFetchingCityMunicipals,
     isFetchingBarangays: isFetchingBarangays,
   });
+
+  useEffect(() => {
+    console.log("profile details BEFORE: ", profileDetails);
+    if (isEmpty(profileDetails)) return;
+
+    reset({
+      emailAddress: profileDetails.emailAddress,
+      mobileNumber: profileDetails.mobileNumber?.slice(3),
+      firstName: formatToTitleCase(profileDetails.firstName),
+      middleName: parsedNoValueField(
+        profileDetails
+          ? formatToTitleCase(profileDetails?.middleName)
+          : DEFAULT_NO_VALUE
+      ),
+      lastName: formatToTitleCase(profileDetails.lastName),
+      suffix: formatToTitleCaseExtensionName(profileDetails.suffix),
+      gender: profileDetails?.gender && 
+        profileDetails?.gender as iFormSearchDropdownProps,
+      dateOfBirth: profileDetails.dateOfBirth,
+      civilStatus: profileDetails?.civilStatus && 
+        profileDetails?.civilStatus as iFormSearchDropdownProps,
+      currentStreetAddress: profileDetails.currentStreetAddress,
+      currentProvince: profileDetails.currentProvince && 
+        profileDetails.currentProvince as iFormSearchDropdownProps,
+      currentMunicipality: profileDetails.currentMunicipality && 
+        profileDetails.currentMunicipality as iFormSearchDropdownProps,
+      currentBarangay: profileDetails.currentBarangay && 
+        profileDetails.currentBarangay as iFormSearchDropdownProps,
+      currentZipCode: profileDetails.currentZipCode,
+      motherMaidenFirstName: profileDetails.motherMaidenFirstName,
+      motherMaidenMiddleName: profileDetails.motherMaidenMiddleName,
+      motherMaidenLastName: profileDetails.motherMaidenLastName,
+    });
+  }, [profileDetails]);
   
   const memberInformation = () => (
     <>

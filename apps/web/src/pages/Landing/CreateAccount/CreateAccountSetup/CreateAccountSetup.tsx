@@ -1,7 +1,6 @@
 import "./CreateAccountSetup.scss";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
-import { iFormSearchDropdownProps } from "types/Global/global";
 import { iProfileSetupForm } from "./ProfileSetup/ProfileSetup";
 import { useBreakpoint } from "utils/global";
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
@@ -27,12 +26,7 @@ const CreateAccountSetup = () => {
     const transformedData = {
       ...data,
       mobileNumber: "+63" + data.mobileNumber,
-      gender: (data.gender as iFormSearchDropdownProps)?.label as string,
       dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
-      civilStatus: (data.civilStatus as iFormSearchDropdownProps)?.label as string,
-      currentProvince: (data.currentProvince as iFormSearchDropdownProps)?.label as string,
-      currentMunicipality: (data.currentMunicipality as iFormSearchDropdownProps)?.label as string,
-      currentBarangay: (data.currentBarangay as iFormSearchDropdownProps)?.label as string,
     };
     setProfileDetails(transformedData);
     setCurrentSteps(RENDER_PAGE.stepTwo);

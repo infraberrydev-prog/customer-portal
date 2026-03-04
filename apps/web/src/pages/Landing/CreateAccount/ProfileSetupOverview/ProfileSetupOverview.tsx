@@ -3,7 +3,7 @@ import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { useBreakpoint } from "utils/global";
 import {
-  formatContactNumber,
+  // formatContactNumber,
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
@@ -19,6 +19,7 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
 import dayjs from "dayjs";
 import { useFormsStore } from "stores/global/forms";
+import { iFormSearchDropdownProps } from "types/Global/global";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
@@ -49,7 +50,7 @@ const ProfileSetupOverview = () => {
   });
   const { watch } = useFormMethods;
   const watchCheckTerms = watch("chkTerms");
-
+console.log("profile details overview: ", profileDetails);
   const handleConfirm = () => {
     activateSignUpProduct({
       signUpPayload: {
@@ -59,14 +60,14 @@ const ProfileSetupOverview = () => {
         middleName: profileDetails.middleName,
         lastName: profileDetails.lastName,
         extensionName: profileDetails.suffix ?? "",
-        gender: (profileDetails.gender as string)[0],
+        gender: (profileDetails.gender as iFormSearchDropdownProps)?.label[0],
         birthDate: dayjs(profileDetails.dateOfBirth).format("YYYY-MM-DD"),
-        civilStatus: (profileDetails.civilStatus as string)[0],
+        civilStatus: (profileDetails.civilStatus as iFormSearchDropdownProps)?.label[0],
         currentAddress: {
           streetAddress: profileDetails.currentStreetAddress,
-          barangay: profileDetails.currentBarangay as string,
-          cityMunicipality: profileDetails.currentMunicipality as string,
-          province: profileDetails.currentProvince as string,
+          barangay: (profileDetails.currentBarangay as iFormSearchDropdownProps).label,
+          cityMunicipality: (profileDetails.currentMunicipality as iFormSearchDropdownProps).label,
+          province: (profileDetails.currentProvince as iFormSearchDropdownProps).label,
           zipCode: profileDetails.currentZipCode ?? "",
         },
         motherMaidenName: {
@@ -103,7 +104,7 @@ const ProfileSetupOverview = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Mobile Number"
-            value={formatContactNumber(profileDetails.mobileNumber)}
+            value={profileDetails.mobileNumber}
           />
           <div className="mn-flex gap-8">
             <MNKeyValuePair
@@ -133,7 +134,7 @@ const ProfileSetupOverview = () => {
             <MNKeyValuePair
               className="row-item"
               keyText="Gender"
-              value={profileDetails.gender as string}
+              value={(profileDetails.gender as iFormSearchDropdownProps).label}
             />
             <MNKeyValuePair
               className="row-item"
@@ -144,7 +145,7 @@ const ProfileSetupOverview = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Civil Status"
-            value={profileDetails.civilStatus as string}
+            value={(profileDetails.civilStatus as iFormSearchDropdownProps).label}
           />
         </div>
       </MNAccordionWrapper>
@@ -164,19 +165,19 @@ const ProfileSetupOverview = () => {
             <MNKeyValuePair
               className="row-item"
               keyText="Province"
-              value={profileDetails.currentProvince as string}
+              value={(profileDetails.currentProvince as iFormSearchDropdownProps).label}
             />
             <MNKeyValuePair
               className="row-item"
               keyText="Municipality / City"
-              value={profileDetails.currentMunicipality as string}
+              value={(profileDetails.currentMunicipality as iFormSearchDropdownProps).label}
             />
           </div>
           <div className="mn-flex gap-8">
             <MNKeyValuePair
               className="row-item"
               keyText="Barangay"
-              value={profileDetails.currentBarangay as string}
+              value={(profileDetails.currentBarangay as iFormSearchDropdownProps).label}
             />
             <MNKeyValuePair
               className="row-item"
