@@ -44,8 +44,12 @@ import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriod
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 
 const PayorView = () => {
-  const { authUser, isPrincipalAccount, isDependentAccount, userAllowedUrls } =
-    useAuthStore();
+  const { 
+    authUser, 
+    isPrincipalAccount, 
+    isDependentAccount, 
+    userAllowedUrls 
+  } = useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
@@ -87,8 +91,8 @@ const PayorView = () => {
 
   useEffect(() => {
     if (!memberId) return;
-    if (!idCards?.memberCards) refetchUserProfile();
-    if (!idCards?.otherCards) refetchMemberLinkedIdList();
+    if (isEmpty(idCards) && !idCards?.memberCards) refetchUserProfile();
+    if (isEmpty(idCards) && !idCards?.otherCards) refetchMemberLinkedIdList();
     if (isPrincipalAccount && !idCards?.dependentCards) refetchDependentIds();
   }, [memberId, idCards, isPrincipalAccount]);
 

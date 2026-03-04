@@ -8,6 +8,7 @@ import { IonLabel, IonSpinner } from "@ionic/react";
 // import philHealthIdFront from "assets/genericPNG/phil-health-id-front.png";
 // import philHealthIdBack from "assets/genericPNG/phil-health-id-back.png";
 import { formatToTitleCase } from "utils/lib/common";
+import { isEmpty } from "lodash";
 import { logoMap } from "utils/hooks/useEmployeeAllowedUrls";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useBreakpoint } from "utils/global";
@@ -66,8 +67,8 @@ const EmployeeView = () => {
 
   useEffect(() => {
     if (!memberId) return;
-    if (!idCards?.memberCards) refetchUserProfile();
-    if (!idCards?.otherCards) refetchMemberLinkedIdList();
+    if (isEmpty(idCards) && !idCards?.memberCards) refetchUserProfile();
+    if (isEmpty(idCards) && !idCards?.otherCards) refetchMemberLinkedIdList();
     if (isPrincipalAccount && !idCards?.dependentCards) refetchDependentIds();
   }, [memberId, idCards, isPrincipalAccount]);
   
