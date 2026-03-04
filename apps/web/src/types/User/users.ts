@@ -218,14 +218,6 @@ export interface iAddress {
   zipCode: string;
 }
 
-export interface iAddressString {
-  streetAddress: string;
-  province: string;
-  cityMunicipality: string;
-  barangay: string;
-  zipCode: string;
-}
-
 export interface iLogInCredentials {
   first_name: string;
   last_name: string;
@@ -458,10 +450,7 @@ export interface iPrincipalId {
 export interface iMultiplePersonalInfo {
   gender: string;
   dateOfBirth: string;
-  // streetAddress: string;
-  // barangay: string;
-  // cityMunicipality: string;
-  // province: string;
+  civilStatus: string;
   email: string;
   mobileNo: string;
   nameOnCard: string;
@@ -497,8 +486,8 @@ export interface iMultipleEmergencyInfo {
 }
 
 export interface iMultipleAddressInfo {
-  current: iAddressString;
-  permanent: iAddressString;
+  current: iAddress;
+  permanent: iAddress;
 }
 
 export interface iPayorIdInfo {

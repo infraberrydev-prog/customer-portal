@@ -66,6 +66,7 @@ const EmployeeView = () => {
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useEffect(() => {
+    console.log("id cards: ", idCards);
     if (!memberId) return;
     if (isEmpty(idCards?.memberCards)) refetchUserProfile();
     if (isEmpty(idCards?.otherCards)) refetchMemberLinkedIdList();
