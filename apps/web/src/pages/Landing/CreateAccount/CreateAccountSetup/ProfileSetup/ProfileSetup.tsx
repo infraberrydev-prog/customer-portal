@@ -96,7 +96,6 @@ const ProfileSetup = () => {
   });
 
   useEffect(() => {
-    console.log("profile details BEFORE: ", profileDetails);
     if (isEmpty(profileDetails)) return;
 
     reset({

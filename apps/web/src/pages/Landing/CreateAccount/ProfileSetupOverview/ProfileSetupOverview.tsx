@@ -50,7 +50,7 @@ const ProfileSetupOverview = () => {
   });
   const { watch } = useFormMethods;
   const watchCheckTerms = watch("chkTerms");
-console.log("profile details overview: ", profileDetails);
+  
   const handleConfirm = () => {
     activateSignUpProduct({
       signUpPayload: {
