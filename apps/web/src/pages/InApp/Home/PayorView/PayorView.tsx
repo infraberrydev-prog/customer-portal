@@ -1,5 +1,5 @@
 import "./PayorView.scss";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
   IonLabel,
@@ -85,15 +85,18 @@ const PayorView = () => {
   });
 
   const memberId = authUser?.profile?.id;
+  const hasFetched = useRef(false);
   const { refetchUserProfile } = useFetchDigitalIds();
   const { refetchDependentIds } = useFetchDependentIds();
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useEffect(() => {
-    if (!memberId) return;
+    if (!memberId || hasFetched.current) return;
     if (isEmpty(idCards?.memberCards)) refetchUserProfile();
     if (isEmpty(idCards?.otherCards)) refetchMemberLinkedIdList();
     if (isPrincipalAccount && isEmpty(idCards?.dependentCards)) refetchDependentIds();
+
+    hasFetched.current = true;
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {

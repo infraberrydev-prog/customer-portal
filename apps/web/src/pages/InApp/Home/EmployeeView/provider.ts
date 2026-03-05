@@ -75,6 +75,7 @@ export interface MediflexCard {
   idCardType: string;
   status?: MemberStatusType;
   type: CardTypes;
+  isEmployee: boolean;
 }
 
 export interface PayorCard {
@@ -194,10 +195,12 @@ export const mediflexCardData = (
       cardNumber: m.cardNumber || "",
       gender: m.personalInfo.gender || "",
       dateOfBirth: m.personalInfo.dateOfBirth || "",
-      currStreetAddress: m.personalInfo.streetAddress || "",
-      currBarangay: m.personalInfo.barangay || "",
-      currCityMunicipality: m.personalInfo.cityMunicipality || "",
-      currProvince: m.personalInfo.province || "",
+      civilStatus: m.personalInfo.civilStatus || "",
+      currStreetAddress: m?.addressInfo?.current?.streetAddress || "",
+      currBarangay: m?.addressInfo?.current?.barangay?.description || "",
+      currCityMunicipality: m?.addressInfo?.current?.cityMunicipality?.description || "",
+      currProvince: m?.addressInfo?.current?.province?.description || "",
+      currZipCode: m?.addressInfo?.current?.zipCode || "",
       emailAddress: m.personalInfo.email || "",
       mobileNumber: m.personalInfo.mobileNo || "",
       employmentCompany: m.employmentInfo?.name || "",
@@ -222,6 +225,7 @@ export const mediflexCardData = (
         thumbnail: m.cardAssets.thumbnail,
       },
       type: "MemberCard" as CardTypes,
+      isEmployee: !isEmpty(m.employmentInfo?.employeeNo),
     })) as MediflexCard[]) || []
   );
 };
@@ -240,7 +244,9 @@ export const payorCardsData = (payors: iPayorIdInfo[]): PayorCard[] => {
         background: p.cardAssets.background === null || p.cardAssets.background === ""
           ? p.cardAssets.watermark
           : p.cardAssets.background,
-        watermark: p.cardAssets.watermark,
+        watermark: p.cardAssets.background === null || p.cardAssets.background === ""
+          ? "" 
+          : p.cardAssets.watermark,
         thumbnail: p.cardAssets.thumbnail,
       },
       dateCreated: p.dateIssued || "",
@@ -280,10 +286,12 @@ export const mediflexCardDependentData = (
     cardNumber: dmediflex.cardNumber || "",
     gender: dmediflex.personalInfo.gender || "",
     dateOfBirth: dmediflex.personalInfo.dateOfBirth || "",
-    currStreetAddress: dmediflex.personalInfo.streetAddress || "",
-    currBarangay: dmediflex.personalInfo.barangay || "",
-    currCityMunicipality: dmediflex.personalInfo.cityMunicipality || "",
-    currProvince: dmediflex.personalInfo.province || "",
+    civilStatus: dmediflex.personalInfo.civilStatus || "",
+    currStreetAddress: dmediflex?.addressInfo?.current?.streetAddress || "",
+    currBarangay: dmediflex?.addressInfo?.current?.barangay?.description || "",
+    currCityMunicipality: dmediflex?.addressInfo?.current?.cityMunicipality?.description || "",
+    currProvince: dmediflex?.addressInfo?.current?.province?.description || "",
+    currZipCode: dmediflex?.addressInfo?.current?.zipCode || "",
     emailAddress: dmediflex.personalInfo.email || "",
     mobileNumber: dmediflex.personalInfo.mobileNo || "",
     employmentCompany: dmediflex.employmentInfo.name || "",
@@ -308,6 +316,7 @@ export const mediflexCardDependentData = (
       thumbnail: dmediflex.cardAssets.thumbnail,
     },
     type: "MemberCard" as CardTypes,
+    isEmployee: false,
   })) as MediflexCard[];
 };
 
@@ -326,7 +335,9 @@ export const payorCardsDependentData = (
       background: dpayor.cardAssets.background === null || dpayor.cardAssets.background === ""
         ? dpayor.cardAssets.watermark
         : dpayor.cardAssets.background || "",
-      watermark: dpayor.cardAssets.watermark || "",
+        watermark: dpayor.cardAssets.background === null || dpayor.cardAssets.background === ""
+        ? "" 
+        : dpayor.cardAssets.watermark,
       thumbnail: dpayor.cardAssets.thumbnail || "",
     },
     dateCreated: dpayor.dateIssued || "",
