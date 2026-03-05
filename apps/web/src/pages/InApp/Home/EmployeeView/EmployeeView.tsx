@@ -1,5 +1,5 @@
 import "./EmployeeView.scss";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IonLabel, IonSpinner } from "@ionic/react";
 // import HealthGoalsWidget from "./HealthGoalsWidget/HealthGoalsWidget";
 // import PartnersWidget from "./PartnersWidget/PartnersWidget";
@@ -61,16 +61,18 @@ const EmployeeView = () => {
   const breakpoint = useBreakpoint();
 
   const memberId = authUser?.profile?.id;
+  const hasFetched = useRef(false);
   const { refetchUserProfile } = useFetchDigitalIds();
   const { refetchDependentIds } = useFetchDependentIds();
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useEffect(() => {
-    console.log("id cards: ", idCards);
-    if (!memberId) return;
+    if (!memberId || hasFetched.current) return;
     if (isEmpty(idCards?.memberCards)) refetchUserProfile();
     if (isEmpty(idCards?.otherCards)) refetchMemberLinkedIdList();
     if (isPrincipalAccount && isEmpty(idCards?.dependentCards)) refetchDependentIds();
+
+    hasFetched.current = true;
   }, [memberId, idCards, isPrincipalAccount]);
   
   useEffect(() => {
