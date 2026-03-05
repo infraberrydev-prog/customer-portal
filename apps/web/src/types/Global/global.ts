@@ -7,7 +7,8 @@ export type ConsentModuleType =
   | "linkanid"
   | "verifyid"
   | "employeemanagement"
-  | "kppregistration";
+  | "kppregistration"
+  | "customerregistration";
 
 export interface iFormSearchDropdownProps {
   value: string | number | undefined;

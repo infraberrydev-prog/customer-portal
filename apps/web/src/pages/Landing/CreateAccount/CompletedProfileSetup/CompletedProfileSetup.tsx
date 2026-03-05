@@ -12,46 +12,48 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 const CompletedProfileSetup = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { profileDetails, cleanupSetupProfile } = useProfileSetupStore();
+  const { profileDetails, activationCode, cleanupSetupProfile } = useProfileSetupStore();
 
   if (!profileDetails) return;
   return (
     <MNPageNavAnimation>
-      <div className="mn-bg-pattern" />
-      <div className={`completed-profile-setup-screen ${breakpoint}`}>
-        <div
-          className={`completed-profile-card ${breakpoint} mn-card secondary`}
-        >
-          <div className="form-title-desc dark">
-            <SuccessStarsIcon />
-            <IonLabel className="form-title">Member Profile Complete</IonLabel>
+      <div className="completed-profile-setup">
+        <div className="mn-bg-pattern" />
+        <div className={`completed-profile-setup-screen ${breakpoint}`}>
+          <div
+            className={`completed-profile-card ${breakpoint} mn-card secondary`}
+          >
+            <div className="form-title-desc dark">
+              <SuccessStarsIcon />
+              <IonLabel className="form-title">Member Profile Complete</IonLabel>
+            </div>
+            <div className="mn-flex column gap-8 dark item-center form-title-desc">
+              <div className="form-desc">
+                Thank you, you can now login using this email address:
+              </div>
+              <div className="form-desc">
+                <b>{profileDetails.emailAddress}</b>
+              </div>
+              <div className="form-desc bold">
+                <b>Activate your product with Mediflex!</b>
+              </div>
+              <div className="form-desc">
+                Mediflex allows you to manage purchased products, verify your PhilHealth ID, and link other IDs.
+              </div>
+              <IonLabel className="form-desc info">
+                For more info visit us at https://www.mediflex.ph
+              </IonLabel>
+            </div>
+            <MNButton
+                color="primary"
+                onClick={() => {
+                  goTo(`${ROUTES_URL.logIn}?mode=0&code=${activationCode}`);
+                  cleanupSetupProfile();
+                }}
+              >
+                Log in to Mediflex
+              </MNButton>
           </div>
-          <div className="mn-flex column gap-8 dark item-center form-title-desc">
-            <div className="form-desc">
-              Thank you, you can now login using this email address:
-            </div>
-            <div className="form-desc">
-              <b>{profileDetails.emailAddress}</b>
-            </div>
-            <div className="form-desc bold">
-              <b>Activate your product with Mediflex!</b>
-            </div>
-            <div className="form-desc">
-              Mediflex allows you to manage purchased products, verify your PhilHealth ID, and link other IDs.
-            </div>
-            <IonLabel className="form-desc info">
-              For more info visit us at https://www.mediflex.ph
-            </IonLabel>
-          </div>
-          <MNButton
-              color="primary"
-              onClick={() => {
-                goTo(ROUTES_URL.logIn);
-                cleanupSetupProfile();
-              }}
-            >
-              Log in to Mediflex
-            </MNButton>
         </div>
       </div>
     </MNPageNavAnimation>

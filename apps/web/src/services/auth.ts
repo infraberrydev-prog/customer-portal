@@ -286,7 +286,11 @@ export const validateUserEmailExists = async ({ email }: { email: string }) => {
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  return { isExists: response.data.isExists };
+  return { 
+    isExists: response.data.isExists,
+    success: response.data.status.success,
+    message: response.data.status.message,
+  };
 };
 
 export const acceptConsent = async ({
