@@ -14,3 +14,34 @@ export interface ActivateProductData {
     }
   }
 }
+
+export interface SignUpParams {
+  activationCode: string;
+  email: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  extensionName: string;
+  gender: string;
+  birthDate: string;
+  civilStatus: string
+  currentAddress: {
+    streetAddress: string;
+    barangay: string;
+    cityMunicipality: string;
+    province: string;
+    zipCode: string;
+  },
+  motherMaidenName: {
+    firstName: string;
+    middleName: string;
+    lastName: string;
+  },
+  mobileNo: string;
+}
+
+export interface SignUpData {
+  mediflexId: string;
+  externalId: string;
+  name: string;
+}

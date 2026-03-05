@@ -28,6 +28,8 @@ import { AxiosError } from "axios";
 import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
 import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
+import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
+import { useCheckRedirectionActivate } from "utils/hooks/useProductActivation";
 
 interface iLogInForm {
   emailAddress: string;
@@ -56,6 +58,8 @@ const LoginForm = ({
     setIsLoadingActivation,
     redirectionActivateProduct,
   } = useLoginStore();
+  const { setActivationCode } = useProfileSetupStore();
+  const { retrievedProductCode } = useCheckRedirectionActivate(); 
 
   const [emailAddress, setPrevEmailAddress] = useLoginStore(
     (state) => [state.emailAddress, state.setPrevEmailAddress],
@@ -238,7 +242,10 @@ const LoginForm = ({
           </div>
           <MNButton
             className="contact-btn-submit"
-            onClick={() => goTo(ROUTES_URL.create.setup)}
+            onClick={() => {
+              setActivationCode(retrievedProductCode ?? "");
+              goTo(ROUTES_URL.create.setup);
+            }}
             isFormComponent
           >
             Create an Account

@@ -1,73 +1,84 @@
 import "./ProfileSetupOverview.scss";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
-import { /*getApiErrorMsg,*/ useBreakpoint } from "utils/global";
-// import { useMemo } from "react";
-// import { shallow } from "zustand/shallow";
-// import { AxiosError } from "axios";
-// import { showToast } from "components/MNToastMessage/MNToastMessage";
-// import { useFormsStore } from "stores/global/forms";
-// import { submitConfirmedProfile } from "services/members";
-// import { queryClient } from "routes/RouterQuery";
+import { useBreakpoint } from "utils/global";
 import {
-  formatContactNumber,
+  // formatContactNumber,
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useProfileSetupStore } from "../useProfileSetupStore";
+import { useSignUpProductActivation } from "utils/hooks/useProductActivation";
 import ROUTES_URL from "routes/constants/routes";
 import { RENDER_PAGE } from "../config";
 import { useForm } from "react-hook-form";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
+import dayjs from "dayjs";
+import { useFormsStore } from "stores/global/forms";
+import { iFormSearchDropdownProps } from "types/Global/global";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
 }
 
 const ProfileSetupOverview = () => {
-  const { profileDetails } = useProfileSetupStore();
-  // const { setFormLoading } = useFormsStore();
+  const { profileDetails, activationCode } = useProfileSetupStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { goTo } = useNavigateAnimation();
+  const { setFormLoading } = useFormsStore();
+  const { mutate: activateSignUpProduct } = useSignUpProductActivation(
+    () => {
+      setFormLoading(false);
+      
+      goTo(ROUTES_URL.create.completedSetup);
+    },
+    () => {
+      setFormLoading(false);
+    },
+    () => {
+      setFormLoading(true);
+    },
+  );
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iProfileSetupConsentForm>({
     mode: "all",
     reValidateMode: "onChange",
   });
-  // const { handleSubmit, watch } = useFormMethods;
-
-  // const watchCheckTerms = watch("chkTerms");
-console.log("profile Details: ", profileDetails);
+  const { watch } = useFormMethods;
+  const watchCheckTerms = watch("chkTerms");
+  
   const handleConfirm = () => {
-    goTo(ROUTES_URL.create.completedSetup);
-    // try {
-    //   if (memberProfileDetails) {
-    //     setFormLoading(true);
-    //     const response = await submitConfirmedProfile({
-    //       memberExternalID: memberProfileDetails.memberProfile.profile.id ?? "",
-    //       currentStepNumber: RENDER_PAGE.stepThree,
-    //     });
-    //     if (response && response.status.success) {
-    //       setFormLoading(false);
-    //       queryClient.invalidateQueries({
-    //         queryKey: ["GET_MEMBER_PROFILE_DETAILS"],
-    //       });
-    //       setCompletedMemberProfileDetails(memberProfileDetails);
-    //       goTo(ROUTES_URL.account.completedSetup);
-    //     }
-    //   }
-    // } catch (error) {
-    //   // console.log("handleSubmitFaceBio -- error -- ", error);
-    //   const errorMsg = getApiErrorMsg(error as AxiosError);
-    //   showToast("error", {
-    //     message: errorMsg,
-    //   });
-    //   setFormLoading(false);
-    // }
+    activateSignUpProduct({
+      signUpPayload: {
+        activationCode: activationCode,
+        email: profileDetails.emailAddress,
+        firstName: profileDetails.firstName,
+        middleName: profileDetails.middleName,
+        lastName: profileDetails.lastName,
+        extensionName: profileDetails.suffix ?? "",
+        gender: (profileDetails.gender as iFormSearchDropdownProps)?.label[0],
+        birthDate: dayjs(profileDetails.dateOfBirth).format("YYYY-MM-DD"),
+        civilStatus: (profileDetails.civilStatus as iFormSearchDropdownProps)?.label[0],
+        currentAddress: {
+          streetAddress: profileDetails.currentStreetAddress,
+          barangay: (profileDetails.currentBarangay as iFormSearchDropdownProps).label,
+          cityMunicipality: (profileDetails.currentMunicipality as iFormSearchDropdownProps).label,
+          province: (profileDetails.currentProvince as iFormSearchDropdownProps).label,
+          zipCode: profileDetails.currentZipCode ?? "",
+        },
+        motherMaidenName: {
+          firstName: profileDetails.motherMaidenFirstName,
+          middleName: profileDetails.motherMaidenMiddleName,
+          lastName: profileDetails.motherMaidenLastName,
+        },
+        mobileNo: profileDetails.mobileNumber,
+      },
+      module: "customerregistration",
+    });
   };
 
   if (currentSteps !== RENDER_PAGE.stepTwo) return;
@@ -93,7 +104,7 @@ console.log("profile Details: ", profileDetails);
           <MNKeyValuePair
             className="row-item"
             keyText="Mobile Number"
-            value={formatContactNumber(profileDetails.mobileNumber)}
+            value={profileDetails.mobileNumber}
           />
           <div className="mn-flex gap-8">
             <MNKeyValuePair
@@ -123,7 +134,7 @@ console.log("profile Details: ", profileDetails);
             <MNKeyValuePair
               className="row-item"
               keyText="Gender"
-              value={profileDetails.gender as string}
+              value={(profileDetails.gender as iFormSearchDropdownProps).label}
             />
             <MNKeyValuePair
               className="row-item"
@@ -134,7 +145,7 @@ console.log("profile Details: ", profileDetails);
           <MNKeyValuePair
             className="row-item"
             keyText="Civil Status"
-            value={profileDetails.civilStatus as string}
+            value={(profileDetails.civilStatus as iFormSearchDropdownProps).label}
           />
         </div>
       </MNAccordionWrapper>
@@ -154,19 +165,19 @@ console.log("profile Details: ", profileDetails);
             <MNKeyValuePair
               className="row-item"
               keyText="Province"
-              value={profileDetails.currentProvince as string}
+              value={(profileDetails.currentProvince as iFormSearchDropdownProps).label}
             />
             <MNKeyValuePair
               className="row-item"
               keyText="Municipality / City"
-              value={profileDetails.currentMunicipality as string}
+              value={(profileDetails.currentMunicipality as iFormSearchDropdownProps).label}
             />
           </div>
           <div className="mn-flex gap-8">
             <MNKeyValuePair
               className="row-item"
               keyText="Barangay"
-              value={profileDetails.currentBarangay as string}
+              value={(profileDetails.currentBarangay as iFormSearchDropdownProps).label}
             />
             <MNKeyValuePair
               className="row-item"
@@ -214,7 +225,11 @@ console.log("profile Details: ", profileDetails);
         >
           Previous
         </MNButton>
-        <MNButton onClick={handleConfirm} isFormComponent>
+        <MNButton 
+          onClick={handleConfirm}
+          disabled={!watchCheckTerms}
+          isFormComponent
+        >
           Confirm
         </MNButton>
       </div>

@@ -46,17 +46,19 @@ const PurchaseDetails = ({ data }: Props) => {
               value={data?.productCode ?? data?.voucherCode}
             />
           </div>
-          <MNKeyValuePair
-            keyText="Full Name"
-            className=""
-            value={data?.fullName}
-          />
-          <MNKeyValuePair
-            keyText="Date of Birth"
-            className=""
-            value={data?.dateOfBirth}
-          />
-          <div className="mn-flex row">
+          <div className={`mn-flex row ${breakpoint}`}>
+            <MNKeyValuePair
+              keyText="Full Name"
+              className=""
+              value={data?.fullName}
+            />
+            <MNKeyValuePair
+              keyText="Date of Birth"
+              className=""
+              value={data?.dateOfBirth}
+            />
+          </div>
+          <div className={`mn-flex row ${breakpoint}`}>
             <MNKeyValuePair
               keyText="Purchase Date"
               className=""
@@ -71,17 +73,21 @@ const PurchaseDetails = ({ data }: Props) => {
             )}
           </div>
           {data?.coverageStartDate && data?.coverageEndDate && (
-            <div className="mn-flex row">
-              <MNKeyValuePair
-                keyText="Coverage Start Date"
-                className=""
-                value={data.coverageStartDate}
-              />
-              <MNKeyValuePair
-                keyText="Coverage End Date"
-                className=""
-                value={data.coverageEndDate}
-              />
+            <div className={`mn-flex row ${breakpoint}`}>
+              {data?.coverageStartDate && (
+                <MNKeyValuePair
+                  keyText="Coverage Start Date"
+                  className=""
+                  value={data.coverageStartDate}
+                />
+              )}
+              {data?.coverageEndDate && (
+                <MNKeyValuePair
+                  keyText="Coverage End Date"
+                  className=""
+                  value={data.coverageEndDate}
+                />
+              )}
             </div>
           )}
           <MNKeyValuePair

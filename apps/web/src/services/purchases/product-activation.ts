@@ -1,7 +1,7 @@
 import { doPost, getRequestHeaders } from "src/api/api";
-import { CUSTOMER_API_URL } from "src/api/constants";
+import { CUSTOMER_API_URL, USER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-import { ActivateProductData, ActivateProductParams } from "types/Purchases/product-activation";
+import { ActivateProductData, ActivateProductParams, SignUpData, SignUpParams } from "types/Purchases/product-activation";
 
 export const activatePurchase = async ({
   params,
@@ -46,3 +46,25 @@ export const validProductCode = async ({
   const apiData = response.data as iApiResponse;
   return apiData;
 };
+
+export const signUpMediflex = async ({
+  params,
+}:{
+  params: SignUpParams
+}) => {
+  const url = `${USER_API_URL}/auth/signup`;
+ 
+  const headers = await getRequestHeaders(
+    true,
+    "authUser",
+    "authToken"
+  );
+  const response = await doPost({
+    url: url,
+    headers,
+    data: { ...params },
+  });
+
+  const apiData = response.data as iApiResponse<SignUpData>;
+  return apiData;
+}; 
