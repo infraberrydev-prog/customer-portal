@@ -1,35 +1,31 @@
-import "./LoginForm.scss";
 import { memo, useEffect, useMemo } from "react";
+import "./LoginForm.scss";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { alertCircleOutline } from "ionicons/icons";
-import { IonIcon, IonLabel } from "@ionic/react";
-import { 
-  getApiErrorMsg, 
-  useBreakpoint, 
-  LOGIN_ERRORS 
-} from "utils/global";
-import { isEmpty } from "lodash";
-import { emailValidateChars, emailValidation } from "utils/lib/common";
-import { loginUser } from "services/auth";
-import { shallow } from "zustand/shallow";
-import { useFormsStore } from "stores/global/forms";
-import { useLoginStore } from "../useLoginStore";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
+import { MNButton } from "components/MNButton/MNButton";
+import { emailValidateChars, emailValidation } from "utils/lib/common";
+import { useLoginStore } from "../useLoginStore";
+import { RENDER_PAGE } from "../config";
+import { isEmpty } from "lodash";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "../../../../routes/constants/routes";
+import { loginUser } from "../../../../services/auth";
+import { getApiErrorMsg } from "../../../../utils/global";
+import { AxiosError } from "axios";
+import { useFormsStore } from "../../../../stores/global/forms";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
-} from "utils/lib/validations";
-import { RENDER_PAGE } from "../config";
-import { AxiosError } from "axios";
-import { MNButton } from "components/MNButton/MNButton";
-import ROUTES_URL from "routes/constants/routes";
+} from "../../../../utils/lib/validations";
+import { alertCircleOutline } from "ionicons/icons";
+import { IonIcon, IonLabel } from "@ionic/react";
+import { useBreakpoint } from "../../../../utils/global";
 import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
-import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
-import { useCheckRedirectionActivate } from "utils/hooks/useProductActivation";
+import { LOGIN_ERRORS } from "../../../../utils/global";
+import { shallow } from "zustand/shallow";
 
 interface iLogInForm {
   emailAddress: string;
@@ -55,11 +51,7 @@ const LoginForm = ({
     isLocked,
     setOtpError,
     setToken,
-    setIsLoadingActivation,
-    redirectionActivateProduct,
   } = useLoginStore();
-  const { setActivationCode } = useProfileSetupStore();
-  const { retrievedProductCode } = useCheckRedirectionActivate(); 
 
   const [emailAddress, setPrevEmailAddress] = useLoginStore(
     (state) => [state.emailAddress, state.setPrevEmailAddress],
@@ -104,7 +96,6 @@ const LoginForm = ({
       pattern: emailValidation(),
       validate: emailValidateChars,
     },
-    showRequiredMarker: redirectionActivateProduct,
   };
 
   const emailWatch = watch("emailAddress");
@@ -133,7 +124,6 @@ const LoginForm = ({
       setFormLoading(false);
       setNotVerified(false);
       setIsLocked(false);
-      if (redirectionActivateProduct) setIsLoadingActivation(true);
       setOtpError("");
     } catch (error) {
       const errorResp = getApiErrorMsg(error as unknown as AxiosError);
@@ -185,8 +175,15 @@ const LoginForm = ({
     />
   );
 
-  const loginComponent = () => (
-    <>
+  useEffect(() => {
+    return () => {
+      setNotVerified(false);
+      setIsLocked(false);
+    };
+  }, []);
+
+  return (
+    <div className={`login-form-contents ${notVerified ? "notVerified" : ""}`}>
       <div className="form-title-desc dark">
         <div className="form-title">{`Login`}</div>
         <div className="form-desc"> Enter your credentials to continue. </div>
@@ -196,8 +193,9 @@ const LoginForm = ({
       <div className="form-fields">
         <FormProvider {...useFormMethods}>
           <MNFormInput {...emailField} />
+
           <MNButton
-            className="contact-btn-submit" 
+            className="contact-btn-submit"
             disabled={hasEmptyFields}
             onClick={handleSubmit(onSubmit)}
             isFormComponent
@@ -216,68 +214,6 @@ const LoginForm = ({
             </span>
           </div>
         </FormProvider>
-      </div>
-    </>
-  );
-
-  const loginRedirectionComponent = () => (
-    <>
-      <div className="form-title-desc dark">
-        <div className="form-title">{`Login and Activate`}</div>
-        <div className="form-desc"> Login to your Mediflex portal to activate your product. </div>
-      </div>
-      <div className="form-fields">
-        <FormProvider {...useFormMethods}>
-          <MNFormInput {...emailField} />
-          <MNButton
-            className="contact-btn-submit"
-            disabled={hasEmptyFields}
-            onClick={handleSubmit(onSubmit)}
-            isFormComponent
-          >
-            Log in
-          </MNButton>
-          <div className="mn-policies-container text-center dark activate-purchase">
-            Don't have an account yet?
-          </div>
-          <MNButton
-            className="contact-btn-submit"
-            onClick={() => {
-              setActivationCode(retrievedProductCode ?? "");
-              goTo(ROUTES_URL.create.setup);
-            }}
-            isFormComponent
-          >
-            Create an Account
-          </MNButton>
-          <div className="mn-policies-container text-center dark activate-purchase">
-            Can't access your account?
-            <span
-              className="highlight-text"
-              onClick={() => {
-                goTo(ROUTES_URL.loginCredentials);
-              }}
-            >
-              {` Get help`}
-            </span>
-          </div>
-        </FormProvider>
-      </div>
-    </>
-  );
-
-  useEffect(() => {
-    return () => {
-      setNotVerified(false);
-      setIsLocked(false);
-    };
-  }, []);
-
-  return (
-    <div className={`login-form-contents ${notVerified ? "notVerified" : ""}`}>
-      {redirectionActivateProduct 
-        ? loginRedirectionComponent()
-        : loginComponent()}
         {/* TODO: comment out this once TnC and PP content is okay and ready */}
         {/* <div className="mn-policies-container text-center dark">
             By proceeding, you agree to our
@@ -296,6 +232,7 @@ const LoginForm = ({
             </a>
             .
           </div> */}
+      </div>
     </div>
   );
 };

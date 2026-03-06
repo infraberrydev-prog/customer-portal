@@ -20,7 +20,6 @@ import ReimbursementCancelRequestDialog from "./ReimbursementCancelRequestDialog
 import MNWindowPeriodBanner from "components/MNWindowPeriodBanner/MNWindowPeriodBanner";
 import MNMemberPlanStatusBanner from "components/MNMemberPlanStatusBanner/MNMemberPlanStatusBanner";
 import ROUTES_URL from "routes/constants/routes";
-import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 
 const ReimbursementRequest = () => {
   const { showDialog } = useMNDialogStore();
@@ -50,7 +49,11 @@ const ReimbursementRequest = () => {
   ];
   const [requestSent, setRequestSent] = useState(false);
 
-  useUpdateActiveTab(swiperInstance, reimbursementCurrentStep);
+  useEffect(() => {
+    if (swiperInstance && reimbursementCurrentStep >= 0) {
+      swiperInstance.slideTo(reimbursementCurrentStep);
+    }
+  }, [reimbursementCurrentStep, swiperInstance]);
 
   // Function to update swiper height
   const updateSwiperHeight = () => {

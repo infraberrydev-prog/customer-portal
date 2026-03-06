@@ -8,7 +8,7 @@ import {
   // iPrincipalMultipleId,
   iMultiplePolicyData,
 } from "../../types/User/users";
-import { HomeOption, iGenericLookUpObj } from "../../types/Global/global";
+import { iGenericLookUpObj } from "../../types/Global/global";
 
 export interface State {
   authUser: null | AuthUser;
@@ -30,9 +30,6 @@ export interface State {
   //TODO: transfer this in Permission somewhere... once API okay
   userAllowedUrls: string[];
   setUserAllowedUrls: (userAllowedUrls: string[]) => void;
-
-  userAllowedHomeOptions: HomeOption[];
-  setUserAllowedHomeOptions: (userAllowedHomeOptions: HomeOption[]) => void;
 
   isPayor: boolean;
   setIsPayor: (isPayor: boolean) => void;
@@ -106,10 +103,6 @@ export const useAuthStore = createWithEqualityFn<
       userAllowedUrls: [],
       setUserAllowedUrls: (userAllowedUrls: string[]) =>
         set({ userAllowedUrls }),
-
-      userAllowedHomeOptions: [] as HomeOption[],
-      setUserAllowedHomeOptions: (userAllowedHomeOptions: HomeOption[]) =>
-        set({ userAllowedHomeOptions }),
     }),
     {
       name: "authUser", // name of the item in the storage (must be unique)

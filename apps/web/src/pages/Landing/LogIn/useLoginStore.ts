@@ -9,27 +9,23 @@ export interface State {
   emailAddressDisplay: string;
   prevEmailAddress: string;
   password: string;
-  notVerified: boolean;
-  isLocked: boolean;
-  otpError: string;
-  token: string;
-  setToken: (token: string) => void;
   setEmailAddress: (emailAddress: string) => void;
   setEmailAddressDisplay: (emailAddressDisplay: string) => void;
   setPrevEmailAddress: (prevEmailAddress: string) => void;
   setPassword: (password: string) => void;
-  setNotVerified: (notVerified: boolean) => void;
-  setIsLocked: (isLocked: boolean) => void;
-  setOtpError: (otpError: string) => void;
-  resetLoginForm: () => void;
+  resetLoginStore: () => void;
 
-  activationSuccess: boolean;
-  isLoadingActivation: boolean;
-  redirectionActivateProduct: boolean;
-  setActivationSuccess: (activationSuccess: boolean) => void;
-  setIsLoadingActivation: (isLoadingActivation: boolean) => void;
-  setRedirectionActivateProduct: (redirectionActivateProduct: boolean) => void;
-  resetActivationPurchase: () => void;
+  notVerified: boolean;
+  setNotVerified: (notVerified: boolean) => void;
+
+  isLocked: boolean;
+  setIsLocked: (isLocked: boolean) => void;
+
+  otpError: string;
+  setOtpError: (otpError: string) => void;
+
+  token: string;
+  setToken: (token: string) => void;
 }
 
 export const useLoginStore = createWithEqualityFn<State>((set) => ({
@@ -40,21 +36,12 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
   emailAddressDisplay: "",
   prevEmailAddress: "",
   password: "",
-  notVerified: false,
-  isLocked: false,
-  otpError: "",
-  token: "",
   setEmailAddress: (emailAddress: string) => set({ emailAddress }),
   setEmailAddressDisplay: (emailAddressDisplay: string) =>
     set({ emailAddressDisplay }),
   setPrevEmailAddress: (prevEmailAddress: string) => set({ prevEmailAddress }),
   setPassword: (password: string) => set({ password }),
-  setNotVerified: (notVerified: boolean) => set({ notVerified }),
-  setIsLocked: (isLocked: boolean) => set({ isLocked }),
-  setOtpError: (otpError: string) => set({ otpError }),
-  setToken: (token: string) => set({ token }),
-
-  resetLoginForm: () =>
+  resetLoginStore: () =>
     set({
       emailAddress: "",
       emailAddressDisplay: "",
@@ -62,20 +49,17 @@ export const useLoginStore = createWithEqualityFn<State>((set) => ({
       password: "",
       otpError: "",
       token: "",
-      notVerified: false,
-      isLocked: false,
     }),
 
-  activationSuccess: false,
-  isLoadingActivation: false,
-  redirectionActivateProduct: false,
-  setActivationSuccess: (activationSuccess: boolean) => set({ activationSuccess }),
-  setIsLoadingActivation: (isLoadingActivation: boolean) => set({ isLoadingActivation }),
-  setRedirectionActivateProduct: (redirectionActivateProduct: boolean) => set({ redirectionActivateProduct }),
-  resetActivationPurchase: () => 
-    set({
-      activationSuccess: false,
-      isLoadingActivation: false,
-      redirectionActivateProduct: false,
-    })
+  notVerified: false,
+  setNotVerified: (notVerified: boolean) => set({ notVerified }),
+
+  isLocked: false,
+  setIsLocked: (isLocked: boolean) => set({ isLocked }),
+
+  otpError: "",
+  setOtpError: (otpError: string) => set({ otpError }),
+
+  token: "",
+  setToken: (token: string) => set({ token }),
 }));

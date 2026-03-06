@@ -1,43 +1,43 @@
 import "./AdditionalInfo.scss";
-import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
 import { MNButton } from "components/MNButton/MNButton";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import {
-  emailValidateChars,
-  emailValidation,
-  formatToTitleCase,
-} from "utils/lib/common";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { isEmpty, isNull } from "lodash";
-import { parsedNoValueField } from "components/forms/MNFormInput/util";
-import { queryClient } from "routes/RouterQuery";
-import {
-  saveAdditionalInfo,
-  validateUserEmailExists,
-} from "services/members";
-import { shallow } from "zustand/shallow";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { useFormsStore } from "stores/global/forms";
-import { useMemberProfileSetupStore } from "../store";
-import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
-import { AxiosError } from "axios";
-import { MemberInfoFormProps } from "utils/forms/memberInfo";
 import {
   DEFAULT_MAX,
   DEFAULT_MIN_MAX,
+  DEFAULT_NAME_PATTERN,
 } from "utils/lib/validations";
 import {
   DEFAULT_NO_VALUE,
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
+import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
+import { useMemberProfileSetupStore } from "../store";
 import { RENDER_PAGE } from "../config";
+import { useEffect } from "react";
+import { AxiosError } from "axios";
+import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
+import { useFormsStore } from "../../../../stores/global/forms";
+import { shallow } from "zustand/shallow";
+import {
+  saveAdditionalInfo,
+  validateUserEmailExists,
+} from "../../../../services/members";
+import { queryClient } from "../../../../routes/RouterQuery";
+import { isEmpty, isNull } from "lodash";
+import {
+  emailValidateChars,
+  emailValidation,
+  formatToTitleCase,
+} from "../../../../utils/lib/common";
+import { parsedNoValueField } from "../../../../components/forms/MNFormInput/util";
 
 export interface iAdditionalDetailsForm {
-  motherMaidenFirstName: string;
-  motherMaidenLastName: string;
-  motherMaidenMiddleName?: string;
+  motherFirstName: string;
+  motherLastName: string;
+  motherMiddleName?: string;
   personalEmail: string;
   mobileNumber: string;
 }
@@ -64,7 +64,50 @@ const AdditionalInfo = () => {
   });
 
   const { handleSubmit, formState, watch, resetField } = useFormMethods;
-  const memberFormProps = MemberInfoFormProps();
+
+  const motherFirstNameField: MNFormInputProps = {
+    label: "Mother's Maiden First Name",
+    name: "motherFirstName",
+    type: "text",
+    placeholder: "Enter Mother's Maiden First Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("mother's maiden first name"),
+    },
+    showRequiredMarker: true,
+  };
+
+  const motherMiddleNameField: MNFormInputProps = {
+    label: "Mother's Maiden Middle Name",
+    name: "motherMiddleName",
+    type: "text",
+    placeholder: "Enter Mother's Maiden Middle Name",
+    showRequiredMarker: true,
+    noInputChck: true,
+    noInputChckDescription: "No Middle Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("mother's maiden middle name"),
+    },
+  };
+
+  const motherLastNameField: MNFormInputProps = {
+    label: "Mother's Maiden Last Name",
+    name: "motherLastName",
+    type: "text",
+    placeholder: "Enter Mother's Maiden Last Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("mother's maiden last name"),
+    },
+    showRequiredMarker: true,
+  };
 
   const emailField: MNFormInputProps = {
     label: "Personal Email Address",
@@ -105,6 +148,21 @@ const AdditionalInfo = () => {
     showRequiredMarker: true,
   };
 
+  const mobileField: MNFormInputProps = {
+    label: "Personal Mobile Number",
+    name: "mobileNumber",
+    type: "tel",
+    prefix: "+63",
+    rules: {
+      required: "This field is required",
+      minLength: {
+        value: 10,
+        message: "Invalid contact number",
+      },
+    },
+    showRequiredMarker: true,
+  };
+
   const onSubmit: SubmitHandler<iAdditionalDetailsForm> = async (data) => {
     try {
       setFormLoading(true);
@@ -116,9 +174,9 @@ const AdditionalInfo = () => {
         const payload = {
           memberExternalID: memberProfileDetails.memberProfile.profile.id,
           currentStepNumber: RENDER_PAGE.stepTwo,
-          motherMaidenFirstName: formatToTitleCase(data.motherMaidenFirstName),
-          motherMaidenMiddleName: formatToTitleCase(data.motherMaidenMiddleName),
-          motherMaidenLastName: formatToTitleCase(data.motherMaidenLastName),
+          motherMaidenFirstName: formatToTitleCase(data.motherFirstName),
+          motherMaidenMiddleName: formatToTitleCase(data.motherMiddleName),
+          motherMaidenLastName: formatToTitleCase(data.motherLastName),
           personalEmailAddress: data.personalEmail.toLowerCase(),
           personalMobileNumber: data.mobileNumber,
         };
@@ -143,7 +201,7 @@ const AdditionalInfo = () => {
   };
 
   useEffect(() => {
-    resetField("motherMaidenFirstName", {
+    resetField("motherFirstName", {
       defaultValue:
         memberProfileDetails &&
         memberProfileDetails.memberProfile.profile.personal.motherFirstName
@@ -151,9 +209,9 @@ const AdditionalInfo = () => {
               memberProfileDetails.memberProfile.profile.personal
                 .motherFirstName
             )
-          : formatToTitleCase(additionalInfoDetails?.motherMaidenFirstName),
+          : formatToTitleCase(additionalInfoDetails?.motherFirstName),
     });
-    resetField("motherMaidenMiddleName", {
+    resetField("motherMiddleName", {
       defaultValue: parsedNoValueField(
         memberProfileDetails &&
           !isNull(
@@ -164,19 +222,19 @@ const AdditionalInfo = () => {
               memberProfileDetails.memberProfile.profile.personal
                 .motherMiddleName
             )
-          : formatToTitleCase(additionalInfoDetails?.motherMaidenMiddleName)
-          ? formatToTitleCase(additionalInfoDetails?.motherMaidenMiddleName)
+          : formatToTitleCase(additionalInfoDetails?.motherMiddleName)
+          ? formatToTitleCase(additionalInfoDetails?.motherMiddleName)
           : DEFAULT_NO_VALUE
       ),
     });
-    resetField("motherMaidenLastName", {
+    resetField("motherLastName", {
       defaultValue:
         memberProfileDetails &&
         memberProfileDetails.memberProfile.profile.personal.motherLastName
           ? formatToTitleCase(
               memberProfileDetails.memberProfile.profile.personal.motherLastName
             )
-          : formatToTitleCase(additionalInfoDetails?.motherMaidenLastName),
+          : formatToTitleCase(additionalInfoDetails?.motherLastName),
     });
     resetField("personalEmail", {
       defaultValue:
@@ -197,9 +255,9 @@ const AdditionalInfo = () => {
   const watchForms = watch();
   const isValid =
     watchForms.mobileNumber &&
-    watchForms.motherMaidenFirstName &&
-    watchForms.motherMaidenLastName &&
-    !isEmpty(watchForms.motherMaidenMiddleName) &&
+    watchForms.motherFirstName &&
+    watchForms.motherLastName &&
+    !isEmpty(watchForms.motherMiddleName) &&
     watchForms.personalEmail;
 
   if (currentSteps !== RENDER_PAGE.stepTwo) return;
@@ -218,11 +276,11 @@ const AdditionalInfo = () => {
             <IonLabel> Mother's Maiden Name </IonLabel>
           </div>
           <div className="fields-container">
-            <MNFormInput {...memberFormProps.motherFirstNameField} />
+            <MNFormInput {...motherFirstNameField} />
             <span className="mother-middle-name">
-              <MNFormInput {...memberFormProps.motherMiddleNameField} />
+              <MNFormInput {...motherMiddleNameField} />
             </span>
-            <MNFormInput {...memberFormProps.motherLastNameField} />
+            <MNFormInput {...motherLastNameField} />
           </div>
         </div>
         <div className="fields-title-cont">
@@ -231,7 +289,7 @@ const AdditionalInfo = () => {
           </div>
           <div className="fields-container member-contact-details">
             <MNFormInput {...emailField} />
-            <MNFormInput {...memberFormProps.mobileNumberField} />
+            <MNFormInput {...mobileField} />
           </div>
         </div>
         <div className="mn-flex row gap-8">

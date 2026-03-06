@@ -1,7 +1,6 @@
 import { IonLabel } from "@ionic/react";
 import "./MNKeyValuePair.scss";
 import { isEmpty } from "lodash";
-import { DEFAULT_NO_VALUE } from "components/forms/MNFormInput/MNFormInput";
 
 export const MNKeyValuePair = ({
   keyText,
@@ -21,7 +20,7 @@ export const MNKeyValuePair = ({
       >
         {keyText}
       </IonLabel>
-      {isEmpty(value) || (String(value).toUpperCase() === DEFAULT_NO_VALUE) ? (
+      {isEmpty(value) ? (
         <IonLabel className="mn-not-available">N/A</IonLabel>
       ) : (
         <IonLabel

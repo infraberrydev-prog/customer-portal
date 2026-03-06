@@ -54,7 +54,6 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   prefix?: string;
   updateSwiperHeight?: () => void;
   italicize?: boolean;
-  isValidating?: boolean;
 }
 
 /**
@@ -281,7 +280,6 @@ export const MNFormInput = (props: MNFormInputProps) => {
                     <IonIcon icon={showPassword ? eyeOutline : eyeOffOutline} />
                   </IonButton>
                 )}
-                {props.isValidating && <span className="mn-spinner"></span>}
               </div>
             </IonInput>
             {successMsg && !isEmpty(successMsg) && (

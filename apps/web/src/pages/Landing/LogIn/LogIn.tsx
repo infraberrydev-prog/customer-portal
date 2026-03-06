@@ -1,36 +1,35 @@
-import "./LogIn.scss";
+import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
+
 import "swiper/css";
+import "./LogIn.scss";
 import { useEffect, useRef, useState } from "react";
-import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
+
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { getAppConfig } from "services/payors";
-import { isEmpty } from "lodash";
-import { iGenericLookUpObj } from "types/Global/global";
-import { shallow } from "zustand/shallow";
-import { useAppSettingsStore } from "stores/global/appSettings";
-import { useAuthStore } from "stores/global/auth";
-import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
+// import { useMNDialogStore } from "components/MNDialog/store";
+// import ConsentDialog from "./ConsentDialog/ConsentDialog";
 import { useLoginStore } from "./useLoginStore";
-import { useMNDialogStore } from "components/MNDialog/store";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
-import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
-import { useVerifyProfileStore } from "../Verification/store";
-import { validateOTPLogin } from "services/auth";
-import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
-import { LOGIN_ERRORS } from "utils/global";
-import { RENDER_PAGE } from "./config";
-// import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
-import { AxiosError } from "axios";
-import { MNButton } from "components/MNButton/MNButton";
-import ROUTES_URL from "routes/constants/routes";
-import InvalidProductCode from "./ProductActivation/InvalidProductCode/InvalidProductCode";
 import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
-import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
-import { useCheckRedirectionActivate, useProductValidityChecker } from "utils/hooks/useProductActivation";
-import { IonSpinner } from "@ionic/react";
+import { RENDER_PAGE } from "./config";
+import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useAuthStore } from "stores/global/auth";
+// import { includes } from "lodash";
+import { validateOTPLogin } from "../../../services/auth";
+import { AxiosError } from "axios";
+import { useInitAuthUser } from "../../../utils/hooks/useInitAuthUser";
+import { shallow } from "zustand/shallow";
+import { MNButton } from "../../../components/MNButton/MNButton";
+import { useVerifyProfileStore } from "../Verification/store";
+import { isEmpty } from "lodash";
+import { iGenericLookUpObj } from "../../../types/Global/global";
+import { getAppConfig } from "../../../services/payors";
+import { useAppSettingsStore } from "../../../stores/global/appSettings";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+// import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
+import { LOGIN_ERRORS } from "utils/global";
+import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -47,10 +46,10 @@ export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
 };
 
 const LogIn = () => {
+  // const { showDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { clearInitialDetails, resetConfirmDetails } = useVerifyProfileStore();
   const { setAppSettings } = useAppSettingsStore();
-  const { showDialog } = useMNDialogStore();
   const [
     renderPage,
     setRenderPage,
@@ -78,21 +77,14 @@ const LogIn = () => {
     (store) => [store.authUser, store.setAuthUserPayor],
     shallow
   );
-  const { 
-    setOtpError, 
-    setIsLocked, 
-    redirectionActivateProduct,
-  } = useLoginStore();
+  const { setOtpError, setIsLocked } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
-  const { retrievedProductCode } = useCheckRedirectionActivate();
-  const { isError: isProductCodeError, isFetching: isFetchingProductCodeChecker } = useProductValidityChecker(
-    retrievedProductCode ?? ""
-  );
-  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
-    null
-  );
 
-  useUpdateActiveTab(swiperInstance, renderPage);
+  useEffect(() => {
+    if (swiper && swiper.current && swiper.current.swiper) {
+      swiper.current.swiper.slideTo(renderPage);
+    }
+  }, [renderPage, swiper]);
 
   useEffect(() => {
     return () => {
@@ -168,7 +160,6 @@ const LogIn = () => {
       const response = await validateOTPLogin({
         otp: otpCode,
         token: token,
-        urlHostnameOrigin: hostNamePrefix || "",
       });
       if (response && response.access && response.member) {
         handleFetchUser({
@@ -204,11 +195,7 @@ const LogIn = () => {
   };
 
   const backToLogin = () => {
-    if (redirectionActivateProduct) {
-      showDialog({ dialogComponent: <CancelActivationDialog />, hideCloseBtn: true });
-    } else {
-      setRenderPage(RENDER_PAGE.login);
-    }
+    setRenderPage(RENDER_PAGE.login);
   };
 
   return (
@@ -221,13 +208,6 @@ const LogIn = () => {
         }
       >
         <div className="mn-bg-pattern" />
-        {isFetchingProductCodeChecker ? (
-          <div className="spinner-container">
-            <div className="spinner-wrapper">
-              <IonSpinner color="primary" />
-            </div>
-          </div>
-        ):(
         <div className="login-form-container">
           <Swiper
             className="swiperLogin"
@@ -238,91 +218,73 @@ const LogIn = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
-            onSwiper={(instance) => setSwiperInstance(instance)}
           >
-            {!!redirectionActivateProduct && isProductCodeError ? (
-              <SwiperSlide>
-                <div className="login-verify-card-cntnr">
-                  <div className="login-verify-cntnr mn-card secondary mn-border-color invalid-product-code">
-                    <InvalidProductCode />
-                  </div>
+            <SwiperSlide>
+              <div className="login-verify-card-cntnr">
+                <div
+                  className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                    notVerified ? "notVerified" : ""
+                  }`}
+                >
+                  <LoginForm
+                    validSubDomain={validSubDomain}
+                    hostNamePrefix={hostNamePrefix}
+                    updateSwiperHeight={() => {
+                      // Update Swiper height when OTP error changes
+                      setTimeout(() => {
+                        swiper.current?.swiper?.updateAutoHeight?.();
+                      }, 100); // Delay to allow DOM update
+                    }}
+                  />
                 </div>
-              </SwiperSlide>
-            ) : ( 
-              <>
-              <SwiperSlide>
-                <div className="login-verify-card-cntnr">
+
+                {!validSubDomain && (
                   <div
                     className={`login-verify-cntnr mn-card secondary mn-border-color ${
                       notVerified ? "notVerified" : ""
                     }`}
                   >
-                    <LoginForm
-                      validSubDomain={validSubDomain}
-                      hostNamePrefix={hostNamePrefix}
-                      updateSwiperHeight={() => {
-                        // Update Swiper height when OTP error changes
-                        setTimeout(() => {
-                          swiper.current?.swiper?.updateAutoHeight?.();
-                        }, 100); // Delay to allow DOM update
-                      }}
-                    />
-                  </div>
-
-                  {!validSubDomain && !redirectionActivateProduct && (
-                    <div
-                      className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                        notVerified ? "notVerified" : ""
-                      }`}
-                    >
-                      <div className="verify-contents">
-                        <div className="verify-content-title-desc dark">
-                          <div className="verify-content-title">
-                            Verify Your Account
-                          </div>
-                          <div className="verify-content-desc">
-                            Haven’t verified your profile yet? Get started here.
-                          </div>
-                          <MNButton
-                            className="start-verify-btn ion-no-margin ion-no-padding"
-                            onClick={() => {
-                              goTo(ROUTES_URL.account.verify);
-                            }}
-                          >
-                            Start Verifying Account
-                          </MNButton>
+                    <div className="verify-contents">
+                      <div className="verify-content-title-desc dark">
+                        <div className="verify-content-title">
+                          Verify Your Account
                         </div>
+                        <div className="verify-content-desc">
+                          Haven’t verified your profile yet? Get started here.
+                        </div>
+                        <MNButton
+                          className="start-verify-btn ion-no-margin ion-no-padding"
+                          onClick={() => {
+                            goTo(ROUTES_URL.account.verify);
+                          }}
+                        >
+                          Start Verifying Account
+                        </MNButton>
                       </div>
                     </div>
-                  )}
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <MNOtpScreen
-                  emailAddress={emailAddress}
-                  handleSubmitOTP={handleSubmit}
-                  isVerifyError={isVerifyError}
-                  onOtpErrorChange={() => {
-                    // Update Swiper height when OTP error changes
-                    setTimeout(() => {
-                      swiper.current?.swiper?.updateAutoHeight?.();
-                    }, 100); // Delay to allow DOM update
-                  }}
-                  triggerBy={redirectionActivateProduct 
-                    ? ScreenNames.PRODUCT_ACTIVATION 
-                    : ScreenNames.LOGIN}
-                  backBtnLabel={redirectionActivateProduct
-                    ? "Cancel"
-                    : LABEL_BACK_TO_LOGIN}
-                  handleClickBack={backToLogin}
-                  isTimerReset={emailAddress != prevEmailAddress}
-                />
-              </SwiperSlide>
-              </>
-            )}
+                  </div>
+                )}
+              </div>
+            </SwiperSlide>
+            <SwiperSlide>
+              <MNOtpScreen
+                emailAddress={emailAddress}
+                handleSubmitOTP={handleSubmit}
+                isVerifyError={isVerifyError}
+                onOtpErrorChange={() => {
+                  // Update Swiper height when OTP error changes
+                  setTimeout(() => {
+                    swiper.current?.swiper?.updateAutoHeight?.();
+                  }, 100); // Delay to allow DOM update
+                }}
+                triggerBy={ScreenNames.LOGIN}
+                backBtnLabel={LABEL_BACK_TO_LOGIN}
+                handleClickBack={backToLogin}
+                isTimerReset={emailAddress != prevEmailAddress}
+              />
+            </SwiperSlide>
           </Swiper>
         </div>
-      )}
       </div>
     </MNPageNavAnimation>
   );

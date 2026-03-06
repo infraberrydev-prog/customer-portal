@@ -53,7 +53,7 @@ export interface GetProductDetailsParams {
   memberExternalId?: string;
 }
 
-export interface BenefitsParams {
+interface BenefitsParams {
   id: string;
   description: string;
 }
@@ -70,7 +70,7 @@ export interface ProductList {
   isActive: boolean;
   isDeleted: boolean;
   inReferralBag?: boolean;
-  referralBagQuantity?: number; // currently does not reflect actualy value (after updating)
+  referralBagQuantity?: number;   // currently does not reflect actualy value (after updating)
   benefits: BenefitsParams[];
   coveredCases: [];
 }
