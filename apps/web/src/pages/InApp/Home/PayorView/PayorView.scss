@@ -141,6 +141,7 @@
         height: auto;
         min-height: 430px;
         overflow: hidden;
+        max-height: unset;
         &.isOona {
           min-height: 540px;
         }

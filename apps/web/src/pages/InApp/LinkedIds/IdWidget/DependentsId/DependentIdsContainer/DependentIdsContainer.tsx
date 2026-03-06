@@ -4,22 +4,26 @@ import { VerifiedIcon } from "assets/index";
 import { isEmpty } from "lodash";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
-import { formatCardNumberSpace, formatToTitleCase } from "utils/lib/common";
+import {
+  formatCardNumberSpace,
+  formatToTitleCase,
+  formatValidDate,
+} from "utils/lib/common";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import { CardTypes } from "components/MNStackedCard/MNStackedCard";
-import { MediflexCard, PayorCard } from "pages/InApp/Home/EmployeeView/provider";
-import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { DEMO_PAYOR_NAME, IS_DEMO } from "types/Global/constants";
-import dayjs from "dayjs";
+import {
+  MediflexCard,
+  PayorCard,
+} from "pages/InApp/Home/EmployeeView/provider";
 import MNActionCell from "components/Table/MNActionCell/MNActionCell";
 import ShareDigitalIdDialog from "../ShareDigitalIdDialog/ShareDigitalIdDialog";
 
-const DependentIdsContainer = ({ 
+const DependentIdsContainer = ({
   card,
   cardDisplay,
 }: {
-  card: MediflexCard | PayorCard,
-  cardDisplay: CardTypes,
+  card: MediflexCard | PayorCard;
+  cardDisplay: CardTypes;
 }) => {
   const breakpoint = useBreakpoint();
   const { showDialog } = useMNDialogStore();
@@ -31,8 +35,7 @@ const DependentIdsContainer = ({
           <IonLabel className="dependent-ids-title widget">
             {card.employmentCompany
               ? card.employmentCompany
-              : "Medilink Network Inc."
-            }
+              : "Medilink Network Inc."}
           </IonLabel>
           <div className="dependent-ids-verified">
             Verified
@@ -47,12 +50,7 @@ const DependentIdsContainer = ({
         />
         <MNKeyValuePair
           keyText="Date Verified"
-          value={dayjs(card.dateVerified).isValid()
-            ? dayjs(card.dateVerified)
-                .format(DEFAULT_DATE_FORMAT)
-                .toUpperCase()
-            : "-"
-          }
+          value={formatValidDate(card.dateVerified)}
         />
       </div>
     </div>
@@ -63,13 +61,13 @@ const DependentIdsContainer = ({
       <div className="dependent-ids-header">
         <div className="mn-flex row">
           <IonLabel className="dependent-ids-title widget">
-            {IS_DEMO ? DEMO_PAYOR_NAME : formatToTitleCase(card?.idCardType)}
+            {formatToTitleCase(card?.idCardType)}
           </IonLabel>
           <div className="dependent-ids-verified">
             Verified
             <VerifiedIcon className="verified-icon" />
           </div>
-        </div>        
+        </div>
         <MNActionCell
           className="side-acn-btn"
           btnActionItems={[
@@ -101,12 +99,7 @@ const DependentIdsContainer = ({
         />
         <MNKeyValuePair
           keyText="Date Verified"
-          value={dayjs(card.dateVerified).isValid()
-            ? dayjs(card.dateVerified)
-                .format(DEFAULT_DATE_FORMAT)
-                .toUpperCase()
-            : "-"
-          }
+          value={formatValidDate(card.dateVerified)}
         />
       </div>
     </div>
@@ -114,8 +107,12 @@ const DependentIdsContainer = ({
 
   return (
     <div className={`dependent-ids-widget-container ${breakpoint}`}>
-      {(cardDisplay === "MemberCard") && (card.idCardType === "mediflex") && mediflexContainer(card as MediflexCard)}
-      {(cardDisplay === "MemberCard") && (card.idCardType !== "mediflex") && principalPayorContainer(card as PayorCard)}
+      {cardDisplay === "MemberCard" &&
+        card.idCardType === "mediflex" &&
+        mediflexContainer(card as MediflexCard)}
+      {cardDisplay === "MemberCard" &&
+        card.idCardType !== "mediflex" &&
+        principalPayorContainer(card as PayorCard)}
     </div>
   );
 };

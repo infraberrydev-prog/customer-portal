@@ -28,7 +28,9 @@ const TrainingCard = ({ logo }: { logo: string }) => {
     breakpoint === "laptop"
       ? genericTrainingImgDesktop
       : genericTrainingImgMobile;
-  const supportEmail = "mediflex_contactus@medilink.com"; // TODO: await BE adjustment on phase 2
+  const supportEmail = selectedBrand?.supportEmail
+    ? selectedBrand?.supportEmail 
+    : "mediflex_contactus@medilink.com";
 
   const requestTrainingForBrand = useMutation({
     mutationFn: requestTraining,

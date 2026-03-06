@@ -11,97 +11,18 @@ import {
   iFormSearchDropdownProps,
   iGenericLookUpObj,
 } from "../../types/Global/global";
+import { DEFAULT_DATE_FORMAT } from "./validations";
+import dayjs from "dayjs";
+import { PAYORS } from "types/Global/constants";
 
-export const stripMarkdown = (markdown: string): string => {
-  // Convert markdown to HTML
-  const html = marked(markdown);
-  // Remove HTML tags
-  const plainTextWithEntities = (html as string).replace(/<\/?[^>]+(>|$)/g, "");
-  // Decode HTML entities
-  const plainText = he.decode(plainTextWithEntities);
-  return plainText;
-};
-
-export const formatTime = (seconds: number, hrFormat = false): string => {
-  const minutes = Math.floor(seconds / 60)
-    .toString()
-    .padStart(2, "0");
-  const secs = (seconds % 60).toString().padStart(2, "0");
-
-  if (hrFormat) {
-    const hrs = Math.floor(seconds / 3600)
-      .toString()
-      .padStart(2, "0");
-    return `${hrs}:${minutes}:${secs}`;
-  }
-
-  return `${minutes}:${secs}`;
-};
-
-export const emailValidation = (errMsg?: string) => {
-  return {
-    value: /^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
-    message: errMsg || "Invalid email address", // custom error message
-  };
-};
-
-export const tinValidation = (errMsg?: string) => {
-  return {
-    //value: /^[0-9]{12}$/,
-    value: /^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}$/,
-    message: errMsg || "Invalid tax identification number.",
-  };
-};
-
-export const salaryValidation = (errMsg?: string) => {
-  return {
-    value: /^(\d{1,3})(?:,\d{3})*(?:\.\d{1,2})?$/,
-    message: errMsg || "Invalid salary.",
-  };
-};
-
-export const emailValidateChars = (value: string) => {
-  const repetitiveSpecialChars = /(\.\.|@@|__|--)/;
-  return !repetitiveSpecialChars.test(value) || "Invalid email address";
-};
-
-export const toIsoDateTime = (dateTimeString: Date): string => {
-  const year = dateTimeString.getFullYear();
-  const month = (dateTimeString.getMonth() + 1).toString().padStart(2, "0");
-  const dateOfMonth = dateTimeString.getDate().toString().padStart(2, "0");
-  const hour = dateTimeString.getHours().toString().padStart(2, "0");
-  const minute = dateTimeString.getMinutes().toString().padStart(2, "0");
-
-  return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
-};
-// TODO: PHILG-5225 - BE should give currency
-export const formatCurrency = (value: string, hidden?: boolean): string => {
-  if (!value || value.trim() === "") return "0";
-
-  // Keep digits and the first decimal point only
-  const cleaned = value
-    .replace(/[^\d.]/g, "")
-    .replace(/^([^.]*)\.(.*)\./, "$1.$2");
-  const numeric = parseFloat(cleaned) || 0;
-
-  const formatted = new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency: "PHP",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })
-    .format(numeric)
-    // add space between the currency and amount
-    .replace(/([^\d.,]+)/, "$1 ");
-
-  return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
-};
 const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
 const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
 const ACCESS_KEY_ID = import.meta.env.VITE_APP_AWS_S3_ACCESS_KEY_ID;
 const SECRET_ACCESS_KEY = import.meta.env.VITE_APP_AWS_S3_SECRET_ACCESS_KEY;
 const PREFIX_PATH = import.meta.env.VITE_APP_AWS_S3_PREFIX_PATH;
 const S3_BATCH_UPLOAD_BASE_URL = import.meta.env.VITE_APP_AWS_S3_BASE_URL;
+
+/**----------FILE UPLOAD AND OTHER FILE/IMG RELATED FUNCTIONS----------*/
 
 const s3Client = new S3Client({
   region: REGION,
@@ -231,6 +152,16 @@ export const loadImage = (file: File): Promise<HTMLImageElement> => {
   });
 };
 
+export const isValidImageUrl = (url: string | undefined | null): boolean => {
+  if (!url) return false;
+  const cleanUrl = url.split("?")[0].toLowerCase();
+  return (
+    cleanUrl.endsWith(".jpg") ||
+    cleanUrl.endsWith(".jpeg") ||
+    cleanUrl.endsWith(".png")
+  );
+};
+
 export const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -240,14 +171,125 @@ export const fileToBase64 = (file: File): Promise<string> => {
   });
 };
 
-export const getSearchDropdownValueMapper = (
-  genericObject: iGenericLookUpObj
-) => {
-  return {
-    value: genericObject.code,
-    key: genericObject.code,
-    label: genericObject.description,
-  } as iFormSearchDropdownProps;
+export const formatFileSize = (sizeInBytes: number): string => {
+  if (sizeInBytes >= 1024 * 1024) {
+    return `${(sizeInBytes / (1024 * 1024)).toFixed(2)} MB`;
+  } else if (sizeInBytes >= 1024) {
+    return `${(sizeInBytes / 1024).toFixed(2)} KB`;
+  }
+  return `${sizeInBytes} B`;
+};
+
+/**----------FORMATTING RELATED----------*/
+
+export const stripMarkdown = (markdown: string): string => {
+  // Convert markdown to HTML
+  const html = marked(markdown);
+  // Remove HTML tags
+  const plainTextWithEntities = (html as string).replace(/<\/?[^>]+(>|$)/g, "");
+  // Decode HTML entities
+  const plainText = he.decode(plainTextWithEntities);
+  return plainText;
+};
+
+export const formatTime = (seconds: number, hrFormat = false): string => {
+  const minutes = Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, "0");
+  const secs = (seconds % 60).toString().padStart(2, "0");
+
+  if (hrFormat) {
+    const hrs = Math.floor(seconds / 3600)
+      .toString()
+      .padStart(2, "0");
+    return `${hrs}:${minutes}:${secs}`;
+  }
+
+  return `${minutes}:${secs}`;
+};
+
+export const toIsoDateTime = (dateTimeString: Date): string => {
+  const year = dateTimeString.getFullYear();
+  const month = (dateTimeString.getMonth() + 1).toString().padStart(2, "0");
+  const dateOfMonth = dateTimeString.getDate().toString().padStart(2, "0");
+  const hour = dateTimeString.getHours().toString().padStart(2, "0");
+  const minute = dateTimeString.getMinutes().toString().padStart(2, "0");
+
+  return `${year}-${month}-${dateOfMonth}T${hour}:${minute}:00.000`;
+};
+
+export const formatCurrency = (
+  value: string,
+  hidden?: boolean,
+  code = "PHP"
+): string => {
+  if (!value || value.trim() === "") return "-";
+
+  // Keep digits and the first decimal point only
+  const cleaned = value
+    .replace(/[^\d.]/g, "")
+    .replace(/^([^.]*)\.(.*)\./, "$1.$2");
+  const numeric = parseFloat(cleaned) || 0;
+
+  const formatted = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: code || "PHP",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+    .format(numeric)
+    // add space between the currency and amount
+    .replace(/([^\d.,]+)/, "$1 ");
+
+  return hidden ? formatted.replace(/[\d,.]/g, "*") : formatted;
+};
+
+export const formatDynamicCurrency = (
+  raw: string | number | null | undefined,
+  defaultCode = "PHP"
+): string => {
+  if (raw === null || raw === undefined || String(raw).trim() === "")
+    return "-";
+
+  let str = String(raw).trim();
+
+  // Detect 3-letter currency code at the start (USD, PHP, etc.)
+  const codeMatch = str.match(/^([A-Za-z]{3})/);
+  const symbolMatch = str.match(/^([^\d.-]+)/);
+
+  let code: string | null = null;
+  let symbol: string | null = null;
+
+  if (codeMatch) {
+    code = codeMatch[1].toUpperCase();
+    str = str.slice(3).trim(); // remove code from string
+  } else if (symbolMatch) {
+    symbol = symbolMatch[0].trim();
+    str = str.slice(symbol.length).trim(); // remove symbol from string
+  } else {
+    code = defaultCode;
+  }
+
+  // Remove commas for parsing
+  str = str.replace(/,/g, "");
+
+  const numeric = parseFloat(str);
+  if (isNaN(numeric)) return "-";
+
+  // If there is a symbol, preserve it with a space
+  if (symbol) {
+    return `${symbol} ${numeric.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })}`;
+  }
+
+  // If there is a code (or default code), use formatCurrency to convert to symbol
+  if (code) {
+    return formatCurrency(String(numeric), false, code);
+  }
+
+  return "-"; // fallback
 };
 
 export const maskEmail = (email: string): string => {
@@ -278,7 +320,8 @@ export const formatPhicNumber = (idNo: string) => {
 export const formatTINnumber = (idNo: string) => {
   if (!idNo || idNo.trim() === "") return "N/A";
 
-  if (!/^\d+$/.test(idNo) || idNo.length < 9 || idNo.length > 12) return "Invalid TIN";
+  if (!/^\d+$/.test(idNo) || idNo.length < 9 || idNo.length > 12)
+    return "Invalid TIN";
 
   return idNo.match(/.{1,3}/g)?.join("-") ?? idNo;
 };
@@ -303,28 +346,6 @@ export const formatContactNumber = (contactNumber: string) => {
   return contactNumber.startsWith("0")
     ? `+63${contactNumber.slice(1)}`
     : `+63${contactNumber}`;
-};
-
-export const copyToClipboard = (text: string) => {
-  if (navigator.clipboard?.writeText && window.isSecureContext) {
-    return navigator.clipboard.writeText(text);
-  }
-
-  const textarea = Object.assign(document.createElement("textarea"), {
-    value: text,
-    style: "position:fixed;opacity:0;",
-  });
-
-  document.body.appendChild(textarea);
-  textarea.select();
-
-  try {
-    document.execCommand("copy");
-  } catch (err) {
-    console.error("Clipboard fallback failed", err);
-  }
-
-  document.body.removeChild(textarea);
 };
 
 export const maskNumber = (text?: string): string => {
@@ -384,13 +405,54 @@ export const formatCardNumberSpace = (cardNumber: string): string => {
   return cleaned.replace(/(\d{4})(?=\d)/g, "$1 ").trim();
 };
 
-export const formatFileSize = (sizeInBytes: number): string => {
-  if (sizeInBytes >= 1024 * 1024) {
-    return `${(sizeInBytes / (1024 * 1024)).toFixed(2)} MB`;
-  } else if (sizeInBytes >= 1024) {
-    return `${(sizeInBytes / 1024).toFixed(2)} KB`;
-  }
-  return `${sizeInBytes} B`;
+export const formatValidDate = (
+  date?: string | Date | null,
+  format = DEFAULT_DATE_FORMAT
+): string => {
+  return dayjs(date).isValid() || !isEmpty(date)
+    ? dayjs(date).format(format).toUpperCase()
+    : "-";
+};
+
+/**----------MAPPING RELATED----------*/
+
+export const getSearchDropdownValueMapper = (
+  genericObject: iGenericLookUpObj
+) => {
+  return {
+    value: genericObject.code,
+    key: genericObject.code,
+    label: genericObject.description,
+  } as iFormSearchDropdownProps;
+};
+
+/**----------VALIDATION RELATED----------*/
+
+export const emailValidation = (errMsg?: string) => {
+  return {
+    value: /^[A-Za-z0-9._-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+    message: errMsg || "Invalid email address", // custom error message
+  };
+};
+
+export const tinValidation = (errMsg?: string) => {
+  return {
+    //value: /^[0-9]{12}$/,
+    value: /^[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3}$/,
+    message: errMsg || "Invalid tax identification number.",
+  };
+};
+
+export const salaryValidation = (errMsg?: string) => {
+  return {
+    value: /^(\d{1,3})(?:,\d{3})*(?:\.\d{1,2})?$/,
+    message: errMsg || "Invalid salary.",
+  };
+};
+
+export const emailValidateChars = (value: string) => {
+  const repetitiveSpecialChars = /(\.\.|@@|__|--)/;
+  return !repetitiveSpecialChars.test(value) || "Invalid email address";
 };
 
 export const isControlKey = (e: React.KeyboardEvent): boolean => {
@@ -480,8 +542,49 @@ export const handlePasteAlphaNumericWithSymbols = (e: React.ClipboardEvent) => {
   }
 };
 
-export const isValidImageUrl = (url: string | undefined | null): boolean => {
-  if (!url) return false;
-  const cleanUrl = url.split("?")[0].toLowerCase();
-  return cleanUrl.endsWith(".jpg") || cleanUrl.endsWith(".jpeg") || cleanUrl.endsWith(".png");
+/**----------PARSING----------*/
+
+export const parseNumber = (value: string): number | null => {
+  const num = typeof value === "number" ? value : Number(value.trim());
+  return Number.isFinite(num) ? num : null;
+};
+
+/**----------OTHERS----------*/
+
+export const copyToClipboard = (text: string) => {
+  if (navigator.clipboard?.writeText && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  const textarea = Object.assign(document.createElement("textarea"), {
+    value: text,
+    style: "position:fixed;opacity:0;",
+  });
+
+  document.body.appendChild(textarea);
+  textarea.select();
+
+  try {
+    document.execCommand("copy");
+  } catch (err) {
+    console.error("Clipboard fallback failed", err);
+  }
+
+  document.body.removeChild(textarea);
+};
+
+/**----------PAYOR-RELATED----------*/
+export const payorConfigByCode = (code: string) => {
+  // Flag
+  const codes = Object.values(PAYORS).map((payor) => payor.code);
+  const isPayor = codes.includes(code.toUpperCase());
+
+  // CSS Class
+  const codeLowerCase = code.toLowerCase();
+  const payorCssClass = isPayor ? `payor ${codeLowerCase}` : "";
+
+  return {
+    isPayor,
+    cssClass: payorCssClass,
+  };
 };

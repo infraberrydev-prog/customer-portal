@@ -30,13 +30,13 @@
     min-width: 345px;
     min-height: 200px;
     .mdeflex-img-bg {
-      &.oona {
+      &.payor {
         width: 345px;
       }
     }
   }
 
-  &.oona {
+  &.payor {
     background: none;
   }
 
@@ -68,7 +68,7 @@
         max-width: 180px;
         font-weight: 400;
         font-size: 12px;
-        &.oona {
+        &.payor {
           text-overflow: ellipsis;
           text-wrap: nowrap;
           overflow: hidden;
@@ -81,7 +81,7 @@
     font-size: 16px;
     font-weight: 600;
     margin-bottom: 8px;
-    &.oona {
+    &.payor {
       color: #21272a;
     }
   }
@@ -95,10 +95,10 @@
     border-radius: 20px;
     box-shadow: -3.27px -3.27px 0.55px 0px #0000001a inset,
       3.27px 4.37px 0.55px 0px #ffffff66 inset;
-    &.oona {
+    &.payor.oona {
       width: 400px;
     }
-    &.demo {
+    &.payor:not(.oona) {
       object-fit: cover;
     }
   }
@@ -136,14 +136,14 @@
         object-fit: contain;
         object-position: left;
       }
-      &.oona {
+      &.payor.oona {
         width: 250px;
         &::part(image) {
           max-width: none;
           padding-left: 148px;
         }
       }
-      &.demo {
+      &.payor:not(.oona) {
         z-index: 2;
         .mdeflex-img-company.demo {
           width: 132px;
@@ -165,9 +165,9 @@
     right: 0;
     height: 100%;
     width: 80%;
-    opacity: 0.1;
-    &.mniDefault {
-      opacity: 1;
+    opacity: 1;
+    &.transparent {
+      opacity: 0.1;
     }
   }
 }

@@ -7,26 +7,29 @@ import { MediflexWatermark, MedilinkSmallLogo } from "assets/index";
 import { isEmpty } from "lodash";
 import { isPlanCancelled } from "utils/lib/planUtils";
 import { PayorCard } from "pages/InApp/Home/EmployeeView/provider";
-import { formatCardNumber, formatToTitleCase, maskNumber } from "utils/lib/common";
+import {
+  formatCardNumber,
+  formatDynamicCurrency,
+  formatToTitleCase,
+  maskNumber,
+  payorConfigByCode,
+} from "utils/lib/common";
 import { KeyValuePair } from "pages/InApp/KonsultaProfile/KeyValuePair/KeyValuePair";
 import { DEFAULT_DATE_FORMAT } from "utils/lib/validations";
-import { IS_DEMO, APP_URL } from "types/Global/constants";
+import { APP_URL } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
 import { useBreakpoint } from "utils/global";
 
-const PayorCardView = ({
-  card,
-}:{
-  card: PayorCard,
-}) => {
+const PayorCardView = ({ card }: { card: PayorCard }) => {
   const [isVisible, setIsVisible] = useState(false);
   const breakpoint = useBreakpoint();
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
-  
+  const payorConfig = payorConfigByCode(card.idCardType);
+
   const frontView = (
     <>
       <div className={`mn-vcd-card-front ${breakpoint}`}>
@@ -76,9 +79,7 @@ const PayorCardView = ({
               size={200}
             ></QRCodeSVG>
           </div>
-          <IonLabel className="mn-vcd-title">
-            Member Information
-          </IonLabel>
+          <IonLabel className="mn-vcd-title">Member Information</IonLabel>
           <div className="mn-flex fields">
             <div className="col-6">
               <KeyValuePair keyText="Gender" value={card.gender || "--"} />
@@ -92,10 +93,8 @@ const PayorCardView = ({
           </div>
         </div>
         <div className="mn-vcd-body">
-          <IonLabel className="mn-vcd-title">
-            Benefits Information
-          </IonLabel>
-          {card.idCardType.toLowerCase() === "oona" || IS_DEMO ? (
+          <IonLabel className="mn-vcd-title">Benefits Information</IonLabel>
+          {payorConfig.isPayor ? (
             <>
               <div className="mn-flex wrap fields">
                 <KeyValuePair
@@ -151,7 +150,7 @@ const PayorCardView = ({
                 <div className={`col-6 ${breakpoint} max-coverage-limit`}>
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={card.maximumCoverageLimit ?? "-"}
+                    value={formatDynamicCurrency(card.maximumCoverageLimit)}
                   />
                 </div>
               </div>
@@ -237,11 +236,7 @@ const PayorCardView = ({
                 <div className="col-6">
                   <KeyValuePair
                     keyText="Maximum Coverage Limit"
-                    value={
-                      card.maximumCoverageLimit
-                        ? `${card.maximumCoverageLimit?.toString() ?? ""}`
-                        : "-"
-                    }
+                    value={formatDynamicCurrency(card?.maximumCoverageLimit)}
                   />
                 </div>
               </div>
@@ -262,10 +257,9 @@ const PayorCardView = ({
                     keyText="Organization Name"
                     className="no-ellipsis"
                     value={
-                      card.accountType === "Principal" 
+                      card.accountType === "Principal"
                         ? card.nameOnCard
-                        : card.principalName
-                      || "-"
+                        : card.principalName || "-"
                     }
                   />
                 </div>

@@ -417,20 +417,35 @@ export const MEMBER_PLAN_STATUS: Record<string, MemberPlanStatusType> = {
   EXPIRED: "E", // Not official status from DB (used in order to group the plans based on their status)
 };
 
-export const IS_DEMO =
-  import.meta.env.VITE_APP_IS_DEMO === "true" ? true : false;
+export const APP_URL = import.meta.env.VITE_APP_URL;
 
-export const IS_DEMO_HAS_CODE =
-  import.meta.env.VITE_APP_IS_DEMO_WITH_PAYOR_CODE === "true" ? true : false;
+// Subdomain
+export const PAYORS: Record<string, iGenericLookUpObj<string>> = {
+  oona: {
+    code: "OONA",
+    description: "OONA",
+  },
+  aia: {
+    code: "AIA",
+    description: "AIA",
+  },
+  "sunlife-grepa-financials": {
+    code: "SUNLIFE",
+    description: "SUNLIFE",
+  },
+  manulife: {
+    code: "MANULIFE",
+    description: "MANULIFE",
+  },
+  "pacific-cross": {
+    code: "PCROSS",
+    description: "PCROSS",
+  },
+};
 
-export const DEMO_LOGO = 
-  import.meta.env.VITE_APP_DEMO_LOGO;
+export const SUBDOMAINS: Record<string, iGenericLookUpObj<string>> = {
+  ...PAYORS,
+};
 
-export const DEMO_THUMBNAIL = 
-  import.meta.env.VITE_APP_DEMO_THUMBNAIL;
-
-export const DEMO_PAYOR_NAME =
-  import.meta.env.VITE_APP_DEMO_PAYOR_NAME;
-
-export const APP_URL = 
-  import.meta.env.VITE_APP_URL;
+// Debugging
+export const DEBUG_SUBDOMAIN = import.meta.env.VITE_DEBUG_SUBDOMAIN;

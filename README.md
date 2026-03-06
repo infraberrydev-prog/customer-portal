@@ -194,11 +194,13 @@ Ex: “mn-primary-button”, “mn-statuses”
 If there are any new digital card to be rendered, the following should be revised:
 
 1. EmployeeView/provider.ts --> to declare new card type (in interface StackCard) and setup proper mapping based on API
-2. EmployeeView.tsx & PayorView.tsx --> include new card type on "stackCards"
-3. RenderCard.tsx --> to display image of the card (automatically displays on MNStackCards and IdWidget)
-4. MNViewCardDetails.tsx --> to display details of the card (automatically displays on MNStackCards and IdWidget)
-5. (If the card will be included in Linked IDs list) VerifiedIds.tsx, DependentIds.tsx OR OtherIds.tsx --> inclusion of new const value of new card type, as well as adjustment on "formattedCards" and " displayCards"
-6. (If the card will be included in Linked IDs list) VerifiedIdsContainer.tsx, DependentIdsContainer.tsx OR OtherIds.tsx --> inclusion of new const container to display ID Widget details of new card type
+2. hook/useFetchNewCard.tsx --> setIdCards upon API call
+3. EmployeeView.tsx & PayorView.tsx --> call useFetchNewCard hook
+4. MNStackCard.tsx --> to declare new stype being consumed and passed to MNViewVCardDetails.tsx
+5. MNViewCardDetails.tsx --> to display details of the card (automatically displays on MNStackCards and IdWidget)
+6. RenderCard.tsx --> to display image of the card (automatically displays on MNStackCards and IdWidget)
+7. (If the card will be included in Linked IDs list) VerifiedIds.tsx, DependentIds.tsx OR OtherIds.tsx --> inclusion of new const value of new card type, as well as adjustment on "formattedCards" and " displayCards"
+8. (If the card will be included in Linked IDs list) VerifiedIdsContainer.tsx, DependentIdsContainer.tsx OR OtherIds.tsx --> inclusion of new const container to display ID Widget details of new card type
 
 For example:
 
@@ -226,35 +228,28 @@ For example:
     })) as NewCard[] || [];
   }
 ```
-2. EmployeeView.tsx (and apply similarly to PayorView.tsx)
+2. useFetchNewCard.tsx
 ```
-  ...
-  const { respNewCard, refetchRespNewCard } = useFetchNewCard();    // create separate hook for API call
-  ...
-  useEffect(() => {
-    const newCard = respNewCard && respNewCard.data || [];            // sample API response
-    ...
-    // revise fullStack ONLY if the new card type should be shown in the home page stack
-    const fullStack: StackCards = {
-      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
-      memberCards: memberCardData,
-      dependentCards: {} as MemberCards,
-      otherCards: otherCardsData(others) || [],
-      newCards: newCardData(newCard) || [],       // render new card component to stack
-    };
-    // revise idCards
-    const idCards: StackCards = {
-      referralCards: referralCardsData(referral, (mediflex as iMediflexIdInfo[])[0]?.personalInfo?.nameOnCard || "") || [],
-      memberCards: memberCardData,
-      dependentCards: memberCardDependentsData,
-      otherCards: otherCardsData(others) || [],
-      newCards: newCardData(newCard) || [],       // render new card component for consumption on other pages
-    };
-    ...
-  })
+  // note: New file for API call
+  export const useFetchNewCard = () => {
+    const {...} = useQuery({
+      queryKey: ...,
+      queryFn: async () => {
+        const response = await ...
+        if (response) {
+          setIdCards({
+            newCards: response.data || [],
+          });
+          return response;
+        }
+      },
+      ...
+    });
+  }
 
 ```
-3. MNStackCard.tsx
+3. EmployeeView.tsx & PayorView.tsx --> call useFetchNewCard api (refetch, imitate known behavior)
+4. MNStackCard.tsx
 ```
   // add new type to CardTypes
   export type CardTypes = "MemberCard" | "DependentCard" | "OtherCard" | "ReferralCard" | "NewCard";
@@ -269,7 +264,7 @@ For example:
     ...newCards,      // render new cards to stack
   ];
 ```
-4. MNViewCardDetails.tsx
+5. MNViewCardDetails.tsx
 ```
   // revise "formattedCards" --> placement matters
   const formattedCards = [
@@ -283,7 +278,7 @@ For example:
   ];
   // revise "displayCard" based on how the card details should appear once clicked, it can either be: (1) similar to "MemberCard" or "ReferralCard" that makes use of a separate component to render the details, or (2) similar to "OtherCard" that create an image component of the card instead
 ```
-5. RenderCard.tsx
+6. RenderCard.tsx
 ```
   // revise interface
   export interface RenderCardImageParams {
@@ -298,8 +293,8 @@ For example:
 
 (If the card will be included in Linked IDs list)
 
-6. VerifiedIds.tsx, DependentIds.tsx OR OtherIds.tsx --> inclusion of new const value of new card type, as well as adjustment on "formattedCards" and " displayCards"
-7. VerifiedIdsContainer.tsx, DependentIdsContainer.tsx OR OtherIds.tsx --> inclusion of new const container to display ID Widget details of new card type
+7. VerifiedIds.tsx, DependentIds.tsx OR OtherIds.tsx --> inclusion of new const value of new card type, as well as adjustment on "formattedCards" and " displayCards"
+8. VerifiedIdsContainer.tsx, DependentIdsContainer.tsx OR OtherIds.tsx --> inclusion of new const container to display ID Widget details of new card type
 
 **Git + Development Flow:**
 

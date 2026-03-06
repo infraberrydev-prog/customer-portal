@@ -4,13 +4,12 @@ import { MNIWatermark, CardLogo } from "assets";
 // import mediflexCard from "assets/banners/mediflexCard.png";
 // import oonaCard from "assets/banners/oonaCard.png";
 import { useWindowSize } from "react-use";
-import { useBreakpoint } from "../../../../../utils/global";
+import { DEFAULT_WATERMARK, useBreakpoint } from "utils/global";
 import { useAuthStore } from "stores/global/auth";
 import { includes } from "lodash";
-import { formatCardNumberSpace } from "utils/lib/common";
+import { formatCardNumberSpace, payorConfigByCode } from "utils/lib/common";
 import { MemberDataForm } from "./provider";
 import isEmpty from "lodash/isEmpty";
-import { IS_DEMO } from "types/Global/constants";
 
 const MemberCard = ({
   data,
@@ -32,22 +31,22 @@ const MemberCard = ({
   //     : "";
   // };
 
+  const payorConfig = payorConfigByCode(type ?? "");
+
   return (
     <div
-      className={`mediflex-card-content ${breakpoint} ${mode} ${
-        type === "OONA" ? "isOona" : ""
-      }`}
+      className={`mediflex-card-content ${breakpoint} ${mode} ${payorConfig.cssClass}`}
     >
       <IonImg
-        className={`mdeflex-img-bg ${type === "OONA" ? "isOona" : ""}`}
+        className={`mdeflex-img-bg ${payorConfig.cssClass}`}
         src={data.cardBackground}
       />
 
       <div
         className={
-          type === "OONA"
+          payorConfig.isPayor
             ? `mdeflex-img-company-container ${
-                IS_DEMO ? "demo" : "oona"
+                payorConfig.cssClass
               } ${breakpoint} ${isSmallDevice && "isSmallDevice"}`
             : `mdeflex-img-company-container ${breakpoint}`
         }
@@ -55,12 +54,10 @@ const MemberCard = ({
         {data.cardLogo && !isEmpty(data.cardLogo) && (
           <IonImg
             className={
-              type === "OONA"
-                ? `mdeflex-img-company ${
-                    IS_DEMO ? "demo" : "oona"
-                  } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : IS_DEMO && type !== "mediflex"
-                ? "demo"
+              payorConfig.isPayor
+                ? `mdeflex-img-company ${payorConfig.cssClass} ${breakpoint} ${
+                    isSmallestDevice && "isSmallestDevice"
+                  }`
                 : `mdeflex-img-company ${breakpoint}`
             }
             src={data.cardLogo}
@@ -72,23 +69,27 @@ const MemberCard = ({
         {authUser &&
         authUser.account &&
         includes(authUser.account.name.toLowerCase(), "medilink") ? (
-          <MNIWatermark className="mdeflex-img-company-watermark mniDefault" />
+          <MNIWatermark className="mdeflex-img-company-watermark" />
         ) : data.cardWatermark && !isEmpty(data.cardWatermark) ? (
-          type !== "OONA" && (
+          !payorConfig.isPayor && (
             <IonImg
-              className="mdeflex-img-company-watermark"
+              className={`mdeflex-img-company-watermark ${
+                data.cardWatermark.includes(DEFAULT_WATERMARK)
+                  ? "transparent"
+                  : ""
+              }`}
               src={data.cardWatermark}
             />
           )
         ) : data.cardLogo && !isEmpty(data.cardLogo) ? (
-          type !== "OONA" && (
+          !payorConfig.isPayor && (
             <IonImg
               className="mdeflex-img-company-watermark"
               src={data.cardLogo}
             />
           )
         ) : (
-          type !== "OONA" && (
+          !payorConfig.isPayor && (
             <CardLogo className="mdeflex-img-company-watermark placeholder" />
           )
         )}
@@ -96,9 +97,7 @@ const MemberCard = ({
 
       <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
-          <IonLabel
-            className={type === "OONA" ? "member-id oona" : "member-id"}
-          >
+          <IonLabel className={`member-id ${payorConfig.cssClass}`}>
             {data.cardNumber ? formatCardNumberSpace(data.cardNumber) : "-"}
           </IonLabel>
           <IonLabel className="member-id-name">
@@ -112,16 +111,14 @@ const MemberCard = ({
             {data.nameOnCard?.toUpperCase()}
           </IonLabel>
         </div>
-        {type !== "OONA" && !IS_DEMO && (
+        {!payorConfig.isPayor && (
           <IonLabel className="member-id-company-name">
             {data && data.employmentCompany ? data.employmentCompany : ""}
           </IonLabel>
         )}
-        {(type === "OONA" || IS_DEMO) && data?.principalName && (
+        {payorConfig.isPayor && data?.principalName && (
           <IonLabel
-            className={`member-id-company-name principal ${
-              type === "OONA" || IS_DEMO ? "oona" : ""
-            }`}
+            className={`member-id-company-name principal ${payorConfig.cssClass}`}
           >
             {`PRINCIPAL: ${data?.principalName?.toUpperCase() ?? "-"}`}
           </IonLabel>

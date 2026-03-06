@@ -1,14 +1,13 @@
 import "./DependentMemberCard.scss";
 import { IonLabel, IonImg } from "@ionic/react";
 import { CardLogo } from "assets/index";
-import { formatCardNumberSpace } from "utils/lib/common";
+import { formatCardNumberSpace, payorConfigByCode } from "utils/lib/common";
 import { isEmpty } from "lodash";
 import { useWindowSize } from "react-use";
-import { useBreakpoint } from "utils/global";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { IS_DEMO } from "types/Global/constants";
+import { DEFAULT_WATERMARK, useBreakpoint } from "utils/global";
 import mediflexCard from "assets/banners/mediflexCard.png";
 import oonaCard from "assets/banners/oonaCard.png";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 export interface iDependentMemberCardProps {
   account_number: string;
@@ -40,11 +39,11 @@ const DependentMemberCard = ({
 }: {
   dependentData: iDependentMemberCardProps;
 }) => {
+  const { validSubDomain } = useSubdomainValidator();
   const breakpoint = useBreakpoint();
-  const { isOona } = useSubdomainStore();
   const { width } = useWindowSize();
   const isSmallestDevice = width == 360;
-  
+
   const maskNumber = (text: string) => {
     return text.replace(
       /(\d{4})[- ]?(\d{4})[- ]?(\d{4})[- ]?/,
@@ -52,29 +51,19 @@ const DependentMemberCard = ({
     );
   };
 
+  const payorConfig = payorConfigByCode(dependentData?.type ?? "");
+
   return (
     <div
-      className={`member-card-content ${breakpoint} ${
-        dependentData.type === "OONA" && "oona"
-      }`}
+      className={`member-card-content ${breakpoint} ${payorConfig.cssClass}`}
     >
       <IonImg
-        className={
-          dependentData.type === "OONA"
-            ? `mdeflex-img-bg ${IS_DEMO ? "demo" : "oona"}`
-            : `mdeflex-img-bg ${IS_DEMO ? "demo" : ""}`
-        }
+        className={`mdeflex-img-bg ${payorConfig.cssClass}`}
         src={
-          dependentData.type === "OONA"
-            ? IS_DEMO
-              ? dependentData.cardBackground
-                ? dependentData.cardBackground
-                : oonaCard
-              : oonaCard
-            : IS_DEMO
+          dependentData.cardBackground
             ? dependentData.cardBackground
-              ? dependentData.cardBackground
-              : mediflexCard
+            : dependentData.type === "OONA"
+            ? oonaCard
             : mediflexCard
         }
       />
@@ -82,12 +71,10 @@ const DependentMemberCard = ({
         {dependentData.cardLogo && !isEmpty(dependentData.cardLogo) && (
           <IonImg
             className={
-              dependentData.type === "OONA"
-                ? `mdeflex-img-company ${
-                    IS_DEMO ? "demo" : "oona"
-                  } ${breakpoint} ${isSmallestDevice && "isSmallestDevice"}`
-                : IS_DEMO && dependentData.type !== "mediflex"
-                ? "demo"
+              payorConfig.isPayor
+                ? `mdeflex-img-company ${payorConfig.cssClass} ${breakpoint} ${
+                    isSmallestDevice && "isSmallestDevice"
+                  }`
                 : `mdeflex-img-company ${breakpoint}`
             }
             src={dependentData.cardLogo}
@@ -97,27 +84,24 @@ const DependentMemberCard = ({
 
       <div className="mdeflex-img-company-container-watermark">
         {dependentData && dependentData.watermarkLogoUrl
-          ? dependentData.type !== "OONA" && (
+          ? !payorConfig.isPayor && (
               <IonImg
-                className="mdeflex-img-company-watermark"
+                className={`mdeflex-img-company-watermark ${
+                  dependentData.watermarkLogoUrl.includes(DEFAULT_WATERMARK)
+                    ? "transparent"
+                    : ""
+                }`}
                 src={dependentData.watermarkLogoUrl}
               />
             )
-          : dependentData.type !== "OONA" &&
-            !IS_DEMO && (
+          : !payorConfig.isPayor && (
               <CardLogo className="mdeflex-img-company-watermark placeholder" />
             )}
       </div>
       <div className="copy-member-id-card-info">
         <div className="copy-member-cntnr">
-          <IonLabel
-            className={
-              dependentData.type === "OONA"
-                ? "copy-member-id oona"
-                : "copy-member-id"
-            }
-          >
-            {isOona
+          <IonLabel className={`copy-member-id ${payorConfig.cssClass}`}>
+            {validSubDomain
               ? formatCardNumberSpace(String(dependentData?.card_number))
               : maskNumber(String(dependentData?.card_number))}
           </IonLabel>
@@ -126,13 +110,11 @@ const DependentMemberCard = ({
           </IonLabel>
         </div>
         <IonLabel className="copy-member-id-name mn-ellipsis">
-          {dependentData.type === "OONA" ? "" : dependentData?.accountName}
+          {payorConfig.isPayor ? "" : dependentData?.accountName}
         </IonLabel>
-        {dependentData.type === "OONA" && (
+        {payorConfig.isPayor && (
           <IonLabel
-            className={`copy-member-id-name mn-ellipsis principal ${
-              dependentData.type === "OONA" ? "oona" : ""
-            }`}
+            className={`copy-member-id-name mn-ellipsis principal ${payorConfig.cssClass}`}
           >
             {`PRINCIPAL: ${dependentData.principalName?.toUpperCase()}`}
           </IonLabel>

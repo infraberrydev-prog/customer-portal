@@ -9,7 +9,9 @@ import {
   IonPage,
   IonSpinner,
 } from "@ionic/react";
-import DependentMemberCard, { iDependentMemberCardProps } from "./DependentMemberCard/DependentMemberCard";
+import DependentMemberCard, {
+  iDependentMemberCardProps,
+} from "./DependentMemberCard/DependentMemberCard";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { MedilinkSmallLogo, MediflexWatermark } from "assets/index";
 import { eyeOffOutline, eyeOutline, personCircleOutline } from "ionicons/icons";
@@ -30,10 +32,11 @@ import {
   maskNumber,
   formatCardNumber,
   formatToTitleCase,
+  formatDynamicCurrency,
+  payorConfigByCode,
 } from "../../../utils/lib/common";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
-import { IS_DEMO } from "types/Global/constants";
 
 interface iMemberIdFullDetailsProps {}
 
@@ -43,8 +46,9 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
   const { dependentToken } = useParams();
   const [isVerified, setIsVerified] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  const [dependentData, setDependentData] = useState<iDependentMemberCardProps | null>(null);
-  
+  const [dependentData, setDependentData] =
+    useState<iDependentMemberCardProps | null>(null);
+
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
@@ -110,247 +114,241 @@ const MemberIdFullDetails: FC<iMemberIdFullDetailsProps> = () => {
     },
   });
 
+  const payorConfig = payorConfigByCode(dependentData?.type ?? "");
+
   const renderCardDetails = useMemo(() => {
     return (
       <>
-      {isLoading && (
-        <div className="dc-content-loading">
-          <IonSpinner color="primary" />
-        </div>
-      )}
-      {isError ? (
-        <>Not Allowed</>
-      ) : (
-        !isLoading && (
-          <>
-          {isVerified ? (
-            <div className="digital-id-container">
-              <div className="digital-id-card">
-                <IonLabel className="title-label">Digital ID</IonLabel>
-                {dependentData && (
-                  <DependentMemberCard dependentData={dependentData} />
-                )}
-              </div>
-              <div className={`digital-id-details ${breakpoint}`}>
-                <IonLabel className="title-label">
-                  Digital ID Details
-                </IonLabel>
-                <div className={`id-content ${breakpoint}`}>
-                  <div className={`mn-vmc-details-main-bg ${breakpoint}`}>
-                    <div className="mn-vmc-details-cntr id-details-content-container">
-                      <div className="mn-vmc-bg-pattern" />
-                      <div className="mn-vmc-details-header">
-                        <div className="photo-cntr">
-                          {/* TODO: Fetch dependentData?.faceUrl */}
-                          {dependentData?.faceUrl ? (
-                            <IonImg
-                              className="mn-vmc-img-photo"
-                              src={dependentData?.faceUrl}
-                            />
-                          ) : (
-                            <IonIcon
-                              icon={personCircleOutline}
-                              className="mn-vmc-img-photo"
-                              style={{ color: "#DCDEE2" }}
-                            />
-                          )}
-                          <MediflexWatermark className="mn-vmc-watermark" />
-                        </div>
-                        <div className="mn-vmc-card-info-content">
-                          <div className="mn-vmc-card-info">
-                            <div className="mn-vmc-personal-card-info">
-                              <IonLabel className="mn-full-vmc-member-name">
-                                {dependentData?.name}
-                              </IonLabel>
-                              <IonLabel className="mn-vmc-member-id">
-                                <span>
-                                  {isVisible
-                                    ? formatCardNumber(
-                                        dependentData?.card_number
-                                      )
-                                    : maskNumber(
-                                        String(dependentData?.card_number)
-                                      )}
-                                </span>
-
+        {isLoading && (
+          <div className="dc-content-loading">
+            <IonSpinner color="primary" />
+          </div>
+        )}
+        {isError ? (
+          <>Not Allowed</>
+        ) : (
+          !isLoading && (
+            <>
+              {isVerified ? (
+                <div className="digital-id-container">
+                  <div className="digital-id-card">
+                    <IonLabel className="title-label">Digital ID</IonLabel>
+                    {dependentData && (
+                      <DependentMemberCard dependentData={dependentData} />
+                    )}
+                  </div>
+                  <div className={`digital-id-details ${breakpoint}`}>
+                    <IonLabel className="title-label">
+                      Digital ID Details
+                    </IonLabel>
+                    <div className={`id-content ${breakpoint}`}>
+                      <div className={`mn-vmc-details-main-bg ${breakpoint}`}>
+                        <div className="mn-vmc-details-cntr id-details-content-container">
+                          <div className="mn-vmc-bg-pattern" />
+                          <div className="mn-vmc-details-header">
+                            <div className="photo-cntr">
+                              {/* TODO: Fetch dependentData?.faceUrl */}
+                              {dependentData?.faceUrl ? (
+                                <IonImg
+                                  className="mn-vmc-img-photo"
+                                  src={dependentData?.faceUrl}
+                                />
+                              ) : (
                                 <IonIcon
-                                  className="mn-vmc-member-eye-icon"
-                                  onClick={toggleVisibility}
-                                  icon={
-                                    isVisible ? eyeOutline : eyeOffOutline
+                                  icon={personCircleOutline}
+                                  className="mn-vmc-img-photo"
+                                  style={{ color: "#DCDEE2" }}
+                                />
+                              )}
+                              <MediflexWatermark className="mn-vmc-watermark" />
+                            </div>
+                            <div className="mn-vmc-card-info-content">
+                              <div className="mn-vmc-card-info">
+                                <div className="mn-vmc-personal-card-info">
+                                  <IonLabel className="mn-full-vmc-member-name">
+                                    {dependentData?.name}
+                                  </IonLabel>
+                                  <IonLabel className="mn-vmc-member-id">
+                                    <span>
+                                      {isVisible
+                                        ? formatCardNumber(
+                                            dependentData?.card_number
+                                          )
+                                        : maskNumber(
+                                            String(dependentData?.card_number)
+                                          )}
+                                    </span>
+
+                                    <IonIcon
+                                      className="mn-vmc-member-eye-icon"
+                                      onClick={toggleVisibility}
+                                      icon={
+                                        isVisible ? eyeOutline : eyeOffOutline
+                                      }
+                                    />
+                                  </IonLabel>
+                                  <IonLabel className="mn-vmc-member-id-label">
+                                    Card Number
+                                  </IonLabel>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="mn-vmc-details-body">
+                            <IonLabel className="mn-vmc-label bold">
+                              Benefits Information
+                            </IonLabel>
+                            <div className="mn-vmc-details-container">
+                              <div className="mn-flex wrap fields">
+                                <KeyValuePair
+                                  keyText={
+                                    payorConfig.isPayor
+                                      ? "Policy Number"
+                                      : "Account Number"
+                                  }
+                                  value={
+                                    payorConfig.isPayor
+                                      ? dependentData?.policyNumber || "-"
+                                      : dependentData?.account_number || "N/A"
                                   }
                                 />
-                              </IonLabel>
-                              <IonLabel className="mn-vmc-member-id-label">
-                                Card Number
-                              </IonLabel>
+                              </div>
+                              <div className="mn-flex wrap fields">
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Coverage Start Date"
+                                    value={
+                                      dependentData?.coverage_start_date ||
+                                      "N/A"
+                                    }
+                                  />
+                                </div>
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Coverage End Date"
+                                    value={
+                                      dependentData?.coverage_end_date || "N/A"
+                                    }
+                                  />
+                                </div>
+                              </div>
+                              <div className="mn-flex wrap fields">
+                                <div
+                                  className={
+                                    payorConfig.isPayor ? "col-12" : "col-6"
+                                  }
+                                >
+                                  <KeyValuePair
+                                    keyText={
+                                      payorConfig.isPayor ? "Plan" : "Plan Type"
+                                    }
+                                    value={
+                                      dependentData?.plan?.description || "N/A"
+                                    }
+                                  />
+                                </div>
+                                {!payorConfig.isPayor && (
+                                  <div className="col-6">
+                                    <KeyValuePair
+                                      keyText="Maximum Coverage Limit"
+                                      value={formatDynamicCurrency(
+                                        dependentData?.max_coverage_limit
+                                      )}
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                              {payorConfig.isPayor && (
+                                <div className="mn-flex wrap fields">
+                                  <KeyValuePair
+                                    keyText="Add-On"
+                                    value={dependentData?.plan?.addOn || "-"}
+                                  />
+                                </div>
+                              )}
+                              <div className="mn-flex wrap fields">
+                                <div className="col-6">
+                                  <KeyValuePair
+                                    keyText="Account Type"
+                                    value={dependentData?.account_type || "N/A"}
+                                  />
+                                </div>
+                                {!payorConfig.isPayor ? (
+                                  <div className="col-6">
+                                    <KeyValuePair
+                                      keyText="Relationship"
+                                      value={
+                                        dependentData?.relationship || "N/A"
+                                      }
+                                    />
+                                  </div>
+                                ) : (
+                                  <div className="col-6">
+                                    <KeyValuePair
+                                      keyText="Maximum Coverage Limit"
+                                      value={formatDynamicCurrency(
+                                        dependentData?.max_coverage_limit
+                                      )}
+                                    />
+                                  </div>
+                                )}
+                              </div>
+                              {payorConfig.isPayor && (
+                                <div className="mn-flex wrap fields">
+                                  <div className="col-6 no-ellipsis">
+                                    <KeyValuePair
+                                      keyText="Principal Account"
+                                      className="principal-name"
+                                      value={
+                                        formatToTitleCase(
+                                          dependentData?.principalName
+                                        ) || "N/A"
+                                      }
+                                    />
+                                  </div>
+                                  <div className="col-6">
+                                    <KeyValuePair
+                                      keyText="Relationship"
+                                      value={
+                                        dependentData?.relationship || "N/A"
+                                      }
+                                    />
+                                  </div>
+                                </div>
+                              )}
                             </div>
+                          </div>
+
+                          <div className="mn-vmc-details-footer">
+                            <MedilinkSmallLogo className="verified-icon" />
+                            <IonLabel className="mn-vmc-member-id-label">
+                              <span className="mn-vmc-label">Date Issued</span>
+                              {`${
+                                dependentData &&
+                                !isEmpty(dependentData?.dateIssued)
+                                  ? dayjs(dependentData?.dateIssued).format(
+                                      DEFAULT_DATE_FORMAT
+                                    )
+                                  : "-"
+                              }`}
+                            </IonLabel>
                           </div>
                         </div>
-                      </div>
-
-                      <div className="mn-vmc-details-body">
-                        <IonLabel className="mn-vmc-label bold">
-                          Benefits Information
-                        </IonLabel>
-                        <div className="mn-vmc-details-container">
-                          <div className="mn-flex wrap fields">
-                            <KeyValuePair
-                              keyText={
-                                dependentData?.type === "OONA" || IS_DEMO
-                                  ? "Policy Number"
-                                  : "Account Number"
-                              }
-                              value={
-                                dependentData?.type === "OONA" || IS_DEMO
-                                  ? dependentData?.policyNumber || "-"
-                                  : dependentData?.account_number || "N/A"
-                              }
-                            />
-                          </div>
-                          <div className="mn-flex wrap fields">
-                            <div className="col-6">
-                              <KeyValuePair
-                                keyText="Coverage Start Date"
-                                value={
-                                  dependentData?.coverage_start_date || "N/A"
-                                }
-                              />
-                            </div>
-                            <div className="col-6">
-                              <KeyValuePair
-                                keyText="Coverage End Date"
-                                value={
-                                  dependentData?.coverage_end_date || "N/A"
-                                }
-                              />
-                            </div>
-                          </div>
-                          <div className="mn-flex wrap fields">
-                            <div
-                              className={
-                                dependentData?.type === "OONA"
-                                  ? "col-12"
-                                  : "col-6"
-                              }
-                            >
-                              <KeyValuePair
-                                keyText={
-                                  dependentData?.type === "OONA"
-                                    ? "Plan"
-                                    : "Plan Type"
-                                }
-                                value={
-                                  dependentData?.plan?.description || "N/A"
-                                }
-                              />
-                            </div>
-                            {dependentData?.type !== "OONA" && (
-                              <div className="col-6">
-                                <KeyValuePair
-                                  keyText="Maximum Coverage Limit"
-                                  value={
-                                    dependentData?.max_coverage_limit !==
-                                      undefined &&
-                                    dependentData?.max_coverage_limit !== null
-                                      ? // TODO: PHILG-5225 - BE should give currency
-                                        dependentData.max_coverage_limit
-                                      : "N/A"
-                                  }
-                                />
-                              </div>
-                            )}
-                          </div>
-                          {dependentData?.type === "OONA" && (
-                            <div className="mn-flex wrap fields">
-                              <KeyValuePair
-                                keyText="Add-On"
-                                value={dependentData?.plan?.addOn || "-"}
-                              />
-                            </div>
-                          )}
-                          <div className="mn-flex wrap fields">
-                            <div className="col-6">
-                              <KeyValuePair
-                                keyText="Account Type"
-                                value={dependentData?.account_type || "N/A"}
-                              />
-                            </div>
-                            {dependentData?.type !== "OONA" ? (
-                              <div className="col-6">
-                                <KeyValuePair
-                                  keyText="Relationship"
-                                  value={dependentData?.relationship || "N/A"}
-                                />
-                              </div>
-                            ) : (
-                              <div className="col-6">
-                                <KeyValuePair
-                                  keyText="Maximum Coverage Limit"
-                                  value={
-                                    dependentData?.max_coverage_limit !==
-                                      undefined &&
-                                    dependentData?.max_coverage_limit !== null
-                                      ? dependentData.max_coverage_limit
-                                      : "N/A"
-                                  }
-                                />
-                              </div>
-                            )}
-                          </div>
-                          {dependentData?.type === "OONA" && (
-                            <div className="mn-flex wrap fields">
-                              <div className="col-6 no-ellipsis">
-                                <KeyValuePair
-                                  keyText="Principal Account"
-                                  className="principal-name"
-                                  value={
-                                    formatToTitleCase(
-                                      dependentData?.principalName
-                                    ) || "N/A"
-                                  }
-                                />
-                              </div>
-                              <div className="col-6">
-                                <KeyValuePair
-                                  keyText="Relationship"
-                                  value={dependentData?.relationship || "N/A"}
-                                />
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      <div className="mn-vmc-details-footer">
-                        <MedilinkSmallLogo className="verified-icon" />
-                        <IonLabel className="mn-vmc-member-id-label">
-                          <span className="mn-vmc-label">Date Issued</span>
-                          {`${
-                            dependentData &&
-                            !isEmpty(dependentData?.dateIssued)
-                              ? dayjs(dependentData?.dateIssued).format(
-                                  DEFAULT_DATE_FORMAT
-                                )
-                              : "-"
-                          }`}
-                        </IonLabel>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          ) : (
-            <MemberIdVerification
-              handleSubmitOTP={(dobCode) => {
-                birthdayValidationMutation.mutate(dobCode);
-              }}
-            />
-          )}
-          </>
-        )
-      )}
+              ) : (
+                <MemberIdVerification
+                  handleSubmitOTP={(dobCode) => {
+                    birthdayValidationMutation.mutate(dobCode);
+                  }}
+                />
+              )}
+            </>
+          )
+        )}
       </>
     );
   }, [isLoading, isError, error, isVerified, dependentData, isVisible]);

@@ -1,14 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
-import { getMemberLinkIdList, iLinkedIdListResponse } from "services/memberManagement";
+import { getMemberLinkIdList } from "services/memberManagement";
 import { isEmpty } from "lodash";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useAuthStore } from "stores/global/auth";
 import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
-import { otherCardsData, StackCards } from "pages/InApp/Home/EmployeeView/provider";
+import { OtherCards, otherCardsData } from "pages/InApp/Home/EmployeeView/provider";
 import { queryClient } from "routes/RouterQuery";
 
 export const useFetchLinkedIds = () => {
   const { authUser } = useAuthStore();
+  const { setIdCards } = useMemberCardStore();
 
   const {
     refetch: refetchMemberLinkedIdList,
@@ -26,6 +27,11 @@ export const useFetchLinkedIds = () => {
         pageNumber: 1,
         displayPerPage: 10,
       });
+      if (resp && resp.data) {
+        setIdCards({
+          otherCards: otherCardsData(resp.data) as OtherCards[] || [],
+        });
+      }
       return resp;
     },
     enabled: !isEmpty(authUser),
@@ -48,25 +54,15 @@ export const useFetchLinkedIds = () => {
 };
 
 export const useUpdateLinkedIds = () => {
-  const { idCards, setIdCards } = useMemberCardStore();
-  const { refetchMemberLinkedIdList } = useFetchLinkedIds();
+  const { refetchMemberLinkedIdList, isFetchingMemberLinkedIdList } = useFetchLinkedIds();
 
   const updateLinkedIds = async () => {
     queryClient.invalidateQueries({
       queryKey: ["GET_MEMBER_LINK_ID_LIST"],
     });
-
     const result = await refetchMemberLinkedIdList();
-    const fresh = result?.data?.data as iLinkedIdListResponse[];
-
-    const updatedIdCards: StackCards = {
-      ...idCards,
-      otherCards: otherCardsData(fresh) || [],
-    };
-
-    setIdCards(updatedIdCards);
-    return updatedIdCards;
+    return result;
   };
 
-  return { updateLinkedIds };
+  return { updateLinkedIds, isFetchingMemberLinkedIdList };
 }

@@ -35,16 +35,12 @@ import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
-import { 
+import {
   MemberCards,
-  otherCardsData, 
-  payorCardsData, 
-  payorCardsDependentData, 
-  // referralCardsData, 
-  StackCards 
+  // referralCardsData,
+  StackCards,
 } from "../EmployeeView/provider";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
-import { IS_DEMO } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
 import HomeBanner from "../EmployeeView/HomeBanner/HomeBanner";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
@@ -134,16 +130,12 @@ const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
 ];
 
 const PayorView = () => {
-  const {
-    authUser,
-    isPrincipalAccount,
-    isDependentAccount,
-    userAllowedUrls,
-  } = useAuthStore();
+  const { authUser, isPrincipalAccount, isDependentAccount, userAllowedUrls } =
+    useAuthStore();
   const { goTo } = useNavigateAnimation();
   const breakpoint = useBreakpoint();
   const { setRenderPage } = useIdWidgetStore();
-  const { idCards, setIdCards } = useMemberCardStore();
+  const { idCards } = useMemberCardStore();
   const { validSubDomain } = useSubdomainValidator();
   const { isOona } = useSubdomainStore();
   const { setHasLOACoverages } = useMemberCoverageStore();
@@ -175,9 +167,9 @@ const PayorView = () => {
   });
 
   const memberId = authUser?.profile?.id;
-  const { resDigitalId, refetchUserProfile } = useFetchDigitalIds();
-  const { dependentIds, refetchDependentIds } = useFetchDependentIds();
-  const { memberLinkedIdListData, refetchMemberLinkedIdList } = useFetchLinkedIds();
+  const { refetchUserProfile } = useFetchDigitalIds();
+  const { refetchDependentIds } = useFetchDependentIds();
+  const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
   useEffect(() => {
     if (!memberId) return;
@@ -191,38 +183,20 @@ const PayorView = () => {
   }, [memberId, idCards, isPrincipalAccount]);
 
   useEffect(() => {
-    const payors = resDigitalId && resDigitalId.payorId || [];
-    // const referral = resDigitalId && resDigitalId.authRepId || [];
-    const dependentPayor = dependentIds && dependentIds.payorId || [];
-    const others = memberLinkedIdListData && memberLinkedIdListData.data || [];
-
-    const memberCardData = {
-      mediflexCard: [],
-      payorCard: payorCardsData(payors) ?? [],
-    };
-
-    const memberCardDependentsData = {
-      mediflexCard: [],
-      payorCard: payorCardsDependentData(dependentPayor) ?? [],
-    };
+    if (!idCards?.memberCards) return;
 
     const fullStack: StackCards = {
-      // referralCards: referralCardsData(referral, payors[0]?.memberInfo?.nameOnCard || "") || [],
+      // referralCards: idCards.referralCards,
       referralCards: [],
-      memberCards: memberCardData,
+      memberCards: {
+        mediflexCard: [],
+        payorCard: idCards.memberCards.payorCard ?? [],
+      },
       dependentCards: {} as MemberCards,
-      otherCards: otherCardsData(others) || [],
+      otherCards: idCards.otherCards ?? [],
     };
-
-    const idCards: StackCards = {
-      // referralCards: referralCardsData(referral, payors[0]?.memberInfo?.nameOnCard || "") || [],
-      ...fullStack,
-      dependentCards: memberCardDependentsData || [],
-    };
-
     setStackCards(fullStack);
-    setIdCards(idCards);
-  }, [resDigitalId, dependentIds, memberLinkedIdListData]);
+  }, [idCards]);
 
   const { plansUnderWindowPeriod } = useWindowPeriodByAuth();
 
@@ -253,7 +227,7 @@ const PayorView = () => {
           </div>
           <div className="payor-options secondary mn-bd-color">
             {validSubDomain
-              ? isOona && !IS_DEMO
+              ? isOona
                 ? HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA.map((option, index) => {
                     const isDisabled = !userAllowedUrls.includes(option.url);
                     return (

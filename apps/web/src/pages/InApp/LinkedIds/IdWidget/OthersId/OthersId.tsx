@@ -1,6 +1,6 @@
 import "./OthersId.scss";
 import { useMemo, useEffect } from "react";
-import { IonLabel, IonIcon } from "@ionic/react";
+import { IonLabel, IonIcon, IonSpinner } from "@ionic/react";
 import { addOutline } from "ionicons/icons";
 import { NoIDsIcon } from "assets/index";
 import { AxiosError } from "axios";
@@ -35,7 +35,7 @@ const OtherIds = () => {
   const { authUser } = useAuthStore();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { setMemberEditIdDetails } = useMemberEditIdStore();
-  const { updateLinkedIds } = useUpdateLinkedIds();
+  const { updateLinkedIds, isFetchingMemberLinkedIdList } = useUpdateLinkedIds();
   const { setFormLoading } = useFormsStore();
   const { goTo } = useNavigateAnimation();
   const { idCards } = useMemberCardStore();
@@ -116,7 +116,7 @@ const OtherIds = () => {
         statusCode: number;
       };
       if (respError.statusCode === 440) {
-        showDialog({ 
+        showDialog({
           dialogComponent: 
             <WarningLogOut 
               title="Session Time Out"
@@ -156,7 +156,11 @@ const OtherIds = () => {
         )}
       </div>
       <div className={`other-ids-list ${breakpoint}`}>
-      {paginatedOtherIds.length > 0 ? (
+      {isFetchingMemberLinkedIdList ? 
+        <div className="center-spinner">
+          <IonSpinner color="primary" />
+        </div>
+      : paginatedOtherIds.length > 0 ? (
         paginatedOtherIds.map((card, index) => {
           const btns = [
             {

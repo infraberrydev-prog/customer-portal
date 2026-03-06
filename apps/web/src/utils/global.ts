@@ -119,3 +119,5 @@ export const LOGIN_ERRORS = {
   ACCOUNT_LOCKED:
     "Your account is temporarily locked due to multiple failed attempts. Please try again later.",
 };
+
+export const DEFAULT_WATERMARK = "card-logo-default.svg";
