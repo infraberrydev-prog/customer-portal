@@ -16,18 +16,16 @@ import { getBankDetailsByExternalId } from "services/loa-reimbursement/reimburse
 import { isEmpty } from "lodash";
 import { getPayorInfo } from "services/payors";
 import { useQuery } from "@tanstack/react-query";
+import { MemberDataForm, useMediflexData } from "pages/InApp/Home/EmployeeView/MemberCard/provider";
 import { formatToTitleCase } from "utils/lib/common";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { AxiosError } from "axios";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
-import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
 
 const ReimbursementConfirmDetails = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const breakpoint = useBreakpoint();
-  const isMobile = breakpoint !== "laptop";
   const { isDependentAccount, authUser, accountCode } = useAuthStore();
   // const { goTo } = useNavigateAnimation();
   const {
@@ -39,9 +37,10 @@ const ReimbursementConfirmDetails = ({
     setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
 
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
+  const memberData = useMediflexData() as MemberDataForm;
   const { showDialog } = useMNDialogStore();
-  const { idCards } = useMemberCardStore();
-  const payorData = idCards.memberCards.payorCard[0];
 
   const { 
     isError,
@@ -144,7 +143,7 @@ const ReimbursementConfirmDetails = ({
                   ? formatToTitleCase(
                       reimbursementConfirmDetailsInfo.requestor.name
                     )
-                  : formatToTitleCase(payorData.nameOnCard)}
+                  : formatToTitleCase(memberData.nameOnCard)}
               </IonLabel>
             </div>
           </div>

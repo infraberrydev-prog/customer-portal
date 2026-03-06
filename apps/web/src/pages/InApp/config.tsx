@@ -17,43 +17,14 @@ import ROUTES_URL from "../../routes/constants/routes";
 // https://medilinknetwork.atlassian.net/browse/PHILG-1347
 // TODO: change or transfer this in permission config
 
-// export const EMPLOYEE_ALLOWED_URLS = [
-//   ROUTES_URL.home.index,
-//   // ROUTES_URL.konsultaProfile.index,
-//   // ROUTES_URL.healthCredits.index,
-//   // ROUTES_URL.healthGoals.index,
-//   // ROUTES_URL.healthGoals.addHealthGoal,
-//   // ROUTES_URL.healthGoals.viewHealthGoal, // static for now
-//   // ROUTES_URL.products.index,
-//   ROUTES_URL.memberLinkedIds.index,
-//   ROUTES_URL.memberLinkedIds.linkAnId,
-//   ROUTES_URL.memberLinkedIds.editAnId,
-//   ROUTES_URL.memberLinkedIds.verifyAnId,
-//   ROUTES_URL.profile.index,
-//   ROUTES_URL.member.index,
-//   ROUTES_URL.member.certificate,
-//   // ROUTES_URL.loa.request,
-//   // ROUTES_URL.loa.view,
-//   // ROUTES_URL.loa.viewDetails,
-//   // ROUTES_URL.reimbursement.request,
-//   // ROUTES_URL.reimbursement.viewDetails,
-//   ROUTES_URL.shop.index,
-//   ROUTES_URL.shop.viewBrand,
-//   ROUTES_URL.shop.viewProduct,
-//   ROUTES_URL.shop.bag,
-//   ROUTES_URL.shop.historyViewDetails,
-//   ROUTES_URL.shop.transactionDetails,
-//   ROUTES_URL.shop.checkout,
-//   ROUTES_URL.shop.paymentSuccess,
-//   // Purchases
-//   ROUTES_URL.purchases.index,
-//   ROUTES_URL.purchases.active,
-//   ROUTES_URL.purchases.expired,
-//   ROUTES_URL.purchases.viewPurchase,
-// ];
-
 export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.home.index,
+  // ROUTES_URL.konsultaProfile.index,
+  // ROUTES_URL.healthCredits.index,
+  // ROUTES_URL.healthGoals.index,
+  // ROUTES_URL.healthGoals.addHealthGoal,
+  // ROUTES_URL.healthGoals.viewHealthGoal, // static for now
+  // ROUTES_URL.products.index,
   ROUTES_URL.memberLinkedIds.index,
   ROUTES_URL.memberLinkedIds.linkAnId,
   ROUTES_URL.memberLinkedIds.editAnId,
@@ -61,10 +32,19 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.profile.index,
   ROUTES_URL.member.index,
   ROUTES_URL.member.certificate,
-  ROUTES_URL.purchases.index,
-  ROUTES_URL.purchases.active,
-  ROUTES_URL.purchases.expired,
-  ROUTES_URL.purchases.viewPurchase,
+  // ROUTES_URL.loa.request,
+  // ROUTES_URL.loa.view,
+  // ROUTES_URL.loa.viewDetails,
+  // ROUTES_URL.reimbursement.request,
+  // ROUTES_URL.reimbursement.viewDetails,
+  ROUTES_URL.shop.index,
+  ROUTES_URL.shop.viewBrand,
+  ROUTES_URL.shop.viewProduct,
+  ROUTES_URL.shop.bag,
+  ROUTES_URL.shop.historyViewDetails,
+  ROUTES_URL.shop.transactionDetails,
+  ROUTES_URL.shop.checkout,
+  ROUTES_URL.shop.paymentSuccess,
 ];
 
 export const EMPLOYEE_NAV_ITEMS = [

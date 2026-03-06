@@ -1,4 +1,3 @@
-import "./InApp.scss";
 import React, {
   FC,
   memo,
@@ -6,28 +5,29 @@ import React, {
   useEffect,
   useRef,
 } from "react";
-import { IonContent, IonPage } from "@ionic/react";
-import { getACLListByPlan } from "utils/lib/planUtils";
-import { getEmployeeAllowedUrls } from "utils/hooks/useEmployeeAllowedUrls";
-import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
-import { useMemberCoverageStore } from "stores/global/memberCoverages";
-import { useMNSideMenuStore } from "components/MNSideMenu/store";
-import { usePageStore } from "stores/global/page";
-import { usePlanStatus } from "utils/hooks/usePlanStatus";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import MNDesktopLayout from "components/MNDesktopLayout/MNDesktopLayout";
 import { MNDialog } from "components/MNDialog/MNDialog";
+import { IonContent, IonPage } from "@ionic/react";
+import { usePageStore } from "stores/global/page";
+
+import "./InApp.scss";
+import { useMNSideMenuStore } from "components/MNSideMenu/store";
 import {
+  EMPLOYEE_ALLOWED_URLS,
   EMPLOYEE_NAV_ITEMS,
   PAYOR_ALLOWED_URLS,
   PAYOR_NAV_ITEMS,
 } from "./config";
-import { MEMBER_PLAN_STATUS } from "types/Global/constants";
-import ROUTES_URL from "routes/constants/routes";
+import { useAuthStore } from "stores/global/auth";
 import MNMobileLayout from "components/MNMobileLayout/MNMobileLayout";
 import MNMobileSideMenu from "components/MNSideMenu/mobile/MNMobileSideMenu";
-import MNDesktopLayout from "components/MNDesktopLayout/MNDesktopLayout";
-
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { usePlanStatus } from "utils/hooks/usePlanStatus";
+import { MEMBER_PLAN_STATUS } from "types/Global/constants";
+import { getACLListByPlan } from "utils/lib/planUtils";
+import { useMemberCoverageStore } from "stores/global/memberCoverages";
+import ROUTES_URL from "routes/constants/routes";
 interface iInApp {
   children: React.ReactNode;
 }
@@ -42,8 +42,6 @@ const InApp: FC<iInApp> = ({ children }) => {
     setIsDependentAccount,
     setIsPrincipalAccount,
     isPayor,
-    authUser, 
-    setUserAllowedUrls,
   } = useAuthStore();
   const { validSubDomain } = useSubdomainValidator();
   const {
@@ -76,6 +74,7 @@ const InApp: FC<iInApp> = ({ children }) => {
   // }, shallow);
 
   const { setSideMenuItems } = useMNSideMenuStore();
+  const { setUserAllowedUrls } = useAuthStore();
 
   const scrollToTop = () => {
     if (contentRef.current) {
@@ -124,7 +123,6 @@ const InApp: FC<iInApp> = ({ children }) => {
       (url) => excludedUrlsByPlanStatus.includes(url),
       (url) => excludedUrlsByCoverages.includes(url),
     ];
-    const allowedUrls = getEmployeeAllowedUrls(authUser?.canRefer ?? false);
 
     setSideMenuItems(
       isPayor
@@ -142,7 +140,7 @@ const InApp: FC<iInApp> = ({ children }) => {
         ? PAYOR_ALLOWED_URLS.filter(
             (item) => !notAllowedUrlsCheckers.some((check) => check(item))
           )
-        : allowedUrls
+        : EMPLOYEE_ALLOWED_URLS
     );
   }, [
     isPayor,

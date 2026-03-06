@@ -30,17 +30,17 @@
       font-size: 16px;
       font-weight: 400;
     }
+  }
+}
 
-    .request-loa {
-      width: 235px;
-      margin: auto;
-    }
-    
-    .loa-sidebar-icon {
-      margin-right: 8px;
-      path {
-        stroke: var(--ion-color-primary);
-      }
-    }
+.request-loa {
+  width: 235px;
+  margin: auto;
+}
+
+.loa-sidebar-icon {
+  margin-right: 8px;
+  path {
+    stroke: var(--ion-color-primary);
   }
 }

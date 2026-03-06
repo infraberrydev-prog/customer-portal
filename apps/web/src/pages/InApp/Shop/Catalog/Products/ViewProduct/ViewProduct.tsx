@@ -28,7 +28,6 @@ import NoProductImg from "assets/no-product.png";
 import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { addToBag, updateProductQuantity } from "services/shop/bag";
-import ProductBenefits from "../components/ProductBenefits/ProductBenefits";
 
 const ViewProduct = () => {
   const { authUser } = useAuthStore();
@@ -281,10 +280,20 @@ const ViewProduct = () => {
                   </div>
                 </div>
               </div>
-              <ProductBenefits
-                title="What You'll Get:"
-                benefits={selectedProduct?.benefits ?? []}
-              />
+              {!isEmpty(selectedProduct?.benefits) && (
+                <div className={`product-benefits ${breakpoint}`}>
+                  <span className="title"> What You'll Get: </span>
+                  <div className="contents">
+                    {selectedProduct?.benefits.map((benefit, index) => {
+                      return (
+                        <li key={index} className="benefits-section">
+                          <ol className="benefit">{benefit.description}</ol>
+                        </li>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
               {!isEmpty(relatedProducts) && (
                 <div className={`related-products ${breakpoint}`}>
                   <div className="title"> Related Products </div>

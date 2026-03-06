@@ -26,8 +26,6 @@ import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
-import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
-import { useScrollToTop } from "utils/hooks/useScrollToTop";
 
 const stepComponents = {
   [RENDER_PAGE.stepOne]: PersonalInfo,
@@ -84,15 +82,30 @@ const MemberProfileSetup = () => {
       ("" as GenderType | string | object),
   });
 
-  useUpdateActiveTab(swiperInstance, currentSteps);
-  useScrollToTop(contentRef, currentSteps, false, 500);
-
   useEffect(() => {
     if (memberProfileDetails && memberProfileDetails.currentStep) {
       setCurrentSteps(memberProfileDetails.currentStep - 1); // render page start at 0
     }
-    // console.log(memberProfileDetails?.currentStep, "currentStep");
+    console.log(memberProfileDetails?.currentStep, "currentSTep");
   }, [memberProfileDetails, memberProfileDetails?.currentStep]);
+
+  useEffect(() => {
+    if (swiper && swiper.current && swiper.current.swiper && swiperInstance) {
+      swiper.current.swiper.slideTo(currentSteps);
+    }
+  }, [currentSteps, swiper, swiperInstance]);
+
+  const scrollToTop = () => {
+    if (contentRef && contentRef.current) {
+      contentRef.current.scrollToTop(500);
+    }
+  };
+
+  useEffect(() => {
+    if (contentRef && contentRef.current) {
+      scrollToTop();
+    }
+  }, [currentSteps, contentRef]);
 
   useEffect(() => {
     return () => {

@@ -1,29 +1,47 @@
-import "./DetailsForm.scss";
-import { useMemo, useState } from "react";
 import { IonLabel } from "@ionic/react";
-import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { iFormSearchDropdownProps } from "types/Global/global";
-import { shallow } from "zustand/shallow";
-import { useFormsStore } from "stores/global/forms";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useVerifyProfileStore } from "../store";
-import { verifyMembers } from "services/members";
+import "./DetailsForm.scss";
 import {
   DEFAULT_NO_VALUE,
   MNFormInput,
+  MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import { RENDER_PAGE } from "../config";
-import { AxiosError } from "axios";
-import { GenderType } from "types/Global/constants";
-import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
-import { MemberInfoFormProps } from "utils/forms/memberInfo";
-import { MNButton } from "components/MNButton/MNButton";
-import { MNFormDateInputV2, MNFormDateInputV2Props } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
-import { MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import ROUTES_URL from "routes/constants/routes";
+import {
+  MNFormSelectInput,
+  MNFormSelectInputProps,
+} from "components/forms/MNFormSelectInput/MNFormSelectInput";
+import { GENDER_CONFIG, GenderType } from "types/Global/constants";
 import dayjs from "dayjs";
+import {
+  DEFAULT_DATE_FORMAT,
+  DEFAULT_NAME_PATTERN,
+  DEFAULT_MAX,
+  DEFAULT_MIN_MAX,
+  SUFFIX_EXTN_PATTERN,
+  getMaxLengthValidationMsg,
+  getMinLengthValidationMsg,
+} from "utils/lib/validations";
+import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
+import { MNButton } from "components/MNButton/MNButton";
+import { RENDER_PAGE } from "../config";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
+import { shallow } from "zustand/shallow";
+import { useFormsStore } from "stores/global/forms";
+import { AxiosError } from "axios";
+import { useMemo, useState } from "react";
 import MNNotifCard from "components/MNNotifCard/MNNotifCard";
-import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
+import { iFormSearchDropdownProps } from "../../../../types/Global/global";
+import { useVerifyProfileStore } from "../store";
+import { useNavigateAnimation } from "../../../../utils/hooks/useNavigateAnimation";
+import ROUTES_URL from "../../../../routes/constants/routes";
+import {
+  MNFormCheckbox,
+  MNFormCheckboxProps,
+} from "../../../../components/forms/MNFormCheckbox/MNFormCheckbox";
+import {
+  MNFormDateInputV2,
+  MNFormDateInputV2Props,
+} from "../../../../components/forms/MNFormDateInputV2/MNFormDateInputV2";
+import { verifyMembers } from "../../../../services/members";
 
 export interface iDetailsForm {
   firstName: string;
@@ -34,6 +52,8 @@ export interface iDetailsForm {
   dateOfBirth: number;
   chkTerms: boolean;
 }
+
+const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
 
 const DetailsForm = () => {
   const { setFormLoading } = useFormsStore();
@@ -47,15 +67,109 @@ const DetailsForm = () => {
     },
     shallow
   );
-
-  const memberFormProps = MemberInfoFormProps();
   const breakpoint = useBreakpoint();
+
   const useFormMethods = useForm<iDetailsForm>({
     mode: "all",
     reValidateMode: "onChange",
   });
+
   const { handleSubmit, watch } = useFormMethods;
 
+  const firstNameField: MNFormInputProps = {
+    label: "First Name",
+    name: "firstName",
+    type: "text",
+    placeholder: "Enter First Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("first name"),
+    },
+    showRequiredMarker: true,
+  };
+  const lastNameField: MNFormInputProps = {
+    label: "Last Name",
+    name: "lastName",
+    type: "text",
+    placeholder: "Enter Last Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("last name"),
+    },
+
+    showRequiredMarker: true,
+  };
+
+  const middleNameField: MNFormInputProps = {
+    label: "Middle Name",
+    name: "middleName",
+    type: "text",
+    placeholder: "Enter Middle Name",
+    showRequiredMarker: true,
+    noInputChck: true,
+    noInputChckDescription: "No Middle Name",
+    maxlength: DEFAULT_MAX,
+    rules: {
+      required: "This field is required.",
+      ...DEFAULT_MIN_MAX,
+      ...DEFAULT_NAME_PATTERN("middle name"),
+    },
+  };
+
+  const extensionNameField: MNFormInputProps = {
+    label: "Extension / Suffix",
+    name: "extensionName",
+    type: "text",
+    placeholder: "Jr., Sr., I, II, III, etc. ",
+    showOptionalMarker: true,
+    maxlength: 3,
+    rules: {
+      maxLength: {
+        value: 3,
+        message: getMaxLengthValidationMsg(3),
+      },
+      minLength: {
+        value: 1,
+        message: getMinLengthValidationMsg(1),
+      },
+      ...SUFFIX_EXTN_PATTERN("extension / suffix"),
+    },
+  };
+
+  const genderField: MNFormSelectInputProps = {
+    label: "Gender",
+    name: "gender",
+    type: "text",
+    placeholder: "Select Gender",
+    selectOptions: Object.entries(GENDER_CONFIG).map(([key, value]) => {
+      return {
+        value: value.id,
+        key: key,
+        label: value.name,
+      };
+    }),
+    rules: {
+      required: "Select gender",
+    },
+    showRequiredMarker: true,
+  };
+  const max21yrsOldDate = new Date(
+    dayjs().subtract(18, "year").format(DEFAULT_DATE_FORMAT)
+  );
+
+  const dateOfBirthField: MNFormDateInputV2Props = {
+    label: "Date of Birth",
+    name: "dateOfBirth",
+    max: max21yrsOldDate,
+    rules: {
+      required: "This field is required.",
+    },
+    showRequiredMarker: true,
+  };
   const [errorMsg, setErrorMsg] = useState<null | string>(null);
   const onSubmit: SubmitHandler<iDetailsForm> = async (data) => {
     try {
@@ -94,6 +208,11 @@ const DetailsForm = () => {
     }
   };
 
+  const chkTermsField: MNFormCheckboxProps = {
+    label: "",
+    name: "chkTerms",
+    className: "verify-consent-chkbox ion-no-padding ion-no-margin",
+  };
   const watchCheckTerms = watch("chkTerms");
 
   const isDisabledConfirm = useMemo(() => {
@@ -123,22 +242,49 @@ const DetailsForm = () => {
       <FormProvider {...useFormMethods}>
         <div className="fields-container">
           <div className="field-row">
-            <MNFormInput {...memberFormProps.firstNameField} isFormComponent />
-            <MNFormInput {...memberFormProps.lastNameField} isFormComponent />
+            <MNFormInput {...firstNameField} isFormComponent />
+            <MNFormInput {...lastNameField} isFormComponent />
           </div>
           <div className="field-row">
-            <MNFormInput {...memberFormProps.middleNameField} isFormComponent />
-            <MNFormInput {...memberFormProps.extensionNameField} isFormComponent />
+            <MNFormInput {...middleNameField} isFormComponent />
+            <MNFormInput {...extensionNameField} isFormComponent />
           </div>
           <div className="field-row">
-            <MNFormSelectInput {...memberFormProps.genderField} isFormComponent />
-            <MNFormDateInputV2 
-              {...memberFormProps.dateOfBirthField as MNFormDateInputV2Props} 
-              isFormComponent 
-            />
+            <MNFormSelectInput {...genderField} isFormComponent />
+            <MNFormDateInputV2 {...dateOfBirthField} isFormComponent />
           </div>
         </div>
-        <MNVerifyConsent useFormMethods={useFormMethods} />
+        <div className="verify-consent-ctnr">
+          <div className="verify-consent-chk-ctnr">
+            <FormProvider {...useFormMethods}>
+              <div className="verify-chk-lbl-ctnr">
+                <MNFormCheckbox {...chkTermsField} />
+                <IonLabel className="verify-consent-text">
+                  By providing your personal information, you consent to its
+                  collection, use, processing, and storage in accordance with
+                  the provisions of the <b>Data Privacy Act of 2012</b> and the
+                  platform’s{" "}
+                  <a
+                    className="text-terms-policy"
+                    href={`${MAIN_WEB_URL}terms-and-conditions`}
+                    target="_blank"
+                  >
+                    <b>Terms & Condition</b>
+                  </a>{" "}
+                  and{" "}
+                  <a
+                    className="text-terms-policy"
+                    href={`${MAIN_WEB_URL}privacy-policy`}
+                    target="_blank"
+                  >
+                    <b>Data Privacy Policy</b>
+                  </a>
+                  .
+                </IonLabel>
+              </div>
+            </FormProvider>
+          </div>
+        </div>
         <div className="mn-flex column gap-8">
           <MNButton
             disabled={!isFormValid}

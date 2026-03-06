@@ -1,36 +1,37 @@
-import "./ReimbursementRequestSummary.scss";
-import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
-import { awsUploadFileToS3, formatToTitleCase } from "utils/lib/common";
+import { AxiosError } from "axios";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import { MNButton } from "components/MNButton/MNButton";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import {
+  MemberDataForm,
+  useMediflexData,
+} from "pages/InApp/Home/EmployeeView/MemberCard/provider";
+import { useEffect } from "react";
+import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
+import { useAuthStore } from "stores/global/auth";
+import { useFormsStore } from "stores/global/forms";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 import {
   iSubmitReimbursementForm,
   ReimbursementDocument,
   StepComponentProps,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
-import { renameEmergencyForWindowPeriod } from "../dummy";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
-import { useAuthStore } from "stores/global/auth";
-import { useFormsStore } from "stores/global/forms";
-import { useMemberCardStore } from "pages/InApp/Home/EmployeeView/store";
-import { useMNDialogStore } from "components/MNDialog/store";
-import { AxiosError } from "axios";
-import { MNButton } from "components/MNButton/MNButton";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 import BankInfo from "./BankInfo/BankInfo";
+import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
-import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
+import { awsUploadFileToS3, formatToTitleCase } from "utils/lib/common";
+import { renameEmergencyForWindowPeriod } from "../dummy";
+import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
+import { useMNDialogStore } from "components/MNDialog/store";
+import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
 }: StepComponentProps) => {
-  const breakpoint = useBreakpoint();
-  const isMobile = breakpoint !== "laptop";
   const { isDependentAccount, authUser, authMultiplePolicy } = useAuthStore();
   const {
     reimbursementBankDetails,
@@ -46,11 +47,12 @@ const ReimbursementRequestSummary = ({
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
   } = useReimbursementRequestInfoStore();
-  const { showDialog } = useMNDialogStore();
+  const breakpoint = useBreakpoint();
+  const isMobile = breakpoint !== "laptop";
   const { setFormLoading } = useFormsStore();
-  const { idCards } = useMemberCardStore();
-  const payorData = idCards.memberCards.payorCard[0];
-  
+  const memberData = useMediflexData() as MemberDataForm;
+  const { showDialog } = useMNDialogStore();
+
   const reimbursementUploadedDocuments = async (): Promise<
     ReimbursementDocument[] | undefined
   > => {
@@ -114,7 +116,7 @@ const ReimbursementRequestSummary = ({
         accountNumber: reimbursementBankDetails?.accountNumber ?? "",
         accountName: reimbursementBankDetails?.accountHolder ?? "",
         documents: attachments,
-        principalAccount: payorData.nameOnCard,
+        principalAccount: memberData.nameOnCard,
         reimbursementType: reimbursementRequestType?.title ?? "",
       });
     };
@@ -135,12 +137,12 @@ const ReimbursementRequestSummary = ({
         requestorExternalId: authUser?.profile.id || "",
         requestorName: isDependentAccount
           ? reimbursementConfirmDetailsInfo?.requestor?.name || ""
-          : payorData.nameOnCard || "",
+          : memberData.nameOnCard || "",
         patientExternalId: isDependentAccount
           ? authUser?.profile?.id || ""
           : selectedExternalId || "",
         patientName: isDependentAccount
-          ? payorData.nameOnCard || ""
+          ? memberData.nameOnCard || ""
           : [
               reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
                 "",
@@ -284,7 +286,7 @@ const ReimbursementRequestSummary = ({
                   ? formatToTitleCase(
                       reimbursementConfirmDetailsInfo?.requestor.name
                     )
-                  : formatToTitleCase(payorData.nameOnCard)
+                  : formatToTitleCase(memberData.nameOnCard)
               }
               useCustomStyle={true}
             />
