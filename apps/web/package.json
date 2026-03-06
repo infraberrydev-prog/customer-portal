@@ -1,7 +1,7 @@
 {
   "name": "customer-portal",
   "private": true,
-  "version": "5.3.0",
+  "version": "5.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,6 @@
     "prepare": "cd ../.. && husky apps/web/.husky"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.758.0",
     "@ionic/react": "8.4.0",
     "@maskito/angular": "^3.2.0",
     "@maskito/core": "^3.2.0",

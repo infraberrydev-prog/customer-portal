@@ -15,7 +15,6 @@ import { useFormsStore } from "stores/global/forms";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import {
   iSubmitReimbursementForm,
-  ReimbursementDocument,
   StepComponentProps,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
@@ -23,11 +22,15 @@ import BankInfo from "./BankInfo/BankInfo";
 import "./ReimbursementRequestSummary.scss";
 import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
-import { awsUploadFileToS3, formatToTitleCase } from "utils/lib/common";
+import { formatToTitleCase } from "utils/lib/common";
 import { renameEmergencyForWindowPeriod } from "../dummy";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 import { useMNDialogStore } from "components/MNDialog/store";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
+import { uploadFiles } from "services/aws";
+import { FileWithUrl } from "types/Global/file";
+import { CUSTOMER_PORTAL_S3_PREFIX } from "types/Global/constants";
+import { GenerateUploadPresignedUrlRequest } from "types/Global/aws";
 
 const ReimbursementRequestSummary = ({
   updateSwiperHeight,
@@ -42,7 +45,6 @@ const ReimbursementRequestSummary = ({
     uploadedDocuments,
     submitReimbursementInfo,
     setSubmitReimbursementInfo,
-    setSubmitReimbursementBEInfo,
     selectedExternalId,
     reimbursementCurrentStep,
     setReimbursementCurrentStep,
@@ -53,33 +55,8 @@ const ReimbursementRequestSummary = ({
   const memberData = useMediflexData() as MemberDataForm;
   const { showDialog } = useMNDialogStore();
 
-  const reimbursementUploadedDocuments = async (): Promise<
-    ReimbursementDocument[] | undefined
-  > => {
-    if (
-      uploadedDocuments?.documents &&
-      uploadedDocuments?.documents.length > 0
-    ) {
-      const documentsUrl = await Promise.all(
-        uploadedDocuments?.documents.map(async (doc) => {
-          const uploadResult = await awsUploadFileToS3({
-            file: doc.file,
-            prefix: `reimbursement/${reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber}`,
-          });
-          return {
-            name: doc.name,
-            url: uploadResult?.fileUrl as string,
-          };
-        })
-      );
-      return documentsUrl;
-    }
-    return [];
-  };
-
   useEffect(() => {
-    const prepareAndSubmit = async () => {
-      const attachments = await reimbursementUploadedDocuments();
+    const prepareAndSubmit = () => {
       setSubmitReimbursementInfo({
         firstName:
           reimbursementConfirmDetailsInfo?.memberInformation?.firstName ?? "",
@@ -115,7 +92,7 @@ const ReimbursementRequestSummary = ({
         bankName: String(reimbursementBankDetails?.bankName ?? ""),
         accountNumber: reimbursementBankDetails?.accountNumber ?? "",
         accountName: reimbursementBankDetails?.accountHolder ?? "",
-        documents: attachments,
+        documents: uploadedDocuments?.documents ?? [],
         principalAccount: memberData.nameOnCard,
         reimbursementType: reimbursementRequestType?.title ?? "",
       });
@@ -129,49 +106,33 @@ const ReimbursementRequestSummary = ({
     uploadedDocuments,
   ]);
 
+  const reimbursementUploadedDocuments = async (
+    filesWithUrl: FileWithUrl[]
+  ) => {
+    const fileMetaData: GenerateUploadPresignedUrlRequest[] = [];
+    const files: File[] = [];
+
+    filesWithUrl.forEach((f) => {
+      fileMetaData.push({
+        fileName: f.name,
+        fileType: f.file.type,
+        targetPath: CUSTOMER_PORTAL_S3_PREFIX.reimbursement,
+        targetSubPath:
+          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber ?? "",
+      });
+
+      files.push(f.file);
+    });
+    return await uploadFiles(fileMetaData, files);
+  };
+
   const handleNext = async (data: iSubmitReimbursementForm) => {
     try {
       setFormLoading(true);
-      const attachments = await reimbursementUploadedDocuments();
-      setSubmitReimbursementBEInfo({
-        requestorExternalId: authUser?.profile.id || "",
-        requestorName: isDependentAccount
-          ? reimbursementConfirmDetailsInfo?.requestor?.name || ""
-          : memberData.nameOnCard || "",
-        patientExternalId: isDependentAccount
-          ? authUser?.profile?.id || ""
-          : selectedExternalId || "",
-        patientName: isDependentAccount
-          ? memberData.nameOnCard || ""
-          : [
-              reimbursementConfirmDetailsInfo?.memberInformation.firstName ||
-                "",
-              reimbursementConfirmDetailsInfo?.memberInformation.middleName ||
-                "",
-              reimbursementConfirmDetailsInfo?.memberInformation.lastName || "",
-              reimbursementConfirmDetailsInfo?.memberInformation.suffix || null,
-            ].join(" ") || "",
-        planCode:
-          reimbursementConfirmDetailsInfo?.cardInformation.plan?.code || "",
-        planDescription:
-          reimbursementConfirmDetailsInfo?.cardInformation.plan?.description ||
-          "",
-        hmoCardNumber: data?.cardNumber,
-        policyNumber:
-          reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
-        // payorCode: authUser?.accountDetails?.payor?.code || "",
-        payorCode: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
-        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
-        // note: ^ BE needs to adjust appConfig response instead
-        accountType: data?.accountType,
-        mobileNumber: data?.mobileNumber,
-        email: data?.emailAddress,
-        coverage: data?.reimbursementType,
-        files: (attachments ?? [])?.map((doc) => ({
-          filename: doc.name,
-          filepath: doc.url,
-        })),
-      });
+
+      const uploadedFiles = await reimbursementUploadedDocuments(
+        data?.documents ?? []
+      );
 
       const result = await submitReimbursementBERequest({
         requestorExternalId: authUser?.profile.id || "",
@@ -204,17 +165,16 @@ const ReimbursementRequestSummary = ({
         hmoCardNumber: data?.cardNumber,
         policyNumber:
           reimbursementConfirmDetailsInfo?.cardInformation?.policyNumber || "",
-        payorCode: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
-        payorName: authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type || "",
+        payorCode:
+          (authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type) || "",
+        payorName:
+          (authMultiplePolicy && authMultiplePolicy[0]?.payorId[0]?.type) || "",
         // note: ^ BE needs to adjust appConfig response instead
         accountType: data?.accountType,
         mobileNumber: data?.mobileNumber,
         email: data?.emailAddress,
         coverage: data?.reimbursementType,
-        files: (attachments ?? [])?.map((doc) => ({
-          filename: doc.name,
-          filepath: doc.url,
-        })),
+        files: uploadedFiles,
       });
 
       if (result.success) {
@@ -230,7 +190,7 @@ const ReimbursementRequestSummary = ({
         message: string;
         statusCode: number;
       };
-      if (respError.statusCode === 440) {
+      if (respError?.statusCode === 440) {
         showDialog({
           dialogComponent: (
             <WarningLogOut
