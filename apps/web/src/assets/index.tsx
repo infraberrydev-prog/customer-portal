@@ -104,6 +104,8 @@ import QRPHSmall from "./qr-ph-small.svg?react";
 import QRPHSuccess from "./qr-ph-success.svg?react";
 
 import SampleCheckoutQR from "./sample-checkout-qr.svg?react";
+import FailedIcon from "./failed-icon.svg?react";
+import PurchaseIcon from "./purchase-icon.svg?react";
 
 export {
   MNIWatermark,
@@ -206,4 +208,6 @@ export {
   QRPHSmall,
   SampleCheckoutQR,
   QRPHSuccess,
+  FailedIcon,
+  PurchaseIcon,
 };

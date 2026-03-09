@@ -6,7 +6,11 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { VALID_IDS_CONFIG, validIdsType } from "types/Global/constants";
+import {
+  CUSTOMER_PORTAL_S3_PREFIX,
+  VALID_IDS_CONFIG,
+  validIdsType,
+} from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import {
   MNFormInput,
@@ -17,6 +21,7 @@ import MNFormFileInput, {
   MNFormFileInputProps,
 } from "components/forms/MNFormFileInput/MNFormFileInput";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { awsUploadPhotoToS3, fileToBase64 } from "utils/lib/common";
 import { useAuthStore } from "stores/global/auth";
 import { memberEditLinkedId } from "services/memberManagement";
 import { isEmpty } from "lodash";
@@ -39,8 +44,6 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import DiscardChangesDialog from "./DiscardChangesDialog/DiscardChangesDialog";
 import SaveChangesDialog from "./SaveChangesDialog/SaveChangesDialog";
-import { uploadLinkedIds } from "../utils";
-import { UploadedFile } from "types/Global/file";
 
 interface iEditAnIdForm {
   selectId: iFormSearchDropdownProps;
@@ -204,34 +207,48 @@ const EditAnId = () => {
   const confirmSubmission: SubmitHandler<iEditAnIdForm> = async (data) => {
     setFormLoading(true);
     setLinkedIDChangeOnProgress(false);
+    let frontIdS3Url: { fileUrl: string; fileName: string } | undefined;
+    let backIdS3Url: { fileUrl: string; fileName: string } | undefined;
     try {
+      if (data && data.idPhotoFront instanceof File) {
+        const frontImgBase64 = await fileToBase64(data.idPhotoFront);
+        frontIdS3Url = await awsUploadPhotoToS3({
+          base64Image: frontImgBase64,
+          fileName: `front_${data.selectId.value}_${
+            authUser?.profile.id
+          }_${new Date().toISOString()}`,
+          prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+        });
+      }
+      if (data && data.idPhotoBack instanceof File) {
+        const backImgBase64 = data.idPhotoBack
+          ? await fileToBase64(data.idPhotoBack)
+          : "";
+        backIdS3Url = !isEmpty(backImgBase64)
+          ? await awsUploadPhotoToS3({
+              base64Image: backImgBase64,
+              fileName: `back_${data.selectId.value}_${
+                authUser?.profile.id
+              }_${new Date().toISOString()}`,
+              prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+            })
+          : undefined;
+      }
       if (authUser && authUser.profile.id) {
-        let frontId: UploadedFile | undefined = undefined;
-        let backId: UploadedFile | undefined = undefined;
-        if (
-          data &&
-          (data.idPhotoFront instanceof File ||
-            data.idPhotoBack instanceof File)
-        ) {
-          const uploadedLinkedIds = await uploadLinkedIds(
-            authUser.profile.id,
-            data.selectId.value ?? "",
-            data.idPhotoFront instanceof File ? data.idPhotoFront : undefined,
-            data.idPhotoBack instanceof File ? data.idPhotoBack : undefined
-          );
-          frontId = uploadedLinkedIds.frontId;
-          backId = uploadedLinkedIds.backId;
-        }
-
         const payload = {
           memberExternalID: authUser?.profile.id ?? "",
           idType: data?.selectId.value,
           idNumber: data?.idNumber || "",
-          frontIdUrl: frontId
-            ? frontId.filepath
+          frontIdUrl: frontIdS3Url?.fileUrl
+            ? frontIdS3Url.fileUrl
             : memberEditIdDetails?.frontIdUrl || "",
-          backIdUrl: backId
-            ? backId.filepath
+          backIdUrl: !isEmpty(backIdS3Url)
+            ? (
+                backIdS3Url as {
+                  fileUrl: string;
+                  fileName: string;
+                }
+              )?.fileUrl
             : (isEmpty(data.idPhotoBack) ? "" : (data.idPhotoBack as string)) ||
               "",
         };
@@ -252,7 +269,7 @@ const EditAnId = () => {
         message: string;
         statusCode: number;
       };
-      if (respError?.statusCode === 440) {
+      if (respError.statusCode === 440) {
         showDialog({
           dialogComponent: (
             <WarningLogOut

@@ -21,6 +21,7 @@ export interface iMemberDetails {
   roles: UserRole[];
   accountDetails?: null | iAccountsPayorDetails;
   account: iAccountInformation;
+  canRefer?: boolean | null;
 }
 
 export interface iAccountsPayorDetails {
@@ -449,10 +450,7 @@ export interface iPrincipalId {
 export interface iMultiplePersonalInfo {
   gender: string;
   dateOfBirth: string;
-  streetAddress: string;
-  barangay: string;
-  cityMunicipality: string;
-  province: string;
+  civilStatus: string;
   email: string;
   mobileNo: string;
   nameOnCard: string;
@@ -464,6 +462,7 @@ export interface iMediflexIdInfo {
   type: string;
   cardNumber: string;
   dateIssued: string;
+  addressInfo: iMultipleAddressInfo;
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
   emergencyInfo: iMultipleEmergencyInfo;
@@ -484,6 +483,11 @@ export interface iMultipleEmergencyInfo {
   name: string | null;
   address: string | null;
   mobileNo: string | null;
+}
+
+export interface iMultipleAddressInfo {
+  current: iAddress;
+  permanent: iAddress;
 }
 
 export interface iPayorIdInfo {
@@ -542,6 +546,7 @@ export interface iMediflexIdInfoDependent {
   personalInfo: iMultiplePersonalInfo;
   employmentInfo: iMultipleEmploymentInfo;
   emergencyInfo: iMultipleEmergencyInfo;
+  addressInfo: iMultipleAddressInfo;
 }
 
 export interface iPayorIdInfoDependent {

@@ -15,6 +15,7 @@ import ROUTES_URL from "routes/constants/routes";
 import PersonalInfo from "../PersonalInfo/PersonalInfo";
 import dayjs from "dayjs";
 import Logo from "assets/logo.svg";
+import MemberAddressInfo from "../MemberAddressInfo/MemberAddressInfo";
 
 const MediflexCardView = ({
   card,
@@ -28,6 +29,8 @@ const MediflexCardView = ({
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
   };
+
+  const { MemberInfo, AddressInfo } = MemberAddressInfo();
   
   const frontView = (
     <>
@@ -129,7 +132,7 @@ const MediflexCardView = ({
         <div className="mn-flex wrap fields">
           <KeyValuePair
             keyText="Organization Contact Number"
-            value={formatContactNumber(card.orgContactNumber) || "-"}
+            value={formatContactNumber(card?.orgContactNumber) || "-"}
           />
         </div>
         <div className="backcard-address-container mn-flex wrap fields">
@@ -191,10 +194,65 @@ const MediflexCardView = ({
     </>
   );
 
+  const frontViewRevlink = (
+    <>
+      <div className="mn-vcd-header">
+        <div className="mn-vcd-card-info-content">
+          <div className="photo-cntr">
+            {!isEmpty(card.faceUrl) ? (
+              <IonImg
+                className="mn-vcd-img-photo"
+                src={card.faceUrl}
+              />
+            ) : (
+              <IonIcon
+                icon={personCircleOutline}
+                className="mn-vcd-img-photo default"
+              />
+            )}
+            <MediflexWatermark className="mn-vcd-watermark" />
+          </div>
+        </div>
+      </div>
+      <div className="mn-vcd-card-front non-payor">
+        <div className="mn-vcd-card-info">
+          <div className="mn-vcd-personal-card-info">
+            <IonLabel className="mn-vcd-member-name non-payor">
+              {formatToTitleCase(card.nameOnCard)}
+            </IonLabel>
+            <IonLabel className="mn-vcd-member-id">
+              <span>
+                {isVisible
+                  ? formatCardNumber(card.cardNumber || "")
+                  : maskNumber(card.cardNumber || "")}
+              </span>
+              <IonIcon
+                className="mn-vcd-member-eye-icon"
+                onClick={toggleVisibility}
+                icon={isVisible ? eyeOutline : eyeOffOutline}
+              />
+            </IonLabel>
+            <IonLabel className="mn-vcd-member-id-label">
+              Card Number
+            </IonLabel>
+          </div>
+        </div>
+        <div className="mn-vcd-body">
+          {MemberInfo}
+        </div>
+        <div className="mn-vcd-body">
+          {AddressInfo}
+        </div>
+      </div>
+    </>
+  );
+
   return (
     <div className={`mn-main-vcd-details-cntr ${breakpoint}`}>
       <div className={`mn-vcd-bg-pattern`} />
-      {isFlipped ? frontView : backView}
+      {!card?.isEmployee 
+        ? frontViewRevlink
+        : isFlipped ? frontView : backView}
       <div className="mn-vcd-footer">
         <MedilinkSmallLogo className="verified-icon" />
         <IonLabel className="mn-vcd-member-id-label">

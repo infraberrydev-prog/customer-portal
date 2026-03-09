@@ -1,49 +1,37 @@
-import { Swiper, SwiperRef, SwiperSlide } from "swiper/react";
-
-import "swiper/css";
 import "./Verification.scss";
-import { useEffect, useRef } from "react";
-
-import { useBreakpoint } from "utils/global";
-// import { RENDER_PAGE } from "./config";
-import MNPageNavAnimation from "../../../components/MNPageNavAnimation/MNPageNavAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useAuthStore } from "stores/global/auth";
+import "swiper/css";
+import { useEffect, useRef, useState } from "react";
+import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { shallow } from "zustand/shallow";
-import DetailsForm from "./DetailsForm/DetailsForm";
+import { useAuthStore } from "stores/global/auth";
+import { useBreakpoint } from "utils/global";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { usePageStore } from "stores/global/page";
+import { useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
 import { useVerifyProfileStore } from "./store";
 import { RENDER_PAGE } from "./config";
+import ROUTES_URL from "routes/constants/routes";
 import ConfirmIdentity from "./ConfirmIdentity/ConfirmIdentity";
-import { usePageStore } from "../../../stores/global/page";
+import DetailsForm from "./DetailsForm/DetailsForm";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import { useScrollToTop } from "utils/hooks/useScrollToTop";
 
 const Verification = () => {
   const { goTo } = useNavigateAnimation();
-  const swiper = useRef<SwiperRef>(null);
-  const breakpoint = useBreakpoint();
-  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const { contentRef } = usePageStore();
+  const [authUser] = useAuthStore((store) => [store.authUser], shallow);
   const [renderPage, setRenderPage] = useVerifyProfileStore(
     (store) => [store.renderPage, store.setRenderPage],
     shallow
   );
-
-  const scrollToTop = () => {
-    if (contentRef && contentRef.current) {
-      contentRef.current.scrollToTop(500); // smooth scroll to top - ionic - react way of scroll top
-    }
-  };
-  useEffect(() => {
-    if (contentRef && contentRef.current) {
-      scrollToTop();
-    }
-  }, [renderPage]);
-
-  useEffect(() => {
-    if (swiper && swiper.current && swiper.current.swiper) {
-      swiper.current.swiper.slideTo(renderPage);
-    }
-  }, [renderPage, swiper]);
+  const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
+    null
+  );
+  const swiper = useRef<SwiperRef>(null);
+  const breakpoint = useBreakpoint();
+  
+  useUpdateActiveTab(swiperInstance, renderPage);
+  useScrollToTop(contentRef, renderPage, false, 500);
 
   useEffect(() => {
     return () => {
@@ -69,6 +57,7 @@ const Verification = () => {
             allowTouchMove={false}
             slidesPerView={1}
             initialSlide={renderPage}
+            onSwiper={(instance) => setSwiperInstance(instance)}
           >
             <SwiperSlide>
               {RENDER_PAGE.verify === renderPage && <DetailsForm />}

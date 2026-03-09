@@ -88,13 +88,15 @@ const MNViewCardDetails = ({
                 card={currentCard as MediflexCard}
                 isFlipped={isFlipped}
               />
-              <MNButton
-                className="member-card-flip-btn ion-no-margin"
-                onClick={() => toggleFlip(selectedThumbnail - 1)}
-              >
-                <IonIcon src={repeatOutline} />
-                &nbsp; Flip ID
-              </MNButton>
+              {(currentCard as MediflexCard).isEmployee && 
+                <MNButton
+                  className="member-card-flip-btn ion-no-margin"
+                  onClick={() => toggleFlip(selectedThumbnail - 1)}
+                >
+                  <IonIcon src={repeatOutline} />
+                  &nbsp; Flip ID
+                </MNButton>
+              }
             </div>
           </div>
         );
