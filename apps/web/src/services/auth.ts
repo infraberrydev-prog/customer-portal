@@ -85,13 +85,16 @@ export const validateOtp = async ({
 export const validateOTPLogin = async ({
   otp,
   token,
+  urlHostnameOrigin,
 }: {
   otp: string;
   token: string;
+  urlHostnameOrigin: string;
 }) => {
   const data = {
     otp,
     token,
+    urlHostnameOrigin,
   };
 
   const url = `${USER_API_URL}/auth/validate-login`;
@@ -240,9 +243,16 @@ export const getUserProfile = async ({ email }: { email: string }) => {
   return apiData;
 };
 
-export const getDigitalId = async ({ externalId }: { externalId: string }) => {
+export const getDigitalId = async ({ 
+  externalId, 
+  payorCode 
+}:{ 
+  externalId: string, 
+  payorCode: string 
+}) => {
   const data = {
     externalId,
+    payorCode,
   };
   const url = `${USER_API_URL}/users/get-digital-ids`;
   const headers = await getRequestHeaders(true, "authUser", "authToken");
@@ -276,7 +286,11 @@ export const validateUserEmailExists = async ({ email }: { email: string }) => {
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  return { isExists: response.data.isExists };
+  return { 
+    isExists: response.data.isExists,
+    success: response.data.status.success,
+    message: response.data.status.message,
+  };
 };
 
 export const acceptConsent = async ({

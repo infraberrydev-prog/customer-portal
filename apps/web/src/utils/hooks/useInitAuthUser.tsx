@@ -1,31 +1,36 @@
 // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AuthToken, UserRole } from "types/User/users";
 import { useQuery } from "@tanstack/react-query";
+import { find, includes, isEmpty } from "lodash";
+import { getCanRefer } from "services/purchases/purchase";
 import { getUserProfile } from "services/auth";
 // import { getMemberKppProfile } from "services/kpp/members"; // todo: enable this if konsulta feature is needed
-import { useAuthStore } from "stores/global/auth";
 import { shallow } from "zustand/shallow";
-import { find, includes, isEmpty } from "lodash";
-import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
-import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { useMNDisplayError } from "./useMNDisplayError";
 import { useFetchLinkedIds } from "./useFetchLinkedIds";
+import { useCheckRedirectionActivate, useProductActivationMutation } from "./useProductActivation";
+import { useAuthStore } from "stores/global/auth";
+import { usePurchasesStore } from "pages/InApp/Purchases/store";
+import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
+import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
+import { RENDER_PAGE } from "pages/Landing/LogIn/config";
+import { getEmployeeAllowedOptions } from "./useEmployeeAllowedUrls";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
 export const useInitAuthUser = () => {
-  const { setRenderPage, resetLoginStore, emailAddress } = useLoginStore();
+  const { setRenderPage, resetLoginForm, emailAddress } = useLoginStore();
   const [userEmail, setUserEmail] = useState<null | string>(null);
-  const [authUser, authToken, setAuthToken, setAuthUser] = useAuthStore(
+  const [authUser, authToken, setAuthToken, setAuthUser, setUserAllowedHomeOptions] = useAuthStore(
     (store) => [
       store.authUser,
       store.authToken,
       store.setAuthToken,
       store.setAuthUser,
+      store.setUserAllowedHomeOptions,
       // store.setUserKppProfile, // todo: enable this if konsulta feature is needed
     ],
     shallow
@@ -54,6 +59,17 @@ export const useInitAuthUser = () => {
 
   const { refetchMemberLinkedIdList } = useFetchLinkedIds();
 
+  const externalId = respUserDetails?.data?.profile?.id;
+  const {
+    data: canReferData,
+    // isLoading: isLoadingCanRefer,
+    // isFetched: isFetchedCanRefer,
+  } = useQuery({
+    queryKey: ["GET_CAN_REFER", externalId],
+    queryFn: () => getCanRefer(externalId!).then(res => res.data),
+    enabled: !!externalId,
+  });
+
   useMNDisplayError({
     error: errorUserProfile,
     isError: isErrorUserProfile,
@@ -77,11 +93,10 @@ export const useInitAuthUser = () => {
   //   refetchOnWindowFocus: false,
   //   retry: 1,
   // });
-
   // TODO: RBAC - this is RBAC can be a global hooks once RBAC is READY
   useEffect(() => {
     if (!fetchingUserProfile) {
-      if (respUserDetails) {
+      if (respUserDetails && canReferData) {
         const userRoles: UserRole[] = respUserDetails.data.roles;
         const userStatus = respUserDetails.data.profile.status;
         const allowedStatus = includes(
@@ -105,13 +120,13 @@ export const useInitAuthUser = () => {
               "You'll be redirected to Management Portal. Please Try Again",
           });
           setRenderPage(RENDER_PAGE.login);
-          resetLoginStore();
+          resetLoginForm();
           window.open(managementAppUrl);
         } else {
           if (!allowedStatus) {
             showToast("error", { message: "Account is not yet activated" });
             setRenderPage(RENDER_PAGE.login);
-            resetLoginStore();
+            resetLoginForm();
           } else {
             // todo: RBAC - remove this if rbac is okay
             // remove(userRoles as UserRole[], (role) =>
@@ -124,7 +139,11 @@ export const useInitAuthUser = () => {
             setAuthUser({
               ...respUserDetails.data,
               roles: filteredRoles,
+              canRefer: canReferData.canRefer,
             });
+            const allowedHomeOptions = getEmployeeAllowedOptions(canReferData.canRefer);
+            setUserAllowedHomeOptions(allowedHomeOptions);
+            // TODO: streamline payor home options also
           }
         }
       }
@@ -140,7 +159,39 @@ export const useInitAuthUser = () => {
     // respKonsultaProfile, // todo: enable this if konsulta feature is needed
     fetchingUserProfile,
     // fetchingKppProfile, // todo: enable this if konsulta feature is needed
+    canReferData,
   ]);
+
+  // Activation of Purchased Product Code
+  const { setActivationSuccess, setIsLoadingActivation, redirectionActivateProduct } = useLoginStore();
+  const { setActivatedProductDetails } = usePurchasesStore();
+  const { retrievedProductCode } = useCheckRedirectionActivate();
+  const { mutate: activateProduct } = useProductActivationMutation((data) => {
+    setActivatedProductDetails(data.data);
+    setActivationSuccess(true);
+    setIsLoadingActivation(false);    
+  }, () => {
+    setActivationSuccess(false);
+    setIsLoadingActivation(false);
+  });
+
+  const hasActivatedRef = useRef(false);
+  useEffect(() => {
+    if (!respUserDetails) return;
+    if (!retrievedProductCode) return;
+    if (!redirectionActivateProduct) return;
+    if (hasActivatedRef.current) return;
+  
+    hasActivatedRef.current = true;
+    setIsLoadingActivation(true);
+  
+    activateProduct(
+      {
+        productCode: retrievedProductCode,
+        memberExternalId: respUserDetails.data.profile.id,
+      },
+    )
+  }, [retrievedProductCode, respUserDetails]);
 
   const handleFetchUser = ({
     email,

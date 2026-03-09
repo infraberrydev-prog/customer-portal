@@ -1,4 +1,4 @@
-const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
+export const MAIN_WEB_URL = import.meta.env.VITE_MAIN_WEB_URL;
 
 const ROUTES_URL = {
   landing: {
@@ -75,6 +75,16 @@ const ROUTES_URL = {
 
     // Landing
     redeemVoucher: "/shop/redeem-voucher/:code/:catalogId",
+  },
+  purchases: {
+    index: "/purchases",
+    active: "/purchases/active",
+    expired: "/purchases/expired",
+    viewPurchase: "/purchases/:id",
+  },
+  create: {
+    setup: "/create-account/setup",
+    completedSetup: "/create-account/completed-setup",
   },
   notAllowed: "/403",
   signUp: "/sign-up",

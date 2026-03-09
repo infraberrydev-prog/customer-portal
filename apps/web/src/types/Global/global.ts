@@ -7,7 +7,8 @@ export type ConsentModuleType =
   | "linkanid"
   | "verifyid"
   | "employeemanagement"
-  | "kppregistration";
+  | "kppregistration"
+  | "customerregistration";
 
 export interface iFormSearchDropdownProps {
   value: string | number | undefined;
@@ -92,4 +93,11 @@ export interface iExclusionFields {
   placeOfBirthCountry?: boolean;
   placeOfBirthProvince?: boolean;
   placeOfBirthCity?: boolean;
+}
+
+export type HomeOptionsLogoKey = "purchase" | "linkIds" | "shop";
+export interface HomeOption {
+  title: string;
+  url: string;
+  logo: HomeOptionsLogoKey;
 }
