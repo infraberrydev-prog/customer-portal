@@ -18,6 +18,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import PurchasedProducts from "./PurchaseProducts/PurchaseProducts";
 import ProductCodeDialog from "./ProductCodeDialog/ProductCodeDialog";
+import MNBackButton from "components/MNBackButton/MNBackButton";
 
 interface Tab {
   key: number;
@@ -96,6 +97,7 @@ const Purchases = () => {
   return (
     <MNPageNavAnimation>
       <div className={`purchase-page-container ${breakpoint}`}>
+        <MNBackButton label="Back" />
         <div className="purchase-header"> Purchases </div>
         <div
           className={`purchase-content ${currentTab?.label?.toLowerCase()} ${breakpoint}`}

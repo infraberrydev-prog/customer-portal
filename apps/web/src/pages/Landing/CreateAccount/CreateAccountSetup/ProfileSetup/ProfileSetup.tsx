@@ -30,9 +30,9 @@ export interface iProfileSetupForm {
   dateOfBirth: string;
   civilStatus: iGenericLookUpObj<CivilStatusType> | iFormSearchDropdownProps | string;
   currentStreetAddress: string;
-  currentProvince: iGenericLookUpObj | iFormSearchDropdownProps | string;
-  currentMunicipality: iGenericLookUpObj | iFormSearchDropdownProps | string;
-  currentBarangay: iGenericLookUpObj | iFormSearchDropdownProps | string;
+  currentProvince: iGenericLookUpObj | iFormSearchDropdownProps | string | null;
+  currentMunicipality: iGenericLookUpObj | iFormSearchDropdownProps | string | null;
+  currentBarangay: iGenericLookUpObj | iFormSearchDropdownProps | string | null;
   currentZipCode?: string;
   motherMaidenFirstName: string;
   motherMaidenMiddleName: string;
@@ -46,6 +46,7 @@ const ProfileSetup = () => {
     setError, 
     clearErrors, 
     reset,
+    setValue,
   } = useFormContext<iProfileSetupForm>();
   const province = watch("currentProvince");
   const municipality = watch("currentMunicipality");
@@ -127,6 +128,17 @@ const ProfileSetup = () => {
       motherMaidenLastName: profileDetails.motherMaidenLastName,
     });
   }, [profileDetails]);
+
+  useEffect(() => {
+    if (!province) return;
+    setValue("currentMunicipality", null);
+    setValue("currentBarangay", null);
+  }, [province, setValue]);
+
+  useEffect(() => {
+    if (!municipality) return;
+    setValue("currentBarangay", null);
+  }, [municipality, setValue]);
   
   const memberInformation = () => (
     <>
