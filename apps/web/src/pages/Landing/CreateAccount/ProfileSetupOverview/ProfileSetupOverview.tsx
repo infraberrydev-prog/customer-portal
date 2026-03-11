@@ -51,7 +51,7 @@ const ProfileSetupOverview = () => {
   });
   const { watch } = useFormMethods;
   const watchCheckTerms = watch("chkTerms");
-  console.log("middle name: ", profileDetails.middleName);
+
   const handleConfirm = () => {
     activateSignUpProduct({
       signUpPayload: {
