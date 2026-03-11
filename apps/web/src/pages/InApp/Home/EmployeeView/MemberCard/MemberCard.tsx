@@ -54,16 +54,18 @@ const MemberCard = ({
           src={data.cardAssets?.logo}
         />
       </div>
-      <div className="mdeflex-img-company-container-watermark">
-        <IonImg
-          className={`mdeflex-img-company-watermark ${
-            data.cardAssets?.watermark.includes(DEFAULT_WATERMARK)
-              ? "transparent"
-              : ""
-          }`}
-          src={data.cardAssets?.watermark}
-        />
-      </div>
+      {data.cardAssets?.watermark && (
+        <div className="mdeflex-img-company-container-watermark">
+          <IonImg
+            className={`mdeflex-img-company-watermark ${
+              data.cardAssets?.watermark.includes(DEFAULT_WATERMARK)
+                ? "transparent"
+                : ""
+            }`}
+            src={data.cardAssets?.watermark}
+          />
+        </div>
+      )}      
       <div className="widget-member-id-card-info">
         <div className="id-card-number-name-cntnr">
           <IonLabel className={`member-id ${payorConfig.cssClass}`}>

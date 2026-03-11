@@ -20,6 +20,7 @@ import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
 import dayjs from "dayjs";
 import { useFormsStore } from "stores/global/forms";
 import { iFormSearchDropdownProps } from "types/Global/global";
+import { DEFAULT_NO_VALUE } from "components/forms/MNFormInput/MNFormInput";
 
 export interface iProfileSetupConsentForm {
   chkTerms: boolean;
@@ -50,14 +51,15 @@ const ProfileSetupOverview = () => {
   });
   const { watch } = useFormMethods;
   const watchCheckTerms = watch("chkTerms");
-  
+
   const handleConfirm = () => {
     activateSignUpProduct({
       signUpPayload: {
         activationCode: activationCode,
         email: profileDetails.emailAddress,
         firstName: profileDetails.firstName,
-        middleName: profileDetails.middleName,
+        middleName: profileDetails.middleName === DEFAULT_NO_VALUE 
+          ? "" : profileDetails.middleName,
         lastName: profileDetails.lastName,
         extensionName: profileDetails.suffix ?? "",
         gender: (profileDetails.gender as iFormSearchDropdownProps)?.label[0],

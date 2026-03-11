@@ -3,6 +3,7 @@ import { iProfileSetupForm } from "pages/Landing/CreateAccount/CreateAccountSetu
 import { useDebouncedValue } from "./useDebouncedValue";
 import { validateUserEmailExists } from "services/auth";
 import { UseFormClearErrors, UseFormSetError } from "react-hook-form";
+import { emailValidation } from "utils/lib/common";
 
 export function useEmailValidationExistence(
   email: string,
@@ -11,8 +12,10 @@ export function useEmailValidationExistence(
 ) {
   const [isValidating, setIsValidating] = useState(false);
   const debouncedEmail = useDebouncedValue(email, 500);
+  const isValidEmailFormat = emailValidation().value.test(debouncedEmail);
   
   useEffect(() => {
+    if (!isValidEmailFormat) return;
     if (!debouncedEmail) {
       clearErrors("emailAddress");
       return;
