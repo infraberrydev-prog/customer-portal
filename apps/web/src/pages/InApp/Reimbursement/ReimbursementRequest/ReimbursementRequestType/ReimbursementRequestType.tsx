@@ -11,7 +11,7 @@ import {
 } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { EMERGENCY_NAME, renameEmergencyForWindowPeriod } from "../dummy";
+import { EMERGENCY_NAME, renameEmergencyForWindowPeriod } from "../../hooks/useRenameEmergency";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { AxiosError } from "axios";
 import { useMNDialogStore } from "components/MNDialog/store";

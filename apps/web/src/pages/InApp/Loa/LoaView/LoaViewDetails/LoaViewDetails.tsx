@@ -1,29 +1,25 @@
-import { useBreakpoint } from "utils/global";
 import "./LoaViewDetails.scss";
-import { IonIcon, IonLabel, IonSpinner } from "@ionic/react";
-import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
-import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
-import dayjs from "dayjs";
-// import MNPreviewFile from "components/MNPreviewFile/MNPreviewFile";
+import { useBreakpoint } from "utils/global";
 import { useParams } from "react-router-dom";
-import MNBackButton from "components/MNBackButton/MNBackButton";
-import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
-import { MNButton } from "components/MNButton/MNButton";
+import { IonIcon, IonLabel, IonSpinner } from "@ionic/react";
 import { DownloadIcon } from "assets/index";
 import { eyeOutline } from "ionicons/icons";
-// import { useAuthStore } from "stores/global/auth";
-import { useQuery } from "@tanstack/react-query";
-import { getViewLoaDetails } from "services/loa-reimbursement/loaRequest";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { formatToTitleCase } from "utils/lib/common";
-// import { sampleDocuments } from "../../LoaRequest/dummy";
-import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
+import { getViewLoaDetails } from "services/loa-reimbursement/loaRequest";
 import { useLoaTableStore } from "../LoaTable/LoaTableStore";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { useQuery } from "@tanstack/react-query";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { MNButton } from "components/MNButton/MNButton";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import dayjs from "dayjs";
+import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
+import MNBackButton from "components/MNBackButton/MNBackButton";
+import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
+import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
 
 const LoaViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
-  // const { authUser } = useAuthStore();
   const { id } = useParams();
   const isMobile = breakpoint !== "laptop";
   const { isOona } = useSubdomainStore();
@@ -90,21 +86,11 @@ const LoaViewDetails: React.FC = () => {
                       : loaDetails?.data.loaNumber
                   }`}
                 </IonLabel>
-                {/* <div className={` mn-status-container ${status.toLowerCase()}`}> */}
                 <div className={` mn-status-container ${loaStatus}`}>
                   {loaStatus}
                 </div>
-                {/* <IonLabel className="mn-text description">
-                  {" "}
-                  Review your LOA request details and submit the request.{" "}
-                </IonLabel> */}
               </div>
               <div className="mn-flex column w-full gap-32">
-                {/* <div className="loa-request-details-container-title-section">
-                <IonLabel className="loa-request-details-container-title">
-                  LOA Request Details
-                </IonLabel>
-              </div> */}
                 <div className="loa-view-details-container-content mn-flex column gap-16">
                   <MNKeyValuePair
                     className="custom-item"

@@ -12,7 +12,7 @@ import {
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { renameEmergencyForWindowPeriod } from "../dummy";
+import { renameEmergencyForWindowPeriod } from "../../hooks/useRenameEmergency";
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);

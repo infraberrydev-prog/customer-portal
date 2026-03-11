@@ -1,5 +1,4 @@
 import { createWithEqualityFn } from "zustand/traditional";
-// import { LoaType } from "./dummy";
 import { SubmitLoaRequest } from "services/loa-reimbursement/loaRequest";
 import { Coverage } from "types/Loa/Loa";
 
