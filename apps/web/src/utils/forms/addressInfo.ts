@@ -1,4 +1,6 @@
+import { useMemo, useState } from "react";
 import { isEmpty } from "lodash";
+import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { CityMunicipal, Province } from "types/User/location";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -12,14 +14,29 @@ export const AddressFormProps = ({
   isFetchingCityMunicipals,
   isFetchingBarangays,
 }: {
-  provinces: Province[],
-  cityMunicipals: CityMunicipal[],
-  barangays: CityMunicipal[],
-  isFetchingCityMunicipals: boolean,
-  isFetchingBarangays: boolean,
+  provinces: Province[];
+  cityMunicipals: CityMunicipal[];
+  barangays: CityMunicipal[];
+  isFetchingCityMunicipals: boolean;
+  isFetchingBarangays: boolean;
 }) => {
+  const [provinceQuery, setProvinceQuery] = useState("");                   // province query
+  const debouncedProvinceQuery = useDebouncedValue(provinceQuery, 500);     // debounce 500ms
+  const filteredProvinces = useMemo(() => {
+    return (provinces || [])
+      .filter((p) =>
+        p.name.toLowerCase().includes(debouncedProvinceQuery.toLowerCase())
+      )
+      .map((province) => ({
+        value: province.code,
+        key: province.code,
+        label: province.name,
+      }));
+  }, [debouncedProvinceQuery, provinces]);
+
   return {
-  // Current Address
+
+    // Street Address
     currentStreetAddressField: {
       label: "Street Address",
       name: "currentStreetAddress",
@@ -36,6 +53,7 @@ export const AddressFormProps = ({
       },
     } as MNFormInputProps,
 
+    // Province (with debounce)
     currentProvinceField: {
       label: "Province",
       name: "currentProvince",
@@ -46,31 +64,14 @@ export const AddressFormProps = ({
       rules: {
         required: "This field is required.",
       },
-      selectOptions: (provinces || []).map((province) => ({
-        value: province.code,
-        key: province.code,
-        label: province.name,
-      })),
+      selectOptions: filteredProvinces,
       onSearch: async (query: string) => {
-        return new Promise((resolve) =>
-          setTimeout(() => {
-            const results = (provinces || [])
-              .map((value) => {
-                return {
-                  value: value.code,
-                  key: value.code,
-                  label: value.name,
-                };
-              })
-              .filter((item: { label: string; }) =>
-                item.label.toLowerCase().includes(query.toLowerCase())
-              );
-            resolve(results);
-          }, 500)
-        );
+        setProvinceQuery(query);
+        return filteredProvinces;
       },
     } as MNFormSearchAutoCompleteProps,
 
+    // Municipality (dropdown)
     currentMunicipalityField: {
       label: "Municipality / City",
       name: "currentMunicipality",
@@ -78,18 +79,17 @@ export const AddressFormProps = ({
       placeholder: "Municipality / City",
       showRequiredMarker: true,
       disabled: isEmpty(cityMunicipals) || isFetchingCityMunicipals,
-      selectOptions: (cityMunicipals || []).map((value) => {
-        return {
-          value: value.code,
-          key: value.code,
-          label: value.name,
-        };
-      }),
+      selectOptions: (cityMunicipals || []).map((value) => ({
+        value: value.code,
+        key: value.code,
+        label: value.name,
+      })),
       rules: {
         required: "This field is required.",
       },
     } as MNFormSelectInputProps,
 
+    // Barangay (dropdown)
     currentBarangayField: {
       label: "Barangay",
       name: "currentBarangay",
@@ -101,18 +101,17 @@ export const AddressFormProps = ({
         isFetchingBarangays ||
         isEmpty(cityMunicipals) ||
         isEmpty(provinces),
-      selectOptions: (barangays || []).map((value) => {
-        return {
-          value: value.code,
-          key: value.code,
-          label: value.name,
-        };
-      }),
+      selectOptions: (barangays || []).map((value) => ({
+        value: value.code,
+        key: value.code,
+        label: value.name,
+      })),
       rules: {
         required: "This field is required.",
       },
     } as MNFormSelectInputProps,
 
+    // Zip Code
     currentZipCodeField: {
       label: "ZIP Code",
       name: "currentZipCode",
@@ -127,5 +126,5 @@ export const AddressFormProps = ({
         },
       },
     } as MNFormInputProps,
-  }
-}
+  };
+};
