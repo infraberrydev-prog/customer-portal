@@ -81,7 +81,8 @@ const ProfileSetupOverview = () => {
         },
         motherMaidenName: {
           firstName: profileDetails.motherMaidenFirstName,
-          middleName: profileDetails.motherMaidenMiddleName,
+          middleName: profileDetails.motherMaidenMiddleName === DEFAULT_NO_VALUE
+            ? "" : profileDetails.motherMaidenMiddleName,
           lastName: profileDetails.motherMaidenLastName,
         },
         mobileNo: profileDetails.mobileNumber,
