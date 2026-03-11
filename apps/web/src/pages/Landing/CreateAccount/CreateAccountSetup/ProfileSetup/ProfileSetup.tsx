@@ -4,7 +4,6 @@ import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/com
 import { getBarangays, getCityMunicipals, getProvinces } from "services/location";
 import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
 import { isEmpty } from "lodash";
-import { parsedNoValueField } from "components/forms/MNFormInput/util";
 import { useBreakpoint } from "utils/global";
 import { useFormContext } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
@@ -68,7 +67,8 @@ const ProfileSetup = () => {
         provinceCode: 
           (province as iFormSearchDropdownProps)?.value?.toString(),
       }),
-    enabled: !!province,
+    enabled: typeof province === "object" && 
+      !!(province as iFormSearchDropdownProps)?.value,
   });
 
   const { 
@@ -103,11 +103,9 @@ const ProfileSetup = () => {
       emailAddress: profileDetails.emailAddress,
       mobileNumber: profileDetails.mobileNumber?.slice(3),
       firstName: formatToTitleCase(profileDetails.firstName),
-      middleName: parsedNoValueField(
-        profileDetails
-          ? formatToTitleCase(profileDetails?.middleName)
-          : DEFAULT_NO_VALUE
-      ),
+      middleName: profileDetails?.middleName === DEFAULT_NO_VALUE
+        ? DEFAULT_NO_VALUE
+        : formatToTitleCase(profileDetails?.middleName),
       lastName: formatToTitleCase(profileDetails.lastName),
       suffix: formatToTitleCaseExtensionName(profileDetails.suffix),
       gender: profileDetails?.gender && 
@@ -124,7 +122,10 @@ const ProfileSetup = () => {
         profileDetails.currentBarangay as iFormSearchDropdownProps,
       currentZipCode: profileDetails.currentZipCode,
       motherMaidenFirstName: profileDetails.motherMaidenFirstName,
-      motherMaidenMiddleName: profileDetails.motherMaidenMiddleName,
+      motherMaidenMiddleName: 
+        profileDetails?.motherMaidenMiddleName === DEFAULT_NO_VALUE
+          ? DEFAULT_NO_VALUE
+          : formatToTitleCase(profileDetails?.motherMaidenMiddleName),
       motherMaidenLastName: profileDetails.motherMaidenLastName,
     });
   }, [profileDetails]);

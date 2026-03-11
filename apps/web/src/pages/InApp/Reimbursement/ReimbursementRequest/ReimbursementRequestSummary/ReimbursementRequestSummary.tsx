@@ -22,7 +22,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 import BankInfo from "./BankInfo/BankInfo";
-import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
+import MemberInfo from "./ReimbursementMemberInfo/MemberInfo";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
 
