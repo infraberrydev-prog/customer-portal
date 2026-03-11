@@ -3,17 +3,19 @@ import { ReactNode, useEffect } from "react";
 import { IonLabel, IonSpinner } from "@ionic/react";
 import { NoSearchResult } from "assets/index";
 import { isEmpty } from "lodash";
+import { queryClient } from "routes/RouterQuery";
 import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useMNPagination } from "utils/hooks/useMNPagination";
 import { usePurchaseProductList } from "./hooks/usePurchaseProductList";
+import { QUERY_KEY } from "services/purchases/purchase";
 import ROUTES_URL from "routes/constants/routes";
 import MNStatusBadge from "components/MNStatusBadge/MNStatusBadge";
 import NoProductImg from "assets/no-product.png";
 import MNNoResultsAvailable from "components/MNNoResultsAvailable/MNNoResultsAvailable";
 import MNImage from "components/MNImage/MNImage";
 import MNPagination from "components/MNPagination/MNPagination";
-import { useMNPagination } from "utils/hooks/useMNPagination";
 
 const PurchasedProducts = ({ 
   status,
@@ -94,13 +96,19 @@ const PurchasedProducts = ({
                 <div
                   className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
                   key={purchase.purchaseId}
-                  onClick={() => {
+                  onClick={async() => {
                     goTo(
                       ROUTES_URL.purchases.viewPurchase.replace(
                         ":id",
                         String(purchase.purchaseId)
                       )
                     );
+                    if (purchase.isNew) {
+                      await queryClient.invalidateQueries({
+                        queryKey: [QUERY_KEY.getPurchaseList],
+                        exact: false,
+                      });
+                    }
                   }}
                 >
                   <div className="product-img">
@@ -112,7 +120,12 @@ const PurchasedProducts = ({
                     />
                   </div>
                   <div className={`mn-flex column product-details ${breakpoint}`}>
-                    <div className="brand-name">{purchase.catalogName}</div>
+                    <div className="mn-flex row">
+                      <div className="brand-name">{purchase.catalogName}</div>
+                      {purchase.isNew && isEmpty(purchase.viewedAt) && (
+                        <IonLabel className="product-new-label"> New </IonLabel>
+                      )}
+                    </div>                    
                     <div className="product-name">{purchase.productName}</div>
                     <div className="mn-flex row gap-16 other-details">
                       <MNStatusBadge status={purchase.status.toLowerCase()} />
@@ -124,7 +137,6 @@ const PurchasedProducts = ({
                   </div>
                 </div>
               ))}
-              
             </div>
             <div className="pagination-wrapper">
             {renderPagination}

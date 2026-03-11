@@ -22,9 +22,9 @@
       min-height: 400px;
       .purchased-products-body {
         border-radius: 12px;
-        padding: 8px 16px 8px 16px;
+        padding: 8px 24px 8px 16px;
         border: 1px solid #D6D7D8;
-        margin-bottom: 12px;
+        margin: 0 0 12px 0;
         height: 150px;
         &.mobile,
         &.tablet {
@@ -43,6 +43,7 @@
         .product-details {
           min-width: 0;
           gap: 4px;
+          flex: 1;
           &.mobile,
           &.tablet {
             gap: 6px;
@@ -61,10 +62,18 @@
               }
             }
           }
-          .brand-name {
-            font-size: 18px;
-            color: #60656D;
-          }
+          .mn-flex.row {
+            justify-content: space-between;
+            align-items: center;
+            .brand-name {
+              font-size: 18px;
+              color: #60656D;
+            }
+            .product-new-label {
+              color: #13ADEA;
+              font-weight: 700;
+            }
+          }          
           .product-name {
             color: #1F2328;
             font-weight: 700;
