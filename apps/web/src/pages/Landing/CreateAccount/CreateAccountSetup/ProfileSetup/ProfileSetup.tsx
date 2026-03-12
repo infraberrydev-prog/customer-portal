@@ -1,5 +1,5 @@
 import "./ProfileSetup.scss";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 import { getBarangays, getCityMunicipals, getProvinces } from "services/location";
 import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
@@ -96,6 +96,9 @@ const ProfileSetup = () => {
     isFetchingBarangays: isFetchingBarangays,
   });
 
+  const prevProvince = useRef(province);
+  const prevMunicipality = useRef(municipality);
+
   useEffect(() => {
     if (isEmpty(profileDetails)) return;
 
@@ -131,15 +134,21 @@ const ProfileSetup = () => {
   }, [profileDetails]);
 
   useEffect(() => {
-    if (!province) return;
-    setValue("currentMunicipality", null);
-    setValue("currentBarangay", null);
-  }, [province, setValue]);
+    if (prevProvince.current && prevProvince.current !== province) {
+      setValue("currentMunicipality", null);
+      setValue("currentBarangay", null);
+    }
+
+    prevProvince.current = province;
+  }, [province]);
 
   useEffect(() => {
-    if (!municipality) return;
-    setValue("currentBarangay", null);
-  }, [municipality, setValue]);
+    if (prevMunicipality.current && prevMunicipality.current !== municipality) {
+      setValue("currentBarangay", null);
+    }
+
+    prevProvince.current = province;
+  }, [municipality]);
   
   const memberInformation = () => (
     <>
