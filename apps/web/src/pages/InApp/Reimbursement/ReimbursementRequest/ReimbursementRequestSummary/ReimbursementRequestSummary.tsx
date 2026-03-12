@@ -10,7 +10,7 @@ import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
-import { renameEmergencyForWindowPeriod } from "../dummy";
+import { renameEmergencyForWindowPeriod } from "../../utils";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";

@@ -1,20 +1,20 @@
 import "./ReimbursementRequestType.scss";
 import { useState } from "react";
 import { IonLabel, IonSpinner } from "@ionic/react";
-import { useBreakpoint } from "utils/global";
-import { MNButton } from "components/MNButton/MNButton";
-import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
-import { useQuery } from "@tanstack/react-query";
 import {
   getReimbursementRequestTypes,
   getReimbursementRequiredDocs,
 } from "services/loa-reimbursement/reimbursementRequest";
-import { useAuthStore } from "stores/global/auth";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { EMERGENCY_NAME, renameEmergencyForWindowPeriod } from "../dummy";
-import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { AxiosError } from "axios";
+import { renameEmergencyForWindowPeriod, EMERGENCY_NAME } from "../../utils";
+import { useAuthStore } from "stores/global/auth";
+import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
+import { useQuery } from "@tanstack/react-query";
+import { useReimbursementRequestInfoStore } from "../useReimbursmentRequestInfoStore";
+import { AxiosError } from "axios";
+import { MNButton } from "components/MNButton/MNButton";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 
 const ReimbursementRequestType = () => {
