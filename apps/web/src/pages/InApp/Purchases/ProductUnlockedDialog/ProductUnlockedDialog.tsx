@@ -9,15 +9,19 @@ import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { usePurchasesStore } from "../store";
 import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
+import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
+
 const ProductUnlockedSuccessDialog = () => {
   const breakpoint = useBreakpoint();
   const { hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { isLoadingActivation, resetActivationPurchase, activationSuccess } = useLoginStore();
+  const { setActivationCode } = useProfileSetupStore();
   const { activatedProductDetails } = usePurchasesStore();
 
   useEffect(() => {
     return () => {
+      setActivationCode("");
       resetActivationPurchase();
     };
   }, []);

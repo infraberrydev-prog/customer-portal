@@ -1,10 +1,9 @@
 import "./ProfileSetup.scss";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { formatToTitleCase, formatToTitleCaseExtensionName } from "utils/lib/common";
 import { getBarangays, getCityMunicipals, getProvinces } from "services/location";
 import { iFormSearchDropdownProps, iGenericLookUpObj } from "types/Global/global";
 import { isEmpty } from "lodash";
-import { parsedNoValueField } from "components/forms/MNFormInput/util";
 import { useBreakpoint } from "utils/global";
 import { useFormContext } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
@@ -68,7 +67,8 @@ const ProfileSetup = () => {
         provinceCode: 
           (province as iFormSearchDropdownProps)?.value?.toString(),
       }),
-    enabled: !!province,
+    enabled: typeof province === "object" && 
+      !!(province as iFormSearchDropdownProps)?.value,
   });
 
   const { 
@@ -96,6 +96,9 @@ const ProfileSetup = () => {
     isFetchingBarangays: isFetchingBarangays,
   });
 
+  const prevProvince = useRef(province);
+  const prevMunicipality = useRef(municipality);
+
   useEffect(() => {
     if (isEmpty(profileDetails)) return;
 
@@ -103,11 +106,9 @@ const ProfileSetup = () => {
       emailAddress: profileDetails.emailAddress,
       mobileNumber: profileDetails.mobileNumber?.slice(3),
       firstName: formatToTitleCase(profileDetails.firstName),
-      middleName: parsedNoValueField(
-        profileDetails
-          ? formatToTitleCase(profileDetails?.middleName)
-          : DEFAULT_NO_VALUE
-      ),
+      middleName: profileDetails?.middleName === DEFAULT_NO_VALUE
+        ? DEFAULT_NO_VALUE
+        : formatToTitleCase(profileDetails?.middleName),
       lastName: formatToTitleCase(profileDetails.lastName),
       suffix: formatToTitleCaseExtensionName(profileDetails.suffix),
       gender: profileDetails?.gender && 
@@ -124,21 +125,30 @@ const ProfileSetup = () => {
         profileDetails.currentBarangay as iFormSearchDropdownProps,
       currentZipCode: profileDetails.currentZipCode,
       motherMaidenFirstName: profileDetails.motherMaidenFirstName,
-      motherMaidenMiddleName: profileDetails.motherMaidenMiddleName,
+      motherMaidenMiddleName: 
+        profileDetails?.motherMaidenMiddleName === DEFAULT_NO_VALUE
+          ? DEFAULT_NO_VALUE
+          : formatToTitleCase(profileDetails?.motherMaidenMiddleName),
       motherMaidenLastName: profileDetails.motherMaidenLastName,
     });
   }, [profileDetails]);
 
   useEffect(() => {
-    if (!province) return;
-    setValue("currentMunicipality", null);
-    setValue("currentBarangay", null);
-  }, [province, setValue]);
+    if (prevProvince.current && prevProvince.current !== province) {
+      setValue("currentMunicipality", null);
+      setValue("currentBarangay", null);
+    }
+
+    prevProvince.current = province;
+  }, [province]);
 
   useEffect(() => {
-    if (!municipality) return;
-    setValue("currentBarangay", null);
-  }, [municipality, setValue]);
+    if (prevMunicipality.current && prevMunicipality.current !== municipality) {
+      setValue("currentBarangay", null);
+    }
+
+    prevProvince.current = province;
+  }, [municipality]);
   
   const memberInformation = () => (
     <>

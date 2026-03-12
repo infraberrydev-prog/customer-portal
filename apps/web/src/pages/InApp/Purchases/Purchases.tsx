@@ -1,5 +1,5 @@
 import "./Purchases.scss";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { addOutline } from "ionicons/icons";
 import { useSearchParams } from "react-router-dom";
 import { IonButton, IonIcon } from "@ionic/react";
@@ -23,7 +23,7 @@ import MNBackButton from "components/MNBackButton/MNBackButton";
 interface Tab {
   key: number;
   label: string;
-  TabComponent: React.ComponentType;
+  TabComponent: React.ReactNode;
 }
 
 const Purchases = () => {
@@ -41,18 +41,20 @@ const Purchases = () => {
       color="primary"
       fill="outline"
       className="activate-product-btn"
-      onClick={() => {
-        showDialog({
-          dialogComponent: <ProductCodeDialog />,
-          hideCloseBtn: false,
-        });
-      }}
+      onClick={
+        useCallback(() => {
+          showDialog({
+            dialogComponent: <ProductCodeDialog />,
+            hideCloseBtn: false,
+          });
+        }, [])
+      }
     >
       <IonIcon src={addOutline} /> Activate Product
     </MNButton>
   );
 
-  const ActivePurchasedProducts = useMemo(() => () => (
+  const ActivePurchasedProducts = useMemo(() => (
     <PurchasedProducts 
       status={"active"} 
       activateButton={activateButton}
@@ -60,7 +62,7 @@ const Purchases = () => {
     />
   ), [activateButton]);
 
-  const ExpiredPurchasedProducts = useMemo(() => () => (
+  const ExpiredPurchasedProducts = useMemo(() => (
     <PurchasedProducts 
       status={"expired"} 
       activateButton={activateButton} 
@@ -133,7 +135,7 @@ const Purchases = () => {
           >
             {tabs.map(({ key, TabComponent }) => (
               <SwiperSlide key={key}>
-                <TabComponent />
+                {TabComponent}
               </SwiperSlide>
             ))}
           </Swiper>

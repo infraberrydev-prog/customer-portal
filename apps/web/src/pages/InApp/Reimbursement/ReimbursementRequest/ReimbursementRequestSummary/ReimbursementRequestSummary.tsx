@@ -10,7 +10,7 @@ import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
-import { renameEmergencyForWindowPeriod } from "../dummy";
+import { renameEmergencyForWindowPeriod } from "../../utils";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
@@ -22,7 +22,7 @@ import { MNButton } from "components/MNButton/MNButton";
 import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
 import WarningLogOut, { sessionTimeOut } from "routes/WarningLogOut";
 import BankInfo from "./BankInfo/BankInfo";
-import MemberInfo from "./ReimnbursementMemberInfo/MemberInfo";
+import MemberInfo from "./ReimbursementMemberInfo/MemberInfo";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import UploadedFiles from "./UploadedFiles/UploadedFiles";
 

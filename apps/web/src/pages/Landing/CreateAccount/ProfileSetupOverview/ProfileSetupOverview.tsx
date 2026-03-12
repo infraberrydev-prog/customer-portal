@@ -34,7 +34,7 @@ const ProfileSetupOverview = () => {
   const { mutate: activateSignUpProduct } = useSignUpProductActivation(
     () => {
       setFormLoading(false);
-      
+
       goTo(ROUTES_URL.create.completedSetup);
     },
     () => {
@@ -42,7 +42,7 @@ const ProfileSetupOverview = () => {
     },
     () => {
       setFormLoading(true);
-    },
+    }
   );
   const breakpoint = useBreakpoint();
   const useFormMethods = useForm<iProfileSetupConsentForm>({
@@ -58,23 +58,31 @@ const ProfileSetupOverview = () => {
         activationCode: activationCode,
         email: profileDetails.emailAddress,
         firstName: profileDetails.firstName,
-        middleName: profileDetails.middleName === DEFAULT_NO_VALUE 
-          ? "" : profileDetails.middleName,
+        middleName:
+          profileDetails.middleName === DEFAULT_NO_VALUE
+            ? ""
+            : profileDetails.middleName,
         lastName: profileDetails.lastName,
         extensionName: profileDetails.suffix ?? "",
         gender: (profileDetails.gender as iFormSearchDropdownProps)?.label[0],
         birthDate: dayjs(profileDetails.dateOfBirth).format("YYYY-MM-DD"),
-        civilStatus: (profileDetails.civilStatus as iFormSearchDropdownProps)?.label[0],
+        civilStatus: (profileDetails.civilStatus as iFormSearchDropdownProps)
+          ?.label[0],
         currentAddress: {
           streetAddress: profileDetails.currentStreetAddress,
-          barangay: (profileDetails.currentBarangay as iFormSearchDropdownProps).label,
-          cityMunicipality: (profileDetails.currentMunicipality as iFormSearchDropdownProps).label,
-          province: (profileDetails.currentProvince as iFormSearchDropdownProps).label,
+          barangay: (profileDetails.currentBarangay as iFormSearchDropdownProps)
+            .label,
+          cityMunicipality: (
+            profileDetails.currentMunicipality as iFormSearchDropdownProps
+          ).label,
+          province: (profileDetails.currentProvince as iFormSearchDropdownProps)
+            .label,
           zipCode: profileDetails.currentZipCode ?? "",
         },
         motherMaidenName: {
           firstName: profileDetails.motherMaidenFirstName,
-          middleName: profileDetails.motherMaidenMiddleName,
+          middleName: profileDetails.motherMaidenMiddleName === DEFAULT_NO_VALUE
+            ? "" : profileDetails.motherMaidenMiddleName,
           lastName: profileDetails.motherMaidenLastName,
         },
         mobileNo: profileDetails.mobileNumber,
@@ -147,11 +155,13 @@ const ProfileSetupOverview = () => {
           <MNKeyValuePair
             className="row-item"
             keyText="Civil Status"
-            value={(profileDetails.civilStatus as iFormSearchDropdownProps).label}
+            value={
+              (profileDetails.civilStatus as iFormSearchDropdownProps).label
+            }
           />
         </div>
       </MNAccordionWrapper>
-      
+
       <MNAccordionWrapper
         title="Current Address"
         defaultOpen={true}
@@ -167,19 +177,28 @@ const ProfileSetupOverview = () => {
             <MNKeyValuePair
               className="row-item"
               keyText="Province"
-              value={(profileDetails.currentProvince as iFormSearchDropdownProps).label}
+              value={
+                (profileDetails.currentProvince as iFormSearchDropdownProps)
+                  .label
+              }
             />
             <MNKeyValuePair
               className="row-item"
               keyText="Municipality / City"
-              value={(profileDetails.currentMunicipality as iFormSearchDropdownProps).label}
+              value={
+                (profileDetails.currentMunicipality as iFormSearchDropdownProps)
+                  .label
+              }
             />
           </div>
           <div className="mn-flex gap-8">
             <MNKeyValuePair
               className="row-item"
               keyText="Barangay"
-              value={(profileDetails.currentBarangay as iFormSearchDropdownProps).label}
+              value={
+                (profileDetails.currentBarangay as iFormSearchDropdownProps)
+                  .label
+              }
             />
             <MNKeyValuePair
               className="row-item"
@@ -227,7 +246,7 @@ const ProfileSetupOverview = () => {
         >
           Previous
         </MNButton>
-        <MNButton 
+        <MNButton
           onClick={handleConfirm}
           disabled={!watchCheckTerms}
           isFormComponent
