@@ -6,7 +6,7 @@ import {
   getReimbursementRequiredDocs,
 } from "services/loa-reimbursement/reimbursementRequest";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { renameEmergencyForWindowPeriod, EMERGENCY_NAME } from "utils/lib/common";
+import { renameEmergencyForWindowPeriod, EMERGENCY_NAME } from "../../utils";
 import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";

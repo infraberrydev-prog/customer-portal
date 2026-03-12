@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { renameEmergencyForWindowPeriod } from "utils/lib/common";
+import { renameEmergencyForWindowPeriod } from "../../utils";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import {
