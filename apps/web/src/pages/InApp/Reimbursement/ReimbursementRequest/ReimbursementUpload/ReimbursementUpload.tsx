@@ -2,6 +2,8 @@ import "./ReimbursementUpload.scss";
 import { useState } from "react";
 import { useForm, FormProvider } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
+import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
+import { renameEmergencyForWindowPeriod } from "utils/lib/common";
 import { useBreakpoint } from "utils/global";
 import { MNButton } from "components/MNButton/MNButton";
 import {
@@ -11,8 +13,6 @@ import {
 } from "../useReimbursmentRequestInfoStore";
 import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper";
 import MNMultiFileUploader from "components/forms/MNMultiFileUploader/MNMultiFileUploader";
-import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
-import { renameEmergencyForWindowPeriod } from "../../hooks/useRenameEmergency";
 
 const ReimbursementUpload = ({ updateSwiperHeight }: StepComponentProps) => {
   const [isUploading, setIsUploading] = useState(false);

@@ -1,7 +1,11 @@
 import "./ReimbursementRequestSummary.scss";
 import { useEffect } from "react";
 import { IonLabel } from "@ionic/react";
-import { awsUploadFileToS3, formatToTitleCase } from "utils/lib/common";
+import { 
+  awsUploadFileToS3, 
+  formatToTitleCase, 
+  renameEmergencyForWindowPeriod 
+} from "utils/lib/common";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { isPlanUnderWindowPeriod } from "utils/lib/planUtils";
 import {
@@ -10,7 +14,6 @@ import {
   StepComponentProps,
   useReimbursementRequestInfoStore,
 } from "../useReimbursmentRequestInfoStore";
-import { renameEmergencyForWindowPeriod } from "../../hooks/useRenameEmergency";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { submitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
 import { useAuthStore } from "stores/global/auth";
