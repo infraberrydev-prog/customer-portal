@@ -31,7 +31,6 @@ export const usePurchaseProductList = ({
     }),
     enabled: !!memberId && !!status,
     refetchOnWindowFocus: false,
-    refetchOnMount: false
   });
 
   return {

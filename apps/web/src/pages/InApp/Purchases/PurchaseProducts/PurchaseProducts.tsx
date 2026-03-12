@@ -96,19 +96,20 @@ const PurchasedProducts = ({
                 <div
                   className={`mn-flex row gap-16 purchased-products-body item-center ${breakpoint}`}
                   key={purchase.purchaseId}
-                  onClick={async() => {
+                  onClick={() => {
+                    if (purchase.isNew) {
+                      queryClient.invalidateQueries({
+                        queryKey: [QUERY_KEY.getPurchaseList],
+                        exact: false,
+                        refetchType: "none",
+                      });
+                    }
                     goTo(
                       ROUTES_URL.purchases.viewPurchase.replace(
                         ":id",
                         String(purchase.purchaseId)
                       )
-                    );
-                    if (purchase.isNew) {
-                      await queryClient.invalidateQueries({
-                        queryKey: [QUERY_KEY.getPurchaseList],
-                        exact: false,
-                      });
-                    }
+                    );                    
                   }}
                 >
                   <div className="product-img">
