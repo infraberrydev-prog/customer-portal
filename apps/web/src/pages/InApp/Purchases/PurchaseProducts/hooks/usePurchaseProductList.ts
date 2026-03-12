@@ -18,7 +18,7 @@ export const usePurchaseProductList = ({
     refetch: refetchPurchaseList,
   } = useQuery({
     queryKey: [
-      QUERY_KEY.getPurchaseDetails, 
+      QUERY_KEY.getPurchaseList,
       memberId,
       status,
       page,
@@ -31,7 +31,6 @@ export const usePurchaseProductList = ({
     }),
     enabled: !!memberId && !!status,
     refetchOnWindowFocus: false,
-    refetchOnMount: false
   });
 
   return {

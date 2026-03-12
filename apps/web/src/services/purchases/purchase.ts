@@ -9,9 +9,10 @@ import {
   PurchaseProductListData,
 } from "types/Purchases/purchase";
 
-export type QUERY_KEY_TYPE = "getPurchaseDetails" | "getProductCodeValidity";
+export type QUERY_KEY_TYPE = "getPurchaseDetails" | "getPurchaseList" | "getProductCodeValidity";
 export const QUERY_KEY: Record<QUERY_KEY_TYPE, string> = {
   getPurchaseDetails: "getPurchaseDetails",
+  getPurchaseList: "getPurchaseList",
   getProductCodeValidity: "getProductCodeValidity",
 };
 

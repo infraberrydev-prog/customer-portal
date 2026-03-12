@@ -46,6 +46,8 @@ export interface PurchaseProductListData {
   purchaseDate: string;
   status: string;
   expiryDate: string;
+  isNew: boolean;
+  viewedAt: string;
 }
 
 export interface CanReferData {

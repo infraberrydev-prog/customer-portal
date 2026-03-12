@@ -63,7 +63,8 @@ const ProductCodeDialog = () => {
 
   const { mutate: activateProduct } = useProductActivationMutation(() => {
     queryClient.invalidateQueries({
-      queryKey: [QUERY_KEY.getPurchaseDetails],
+      queryKey: [QUERY_KEY.getPurchaseList],
+      exact: false,
     });
     setFormLoading(false);
     showToast("success", {
