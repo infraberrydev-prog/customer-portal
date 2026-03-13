@@ -2,6 +2,7 @@ import "./LogIn.scss";
 import "swiper/css";
 import { useEffect, useRef, useState } from "react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
+import { IonSpinner } from "@ionic/react";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { getAppConfig } from "services/payors";
 import { isEmpty } from "lodash";
@@ -9,6 +10,7 @@ import { iGenericLookUpObj } from "types/Global/global";
 import { shallow } from "zustand/shallow";
 import { useAppSettingsStore } from "stores/global/appSettings";
 import { useAuthStore } from "stores/global/auth";
+import { useCheckRedirectionActivate, useProductValidityChecker } from "utils/hooks/useProductActivation";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { useLoginStore } from "./useLoginStore";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -29,8 +31,6 @@ import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
-import { useCheckRedirectionActivate, useProductValidityChecker } from "utils/hooks/useProductActivation";
-import { IonSpinner } from "@ionic/react";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   // console.log("payor code: ", payor.code);
@@ -84,7 +84,8 @@ const LogIn = () => {
     redirectionActivateProduct,
   } = useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
-  const { retrievedProductCode } = useCheckRedirectionActivate();
+
+  const { retrievedProductCode } = useCheckRedirectionActivate(true);
   const { isError: isProductCodeError, isFetching: isFetchingProductCodeChecker } = useProductValidityChecker(
     retrievedProductCode ?? ""
   );
