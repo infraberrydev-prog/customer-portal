@@ -165,7 +165,7 @@ export const useInitAuthUser = () => {
   // Activation of Purchased Product Code
   const { setActivationSuccess, setIsLoadingActivation, redirectionActivateProduct } = useLoginStore();
   const { setActivatedProductDetails } = usePurchasesStore();
-  const { retrievedProductCode } = useCheckRedirectionActivate();
+  const { retrievedProductCode } = useCheckRedirectionActivate(true);
   const { mutate: activateProduct } = useProductActivationMutation((data) => {
     setActivatedProductDetails(data.data);
     setActivationSuccess(true);

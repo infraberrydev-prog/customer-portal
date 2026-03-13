@@ -1,4 +1,5 @@
 import "./ProductCodeDialog.scss";
+import { useEffect } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { createProductCodePattern } from "utils/lib/validations/codeInput";
@@ -9,6 +10,7 @@ import { useAuthStore } from "stores/global/auth";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useProductActivationMutation } from "utils/hooks/useProductActivation";
+import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
 import { MNButton } from "components/MNButton/MNButton";
 import {
   MNFormInput,
@@ -24,6 +26,7 @@ export interface ProductCode {
 const ProductCodeDialog = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
+  const { activationCode, setActivationCode } = useProfileSetupStore();
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading } = useFormsStore();
 
@@ -32,7 +35,14 @@ const ProductCodeDialog = () => {
     reValidateMode: "onChange",
   });
 
-  const { handleSubmit, formState, watch, clearErrors, setError } = useFormMethods;
+  const { 
+    formState,
+    handleSubmit, 
+    watch, 
+    clearErrors, 
+    setError, 
+    resetField 
+  } = useFormMethods;
   const watchForms = watch();
   const isValid = watchForms.productCode;
 
@@ -67,6 +77,7 @@ const ProductCodeDialog = () => {
       exact: false,
     });
     setFormLoading(false);
+    setActivationCode("");
     showToast("success", {
       message: "Product successfully activated.",
     });
@@ -77,8 +88,13 @@ const ProductCodeDialog = () => {
       type: "manual",
       message: "Invalid product code.",
     });
-  }
-  );
+  });
+
+  useEffect(() => {
+    resetField("productCode", {
+      defaultValue: activationCode
+    });
+  }, [activationCode]);
 
   return (
     <FormProvider {...useFormMethods}>

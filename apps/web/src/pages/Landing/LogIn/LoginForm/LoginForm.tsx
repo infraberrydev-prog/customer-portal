@@ -59,7 +59,7 @@ const LoginForm = ({
     redirectionActivateProduct,
   } = useLoginStore();
   const { setActivationCode } = useProfileSetupStore();
-  const { retrievedProductCode } = useCheckRedirectionActivate(); 
+  const { retrievedProductCode } = useCheckRedirectionActivate(true); 
 
   const [emailAddress, setPrevEmailAddress] = useLoginStore(
     (state) => [state.emailAddress, state.setPrevEmailAddress],

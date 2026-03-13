@@ -257,14 +257,6 @@ const PrivateRoutes = () => {
               element: <Purchases />,
             },
             {
-              path: ROUTES_URL.purchases.active,
-              element: <Products />,
-            },
-            {
-              path: ROUTES_URL.purchases.expired,
-              element: <ViewProduct />,
-            },
-            {
               path: ROUTES_URL.purchases.viewPurchase,
               element: <ViewPurchase />,
             },

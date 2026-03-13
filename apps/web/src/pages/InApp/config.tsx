@@ -62,8 +62,6 @@ export const EMPLOYEE_ALLOWED_URLS = [
   ROUTES_URL.member.index,
   ROUTES_URL.member.certificate,
   ROUTES_URL.purchases.index,
-  ROUTES_URL.purchases.active,
-  ROUTES_URL.purchases.expired,
   ROUTES_URL.purchases.viewPurchase,
 ];
 
