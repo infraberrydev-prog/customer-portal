@@ -78,8 +78,6 @@ const ROUTES_URL = {
   },
   purchases: {
     index: "/purchases",
-    active: "/purchases/active",
-    expired: "/purchases/expired",
     viewPurchase: "/purchases/:id",
   },
   create: {

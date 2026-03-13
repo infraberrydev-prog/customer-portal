@@ -29,6 +29,8 @@ import MNStackedCard from "components/MNStackedCard/MNStackedCard";
 // import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
+import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
+import ROUTES_URL from "routes/constants/routes";
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -56,6 +58,7 @@ const EmployeeView = () => {
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
   const { redirectionActivateProduct } = useLoginStore();
+  const { activationCode } = useProfileSetupStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -85,6 +88,11 @@ const EmployeeView = () => {
       hideCloseBtn: false,
     });
   }, [redirectionActivateProduct]);
+
+  useEffect(() => {
+    if (!activationCode) return;
+    goTo(ROUTES_URL.purchases.index);
+  }, [activationCode]);
 
   useEffect(() => {
     if (!idCards?.memberCards) return;

@@ -47,7 +47,12 @@ const ProductUnlockedSuccessDialog = () => {
             color="primary"
             onClick={() => {
               hideDialog();
-              goTo(ROUTES_URL.purchases.viewPurchase.replace(":id", "1"));
+              goTo(
+                ROUTES_URL.purchases.viewPurchase.replace(
+                  ":id",
+                  String(activatedProductDetails.purchase.id)
+                )
+              );
             }}
           >
             View Full Details

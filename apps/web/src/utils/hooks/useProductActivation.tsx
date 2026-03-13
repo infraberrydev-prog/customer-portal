@@ -21,7 +21,7 @@ export interface SignUpUserParams {
   activationCode: string;
 }
 
-export const useCheckRedirectionActivate = () => {
+export const useCheckRedirectionActivate = (fromLogin: boolean) => {
   const { setRedirectionActivateProduct } = useLoginStore();
   return useMemo(() => {
     const params = new URLSearchParams(window.location.search);
@@ -29,7 +29,7 @@ export const useCheckRedirectionActivate = () => {
     const hasMode = params.has("mode");
     const hasCode = params.has("code");
     const retrievedProductCode = params.get("code");
-    setRedirectionActivateProduct(hasMode && hasCode);
+    if (fromLogin) setRedirectionActivateProduct(hasMode && hasCode);
 
     return {
       retrievedProductCode,

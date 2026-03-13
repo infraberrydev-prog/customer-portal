@@ -7,6 +7,7 @@ import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react";
 import { keyBy } from "lodash";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
 import { usePurchasesStore } from "./store";
 import { useRouteAnimationStore } from "stores/navigation/animation";
 import {
@@ -33,6 +34,7 @@ const Purchases = () => {
   const [hasData, setHasData] = useState(true);
   const [searchParams] = useSearchParams();
   const { prevUrl } = useRouteAnimationStore();
+  const { activationCode } = useProfileSetupStore();
   const { setRenderPage, renderPage } = usePurchasesStore();
   const { showDialog } = useMNDialogStore();
 
@@ -92,6 +94,13 @@ const Purchases = () => {
       setRenderPage(RENDER_PAGE.active);
     }
   }, [prevUrl]);
+
+  useEffect(() => {
+    showDialog({
+      dialogComponent: <ProductCodeDialog />,
+      hideCloseBtn: false,
+    });
+  }, [activationCode]);
 
   useSwiperAutoHeight(swiperInstance);
   useUpdateActiveTab(swiperInstance, renderPage);
