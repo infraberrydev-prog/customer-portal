@@ -4,7 +4,7 @@ import { addOutline } from "ionicons/icons";
 import { useSearchParams } from "react-router-dom";
 import { IonButton, IonIcon } from "@ionic/react";
 import { Swiper, SwiperClass, SwiperRef, SwiperSlide } from "swiper/react"; 
-import { keyBy } from "lodash";
+import { isEmpty, keyBy } from "lodash";
 import { useBreakpoint } from "utils/global";
 import { useMNDialogStore } from "components/MNDialog/store";
 import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
@@ -96,10 +96,12 @@ const Purchases = () => {
   }, [prevUrl]);
 
   useEffect(() => {
-    showDialog({
-      dialogComponent: <ProductCodeDialog />,
-      hideCloseBtn: false,
-    });
+    if (!isEmpty(activationCode)) {
+      showDialog({
+        dialogComponent: <ProductCodeDialog />,
+        hideCloseBtn: false,
+      });
+    }
   }, [activationCode]);
 
   useSwiperAutoHeight(swiperInstance);
