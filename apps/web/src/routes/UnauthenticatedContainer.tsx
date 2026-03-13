@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import {
   matchPath,
   Navigate,
@@ -5,12 +6,11 @@ import {
   useLocation,
   useParams,
 } from "react-router-dom";
-import Landing from "../pages/Landing";
 import { useAuthStore } from "../stores/global/auth";
-import ROUTES_URL from "./constants/routes";
-import { useEffect } from "react";
 import { useCheckRedirectionActivate } from "utils/hooks/useProductActivation";
 import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
+import ROUTES_URL from "./constants/routes";
+import Landing from "../pages/Landing";
 
 const UnauthenticatedContainer = () => {
   const location = useLocation();
