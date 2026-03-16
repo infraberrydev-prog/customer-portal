@@ -16,12 +16,12 @@ const ProductUnlockedSuccessDialog = () => {
   const { hideDialog } = useMNDialogStore();
   const { goTo } = useNavigateAnimation();
   const { isLoadingActivation, resetActivationPurchase, activationSuccess } = useLoginStore();
-  const { setActivationCode } = useProfileSetupStore();
+  const { setActivationSources } = useProfileSetupStore();
   const { activatedProductDetails } = usePurchasesStore();
 
   useEffect(() => {
     return () => {
-      setActivationCode("");
+      setActivationSources(null);
       resetActivationPurchase();
     };
   }, []);

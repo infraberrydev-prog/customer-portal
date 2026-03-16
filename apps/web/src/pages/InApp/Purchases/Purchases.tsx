@@ -20,6 +20,8 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import PurchasedProducts from "./PurchaseProducts/PurchaseProducts";
 import ProductCodeDialog from "./ProductCodeDialog/ProductCodeDialog";
 import MNBackButton from "components/MNBackButton/MNBackButton";
+import ROUTES_URL from "routes/constants/routes";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 
 interface Tab {
   key: number;
@@ -34,9 +36,10 @@ const Purchases = () => {
   const [hasData, setHasData] = useState(true);
   const [searchParams] = useSearchParams();
   const { prevUrl } = useRouteAnimationStore();
-  const { activationCode } = useProfileSetupStore();
+  const { activationSources } = useProfileSetupStore();
   const { setRenderPage, renderPage } = usePurchasesStore();
   const { showDialog } = useMNDialogStore();
+  const { goTo } = useNavigateAnimation();
 
   const activateButton = (
     <MNButton
@@ -96,13 +99,13 @@ const Purchases = () => {
   }, [prevUrl]);
 
   useEffect(() => {
-    if (!isEmpty(activationCode)) {
+    if (!isEmpty(activationSources)) {
       showDialog({
         dialogComponent: <ProductCodeDialog />,
         hideCloseBtn: false,
       });
     }
-  }, [activationCode]);
+  }, [activationSources]);
 
   useSwiperAutoHeight(swiperInstance);
   useUpdateActiveTab(swiperInstance, renderPage);
@@ -110,7 +113,16 @@ const Purchases = () => {
   return (
     <MNPageNavAnimation>
       <div className={`purchase-page-container ${breakpoint}`}>
-        <MNBackButton label="Back" />
+        <MNBackButton 
+          label="Back" 
+          onClick={() => {
+            if (!prevUrl || prevUrl === ROUTES_URL.purchases.index) {
+              goTo(ROUTES_URL.home.index);
+            } else {
+              goTo(-1);
+            }
+          }}
+        />
         <div className="purchase-header"> Purchases </div>
         <div
           className={`purchase-content ${currentTab?.label?.toLowerCase()} ${breakpoint}`}

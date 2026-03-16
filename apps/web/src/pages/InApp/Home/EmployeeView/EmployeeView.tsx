@@ -20,17 +20,17 @@ import { useFetchLinkedIds } from "utils/hooks/useFetchLinkedIds";
 import { useFetchDigitalIds } from "utils/hooks/useFetchDigitalIds";
 import { useFetchDependentIds } from "utils/hooks/useFetchDependentIds";
 import { useMNDialogStore } from "components/MNDialog/store";
+import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
 import { 
   StackCards,
   MemberCards
 } from "./provider";
 import { RENDER_PAGE_IDS } from "pages/InApp/LinkedIds/IdWidget/config";
 import MNStackedCard from "components/MNStackedCard/MNStackedCard";
-// import ROUTES_URL from "routes/constants/routes";
+import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
-import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
-import ROUTES_URL from "routes/constants/routes";
+
 
 // const HOME_OPTIONS_EMPLOYEE = [
 //   {
@@ -58,7 +58,7 @@ const EmployeeView = () => {
   const { setRenderPage } = useIdWidgetStore();
   const { showDialog } = useMNDialogStore();
   const { redirectionActivateProduct } = useLoginStore();
-  const { activationCode } = useProfileSetupStore();
+  const { activationSources } = useProfileSetupStore();
   const { idCards } = useMemberCardStore();
   const [stackCards, setStackCards] = useState<StackCards>();
   const breakpoint = useBreakpoint();
@@ -90,9 +90,9 @@ const EmployeeView = () => {
   }, [redirectionActivateProduct]);
 
   useEffect(() => {
-    if (!activationCode) return;
+    if (activationSources?.source !== "home") return;
     goTo(ROUTES_URL.purchases.index);
-  }, [activationCode]);
+  }, [activationSources]);
 
   useEffect(() => {
     if (!idCards?.memberCards) return;

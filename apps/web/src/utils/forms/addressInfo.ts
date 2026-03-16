@@ -1,6 +1,5 @@
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { isEmpty } from "lodash";
-import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
 import { CityMunicipal, Province } from "types/User/location";
 import { MNFormInputProps } from "components/forms/MNFormInput/MNFormInput";
 import { MNFormSearchAutoCompleteProps } from "components/forms/MNFormSearchAutoComplete/MNFormSearchAutoComplete";
@@ -20,19 +19,44 @@ export const AddressFormProps = ({
   isFetchingCityMunicipals: boolean;
   isFetchingBarangays: boolean;
 }) => {
-  const [provinceQuery, setProvinceQuery] = useState("");                   // province query
-  const debouncedProvinceQuery = useDebouncedValue(provinceQuery, 500);     // debounce 500ms
-  const filteredProvinces = useMemo(() => {
-    return (provinces || [])
-      .filter((p) =>
-        p.name.toLowerCase().includes(debouncedProvinceQuery.toLowerCase())
-      )
-      .map((province) => ({
-        value: province.code,
-        key: province.code,
-        label: province.name,
-      }));
-  }, [debouncedProvinceQuery, provinces]);
+
+  const currentProvinceField: MNFormSearchAutoCompleteProps = useMemo(() => {
+    return {
+      label: "Province",
+      name: "currentProvince",
+      placeholder: "Province",
+      showRequiredMarker: true,
+      disabled: !provinces?.length,
+      hideArrows: true,
+      rules: {
+        required: "This field is required.",
+      },
+  
+      selectOptions: (provinces || []).map((value) => ({
+        value: value.code,
+        key: value.code,
+        label: value.name,
+      })),
+  
+      onSearch: async (query: string) => {
+        return new Promise((resolve) =>
+          setTimeout(() => {
+            const results = (provinces || [])
+              .map((value) => ({
+                value: value.code,
+                key: value.code,
+                label: value.name,
+              }))
+              .filter((item) =>
+                item.label.toLowerCase().includes(query.toLowerCase())
+              );
+  
+            resolve(results);
+          }, 500)
+        );
+      },
+    };
+  }, [provinces]);
 
   return {
 
@@ -53,23 +77,8 @@ export const AddressFormProps = ({
       },
     } as MNFormInputProps,
 
-    // Province (with debounce)
-    currentProvinceField: {
-      label: "Province",
-      name: "currentProvince",
-      placeholder: "Province",
-      showRequiredMarker: true,
-      disabled: !provinces?.length,
-      hideArrows: true,
-      rules: {
-        required: "This field is required.",
-      },
-      selectOptions: filteredProvinces,
-      onSearch: async (query: string) => {
-        setProvinceQuery(query);
-        return filteredProvinces;
-      },
-    } as MNFormSearchAutoCompleteProps,
+    // Province (search & dropdown)
+    currentProvinceField,
 
     // Municipality (dropdown)
     currentMunicipalityField: {

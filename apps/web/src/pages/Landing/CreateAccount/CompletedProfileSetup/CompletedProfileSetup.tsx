@@ -12,7 +12,7 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 const CompletedProfileSetup = () => {
   const breakpoint = useBreakpoint();
   const { goTo } = useNavigateAnimation();
-  const { profileDetails, activationCode, cleanupSetupProfile } = useProfileSetupStore();
+  const { profileDetails, activationSources, cleanupSetupProfile } = useProfileSetupStore();
 
   if (!profileDetails) return;
   return (
@@ -47,7 +47,7 @@ const CompletedProfileSetup = () => {
             <MNButton
                 color="primary"
                 onClick={() => {
-                  goTo(`${ROUTES_URL.logIn}?mode=0&code=${activationCode}`);
+                  goTo(`${ROUTES_URL.logIn}?mode=0&code=${activationSources?.code}`);
                   cleanupSetupProfile();
                 }}
               >

@@ -27,7 +27,7 @@ export interface iProfileSetupConsentForm {
 }
 
 const ProfileSetupOverview = () => {
-  const { profileDetails, activationCode } = useProfileSetupStore();
+  const { profileDetails, activationSources } = useProfileSetupStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { goTo } = useNavigateAnimation();
   const { setFormLoading } = useFormsStore();
@@ -55,7 +55,7 @@ const ProfileSetupOverview = () => {
   const handleConfirm = () => {
     activateSignUpProduct({
       signUpPayload: {
-        activationCode: activationCode,
+        activationCode: activationSources?.code ?? "",
         email: profileDetails.emailAddress,
         firstName: profileDetails.firstName,
         middleName:

@@ -1,5 +1,5 @@
 import "./ProductCodeDialog.scss";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { IonLabel } from "@ionic/react";
 import { createProductCodePattern } from "utils/lib/validations/codeInput";
@@ -26,9 +26,11 @@ export interface ProductCode {
 const ProductCodeDialog = () => {
   const breakpoint = useBreakpoint();
   const { authUser } = useAuthStore();
-  const { activationCode, setActivationCode } = useProfileSetupStore();
+  const { activationSources, setActivationSources } = useProfileSetupStore();
   const { hideDialog } = useMNDialogStore();
   const { setFormLoading } = useFormsStore();
+  const activationSucceeded = useRef(false);
+  const userEdited = useRef(false);
 
   const useFormMethods = useForm<ProductCode>({
     mode: "all",
@@ -40,8 +42,8 @@ const ProductCodeDialog = () => {
     handleSubmit, 
     watch, 
     clearErrors, 
-    setError, 
-    resetField 
+    setError,
+    reset,
   } = useFormMethods;
   const watchForms = watch();
   const isValid = watchForms.productCode;
@@ -61,23 +63,23 @@ const ProductCodeDialog = () => {
     showRequiredMarker: true,
     customOnChange: (value) => {
       clearErrors(productCodeFieldName);
+      userEdited.current = true;
       useFormMethods.setValue(
         productCodeFieldName,
         productCodePattern.formatter(value ?? ""),
-        {
-          shouldValidate: true,
-        }
+        { shouldValidate: true }
       );
     },
   };
 
   const { mutate: activateProduct } = useProductActivationMutation(() => {
+    activationSucceeded.current = true;
     queryClient.invalidateQueries({
       queryKey: [QUERY_KEY.getPurchaseList],
       exact: false,
     });
     setFormLoading(false);
-    setActivationCode("");
+    setActivationSources(null);
     showToast("success", {
       message: "Product successfully activated.",
     });
@@ -90,11 +92,19 @@ const ProductCodeDialog = () => {
     });
   });
 
+  useEffect(() => {   // pre-populated field
+    if (activationSources && !userEdited.current) {
+      reset({ productCode: activationSources.code });
+    }
+  }, [activationSources, reset]);
+
   useEffect(() => {
-    resetField("productCode", {
-      defaultValue: activationCode
-    });
-  }, [activationCode]);
+    return () => {
+      if (!activationSucceeded.current) {
+        setActivationSources(null);
+      }
+    };
+  }, []);
 
   return (
     <FormProvider {...useFormMethods}>
