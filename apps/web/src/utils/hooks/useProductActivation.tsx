@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect } from "react";
 import { activatePurchase, signUpMediflex } from "services/purchases/product-activation";
 import { iApiResponse } from "types/Global/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
@@ -23,18 +23,19 @@ export interface SignUpUserParams {
 
 export const useCheckRedirectionActivate = (fromLogin: boolean) => {
   const { setRedirectionActivateProduct } = useLoginStore();
-  return useMemo(() => {
-    const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(window.location.search);
 
-    const hasMode = params.has("mode");
-    const hasCode = params.has("code");
-    const retrievedProductCode = params.get("code");
+  const hasMode = params.has("mode");
+  const hasCode = params.has("code");
+  const retrievedProductCode = params.get("code");
+
+  useEffect(() => {
     if (fromLogin) setRedirectionActivateProduct(hasMode && hasCode);
+  }, [fromLogin, hasMode, hasCode]);
 
-    return {
-      retrievedProductCode,
-    };
-  }, []);
+  return {
+    retrievedProductCode,
+  };
 };
 
 export const useProductValidityChecker = (productCode: string) => {

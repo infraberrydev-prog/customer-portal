@@ -4,12 +4,17 @@ import { RENDER_PAGE } from "./config";
 import { iProfileSetupForm } from "./CreateAccountSetup/ProfileSetup/ProfileSetup";
 import { SignUpUserParams } from "utils/hooks/useProductActivation";
 
+interface ActivationSources {
+  code: string;
+  source: "login" | "signup" | "home";
+}
+
 export interface State {
   renderPage: number;
   setRenderPage: (renderPage: number) => void;
 
-  activationCode: string;
-  setActivationCode: (activationCode: string) => void;
+  activationSources: ActivationSources | null;
+  setActivationSources: (activationSources: ActivationSources | null) => void;
 
   profileDetails: iProfileSetupForm;
   setProfileDetails: (profileDetails: iProfileSetupForm) => void;
@@ -26,8 +31,8 @@ export const useProfileSetupStore = createWithEqualityFn<State>()(
       renderPage: RENDER_PAGE.stepOne,
       setRenderPage: (renderPage: number) => set({ renderPage }),
 
-      activationCode: "",
-      setActivationCode: (activationCode: string) => set({ activationCode }),
+      activationSources: null,
+      setActivationSources: (activationSources: ActivationSources | null) => set({ activationSources }),
 
       profileDetails: {} as iProfileSetupForm,
       setProfileDetails: (profileDetails: iProfileSetupForm) => set({ profileDetails }),
@@ -38,7 +43,7 @@ export const useProfileSetupStore = createWithEqualityFn<State>()(
       cleanupSetupProfile: () => {
         set({
           renderPage: RENDER_PAGE.stepOne,
-          activationCode: "",
+          activationSources: null,
           profileDetails: {} as iProfileSetupForm,
           newSignupUser: {} as SignUpUserParams,
         });
@@ -47,7 +52,7 @@ export const useProfileSetupStore = createWithEqualityFn<State>()(
     {
       name: "profile-setup-store",
       partialize: (state) => ({
-        activationCode: state.activationCode,
+        activationSources: state.activationSources,
       }),
     }
   )

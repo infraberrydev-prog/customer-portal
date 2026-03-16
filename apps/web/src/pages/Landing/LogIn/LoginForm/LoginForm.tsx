@@ -58,7 +58,7 @@ const LoginForm = ({
     setIsLoadingActivation,
     redirectionActivateProduct,
   } = useLoginStore();
-  const { setActivationCode } = useProfileSetupStore();
+  const { setActivationSources } = useProfileSetupStore();
   const { retrievedProductCode } = useCheckRedirectionActivate(true); 
 
   const [emailAddress, setPrevEmailAddress] = useLoginStore(
@@ -243,7 +243,10 @@ const LoginForm = ({
           <MNButton
             className="contact-btn-submit"
             onClick={() => {
-              setActivationCode(retrievedProductCode ?? "");
+              setActivationSources({
+                code: retrievedProductCode ?? "",
+                source: "signup",
+              });
               goTo(ROUTES_URL.create.setup);
             }}
             isFormComponent
