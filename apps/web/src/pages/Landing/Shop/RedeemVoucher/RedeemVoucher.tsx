@@ -84,7 +84,7 @@ const RedeemVoucher = () => {
               <div
                 className={`form-result ${isResultError ? "error" : "success"}`}
               >
-                {`${isResultError ? "Error: " : ""}${status.message}`}
+                {`${status.message}`}
               </div>
             )}
 
