@@ -11,7 +11,7 @@ import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { shallow } from "zustand/shallow";
 import isEmpty from "lodash/isEmpty";
 import { useFormsStore } from "stores/global/forms";
-import { awsUploadPhotoToS3 } from "utils/lib/common";
+import { convertBase64ToFile } from "utils/lib/common";
 import {
   KIOSK_S3_PREFIX,
   MEMBER_BIO_TYPE_CONFIG,
@@ -20,6 +20,8 @@ import { saveBio } from "../../../../services/members";
 import { AxiosError } from "axios";
 import { showToast } from "../../../../components/MNToastMessage/MNToastMessage";
 import { queryClient } from "../../../../routes/RouterQuery";
+import { GenerateUploadPresignedUrlRequest } from "types/Global/aws";
+import { uploadFiles } from "services/aws";
 
 const ESigInfo = () => {
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
@@ -58,6 +60,36 @@ const ESigInfo = () => {
     }
   }, [memberProfileDetails, memberProfileDetails?.memberProfile]);
 
+  const uploadEsignatureImage = async () => {
+    if (!signatureRef || !signatureRef?.current || !memberProfileDetails)
+      return null;
+
+    // Build file and its metadata
+    const memberExternalId = memberProfileDetails.memberProfile.profile.id;
+    const signature = signatureRef.current.getTrimmedCanvas().toDataURL();
+    const sigFile = convertBase64ToFile(
+      signature,
+      `${memberExternalId}_${new Date().toISOString()}`
+    );
+    if (!sigFile) return null;
+
+    // Upload files
+    const fileMetaData: GenerateUploadPresignedUrlRequest[] = [
+      {
+        fileName: sigFile.name,
+        fileType: sigFile.type,
+        targetPath: KIOSK_S3_PREFIX.eSigPhoto,
+        targetSubPath: memberExternalId,
+        isPublic: false,
+      },
+    ];
+    const uploadedFile = await uploadFiles(fileMetaData, [sigFile]);
+    if (uploadedFile.length > 0) {
+      return uploadedFile[0];
+    }
+    return null;
+  };
+
   const handleSubmitESignature = async () => {
     if (
       memberProfileDetails &&
@@ -87,21 +119,14 @@ const ESigInfo = () => {
       setFormLoading(true);
       try {
         if (signatureRef.current && memberProfileDetails) {
-          const signature = signatureRef.current.getTrimmedCanvas().toDataURL();
-          const response = await awsUploadPhotoToS3({
-            base64Image: signature,
-            fileName: `${
-              memberProfileDetails.memberProfile.profile.id
-            }_${new Date().toISOString()}`,
-            prefix: `${KIOSK_S3_PREFIX.eSigPhoto}/${memberProfileDetails?.memberProfile.profile.id}`,
-          });
+          const response = await uploadEsignatureImage();
 
-          if (response && response.fileUrl) {
+          if (response && response.filepath) {
             const saveResp = await saveBio({
               memberExternalID: memberProfileDetails.memberProfile.profile.id,
               currentStepNumber: RENDER_PAGE.stepTwo,
               bioType: MEMBER_BIO_TYPE_CONFIG.eSign,
-              photoUrl: response.fileUrl,
+              photoUrl: response.filepath,
             });
             if (saveResp && saveResp.status.success && saveResp.data) {
               queryClient.invalidateQueries({

@@ -105,6 +105,7 @@ export interface LoaDetailsResponse {
       attachments: Array<{
         filename: string;
         fileUrl: string;
+        fileSize: string;
       }>;
       approvedAttachement: Array<{
         filename: string;
