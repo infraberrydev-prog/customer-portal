@@ -50,12 +50,16 @@ const LoaViewDetails: React.FC = () => {
       return <IonLabel>No documents uploaded.</IonLabel>;
     }
     return loaDetails?.data?.requestInformation?.attachments.map(
-      (attachment: { filename: string; fileUrl: string }, idx: number) => (
+      (
+        attachment: { filename: string; fileUrl: string; fileSize: string },
+        idx: number
+      ) => (
         <MNPreviewFileS3
           key={idx}
           file={{
             fileName: attachment.filename,
             filePath: attachment.fileUrl,
+            fileSize: attachment.fileSize,
           }}
         />
       )

@@ -120,6 +120,7 @@ export interface viewReimbursementResponse {
   attachments: Array<{
     fileName: string;
     filePath: string;
+    fileSize: string;
   }>;
 }
 
@@ -258,7 +259,7 @@ export const submitReimbursementBERequest = async (
   const response = await doPost({
     url,
     headers,
-    data: data as unknown as Record<string, unknown>,
+    data: { ...data },
   });
 
   return response.data as SubmitReimbursementBEResponse;

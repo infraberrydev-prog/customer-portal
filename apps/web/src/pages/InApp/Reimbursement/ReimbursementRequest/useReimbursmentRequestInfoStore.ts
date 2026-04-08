@@ -1,8 +1,9 @@
 import { createWithEqualityFn } from "zustand/traditional";
 import { iFormSearchDropdownProps } from "types/Global/global";
-import { ReimbursementRequiredDocuments, SubmitReimbursementBERequest } from "services/loa-reimbursement/reimbursementRequest";
+import { ReimbursementRequiredDocuments } from "services/loa-reimbursement/reimbursementRequest";
 import { iPlan } from "utils/lib/planUtils";
 import { MemberPlanStatusType } from "types/Global/constants";
+import { FileWithUrl } from "types/Global/file";
 
 export interface ReimbursementType {
   title: string;
@@ -35,17 +36,7 @@ export interface ReimbursementBankDetails {
   accountHolder: string;
 }
 
-// temporary solution before API integration to view file in new tab
-export interface FileWithUrl extends File {
-  url: string;
-  file: File;
-  id: string;
-  name: string;
-  size: number;
-  progress: number;
-}
 export interface ReimbursementDocuments {
-  //documents: File[];
   documents: FileWithUrl[];
 }
 
@@ -53,13 +44,7 @@ export interface StepComponentProps {
   updateSwiperHeight?: () => void;
 }
 
-export interface ReimbursementDocument {
-  url: string;
-  name: string;
-  type?: string;
-}
-
-export interface iSubmitReimbursementForm {
+export interface iSubmitReimbursementForm extends ReimbursementDocuments {
   firstName: string;
   middleName: string;
   lastName: string;
@@ -79,7 +64,6 @@ export interface iSubmitReimbursementForm {
   bankName: string;
   accountNumber: string;
   accountName: string;
-  documents: (File | ReimbursementDocument)[] | undefined;
   principalAccount?: string | null;
   reimbursementType: string;
 }
@@ -153,9 +137,6 @@ export interface State {
   submitReimbursementInfo: iSubmitReimbursementForm | null;
   setSubmitReimbursementInfo: (summary: iSubmitReimbursementForm) => void;
 
-  submitReimbursementBEInfo: SubmitReimbursementBERequest | null;
-  setSubmitReimbursementBEInfo: (summary: SubmitReimbursementBERequest) => void;
-
   selectedExternalId: string | null;
   setSelectedExternalId: (selectedExternalId: string | null) => void;
 
@@ -216,10 +197,6 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
     setSubmitReimbursementInfo: (summary) =>
       set({ submitReimbursementInfo: summary }),
 
-    submitReimbursementBEInfo: null,
-    setSubmitReimbursementBEInfo: (summary) =>
-      set({ submitReimbursementBEInfo: summary }),
-
     selectedExternalId: null,
     setSelectedExternalId: (selectedExternalId: string | null) =>
       set({ selectedExternalId }),
@@ -245,7 +222,6 @@ export const useReimbursementRequestInfoStore = createWithEqualityFn<State>(
         reimbursementBankDetailsInfo: null,
         reimbursementRequestType: null,
         submitReimbursementInfo: null,
-        submitReimbursementBEInfo: null,
         uploadedDocuments: null,
         generateIsClicked: false,
         selectedExternalId: null,
