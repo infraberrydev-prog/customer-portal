@@ -1,12 +1,10 @@
 import { doPost, doPut, getRequestHeaders } from "src/api/api";
 import {
-  BUCKET_NAME,
   DownloadFileRequest,
   DownloadFileResponse,
   GenerateUploadPresignedUrlBulkRequest,
   GenerateUploadPresignedUrlRequest,
   GenerateUploadPresignedUrlResponse,
-  REGION,
 } from "types/Global/aws";
 import { UploadedFile } from "types/Global/file";
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
@@ -54,9 +52,13 @@ export const uploadFiles = async (
             headers["Content-Type"] = file.type;
             await doPut({ url: item.uploadUrl, headers, data: file });
 
+            // Get the S3 Object URL of the file (removing query params from the presigned URL)
+            const url = new URL(item.uploadUrl);
+            const s3ObjectUrl = url.origin + url.pathname;
+
             return {
               filename: file.name,
-              filepath: `https://${BUCKET_NAME}.s3.${REGION}.amazonaws.com/${item.filePath}`,
+              filepath: s3ObjectUrl,
             };
           }
         )
