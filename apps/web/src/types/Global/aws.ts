@@ -1,7 +1,3 @@
-/** Constant */
-export const BUCKET_NAME = import.meta.env.VITE_APP_AWS_S3_BUCKET_NAME;
-export const REGION = import.meta.env.VITE_APP_AWS_S3_REGION;
-
 /** Interface */
 export interface GenerateUploadPresignedUrlRequest {
   fileName: string;
