@@ -14,6 +14,7 @@ export const verifyMembers = async ({
   suffix,
   gender,
   dateOfBirth,
+  corporateId = "",
 }: {
   firstName: string;
   middleName: string;
@@ -21,6 +22,7 @@ export const verifyMembers = async ({
   suffix: string;
   gender: GenderType;
   dateOfBirth: string;
+  corporateId?: string;
 }) => {
   const data = {
     productCode: APP_PRODUCT_CODE,
@@ -30,6 +32,7 @@ export const verifyMembers = async ({
     suffix,
     gender,
     dateOfBirth,
+    corporateId,
   };
   const url = `${USER_API_URL}/users/verify-member-account`;
   const headers = await getRequestHeaders();

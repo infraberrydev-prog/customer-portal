@@ -18,6 +18,7 @@ import {
 } from "services/members";
 import { shallow } from "zustand/shallow";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useAuthStore } from "stores/global/auth";
 import { useFormsStore } from "stores/global/forms";
 import { useMemberProfileSetupStore } from "../store";
 import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
@@ -44,6 +45,7 @@ export interface iAdditionalDetailsForm {
 
 const AdditionalInfo = () => {
   const breakpoint = useBreakpoint();
+  const { authUser } = useAuthStore();
   const { currentSteps, setCurrentSteps } = useMNStepperStore();
   const { setFormLoading } = useFormsStore();
   const {
@@ -68,8 +70,8 @@ const AdditionalInfo = () => {
 
   const emailField: MNFormInputProps = {
     label: "Personal Email Address",
-    sublabel:
-      "Please use a Gmail account (personal @gmail.com or Google Workspace email)",
+    sublabel: authUser?.canRefer ?
+      "Please use a Gmail account (personal @gmail.com or Google Workspace email)" : "",
     name: "personalEmail",
     type: "text",
     placeholder: "email@domain.ph",
@@ -206,8 +208,7 @@ const AdditionalInfo = () => {
   return (
     <div className={`step-2-card ${breakpoint}`}>
       <div className="form-title-desc dark">
-        {/* <IonLabel className="form-title"> Member Profile Setup </IonLabel> */}
-        <IonLabel className="form-title"> Profile Setup </IonLabel>
+        <IonLabel className="form-title"> Member Profile Setup </IonLabel>
         <IonLabel className="form-desc">
           Complete your additional information.
         </IonLabel>
@@ -228,6 +229,9 @@ const AdditionalInfo = () => {
         <div className="fields-title-cont">
           <div className="fields-title">
             <IonLabel> Member Contact Details </IonLabel>
+          </div>
+          <div className="fields-content">
+            <IonLabel> This will be the information you use to log in to your Mediflex account. </IonLabel>
           </div>
           <div className="fields-container member-contact-details">
             <MNFormInput {...emailField} />

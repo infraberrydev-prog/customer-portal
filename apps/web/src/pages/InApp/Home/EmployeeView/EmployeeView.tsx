@@ -31,27 +31,6 @@ import ROUTES_URL from "routes/constants/routes";
 import HomeSlides from "./HomeSlides/HomeSlides";
 import ProductUnlockedSuccessDialog from "pages/InApp/Purchases/ProductUnlockedDialog/ProductUnlockedDialog";
 
-
-// const HOME_OPTIONS_EMPLOYEE = [
-//   {
-//     title: "View Your Verified IDs",
-//     url: ROUTES_URL.memberLinkedIds.index,
-//     logo: IdCard,
-//   },
-//   {
-//     title: "View Your Other IDs",
-//     // message: "Explore our range of products and services",
-//     url: ROUTES_URL.memberLinkedIds.index,
-//     logo: DependentCard,
-//   },
-//   {
-//     title: "View Your Profile",
-//     // message: "Update your personal information",
-//     url: ROUTES_URL.profile.index,
-//     logo: Profile,
-//   },
-// ];
-
 const EmployeeView = () => {
   const { authUser, isPrincipalAccount, userAllowedHomeOptions } = useAuthStore();
   const { goTo } = useNavigateAnimation();

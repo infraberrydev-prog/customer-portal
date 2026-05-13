@@ -18,9 +18,12 @@ import { usePlanStatus } from "utils/hooks/usePlanStatus";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { MNDialog } from "components/MNDialog/MNDialog";
 import {
+  EMPLOYEE_ALLOWED_URLS,
   EMPLOYEE_NAV_ITEMS,
   PAYOR_ALLOWED_URLS,
   PAYOR_NAV_ITEMS,
+  PROVIDER_ALLOWED_URLS,
+  PROVIDER_NAV_ITEMS,
 } from "./config";
 import { MEMBER_PLAN_STATUS } from "types/Global/constants";
 import ROUTES_URL from "routes/constants/routes";
@@ -39,13 +42,19 @@ const InApp: FC<iInApp> = ({ children }) => {
   const {
     authMultiplePolicy,
     setIsPayor,
+    setIsProvider,
     setIsDependentAccount,
     setIsPrincipalAccount,
     isPayor,
+    isProvider,
     authUser, 
     setUserAllowedUrls,
   } = useAuthStore();
-  const { validSubDomain } = useSubdomainValidator();
+  const { 
+    validSubDomain,
+    showsPayor,
+    showsProvider,
+  } = useSubdomainValidator();
   const {
     hasPlanSuspended,
     hasPlanCancelled,
@@ -56,8 +65,10 @@ const InApp: FC<iInApp> = ({ children }) => {
   const { hasLOACoverages } = useMemberCoverageStore();
 
   useEffect(() => {
-    const newIsPayor = !!validSubDomain;
+    const newIsPayor = !!validSubDomain && showsPayor;
     setIsPayor(newIsPayor);
+    const newIsProvider = !!validSubDomain && showsProvider;
+    setIsProvider(newIsProvider);
     // setIsPayor(true) // --> to test payor accounts
 
     const isPrincipal = authMultiplePolicy?.some(policy =>
@@ -116,15 +127,19 @@ const InApp: FC<iInApp> = ({ children }) => {
         hasPlanExpired ? MEMBER_PLAN_STATUS.EXPIRED : null,
       ].filter((e) => !!e)
     );
+    
     const excludedUrlsByCoverages = !hasLOACoverages
-      ? [ROUTES_URL.loa.request]
-      : [];
+        ? [ROUTES_URL.loa.request]
+        : [];
     // Get not allowed URLs
     const notAllowedUrlsCheckers: ((url: string) => boolean)[] = [
       (url) => excludedUrlsByPlanStatus.includes(url),
       (url) => excludedUrlsByCoverages.includes(url),
     ];
-    const allowedUrls = getEmployeeAllowedUrls(authUser?.canRefer ?? false);
+    const allowedUrls = getEmployeeAllowedUrls(
+      authUser?.canRefer ?? false, 
+      isProvider ? [...PROVIDER_ALLOWED_URLS] : [...EMPLOYEE_ALLOWED_URLS]
+    );
 
     setSideMenuItems(
       isPayor
@@ -134,7 +149,9 @@ const InApp: FC<iInApp> = ({ children }) => {
             }
             return item;
           })
-        : EMPLOYEE_NAV_ITEMS
+        : isProvider
+          ? PROVIDER_NAV_ITEMS
+          : EMPLOYEE_NAV_ITEMS
     );
     // TODO: RBAC move this - transfer this somewhere in Permission , once API okay
     setUserAllowedUrls(

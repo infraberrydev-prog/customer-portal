@@ -1,23 +1,22 @@
-// import { useEffect } from "react";
-import { IonIcon, IonLabel } from "@ionic/react";
-import { shallow } from "zustand/shallow";
 import "./ConfirmIdentity.scss";
-import { MNButton } from "components/MNButton/MNButton";
-import { RENDER_PAGE } from "../config";
-import { informationCircleOutline } from "ionicons/icons";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import { useBreakpoint } from "../../../../utils/global";
-import { useMNLoaderStore } from "components/MNLoader/store";
-import { useVerifyProfileStore } from "../store";
-import { MNKeyValuePair } from "../../../../components/MNKeyValuePair/MNKeyValuePair";
-import { confirmMemberIdentity } from "../../../../services/members";
-import { includes, isEmpty } from "lodash";
-import { MEMBER_STATUS_MAP } from "../../../../types/Global/constants";
+import { shallow } from "zustand/shallow";
+import { IonIcon, IonLabel } from "@ionic/react";
+import { confirmMemberIdentity } from "services/members";
 import {
   formatToTitleCase,
   formatToTitleCaseExtensionName,
 } from "utils/lib/common";
+import { informationCircleOutline } from "ionicons/icons";
+import { includes, isEmpty } from "lodash";
+import { useBreakpoint } from "utils/global";
+import { useMNLoaderStore } from "components/MNLoader/store";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useVerifyProfileStore } from "../store";
+import { MEMBER_STATUS_MAP } from "types/Global/constants";
+import { RENDER_PAGE } from "../config";
+import { MNButton } from "components/MNButton/MNButton";
+import { MNKeyValuePair } from "components/MNKeyValuePair/MNKeyValuePair";
+import ROUTES_URL from "routes/constants/routes";
 
 const ConfirmIdentity = () => {
   const breakpoint = useBreakpoint();
@@ -95,12 +94,6 @@ const ConfirmIdentity = () => {
 
         {isContinueSetup && (
           <div className="confirm-alert gray-notice">
-            {/* <IonLabel className="confirm-alert-text">
-              You've already set up your member profile and verified your
-              account. This additional step simply involves capturing your
-              <b>{` Facial Biometrics `}</b> via <b>{` kiosk `}</b> as
-              additional data in your member profile.
-            </IonLabel> */}
             <IonLabel className="confirm-alert-text">
               You've already set up your member profile and verified your
               account.

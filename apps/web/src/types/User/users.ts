@@ -110,6 +110,7 @@ export interface iMemberEmployment {
   workMobileNumber: string;
   tinNumber: string;
   grossMonthlySalary: string;
+  corporateId?: string;
 }
 
 export interface iAccountInformation {

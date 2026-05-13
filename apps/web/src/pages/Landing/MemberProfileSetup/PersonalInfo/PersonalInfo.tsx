@@ -1,19 +1,19 @@
 import "./PersonalInfo.scss";
 import { IonLabel } from "@ionic/react";
-import { MNButton } from "components/MNButton/MNButton";
-import { getApiErrorMsg, useBreakpoint } from "utils/global";
-import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
-import StepOneConfirm from "./StepOneConfirm/StepOneConfirm";
-import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
-import { RENDER_PAGE } from "../config";
-import { useFormsStore } from "stores/global/forms";
 import { confirmMemberData } from "services/members";
-import { useMemberProfileSetupStore } from "../store";
-import { shallow } from "zustand/shallow";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
-import { AxiosError } from "axios";
+import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { queryClient } from "routes/RouterQuery";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { shallow } from "zustand/shallow";
+import { useFormsStore } from "stores/global/forms";
+import { useMemberProfileSetupStore } from "../store";
+import { useMNStepperStore } from "components/MNStepper/useMNStepperStore";
+import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { RENDER_PAGE } from "../config";
+import { AxiosError } from "axios";
+import { MNButton } from "components/MNButton/MNButton";
+import ROUTES_URL from "routes/constants/routes";
+import StepOneConfirm from "./StepOneConfirm/StepOneConfirm";
 
 const PersonalInfo = () => {
   const breakpoint = useBreakpoint();
@@ -56,8 +56,7 @@ const PersonalInfo = () => {
     <div className={`step-1-card ${breakpoint}`}>
       <div className="confirm-container step-one">
         <div className="form-title-desc dark">
-          {/* <IonLabel className="form-title"> Member Profile Setup </IonLabel> */}
-          <IonLabel className="form-title"> Profile Setup </IonLabel>
+          <IonLabel className="form-title"> Member Profile Setup </IonLabel>
           <IonLabel className="form-desc"> Is your data correct? </IonLabel>
         </div>
         <>

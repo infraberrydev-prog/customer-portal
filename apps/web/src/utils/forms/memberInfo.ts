@@ -236,5 +236,21 @@ export const MemberInfoFormProps = () => {
       },
       showRequiredMarker: true,
     } as MNFormInputProps,
+
+    // Verify Your Account (new) info
+    corporateIdField: {
+      label: "Corporate ID",
+      name: "corporateId",
+      type: "text",
+      placeholder: "Enter Corporate ID No.",
+      showRequiredMarker: true,
+      maxlength: 30,
+      rules: {
+        required: "This field is required.",
+        ...DEFAULT_MIN_MAX,
+        ...DEFAULT_NAME_PATTERN("Corporate ID"),
+      },
+      popOver: "What is my corporate ID? For corporate account members, your corporate ID is provided to you by your Human Resources representative.",
+    } as MNFormInputProps,
   }
 }

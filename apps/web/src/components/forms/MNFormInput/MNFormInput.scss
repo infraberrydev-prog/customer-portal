@@ -151,6 +151,32 @@
       z-index: 3;
       padding-left: 8px;
     }
+
+    .mn-spinner {
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #00adee;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+      margin-left: 4px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    ion-popover ion-content {
+      --background: unset;
+      --color: unset;
+      font-size: 5px;
+    }
+  
+    ion-icon {
+      font-size: 20px;
+    }
   }
 
   /* Chrome, Safari, Edge, Opera */
@@ -161,7 +187,7 @@
   }
   /* Firefox */
   input[type="number"] {
-    -moz-appearance: textfield;
+    --moz-appearance: textfield;
   }
 }
 
@@ -174,20 +200,10 @@
   }
 }
 
-.mn-spinner {
-  border: 2px solid #f3f3f3;
-  border-top: 2px solid #00adee;
-  border-radius: 50%;
-  width: 16px;
-  height: 16px;
-  animation: spin 0.7s linear infinite;
-  display: inline-block;
-  margin-left: 4px;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+ion-popover {
+  &::part(content) {
+    width: clamp(300px, 80vw, 600px);
+  }
 }
 
 // .mn-tel-contact-number input {
