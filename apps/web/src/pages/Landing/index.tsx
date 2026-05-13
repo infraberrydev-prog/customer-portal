@@ -1,28 +1,27 @@
 import "./Landing.scss";
-import { useState } from "react";
-import { Navigate, useLocation } from "react-router-dom";
 import React, {
   FC,
   lazy,
   MutableRefObject,
   Suspense,
+  useState,
   useEffect,
   useRef,
 } from "react";
-import useMNGoogleAnalyticsTracker from "src/utils/hooks/useMNGoogleAnalyticsTracker";
-import { usePageStore } from "../../stores/global/page";
+import { Navigate, useLocation } from "react-router-dom";
 import { IonContent, IonPage, IonSpinner, isPlatform } from "@ionic/react";
-import Header from "../../components/public/Header/Header";
-
-import { MNDialog } from "../../components/MNDialog/MNDialog";
-import ROUTES_URL from "../../routes/constants/routes";
+import { handleGetAppConfig } from "./LogIn/LogIn";
+import { useAppSettingsStore } from "stores/global/appSettings";
+import { usePageStore } from "../../stores/global/page";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useSubdomainStore } from "./LogIn/useSubdomainStore";
 import { SUB_DOMAINS_SLUGS_CONFIG, SUBDOMAINS } from "types/Global/constants";
-import { handleGetAppConfig } from "./LogIn/LogIn";
-import { useAppSettingsStore } from "stores/global/appSettings";
+import { MNDialog } from "components/MNDialog/MNDialog";
+import ROUTES_URL from "routes/constants/routes";
+import useMNGoogleAnalyticsTracker from "src/utils/hooks/useMNGoogleAnalyticsTracker";
+import Header from "components/public/Header/Header";
 
-const Footer = lazy(() => import("../../components/public/Footer/Footer"));
+const Footer = lazy(() => import("components/public/Footer/Footer"));
 
 interface iLanding {
   children: React.ReactNode;
@@ -47,6 +46,7 @@ const Landing: FC<iLanding> = ({ children }) => {
     setIsSunlife,
     setIsManulife,
     setIsPcross,
+    setIsMyHealth,
     cleanUpSubdomain,
   } = useSubdomainStore();
   const [isLoading, setIsLoading] = useState(true);
@@ -67,6 +67,9 @@ const Landing: FC<iLanding> = ({ children }) => {
       setIsPcross(
         hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.pcrossInsurance)
       );
+      setIsMyHealth(
+        hostNamePrefix?.includes(SUB_DOMAINS_SLUGS_CONFIG.myhealthProvider)
+      )
     }
   };
   const fetchConfig = async () => {

@@ -20,6 +20,9 @@ export interface State {
   isPcross: boolean;
   setIsPcross: (isPcross: boolean) => void;
 
+  isMyHealth: boolean;
+  setIsMyHealth: (isMyHealth: boolean) => void;
+
   cleanUpSubdomain: () => void;
 }
 
@@ -42,7 +45,10 @@ export const useSubdomainStore = createWithEqualityFn(
       setIsManulife: (isManulife) => set({ isManulife }),
 
       isPcross: false,
-      setIsPcross: (isPcross) => set({ isPcross}),
+      setIsPcross: (isPcross) => set({ isPcross }),
+
+      isMyHealth: false,
+      setIsMyHealth: (isMyHealth) => set({ isMyHealth }),
 
       cleanUpSubdomain: () =>
         set({
@@ -52,6 +58,7 @@ export const useSubdomainStore = createWithEqualityFn(
           isSunlife: false,
           isManulife: false,
           isPcross: false,
+          isMyHealth: false,
         }),
     }),
     {

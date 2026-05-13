@@ -4,6 +4,7 @@ import { AuthToken, UserRole } from "types/User/users";
 import { useQuery } from "@tanstack/react-query";
 import { find, includes, isEmpty } from "lodash";
 import { getCanRefer } from "services/purchases/purchase";
+import { getEmployeeAllowedOptions, HOME_OPTIONS_EMPLOYEE, HOME_OPTIONS_PROVIDER } from "./useEmployeeAllowedUrls";
 import { getUserProfile } from "services/auth";
 // import { getMemberKppProfile } from "services/kpp/members"; // todo: enable this if konsulta feature is needed
 import { shallow } from "zustand/shallow";
@@ -17,12 +18,13 @@ import { usePurchasesStore } from "pages/InApp/Purchases/store";
 import { ALLOWED_ADMIN_ROLES_ID } from "types/Global/roles";
 import { MEMBER_STATUS_CONFIG } from "types/Global/constants";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
-import { getEmployeeAllowedOptions } from "./useEmployeeAllowedUrls";
+import { useSubdomainValidator } from "./useSubdomainValidator";
 
 const managementAppUrl = import.meta.env.VITE_MANAGEMENT_APP_URL;
 
 export const useInitAuthUser = () => {
   const { setRenderPage, resetLoginForm, emailAddress } = useLoginStore();
+  const { showsProvider } = useSubdomainValidator();
   const [userEmail, setUserEmail] = useState<null | string>(null);
   const [authUser, authToken, setAuthToken, setAuthUser, setUserAllowedHomeOptions] = useAuthStore(
     (store) => [
@@ -141,7 +143,10 @@ export const useInitAuthUser = () => {
               roles: filteredRoles,
               canRefer: canReferData.canRefer,
             });
-            const allowedHomeOptions = getEmployeeAllowedOptions(canReferData.canRefer);
+            const allowedHomeOptions = getEmployeeAllowedOptions(
+              canReferData.canRefer,
+              showsProvider ? [...HOME_OPTIONS_PROVIDER] : [...HOME_OPTIONS_EMPLOYEE]
+            );
             setUserAllowedHomeOptions(allowedHomeOptions);
             // TODO: streamline payor home options also
           }

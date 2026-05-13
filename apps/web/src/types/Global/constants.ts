@@ -406,6 +406,7 @@ export const SUB_DOMAINS_SLUGS_CONFIG = {
   slGrepaInsurance: "sunlife-grepa-financials",
   manulifeInsurance: "manulife",
   pcrossInsurance: "pacific-cross",
+  myhealthProvider: "myhealth",
 };
 
 // Member Policy Status Map
@@ -443,8 +444,17 @@ export const PAYORS: Record<string, iGenericLookUpObj<string>> = {
   },
 };
 
+// Subdomain
+export const PROVIDERS: Record<string, iGenericLookUpObj<string>> = {
+  [SUB_DOMAINS_SLUGS_CONFIG.myhealthProvider]: {
+    code: "MYH",
+    description: "MyHealth",
+  },
+};
+
 export const SUBDOMAINS: Record<string, iGenericLookUpObj<string>> = {
   ...PAYORS,
+  ...PROVIDERS,
 };
 
 // Debugging

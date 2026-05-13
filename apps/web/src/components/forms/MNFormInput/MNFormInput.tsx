@@ -1,11 +1,14 @@
+import "./MNFormInput.scss";
 import React, { useEffect, useState } from "react";
 import isEmpty from "lodash/isEmpty";
 import {
   IonButton,
   IonCheckbox,
+  IonContent,
   IonIcon,
   IonInput,
   IonLabel,
+  IonPopover,
 } from "@ionic/react";
 import {
   alertCircleOutline,
@@ -14,15 +17,12 @@ import {
   mailOutline,
 } from "ionicons/icons";
 import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
-
-import "./MNFormInput.scss";
-import { useWindowSize } from "react-use";
-import { useFormsStore } from "../../../stores/global/forms";
-
 import { useMaskito } from "@maskito/react";
 import { MaskitoOptions, maskitoTransform } from "@maskito/core";
+import { useWindowSize } from "react-use";
 import { get } from "lodash";
 import { useBreakpoint } from "utils/global";
+import { useFormsStore } from "stores/global/forms";
 
 // Get all props from IonInput then removed className and onIonChange to override
 type OverriddentIonInputProps = Omit<
@@ -55,6 +55,7 @@ export interface MNFormInputProps extends Partial<OverriddentIonInputProps> {
   updateSwiperHeight?: () => void;
   italicize?: boolean;
   isValidating?: boolean;
+  popOver?: string;
 }
 
 /**
@@ -282,6 +283,27 @@ export const MNFormInput = (props: MNFormInputProps) => {
                   </IonButton>
                 )}
                 {props.isValidating && <span className="mn-spinner"></span>}
+                {!isEmpty(props.popOver) && (
+                  <>
+                    <IonIcon
+                      color="primary" src={alertCircleOutline}
+                      className="password-helper-btn ion-no-margin ion-no-padding"
+                      id="info-popover-trigger"
+                    />
+                    <IonPopover
+                      className={`pop-over ${breakpoint}`}
+                      trigger="info-popover-trigger"
+                      mode="ios"
+                      side="top"
+                      alignment="center"
+                      keepContentsMounted={true}
+                    >
+                      <IonContent className="ion-padding">
+                        {props.popOver}
+                      </IonContent>
+                    </IonPopover>
+                  </>
+                )}
               </div>
             </IonInput>
             {successMsg && !isEmpty(successMsg) && (

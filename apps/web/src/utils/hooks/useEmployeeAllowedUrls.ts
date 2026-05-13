@@ -12,7 +12,6 @@ import {
   ReimbursementIconDisabled,
 } from "assets/index";
 import { HomeOptionsLogoKey } from "types/Global/global";
-import { EMPLOYEE_ALLOWED_URLS } from "pages/InApp/config";
 import ROUTES_URL from "routes/constants/routes";
 
 export const logoMap = {
@@ -21,18 +20,24 @@ export const logoMap = {
   linkIds: LinkIdsIcon,
 };
 
+interface HomepageOptions {
+  title: string,
+  url: string,
+  logo: HomeOptionsLogoKey,
+}
+
 export const HOME_OPTIONS_EMPLOYEE = [
   {
     title: "Purchases",
     url: ROUTES_URL.purchases.index,
-    logo: "purchase" as HomeOptionsLogoKey,
+    logo: "purchase",
   },
   {
     title: "Link IDs",
     url: ROUTES_URL.memberLinkedIds.index,
-    logo: "linkIds" as HomeOptionsLogoKey,
+    logo: "linkIds",
   },
-];
+] as HomepageOptions[];
 
 // TODO: refactor home options for payor, including "useInitAuthuser" file
 
@@ -118,9 +123,15 @@ export const HOME_OPTIONS_PAYOR_SUBDOMAIN_OONA = [
   },
 ];
 
-export const getEmployeeAllowedUrls = (canRefer: boolean) => {
-  const urls = [...EMPLOYEE_ALLOWED_URLS];
-  
+export const HOME_OPTIONS_PROVIDER = [
+  {
+    title: "Link IDs",
+    url: ROUTES_URL.memberLinkedIds.index,
+    logo: "linkIds" as HomeOptionsLogoKey,
+  },
+];
+
+export const getEmployeeAllowedUrls = (canRefer: boolean, urls: string[]) => {  
   if (canRefer) {
     urls.push(
       ROUTES_URL.shop.index,
@@ -133,20 +144,16 @@ export const getEmployeeAllowedUrls = (canRefer: boolean) => {
       ROUTES_URL.shop.paymentSuccess
     );
   }
-  
   return urls;
 };
 
-export const getEmployeeAllowedOptions = (canRefer: boolean) => {
-  const options = [...HOME_OPTIONS_EMPLOYEE];
-
+export const getEmployeeAllowedOptions = (canRefer: boolean, options: HomepageOptions[]) => {
   if (canRefer) {
     options.unshift({
       title: "Shop",
       url: ROUTES_URL.shop.index,
-      logo: "shop" as HomeOptionsLogoKey,
+      logo: "shop",
     });
   }
-  
   return options;
 };

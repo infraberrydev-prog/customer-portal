@@ -4,11 +4,9 @@ import {
   AuthToken,
   AuthUser,
   ViewKppInformation,
-  // AuthUserMultiplePolicy,
-  // iPrincipalMultipleId,
   iMultiplePolicyData,
-} from "../../types/User/users";
-import { HomeOption, iGenericLookUpObj } from "../../types/Global/global";
+} from "types/User/users";
+import { HomeOption, iGenericLookUpObj } from "types/Global/global";
 
 export interface State {
   authUser: null | AuthUser;
@@ -45,6 +43,9 @@ export interface State {
 
   accountCode: string | null;
   setAccountCode: (accountCode: string | null) => void;
+
+  isProvider: boolean;
+  setIsProvider: (isProvider: boolean) => void;
 
   cleanUpAuth: () => void;
 }
@@ -89,6 +90,9 @@ export const useAuthStore = createWithEqualityFn<
       accountCode: null,
       setAccountCode: (accountCode: string | null) => set({ accountCode }),
 
+      isProvider: false,
+      setIsProvider: (isProvider: boolean) => set({ isProvider }),
+
       cleanUpAuth: () =>
         set({
           authUser: null,
@@ -101,6 +105,7 @@ export const useAuthStore = createWithEqualityFn<
           isDependentAccount: false,
           isPrincipalAccount: false,
           accountCode: null,
+          isProvider: false,
         }),
 
       userAllowedUrls: [],

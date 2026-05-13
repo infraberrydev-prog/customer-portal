@@ -22,7 +22,6 @@ import { validateOTPLogin } from "services/auth";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 import { LOGIN_ERRORS } from "utils/global";
 import { RENDER_PAGE } from "./config";
-// import { SUB_DOMAINS_SLUGS_CONFIG } from "types/Global/constants";
 import { AxiosError } from "axios";
 import { MNButton } from "components/MNButton/MNButton";
 import ROUTES_URL from "routes/constants/routes";
@@ -33,7 +32,6 @@ import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation
 import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
-  // console.log("payor code: ", payor.code);
   try {
     const configResp = await getAppConfig({ payorCode: payor.code });
     if (configResp && configResp.status.success && !isEmpty(configResp.data)) {
@@ -72,7 +70,7 @@ const LogIn = () => {
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
+  const { validSubDomain, hostNamePrefix, showsPayor } = useSubdomainValidator();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
@@ -108,60 +106,6 @@ const LogIn = () => {
       goTo(ROUTES_URL.home.index);
     }
   }, [authUser]);
-
-  // !note: uncomment below if testing in local machine to validate if subdomain is allowed or okay
-  // const testDomain = [
-  //   "https://dev-aia-customer.mediflex.ph",
-  //   "https://dev-bpi-aia-customer.mediflex.ph",
-  //   "https://dev-sunlife-grepa-financials.mediflex.ph",
-  //   "https://dev-oona-insurance-customer.mediflex.ph",
-  //   "https://dev-customer.mediflex.ph",
-  //   "https://uat-aia-customer.mediflex.ph",
-  //   "https://uat-bpi-aia-customer.mediflex.ph",
-  //   "https://uat-sunlife-grepa-financials.mediflex.ph",
-  //   "https://uat-oona-insurance-customer.mediflex.ph",
-  //   "https://uat-customer.mediflex.ph",
-  //   "https://aia-customer.mediflex.ph",
-  //   "https://bpi-aia-customer.mediflex.ph",
-  //   "https://sunlife-grepa-financials.mediflex.ph",
-  //   "https://oona-insurance-customer.mediflex.ph",
-  //   "https://customer.mediflex.ph",
-  // ];
-
-  // const testHostName = [
-  //   "dev-aia-customer",
-  //   "dev-bpi-aia-customer",
-  //   "dev-sunlife-grepa-financials",
-  //   "dev-oona-insurance-customer",
-  //   "dev-customer",
-  //   "uat-aia-customer",
-  //   "uat-bpi-aia-customer",
-  //   "uat-sunlife-grepa-financials",
-  //   "uat-oona-customer",
-  //   "uat-customer",
-  //   "aia-customer",
-  //   "bpi-aia-customer",
-  //   "sunlife-grepa-financials",
-  //   "oona-insurance-customer",
-  //   "customer",
-  // ];
-
-  // useEffect(() => {
-  //   const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
-  //   console.log(keyValue);
-  //   const allowedSubdomains = testHostName.map((domain) => {
-  //     const subdomain = domain.split(".")[0]; // "dev-aia-customer"
-  //     const cleanSubDomain = flattenHostNameSlug(subdomain);
-  //     const isValid = keyValue.some((slug) => cleanSubDomain.includes(slug));
-  //     return {
-  //       domain,
-  //       allowed: isValid,
-  //       cleanSubDomain,
-  //     };
-  //   });
-
-  //   console.log("allowedSubdomains ---- ", allowedSubdomains);
-  // }, []);
 
   const handleSubmit = async (otpCode: string) => {
     setIsVerifyError(false);
@@ -270,7 +214,7 @@ const LogIn = () => {
                     />
                   </div>
 
-                  {!validSubDomain && !redirectionActivateProduct && (
+                  {!showsPayor && !redirectionActivateProduct && (
                     <div
                       className={`login-verify-cntnr mn-card secondary mn-border-color ${
                         notVerified ? "notVerified" : ""

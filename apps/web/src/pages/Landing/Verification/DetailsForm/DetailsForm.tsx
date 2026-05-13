@@ -6,6 +6,7 @@ import { iFormSearchDropdownProps } from "types/Global/global";
 import { shallow } from "zustand/shallow";
 import { useFormsStore } from "stores/global/forms";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
+import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useVerifyProfileStore } from "../store";
 import { verifyMembers } from "services/members";
 import {
@@ -32,6 +33,7 @@ export interface iDetailsForm {
   extensionName?: string;
   gender: iFormSearchDropdownProps;
   dateOfBirth: number;
+  corporateId?: string;
   chkTerms: boolean;
 }
 
@@ -47,6 +49,7 @@ const DetailsForm = () => {
     },
     shallow
   );
+  const { isMyHealth } = useSubdomainStore();
 
   const memberFormProps = MemberInfoFormProps();
   const breakpoint = useBreakpoint();
@@ -73,6 +76,7 @@ const DetailsForm = () => {
         suffix: data.extensionName ?? "",
         gender: data.gender.value as GenderType,
         dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
+        ...(isMyHealth && { corporateId: data.corporateId }),
       };
       const response = await verifyMembers(payload);
       if (response && response.status && response.data) {
@@ -102,6 +106,7 @@ const DetailsForm = () => {
   const formValues = watch();
   const isFormValid =
     !isDisabledConfirm &&
+    (isMyHealth && formValues.corporateId)
     formValues.firstName &&
     formValues.middleName &&
     formValues.lastName &&
@@ -122,6 +127,11 @@ const DetailsForm = () => {
       {errorMsg && <MNNotifCard notifMsg={errorMsg} notifType="error" />}
       <FormProvider {...useFormMethods}>
         <div className="fields-container">
+          {isMyHealth && (
+            <div className="field-row">
+              <MNFormInput {...memberFormProps.corporateIdField} isFormComponent />
+            </div>
+          )}
           <div className="field-row">
             <MNFormInput {...memberFormProps.firstNameField} isFormComponent />
             <MNFormInput {...memberFormProps.lastNameField} isFormComponent />

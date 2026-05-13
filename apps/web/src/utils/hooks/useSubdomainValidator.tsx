@@ -1,26 +1,16 @@
 import { isEmpty } from "lodash";
 import {
   DEBUG_SUBDOMAIN,
-  SUB_DOMAINS_SLUGS_CONFIG,
+  PAYORS,
+  PROVIDERS,
 } from "types/Global/constants";
 
 interface SubdomainValidatorReturn {
   validSubDomain: boolean;
   hostNamePrefix: string | null;
-  // flattenedHostname: string;
+  showsPayor: boolean;
+  showsProvider: boolean;
 }
-
-// export const flattenHostNameSlug = (hostname: string): string => {
-//   const match = hostname.match(/^(dev-|uat-)?(.+?)$/);
-
-//   if (!match) return hostname;
-
-//   const env = match[1] || "";
-//   const payor = match[2];
-//   const suffix = match[3];
-
-//   return `${env}${payor}${suffix}`;
-// };
 
 export const useSubdomainValidator = (): SubdomainValidatorReturn => {
   const urlHostname = DEBUG_SUBDOMAIN
@@ -29,13 +19,24 @@ export const useSubdomainValidator = (): SubdomainValidatorReturn => {
   const hostNamePrefix =
     urlHostname && !isEmpty(urlHostname) ? urlHostname.split(".")[0] : null;
 
-  const keyValue = Object.values(SUB_DOMAINS_SLUGS_CONFIG);
-  const validSubDomain = DEBUG_SUBDOMAIN
-    ? true
-    : keyValue.some((slug) => urlHostname.includes(slug));
+  const payorSlugs = Object.keys(PAYORS);
+  const providerSlugs = Object.keys(PROVIDERS);
 
+  const showsPayor = !!hostNamePrefix &&
+    payorSlugs.some((slug) => hostNamePrefix.includes(slug));
+
+  const showsProvider = !!hostNamePrefix &&
+    providerSlugs.some((slug) => hostNamePrefix.includes(slug));
+
+  const validSubDomain =
+    DEBUG_SUBDOMAIN
+      ? true
+      : showsPayor || showsProvider;
+  
   return {
     validSubDomain,
     hostNamePrefix: hostNamePrefix,
+    showsPayor,
+    showsProvider,
   };
 };

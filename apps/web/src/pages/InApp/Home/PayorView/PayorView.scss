@@ -194,14 +194,13 @@
       --width: auto;
     }
   }
-}
-
-ion-popover ion-content {
-  --background: #181a1f;
-  --color: #ffffff;
-  font-size: 12px;
-}
-
-ion-popover::part(backdrop) {
-  background-color: transparent;
+  ion-popover ion-content {
+    --background: #181a1f;
+    --color: #ffffff;
+    font-size: 12px;
+  }
+  
+  ion-popover::part(backdrop) {
+    background-color: transparent;
+  }
 }
