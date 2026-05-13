@@ -60,16 +60,12 @@ const ReimbursementViewDetails: React.FC = () => {
       return <IonLabel>No documents uploaded.</IonLabel>;
     }
     return reimbursementData.attachments.map(
-      (
-        attachment: { fileName: string; filePath: string; fileSize: string },
-        idx: number
-      ) => (
+      (attachment: { fileName: string; filePath: string }, idx: number) => (
         <MNPreviewFileS3
           key={idx}
           file={{
             fileName: attachment.fileName,
-            filePath: attachment.filePath,
-            fileSize: attachment.fileSize,
+            filePath: attachment.filePath, //to do
           }}
         />
       )

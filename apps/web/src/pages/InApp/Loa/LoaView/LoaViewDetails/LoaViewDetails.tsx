@@ -17,8 +17,6 @@ import MNAccordionWrapper from "components/MNAccordionWrapper/MNAccordionWrapper
 import MNBackButton from "components/MNBackButton/MNBackButton";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNPreviewFileS3 from "components/MNPreviewFileS3/MNPreviewFileS3";
-import { useDownloadLOA, useViewLoa } from "./hooks";
-import { useMemo } from "react";
 
 const LoaViewDetails: React.FC = () => {
   const breakpoint = useBreakpoint();
@@ -47,35 +45,17 @@ const LoaViewDetails: React.FC = () => {
     error,
   });
 
-  const approvedDocument = useMemo(() => {
-    const attachments =
-      loaDetails?.data?.requestInformation?.approvedAttachement;
-    if (attachments && attachments.length > 0) {
-      return attachments[attachments.length - 1];
-    }
-    return null;
-  }, [loaDetails]);
-
-  const { onAccess: onViewLOAFile, isFetching: isFetchingViewLoa } =
-    useViewLoa(approvedDocument);
-  const { onAccess: onDownloadLOAFile, isFetching: isFetchingDownloadLoa } =
-    useDownloadLOA(approvedDocument);
-
   const renderDocuments = () => {
     if (loaDetails?.data?.requestInformation?.attachments.length === 0) {
       return <IonLabel>No documents uploaded.</IonLabel>;
     }
     return loaDetails?.data?.requestInformation?.attachments.map(
-      (
-        attachment: { filename: string; fileUrl: string; fileSize: string },
-        idx: number
-      ) => (
+      (attachment: { filename: string; fileUrl: string }, idx: number) => (
         <MNPreviewFileS3
           key={idx}
           file={{
             fileName: attachment.filename,
             filePath: attachment.fileUrl,
-            fileSize: attachment.fileSize,
           }}
         />
       )
@@ -163,43 +143,56 @@ const LoaViewDetails: React.FC = () => {
                       </IonLabel>
                       <div className={`mn-flex row gap-4`}>
                         <MNButton
+                          // size="medium"
                           color="primary"
                           fill="outline"
                           className={breakpoint}
-                          onClick={onViewLOAFile}
-                          disabled={isFetchingViewLoa}
+                          onClick={() => {
+                            const attachments =
+                              loaDetails?.data?.requestInformation
+                                ?.approvedAttachement;
+                            if (attachments && attachments.length > 0) {
+                              const latestAttachment =
+                                attachments[attachments.length - 1];
+                              window.open(latestAttachment.fileUrl, "_blank");
+                            }
+                          }}
                         >
-                          {isFetchingViewLoa ? (
-                            <IonSpinner name="circular" />
-                          ) : (
-                            <>
-                              <IonIcon
-                                className="custom-margin"
-                                icon={eyeOutline}
-                              />
-                              <IonLabel className="next-text">
-                                View LOA
-                              </IonLabel>
-                            </>
-                          )}
+                          <IonIcon
+                            className="custom-margin"
+                            icon={eyeOutline}
+                          />
+                          <IonLabel className="next-text">View LOA</IonLabel>
                         </MNButton>
                         <MNButton
                           fill="outline"
                           color="primary"
                           className={breakpoint}
-                          onClick={onDownloadLOAFile}
-                          disabled={isFetchingDownloadLoa}
+                          // size="medium"
+                          onClick={() => {
+                            const attachments =
+                              loaDetails?.data?.requestInformation
+                                ?.approvedAttachement;
+                            if (attachments && attachments.length > 0) {
+                              const latestAttachment =
+                                attachments[attachments.length - 1];
+
+                              // Create a temporary anchor element to trigger download
+                              const link = document.createElement("a");
+                              link.href = latestAttachment.fileUrl;
+                              link.download =
+                                latestAttachment.filename || "LOA_document.pdf";
+                              link.target = "_blank";
+                              document.body.appendChild(link);
+                              link.click();
+                              document.body.removeChild(link);
+                            }
+                          }}
                         >
-                          {isFetchingDownloadLoa ? (
-                            <IonSpinner name="circular" />
-                          ) : (
-                            <>
-                              <DownloadIcon className="custom-margin custom-style" />
-                              <IonLabel className="next-text">
-                                Download LOA
-                              </IonLabel>
-                            </>
-                          )}
+                          <DownloadIcon className="custom-margin custom-style" />
+                          <IonLabel className="next-text">
+                            Download LOA
+                          </IonLabel>
                         </MNButton>
                       </div>
                     </div>

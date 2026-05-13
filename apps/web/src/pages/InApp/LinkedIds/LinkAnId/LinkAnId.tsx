@@ -4,6 +4,7 @@ import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { IonIcon, IonLabel } from "@ionic/react";
 import { informationCircleOutline } from "ionicons/icons";
 import { isEmpty } from "lodash";
+import { awsUploadPhotoToS3, fileToBase64 } from "utils/lib/common";
 import { memberLinkNewId } from "services/memberManagement";
 import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { useAuthStore } from "stores/global/auth";
@@ -23,7 +24,11 @@ import {
   MNFormSelectInput,
   MNFormSelectInputProps,
 } from "components/forms/MNFormSelectInput/MNFormSelectInput";
-import { VALID_IDS_CONFIG, validIdsType } from "types/Global/constants";
+import {
+  CUSTOMER_PORTAL_S3_PREFIX,
+  VALID_IDS_CONFIG,
+  validIdsType,
+} from "types/Global/constants";
 import {
   DEFAULT_ID_MAX,
   getMaxLengthValidationMsg,
@@ -37,7 +42,6 @@ import ListOfValidIdsDialog from "../ListOfValidIdsDialog/ListOfValidIdsDialog";
 import MemberLinkIdSuccessDialog from "../IdSuccessDialog/MemberLinkIdSuccessDialog";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import MNBackButton from "components/MNBackButton/MNBackButton";
-import { uploadLinkedIds } from "../utils";
 
 interface iLinkAnIdForm {
   selectId: {
@@ -146,20 +150,42 @@ const LinkAnId = () => {
   const onSubmit: SubmitHandler<iLinkAnIdForm> = async (data) => {
     setFormLoading(true);
     try {
-      if (data.idPhotoFront && authUser && authUser.profile.id) {
-        const { frontId, backId } = await uploadLinkedIds(
-          authUser.profile.id,
-          data.selectId.value,
-          data.idPhotoFront,
-          data.idPhotoBack
-        );
+      // console.log("API call here", data);
+      const frontImgBase64 = await fileToBase64(data.idPhotoFront);
+      const backImgBase64 = data.idPhotoBack
+        ? await fileToBase64(data.idPhotoBack)
+        : "";
+      if (frontImgBase64 && authUser && authUser.profile.id) {
+        const frontIdS3Url = await awsUploadPhotoToS3({
+          base64Image: frontImgBase64,
+          fileName: `front_${data.selectId.value}_${
+            authUser?.profile.id
+          }_${new Date().toISOString()}`,
+          prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+        });
+        const backIdS3Url = !isEmpty(backImgBase64)
+          ? await awsUploadPhotoToS3({
+              base64Image: backImgBase64,
+              fileName: `back_${data.selectId.value}_${
+                authUser?.profile.id
+              }_${new Date().toISOString()}`,
+              prefix: `${CUSTOMER_PORTAL_S3_PREFIX.linkedIds}/${authUser?.profile.id}`,
+            })
+          : "";
 
         const respAddNewId = await memberLinkNewId({
           memberExternalID: authUser?.profile.id ?? "",
           idType: data.selectId.value,
           idNumber: data.idNumber,
-          frontIdUrl: frontId?.filepath ?? "",
-          backIdUrl: backId?.filepath ?? "",
+          frontIdUrl: frontIdS3Url?.fileUrl ?? "",
+          backIdUrl: !isEmpty(backIdS3Url)
+            ? (
+                backIdS3Url as {
+                  fileUrl: string;
+                  fileName: string;
+                }
+              )?.fileUrl
+            : "",
         });
         if (respAddNewId && respAddNewId.status.success) {
           await updateLinkedIds();
@@ -188,7 +214,7 @@ const LinkAnId = () => {
         message: string;
         statusCode: number;
       };
-      if (respError?.statusCode === 440) {
+      if (respError.statusCode === 440) {
         showDialog({
           dialogComponent: (
             <WarningLogOut
@@ -204,7 +230,7 @@ const LinkAnId = () => {
         });
       }
       setFormLoading(false);
-    } // todo: imitate OtherIds.tsx to make use of finally in setFormLoading(false);
+    }   // todo: imitate OtherIds.tsx to make use of finally in setFormLoading(false);
   };
 
   const watchSelectedID = watch("selectId");
