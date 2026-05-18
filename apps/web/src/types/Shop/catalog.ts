@@ -30,6 +30,7 @@ export interface GetCatalogListParams {
   sortBy?: string;
   sortOrder?: string;
   memberExternalId: string;
+  url_hostname_origin?: string | null;
 }
 
 export type CatalogStatus = "active" | "locked";

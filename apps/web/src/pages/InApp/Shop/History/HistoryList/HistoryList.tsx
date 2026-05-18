@@ -17,11 +17,13 @@ import "./HistoryList.scss";
 
 import { NoSearchResult } from "assets/index";
 import { useAuthStore } from "stores/global/auth";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 const HistoryList = () => {
   const { authUser } = useAuthStore();
   const { handleSetSearchValue, searchValue } = useMNTableUtil();
   const { goTo } = useNavigateAnimation();
+  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
 
   const memberExternalId = authUser?.profile?.id;
 
@@ -32,6 +34,7 @@ const HistoryList = () => {
         params: {
           memberExternalId: memberExternalId || "",
           search: searchValue,
+          urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
         },
       });
 

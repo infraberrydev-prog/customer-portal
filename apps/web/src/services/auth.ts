@@ -51,7 +51,7 @@ export const generateOtpSend = async ({
   urlHostnameOrigin,
 }: { 
   email: string, 
-  urlHostnameOrigin: string; 
+  urlHostnameOrigin: string | null; 
 }) => {
   const data = {
     email,
@@ -89,7 +89,7 @@ export const validateOTPLogin = async ({
 }: {
   otp: string;
   token: string;
-  urlHostnameOrigin: string;
+  urlHostnameOrigin: string | null;
 }) => {
   const data = {
     otp,
