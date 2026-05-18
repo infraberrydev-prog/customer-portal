@@ -14,6 +14,7 @@ export const getViewBag = async (params: {
   member_external_id: string;
   active_only?: boolean;
   catalog_id?: number;
+  urlHostnameOrigin?: string | null;
 }): Promise<ViewBagResponse> => {
   const url = new URL(
     `${CUSTOMER_API_URL}/referral-bags/view-bag/grouped-by-catalog`
@@ -25,6 +26,9 @@ export const getViewBag = async (params: {
   }
   if (params.catalog_id !== undefined) {
     url.searchParams.append("catalog_id", String(params.catalog_id));
+  }
+  if (params.urlHostnameOrigin !== "") {
+    url.searchParams.append("urlHostnameOriin", String(params.urlHostnameOrigin));
   }
 
   const headers = await getRequestHeaders(

@@ -1,5 +1,6 @@
-import { IonSearchbar, IonSpinner } from "@ionic/react";
 import "./Catalog.scss";
+import { useEffect, useMemo, useState } from "react";
+import { IonSearchbar, IonSpinner } from "@ionic/react";
 import { useMNTableUtil } from "components/Table/useMNTableUtil";
 import { DEFAULT_MAX } from "utils/lib/validations";
 import MNDataTableFilterV2, {
@@ -23,12 +24,12 @@ import { useQuery } from "@tanstack/react-query";
 import { getCatalogList } from "services/shop/catalog";
 import { iApiResponse } from "types/Global/global";
 import { useDebouncedValue } from "utils/hooks/useDebouncedValue";
-import { useEffect, useMemo, useState } from "react";
 import { useAuthStore } from "stores/global/auth";
+import { useLocation } from "react-router-dom";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useReferralsStore } from "../store";
 import { useSelectedBrandStore } from "./Brands/store";
-import { useLocation } from "react-router-dom";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { isEmpty } from "lodash";
 
 const statusType = [
@@ -60,6 +61,7 @@ const Catalog = () => {
   const { setHasUnlockedBrands, hasUnlockedBrands } = useReferralsStore();
   const { cleanUpProductList } = useSelectedBrandStore();
   const { setDefaultCatalog, defaultCatalog } = useReferralsStore();
+  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
 
   const breakpoint = useBreakpoint();
   const debouncedSearch = useDebouncedValue(searchValue, 500);
@@ -84,6 +86,10 @@ const Catalog = () => {
     if (sortValue === "a-z" || sortValue === "z-a") {
       params.sortBy = "name";
       params.sortOrder = sortValue === "a-z" ? "ASC" : "DESC";
+    }
+
+    if (validSubDomain) {
+      params.url_hostname_origin = hostNamePrefix;
     }
 
     return params;

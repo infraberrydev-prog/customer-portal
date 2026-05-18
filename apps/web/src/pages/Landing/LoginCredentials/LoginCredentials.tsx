@@ -70,7 +70,7 @@ const LoginCredentials = () => {
       const response = await validateOTPLogin({
         otp: otpCode,
         token: token,
-        urlHostnameOrigin: hostNamePrefix || "",
+        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
       });
       if (response && response.access && response.member) {
         handleFetchUser({
@@ -97,7 +97,6 @@ const LoginCredentials = () => {
     callBackFn?: () => void
   ) => {
     const response = await validateLoginCredentials({
-      urlHostnameOrigin: hostNamePrefix,
       loginData: data,
       ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
     });

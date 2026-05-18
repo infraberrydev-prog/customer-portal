@@ -15,6 +15,7 @@ export interface HistoryData {
 export interface ReferralHistoryParams {
   memberExternalId: string;
   search?: string;
+  urlHostnameOrigin?: string | null;
 }
 
 export interface ReferralHistoryItem {

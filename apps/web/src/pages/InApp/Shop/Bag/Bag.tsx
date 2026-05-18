@@ -1,33 +1,34 @@
-import MNBackButton from "components/MNBackButton/MNBackButton";
 import "./Bag.scss";
-import { MNButton } from "components/MNButton/MNButton";
-import { ArrowRight, NoBagItems, SmallBag } from "assets/index";
-import {
-  MNFormCheckboxProps,
-  MNFormCheckbox,
-} from "components/forms/MNFormCheckbox/MNFormCheckbox";
-import { FormProvider, useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
+import { IonSpinner } from "@ionic/react";
+import { ArrowRight, NoBagItems, SmallBag } from "assets/index";
+import { FormProvider, useForm } from "react-hook-form";
 import { useRef } from "react";
-import { useMNDialogStore } from "components/MNDialog/store";
-import RemoveItemDialog from "./RemoveItemDialog/RemoveItemDialog";
-import { showToast } from "components/MNToastMessage/MNToastMessage";
 import { isEmpty } from "lodash";
-import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import { getViewBag, removeBrandFromBag } from "services/shop/bag";
+import { showToast } from "components/MNToastMessage/MNToastMessage";
+import { useAuthStore } from "stores/global/auth";
+import { useFormsStore } from "stores/global/forms";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMNDialogStore } from "components/MNDialog/store";
+import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import ROUTES_URL from "routes/constants/routes";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
+import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
 import {
   BagItemsChkBox,
   ViewBagResponse,
   RemoveBrandRequest,
 } from "types/Shop/bag";
-import { getViewBag, removeBrandFromBag } from "services/shop/bag";
-import { useAuthStore } from "stores/global/auth";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
-import { IonSpinner } from "@ionic/react";
-import { useFormsStore } from "stores/global/forms";
-import { useTransactionFormStore } from "../components/TransactionFormDetails/transactionFormStore";
+import { MNButton } from "components/MNButton/MNButton";
+import {
+  MNFormCheckboxProps,
+  MNFormCheckbox,
+} from "components/forms/MNFormCheckbox/MNFormCheckbox";
+import ROUTES_URL from "routes/constants/routes";
+import MNBackButton from "components/MNBackButton/MNBackButton";
+import MNNoDataAvailable from "components/MNNoDataAvailable/MNNoDataAvailable";
+import RemoveItemDialog from "./RemoveItemDialog/RemoveItemDialog";
 
 const Bag = () => {
   const { authUser } = useAuthStore();
@@ -35,6 +36,7 @@ const Bag = () => {
   const { setFormLoading } = useFormsStore();
   const { showDialog, hideDialog } = useMNDialogStore();
   const { totalQuantities, cleanUpStore } = useTransactionFormStore();
+  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
 
   const [isManage, setIsManage] = useState<boolean>(false);
   const queryClient = useQueryClient();
@@ -73,6 +75,7 @@ const Bag = () => {
       getViewBag({
         member_external_id: memberExternalId,
         active_only: true,
+        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
       }),
     retry: 0,
     refetchOnWindowFocus: false,
