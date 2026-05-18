@@ -29,12 +29,14 @@ import { useAuthStore } from "stores/global/auth";
 import { useMNDisplayError } from "utils/hooks/useMNDisplayError";
 import { addToBag, updateProductQuantity } from "services/shop/bag";
 import ProductBenefits from "../components/ProductBenefits/ProductBenefits";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 
 const ViewProduct = () => {
   const { authUser } = useAuthStore();
   const { id1, id2 } = useParams();
   const { goTo } = useNavigateAnimation();
   const { relatedProducts } = useSelectedBrandStore();
+  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
   const [quantity, setQuantity] = useState(1);
   const [isAddedToBag, setIsAddedToBag] = useState(false);
   const [goToBag, setGoToBag] = useState(false);
@@ -75,6 +77,7 @@ const ViewProduct = () => {
       getCatalogList({
         memberExternalId: authUser?.profile?.id || "",
         catalog_id: Number(id1) ?? 0,
+        url_hostname_origin: validSubDomain ? hostNamePrefix : null, 
       } as GetCatalogListParams),
     retry: 0,
     refetchOnWindowFocus: false,

@@ -45,7 +45,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const inputRefs = useRef<Array<HTMLIonInputElement | null>>([]);
   const { setFormLoading } = useFormsStore();
   const { otpError, setToken } = useLoginStore();
-  const { hostNamePrefix } = useSubdomainValidator();
+  const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
 
   const { isCooldown, timeLeft, setIsCooldown } = useCountdownTimer({
     cooldownTime: OTP_COOLDOWN,
@@ -116,7 +116,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
       } else {
         response = await generateOtpSend({ 
           email: email, 
-          urlHostnameOrigin: hostNamePrefix || "", 
+          urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
         });
         if (response?.success) {
           resetTimer();

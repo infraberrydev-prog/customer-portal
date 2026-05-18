@@ -4,9 +4,11 @@ import { IonLabel } from "@ionic/react";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { shallow } from "zustand/shallow";
+import { useAppSettingsStore } from "stores/global/appSettings";
 import { useFormsStore } from "stores/global/forms";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useVerifyProfileStore } from "../store";
 import { verifyMembers } from "services/members";
 import {
@@ -50,6 +52,8 @@ const DetailsForm = () => {
     shallow
   );
   const { isMyHealth } = useSubdomainStore();
+  const { validSubDomain } = useSubdomainValidator();
+  const { appSettings } = useAppSettingsStore();
 
   const memberFormProps = MemberInfoFormProps();
   const breakpoint = useBreakpoint();
@@ -76,7 +80,8 @@ const DetailsForm = () => {
         suffix: data.extensionName ?? "",
         gender: data.gender.value as GenderType,
         dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
-        ...(isMyHealth && { corporateId: data.corporateId }),
+        // ...(isMyHealth && { corporateId: data.corporateId }),    // TODO: uncomment once deployed on BE
+        ...(validSubDomain && { payorCode: appSettings?.subdomain || "", }),
       };
       const response = await verifyMembers(payload);
       if (response && response.status && response.data) {
