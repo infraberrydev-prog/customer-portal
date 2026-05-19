@@ -15,7 +15,7 @@ export const verifyMembers = async ({
   gender,
   dateOfBirth,
   // corporateId = "",  // TODO: uncomment once deployed on BE
-  payorCode = "",    
+  urlHostnameOrigin,    
 }: {
   firstName: string;
   middleName: string;
@@ -24,7 +24,7 @@ export const verifyMembers = async ({
   gender: GenderType;
   dateOfBirth: string;
   // corporateId?: string;
-  payorCode?: string;
+  urlHostnameOrigin?: string | null;
 }) => {
   const data = {
     productCode: APP_PRODUCT_CODE,
@@ -35,7 +35,7 @@ export const verifyMembers = async ({
     gender,
     dateOfBirth,
     // corporateId,
-    payorCode,
+    urlHostnameOrigin,
   };
   const url = `${USER_API_URL}/users/verify-member-account`;
   const headers = await getRequestHeaders();
