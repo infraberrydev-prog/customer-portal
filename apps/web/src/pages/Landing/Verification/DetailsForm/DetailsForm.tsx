@@ -131,12 +131,12 @@ const DetailsForm = () => {
       </div>
       {errorMsg && <MNNotifCard notifMsg={errorMsg} notifType="error" />}
       <FormProvider {...useFormMethods}>
-        <div className="fields-container">
-          {isMyHealth && (
+        <div className="fields-container">   {/* Todo: Uncomment after May 20 release */}
+          {/* {isMyHealth && (
             <div className="field-row">
               <MNFormInput {...memberFormProps.corporateIdField} isFormComponent />
             </div>
-          )}
+          )} */}
           <div className="field-row">
             <MNFormInput {...memberFormProps.firstNameField} isFormComponent />
             <MNFormInput {...memberFormProps.lastNameField} isFormComponent />

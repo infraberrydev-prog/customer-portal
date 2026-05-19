@@ -138,14 +138,14 @@ const OverviewSummary = () => {
               }
             />
           </div>
-          <div className="mn-flex gap-8">
-            {memberProfileDetails?.memberProfile.employmentInformation.corporateId && (
+          <div className="mn-flex gap-8">     {/* Todo: Uncomment after May 20 release */}
+            {/* {memberProfileDetails?.memberProfile.employmentInformation.corporateId && (
               <MNKeyValuePair
                 className="row-item"
                 keyText="Corporate ID"
                 value={memberProfileDetails.memberProfile.employmentInformation.corporateId}
               />
-            )}
+            )} */}
             <MNKeyValuePair
               className="row-item"
               keyText="Organization Name"
