@@ -4,10 +4,9 @@ import { IonLabel } from "@ionic/react";
 import { getApiErrorMsg, useBreakpoint } from "utils/global";
 import { iFormSearchDropdownProps } from "types/Global/global";
 import { shallow } from "zustand/shallow";
-import { useAppSettingsStore } from "stores/global/appSettings";
 import { useFormsStore } from "stores/global/forms";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
-import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
+// import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
 import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useVerifyProfileStore } from "../store";
 import { verifyMembers } from "services/members";
@@ -51,9 +50,8 @@ const DetailsForm = () => {
     },
     shallow
   );
-  const { isMyHealth } = useSubdomainStore();
-  const { validSubDomain } = useSubdomainValidator();
-  const { appSettings } = useAppSettingsStore();
+  // const { isMyHealth } = useSubdomainStore();
+  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
 
   const memberFormProps = MemberInfoFormProps();
   const breakpoint = useBreakpoint();
@@ -81,7 +79,7 @@ const DetailsForm = () => {
         gender: data.gender.value as GenderType,
         dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
         // ...(isMyHealth && { corporateId: data.corporateId }),    // TODO: uncomment once deployed on BE
-        ...(validSubDomain && { payorCode: appSettings?.subdomain || "", }),
+        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null,
       };
       const response = await verifyMembers(payload);
       if (response && response.status && response.data) {
@@ -111,7 +109,7 @@ const DetailsForm = () => {
   const formValues = watch();
   const isFormValid =
     !isDisabledConfirm &&
-    (isMyHealth && formValues.corporateId)
+    // (isMyHealth && formValues.corporateId)
     formValues.firstName &&
     formValues.middleName &&
     formValues.lastName &&
