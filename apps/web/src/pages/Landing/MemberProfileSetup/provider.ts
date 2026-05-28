@@ -8,6 +8,7 @@ import { getApiErrorMsg } from "../../../utils/global";
 import { DEFAULT_NO_VALUE } from "../../../components/forms/MNFormInput/MNFormInput";
 import { iGenericLookUpObj } from "../../../types/Global/global";
 import { verifyMembers } from "../../../services/members";
+import { useAppProductCode } from "utils/hooks/useAppProductCode";
 
 export const useMemberDetailsProvider = ({
   firstName,
@@ -28,6 +29,7 @@ export const useMemberDetailsProvider = ({
     (store) => [store.setMemberProfileDetails],
     shallow
   );
+  const appProductCode = useAppProductCode();
 
   const {
     isLoading: loadingMemberProfile,
@@ -59,6 +61,7 @@ export const useMemberDetailsProvider = ({
             ? ((gender as iGenericLookUpObj).code as GenderType)
             : (gender as GenderType),
         dateOfBirth,
+        productCode: appProductCode,
       });
 
       setMemberProfileDetails(resp ? { ...resp.data } : null);

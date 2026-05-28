@@ -10,7 +10,10 @@ import { iGenericLookUpObj } from "types/Global/global";
 import { shallow } from "zustand/shallow";
 import { useAppSettingsStore } from "stores/global/appSettings";
 import { useAuthStore } from "stores/global/auth";
-import { useCheckRedirectionActivate, useProductValidityChecker } from "utils/hooks/useProductActivation";
+import {
+  useCheckRedirectionActivate,
+  useProductValidityChecker,
+} from "utils/hooks/useProductActivation";
 import { useInitAuthUser } from "utils/hooks/useInitAuthUser";
 import { useLoginStore } from "./useLoginStore";
 import { useMNDialogStore } from "components/MNDialog/store";
@@ -30,6 +33,7 @@ import LoginForm from "./LoginForm/LoginForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import CancelActivationDialog from "./ProductActivation/CancelActivationDialog/CancelActivationDialog";
+import { useAppProductCode } from "utils/hooks/useAppProductCode";
 
 export const handleGetAppConfig = async (payor: iGenericLookUpObj<string>) => {
   try {
@@ -70,23 +74,22 @@ const LogIn = () => {
   const { handleFetchUser } = useInitAuthUser();
   const swiper = useRef<SwiperRef>(null);
   const breakpoint = useBreakpoint();
-  const { validSubDomain, hostNamePrefix, showsPayor } = useSubdomainValidator();
+  const { validSubDomain, showsPayor } = useSubdomainValidator();
+  const appProductCode = useAppProductCode();
   // const isFirstTimeLogin = true; // todo api integration here
   const [authUser, setAuthUserPayor] = useAuthStore(
     (store) => [store.authUser, store.setAuthUserPayor],
     shallow
   );
-  const { 
-    setOtpError, 
-    setIsLocked, 
-    redirectionActivateProduct,
-  } = useLoginStore();
+  const { setOtpError, setIsLocked, redirectionActivateProduct } =
+    useLoginStore();
   const [isVerifyError, setIsVerifyError] = useState(false);
 
   const { retrievedProductCode } = useCheckRedirectionActivate(true);
-  const { isError: isProductCodeError, isFetching: isFetchingProductCodeChecker } = useProductValidityChecker(
-    retrievedProductCode ?? ""
-  );
+  const {
+    isError: isProductCodeError,
+    isFetching: isFetchingProductCodeChecker,
+  } = useProductValidityChecker(retrievedProductCode ?? "");
   const [swiperInstance, setSwiperInstance] = useState<SwiperClass | null>(
     null
   );
@@ -113,7 +116,7 @@ const LogIn = () => {
       const response = await validateOTPLogin({
         otp: otpCode,
         token: token,
-        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
+        productCode: appProductCode,
       });
       if (response && response.access && response.member) {
         handleFetchUser({
@@ -150,7 +153,10 @@ const LogIn = () => {
 
   const backToLogin = () => {
     if (redirectionActivateProduct) {
-      showDialog({ dialogComponent: <CancelActivationDialog />, hideCloseBtn: true });
+      showDialog({
+        dialogComponent: <CancelActivationDialog />,
+        hideCloseBtn: true,
+      });
     } else {
       setRenderPage(RENDER_PAGE.login);
     }
@@ -172,102 +178,105 @@ const LogIn = () => {
               <IonSpinner color="primary" />
             </div>
           </div>
-        ):(
-        <div className="login-form-container">
-          <Swiper
-            className="swiperLogin"
-            ref={swiper}
-            autoHeight={true}
-            height={100}
-            noSwiping={true}
-            allowTouchMove={false}
-            slidesPerView={1}
-            initialSlide={renderPage}
-            onSwiper={(instance) => setSwiperInstance(instance)}
-          >
-            {!!redirectionActivateProduct && isProductCodeError ? (
-              <SwiperSlide>
-                <div className="login-verify-card-cntnr">
-                  <div className="login-verify-cntnr mn-card secondary mn-border-color invalid-product-code">
-                    <InvalidProductCode />
+        ) : (
+          <div className="login-form-container">
+            <Swiper
+              className="swiperLogin"
+              ref={swiper}
+              autoHeight={true}
+              height={100}
+              noSwiping={true}
+              allowTouchMove={false}
+              slidesPerView={1}
+              initialSlide={renderPage}
+              onSwiper={(instance) => setSwiperInstance(instance)}
+            >
+              {!!redirectionActivateProduct && isProductCodeError ? (
+                <SwiperSlide>
+                  <div className="login-verify-card-cntnr">
+                    <div className="login-verify-cntnr mn-card secondary mn-border-color invalid-product-code">
+                      <InvalidProductCode />
+                    </div>
                   </div>
-                </div>
-              </SwiperSlide>
-            ) : ( 
-              <>
-              <SwiperSlide>
-                <div className="login-verify-card-cntnr">
-                  <div
-                    className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                      notVerified ? "notVerified" : ""
-                    }`}
-                  >
-                    <LoginForm
-                      validSubDomain={validSubDomain}
-                      hostNamePrefix={hostNamePrefix}
-                      updateSwiperHeight={() => {
+                </SwiperSlide>
+              ) : (
+                <>
+                  <SwiperSlide>
+                    <div className="login-verify-card-cntnr">
+                      <div
+                        className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                          notVerified ? "notVerified" : ""
+                        }`}
+                      >
+                        <LoginForm
+                          updateSwiperHeight={() => {
+                            // Update Swiper height when OTP error changes
+                            setTimeout(() => {
+                              swiper.current?.swiper?.updateAutoHeight?.();
+                            }, 100); // Delay to allow DOM update
+                          }}
+                        />
+                      </div>
+
+                      {!showsPayor && !redirectionActivateProduct && (
+                        <div
+                          className={`login-verify-cntnr mn-card secondary mn-border-color ${
+                            notVerified ? "notVerified" : ""
+                          }`}
+                        >
+                          <div className="verify-contents">
+                            <div className="verify-content-title-desc dark">
+                              <div className="verify-content-title">
+                                Verify Your Account
+                              </div>
+                              <div className="verify-content-desc">
+                                Haven’t verified your profile yet? Get started
+                                here.
+                              </div>
+                              <MNButton
+                                className="start-verify-btn ion-no-margin ion-no-padding"
+                                onClick={() => {
+                                  goTo(ROUTES_URL.account.verify);
+                                }}
+                              >
+                                Start Verifying Account
+                              </MNButton>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </SwiperSlide>
+                  <SwiperSlide>
+                    <MNOtpScreen
+                      emailAddress={emailAddress}
+                      handleSubmitOTP={handleSubmit}
+                      isVerifyError={isVerifyError}
+                      onOtpErrorChange={() => {
                         // Update Swiper height when OTP error changes
                         setTimeout(() => {
                           swiper.current?.swiper?.updateAutoHeight?.();
                         }, 100); // Delay to allow DOM update
                       }}
+                      triggerBy={
+                        redirectionActivateProduct
+                          ? ScreenNames.PRODUCT_ACTIVATION
+                          : ScreenNames.LOGIN
+                      }
+                      backBtnLabel={
+                        redirectionActivateProduct
+                          ? "Cancel"
+                          : LABEL_BACK_TO_LOGIN
+                      }
+                      handleClickBack={backToLogin}
+                      isTimerReset={emailAddress != prevEmailAddress}
                     />
-                  </div>
-
-                  {!showsPayor && !redirectionActivateProduct && (
-                    <div
-                      className={`login-verify-cntnr mn-card secondary mn-border-color ${
-                        notVerified ? "notVerified" : ""
-                      }`}
-                    >
-                      <div className="verify-contents">
-                        <div className="verify-content-title-desc dark">
-                          <div className="verify-content-title">
-                            Verify Your Account
-                          </div>
-                          <div className="verify-content-desc">
-                            Haven’t verified your profile yet? Get started here.
-                          </div>
-                          <MNButton
-                            className="start-verify-btn ion-no-margin ion-no-padding"
-                            onClick={() => {
-                              goTo(ROUTES_URL.account.verify);
-                            }}
-                          >
-                            Start Verifying Account
-                          </MNButton>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <MNOtpScreen
-                  emailAddress={emailAddress}
-                  handleSubmitOTP={handleSubmit}
-                  isVerifyError={isVerifyError}
-                  onOtpErrorChange={() => {
-                    // Update Swiper height when OTP error changes
-                    setTimeout(() => {
-                      swiper.current?.swiper?.updateAutoHeight?.();
-                    }, 100); // Delay to allow DOM update
-                  }}
-                  triggerBy={redirectionActivateProduct 
-                    ? ScreenNames.PRODUCT_ACTIVATION 
-                    : ScreenNames.LOGIN}
-                  backBtnLabel={redirectionActivateProduct
-                    ? "Cancel"
-                    : LABEL_BACK_TO_LOGIN}
-                  handleClickBack={backToLogin}
-                  isTimerReset={emailAddress != prevEmailAddress}
-                />
-              </SwiperSlide>
-              </>
-            )}
-          </Swiper>
-        </div>
-      )}
+                  </SwiperSlide>
+                </>
+              )}
+            </Swiper>
+          </div>
+        )}
       </div>
     </MNPageNavAnimation>
   );

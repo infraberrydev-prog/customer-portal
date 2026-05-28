@@ -3,11 +3,7 @@ import { memo, useEffect, useMemo } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { alertCircleOutline } from "ionicons/icons";
 import { IonIcon, IonLabel } from "@ionic/react";
-import { 
-  getApiErrorMsg, 
-  useBreakpoint, 
-  LOGIN_ERRORS 
-} from "utils/global";
+import { getApiErrorMsg, useBreakpoint, LOGIN_ERRORS } from "utils/global";
 import { isEmpty } from "lodash";
 import { emailValidateChars, emailValidation } from "utils/lib/common";
 import { loginUser } from "services/auth";
@@ -19,10 +15,7 @@ import {
   MNFormInput,
   MNFormInputProps,
 } from "components/forms/MNFormInput/MNFormInput";
-import {
-  DEFAULT_MAX,
-  DEFAULT_MIN_MAX,
-} from "utils/lib/validations";
+import { DEFAULT_MAX, DEFAULT_MIN_MAX } from "utils/lib/validations";
 import { RENDER_PAGE } from "../config";
 import { AxiosError } from "axios";
 import { MNButton } from "components/MNButton/MNButton";
@@ -30,18 +23,15 @@ import ROUTES_URL from "routes/constants/routes";
 import MNBannerInfo from "components/MNBannerInfo/MNBannerInfo";
 import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
 import { useCheckRedirectionActivate } from "utils/hooks/useProductActivation";
+import { useAppProductCode } from "utils/hooks/useAppProductCode";
 
 interface iLogInForm {
   emailAddress: string;
 }
 
 const LoginForm = ({
-  validSubDomain,
-  hostNamePrefix,
   updateSwiperHeight,
 }: {
-  validSubDomain: boolean;
-  hostNamePrefix: string | null;
   updateSwiperHeight?: () => void;
 }) => {
   const { goTo } = useNavigateAnimation();
@@ -58,8 +48,9 @@ const LoginForm = ({
     setIsLoadingActivation,
     redirectionActivateProduct,
   } = useLoginStore();
+  const appProductCode = useAppProductCode();
   const { setActivationSources } = useProfileSetupStore();
-  const { retrievedProductCode } = useCheckRedirectionActivate(true); 
+  const { retrievedProductCode } = useCheckRedirectionActivate(true);
 
   const [emailAddress, setPrevEmailAddress] = useLoginStore(
     (state) => [state.emailAddress, state.setPrevEmailAddress],
@@ -124,7 +115,7 @@ const LoginForm = ({
     try {
       const response = await loginUser({
         email: data.emailAddress,
-        ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
+        productCode: appProductCode,
       });
       if (response && response.success) {
         setRenderPage(RENDER_PAGE.otp);
@@ -197,7 +188,7 @@ const LoginForm = ({
         <FormProvider {...useFormMethods}>
           <MNFormInput {...emailField} />
           <MNButton
-            className="contact-btn-submit" 
+            className="contact-btn-submit"
             disabled={hasEmptyFields}
             onClick={handleSubmit(onSubmit)}
             isFormComponent
@@ -224,7 +215,10 @@ const LoginForm = ({
     <>
       <div className="form-title-desc dark">
         <div className="form-title">{`Login and Activate`}</div>
-        <div className="form-desc"> Login to your Mediflex portal to activate your product. </div>
+        <div className="form-desc">
+          {" "}
+          Login to your Mediflex portal to activate your product.{" "}
+        </div>
       </div>
       <div className="form-fields">
         <FormProvider {...useFormMethods}>
@@ -278,11 +272,11 @@ const LoginForm = ({
 
   return (
     <div className={`login-form-contents ${notVerified ? "notVerified" : ""}`}>
-      {redirectionActivateProduct 
+      {redirectionActivateProduct
         ? loginRedirectionComponent()
         : loginComponent()}
-        {/* TODO: comment out this once TnC and PP content is okay and ready */}
-        {/* <div className="mn-policies-container text-center dark">
+      {/* TODO: comment out this once TnC and PP content is okay and ready */}
+      {/* <div className="mn-policies-container text-center dark">
             By proceeding, you agree to our
             <a
               href="https://www.medilink.com.ph/"

@@ -7,7 +7,6 @@ import { shallow } from "zustand/shallow";
 import { useFormsStore } from "stores/global/forms";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 // import { useSubdomainStore } from "pages/Landing/LogIn/useSubdomainStore";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useVerifyProfileStore } from "../store";
 import { verifyMembers } from "services/members";
 import {
@@ -20,12 +19,16 @@ import { GenderType } from "types/Global/constants";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
 import { MemberInfoFormProps } from "utils/forms/memberInfo";
 import { MNButton } from "components/MNButton/MNButton";
-import { MNFormDateInputV2, MNFormDateInputV2Props } from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
+import {
+  MNFormDateInputV2,
+  MNFormDateInputV2Props,
+} from "components/forms/MNFormDateInputV2/MNFormDateInputV2";
 import { MNFormSelectInput } from "components/forms/MNFormSelectInput/MNFormSelectInput";
 import ROUTES_URL from "routes/constants/routes";
 import dayjs from "dayjs";
 import MNNotifCard from "components/MNNotifCard/MNNotifCard";
 import MNVerifyConsent from "components/MNVerifyConsent/MNVerifyConsent";
+import { useAppProductCode } from "utils/hooks/useAppProductCode";
 
 export interface iDetailsForm {
   firstName: string;
@@ -51,7 +54,7 @@ const DetailsForm = () => {
     shallow
   );
   // const { isMyHealth } = useSubdomainStore();
-  const { validSubDomain, hostNamePrefix } = useSubdomainValidator();
+  const appProductCode = useAppProductCode();
 
   const memberFormProps = MemberInfoFormProps();
   const breakpoint = useBreakpoint();
@@ -79,7 +82,7 @@ const DetailsForm = () => {
         gender: data.gender.value as GenderType,
         dateOfBirth: dayjs(data.dateOfBirth).format("DD-MMM-YYYY"),
         // ...(isMyHealth && { corporateId: data.corporateId }),    // TODO: uncomment once deployed on BE
-        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null,
+        productCode: appProductCode,
       };
       const response = await verifyMembers(payload);
       if (response && response.status && response.data) {
@@ -129,7 +132,9 @@ const DetailsForm = () => {
       </div>
       {errorMsg && <MNNotifCard notifMsg={errorMsg} notifType="error" />}
       <FormProvider {...useFormMethods}>
-        <div className="fields-container">   {/* Todo: Uncomment after May 20 release */}
+        <div className="fields-container">
+          {" "}
+          {/* Todo: Uncomment after May 20 release */}
           {/* {isMyHealth && (
             <div className="field-row">
               <MNFormInput {...memberFormProps.corporateIdField} isFormComponent />
@@ -141,13 +146,19 @@ const DetailsForm = () => {
           </div>
           <div className="field-row">
             <MNFormInput {...memberFormProps.middleNameField} isFormComponent />
-            <MNFormInput {...memberFormProps.extensionNameField} isFormComponent />
+            <MNFormInput
+              {...memberFormProps.extensionNameField}
+              isFormComponent
+            />
           </div>
           <div className="field-row">
-            <MNFormSelectInput {...memberFormProps.genderField} isFormComponent />
-            <MNFormDateInputV2 
-              {...memberFormProps.dateOfBirthField as MNFormDateInputV2Props} 
-              isFormComponent 
+            <MNFormSelectInput
+              {...memberFormProps.genderField}
+              isFormComponent
+            />
+            <MNFormDateInputV2
+              {...(memberFormProps.dateOfBirthField as MNFormDateInputV2Props)}
+              isFormComponent
             />
           </div>
         </div>

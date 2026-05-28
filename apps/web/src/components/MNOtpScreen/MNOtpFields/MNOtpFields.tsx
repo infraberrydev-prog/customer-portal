@@ -8,7 +8,6 @@ import { iResendOtp } from "pages/Landing/LoginCredentials/type";
 import { useCountdownTimer } from "utils/hooks/useCountdownTimer";
 import { useFormsStore } from "stores/global/forms";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
 import { useWindowSize } from "react-use";
 import { showToast } from "../../MNToastMessage/MNToastMessage";
 import { AxiosError } from "axios";
@@ -16,6 +15,7 @@ import { MNButton } from "../../MNButton/MNButton";
 import { ScreenNames } from "utils/lib/constants";
 import { RENDER_PAGE } from "pages/Landing/LogIn/config";
 import { CONFIG_BY_SCREEN } from "components/MNOtpScreen/config";
+import { useAppProductCode } from "utils/hooks/useAppProductCode";
 
 const OTP_COOLDOWN = 300;
 
@@ -45,7 +45,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
   const inputRefs = useRef<Array<HTMLIonInputElement | null>>([]);
   const { setFormLoading } = useFormsStore();
   const { otpError, setToken } = useLoginStore();
-  const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
+  const appProductCode = useAppProductCode();
 
   const { isCooldown, timeLeft, setIsCooldown } = useCountdownTimer({
     cooldownTime: OTP_COOLDOWN,
@@ -114,9 +114,9 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
       ) {
         await handleResend(loginCredentialsData, resetTimer);
       } else {
-        response = await generateOtpSend({ 
-          email: email, 
-          urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
+        response = await generateOtpSend({
+          email: email,
+          productCode: appProductCode,
         });
         if (response?.success) {
           resetTimer();
@@ -228,7 +228,7 @@ const MNOtpFields: React.FC<iMNOtpFields> = ({
         className="otp-verify-btn"
         onClick={() => handleVerify(otpCode)}
       >
-       {displayConfig.btnProceed} 
+        {displayConfig.btnProceed}
       </MNButton>
     </div>
   );
