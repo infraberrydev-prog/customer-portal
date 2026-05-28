@@ -18,15 +18,14 @@ const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
 export const loginUser = async ({
   email,
-  urlHostnameOrigin,
+  productCode,
 }: {
   email: string;
-  urlHostnameOrigin?: string | null;
+  productCode: string;
 }) => {
   const data = {
     email,
-    productCode: APP_PRODUCT_CODE,
-    ...(urlHostnameOrigin && { urlHostnameOrigin }),
+    productCode: productCode,
   };
   const url = `${USER_API_URL}/auth/login`;
   const headers = await getRequestHeaders();
@@ -46,16 +45,16 @@ export const logoutUser = async () => {
   };
 };
 
-export const generateOtpSend = async ({ 
-  email, 
-  urlHostnameOrigin,
-}: { 
-  email: string, 
-  urlHostnameOrigin: string | null; 
+export const generateOtpSend = async ({
+  email,
+  productCode,
+}: {
+  email: string;
+  productCode: string;
 }) => {
   const data = {
     email,
-    urlHostnameOrigin
+    productCode,
   };
   const url = `${USER_API_URL}/auth/otp/generate`;
   const headers = await getRequestHeaders();
@@ -85,16 +84,16 @@ export const validateOtp = async ({
 export const validateOTPLogin = async ({
   otp,
   token,
-  urlHostnameOrigin,
+  productCode,
 }: {
   otp: string;
   token: string;
-  urlHostnameOrigin: string | null;
+  productCode: string;
 }) => {
   const data = {
     otp,
     token,
-    urlHostnameOrigin,
+    productCode,
   };
 
   const url = `${USER_API_URL}/auth/validate-login`;
@@ -174,14 +173,14 @@ export const sendForgotPassword = async ({ email }: { email: string }) => {
 // };
 
 export const validateLoginCredentials = async ({
-  urlHostnameOrigin,
+  productCode,
   loginData,
 }: {
   loginData: iLogInCredentials;
-  urlHostnameOrigin?: string | null;
+  productCode: string;
 }) => {
   const data = {
-    ...(urlHostnameOrigin && { urlHostnameOrigin }),
+    productCode,
     ...loginData,
   };
   const url = `${USER_API_URL}/auth/identify-user`;
@@ -243,12 +242,12 @@ export const getUserProfile = async ({ email }: { email: string }) => {
   return apiData;
 };
 
-export const getDigitalId = async ({ 
-  externalId, 
-  payorCode 
-}:{ 
-  externalId: string, 
-  payorCode: string 
+export const getDigitalId = async ({
+  externalId,
+  payorCode,
+}: {
+  externalId: string;
+  payorCode: string;
 }) => {
   const data = {
     externalId,
@@ -286,7 +285,7 @@ export const validateUserEmailExists = async ({ email }: { email: string }) => {
   const headers = await getRequestHeaders();
   const response = await doPost({ url, headers, data });
 
-  return { 
+  return {
     isExists: response.data.isExists,
     success: response.data.status.success,
     message: response.data.status.message,

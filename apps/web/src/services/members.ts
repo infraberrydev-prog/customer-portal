@@ -5,8 +5,6 @@ import { GenderType, MemberBioType } from "../types/Global/constants";
 
 const USER_API_URL = import.meta.env.VITE_USER_API_URL;
 
-const APP_PRODUCT_CODE = import.meta.env.VITE_APP_PRODUCT_CODE;
-
 export const verifyMembers = async ({
   firstName,
   middleName,
@@ -15,7 +13,7 @@ export const verifyMembers = async ({
   gender,
   dateOfBirth,
   // corporateId = "",  // TODO: uncomment once deployed on BE
-  urlHostnameOrigin,    
+  productCode,
 }: {
   firstName: string;
   middleName: string;
@@ -24,10 +22,9 @@ export const verifyMembers = async ({
   gender: GenderType;
   dateOfBirth: string;
   // corporateId?: string;
-  urlHostnameOrigin?: string | null;
+  productCode: string;
 }) => {
   const data = {
-    productCode: APP_PRODUCT_CODE,
     firstName,
     middleName,
     lastName,
@@ -35,7 +32,7 @@ export const verifyMembers = async ({
     gender,
     dateOfBirth,
     // corporateId,
-    urlHostnameOrigin,
+    productCode,
   };
   const url = `${USER_API_URL}/users/verify-member-account`;
   const headers = await getRequestHeaders();

@@ -28,7 +28,10 @@ export const getViewBag = async (params: {
     url.searchParams.append("catalog_id", String(params.catalog_id));
   }
   if (params.urlHostnameOrigin !== "") {
-    url.searchParams.append("urlHostnameOriin", String(params.urlHostnameOrigin));
+    url.searchParams.append(
+      "urlHostnameOrigin",
+      String(params.urlHostnameOrigin)
+    );
   }
 
   const headers = await getRequestHeaders(
