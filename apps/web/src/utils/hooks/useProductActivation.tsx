@@ -1,5 +1,8 @@
 import { useEffect } from "react";
-import { activatePurchase, signUpMediflex } from "services/purchases/product-activation";
+import {
+  activatePurchase,
+  signUpMediflex,
+} from "services/purchases/product-activation";
 import { iApiResponse } from "types/Global/global";
 import { useLoginStore } from "pages/Landing/LogIn/useLoginStore";
 import { useMNDisplayError } from "./useMNDisplayError";
@@ -8,8 +11,13 @@ import { validProductCode } from "services/purchases/product-activation";
 import { QUERY_KEY } from "services/purchases/purchase";
 import { acceptConsent } from "services/auth";
 import { useProfileSetupStore } from "pages/Landing/CreateAccount/useProfileSetupStore";
-import { ActivateProductData, ActivateProductParams, SignUpParams } from "types/Purchases/product-activation";
+import {
+  ActivateProductData,
+  ActivateProductParams,
+  SignUpParams,
+} from "types/Purchases/product-activation";
 import { ConsentModuleType } from "types/Global/global";
+import { useAppProductCode } from "./useAppProductCode";
 
 interface CombinedParams {
   signUpPayload: SignUpParams;
@@ -45,11 +53,11 @@ export const useProductValidityChecker = (productCode: string) => {
     enabled: !!productCode,
     refetchOnWindowFocus: false,
   });
-}
+};
 
 export const useProductActivationMutation = (
-  callSuccess?: (data: iApiResponse<ActivateProductData>) => void, 
-  callError?:() => void
+  callSuccess?: (data: iApiResponse<ActivateProductData>) => void,
+  callError?: () => void
 ) => {
   const mutation = useMutation({
     mutationFn: async (params: ActivateProductParams) => {
@@ -71,19 +79,24 @@ export const useProductActivationMutation = (
 };
 
 export const useSignUpProductActivation = (
-  callSuccess?: () => void, 
+  callSuccess?: () => void,
   callError?: () => void,
-  callMutation?: () => void,
+  callMutation?: () => void
 ) => {
   const { setNewSignupUser } = useProfileSetupStore();
+  const appProductCode = useAppProductCode();
   const mutation = useMutation({
     mutationFn: async ({ signUpPayload, module }: CombinedParams) => {
       // 1️⃣ Signup
       const signupResp = await signUpMediflex({
         params: signUpPayload,
+        appProductCode,
       });
       const memberId = signupResp.data.externalId;
-      setNewSignupUser({ memberId: memberId, activationCode: signUpPayload.activationCode })
+      setNewSignupUser({
+        memberId: memberId,
+        activationCode: signUpPayload.activationCode,
+      });
 
       // 2️⃣ Accept consent using returned memberId
       const consentResp = await acceptConsent({

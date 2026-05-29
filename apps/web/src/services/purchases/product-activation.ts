@@ -1,7 +1,12 @@
 import { doPost, getRequestHeaders } from "src/api/api";
 import { CUSTOMER_API_URL, USER_API_URL } from "src/api/constants";
 import { iApiResponse } from "types/Global/global";
-import { ActivateProductData, ActivateProductParams, SignUpData, SignUpParams } from "types/Purchases/product-activation";
+import {
+  ActivateProductData,
+  ActivateProductParams,
+  SignUpData,
+  SignUpParams,
+} from "types/Purchases/product-activation";
 
 export const activatePurchase = async ({
   params,
@@ -9,7 +14,7 @@ export const activatePurchase = async ({
   params: ActivateProductParams;
 }) => {
   const url = `${CUSTOMER_API_URL}/purchases/activate`;
- 
+
   const headers = await getRequestHeaders(
     true,
     "authUser",
@@ -27,11 +32,11 @@ export const activatePurchase = async ({
 
 export const validProductCode = async ({
   productCode,
-}:{
+}: {
   productCode: string;
 }) => {
   const url = `${CUSTOMER_API_URL}/purchases/validate`;
- 
+
   const headers = await getRequestHeaders(
     true,
     "authUser",
@@ -49,22 +54,21 @@ export const validProductCode = async ({
 
 export const signUpMediflex = async ({
   params,
-}:{
-  params: SignUpParams
+  appProductCode,
+}: {
+  params: SignUpParams;
+  appProductCode: string;
 }) => {
   const url = `${USER_API_URL}/auth/signup`;
- 
-  const headers = await getRequestHeaders(
-    true,
-    "authUser",
-    "authToken"
-  );
+
+  const headers = await getRequestHeaders(true, "authUser", "authToken");
+
   const response = await doPost({
     url: url,
     headers,
-    data: { ...params },
+    data: { ...params, productCode: appProductCode },
   });
 
   const apiData = response.data as iApiResponse<SignUpData>;
   return apiData;
-}; 
+};

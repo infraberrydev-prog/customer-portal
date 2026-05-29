@@ -75,7 +75,7 @@ const Bag = () => {
       getViewBag({
         member_external_id: memberExternalId,
         active_only: true,
-        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
+        urlHostnameOrigin: validSubDomain ? hostNamePrefix : "",
       }),
     retry: 0,
     refetchOnWindowFocus: false,

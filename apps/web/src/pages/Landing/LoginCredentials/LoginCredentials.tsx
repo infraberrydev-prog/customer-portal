@@ -12,8 +12,10 @@ import { useLoginStore } from "../LogIn/useLoginStore";
 import { useLoginCredentialsStore } from "./useLoginCredentialsStore";
 import { useNavigateAnimation } from "utils/hooks/useNavigateAnimation";
 import { useSubdomainStore } from "../LogIn/useSubdomainStore";
-import { useSubdomainValidator } from "utils/hooks/useSubdomainValidator";
-import { useSwiperAutoHeight, useUpdateActiveTab } from "utils/hooks/useSwiperHelpers";
+import {
+  useSwiperAutoHeight,
+  useUpdateActiveTab,
+} from "utils/hooks/useSwiperHelpers";
 import { RENDER_PAGE } from "./config";
 import { LABEL_BACK_TO_LOGIN, ScreenNames } from "utils/lib/constants";
 import { AxiosError } from "axios";
@@ -22,6 +24,7 @@ import ROUTES_URL from "routes/constants/routes";
 import MNPageNavAnimation from "components/MNPageNavAnimation/MNPageNavAnimation";
 import LoginCredentialsForm from "./LoginCredentialsForm/LoginCredentialsForm";
 import MNOtpScreen from "components/MNOtpScreen/MNOtpScreen";
+import { useAppProductCode } from "utils/hooks/useAppProductCode";
 
 const LoginCredentials = () => {
   const { goTo } = useNavigateAnimation();
@@ -42,7 +45,7 @@ const LoginCredentials = () => {
     ],
     shallow
   );
-  const { hostNamePrefix, validSubDomain } = useSubdomainValidator();
+  const appProductCode = useAppProductCode();
   const [loginCredentialsData, setLoginCredentialsData] =
     useState<null | LoginCredentialsData>(null);
 
@@ -70,7 +73,7 @@ const LoginCredentials = () => {
       const response = await validateOTPLogin({
         otp: otpCode,
         token: token,
-        urlHostnameOrigin: validSubDomain ? hostNamePrefix : null, 
+        productCode: appProductCode,
       });
       if (response && response.access && response.member) {
         handleFetchUser({
@@ -98,7 +101,7 @@ const LoginCredentials = () => {
   ) => {
     const response = await validateLoginCredentials({
       loginData: data,
-      ...(validSubDomain && { urlHostnameOrigin: hostNamePrefix }),
+      productCode: appProductCode,
     });
     if (response.success) {
       setLoginCredentialsData(data);
